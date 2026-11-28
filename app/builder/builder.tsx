@@ -18,6 +18,7 @@ import { RepliesDialog, useReplies } from "./replies";
 import { StepLook, StepPublish, StepSwitches, StepType, StepWhen, StepWho, StepWords } from "./steps";
 import { eventLink, TopBar } from "./topbar";
 import { Button } from "./ui";
+import { lockScroll } from "@/lib/scroll-lock";
 
 const STEPS = [
   { title: "What are you celebrating?", short: "Event", view: "page" },
@@ -94,12 +95,11 @@ export default function Builder() {
   // Full-screen preview: lock the page behind it and close on Escape.
   useEffect(() => {
     if (!full) return;
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
+    const unlock = lockScroll();
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFull(false); };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.documentElement.style.overflow = prev;
+      unlock();
       window.removeEventListener("keydown", onKey);
     };
   }, [full]);

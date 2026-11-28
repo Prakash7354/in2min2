@@ -14,6 +14,7 @@ import type { Draft } from "@/lib/draft";
 import { formatDate } from "@/lib/event-view";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
+import { lockScroll } from "@/lib/scroll-lock";
 
 export type Reply = {
   id: string; full_name: string; party_size: number; rsvp_status: "invited" | "attending" | "maybe" | "declined" | "waitlist";
@@ -170,9 +171,8 @@ export function RepliesDialog({ d, state, link, onClose, say }: { d: Draft; stat
     refresh();
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeRef.current(); };
     window.addEventListener("keydown", onKey);
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", onKey); document.documentElement.style.overflow = prev; };
+    const unlock = lockScroll();
+    return () => { window.removeEventListener("keydown", onKey); unlock(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the window opens
   }, []);
 

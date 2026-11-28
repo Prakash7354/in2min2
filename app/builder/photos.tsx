@@ -15,6 +15,7 @@ import { preparePhoto } from "@/lib/photo-prep";
 import { PHOTO_MESSAGES, photoUrl, wallPath } from "@/lib/photos";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
+import { lockScroll } from "@/lib/scroll-lock";
 
 export type HostPhoto = {
   id: string; status: "waiting" | "shown" | "hidden"; width: number; height: number; added_by: string | null;
@@ -215,9 +216,8 @@ export function PhotosDialog({ d, eventId, state, onClose, say }: { d: Draft; ev
     refresh();
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeRef.current(); };
     window.addEventListener("keydown", onKey);
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", onKey); document.documentElement.style.overflow = prev; };
+    const unlock = lockScroll();
+    return () => { window.removeEventListener("keydown", onKey); unlock(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the window opens
   }, []);
 

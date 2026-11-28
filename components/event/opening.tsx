@@ -27,6 +27,7 @@ import { eventVars } from "./event-view";
 import { eventFontVariables } from "./fonts";
 import { useMusic } from "./music";
 import "./opening.css";
+import { lockScroll } from "@/lib/scroll-lock";
 
 // Read once per page, so marking it opened mid-animation doesn't cut it short.
 const seenCache = new Map<string, boolean>();
@@ -79,11 +80,9 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
 
   useEffect(() => {
     if (!showEnvelope || embedded) return;
-    const html = document.documentElement;
-    const before = html.style.overflow;
-    html.style.overflow = "hidden";
+    const unlock = lockScroll();
     button.current?.focus({ preventScroll: true });
-    return () => { html.style.overflow = before; };
+    return unlock;
   }, [showEnvelope, embedded]);
 
   function open() {

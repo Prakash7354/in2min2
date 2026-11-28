@@ -22,6 +22,7 @@ import {
   PHOTO_MESSAGES, RETRY_REASONS, bookingHref, deviceId, loadWall, lovePhoto, photoUrl, publicRpc, shapeOf, wallPath,
   type PublicWall, type WallPhoto,
 } from "@/lib/photos";
+import { lockScroll } from "@/lib/scroll-lock";
 
 const s = (k: string) => `ev-${k}`;
 
@@ -399,9 +400,8 @@ function Viewer({ photos, index, eventId, comments, onIndex, onClose, onRemoved,
       if (e.key === "ArrowLeft") go(-1);
     };
     window.addEventListener("keydown", key);
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", key); document.documentElement.style.overflow = prev; };
+    const unlock = lockScroll();
+    return () => { window.removeEventListener("keydown", key); unlock(); };
   }, [go, onClose]);
 
   async function remove() {

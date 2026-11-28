@@ -8,6 +8,7 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/client";
 import { Button, Field, Notice, inputClass } from "./ui";
 import { CAPTCHA_FAILED, useCaptcha } from "@/components/captcha";
+import { lockScroll } from "@/lib/scroll-lock";
 
 export function useSession(): { session: Session | null; ready: boolean } {
   const [state, setState] = useState<{ session: Session | null; ready: boolean }>({ session: null, ready: false });
@@ -49,9 +50,8 @@ export function SignInDialog({ why, onClose, onDone }: { why: string; onClose: (
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeRef.current(); };
     window.addEventListener("keydown", onKey);
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", onKey); document.documentElement.style.overflow = prev; };
+    const unlock = lockScroll();
+    return () => { window.removeEventListener("keydown", onKey); unlock(); };
   }, []);
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-ink/70 sm:items-center sm:p-6" onClick={onClose}>

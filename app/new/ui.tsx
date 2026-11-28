@@ -11,6 +11,7 @@ import { AnimatePresence, motion, useDragControls } from "motion/react";
 import { Icon, type IconName } from "@/components/icons";
 import { TapHand } from "@/components/tap-hand";
 import type { Panel } from "./nav";
+import { lockScroll } from "@/lib/scroll-lock";
 
 export const spring = { type: "spring", stiffness: 420, damping: 38, mass: 0.9 } as const;
 
@@ -135,12 +136,11 @@ export function Sheet({ open, title, onClose, children }: { open: boolean; title
     const back = document.activeElement as HTMLElement | null;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") closeRef.current(); };
     window.addEventListener("keydown", key);
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
+    const unlock = lockScroll();
     const t = window.setTimeout(() => heading.current?.focus(), 50);
     return () => {
       window.removeEventListener("keydown", key);
-      document.documentElement.style.overflow = prev;
+      unlock();
       window.clearTimeout(t);
       back?.focus?.();
     };

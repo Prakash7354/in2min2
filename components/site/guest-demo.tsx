@@ -10,18 +10,17 @@ import EventView from "@/components/event/event-view";
 import { stopMusic } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import type { EventViewData } from "@/lib/event-view";
+import { lockScroll } from "@/lib/scroll-lock";
 
 export function GuestDemoButton({ data, title, className, children }: { data: EventViewData; title: string; className?: string; children: React.ReactNode }) {
   const [step, setStep] = useState<"closed" | "envelope" | "page">("closed");
   const [now] = useState(() => Date.now());
   useEffect(() => {
     if (step === "closed") return;
-    const html = document.documentElement;
-    const before = html.style.overflow;
-    html.style.overflow = "hidden";
+    const unlock = lockScroll();
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { stopMusic(); setStep("closed"); } };
     window.addEventListener("keydown", key);
-    return () => { html.style.overflow = before; window.removeEventListener("keydown", key); };
+    return () => { unlock(); window.removeEventListener("keydown", key); };
   }, [step]);
   const close = () => { stopMusic(); setStep("closed"); };
   return (

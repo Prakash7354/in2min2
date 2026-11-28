@@ -15,6 +15,7 @@ import { Icon } from "@/components/icons";
 import { applyType, newDraft, type Draft } from "@/lib/draft";
 import type { EventViewData } from "@/lib/event-view";
 import { suggestedWords } from "./kinds";
+import { lockScroll } from "@/lib/scroll-lock";
 
 export function GuestDemo({ data, title, to, now, onClose, action }: {
   data: EventViewData; title: string; to?: string | null; now: number; onClose: () => void;
@@ -27,12 +28,10 @@ export function GuestDemo({ data, title, to, now, onClose, action }: {
   // Once, while it's open: the page behind stays still, Escape closes, and
   // the music stops when it closes.
   useEffect(() => {
-    const html = document.documentElement;
-    const before = html.style.overflow;
-    html.style.overflow = "hidden";
+    const unlock = lockScroll();
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { stopMusic(); closeRef.current(); } };
     window.addEventListener("keydown", key);
-    return () => { html.style.overflow = before; window.removeEventListener("keydown", key); stopMusic(); };
+    return () => { unlock(); window.removeEventListener("keydown", key); stopMusic(); };
   }, []);
   const close = () => { stopMusic(); onClose(); };
   const root = typeof document !== "undefined" ? document.getElementById("b2") : null;
