@@ -6,6 +6,11 @@
 // brand-new photos next ("New"), and keeps a QR code in the corner so more
 // guests join in. It checks for new photos every 15 seconds and keeps the
 // screen awake.
+//
+// Photos keep their own shape (owner, 28 Nov 2026): on a wide screen two
+// portrait photos show side by side (they'd otherwise fill under half the
+// screen), on an upright screen two landscape photos stack. A photo that suits
+// the screen shows alone, as big as it can be.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { QrCode } from "@/components/qr-code";
@@ -14,6 +19,11 @@ import { fromLine, photoUrl, publicRpc, type PublicWall, type WallPhoto } from "
 const SHOW_MS = 8000;
 const CHECK_MS = 15000;
 
+type Slide = { items: { p: WallPhoto; fresh: boolean }[]; n: number; wide: boolean };
+// A photo that would leave much of the screen empty: portrait on a wide
+// screen, landscape on an upright one.
+const awkward = (p: WallPhoto, wide: boolean) => (wide ? p.w < p.h * 0.9 : p.w > p.h * 1.1);
+
 type Props = {
   type: string; slug: string; token: string | null; eventId: string;
   title: string; joinUrl: string; joinText: string; main: string; onMain: string; accent: string; display: string; motion: boolean;
@@ -21,7 +31,7 @@ type Props = {
 
 export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText, main, onMain, accent, display, motion }: Props) {
   const [photos, setPhotos] = useState<WallPhoto[]>([]);
-  const [current, setCurrent] = useState<{ p: WallPhoto; fresh: boolean; n: number } | null>(null);
+  const [current, setCurrent] = useState<Slide | null>(null);
   const [full, setFull] = useState(false);
   const [idle, setIdle] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -46,17 +56,40 @@ export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText
     setPhotos(w.photos);
   }, [type, slug, token]);
 
-  // Next photo: brand-new ones first, then round the whole wall.
+  // Next photo: brand-new ones first, then round the whole wall. A photo that
+  // would sit small on this screen is paired with the next one like it.
   const advance = useCallback(() => {
-    const fresh = priority.current.shift();
+    const wide = window.innerWidth >= window.innerHeight * 1.05;
     const all = list.current;
-    const p = fresh ?? (all.length ? all[cursor.current++ % all.length] : null);
-    if (!p) { setCurrent(null); return; }
-    const img = new Image();
-    const show = () => { counter.current++; setCurrent({ p, fresh: !!fresh, n: counter.current }); };
-    img.onload = show;
-    img.onerror = () => { list.current = list.current.filter((x) => x.id !== p.id); };
-    img.src = photoUrl(eventId, p.id, "p");
+    const fresh = priority.current.shift();
+    const first = fresh ?? (all.length ? all[cursor.current++ % all.length] : null);
+    if (!first) { setCurrent(null); return; }
+    const picked = [{ p: first, fresh: !!fresh }];
+    if (awkward(first, wide)) {
+      const ahead = priority.current.findIndex((x) => awkward(x, wide) && x.id !== first.id);
+      if (ahead >= 0) picked.push({ p: priority.current.splice(ahead, 1)[0], fresh: true });
+      else {
+        for (let k = 0; k < Math.min(10, all.length - 1); k++) {
+          const at = (cursor.current + k) % all.length;
+          if (awkward(all[at], wide) && all[at].id !== first.id) {
+            picked.push({ p: all[at], fresh: false });
+            const keep = all[cursor.current % all.length];       // take it out of the queue: swap it into the next place
+            all[cursor.current % all.length] = all[at];
+            all[at] = keep;
+            cursor.current++;
+            break;
+          }
+        }
+      }
+    }
+    let ready = 0;
+    const show = () => { if (++ready === picked.length) { counter.current++; setCurrent({ items: picked, n: counter.current, wide }); } };
+    for (const it of picked) {
+      const img = new Image();
+      img.onload = show;
+      img.onerror = () => { list.current = list.current.filter((x) => x.id !== it.p.id); };
+      img.src = photoUrl(eventId, it.p.id, "p");
+    }
   }, [eventId]);
 
   useEffect(() => {
@@ -90,21 +123,43 @@ export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText
   const empty = photos.length === 0;
   return (
     <div className="fixed inset-0 overflow-hidden bg-black text-white" style={{ cursor: idle ? "none" : "auto" }}>
-      {current && (
-        <div key={current.n} className="tv-slide absolute inset-0">
-          {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo, blurred behind to fill the screen */}
-          <img src={photoUrl(eventId, current.p.id, "t")} alt="" aria-hidden="true" className="absolute inset-0 size-full scale-110 object-cover opacity-40 blur-2xl" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
-          <img src={photoUrl(eventId, current.p.id, "p")} alt={current.p.by ? `Photo by ${current.p.by}` : "A guest's photo"}
-            className={`absolute inset-0 size-full object-contain ${motion ? "tv-drift" : ""}`} />
-          {(current.p.by || current.fresh) && (
-            <div className="absolute bottom-[4vh] left-[3vw] flex items-center gap-3 rounded-full bg-black/55 px-[1.6vw] py-[0.8vh] text-[clamp(16px,2.2vw,34px)] font-semibold">
-              {current.fresh && <span className="rounded-full px-3 py-0.5 text-[0.7em] font-extrabold uppercase tracking-wider" style={{ background: accent, color: "#1C1A3A" }}>New</span>}
-              {current.p.by ? fromLine(current.p.by) : "Just added"}
-            </div>
-          )}
-        </div>
-      )}
+      {current && (() => {
+        const [a, b] = current.items;
+        const label = (it: { p: WallPhoto; fresh: boolean }) => (it.p.by || it.fresh) && (
+          <span className="flex shrink-0 items-center gap-3 rounded-full bg-black/55 px-[1.6vw] py-[0.8vh] text-[clamp(16px,2.2vw,34px)] font-semibold">
+            {it.fresh && <span className="rounded-full px-3 py-0.5 text-[0.7em] font-extrabold uppercase tracking-wider" style={{ background: accent, color: "#1C1A3A" }}>New</span>}
+            {it.p.by ? fromLine(it.p.by) : "Just added"}
+          </span>
+        );
+        return (
+          <div key={current.n} className="tv-slide absolute inset-0">
+            {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo, blurred behind to fill the screen */}
+            <img src={photoUrl(eventId, a.p.id, "t")} alt="" aria-hidden="true" className="absolute inset-0 size-full scale-110 object-cover opacity-40 blur-2xl" />
+            {b ? (
+              <div className="absolute flex items-stretch justify-center"
+                style={current.wide
+                  ? { inset: "12vh calc(clamp(150px, 16vw, 280px) + 4vw) 3vh 3vw", gap: "2.5vw" }
+                  : { inset: "11vh 4vw 22vh", gap: "2vh", flexDirection: "column" }}>
+                {[a, b].map((it) => (
+                  <figure key={it.p.id} className="m-0 flex min-h-0 min-w-0 flex-1 basis-0 flex-col items-center gap-[1.2vh]">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
+                    <img src={photoUrl(eventId, it.p.id, "p")} alt={it.p.by ? `Photo by ${it.p.by}` : "A guest's photo"}
+                      className={`min-h-0 w-full flex-1 object-contain drop-shadow-[0_2vh_3vh_rgba(0,0,0,0.55)] ${motion ? "tv-drift" : ""}`} />
+                    {label(it)}
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
+                <img src={photoUrl(eventId, a.p.id, "p")} alt={a.p.by ? `Photo by ${a.p.by}` : "A guest's photo"}
+                  className={`absolute inset-0 size-full object-contain ${motion ? "tv-drift" : ""}`} />
+                {(a.p.by || a.fresh) && <div className="absolute bottom-[4vh] left-[3vw]">{label(a)}</div>}
+              </>
+            )}
+          </div>
+        );
+      })()}
 
       {/* The title along the top */}
       <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent px-[3vw] pb-[6vh] pt-[2.5vh]">
