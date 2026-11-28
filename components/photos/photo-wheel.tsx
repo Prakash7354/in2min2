@@ -4,9 +4,9 @@
 // guests' photos float on a ring in a night sky, turning slowly clockwise,
 // like the cards in a phone-gallery advert but out in space. The front photo
 // swells a little; the ones at the sides lean away and rise along the arc.
-// Every card is the same tall shape: a landscape photo sits whole on a soft
-// blurred copy of itself, so guests never need to be told which way to hold
-// the phone.
+// Every card takes its own photo's shape (owner, 28 Nov 2026): portrait photos
+// stand upright, landscape photos lie wide, the longer side the same on both,
+// so nothing is cut off and there are no gaps above or below.
 //
 // - With more photos than places on the ring, each card takes the next photo
 //   as it passes round the back, so every photo comes round in turn; every
@@ -24,7 +24,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Sky } from "@/lib/catalog";
-import { fromLine, photoUrl, type WallPhoto } from "@/lib/photos";
+import { fromLine, photoUrl, shapeOf, type WallPhoto } from "@/lib/photos";
 
 const SLOTS = 10;
 const STEP = (Math.PI * 2) / SLOTS;
@@ -202,18 +202,13 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
         onPointerCancel={() => { st.current.drag = null; }}>
         {slots.map((id, i) => {
           const p = byId.get(id);
-          const wide = !!p && p.w > p.h * 1.1;
           const src = p ? (srcOf ? srcOf(p) : photoUrl(eventId, p.id, "t")) : "";
           const badge = !p ? null : fresh.includes(p.id) ? "New" : p.fav ? "Host’s pick" : top && top.id === p.id ? "Most loved" : null;
           return (
-            <div key={i} data-slot={i} ref={(el) => { cards.current[i] = el; }} className={s("wheelCard")} data-wide={wide ? "" : undefined}>
+            <div key={i} data-slot={i} ref={(el) => { cards.current[i] = el; }} className={s("wheelCard")} style={{ "--ar": p ? shapeOf(p).toFixed(3) : "0.75" } as CSSProperties}>
               {src && (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
-                  {wide && <img src={src} alt="" className={s("wheelBlur")} draggable={false} />}
-                  {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
-                  <img src={src} alt="" className={s("wheelImg")} draggable={false} loading="lazy" decoding="async" />
-                </>
+                // eslint-disable-next-line @next/next/no-img-element -- R2 photo
+                <img src={src} alt="" className={s("wheelImg")} draggable={false} loading="lazy" decoding="async" />
               )}
               {badge && <span className={s("wheelBadge")} data-kind={badge === "New" ? "new" : "star"}>{badge}</span>}
               {!!p?.loves && <span className={s("wheelLoves")}>♥ {p.loves}</span>}

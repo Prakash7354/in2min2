@@ -28,6 +28,15 @@ export type PublicWall = {
   mine?: { added: number; waiting: number } | null;
 };
 
+// A photo's own shape (width ÷ height), kept between a tall phone screenshot
+// and a wide panorama so one odd photo can't break a row or a card. Portrait
+// photos stay upright and landscape ones wide, nothing is cut off in between
+// (owner, 28 Nov 2026).
+export function shapeOf(p: { w: number; h: number }, min = 0.6, max = 1.8): number {
+  const a = p.w > 0 && p.h > 0 ? p.w / p.h : 0.75;
+  return Math.min(max, Math.max(min, a));
+}
+
 export const photoUrl = (eventId: string, id: string, size: "p" | "t") => `/m/${eventId}/${size}/${id}.jpg`;
 
 // "From Sita"; the hosts' own photos are saved as "The hosts" / "The family"

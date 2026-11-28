@@ -1241,13 +1241,20 @@ button.ev-btn { cursor: pointer; }
 }
 .ev-photoAdd { justify-items: start; }
 .ev-photoAdd .ev-field { width: 100%; }
+/* Rows that keep each photo's own shape (owner, 28 Nov 2026: portrait photos
+   were cut to squares and looked too wide). Every photo in a row has the same
+   height and a width that follows its shape; --ar is its width ÷ height. The
+   last row stays at its natural size (.ev-photoFill soaks up the spare room). */
 .ev-photoGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  --row: clamp(104px, 30vw, 150px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
+.ev-photoCell { flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row)); min-width: 0; }
+.ev-photoFill { flex: 1000000 1 0; margin-left: -4px; }
 .ev-photoTile {
-  aspect-ratio: 1;
+  aspect-ratio: var(--ar);
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -1496,12 +1503,17 @@ button.ev-btn { cursor: pointer; }
    between them; a soft glow and a fine light edge (::after) give depth. */
 .ev-wheelCard {
   --cw: min(calc(var(--u) * 25), 170px);
+  --ar: 0.75;                                       /* the photo's width ÷ height */
+  --top: 20%;                                       /* where the middle of the card sits */
+  --cardw: calc(var(--cw) * 1.333 * min(var(--ar), 1));   /* the longer side is the same on every card */
+  --cardh: calc(var(--cw) * 1.333 / max(var(--ar), 1));
   position: absolute;
   left: 50%;
-  top: 20%;
-  width: var(--cw);
-  aspect-ratio: 3 / 4;
-  margin-left: calc(var(--cw) / -2);
+  top: calc(var(--top) + var(--cw) * 0.667);
+  width: var(--cardw);
+  height: var(--cardh);
+  margin-left: calc(var(--cardw) / -2);
+  margin-top: calc(var(--cardh) / -2);
   border-radius: min(calc(var(--u) * 4.4), 20px);
   overflow: hidden;
   background: #1b1840;
@@ -1527,12 +1539,6 @@ button.ev-btn { cursor: pointer; }
   height: 100%;
   object-fit: cover;
   pointer-events: none;
-}
-.ev-wheelCard[data-wide] .ev-wheelImg { object-fit: contain; }
-.ev-wheelBlur {
-  filter: blur(14px) saturate(1.2);
-  transform: scale(1.25);
-  opacity: 0.75;
 }
 .ev-wheelShade {
   position: absolute;
@@ -1631,7 +1637,7 @@ button.ev-btn { cursor: pointer; }
 .ev-wheelWrap[data-size="tv"] .ev-wheel { height: auto; }
 /* In the middle of the space left by the comments (owner, 16 Nov 2026: the
    wheel sat too high, and the photos were spread too wide). */
-.ev-wheelWrap[data-size="tv"] .ev-wheelCard { --cw: var(--tvcw, min(15vw, 30vh)); top: calc(47% - var(--cw) * 0.667); }
+.ev-wheelWrap[data-size="tv"] .ev-wheelCard { --cw: var(--tvcw, min(15vw, 30vh)); --top: calc(47% - var(--cw) * 0.667); }
 .ev-wheelWrap[data-size="tv"] .ev-wheelCaption { padding-bottom: 4vh; font-size: 1.3em; }
 @media (prefers-reduced-motion: reduce) {
   .ev-burst { display: none; }
@@ -2157,7 +2163,7 @@ button.ev-btn { cursor: pointer; }
 
 /* Until the first comment, the photos sit in the middle of the sky; once
    comments start, the space under them is theirs (owner, 19 Nov 2026). */
-.ev-wheelHold[data-quiet] .ev-wheelCard { top: 28%; }
+.ev-wheelHold[data-quiet] .ev-wheelCard { --top: 28%; }
 
 /* Whole frames B5–B8: top half pinned to the top, bottom half to the bottom */
 .ev-frame2 {
@@ -2241,8 +2247,8 @@ button.ev-btn { cursor: pointer; }
 
 /* Bigger photos on the phone's wheel (same ring, cards a third bigger). */
 .ev-wheelWrap:not([data-size="tv"]) .ev-wheel { height: min(calc(var(--u) * 104), 560px); }
-.ev-wheelWrap:not([data-size="tv"]) .ev-wheelCard { --cw: min(calc(var(--u) * 33), 200px); top: 14%; }
-.ev-wheelHold[data-quiet] .ev-wheelWrap:not([data-size="tv"]) .ev-wheelCard { top: 20%; }
+.ev-wheelWrap:not([data-size="tv"]) .ev-wheelCard { --cw: min(calc(var(--u) * 33), 200px); --top: 14%; }
+.ev-wheelHold[data-quiet] .ev-wheelWrap:not([data-size="tv"]) .ev-wheelCard { --top: 20%; }
 
 /* The comment box stays short until a guest starts writing. */
 .ev-phraseMore {

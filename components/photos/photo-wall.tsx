@@ -9,7 +9,7 @@
 // Lives inside the event's own design (EventView's colours and fonts, the
 // .ev-… styles). The large view opens over the whole screen.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { paletteFor, skyFor } from "@/lib/catalog";
 import { preparePhoto } from "@/lib/photo-prep";
@@ -18,7 +18,7 @@ import { CheerBar, CheerFloats, CheerList, LiveOverlay, Notices } from "@/compon
 import { useLive } from "@/lib/live";
 import { PhotoWheel } from "./photo-wheel";
 import {
-  PHOTO_MESSAGES, RETRY_REASONS, bookingHref, deviceId, loadWall, lovePhoto, photoUrl, publicRpc, wallPath,
+  PHOTO_MESSAGES, RETRY_REASONS, bookingHref, deviceId, loadWall, lovePhoto, photoUrl, publicRpc, shapeOf, wallPath,
   type PublicWall, type WallPhoto,
 } from "@/lib/photos";
 
@@ -292,7 +292,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
       {visible.length > 0 ? (
         <div className={s("photoGrid")}>
           {(compact ? visible.slice(0, 9) : visible).map((p, i) => (
-            <div key={p.id} className={s("photoCell")}>
+            <div key={p.id} className={s("photoCell")} style={{ "--ar": shapeOf(p, 0.62, 2).toFixed(3) } as CSSProperties}>
               <button type="button" className={s("photoTile")} onClick={() => setOpen({ from: "grid", i })}
                 aria-label={`Open photo ${i + 1}${p.by ? ` by ${p.by}` : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- R2 photos, already sized on the guest's phone */}
@@ -306,6 +306,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
               </button>
             </div>
           ))}
+          <span className={s("photoFill")} aria-hidden="true" />
         </div>
       ) : (
         r.open && <p className={s("muted")}>{sensitive ? "Photos and memories shared by guests will appear here." : "Be the first to add a photo!"}</p>

@@ -14,6 +14,7 @@
 
 import http from "node:http";
 import { randomBytes, randomUUID } from "node:crypto";
+import { SHAPES } from "./sample-shapes.mjs";
 
 const HOST = "22222222-2222-2222-2222-222222222222";
 export const WALL_EVENT = "e1000000-0000-4000-8000-0000000000aa";
@@ -39,15 +40,15 @@ const pages = {
 };
 
 // ── Photos page and TV ──
-const wallPhotos = Array.from({ length: 8 }, (_, i) => ({
-  id: `a0000000-0000-4000-8000-${String(i).padStart(12, "0")}`, w: i % 3 === 2 ? 800 : 600, h: i % 3 === 2 ? 600 : 800,
-  by: ["Sita", "Hari", null, "Gita", "Asha", "Maya", "Bikash", "Kamala"][i], at: new Date(Date.now() - i * 600000).toISOString(),
-  loves: [12, 3, 0, 7, 1, 0, 5, 2][i], mine: false, fav: i === 3, pg: null,
+const wallPhotos = SHAPES.map(([w, h], i) => ({
+  id: `a0000000-0000-4000-8000-${String(i).padStart(12, "0")}`, w, h,
+  by: ["Sita", "Hari", null, "Gita", "Asha", "Maya", "Bikash", "Kamala"][i % 8], at: new Date(Date.now() - i * 600000).toISOString(),
+  loves: [12, 3, 0, 7, 1, 0, 5, 2][i % 8], mine: false, fav: i === 3, pg: null,
 }));
 const wall = () => ({
   stage: "live", event: { id: WALL_EVENT, type: "wedding", slug: "meenu-jose", short_code: "x9k2b", title: "Meenu & Jose", headline: "Meenu & Jose are getting married",
     scale: "celebration", palette: "sindoor", primary_color: "#8B1A1A", text_style: "calligraphy", private: false, sensitive: false },
-  rules: { on: true, approve_first: false, early: true, open: true, sky: "night" }, limit: 500, per_guest: 50, shown: 8,
+  rules: { on: true, approve_first: false, early: true, open: true, sky: "night" }, limit: 500, per_guest: 50, shown: wallPhotos.length,
   photos: wallPhotos, featured: [wallPhotos[3], wallPhotos[0]], photographers: [], mine: { added: 0, waiting: 0 },
 });
 const names = ["Asha", "Hari", "Gita", "Bikash", "Maya", "Ram", "Kamala", "Suman"];
