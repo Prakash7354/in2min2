@@ -17,6 +17,7 @@ import { queueDelete, queueList, queuePut, sendPhoto, type Queued } from "@/lib/
 import { CheerBar, CheerFloats, CheerList, LiveOverlay, Notices } from "@/components/live/cheers";
 import { useLive } from "@/lib/live";
 import { PhotoWheel } from "./photo-wheel";
+import { CommentsButton, CommentsSheet, makeSkinHost } from "./comments-sheet";
 import {
   PHOTO_MESSAGES, RETRY_REASONS, bookingHref, deviceId, loadWall, lovePhoto, photoUrl, publicRpc, shapeOf, wallPath,
   type PublicWall, type WallPhoto,
@@ -64,6 +65,11 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
   const [sending, setSending] = useState<Sending | null>(null);
   const [open, setOpen] = useState<{ from: "grid" | "wheel"; i: number } | null>(null);
   const [more, setMore] = useState(false);
+  // The comments sheet (comments-sheet.tsx) and, while photos are sending, small previews in their true shape.
+  const wallRef = useRef<HTMLDivElement>(null);
+  const hostRef = useRef<HTMLElement | null>(null);
+  const [sheet, setSheet] = useState<HTMLElement | null>(null);
+  const [previews, setPreviews] = useState<{ url: string; a: number }[]>([]);
   const device = useRef<string>("");
   const running = useRef(false);
   const retryTimer = useRef<number | null>(null);
@@ -90,6 +96,15 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
       return [...fresh, ...old.filter((p) => !ids.has(p.id) && fresh.length > 0 && p.at < fresh[fresh.length - 1].at)];
     });
   }, [type, slug, token]);
+
+  const openComments = useCallback(() => {
+    if (hostRef.current) return;
+    hostRef.current = makeSkinHost(wallRef.current);
+    setSheet(hostRef.current);
+  }, []);
+  const closeComments = useCallback(() => { hostRef.current?.remove(); hostRef.current = null; setSheet(null); }, []);
+  useEffect(() => () => { hostRef.current?.remove(); }, []);
+  const clearPreviews = useCallback(() => setPreviews((old) => { old.forEach((x) => URL.revokeObjectURL(x.url)); return []; }), []);
 
   // Sends whatever is waiting on this phone, one photo at a time.
   const pump = useCallback(async () => {
@@ -126,6 +141,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
       running.current = false;
     }
     const left = (await queueList(wallId)).length;
+    clearPreviews();
     const done = shown + waiting;
     const thanks = done === 0 ? null
       : waiting > 0 && shown === 0 ? `${done === 1 ? "Your photo was" : `${done} photos were`} sent. ${done === 1 ? "It" : "They"}'ll appear once the host has checked ${done === 1 ? "it" : "them"}.`
@@ -143,7 +159,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
       setSending(done ? { total: 0, done: 0, waitingForSignal: 0, tone: "info", message: thanks } : null);
     }
     if (done) void refresh();
-  }, [wallId, refresh]);
+  }, [wallId, refresh, clearPreviews]);
 
   // First look: this phone's id and name, the wall, and anything left to send.
   useEffect(() => {
@@ -177,6 +193,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
           device: device.current, name: name.trim(), ...p, added: Date.now(), tries: 0,
         };
         await queuePut(item);
+        setPreviews((old) => [...old, { url: URL.createObjectURL(p.thumb), a: shapeOf(p) }]);
       } catch {
         unreadable++;
       }
@@ -229,9 +246,10 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
   const mine = wall.mine;
   const shareLeft = wall.per_guest != null && mine ? Math.max(0, wall.per_guest - mine.added) : null;
   const busy = sending !== null && sending.message === null;
+  const words = lv.cheers.filter((c) => c.body).length;
 
   return (
-    <div className={s("photoWall")}>
+    <div ref={wallRef} className={s("photoWall")}>
       {notices && <Notices list={lv.announcements} />}
       <CheerFloats floats={lv.floats} fixed />
       {wheelPhotos.length >= 3 && (
@@ -242,8 +260,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
           <LiveOverlay cheers={lv.cheers} />
         </div>
       )}
-      <CheerBar type={type} slug={slug} token={token} device={() => device.current} name={name} sensitive={sensitive}
-        rules={lv.rules} count={lv.cheers.filter((c) => c.body).length} title={ev.headline || ev.title} onSent={lv.mine} live={wall.stage === "live"} />
+      {(lv.rules?.on || words > 0) && <CommentsButton count={words} sensitive={sensitive} onClick={openComments} />}
       {(wall.photographers ?? []).map((g) => {
         const href = bookingHref(g.link);
         return (
@@ -275,6 +292,14 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
               <i style={{ width: `${Math.round(((sending.done + 0.4) / sending.total) * 100)}%` }} />
             </div>
           )}
+          {busy && previews.length > 0 && (
+            <div className={s("sendPreviews")} aria-hidden="true">
+              {previews.map((x) => (
+                // eslint-disable-next-line @next/next/no-img-element -- a thumbnail made on this phone
+                <img key={x.url} src={x.url} alt="" style={{ aspectRatio: x.a }} />
+              ))}
+            </div>
+          )}
           {sending?.message && <p className={sending.tone === "error" ? s("replyError") : s("photoNote")} role="status">{sending.message}</p>}
           <p className={s("muted")}>
             No app needed. Choose photos from your phone, or take one now.
@@ -286,8 +311,6 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
       ) : (
         <p className={s("muted")}>From midnight on the day, guests can add their photos here.</p>
       )}
-
-      <CheerList cheers={lv.cheers} sensitive={sensitive} max={compact ? 3 : 6} />
 
       {visible.length > 0 ? (
         <div className={s("photoGrid")}>
@@ -311,9 +334,9 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
       ) : (
         r.open && <p className={s("muted")}>{sensitive ? "Photos and memories shared by guests will appear here." : "Be the first to add a photo!"}</p>
       )}
-      {compact && (visible.length > 9 || lv.cheers.filter((c) => c.body).length > 3) && (
+      {compact && visible.length > 9 && (
         <a className={`${s("btn")} ${s("btnGhost")}`} href={wallPath(type, slug, token)} style={{ justifySelf: "center", textDecoration: "none" }}>
-          See all {Math.max(wall.shown ?? 0, visible.length)} photos and comments
+          See all {Math.max(wall.shown ?? 0, visible.length)} photos
         </a>
       )}
       {!compact && visible.length > 0 && wall.shown !== undefined && photos.length < wall.shown && (
@@ -323,7 +346,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
       )}
 
       {open !== null && viewList[open.i] && (
-        <Viewer photos={viewList} index={open.i} eventId={ev.id} onIndex={(i) => setOpen({ from: open.from, i })} onClose={() => setOpen(null)}
+        <Viewer photos={viewList} index={open.i} eventId={ev.id} comments={lv.rules?.on || words > 0 ? { count: words, sensitive, open: openComments } : null} onIndex={(i) => setOpen({ from: open.from, i })} onClose={() => setOpen(null)}
           onLove={(id) => void love(id)}
           onRemoved={(id) => {
             setPhotos((x) => x.filter((p) => p.id !== id));
@@ -333,14 +356,21 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
           }}
           ask={(id, note) => publicRpc<{ ok: boolean; reason?: string }>("ask_photo_removal", { p_type: type, p_slug: slug, p_token: token, p_photo: id, p_note: note || null })} />
       )}
+      {sheet && (
+        <CommentsSheet host={sheet} count={words} sensitive={sensitive} onClose={closeComments}>
+          <CheerBar type={type} slug={slug} token={token} device={() => device.current} name={name} sensitive={sensitive}
+            rules={lv.rules} count={words} title={ev.headline || ev.title} onSent={lv.mine} live={wall.stage === "live"} />
+          <CheerList cheers={lv.cheers} sensitive={sensitive} max={500} />
+        </CommentsSheet>
+      )}
     </div>
   );
 }
 
 // ─────────────── the large view ───────────────
 
-function Viewer({ photos, index, eventId, onIndex, onClose, onRemoved, onLove, ask }: {
-  photos: WallPhoto[]; index: number; eventId: string; onIndex: (i: number) => void; onClose: () => void; onLove: (id: string) => void;
+function Viewer({ photos, index, eventId, comments, onIndex, onClose, onRemoved, onLove, ask }: {
+  photos: WallPhoto[]; index: number; eventId: string; comments: { count: number; sensitive: boolean; open: () => void } | null; onIndex: (i: number) => void; onClose: () => void; onLove: (id: string) => void;
   onRemoved: (id: string) => void; ask: (id: string, note: string) => Promise<{ ok: boolean; reason?: string } | null>;
 }) {
   const p = photos[index];
@@ -395,6 +425,11 @@ function Viewer({ photos, index, eventId, onIndex, onClose, onRemoved, onLove, a
         {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
         <img src={url} alt={p.by ? `Photo by ${p.by}` : "A guest's photo"} className="max-h-full max-w-full object-contain" onClick={tapPhoto} />
         {heart > 0 && <span key={heart} className="ev-bigHeart" aria-hidden="true">♥</span>}
+        <button type="button" onClick={() => onLove(p.id)} aria-pressed={!!p.mine}
+          aria-label={`${p.mine ? "Take back your love for" : "Love"} this photo${p.loves ? `, ${p.loves} loves` : ""}`}
+          className={`absolute bottom-3 right-3 inline-flex h-12 items-center gap-1.5 rounded-full px-4 text-base font-extrabold shadow-lg ${p.mine ? "bg-[#e0245e] text-white" : "bg-black/55 text-white ring-1 ring-white/40 backdrop-blur"}`}>
+          <span aria-hidden="true" className="text-2xl leading-none">{p.mine ? "♥" : "♡"}</span>{p.loves ? p.loves : ""}
+        </button>
         {photos.length > 1 && (
           <>
             <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-black/45 hover:bg-black/70">
@@ -409,11 +444,6 @@ function Viewer({ photos, index, eventId, onIndex, onClose, onRemoved, onLove, a
       <div className="grid gap-2 px-4 pb-4 pt-2 text-[15px]" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="m-0 text-white/80">{p.fav ? "★ Host’s pick · " : ""}{p.pg ? `Photo: ${p.pg}` : p.by ? `Added by ${p.by}` : "Added by a guest"} · {ago(p.at)}</p>
-          <button type="button" onClick={() => onLove(p.id)} aria-pressed={!!p.mine}
-            aria-label={`${p.mine ? "Take back your love for" : "Love"} this photo${p.loves ? `, ${p.loves} loves` : ""}`}
-            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 font-extrabold ${p.mine ? "bg-[#e0245e] text-white" : "bg-white/10 text-white ring-1 ring-white/50"}`}>
-            <span aria-hidden="true" className="text-xl leading-none">{p.mine ? "♥" : "♡"}</span>{p.mine ? "Loved" : "Love"}{p.loves ? ` · ${p.loves}` : ""}
-          </button>
         </div>
         {!p.mine && <p className="m-0 text-[13px] text-white/60">Tip: double-tap the photo to love it.</p>}
         {asking ? (
@@ -429,6 +459,13 @@ function Viewer({ photos, index, eventId, onIndex, onClose, onRemoved, onLove, a
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {comments && (
+              <button type="button" onClick={comments.open} aria-haspopup="dialog"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#ffd27a] px-5 font-extrabold text-[#2b2238]">
+                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>
+                {comments.count ? `${comments.sensitive ? "Messages" : "Comments"} · ${comments.count}` : comments.sensitive ? "Share a message" : "Add a comment"}
+              </button>
+            )}
             <a href={url} download={`photo-${p.id.slice(0, 8)}.jpg`} className="font-semibold underline underline-offset-4">Save this photo</a>
             <button type="button" onClick={() => setAsking(true)} className="font-semibold text-white/80 underline underline-offset-4">Please remove this photo</button>
           </div>
