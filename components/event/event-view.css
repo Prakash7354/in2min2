@@ -1522,6 +1522,7 @@ button.ev-btn { cursor: pointer; }
   backface-visibility: hidden;
   will-change: transform, opacity;
   opacity: 0;
+  container-type: inline-size;
 }
 .ev-wheelCard::after {
   content: "";
@@ -1549,32 +1550,41 @@ button.ev-btn { cursor: pointer; }
 }
 .ev-wheelBadge {
   position: absolute;
-  top: 5%;
-  left: 5%;
+  top: 4%;
+  left: 4%;
   z-index: 1;
-  padding: 0.15em 0.6em;
+  max-width: 92%;
+  padding: 0.1em 0.5em;
   border-radius: 999px;
-  background: var(--ev-accent);
-  color: var(--ev-on-accent);
-  font-size: 0.72em;
+  background: rgba(10, 8, 30, 0.34);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  color: #fff;
+  /* never wider than its card, and a little smaller on a small card */
+  font-size: min(0.6em, 9cqw);
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.ev-wheelBadge[data-kind="star"] { background: #fff; color: #1c1a3a; }
+.ev-wheelBadge[data-kind="new"] { background: color-mix(in srgb, var(--ev-accent) 88%, transparent); color: var(--ev-on-accent); text-shadow: none; }
 .ev-wheelBadge { white-space: nowrap; font-family: var(--f-inter), system-ui, sans-serif; }
 .ev-wheelLoves {
   position: absolute;
-  right: 5%;
-  bottom: 4%;
+  right: 4%;
+  bottom: 3%;
   z-index: 1;
-  padding: 0.1em 0.55em;
-  border-radius: 999px;
-  background: rgba(10, 8, 30, 0.7);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
   color: #fff;
-  font-size: 0.78em;
+  font-size: min(0.64em, 10cqw);
   font-weight: 800;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
 }
+.ev-heartMark { font-size: 1.2em; line-height: 1; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55)); }
 .ev-wheelCaption {
   display: flex;
   align-items: center;
@@ -1597,9 +1607,9 @@ button.ev-btn { cursor: pointer; }
   font-weight: 800;
   cursor: pointer;
 }
-.ev-loveBtn span { font-size: 1.25em; line-height: 1; color: #e0245e; }
-.ev-loveBtn[data-on] span { color: #fff; }
-.ev-loveBtn[data-on] { background: #e0245e; border-color: #e0245e; }
+.ev-loveBtn span { font-size: 1.25em; line-height: 1; color: #ff6b95; }
+.ev-sky[data-sky="day"] .ev-loveBtn span, .ev-sky[data-sky="morning"] .ev-loveBtn span { color: #e0245e; }
+.ev-loveBtn[data-on] { background: rgba(255, 77, 125, 0.2); border-color: #ff4d7d; }
 .ev-loveBtn[data-on] span { animation: ev-heartPop 0.45s ease-out; }
 @keyframes ev-heartPop {
   0% { transform: scale(0.6); }
@@ -1814,7 +1824,7 @@ button.ev-btn { cursor: pointer; }
 .ev-sky[data-sky="day"] .ev-loveBtn,
 .ev-sky[data-sky="morning"] .ev-loveBtn { color: #1c1a3a; border-color: rgba(28, 26, 58, 0.35); background: rgba(255, 255, 255, 0.6); }
 .ev-sky[data-sky="day"] .ev-loveBtn[data-on],
-.ev-sky[data-sky="morning"] .ev-loveBtn[data-on] { color: #fff; background: #e0245e; border-color: #e0245e; }
+.ev-sky[data-sky="morning"] .ev-loveBtn[data-on] { color: #1c1a3a; background: rgba(224, 36, 94, 0.18); border-color: #e0245e; }
 
 /* Evening: a soft sunset, rose to purple, with only a low warm glow (the old
    bright glow washed out the photos and the words under the wheel). */
@@ -2021,7 +2031,7 @@ button.ev-btn { cursor: pointer; }
 }
 .ev-tv[data-cheers="right"] .ev-tvNotice { right: calc(var(--side) + 3vw); max-width: 46vw; }
 .ev-tvNotice[data-kind="urgent"] { background: #c62828; color: #fff; }
-.ev-tvNotice > span { flex: none; width: 1.3em; height: 1.3em; }
+.ev-tvNotice > span[aria-hidden] { flex: none; width: 1.3em; height: 1.3em; }
 .ev-tvSide { position: absolute; top: 3vh; right: 2vw; bottom: 3vh; z-index: 4; width: var(--side); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 2vh; }
 .ev-tvCheers {
   min-height: 0; display: flex; flex-direction: column; gap: 1.4vh; overflow: hidden;
@@ -2036,14 +2046,14 @@ button.ev-btn { cursor: pointer; }
 }
 .ev-tvCheers .ev-cheerText strong, .ev-tvBandItem strong { color: #ffd56b; }
 .ev-tvHint { margin: auto 0 0; opacity: 0.75; }
-.ev-tvQr { display: grid; justify-items: center; gap: 0.6vh; padding: 1vw; border-radius: 1.4vw; text-align: center; box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.6); }
+.ev-tvQr { display: grid; justify-items: center; gap: 0.5vh; padding: 0.8vw; border-radius: 1.4vw; text-align: center; box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.6); }
 .ev-tvQrCode { width: 100%; padding: 0.4vw; border-radius: 0.8vw; background: #fff; }
-.ev-tvQrTitle { margin: 0; font-size: clamp(14px, 1.4vw, 26px); font-weight: 800; line-height: 1.15; }
+.ev-tvQrTitle { margin: 0; font-size: clamp(13px, 1.25vw, 24px); font-weight: 800; line-height: 1.15; }
 .ev-tvQrLine { margin: 0; font-size: clamp(11px, 0.9vw, 17px); line-height: 1.3; opacity: 0.85; }
 .ev-tvSide .ev-tvQr { grid-template-columns: minmax(0, 38%) 1fr; align-items: center; justify-items: start; column-gap: 1vw; text-align: left; }
 .ev-tvSide .ev-tvQrCode { grid-row: span 2; }
 /* Bottom left, so the Morning sky's sunrise (bottom right) stays in view. */
-.ev-tvCorner { position: absolute; left: 2.5vw; bottom: 3vh; z-index: 4; width: clamp(150px, 14vw, 250px); }
+.ev-tvCorner { position: absolute; left: 2.5vw; bottom: 3vh; z-index: 4; width: clamp(130px, 11.5vw, 215px); }
 .ev-tv[data-cheers="bottom"] .ev-tvCorner { bottom: calc(var(--band) + 2vh); }
 .ev-tvBand {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: var(--band);
@@ -2203,12 +2213,12 @@ button.ev-btn { cursor: pointer; }
   .ev-tv { --band: clamp(56px, 8vh, 96px); }
   .ev-tv > .ev-wheelWrap { padding-top: calc(4vh + clamp(22px, 6vw, 44px) * 2.4); }
   .ev-tv .ev-tvTitle { max-width: 92vw; font-size: clamp(22px, 6vw, 44px); }
-  .ev-tv .ev-tvNotice { max-width: 92vw; top: calc(4vh + clamp(22px, 6vw, 44px) * 2.4); font-size: clamp(14px, 3.6vw, 24px); }
-  .ev-tvCorner { width: clamp(110px, 28vw, 190px); left: auto; right: 3vw; }
+  .ev-tv .ev-tvNotice { max-width: 92vw; top: calc(4vh + clamp(22px, 6vw, 44px) * 2.4); font-size: clamp(11px, 2.9vw, 20px); padding: 0.4em 1em; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.6); }
+  .ev-tvCorner { width: clamp(96px, 23vw, 170px); left: auto; right: 3vw; }
   .ev-tvCorner .ev-tvQrTitle { font-size: clamp(12px, 3.2vw, 18px); }
   .ev-tvCorner .ev-tvQrLine { display: none; }
   .ev-tvBand { font-size: clamp(14px, 3.8vw, 22px); }
-  .ev-slideQr { width: clamp(110px, 28vw, 190px) !important; }
+  .ev-slideQr { width: clamp(96px, 23vw, 170px) !important; }
 }
 
 /* Loving photos, made easy to find (owner, 20 Nov 2026: "where do I press to
@@ -2217,19 +2227,19 @@ button.ev-btn { cursor: pointer; }
 .ev-photoCell { position: relative; }
 .ev-photoTile { width: 100%; display: block; }
 .ev-tileFav {
-  position: absolute; left: 6px; top: 6px; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%;
-  background: #fff; color: #1c1a3a; font-size: 0.8em; font-weight: 800; pointer-events: none;
+  position: absolute; left: 5px; top: 5px; display: grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%;
+  background: rgba(10, 8, 30, 0.34); color: #ffd56b; font-size: 0.72em; font-weight: 800; pointer-events: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 .ev-tileHeart {
-  position: absolute; right: 5px; bottom: 5px; display: inline-flex; align-items: center; gap: 0.25em;
-  min-width: 36px; height: 32px; padding: 0 0.6em; border: 0; border-radius: 999px; justify-content: center;
-  background: rgba(10, 8, 30, 0.62); color: #fff; font: inherit; font-size: 0.8em; font-weight: 800; cursor: pointer;
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  position: absolute; right: 4px; bottom: 4px; display: inline-flex; align-items: center; gap: 0.2em;
+  min-width: 30px; height: 28px; padding: 0 0.5em; border: 0; border-radius: 999px; justify-content: center;
+  background: rgba(10, 8, 30, 0.22); color: #fff; font: inherit; font-size: 0.74em; font-weight: 800; cursor: pointer;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
-.ev-tileHeart::after { content: ""; position: absolute; inset: -6px; }
-.ev-tileHeart span { font-size: 1.25em; line-height: 1; color: #ff5c8a; }
-.ev-tileHeart[data-on] { background: #e0245e; }
-.ev-tileHeart[data-on] span { color: #fff; animation: ev-heartPop 0.45s ease-out; }
+.ev-tileHeart::after { content: ""; position: absolute; inset: -8px; }
+.ev-tileHeart span { font-size: 1.25em; line-height: 1; color: #ff6b95; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55)); }
+.ev-tileHeart[data-on] span { animation: ev-heartPop 0.45s ease-out; }
 .ev-loveBtn { min-height: 46px; padding: 0 1.15em; font-size: 1.02em; }
 .ev-bigHeart {
   position: absolute; left: 50%; top: 50%; z-index: 2; pointer-events: none;
@@ -2402,7 +2412,7 @@ button.ev-btn { cursor: pointer; }
 @media (min-width: 2400px) and (orientation: landscape) {
   .ev-tv .ev-tvTitle { font-size: 2.6vw; }
   .ev-tvNotice { font-size: 1.5vw; }
-  .ev-tvCorner { width: 11vw; }
+  .ev-tvCorner { width: 9.5vw; }
   .ev-tvQrTitle { font-size: 1.2vw; }
   .ev-tvQrLine { font-size: 0.8vw; }
   .ev-tvFull { font-size: 1.2vw; }

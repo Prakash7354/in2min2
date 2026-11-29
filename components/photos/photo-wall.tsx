@@ -326,7 +326,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
               </button>
               <button type="button" className={s("tileHeart")} data-on={p.mine ? "" : undefined} aria-pressed={!!p.mine} onClick={() => void love(p.id)}
                 aria-label={`${p.mine ? "Take back your love for" : "Love"} photo ${i + 1}${p.loves ? `, ${p.loves} loves` : ""}`}>
-                <span aria-hidden="true">{p.mine ? "♥" : "♡"}</span>{p.loves ? p.loves : ""}
+                <span aria-hidden="true">{p.mine ? "❤️" : "♡"}</span>{p.loves ? p.loves : ""}
               </button>
             </div>
           ))}
@@ -424,11 +424,11 @@ function Viewer({ photos, index, eventId, comments, onIndex, onClose, onRemoved,
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
         {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
         <img src={url} alt={p.by ? `Photo by ${p.by}` : "A guest's photo"} className="max-h-full max-w-full object-contain" onClick={tapPhoto} />
-        {heart > 0 && <span key={heart} className="ev-bigHeart" aria-hidden="true">♥</span>}
+        {heart > 0 && <span key={heart} className="ev-bigHeart" aria-hidden="true">❤️</span>}
         <button type="button" onClick={() => onLove(p.id)} aria-pressed={!!p.mine}
           aria-label={`${p.mine ? "Take back your love for" : "Love"} this photo${p.loves ? `, ${p.loves} loves` : ""}`}
-          className={`absolute bottom-3 right-3 inline-flex h-12 items-center gap-1.5 rounded-full px-4 text-base font-extrabold shadow-lg ${p.mine ? "bg-[#e0245e] text-white" : "bg-black/55 text-white ring-1 ring-white/40 backdrop-blur"}`}>
-          <span aria-hidden="true" className="text-2xl leading-none">{p.mine ? "♥" : "♡"}</span>{p.loves ? p.loves : ""}
+          className={`absolute bottom-3 right-3 inline-flex h-10 items-center gap-1 rounded-full px-3 text-[15px] font-extrabold bg-black/25 text-white ring-1 ${p.mine ? "ring-[#ff4d7d]/70" : "ring-white/30"} backdrop-blur-sm`}>
+          <span aria-hidden="true" className={`text-xl leading-none ${p.mine ? "" : "text-[#ff6b95]"}`}>{p.mine ? "❤️" : "♡"}</span>{p.loves ? p.loves : ""}
         </button>
         {photos.length > 1 && (
           <>

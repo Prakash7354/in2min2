@@ -167,7 +167,7 @@ export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText
       </div>
 
       {/* How to join, bottom right */}
-      <div className="ev-slideQr absolute bottom-[3vh] right-[2.5vw] grid w-[clamp(150px,16vw,280px)] justify-items-center gap-2 rounded-[1.4vw] p-[1vw] text-center shadow-2xl"
+      <div className="ev-slideQr absolute bottom-[3vh] right-[2.5vw] grid w-[clamp(130px,13vw,230px)] justify-items-center gap-2 rounded-[1.4vw] p-[0.8vw] text-center shadow-2xl"
         style={{ background: main, color: onMain }}>
         <div className="w-full rounded-[0.8vw] bg-white p-[0.4vw]"><QrCode text={joinUrl} className="block w-full" label="Scan to add your photos" /></div>
         <p className="m-0 text-[clamp(14px,1.5vw,26px)] font-extrabold leading-tight">Add your photos</p>

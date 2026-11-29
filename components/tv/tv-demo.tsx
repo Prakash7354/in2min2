@@ -82,7 +82,7 @@ export function TvDemo({ origin }: { origin: string }) {
         <PhotoWheel size="tv" eventId="demo" photos={photos} stars={[START[3].id]} arrivals={arrivals} motion celebrate sky="night" srcOf={demoSrc} />
         <p className="ev-tvTitle" style={{ fontFamily: display }}>in2min2 · Try it</p>
         {!sent.length && (
-          <div className="ev-tvNotice" role="status">Open <b>{host}/e/{DEMO_CODE}</b> on your phone and tap a picture</div>
+          <div className="ev-tvNotice" role="status"><span>Open <b>{host}/e/{DEMO_CODE}</b> on your phone and tap a picture</span></div>
         )}
         <div className="ev-tvCorner">
           <div className="ev-tvQr" style={{ background: "var(--ev-main)", color: "var(--ev-on-main)" }}>

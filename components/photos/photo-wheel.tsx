@@ -18,7 +18,8 @@
 // - Swipe to spin it; tap a photo to see it large.
 // - Phones set to reduce motion, and hosts who switch movement off, get a
 //   still wheel that can still be swiped.
-// - size "tv": the same wheel filling a TV (the TV wheel, /tv?style=wheel).
+// - size "tv": the same wheel filling a TV (the TV wheel, /tv?style=wheel); the
+//   cards grow with the screen and the ring spreads across its width.
 // Moves by writing styles straight to the cards each frame (no React
 // re-render), so it stays smooth on older phones.
 
@@ -92,8 +93,12 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
     const H = el?.clientHeight ?? 600;
     const z = sized.current;
     if (el && (z.w !== W || z.h !== H)) {
-      const cw = Math.max(80, Math.min(W * (W < H ? 0.34 : 0.2), H * 0.34));
-      z.w = W; z.h = H; z.R = cw * 2.05;
+      // Wide screen: as tall as the height allows, with the ring spread across the
+      // width. Upright screen: as wide as the width allows, neighbours peeking in
+      // at the edges (owner, 29 Nov 2026: the cards sat small in the middle).
+      const upright = W < H;
+      const cw = Math.max(80, upright ? Math.min(W * 0.37, H * 0.3) : Math.min(W * 0.25, H * 0.44));
+      z.w = W; z.h = H; z.R = cw * (upright ? 1.9 : 2);
       el.style.setProperty("--tvcw", `${cw.toFixed(0)}px`);
       el.style.perspective = `${(z.R * 5.6).toFixed(0)}px`;
     }
@@ -211,7 +216,7 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
                 <img src={src} alt="" className={s("wheelImg")} draggable={false} loading="lazy" decoding="async" />
               )}
               {badge && <span className={s("wheelBadge")} data-kind={badge === "New" ? "new" : "star"}>{badge}</span>}
-              {!!p?.loves && <span className={s("wheelLoves")}>♥ {p.loves}</span>}
+              {!!p?.loves && <span className={s("wheelLoves")}><span className={s("heartMark")} aria-hidden="true">❤️</span>{p.loves}</span>}
               <span ref={(el) => { shades.current[i] = el; }} className={s("wheelShade")} />
             </div>
           );
@@ -224,10 +229,10 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
           <button type="button" className={s("loveBtn")} data-on={frontPhoto.mine ? "" : undefined} aria-pressed={!!frontPhoto.mine}
             aria-label={`${frontPhoto.mine ? "Take back your love for" : "Love"} this photo${frontPhoto.loves ? `, ${frontPhoto.loves} loves` : ""}`}
             onClick={() => onLove(frontPhoto.id)}>
-            <span aria-hidden="true">{frontPhoto.mine ? "♥" : "♡"}</span> {frontPhoto.mine ? "Loved" : "Love"}{frontPhoto.loves ? ` · ${frontPhoto.loves}` : ""}
+            <span aria-hidden="true">{frontPhoto.mine ? "❤️" : "♡"}</span> {frontPhoto.mine ? "Loved" : "Love"}{frontPhoto.loves ? ` · ${frontPhoto.loves}` : ""}
           </button>
         )}
-        {frontPhoto && !onLove && !!frontPhoto.loves && <span>♥ {frontPhoto.loves}</span>}
+        {frontPhoto && !onLove && !!frontPhoto.loves && <span>❤️ {frontPhoto.loves}</span>}
       </div>
     </div>
   );
