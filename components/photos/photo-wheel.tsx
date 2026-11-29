@@ -30,6 +30,8 @@ import { fromLine, photoUrl, shapeOf, type WallPhoto } from "@/lib/photos";
 const SLOTS = 10;
 const STEP = (Math.PI * 2) / SLOTS;
 const SECONDS_PER_PHOTO = 3.6;
+const SLIDE = 0.2;                          // the fastest a card slides to a new place, in radians a second
+const MIN_GAP = 0.2;                        // the least gap between two cards, as a share of an average card's width
 const s = (k: string) => `ev-${k}`;
 
 type Props = {
@@ -105,13 +107,58 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
     return z.R || Math.min(W * 0.32, 900);
   }, [tv]);
 
+  // Where each card sits round the ring. Cards are different widths (a wide
+  // landscape photo, a narrow portrait one), so equal angles left big gaps next
+  // to narrow cards and overlaps next to wide ones. Instead each card takes the
+  // room it needs and the same small gap goes between every pair (owner,
+  // 29 Nov 2026). The widths are measured when a photo changes or the screen
+  // resizes; the cards then glide to their new places, so a swap at the back
+  // never makes the ones in front jump. The ring grows a little if the cards
+  // wouldn't otherwise fit without touching.
+  const geo = useRef({ R: 0, Rt: 0, off: Array.from({ length: SLOTS }, (_, i) => i * STEP), to: Array.from({ length: SLOTS }, (_, i) => i * STEP), ready: false });
+  const arrange = useCallback(() => {
+    const base = ring();
+    const ws = cards.current.map((el) => el?.offsetWidth ?? 0);
+    if (ws.length < SLOTS || ws.some((w) => !w)) return;
+    const sum = ws.reduce((a, b) => a + b, 0);
+    const R = Math.max(base, (sum + SLOTS * (sum / SLOTS) * MIN_GAP) / (Math.PI * 2));
+    const gap = (Math.PI * 2 * R - sum) / SLOTS;
+    const g = geo.current;
+    // Work out from the card at the very back (nobody can see it), which keeps
+    // its place, so a changed width there moves the cards in front as little as
+    // possible: forward round to the antipode, and backward round to it.
+    const turn = st.current.angle;
+    let back = 0;
+    for (let i = 1; i < SLOTS; i++) if (Math.cos(turn + g.off[i]) < Math.cos(turn + g.off[back])) back = i;
+    const to = new Array<number>(SLOTS).fill(0);
+    to[back] = g.off[back];
+    const step = (a: number, b: number) => (ws[a] / 2 + gap + ws[b] / 2) / R;
+    for (let k = 1; k <= 4; k++) { const j = (back + k) % SLOTS, p = (back + k - 1) % SLOTS; to[j] = to[p] + step(p, j); }
+    for (let k = 1; k <= 5; k++) { const j = (back - k + SLOTS) % SLOTS, n = (back - k + 1 + SLOTS) % SLOTS; to[j] = to[n] - step(j, n); }
+    // an angle and the same angle a whole turn later are the same place: take the near one
+    for (let i = 0; i < SLOTS; i++) to[i] += Math.PI * 2 * Math.round((g.off[i] - to[i]) / (Math.PI * 2));
+    g.to = to;
+    g.Rt = R;
+    if (!g.ready) { g.off = to.slice(); g.R = R; g.ready = true; }
+  }, [ring]);
+  const radius = () => geo.current.R || ring();
+
+  useEffect(() => { arrange(); }, [slots, photos, arrange]);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => arrange());
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [arrange]);
+
   // New photos: straight into the hidden card that comes round next.
   useEffect(() => {
     if (!arrivals.ids.length) return;
     const g = st.current;
     let next = -1, best = Infinity;
     for (let i = 0; i < SLOTS; i++) {
-      const th = (((g.angle + i * STEP) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const th = (((g.angle + geo.current.off[i]) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
       if (th > 1.85 && th < Math.PI && th < best) { best = th; next = i; }
     }
     const [first, ...rest] = arrivals.ids;
@@ -142,12 +189,18 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
         if (Math.abs(g.vel) > 0.02) { g.angle += g.vel * dt; g.vel *= Math.pow(0.05, dt); }
         else if (!still && document.visibilityState === "visible") g.angle -= speed * dt;   // clockwise, seen from above
       }
-      const R = ring();
+      ring();
+      const gm = geo.current;
+      const glide = 1 - Math.pow(0.002, dt);                 // about a third of a second
+      const most = SLIDE * dt;                               // and never faster than this, so nothing ever jumps
+      if (gm.R) gm.R += Math.max(-most * 400, Math.min(most * 400, (gm.Rt - gm.R) * glide));   // the ring's size glides too
+      const R = gm.R || ring();
       let bestCos = -2, bestI = g.front;
       for (let i = 0; i < SLOTS; i++) {
         const el = cards.current[i];
         if (!el) continue;
-        const th = g.angle + i * STEP;
+        gm.off[i] += Math.max(-most, Math.min(most, (gm.to[i] - gm.off[i]) * glide));
+        const th = g.angle + gm.off[i];
         const c = Math.cos(th);
         const pop = Math.pow(Math.max(0, c), 12) * 0.16;   // swells as it reaches the middle
         const rise = (1 - c) * R * 0.14;                    // the ring is seen from a little above, like an orbit
@@ -176,7 +229,7 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
   const move = (e: PointerEvent) => {
     const g = st.current;
     if (!g.drag) return;
-    const R = ring();
+    const R = radius();
     const dx = e.clientX - g.drag.x;
     g.drag.moved = Math.max(g.drag.moved, Math.abs(dx));
     if (g.drag.moved > 6) stage.current?.setPointerCapture?.(e.pointerId);
