@@ -2394,3 +2394,16 @@ button.ev-btn { cursor: pointer; }
 @keyframes ev-sheetUp { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes ev-sheetFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ev-sheet, .ev-sheetBack { animation: none; } }
+
+/* Very large screens (a 4K TV or monitor showing the page at full size): the
+   title, notice, QR card and button had stopped growing at their set maximum,
+   so they looked small beside the photos. Let them keep growing (owner, 29 Nov
+   2026: the TV must work on big screens). */
+@media (min-width: 2400px) and (orientation: landscape) {
+  .ev-tv .ev-tvTitle { font-size: 2.6vw; }
+  .ev-tvNotice { font-size: 1.5vw; }
+  .ev-tvCorner { width: 11vw; }
+  .ev-tvQrTitle { font-size: 1.2vw; }
+  .ev-tvQrLine { font-size: 0.8vw; }
+  .ev-tvFull { font-size: 1.2vw; }
+}

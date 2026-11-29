@@ -1095,6 +1095,32 @@ ok("more than 30 an hour in total is refused", (await sendEnq("Someone", "new@b.
 await as(A);
 ok("the admin can delete an enquiry (a data request)", (await q(`delete from enquiries returning id`)).length === 30);
 
+console.log("TV demo (0019):");
+await as(null);
+const demoA = "abcdefghij0123456789", demoB = "zyxwvutsrq9876543210";
+const demoSend = async (scene, device) => (await q(`select tv_demo_send($1, $2) as r`, [scene, device]))[0].r;
+await expectError("the public can't read the demo table", `select * from tv_demo_picks`, /permission denied/);
+await expectError("the public can't write straight into the demo table", `insert into tv_demo_picks (scene, device) values ('party-s', '${demoA}')`, /permission denied/);
+ok("the demo TV starts empty", (await q(`select tv_demo_list() as r`))[0].r.length === 0);
+ok("the public can send a sample picture", (await demoSend("party-s", demoA)).ok === true);
+ok("only the twelve sample pictures can be sent", (await demoSend("../../etc/passwd", demoA)).reason === "bad_scene" && (await demoSend("<script>", demoA)).reason === "bad_scene");
+ok("a phone id that isn't a plain id is refused", (await demoSend("party-s", "x")).ok === false);
+const listed = (await q(`select tv_demo_list() as r`))[0].r;
+ok("the TV sees the picture, with no phone id in it", listed.length === 1 && listed[0].scene === "party-s" && !JSON.stringify(listed).includes(demoA));
+await demoSend("lhosar-s", demoA); await demoSend("w-cake-s", demoA);
+ok("a 4th picture in a minute from one phone is refused", (await demoSend("jeena-s", demoA)).reason === "slow_down");
+ok("another phone can still send", (await demoSend("jeena-s", demoB)).ok === true);
+await db.exec(`reset role; update tv_demo_picks set created_at = now() - interval '10 minutes'; insert into tv_demo_picks (scene, device, created_at) select 'party-s', '${demoA}', now() - interval '5 minutes' from generate_series(1, 17)`);
+await as(null);
+ok("more than 20 an hour from one phone is refused", (await demoSend("party-s", demoA)).reason === "your_share");
+await db.exec(`reset role; delete from tv_demo_picks; insert into tv_demo_picks (scene, device, created_at) select 'party-s', 'phone' || lpad(g::text, 16, '0'), now() - interval '5 minutes' from generate_series(1, 120) g`);
+await as(null);
+ok("more than 120 an hour in all is refused", (await demoSend("party-s", demoB)).reason === "busy");
+await db.exec(`reset role; update tv_demo_picks set created_at = now() - interval '3 hours'`);
+await as(null);
+ok("old pictures are cleared and don't show on the TV", (await demoSend("party-s", demoB)).ok === true && (await q(`select count(*)::int as n from (select tv_demo_list() r) t, jsonb_array_elements(t.r)`))[0].n === 1);
+await db.exec(`reset role; delete from tv_demo_picks`);
+
 // For practising a restore without real data: BACKUP_SAMPLE=/path/file.json npm run test:db
 if (process.env.BACKUP_SAMPLE) fs.writeFileSync(process.env.BACKUP_SAMPLE, JSON.stringify(snap));
 

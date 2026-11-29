@@ -9,7 +9,7 @@ import { ShareStrip } from "@/components/site/share-strip";
 import { AutoPlayPhone } from "@/components/site/autoplay-phone";
 import { TrustBand } from "@/components/site/trust";
 import { PAY_ORDER, PayCard, StripeLogo } from "@/components/pay-icons";
-import { WheelDemo } from "@/components/site/wheel-demo";
+import { TryTv } from "@/components/site/try-tv";
 import { WhySection } from "@/components/site/why";
 import { KIND_PAGES } from "@/lib/kind-pages";
 import { TapHand } from "@/components/tap-hand";
@@ -274,20 +274,20 @@ export default function Home() {
         </section>
 
         {/* ── On the day ── */}
-        <section className="s-section s-night">
-          <div className="s-wrap s-split s-split-rev">
-            <div>
-              <p className="s-kicker">On the day</p>
-              <h2 className="s-h2">Everyone joins in</h2>
-              <p className="s-lead">Guests add photos from their own phones. No app, no sign-up.</p>
-              <ul className="s-ticks">
-                <li><b>The photo wheel:</b> everyone’s photos turn on a wheel. Tap the heart to love one.</li>
-                <li><b>Comments and cheers</b> float up live, like on a video.</li>
-                <li><b>On the big screen:</b> put the wheel or a slideshow on the TV at the venue, with a QR code so more guests join in.</li>
-                <li><b>Updates:</b> “Food is served”, “Car park full”: guests see it straight away.</li>
-              </ul>
-            </div>
-            <WheelDemo vars={eventVars(wedding.palette, wedding.textStyle)} />
+        <section className="s-section s-night" id="try-tv">
+          <div className="s-wrap">
+            <p className="s-kicker">On the day</p>
+            <h2 className="s-h2">Everyone joins in</h2>
+            <p className="s-lead">Guests add photos from their own phones. No app, no sign-up.</p>
+            <ul className="s-ticks">
+              <li><b>The photo wheel:</b> everyone’s photos turn on a wheel. Tap the heart to love one.</li>
+              <li><b>Comments and cheers</b> float up live, like on a video.</li>
+              <li><b>On the big screen:</b> go to in2min2.com/tv on the venue’s TV or a laptop and type your code. No cables, no app, and a QR code so more guests join in.</li>
+              <li><b>Updates:</b> “Food is served”, “Car park full”: guests see it straight away.</li>
+            </ul>
+            <h3 className="s-h3">Try it on a TV, right now</h3>
+            <p className="s-lead">This is the real thing, with sample pictures. You can run it on any TV or laptop and your own phone.</p>
+            <TryTv vars={eventVars(wedding.palette, wedding.textStyle)} />
           </div>
         </section>
 

@@ -231,7 +231,8 @@
 .s-section { padding: 64px 0; }
 .s-tint { background: var(--s-mint); }
 .s-night { background: radial-gradient(70% 60% at 80% 20%, rgba(25, 169, 168, 0.22), transparent 70%), var(--s-navy); color: #dbe6f5; }
-.s-night .s-h2 { color: #fff; }
+.s-night .s-h2, .s-night .s-h3 { color: #fff; }
+.s-night .s-small { color: #b9c9e0; }
 .s-night .s-kicker { color: #7fe0de; }
 .s-night .s-lead { color: #c8d6ea; }
 .s-night .s-ticks b { color: #fff; }
@@ -596,3 +597,54 @@
 .s-hmore a { display: block; padding: 14px 16px; border-radius: 16px; background: var(--s-card); box-shadow: var(--s-shadow); color: var(--s-navy); font-weight: 700; text-decoration: none; }
 .s-hmore a:hover { color: var(--s-teal-deep); }
 .s-hupdated { margin: 8px 0 0; font-size: 14.5px; color: var(--s-muted); }
+
+/* Try it on a TV (owner, 29 Nov 2026): the wheel on a TV beside a phone, the
+   addresses to copy, and the four steps. components/site/try-tv.tsx */
+.s-try { display: grid; gap: 26px; }
+.s-trystage { position: relative; display: grid; align-items: end; justify-items: center; gap: 22px; }
+.s-tv { position: relative; width: 100%; max-width: 760px; }
+.s-try { margin-top: 28px; }
+.s-tvscreen {
+  position: relative; overflow: hidden; border-radius: 14px; padding: 0; background: #05060a;
+  box-shadow: 0 0 0 7px #0d0f14, 0 0 0 8.5px rgba(255, 255, 255, 0.14), 0 40px 70px -34px rgba(0, 0, 0, 0.95);
+}
+.s-tvscreen { aspect-ratio: 16 / 9; }
+.s-tvframe { position: absolute; inset: 0; }
+.s-tvframe .ev-tv { position: absolute; inset: 0; height: 100%; }
+.s-tvframe .ev-tv > .ev-wheelWrap { padding-top: 0; padding-bottom: 4%; }
+.s-night .s-btn-line { color: var(--s-navy); }
+.s-tvstand { width: 22%; height: 16px; margin: 8px auto 0; border-radius: 0 0 14px 14px; background: linear-gradient(#2a2d35, #0d0f14); box-shadow: 0 14px 20px -10px rgba(0, 0, 0, 0.8); }
+.s-tvurl {
+  position: absolute; left: 50%; top: 10px; z-index: 5; transform: translateX(-50%); padding: 5px 14px; border-radius: 999px;
+  background: rgba(8, 16, 36, 0.82); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.s-tvurl b { color: var(--s-gold); }
+.s-tvqr { position: absolute; left: 12px; bottom: 12px; z-index: 5; display: grid; gap: 4px; width: 13%; min-width: 60px; padding: 5px; border-radius: 10px; background: var(--s-gold); color: var(--s-navy); text-align: center; font-size: 10px; font-weight: 800; line-height: 1.1; }
+.s-tvqr svg { border-radius: 4px; }
+.s-tryphone { width: min(220px, 62vw); padding: 8px; border-radius: 36px; }
+.s-tryphone::before { top: 15px; height: 15px; }
+.s-tryphone .s-phonescreen { border-radius: 28px; }
+.s-tryscreen { position: relative; display: grid; align-content: start; gap: 8px; aspect-ratio: 9 / 15; padding: 44px 12px 26px; background: var(--s-cream); }
+.s-tryph1 { margin: 0; text-align: center; font: 800 14px/1.15 var(--font-display, inherit); color: var(--s-navy); }
+.s-trygrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.s-trygrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 7px; display: block; }
+.s-trygrid img[data-tap] { outline: 3px solid var(--s-orange); outline-offset: -3px; animation: s-tap 3.2s ease-in-out infinite; }
+.s-trysent { margin: 4px 0 0; padding: 7px 8px; border-radius: 10px; background: #e3f6ec; color: #14643a; text-align: center; font-size: 11px; font-weight: 800; animation: s-sent 3.2s ease-in-out infinite; }
+@keyframes s-tap { 0%, 55%, 100% { transform: scale(1); } 65% { transform: scale(0.88); } 78% { transform: scale(1); } }
+@keyframes s-sent { 0%, 62% { opacity: 0; transform: translateY(6px); } 74%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .s-trygrid img[data-tap], .s-trysent { animation: none; } .s-trysent { opacity: 1; } }
+@media (min-width: 900px) {
+  .s-trystage { grid-template-columns: minmax(0, 760px) auto; justify-content: center; justify-items: center; gap: 34px; }
+  .s-tv { max-width: none; }
+  .s-tryphone { width: 210px; margin-bottom: 16px; }
+}
+.s-trybox { display: grid; gap: 22px; align-items: center; }
+@media (min-width: 700px) { .s-trybox { grid-template-columns: 1fr 150px; } }
+.s-trysteps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.s-trysteps li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; font-size: 17px; line-height: 1.5; }
+.s-trysteps li > span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--s-orange); color: var(--s-navy); font-weight: 800; }
+.s-trysteps b { color: #fff; }
+.s-copychip { display: inline-flex; align-items: center; gap: 8px; margin: 2px 2px; padding: 3px 4px 3px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3); vertical-align: middle; }
+.s-copychip code { font: 800 17px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--s-gold); letter-spacing: 0.02em; }
+.s-copychip button { padding: 6px 12px; border: 0; border-radius: 9px; background: var(--s-gold); color: var(--s-navy); font: 800 13px/1 inherit; cursor: pointer; }
+.s-tryqr { width: 150px; padding: 8px; border-radius: 14px; background: #fff; justify-self: center; }

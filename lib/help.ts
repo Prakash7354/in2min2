@@ -518,9 +518,12 @@ export const ARTICLES: Article[] = [
       { steps: [
         "Open **Photos**, then find **On the day**.",
         "Tap **TV wheel** (photos turning in the sky) or **TV slideshow** (one photo at a time).",
-        "Plug a laptop into the venue's TV, or open the link in a smart TV's browser. Press **Full screen**.",
+        "On a smart TV, open its browser and go to **in2min2.com/tv**. Type your event's code (the five letters and numbers at the end of your short link, in2min2.com/e/**code**) and press **Photo wheel** or **Slideshow**. Tap **Short TV address** in Photos to copy these words and send them to whoever runs the TV.",
+        "Or plug a laptop into the venue's TV, open the **TV wheel** or **TV slideshow** link on it, and press **Full screen**.",
         "Tap **Print table cards** for cards with a QR code, four to a page. Guests scan to add photos.",
       ] },
+      { p: "TVs have no camera, so the screen also shows the short address guests can type, as well as the QR code. Private events don't have a short TV address yet: use the **TV wheel** or **TV slideshow** link from Photos." },
+      { p: "Want to see it first? Go to **in2min2.com/tv** on a TV or laptop and type **demo**. Then open **in2min2.com/e/demo** on your phone and tap a picture. It turns up on the TV. There is also a page for it at in2min2.com/try." },
       { p: "New photos and comments appear on the screen as guests add them. Each photo keeps its own shape: on a wide screen two upright photos show side by side." },
       { tip: "Try it at home first. Check the venue's wifi on the day." },
     ],

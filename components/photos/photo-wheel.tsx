@@ -202,7 +202,7 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
         onPointerCancel={() => { st.current.drag = null; }}>
         {slots.map((id, i) => {
           const p = byId.get(id);
-          const src = p ? (srcOf ? srcOf(p) : photoUrl(eventId, p.id, "t")) : "";
+          const src = p ? (srcOf ? srcOf(p) : photoUrl(eventId, p.id, tv ? "p" : "t")) : "";   // a TV is big: use the 1600 px photo, not the thumbnail
           const badge = !p ? null : fresh.includes(p.id) ? "New" : p.fav ? "Host’s pick" : top && top.id === p.id ? "Most loved" : null;
           return (
             <div key={i} data-slot={i} ref={(el) => { cards.current[i] = el; }} className={s("wheelCard")} style={{ "--ar": p ? shapeOf(p).toFixed(3) : "0.75" } as CSSProperties}>

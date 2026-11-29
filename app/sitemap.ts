@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/new`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/new/guide`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/contact`, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE}/try`, changeFrequency: "monthly", priority: 0.6 },
     // The help library (27 Nov 2026).
     { url: `${SITE}/help`, changeFrequency: "monthly", priority: 0.6 },
     ...ARTICLES.map((a) => ({ url: `${SITE}/help/${a.slug}`, changeFrequency: "monthly" as const, priority: 0.5 })),

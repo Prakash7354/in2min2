@@ -56,6 +56,10 @@ export function PhotosPanel() {
   const key = w?.isPrivate ? w.wallKey : null;
   const linkTo = (page?: "tv" | "print", style?: "wheel") => (type && slug ? `${origin}${wallPath(type, slug, key, page, style)}` : null);
   const photosLink = linkTo();
+  // The short way onto a TV (29 Nov 2026): in2min2.com/tv, then the event's code. Not for private events yet.
+  const tvCode = d.shortPath?.split("/").pop() ?? null;
+  const tvHost = origin.replace(/^https?:\/\//, "");
+  const tvLine = tvCode && !w?.isPrivate ? `On the TV's browser go to ${tvHost}/tv and type ${tvCode}` : null;
   const title = d.title.trim() || "Our event";
   const wallOff = !d.toggles.photo_wall;
   const autoSky = skyFor(paletteFor(d.palette, d.customColor));
@@ -149,7 +153,11 @@ export function PhotosPanel() {
       <CheersSection eventId={eventId} checkByDefault={d.scale === "community" || !!eventType(d.eventType)?.sensitive} />
 
       {photosLink && (
-        <Section icon="tv" title="On the day" line={`Run the TV on a laptop plugged into the venue's TV, or a smart TV's browser, and press Full screen.${w?.isPrivate ? " These links carry your event's photo key: share them only at the venue." : ""}`}>
+        <Section icon="tv" title="On the day" line={`${tvLine ? "On a smart TV, use the short address below. " : ""}Or run the TV on a laptop plugged into the venue's TV. Then press Full screen.${w?.isPrivate ? " These links carry your event's photo key: share them only at the venue." : ""}`}>
+          {tvLine && tvCode && (
+            <Row icon="tv" tone="#f47c20" label="Short TV address" line={`${tvHost}/tv, then the code ${tvCode.toUpperCase()}. Tap to copy.`}
+              onClick={async () => b.say((await copyLink(`${tvLine}. Press Photo wheel.`)) === "copied" ? "Copied. You can send it to whoever runs the TV." : "Couldn't copy here.")} end={<span />} />
+          )}
           <Row icon="tv" tone="linear-gradient(135deg, #5e35b1, #22b8cf)" label="TV wheel" line="Photos turning in the sky" href={linkTo("tv", "wheel") ?? undefined} />
           <Row icon="tv" label="TV slideshow" line="One photo at a time, full screen" href={linkTo("tv") ?? undefined} />
           <Row icon="printer" label="Print table cards" line="Four to a page, with a QR code to add photos" href={linkTo("print") ?? undefined} />

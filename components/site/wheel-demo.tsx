@@ -11,19 +11,17 @@ import { CheerFloats, LiveOverlay } from "@/components/live/cheers";
 import { PhotoWheel } from "@/components/photos/photo-wheel";
 import type { Cheer, Float } from "@/lib/live";
 import type { WallPhoto } from "@/lib/photos";
+import { DEMO_PICS, demoPhoto } from "@/lib/tv-demo";
 
-const PICS: [string, number, number, string][] = [
-  ["w-ceremony-s", 600, 400, "Asha"], ["party-s", 480, 719, "Hari"], ["birthday-s", 600, 452, "Gita"], ["harisita-s", 600, 900, "Bikash"],
-  ["lhosar-s", 640, 360, "Maya"], ["w-cake-s", 480, 640, "Kamala"], ["reunion-s", 640, 454, "Ram"], ["w-mist-s", 480, 640, "Suman"],
-  ["christmas-s", 600, 400, "Anita"], ["jeena-s", 600, 400, "Dipak"], ["w-heart-s", 480, 640, "Sarita"], ["newyear-s", 600, 431, "Bimala"],
-];
-const PHOTOS: WallPhoto[] = PICS.map(([id, w, h, by], i) => ({ id, w, h, by, at: "", loves: [24, 9, 15, 31, 6, 12, 8, 19, 4, 11, 7, 14][i], fav: i === 3 }));
+const PHOTOS: WallPhoto[] = DEMO_PICS.map((p, i) => demoPhoto(p, i)).map((p, i) => (i === 3 ? { ...p, fav: true } : p));
 const CHEERS: Cheer[] = [
   { id: "c1", name: "Asha", body: "What a beautiful evening! 😍", emoji: null, at: "" },
   { id: "c2", name: "Hari", body: "Congratulations from all of us", emoji: "love", at: "" },
 ];
 
-export function WheelDemo({ vars }: { vars: React.CSSProperties }) {
+// tv: the TV's own layout (size "tv") filling a 16:9 box, for the "Try it on a TV" picture
+// (components/site/try-tv.tsx). The box is sized by its parent; no comments or floating hearts.
+export function WheelDemo({ vars, tv = false }: { vars: React.CSSProperties; tv?: boolean }) {
   // A few cheers float up every few seconds, as guests send them.
   const [round, setRound] = useState(0);
   useEffect(() => {
@@ -32,6 +30,16 @@ export function WheelDemo({ vars }: { vars: React.CSSProperties }) {
     return () => window.clearInterval(t);
   }, []);
   const floats: Float[] = (["love", "clap", "party", "love"] as const).map((emoji, i) => ({ key: `f${round}-${i}`, emoji }));
+  if (tv) {
+    return (
+      <div className="ev-frame s-tvframe">
+        <div className="ev-root ev-tv" style={vars} data-motion="on" data-cheers="off">
+          <PhotoWheel size="tv" eventId="site" photos={PHOTOS} stars={[PHOTOS[3].id]} arrivals={{ ids: [], n: 0 }} motion celebrate={false}
+            sky="night" srcOf={(p) => `/site/${p.id}.jpg`} />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="ev-frame s-wheelframe">
       <div className="ev-root" style={vars} data-motion="on">
