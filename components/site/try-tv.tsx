@@ -60,8 +60,8 @@ export function TryTv({ vars }: { vars: React.CSSProperties }) {
 
       <div className="s-trybox">
         <ol className="s-trysteps">
-          <li><span>1</span><div>On a TV or laptop, open the browser and go to <CopyChip text={TV} copy={`https://${TV}`} big /></div></li>
-          <li><span>2</span><div>Type the code <CopyChip text={DEMO_CODE} copy={DEMO_CODE} big /> and press <b>Photo wheel</b>.</div></li>
+          <li><span>1</span><div>On a TV, open its Internet or Browser app and type <CopyChip text={TV} copy={`https://${TV}`} big /></div></li>
+          <li><span>2</span><div>Type the code <CopyChip text={DEMO_CODE} copy={DEMO_CODE} big /> and press <b>Photo wheel</b> or <b>Slideshow</b>.</div></li>
           <li><span>3</span><div>On your phone, go to <CopyChip text={PHONE} copy={`https://${PHONE}`} big /> or scan this code.</div></li>
           <li><span>4</span><div>Tap a picture. It turns up on the TV in a few seconds. <b>That is how it works on the day.</b></div></li>
         </ol>
@@ -73,6 +73,7 @@ export function TryTv({ vars }: { vars: React.CSSProperties }) {
         <Link href={`/tv/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-go">Open the TV demo</Link>
         <Link href={`/e/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-line">Open the phone demo</Link>
       </div>
+      <p className="s-small">The TV and your phone do not need the same wifi. Each only needs internet.</p>
       <p className="s-small">Sample pictures only. Nothing you tap is kept for long, and nobody can add their own words or photos to the demo.</p>
     </div>
   );

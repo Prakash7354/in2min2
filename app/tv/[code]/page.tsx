@@ -15,5 +15,5 @@ export default async function TvByCode({ params, searchParams }: PageProps<"/tv/
   const t = await tvTarget(decodeURIComponent(code), asShow((await searchParams).show));
   if (t.kind === "event") redirect(t.path);
   if (t.kind === "none") return <TvCodeForm code={t.code} error="We can't find that code. Please check it and try again." />;
-  return <TvDemo origin={await siteOrigin()} />;
+  return <TvDemo origin={await siteOrigin()} show={asShow((await searchParams).show)} />;
 }

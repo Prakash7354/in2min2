@@ -14,6 +14,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { QrCode } from "@/components/qr-code";
+import { FullScreenButton } from "@/components/tv/full-screen";
 import { fromLine, photoUrl, publicRpc, type PublicWall, type WallPhoto } from "@/lib/photos";
 
 const SHOW_MS = 8000;
@@ -144,7 +145,7 @@ export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText
                   <figure key={it.p.id} className="m-0 flex min-h-0 min-w-0 flex-1 basis-0 flex-col items-center gap-[1.2vh]">
                     {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
                     <img src={photoUrl(eventId, it.p.id, "p")} alt={it.p.by ? `Photo by ${it.p.by}` : "A guest's photo"}
-                      className={`min-h-0 w-full flex-1 object-contain drop-shadow-[0_2vh_3vh_rgba(0,0,0,0.55)] ${motion ? "tv-drift" : ""}`} />
+                      className={`min-h-0 w-full flex-1 object-contain drop-shadow-[0_2vh_3vh_rgba(0,0,0,0.55)] ${motion ? (current.n % 2 ? "tv-zoom-in" : "tv-zoom-out") : ""}`} />
                     {label(it)}
                   </figure>
                 ))}
@@ -153,7 +154,7 @@ export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
                 <img src={photoUrl(eventId, a.p.id, "p")} alt={a.p.by ? `Photo by ${a.p.by}` : "A guest's photo"}
-                  className={`absolute inset-0 size-full object-contain ${motion ? "tv-drift" : ""}`} />
+                  className={`absolute inset-0 size-full object-contain ${motion ? (current.n % 2 ? "tv-zoom-in" : "tv-zoom-out") : ""}`} />
                 {(a.p.by || a.fresh) && <div className="absolute bottom-[4vh] left-[3vw]">{label(a)}</div>}
               </>
             )}
@@ -162,8 +163,8 @@ export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText
       })()}
 
       {/* The title along the top */}
-      <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent px-[3vw] pb-[6vh] pt-[2.5vh]">
-        <p className="m-0 text-[clamp(22px,3.4vw,56px)] font-bold leading-tight" style={{ fontFamily: display }}>{title}</p>
+      <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent px-[3vw] pb-[6vh] pt-[2.5vh]">
+        <p className="ev-tvTitle !static">{title}</p>
       </div>
 
       {/* How to join, bottom right */}
@@ -184,12 +185,7 @@ export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText
         </div>
       )}
 
-      {!full && (
-        <button type="button" onClick={() => void document.documentElement.requestFullscreen?.().catch(() => {})}
-          className={`absolute right-[2vw] top-[2.5vh] min-h-12 rounded-full bg-white px-5 font-bold text-black shadow-lg transition-opacity ${idle ? "opacity-0" : "opacity-100"}`}>
-          Full screen
-        </button>
-      )}
+      <FullScreenButton full={full} awake={!idle} />
     </div>
   );
 }

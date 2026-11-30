@@ -19,7 +19,7 @@ export default async function TvEntry({ searchParams }: PageProps<"/tv">) {
   const raw = typeof sp.code === "string" ? sp.code : "";
   if (!raw.trim()) return <TvCodeForm />;
   const t = await tvTarget(raw, asShow(sp.show));
-  if (t.kind === "demo") redirect(`/tv/${DEMO_CODE}`);
+  if (t.kind === "demo") redirect(`/tv/${DEMO_CODE}?show=${asShow(sp.show)}`);
   if (t.kind === "event") redirect(t.path);
   return <TvCodeForm code={tidyCode(raw)} error="We can't find that code. Please check it and try again." />;
 }

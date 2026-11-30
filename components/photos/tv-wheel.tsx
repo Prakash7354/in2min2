@@ -15,6 +15,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, useSyncExternalStore } from "react";
 import { QrCode } from "@/components/qr-code";
+import { FullScreenButton } from "@/components/tv/full-screen";
 import type { Sky } from "@/lib/catalog";
 import { CheerFloats, MegaphoneIcon, TvCheers } from "@/components/live/cheers";
 import { useLive } from "@/lib/live";
@@ -117,7 +118,7 @@ export function TvWheel({ type, slug, token, eventId, title, joinUrl, joinText, 
         )}
         <CheerFloats floats={lv.floats} />
 
-        <p className="ev-tvTitle" style={{ fontFamily: display }}>{title}</p>
+        <p className="ev-tvTitle">{title}</p>
         {notice && (
           <div className="ev-tvNotice" data-kind={notice.kind} role="status">
             <span aria-hidden="true"><MegaphoneIcon /></span>{notice.body}
@@ -133,12 +134,7 @@ export function TvWheel({ type, slug, token, eventId, title, joinUrl, joinText, 
           </>
         )}
 
-        {!full && (
-          <button type="button" onClick={() => void document.documentElement.requestFullscreen?.().catch(() => {})}
-            className={`ev-tvFull ${idle ? "opacity-0" : "opacity-100"}`}>
-            Full screen
-          </button>
-        )}
+        <FullScreenButton full={full} awake={!idle} />
       </div>
     </div>
   );

@@ -8,16 +8,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { QrCode } from "@/components/qr-code";
+import { FullScreenButton } from "@/components/tv/full-screen";
 import { eventVars } from "@/components/event/event-view";
 import { eventFontVariables } from "@/components/event/fonts";
 import { PhotoWheel } from "@/components/photos/photo-wheel";
-import { paletteFor, textStyle } from "@/lib/catalog";
+import { paletteFor } from "@/lib/catalog";
 import type { WallPhoto } from "@/lib/photos";
+import type { TvShow } from "@/lib/tv-code";
 import { DEMO_CODE, DEMO_PICS, DEMO_START, demoPhoto, demoSrc, listDemoPicks, type DemoPick } from "@/lib/tv-demo";
 
 const palette = paletteFor("midnight_gold");
 const vars = eventVars(palette, "classic");
-const display = textStyle("classic").display;
 const START = DEMO_START.map((p, i) => demoPhoto(p, i));
 
 function fromPick(k: DemoPick): WallPhoto {
@@ -25,7 +26,7 @@ function fromPick(k: DemoPick): WallPhoto {
   return { ...demoPhoto(DEMO_PICS[i], i), id: `${k.scene}~${k.id}` };
 }
 
-export function TvDemo({ origin }: { origin: string }) {
+export function TvDemo({ origin, show = "wheel" }: { origin: string; show?: TvShow }) {
   const host = origin.replace(/^https?:\/\//, "");
   const joinUrl = `${origin}/e/${DEMO_CODE}`;
   const [sent, setSent] = useState<WallPhoto[]>([]);
@@ -76,11 +77,51 @@ export function TvDemo({ origin }: { origin: string }) {
   }, []);
 
   const photos = [...sent, ...START];
+
+  // Slideshow: one picture at a time, a new arrival always next (same 8 seconds and zoom as a real event's).
+  const [slide, setSlide] = useState<{ p: WallPhoto; fresh: boolean; n: number }>({ p: START[0], fresh: false, n: 1 });
+  const queue = useRef<WallPhoto[]>([]);
+  const all = useRef(photos);
+  const at = useRef(1);
+  useEffect(() => { all.current = photos; });
+  useEffect(() => {
+    if (show !== "slideshow") return;
+    const seen = new Set<string>();
+    arrivals.ids.forEach((id) => {
+      const p = all.current.find((x) => x.id === id);
+      if (p && !seen.has(id)) { seen.add(id); queue.current.push(p); }
+    });
+  }, [arrivals, show]);
+  useEffect(() => {
+    if (show !== "slideshow") return;
+    const turn = window.setInterval(() => {
+      const fresh = queue.current.shift();
+      const list = all.current;
+      const p = fresh ?? list[at.current++ % list.length];
+      setSlide((s) => ({ p, fresh: !!fresh, n: s.n + 1 }));
+    }, 8_000);
+    return () => window.clearInterval(turn);
+  }, [show]);
   return (
     <main className={`${eventFontVariables} ev-frame fixed inset-0`} style={{ cursor: idle ? "none" : "auto" }}>
       <div className="ev-root ev-tv" style={vars} data-motion="on" data-cheers="off">
-        <PhotoWheel size="tv" eventId="demo" photos={photos} stars={[START[3].id]} arrivals={arrivals} motion celebrate sky="night" srcOf={demoSrc} />
-        <p className="ev-tvTitle" style={{ fontFamily: display }}>in2min2 · Try it</p>
+        {show === "slideshow" ? (
+          <div className="absolute inset-0 overflow-hidden bg-black">
+            <div key={slide.n} className="tv-slide absolute inset-0">
+              {/* eslint-disable-next-line @next/next/no-img-element -- small fixed sample picture, blurred behind to fill the screen */}
+              <img src={demoSrc(slide.p)} alt="" aria-hidden="true" className="absolute inset-0 size-full scale-110 object-cover opacity-40 blur-2xl" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- small fixed sample picture */}
+              <img src={demoSrc(slide.p)} alt={`Photo by ${slide.p.by}`} className={`absolute inset-0 size-full object-contain ${slide.n % 2 ? "tv-zoom-in" : "tv-zoom-out"}`} />
+              <span className="absolute bottom-[4vh] left-[3vw] flex items-center gap-3 rounded-full bg-black/55 px-[1.6vw] py-[0.8vh] text-[clamp(16px,2.2vw,34px)] font-semibold">
+                {slide.fresh && <span className="rounded-full px-3 py-0.5 text-[0.7em] font-extrabold uppercase tracking-wider" style={{ background: "var(--ev-accent)", color: "#1C1A3A" }}>New</span>}
+                From {slide.p.by}
+              </span>
+            </div>
+          </div>
+        ) : (
+          <PhotoWheel size="tv" eventId="demo" photos={photos} stars={[START[3].id]} arrivals={arrivals} motion celebrate sky="night" srcOf={demoSrc} />
+        )}
+        <p className="ev-tvTitle">in2min2 · Try it</p>
         {!sent.length && (
           <div className="ev-tvNotice" role="status"><span>Open <b>{host}/e/{DEMO_CODE}</b> on your phone and tap a picture</span></div>
         )}
@@ -91,12 +132,7 @@ export function TvDemo({ origin }: { origin: string }) {
             <p className="ev-tvQrLine">or go to {host}/e/{DEMO_CODE}</p>
           </div>
         </div>
-        {!full && (
-          <button type="button" onClick={() => void document.documentElement.requestFullscreen?.().catch(() => {})}
-            className={`ev-tvFull ${idle ? "opacity-0" : "opacity-100"}`}>
-            Full screen
-          </button>
-        )}
+        <FullScreenButton full={full} awake={!idle} />
       </div>
     </main>
   );

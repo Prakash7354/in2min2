@@ -2021,7 +2021,9 @@ button.ev-btn { cursor: pointer; }
 .ev-tv[data-cheers="bottom"] .ev-floats { bottom: var(--band); }
 .ev-tvTitle {
   position: absolute; left: 3vw; top: 3vh; z-index: 5; max-width: 52vw; margin: 0; pointer-events: none;
-  color: #fff; font-size: clamp(22px, 3.2vw, 56px); font-weight: 700; line-height: 1.1; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+  color: #fff; font-size: clamp(22px, 3.2vw, 56px); font-weight: 600; line-height: 1.1; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+  /* the same clear, elegant serif on every TV page, whatever the event's own font (owner, 30 Nov 2026) */
+  font-family: var(--f-playfair), Georgia, "Times New Roman", serif; letter-spacing: 0.01em;
 }
 .ev-tvNotice {
   position: absolute; top: 11vh; left: 0; right: 0; z-index: 6; width: fit-content; margin-inline: auto;
@@ -2081,8 +2083,12 @@ button.ev-btn { cursor: pointer; }
 }
 .ev-tvFull {
   position: absolute; right: 2vw; top: 2.5vh; z-index: 7; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px;
-  background: #fff; color: #000; font: inherit; font-weight: 700; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6); cursor: pointer; transition: opacity 0.3s ease;
+  background: #fff; color: #000; font: inherit; font-weight: 700; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6); cursor: pointer;
+  font-size: clamp(16px, 1.5vw, 28px); transform-origin: top right; transition: opacity 0.5s ease, transform 0.5s ease;
 }
+/* Never hidden (a TV's cursor is easy to miss): big at the start, a small
+   see-through reminder after that, and full size again for a moment now and then. */
+.ev-tvFull[data-phase="small"] { opacity: 0.5; transform: scale(0.72); }
 .ev-tv[data-cheers="right"] .ev-tvFull { top: auto; right: auto; left: 2vw; bottom: 2.5vh; }
 @media (prefers-reduced-motion: reduce) {
   .ev-sky[data-sky="morning"]::after, .ev-liveDot, .ev-cheer, .ev-notice, .ev-tvNotice { animation: none; }
