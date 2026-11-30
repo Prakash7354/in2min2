@@ -148,7 +148,7 @@ export function kindDraft(kind: string): Draft {
     case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/newyear-s.jpg", startTime: "19:30",
       copy: { card_invite_body: "See out the old year and welcome the new one with us: music, dancing and a midnight countdown together." } }, 4);
     case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/office-s.jpg", venueName: "The Grand Hotel", startTime: "19:00",
-      copy: { card_invite_body: "Join us for our annual dinner: an evening to thank the team, celebrate the year and look ahead together." } });
+      copy: { card_invite_body: "You are warmly invited to our annual dinner: an evening to celebrate the year, recognise our people and look ahead together." } });
     case "mela": return draftOf("mela", { ...community, title: "Summer Mela", cover: "/site/festival-s.jpg", venueName: "Town park", startTime: "11:00",
       copy: { card_invite_body: "A day of music, food and dance for the whole community. Bring the family and join the celebration." } }, 8);
     case "sport": return draftOf("sport", { ...community, title: "Football tournament", cover: "/site/sport-s.jpg", venueName: "Sports ground", startTime: "09:00",

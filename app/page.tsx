@@ -50,7 +50,7 @@ const COMMUNITY = [
   { type: "lhosar", title: "Lhosar", line: "Tamu, Sonam and Gyalpo Lhosar, for the whole community.", card: "lhosar" },
   { type: "mela", title: "Melas and festivals", line: "Music, food and stalls, with the programme for the day.", photo: "festival" },
   { type: "sport", title: "Tournaments", line: "Teams, supporters and the day’s fixtures, with live updates.", photo: "sport" },
-  { type: "corporate", title: "Work and office parties", line: "Christmas parties, team dinners and away days.", photo: "office" },
+  { type: "corporate", title: "Work and office parties", line: "Gala dinners, awards nights, launches and Christmas parties.", photo: "office" },
   { type: "reunion", title: "Reunions and regimental days", line: "A 25th year, a regiment or a school: old friends, one link, a day to remember.", card: "reunion" },
 ] as const;
 

@@ -47,10 +47,13 @@ export type Look = { key: string; name: string; palette: string; border: BorderK
 // community's favourite printed cards, and for regimental days.
 const ROYAL: Look = { key: "sindoor", name: "Royal red & gold", palette: "sindoor", border: "royal", textStyle: "heritage", template: "classic", photoStyle: "heart" };
 const REGIMENT: Look = { key: "regiment", name: "Regimental", palette: "regimental", border: "khukuri", textStyle: "formal", template: "classic", photoStyle: "hero" };
+// Executive blue (owner, 30 Nov 2026): deep-blue gradient, white bold serif and fine gold lines; the corporate look, there for every event.
+const EXECUTIVE: Look = { key: "executive", name: "Executive blue", palette: "executive_blue", border: "executive", textStyle: "executive", template: "classic", photoStyle: "hero" };
 const GENERAL: Look[] = [
   { key: "indigo", name: "Marigold & indigo", palette: "marigold_indigo", border: "fine_line", textStyle: "classic", template: "classic", photoStyle: "hero" },
   ROYAL,
   { key: "rose", name: "Rose and gold", palette: "lali_gurans", border: "floral", textStyle: "elegant", template: "classic", photoStyle: "arch" },
+  EXECUTIVE,
   { key: "midnight", name: "Midnight gold", palette: "midnight_gold", border: "stars", textStyle: "formal", template: "modern", photoStyle: "hero" },
   { key: "party", name: "Party brights", palette: "confetti_brights", border: "confetti", textStyle: "playful", template: "festive", photoStyle: "polaroid" },
   { key: "sunset", name: "Sunset", palette: "sunset", border: "none", textStyle: "contemporary", template: "modern", photoStyle: "hero" },
@@ -185,7 +188,7 @@ export const KINDS: Record<string, Kind> = {
   },
   corporate: {
     who: "What's the event?", label: "The event's name", example: "Annual dinner 2027", titleFirst: true,
-    titleChips: ["Annual dinner", "Christmas party", "Awards night", "Product launch", "Team day out"],
+    titleChips: ["Annual dinner", "Gala dinner", "Awards night", "Product launch", "Christmas party", "Client evening"],
     times: ["09:00", "18:00", "18:30", "19:00"], hours: [3, 4, 5],
     venues: ["Hotel", "Restaurant", "Office", "Conference centre", "Function hall"],
     plan: [["Arrival drinks", 0], ["Welcome", 30], ["Dinner", 60, true], ["Awards", 150], ["Close", 240]], dishes: "general",
@@ -480,10 +483,10 @@ export function suggestedWords(d: Draft): EventCopy {
       };
       case "corporate": return {
         card_headline: title,
-        card_invite_body: `You’re invited to ${title}. Join us for good food, good company and a celebration of the year.`,
-        landing_page_story: `We’d be delighted if you could join us for ${title}.\n\nIt’s a chance to come together and celebrate. Please let us know if you can come.`,
-        guest_note_box: "Please let us know if you can come.",
-        post_event_thank_you: `Thank you for joining us for ${title}. It was a pleasure to celebrate together.`,
+        card_invite_body: `You are warmly invited to ${title}. An evening to celebrate our achievements, thank our people and look ahead together.`,
+        landing_page_story: `We would be delighted if you could join us for ${title}.\n\nIt is a chance to come together, celebrate the year and recognise the people who made it. Please let us know if you can attend, and tell us about any food needs.`,
+        guest_note_box: "Please let us know if you can attend, and any food needs.",
+        post_event_thank_you: `Thank you for joining us for ${title}. It was a pleasure to celebrate with you.`,
       };
       case "sport": return {
         card_headline: title,

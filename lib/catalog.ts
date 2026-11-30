@@ -8,7 +8,7 @@
 
 export type Scale = "personal" | "celebration" | "community";
 export type Template = "classic" | "modern" | "festive" | "sport";
-export type TextStyle = "classic" | "formal" | "elegant" | "calligraphy" | "heritage" | "contemporary" | "clean" | "bold" | "playful" | "handwritten";
+export type TextStyle = "classic" | "formal" | "executive" | "elegant" | "calligraphy" | "heritage" | "contemporary" | "clean" | "bold" | "playful" | "handwritten";
 export type PhotoStyle = "hero" | "arch" | "polaroid" | "split" | "heart";
 export type Parking = "unknown" | "none" | "free" | "paid" | "street";
 export type PlanKey = "popup" | "season" | "half_year" | "keepsake" | "community" | "festive" | "memorial";
@@ -74,7 +74,7 @@ export const EVENT_TYPES: EventType[] = [
   { key: "reunion", tag: "new", label: "Reunion or regimental day", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
     line: "Old comrades, classmates, family", starLabel: "Who's coming together", palette: "regimental", textStyle: "formal", borders: ["laurel", "khukuri", "fine_line", "art_deco", "bunting", "dhaka"], photoStyle: "hero", tone: "Warm and welcoming" },
   { key: "corporate", label: "Corporate event", scale: "celebration", theme: "modern", toggles: { sponsors: true }, repeatsYearly: true, sensitive: false,
-    line: "Dinner, launch, awards", starLabel: "The organisation", palette: "navy_gold", textStyle: "formal", borders: ["fine_line", "imperial_gold", "art_deco", "gold_crown", "golden_leaves", "none", "stars"], photoStyle: "split", tone: "Formal and elegant" },
+    line: "Dinner, launch, awards", starLabel: "The organisation", palette: "executive_blue", textStyle: "executive", borders: ["executive", "fine_line", "imperial_gold", "art_deco", "gold_crown", "golden_leaves", "none", "stars"], photoStyle: "hero", tone: "Formal and elegant" },
   { key: "mela", tag: "soon", soonNote: "Ticket and parking sales arrive in February. You can make the page now.", label: "Mela / festival", scale: "community", theme: "festive",
     toggles: { rsvp: false, tickets: true, stalls: true, parking: true, sponsors: true }, repeatsYearly: true, sensitive: false,
     line: "Stalls, food, music, parking", starLabel: "The festival", palette: "festival_rainbow", textStyle: "bold", borders: ["rainbow", "bunting", "sunburst", "dhaka", "confetti", "marigold"], photoStyle: "hero", tone: "Festive and joyful" },
@@ -345,6 +345,11 @@ export const PALETTES: Palette[] = [
     party: ["#8A3446", "#B76E79", "#E8A5A8", "#D4A373", "#F2C4BF", "#6B2433"] },
   { key: "dusty_blue_gold", tag: "new", name: "Dusty Blue & Gold", family: "Premium", bg: "#D6E2EE", main: "#1F3B63", onMain: "#FFFFFF", accent: "#B8973A", onAccent: "#1A1405", soft: "#BFD0E2", ink: "#131F33", muted: "#44556C",
     party: ["#1F3B63", "#B8973A", "#7FA3C7", "#D9C48B", "#4F7AAE", "#EEF3F9"] },
+  // Executive blues (owner, 30 Nov 2026: a deep-blue gradient with white serif titles and fine gold lines, like a business-press feature card). The page shades from deep navy at the top into rich blue; both ends are checked by npm run test:db.
+  { key: "executive_blue", tag: "new", name: "Executive Blue", family: "Luxe", dark: true, bg: "#0F5AA8", bg2: "#0A2A72", wash: "up", main: "#FFFFFF", onMain: "#0A2A72", accent: "#E6C876", onAccent: "#0A2A72", soft: "#0A3E86", ink: "#FFFFFF", muted: "#CFE1F7",
+    party: ["#E6C876", "#FFFFFF", "#4FB8F0", "#9CC9F5", "#F2DFA6", "#1E90E0"] },
+  { key: "executive_midnight", tag: "new", name: "Executive Midnight", family: "Luxe", dark: true, bg: "#0A1F4D", bg2: "#14337A", wash: "glow", main: "#E9CF86", onMain: "#0A1F4D", accent: "#C9A94F", onAccent: "#0A1F4D", soft: "#081840", ink: "#FFFFFF", muted: "#C9D6F0",
+    party: ["#E9CF86", "#FFFFFF", "#6C8CFF", "#9CC9F5", "#C9A94F", "#2F5BD6"] },
   // Formal: regimental days, memorials, corporate, charities, anniversaries
   { key: "navy_gold", tag: "popular", name: "Navy & Gold", family: "Formal", bg: "#FBF8F1", main: "#14213D", onMain: "#FFFFFF", accent: "#C9A23F", onAccent: "#14213D", soft: "#ECE5D3", ink: "#14213D", muted: "#535A6B" },
   { key: "regimental", name: "Regimental Green", family: "Formal", bg: "#F7F5EE", main: "#1F3A2E", onMain: "#FFFFFF", accent: "#B8973A", onAccent: "#13261D", soft: "#E3E6D8", ink: "#13261D", muted: "#4F5B52" },
@@ -488,6 +493,9 @@ export const TEXT_STYLES: TextStyleDef[] = [
     display: `var(--f-playfair), ${SCRIPTS_TIRO}, Georgia, serif`, body: `var(--f-inter), ${SCRIPTS_SANS}, system-ui, sans-serif` },
   { key: "formal", name: "Formal", feel: "Engraved capitals: regimental, memorial, corporate",
     display: `var(--f-cinzel), ${SCRIPTS_TIRO}, Georgia, serif`, body: `var(--f-lora), ${SCRIPTS_SERIF}, Georgia, serif` },
+  // Executive (owner, 30 Nov 2026): a confident bold serif in sentence case, like a business-press feature; corporate events start here.
+  { key: "executive", name: "Executive", feel: "Confident bold serif: dinners, awards, launches",
+    display: `var(--f-playfair), ${SCRIPTS_TIRO}, Georgia, serif`, body: `var(--f-lora), ${SCRIPTS_SERIF}, Georgia, serif` },
   { key: "elegant", name: "Elegant", feel: "Light italic serif",
     display: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
   { key: "calligraphy", name: "Calligraphy", feel: "Flowing script for weddings",
@@ -591,12 +599,13 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches";
+  | "executive" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches";
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag }[] = [
   { key: "none", name: "Plain", line: "No border: let the words speak" },
   { key: "fine_line", name: "Fine lines", line: "A thin double frame: formal and quiet" },
   { key: "ornate", tag: "popular", name: "Ornate scrolls", line: "Curled corners, like an engraved card" },
+  { key: "executive", tag: "new", name: "Executive lines", line: "A fine double gold frame with a glinting rule: dinners, awards, launches" },
   { key: "art_deco", name: "Art Deco", line: "Gold fans and steps: galas and anniversaries" },
   { key: "royal", tag: "new", name: "Royal frame", line: "Gold filigree corners and a lotus crest, like a printed wedding card" },
   { key: "khukuri", tag: "new", name: "Crossed khukuris", line: "Crossed khukuris and fine lines: regimental days and reunions" },
@@ -678,6 +687,8 @@ export const BACKDROPS: Backdrop[] = [
   { key: "glow_indigo", group: "glowing", name: "Glowing indigo", css: glowing("#8C7CFF", "#3B2BB0", "#160F55", "#0A0628"), dark: true, palette: "indigo_gold", shade: 0.2 },
   { key: "glow_emerald", group: "glowing", name: "Glowing emerald", css: glowing("#3DBE82", "#0F6B43", "#06321F", "#021A10"), dark: true, palette: "emerald_gold", shade: 0.2 },
   { key: "glow_royal", group: "glowing", name: "Glowing royal blue", css: glowing("#5B86FF", "#1A3BB0", "#0A1A55", "#040B2A"), dark: true, palette: "royal_blue_gold", shade: 0.2 },
+  // Executive blue (owner, 30 Nov 2026): the deep-blue gradient of the corporate look, for any event.
+  { key: "executive_blue", group: "glowing", name: "Executive blue", css: `${GRAIN}, radial-gradient(ellipse 90% 38% at 50% 0%, rgb(120 190 255 / 0.28), transparent 70%), linear-gradient(180deg, #0A2A72 0%, #0D4290 45%, #1380CC 100%)`, dark: true, palette: "executive_blue", shade: 0.1 },
   { key: "jali_emerald", group: "traditional", name: "Emerald jali", css: trellis("#2E9E68", "#0E5A38", "#05281A"), dark: true, palette: "emerald_gold" },
   { key: "jali_royal", group: "traditional", name: "Royal blue jali", css: trellis("#3E6BF0", "#15349A", "#071A4E"), dark: true, palette: "royal_blue_gold" },
   { key: "jali_rani", group: "traditional", name: "Rani pink jali", css: trellis("#E0408A", "#A0125B", "#4A0628"), dark: true, palette: "rani_gold" },

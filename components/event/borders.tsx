@@ -93,6 +93,39 @@ function FineLine() {
   );
 }
 
+// Executive lines (owner, 30 Nov 2026): a fine double gold frame with square
+// corners, a heavier bracket and diamond at each corner, and a rule that
+// fades out from a small diamond at the top and bottom, for dinners, awards
+// and launches. Takes the event's accent colour.
+function Executive() {
+  // A rule that fades out towards its far end, drawn as a thin bar with a mask.
+  const bar = (x: number, dir: "in" | "out") => (
+    <rect x={x} y="7.5" width="84" height="1" style={{ fill: "var(--ev-accent)",
+      maskImage: `linear-gradient(90deg, ${dir === "in" ? "transparent, #000" : "#000, transparent"})`,
+      WebkitMaskImage: `linear-gradient(90deg, ${dir === "in" ? "transparent, #000" : "#000, transparent"})` }} />
+  );
+  const centre = (
+    <>
+      {bar(4, "in")}
+      {bar(112, "out")}
+      <path d="M100 2 L106 8 L100 14 L94 8Z" className="ev-fa" />
+      <path d="M88 8 l2.6 -2.6 l2.6 2.6 l-2.6 2.6Z M107 8 l2.6 -2.6 l2.6 2.6 l-2.6 2.6Z" className="ev-fa" />
+    </>
+  );
+  return (
+    <>
+      <span className="ev-lines ev-linesExec" />
+      <Corners vb="0 0 40 40" width="12cqi">
+        <path d="M5 20 V5 H20" className="ev-sa" strokeWidth="0.9" />
+        <path d="M10.7 30 V10.7 H30" className="ev-sa" strokeWidth="2.4" strokeLinecap="square" />
+        <path d="M10.7 7.6 L13.8 10.7 L10.7 13.8 L7.6 10.7Z" className="ev-fa" />
+      </Corners>
+      <Svg vb="0 0 200 16" className="ev-topCentre ev-w46">{centre}</Svg>
+      <Svg vb="0 0 200 16" className="ev-bottomCentre ev-w46">{centre}</Svg>
+    </>
+  );
+}
+
 const ORNATE_CORNER = (
   <g className="ev-sa" strokeLinecap="round" fill="none">
     <path d="M6 66 V14 Q6 6 14 6 H66" strokeWidth="1.8" />
@@ -1054,6 +1087,7 @@ function GoldBranches() {
 const ART: Record<BorderKey, () => ReactNode> = {
   none: () => null,
   fine_line: FineLine,
+  executive: Executive,
   ornate: Ornate,
   art_deco: ArtDeco,
   royal: Royal,

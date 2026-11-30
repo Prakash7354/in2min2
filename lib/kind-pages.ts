@@ -175,13 +175,13 @@ export const KIND_PAGES: KindPage[] = [
   {
     type: "corporate", name: "Work parties",
     title: "Office party and work event invitations | in2min2",
-    description: "Invitations for office Christmas parties, team dinners and awards nights, free to make. Replies with food needs, the plan, directions and photos on one link.",
+    description: "Premium invitations for gala dinners, awards nights, launches and office Christmas parties, free to make. Replies with food needs, the plan, directions and photos on one link.",
     kicker: "Work parties", h1: "Work parties and company events",
-    intro: "Office Christmas party, team dinner or awards night: make a smart invitation in two minutes, collect replies and food needs, and share the photos afterwards.",
+    intro: "Gala dinner, awards night, product launch or office Christmas party: make a polished, premium invitation in two minutes, collect replies and food needs, and share the photos afterwards.",
     points: [
       ["Food needs sorted", "Staff tick vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free. Copy the totals for the venue."],
       ["The evening plan", "Arrival drinks, welcome, dinner, awards: with times, ready to change."],
-      ["Smart, modern looks", "Clean designs in your own colours."],
+      ["A premium look", "Deep-blue gradient, a bold serif headline and fine gold lines, ready for dinners, awards and launches. Pick it for any event, or choose your own colours."],
       ["No app for staff", "Everyone opens the link on their phone or computer. Only the organiser signs in."],
     ],
     questions: [

@@ -64,6 +64,7 @@ export default function EventView({ data, view, now, thumb = false, anchors = fa
         data-motion={data.motion ? "on" : "off"}
         data-border={data.border}
         data-gradient={p.gradient ? "on" : "off"}
+        data-dark={p.dark ? "" : undefined}
         data-thumb={thumb ? "" : undefined}
         data-backdrop={bd ? (bd.dark ? "dark" : "light") : undefined}
       >

@@ -47,6 +47,7 @@
 /* How much room each border needs: --bt and --bb are its top and bottom art
    heights as a share of the decorated width; --side is extra side room. */
 .ev-root[data-border="fine_line"] { --bt: 0.03; --bb: 0.03; --side: 3cqi; }
+.ev-root[data-border="executive"] { --bt: 0.05; --bb: 0.05; --side: 4cqi; }
 .ev-root[data-border="ornate"] { --bt: 0.08; --bb: 0.08; --side: 4cqi; }
 .ev-root[data-border="royal"] { --bt: 0.09; --bb: 0.09; --side: 5cqi; }
 .ev-root[data-border="khukuri"] { --bt: 0.07; --bb: 0.06; --side: 3cqi; }
@@ -167,6 +168,18 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   font-size: min(calc(var(--u) * 8.4), 46px);
+}
+/* Executive (owner, 30 Nov 2026): a bold, confident serif in sentence case, tight and large, like a business-press feature card. */
+.ev-root[data-text="executive"] .ev-headline {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  font-size: min(calc(var(--u) * 10.5), 58px);
+}
+.ev-root[data-text="executive"] .ev-kicker {
+  color: var(--ev-accent);
+  letter-spacing: 0.24em;
+  font-size: 0.72em;
 }
 .ev-root[data-text="heritage"] .ev-headline {
   font-weight: 400;
@@ -456,6 +469,15 @@
   background: color-mix(in srgb, var(--ev-on-main) 16%, transparent);
   color: var(--ev-on-main);
 }
+/* Executive on a dark page: the title band is deep navy with gold hairlines, not a bright block. */
+.ev-root[data-dark][data-text="executive"][data-template="modern"] .ev-heroBand {
+  --ev-on-main: var(--ev-ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ev-bg) 40%, #030B24), color-mix(in srgb, var(--ev-bg) 62%, #030B24));
+  border-block: 1px solid color-mix(in srgb, var(--ev-accent) 75%, transparent);
+}
+.ev-root[data-dark][data-text="executive"][data-template="modern"] .ev-heroBand .ev-chip {
+  border: 1px solid color-mix(in srgb, var(--ev-accent) 55%, transparent);
+}
 .ev-root[data-gradient="on"]:not([data-template="modern"]) .ev-heroBody {
   background: linear-gradient(180deg, color-mix(in srgb, var(--ev-bg) 88%, transparent), var(--ev-bg)), var(--ev-gradient);
 }
@@ -562,6 +584,15 @@
 .ev-root[data-text="heritage"] .ev-sectionTitle {
   font-weight: 400;
   letter-spacing: 0.03em;
+}
+.ev-root[data-text="executive"] .ev-sectionTitle {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.ev-root[data-text="executive"] .ev-sectionTitle::after {
+  width: 3.2em;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ev-accent), transparent);
 }
 .ev-root[data-text="formal"] .ev-sectionTitle {
   font-weight: 600;
@@ -984,6 +1015,8 @@
   border: 0.75px solid var(--ev-accent);
   border-radius: 0.6cqi;
 }
+.ev-linesExec { border-radius: 0; border-width: 1.2px; }
+.ev-linesExec::after { border-radius: 0; inset: 1.1cqi; border-width: 0.6px; }
 .ev-linesSingle::after { display: none; }
 .ev-linesSingle { inset: 4.4cqi; border-width: 1px; }
 .ev-linesBold { inset: 2.6cqi; border-width: 2.5px; }
@@ -2110,8 +2143,8 @@ button.ev-btn { cursor: pointer; }
 /* ───────── Dividers between sections that match the border (owner, 16 Nov
    2026: "traditional borders and lines in between the sections, nicely") ─────────
    Drawn as single-colour masks, so they take the event's accent colour. */
-.ev-root:is([data-border="royal"], [data-border="ornate"], [data-border="mandala"], [data-border="marigold"], [data-border="floral"], [data-border="fine_line"], [data-border="dhaka"], [data-border="khukuri"], [data-border="art_deco"], [data-border="laurel"]) .ev-section { position: relative; border-top-color: transparent; }
-.ev-root:is([data-border="royal"], [data-border="ornate"], [data-border="mandala"], [data-border="marigold"], [data-border="floral"], [data-border="fine_line"], [data-border="dhaka"], [data-border="khukuri"], [data-border="art_deco"], [data-border="laurel"]) .ev-section::before {
+.ev-root:is([data-border="royal"], [data-border="ornate"], [data-border="mandala"], [data-border="marigold"], [data-border="floral"], [data-border="fine_line"], [data-border="executive"], [data-border="dhaka"], [data-border="khukuri"], [data-border="art_deco"], [data-border="laurel"]) .ev-section { position: relative; border-top-color: transparent; }
+.ev-root:is([data-border="royal"], [data-border="ornate"], [data-border="mandala"], [data-border="marigold"], [data-border="floral"], [data-border="fine_line"], [data-border="executive"], [data-border="dhaka"], [data-border="khukuri"], [data-border="art_deco"], [data-border="laurel"]) .ev-section::before {
   content: ""; position: absolute; top: 0; left: 50%; width: min(64%, 300px); height: 24px; transform: translate(-50%, -50%);
   background: var(--ev-accent); pointer-events: none;
   -webkit-mask: var(--divider) center / contain no-repeat; mask: var(--divider) center / contain no-repeat;
@@ -2121,6 +2154,7 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border="mandala"] { --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cpath d='M8 12 H112 M188 12 H292' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='122' cy='12' r='1.8'/%3E%3Ccircle cx='130' cy='12' r='2.4'/%3E%3Ccircle cx='170' cy='12' r='2.4'/%3E%3Ccircle cx='178' cy='12' r='1.8'/%3E%3Cpath d='M150 21 C144 15 144 7 150 2 C156 7 156 15 150 21Z'/%3E%3Cpath d='M150 21 C142 19 138 13 138 9 C144 11 148 15 150 21Z M150 21 C158 19 162 13 162 9 C156 11 152 15 150 21Z' opacity='0.75'/%3E%3C/svg%3E"); }
 .ev-root[data-border="marigold"] { --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cpath d='M20 6 Q150 26 280 6' fill='none' stroke='black' stroke-width='1.2'/%3E%3Ccircle cx='30' cy='7.5' r='3.4'/%3E%3Ccircle cx='60' cy='11.2' r='3.4'/%3E%3Ccircle cx='90' cy='13.9' r='3.4'/%3E%3Ccircle cx='120' cy='15.5' r='3.4'/%3E%3Ccircle cx='150' cy='16.0' r='4.2'/%3E%3Ccircle cx='180' cy='15.5' r='3.4'/%3E%3Ccircle cx='210' cy='13.9' r='3.4'/%3E%3Ccircle cx='240' cy='11.2' r='3.4'/%3E%3Ccircle cx='270' cy='7.5' r='3.4'/%3E%3C/svg%3E"); }
 .ev-root[data-border="floral"] { --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cpath d='M8 12 H112 M188 12 H292' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='155.5' cy='12.0' r='3.4'/%3E%3Ccircle cx='151.705' cy='17.225' r='3.4'/%3E%3Ccircle cx='145.545' cy='15.245' r='3.4'/%3E%3Ccircle cx='145.545' cy='8.755' r='3.4'/%3E%3Ccircle cx='151.705' cy='6.775' r='3.4'/%3E%3Cpath d='M128 12 C133 6 140 7 143 12 C140 17 133 18 128 12Z M172 12 C167 6 160 7 157 12 C160 17 167 18 172 12Z' opacity='0.8'/%3E%3C/svg%3E"); }
+.ev-root[data-border="executive"] { --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='1'/%3E%3C/linearGradient%3E%3ClinearGradient id='b'%3E%3Cstop offset='0'/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='10' y='11.4' width='118' height='1.2' fill='url(%23a)'/%3E%3Crect x='172' y='11.4' width='118' height='1.2' fill='url(%23b)'/%3E%3Cpath d='M150 4 L158 12 L150 20 L142 12Z'/%3E%3Cpath d='M133 12 l3 -3 l3 3 l-3 3Z M161 12 l3 -3 l3 3 l-3 3Z'/%3E%3C/svg%3E"); }
 .ev-root[data-border="fine_line"] { --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cpath d='M20 12 H132 M168 12 H280' fill='none' stroke='black' stroke-width='1.2'/%3E%3Cpath d='M150 5 L157 12 L150 19 L143 12Z'/%3E%3Ccircle cx='138' cy='12' r='1.8'/%3E%3Ccircle cx='162' cy='12' r='1.8'/%3E%3C/svg%3E"); }
 .ev-root[data-border="dhaka"] { --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cpath d='M10 16 L22 8 L34 16 L46 8 L58 16 L70 8 L82 16 L94 8 L106 16 L118 8 L130 16 L142 8 L154 16 L166 8 L178 16 L190 8 L202 16 L214 8 L226 16 L238 8 L250 16 L262 8 L274 16 L286 8' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .ev-root[data-border="khukuri"] { --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cpath d='M8 12 H104 M196 12 H292' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M4 12 L8 8 L12 12 L8 16Z M296 12 L292 8 L288 12 L292 16Z'/%3E%3C/svg%3E"); }
