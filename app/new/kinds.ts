@@ -49,7 +49,16 @@ const ROYAL: Look = { key: "sindoor", name: "Royal red & gold", palette: "sindoo
 const REGIMENT: Look = { key: "regiment", name: "Regimental", palette: "regimental", border: "khukuri", textStyle: "formal", template: "classic", photoStyle: "hero" };
 // Executive blue (owner, 30 Nov 2026): deep-blue gradient, white bold serif and fine gold lines; the corporate look, there for every event.
 const EXECUTIVE: Look = { key: "executive", name: "Executive blue", palette: "executive_blue", border: "executive", textStyle: "executive", template: "classic", photoStyle: "hero" };
+// The Heirloom collection (owner, 30 Nov 2026): four premium looks with gold foil lettering and a fine gold frame. Heirloom ivory is the one every new celebration starts on (2-minute promise); the others are one tap away.
+const HEIRLOOM: Look = { key: "heirloom", name: "Heirloom ivory", palette: "heirloom_ivory", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
+const RUBY: Look = { key: "ruby", name: "Ruby & gold", palette: "ruby_foil", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
+const EMERALD: Look = { key: "emerald", name: "Emerald & gold", palette: "emerald_foil", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
+const ROYAL_NAVY: Look = { key: "royal_navy", name: "Royal navy & gold", palette: "royal_navy_foil", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
 const GENERAL: Look[] = [
+  HEIRLOOM,
+  RUBY,
+  EMERALD,
+  ROYAL_NAVY,
   { key: "indigo", name: "Marigold & indigo", palette: "marigold_indigo", border: "fine_line", textStyle: "classic", template: "classic", photoStyle: "hero" },
   ROYAL,
   { key: "rose", name: "Rose and gold", palette: "lali_gurans", border: "floral", textStyle: "elegant", template: "classic", photoStyle: "arch" },

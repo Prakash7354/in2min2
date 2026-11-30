@@ -8,7 +8,7 @@
 
 export type Scale = "personal" | "celebration" | "community";
 export type Template = "classic" | "modern" | "festive" | "sport";
-export type TextStyle = "classic" | "formal" | "executive" | "elegant" | "calligraphy" | "heritage" | "contemporary" | "clean" | "bold" | "playful" | "handwritten";
+export type TextStyle = "classic" | "formal" | "executive" | "elegant" | "calligraphy" | "gold_foil" | "heritage" | "contemporary" | "clean" | "bold" | "playful" | "handwritten";
 export type PhotoStyle = "hero" | "arch" | "polaroid" | "split" | "heart";
 export type Parking = "unknown" | "none" | "free" | "paid" | "street";
 export type PlanKey = "popup" | "season" | "half_year" | "keepsake" | "community" | "festive" | "memorial";
@@ -56,7 +56,7 @@ export type EventType = {
 
 export const EVENT_TYPES: EventType[] = [
   { key: "birthday", tag: "popular", label: "Birthday", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: true, sensitive: false,
-    line: "Any age, any size", starLabel: "The birthday person", palette: "confetti_brights", textStyle: "playful", borders: ["balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "polaroid", tone: "Fun and playful" },
+    line: "Any age, any size", starLabel: "The birthday person", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
   { key: "pasni", tag: "popular", label: "Pasni (rice feeding)", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Baby's first rice", starLabel: "The child", palette: "marigold_indigo", textStyle: "heritage", borders: ["marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "party", label: "Party", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: false, sensitive: false,
@@ -64,11 +64,11 @@ export const EVENT_TYPES: EventType[] = [
   { key: "ceremony", label: "Family ceremony", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Puja, naming, blessing", starLabel: "Who it's for", palette: "saffron", textStyle: "heritage", borders: ["marigold", "mandala", "imperial_gold", "royal", "dhaka", "ornate"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "wedding", tag: "popular", label: "Wedding", scale: "celebration", theme: "classic", toggles: { gift_registry: true, guestbook: true }, repeatsYearly: true, sensitive: false,
-    line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "red_gold", textStyle: "calligraphy", borders: ["royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "mandala", "fine_line", "imperial_gold"], photoStyle: "arch", tone: "Formal and elegant" },
+    line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "mandala", "fine_line", "imperial_gold"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "engagement", label: "Engagement", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: false, sensitive: false,
-    line: "Tika, ring ceremony", starLabel: "The couple", palette: "burgundy_gold", textStyle: "elegant", borders: ["imperial_gold", "floral", "royal", "red_roses", "watercolour_roses", "golden_leaves", "ornate", "art_deco", "stars"], photoStyle: "arch", tone: "Warm and welcoming" },
+    line: "Tika, ring ceremony", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "imperial_gold", "floral", "royal", "red_roses", "watercolour_roses", "golden_leaves", "ornate", "art_deco", "stars"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "anniversary", label: "Wedding anniversary", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
-    line: "Silver, golden or any year", starLabel: "The couple", palette: "black_gold", textStyle: "elegant", borders: ["imperial_gold", "art_deco", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line"], photoStyle: "arch", tone: "Warm and welcoming" },
+    line: "Silver, golden or any year", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "imperial_gold", "art_deco", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "bratabandha", label: "Bratabandha", scale: "celebration", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Sacred thread ceremony", starLabel: "The boy", palette: "saffron", textStyle: "heritage", borders: ["mandala", "imperial_gold", "royal", "marigold", "dhaka", "ornate"], photoStyle: "arch", tone: "Festive and joyful" },
   { key: "reunion", tag: "new", label: "Reunion or regimental day", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
@@ -350,6 +350,15 @@ export const PALETTES: Palette[] = [
     party: ["#E6C876", "#FFFFFF", "#4FB8F0", "#9CC9F5", "#F2DFA6", "#1E90E0"] },
   { key: "executive_midnight", tag: "new", name: "Executive Midnight", family: "Luxe", dark: true, bg: "#0A1F4D", bg2: "#14337A", wash: "glow", main: "#E9CF86", onMain: "#0A1F4D", accent: "#C9A94F", onAccent: "#0A1F4D", soft: "#081840", ink: "#FFFFFF", muted: "#C9D6F0",
     party: ["#E9CF86", "#FFFFFF", "#6C8CFF", "#9CC9F5", "#C9A94F", "#2F5BD6"] },
+  // Heirloom collection (owner, 30 Nov 2026): the four premium looks, each on its own colour, all with gold foil lettering and a fine gold frame. Every pair is checked by npm run test:db.
+  { key: "heirloom_ivory", tag: "new", name: "Heirloom Ivory", family: "Luxe", bg: "#FAF5EA", bg2: "#EFE2C6", wash: "up", main: "#6E1B35", onMain: "#FFFFFF", accent: "#A87A22", onAccent: "#1D1405", soft: "#F0E4CB", ink: "#3B1A1F", muted: "#6B5547",
+    party: ["#6E1B35", "#C8973C", "#E9C56D", "#A85C68", "#F1E7D1", "#4A0F27"] },
+  { key: "ruby_foil", tag: "new", name: "Ruby & Gold", family: "Luxe", dark: true, bg: "#5E0A1A", bg2: "#8A1E36", wash: "glow", main: "#F1D28A", onMain: "#3E0A12", accent: "#E8B04B", onAccent: "#3E0A12", soft: "#4A0715", ink: "#FFF6E3", muted: "#EAD3C0",
+    party: ["#F1D28A", "#E8B04B", "#FFF6E3", "#C23A56", "#8A1E36", "#FFD9A8"] },
+  { key: "emerald_foil", tag: "new", name: "Emerald & Gold", family: "Luxe", dark: true, bg: "#0B4A38", bg2: "#12684F", wash: "glow", main: "#F1D28A", onMain: "#06291F", accent: "#D2A848", onAccent: "#06291F", soft: "#083A2B", ink: "#FFF8E6", muted: "#D6E6DB",
+    party: ["#F1D28A", "#D2A848", "#FFF8E6", "#3DBE82", "#12684F", "#F2C4BF"] },
+  { key: "royal_navy_foil", tag: "new", name: "Royal Navy & Gold", family: "Luxe", dark: true, bg: "#0E1B4D", bg2: "#22398A", wash: "glow", main: "#EFCF86", onMain: "#0A1544", accent: "#D4AE55", onAccent: "#0A1544", soft: "#0A1544", ink: "#FFFFFF", muted: "#CBD5F0",
+    party: ["#EFCF86", "#D4AE55", "#FFFFFF", "#6C8CFF", "#22398A", "#9CC9F5"] },
   // Formal: regimental days, memorials, corporate, charities, anniversaries
   { key: "navy_gold", tag: "popular", name: "Navy & Gold", family: "Formal", bg: "#FBF8F1", main: "#14213D", onMain: "#FFFFFF", accent: "#C9A23F", onAccent: "#14213D", soft: "#ECE5D3", ink: "#14213D", muted: "#535A6B" },
   { key: "regimental", name: "Regimental Green", family: "Formal", bg: "#F7F5EE", main: "#1F3A2E", onMain: "#FFFFFF", accent: "#B8973A", onAccent: "#13261D", soft: "#E3E6D8", ink: "#13261D", muted: "#4F5B52" },
@@ -500,6 +509,9 @@ export const TEXT_STYLES: TextStyleDef[] = [
     display: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
   { key: "calligraphy", name: "Calligraphy", feel: "Flowing script for weddings",
     display: `var(--f-great-vibes), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
+  // Gold foil (owner, 30 Nov 2026): the luxury script in shimmering gold, always gold whatever the page's colours; the Heirloom ivory start look uses it.
+  { key: "gold_foil", name: "Gold foil", feel: "Shimmering gold script: the most luxurious",
+    display: `var(--f-great-vibes), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
   { key: "heritage", name: "Heritage", feel: "Bold, beautiful Nepali and Hindi headlines",
     display: `var(--f-rozha), ${SCRIPTS_TIRO}, Georgia, serif`, body: `${SCRIPTS_MUKTA}, system-ui, sans-serif` },
   { key: "contemporary", name: "Contemporary", feel: "Soft modern serif",
@@ -599,12 +611,13 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches";
+  | "executive" | "gold_flower_frame" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches";
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag }[] = [
   { key: "none", name: "Plain", line: "No border: let the words speak" },
   { key: "fine_line", name: "Fine lines", line: "A thin double frame: formal and quiet" },
   { key: "ornate", tag: "popular", name: "Ornate scrolls", line: "Curled corners, like an engraved card" },
+  { key: "gold_flower_frame", tag: "new", name: "Gold flower frame", line: "A double gold frame, gold line-art flowers and a fine damask edge: the most luxurious" },
   { key: "executive", tag: "new", name: "Executive lines", line: "A fine double gold frame with a glinting rule: dinners, awards, launches" },
   { key: "art_deco", name: "Art Deco", line: "Gold fans and steps: galas and anniversaries" },
   { key: "royal", tag: "new", name: "Royal frame", line: "Gold filigree corners and a lotus crest, like a printed wedding card" },

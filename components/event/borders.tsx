@@ -797,7 +797,7 @@ function Bloom({ x, y, r, cls, n = 7, rings = 3, rot = 0, centre = "ev-fa" }: { 
 }
 
 // A leafy branch: a thin stem with leaves alternating along it.
-function Branch({ p0, c, p2, n, size, cls = "ev-fl", from = 0.12, vein = true }: { p0: Pt; c: Pt; p2: Pt; n: number; size: number; cls?: string; from?: number; vein?: boolean }) {
+function Branch({ p0, c, p2, n, size, cls = "ev-fl", from = 0.12, vein = true, stem = "ev-sl", sw = 1.1 }: { p0: Pt; c: Pt; p2: Pt; n: number; size: number; cls?: string; from?: number; vein?: boolean; stem?: string; sw?: number }) {
   const leaves = Array.from({ length: n }, (_, i) => {
     const t = from + (i / Math.max(1, n - 1)) * (0.98 - from);
     const q = quad(p0, c, p2, t);
@@ -812,7 +812,7 @@ function Branch({ p0, c, p2, n, size, cls = "ev-fl", from = 0.12, vein = true }:
   });
   return (
     <>
-      <path d={`M${p0.x} ${p0.y} Q${c.x} ${c.y} ${p2.x} ${p2.y}`} className="ev-sl" strokeWidth="1.1" strokeLinecap="round" />
+      <path d={`M${p0.x} ${p0.y} Q${c.x} ${c.y} ${p2.x} ${p2.y}`} className={stem} strokeWidth={sw} strokeLinecap="round" />
       {leaves}
     </>
   );
@@ -974,15 +974,16 @@ function LaliGurans() {
 
 // 4. Gold line blooms: fine drawn outlines with a hint of colour and
 //    sparkles, for New Year and evenings.
-function LineBloom({ x, y, r, n = 8, rot = 0 }: { x: number; y: number; r: number; n?: number; rot?: number }) {
+function LineBloom({ x, y, r, n = 8, rot = 0, tone = "ev-sm" }: { x: number; y: number; r: number; n?: number; rot?: number; tone?: "ev-sm" | "ev-sa" }) {
+  const accent = tone === "ev-sa";
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot})`} className="ev-sm" strokeLinecap="round" strokeLinejoin="round">
+    <g transform={`translate(${x} ${y}) rotate(${rot})`} className={tone} strokeLinecap="round" strokeLinejoin="round">
       {[1, 0.74, 0.5].map((f, k) =>
         Array.from({ length: n }, (_, i) => (
-          <path key={`${k}-${i}`} d={petalPath(r1(r * f), r1(r * f * 0.42))} transform={`rotate(${r1((360 / n) * i + k * (180 / n))})`} strokeWidth={k ? 0.6 : 0.85} className={k === 0 ? "ev-sm ev-fm-soft" : "ev-sm"} />
+          <path key={`${k}-${i}`} d={petalPath(r1(r * f), r1(r * f * 0.42))} transform={`rotate(${r1((360 / n) * i + k * (180 / n))})`} strokeWidth={k ? 0.6 : 0.85} className={k === 0 ? `${tone} ${accent ? "ev-fa-soft" : "ev-fm-soft"}` : tone} />
         ))
       )}
-      <circle r={r1(r * 0.1)} className="ev-fm" stroke="none" />
+      <circle r={r1(r * 0.1)} className={accent ? "ev-fa" : "ev-fm"} stroke="none" />
     </g>
   );
 }
@@ -1000,6 +1001,38 @@ function GoldLineBlooms() {
       {sparks.map(([x, y, r], i) => <path key={i} d={sparklePath(x, y, r)} className="ev-fm" />)}
       {[[104, 12], [12, 104], [92, 46], [48, 90]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.3" className="ev-fm" />)}
     </Corners>
+  );
+}
+
+// ─────────────── Gold flower frame (owner, 30 Nov 2026) ───────────────
+// The Heirloom collection's border: a double gold frame (the gradient is the
+// same gold on every colour), gold line-art flowers climbing the bottom
+// corners with small sprigs at the top, and a fine damask pattern worked into
+// the paper along the edges that fades out behind the words. Flowers take the
+// event's accent colour. Drawn here, so in2min2 owns it outright.
+function GoldFlowerFrame() {
+  const sw = 0.9;
+  return (
+    <>
+      <span className="ev-damask" />
+      <span className="ev-lines ev-linesFoil" />
+      {/* Bottom corners: drawn from the corner outwards, then turned over by <Corners>. */}
+      <Corners vb="0 0 140 200" width="40cqi" only={["bl", "br"]}>
+        <Branch p0={{ x: 12, y: 14 }} c={{ x: 4, y: 100 }} p2={{ x: 26, y: 192 }} n={8} size={13} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.16} />
+        <Branch p0={{ x: 14, y: 12 }} c={{ x: 80, y: 6 }} p2={{ x: 134, y: 30 }} n={6} size={13} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.28} />
+        <LineBloom x={44} y={46} r={31} n={9} rot={8} tone="ev-sa" />
+        <LineBloom x={26} y={118} r={14} n={7} rot={20} tone="ev-sa" />
+        <LineBloom x={112} y={36} r={13} n={7} rot={34} tone="ev-sa" />
+        <LineBloom x={78} y={94} r={9} n={6} rot={0} tone="ev-sa" />
+        {[[70, 18], [16, 76], [100, 66], [40, 150]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.5" className="ev-fa" />)}
+      </Corners>
+      {/* Top corners: a small sprig. */}
+      <Corners vb="0 0 90 90" width="22cqi" only={["tl", "tr"]}>
+        <Branch p0={{ x: 10, y: 12 }} c={{ x: 6, y: 50 }} p2={{ x: 16, y: 84 }} n={4} size={9} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.25} />
+        <Branch p0={{ x: 12, y: 10 }} c={{ x: 48, y: 6 }} p2={{ x: 84, y: 16 }} n={4} size={9} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.25} />
+        <LineBloom x={24} y={24} r={15} n={8} rot={10} tone="ev-sa" />
+      </Corners>
+    </>
   );
 }
 
@@ -1088,6 +1121,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   none: () => null,
   fine_line: FineLine,
   executive: Executive,
+  gold_flower_frame: GoldFlowerFrame,
   ornate: Ornate,
   art_deco: ArtDeco,
   royal: Royal,
