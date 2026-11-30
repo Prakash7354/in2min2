@@ -11,7 +11,7 @@
 
 import { FESTIVE_UNTIL, PLANS, formatPence, plan } from "@/lib/catalog";
 
-export const HELP_UPDATED = "27 November 2026";
+export const HELP_UPDATED = "30 November 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -21,6 +21,7 @@ export type Block =
   | { list: string[] }
   | { tip: string }
   | { warn: string }
+  | { qr: string; caption: string }   // a QR code that opens `qr` (a full address)
   | { table: string[][] };
 
 export type Group = { key: string; title: string; line: string };
@@ -43,6 +44,7 @@ export const GROUPS: Group[] = [
   { key: "share", title: "Sharing", line: "Publish, send and keep it private" },
   { key: "guests", title: "Replies and guests", line: "Who is coming, and what they need" },
   { key: "photos", title: "Photos on the day and after", line: "Guests' photos, the TV and keeping them" },
+  { key: "app", title: "in2min2 as an app", line: "On your home screen, on your phone and computer" },
   { key: "plans", title: "Plans, payment and your page", line: "What's free, how long it's online, closing" },
   { key: "privacy", title: "Privacy and contact", line: "Your data, and how to reach us" },
 ];
@@ -102,8 +104,9 @@ export const ARTICLES: Article[] = [
       { list: ["use the AI writer", "publish your page", "look at replies or photos"] },
       { p: "There is no password. We email you a code (see [Sign in with an email code](/help/sign-in))." },
       { p: "**Your guests never need an app or an account.** They open your link and reply." },
+      { p: "**You don't need an app either.** in2min2 works in your browser. If you like, you can [add it to your home screen](/help/add-to-home-screen) so it opens like an app." },
     ],
-    related: ["sign-in", "first-invitation"],
+    related: ["sign-in", "first-invitation", "web-app"],
   },
   {
     slug: "sign-in", group: "start", title: "Sign in with an email code (what to do if it doesn't arrive)",
@@ -547,6 +550,114 @@ export const ARTICLES: Article[] = [
     related: ["how-long-online", "delete-event-account", "photos-wall"],
   },
 
+  // ───────────── in2min2 as an app ─────────────
+  {
+    slug: "web-app", group: "app", title: "Is there an in2min2 app? What is the web app?",
+    summary: "No app store needed. in2min2 opens in your browser, and you can add it to your home screen so it works like an app.",
+    also: "app download install app store play store ios android iphone pwa web app home screen",
+    body: [
+      { p: "**You don't need to download anything.** in2min2 works in the browser on any phone, tablet or computer." },
+      { p: "If you like, you can add it to your home screen. It then gets its own icon and opens full-screen, like an app. This is the **web app**. It is the same in2min2, with the same account and the same events." },
+      { h: "Why it is not in an app store" },
+      { list: [
+        "**Getting it:** from a shop you search, download and wait. Here it is two taps in your browser.",
+        "**Space:** shop apps usually take tens of MB or more. This takes very little.",
+        "**Updates:** you never have to update it. You always get the newest version.",
+        "**Taking it off:** press and hold the icon, then remove it, like any other app.",
+        "**Your events:** the same account and the same events, whichever way you open it.",
+      ] },
+      { h: "Your guests never need it" },
+      { p: "Guests open your link and reply. They are never asked to install anything. The home-screen option is only for you, the host, inside the builder." },
+      { tip: "The web app is optional. If you only make one invitation, you can skip it and just sign in on the website when you need to." },
+      { p: "To add it, see [Add in2min2 to your home screen](/help/add-to-home-screen)." },
+    ],
+    related: ["add-to-home-screen", "phone-and-computer", "remove-the-app"],
+  },
+  {
+    slug: "add-to-home-screen", group: "app", title: "Add in2min2 to your home screen (iPhone, Android and computer)",
+    summary: "Two or three taps. Sign in first, then add it.",
+    also: "install add to home screen icon shortcut iphone safari android chrome laptop dock",
+    body: [
+      { warn: "**Sign in first.** On an iPhone, the home-screen app starts with nothing saved in it, so you sign in again with the same email. An event you have not published yet stays in the browser where you made it. Publish it first, then add in2min2 to your home screen." },
+      { h: "iPhone or iPad (Safari)" },
+      { steps: [
+        "Open in2min2.com/new in **Safari** and sign in.",
+        "Tap the **Share** button (a square with an arrow) at the bottom of the screen.",
+        "Scroll down and tap **Add to Home Screen**.",
+        "Tap **Add**. The in2min2 icon now sits with your other apps.",
+      ] },
+      { h: "Android (Chrome)" },
+      { steps: [
+        "Open in2min2.com/new in **Chrome** and sign in.",
+        "In the builder, tap **You**, then **Add in2min2 to your home screen**, then **Install**. Or tap the **⋮** menu and choose **Install app** or **Add to Home screen**.",
+        "Tap **Install**. The in2min2 icon now sits with your other apps.",
+      ] },
+      { h: "Computer (Chrome or Edge)" },
+      { steps: [
+        "Open in2min2.com/new and sign in.",
+        "Click the small install icon at the right end of the address bar, or open **You** and tap **Add in2min2 to this computer**.",
+        "It opens in its own window. On a Mac with Safari, choose **File**, then **Add to Dock**.",
+      ] },
+      { h: "The quick way: scan this" },
+      { qr: "https://in2min2.com/new", caption: "Scan with your phone's camera to open in2min2. Sign in, then follow the steps above." },
+      { h: "If you can't find the option" },
+      { list: [
+        "On an iPhone, use **Safari**. If you opened the link from inside WhatsApp, Facebook or Instagram, tap the **⋯** or share icon and choose **Open in Safari** first.",
+        "On Android, use **Chrome**. Some other browsers hide the option in their menu.",
+        "Already added it? Look for the icon on your home screen or in your app list.",
+      ] },
+    ],
+    related: ["web-app", "phone-and-computer", "remove-the-app"],
+  },
+  {
+    slug: "phone-and-computer", group: "app", title: "Use in2min2 on your phone and your computer",
+    summary: "Sign in with the same email on both. Your events are waiting on each.",
+    also: "laptop desktop phone sync devices same account switch computer",
+    body: [
+      { p: "Your events belong to your account, not to one device. Sign in with the **same email** on your phone and your computer, and both show the same events." },
+      { h: "What works well where" },
+      { list: [
+        "**Computer:** the builder on the left and a live preview on the right, which is easier for long words, the day plan and the guest list.",
+        "**Phone:** quick changes, Replies on the way to the venue, Announce on the day, and the photo wall.",
+      ] },
+      { h: "Switch between them" },
+      { steps: [
+        "On the other device, open in2min2.com/new and sign in with the same email.",
+        "Tap **You**, then **Your events**, and tap the event.",
+      ] },
+      { tip: "On a computer, **You** shows a QR code. Scan it with your phone to open in2min2 there." },
+      { warn: "An event you have **not published yet**, or changes that are **not live yet**, stay on the device where you made them. They show as \"Only on this phone\" or \"Changes not live yet\". Publish or update first to see them everywhere." },
+    ],
+    related: ["add-to-home-screen", "sign-in", "publish-your-invitation"],
+  },
+  {
+    slug: "remove-the-app", group: "app", title: "Take in2min2 off your phone, or free up space",
+    summary: "Press and hold the icon, then remove it. Your events stay in your account.",
+    also: "uninstall remove delete app icon free up space storage memory phone full",
+    body: [
+      { warn: "Removing the icon does **not** delete your events, your account, or your guests' replies and photos. They stay safe in your account." },
+      { h: "iPhone or iPad" },
+      { steps: [
+        "Press and hold the in2min2 icon.",
+        "Tap **Remove App**, then **Delete App**.",
+      ] },
+      { h: "Android" },
+      { steps: [
+        "Press and hold the in2min2 icon.",
+        "Tap **Uninstall** or **Remove**, then confirm.",
+      ] },
+      { h: "Computer" },
+      { list: [
+        "**Chrome or Edge:** open the in2min2 window, click the **⋮** menu, then **Uninstall in2min2**.",
+        "**Mac Dock (Safari):** right-click the icon, choose **Options**, then **Remove from Dock**.",
+      ] },
+      { h: "If your phone is short of space" },
+      { p: "in2min2 takes very little room. Before you remove anything else, note that photos a guest has chosen but not yet sent wait on their phone until they send, and an unpublished draft stays on the phone where you made it. Publish the draft first." },
+      { p: "To stop your event page showing, or delete the event or your account, see [Delete my event or my account](/help/delete-event-account) and [How long does my page stay online](/help/how-long-online)." },
+    ],
+    related: ["web-app", "delete-event-account", "how-long-online"],
+  },
+
   // ───────────── Plans, payment and your page ─────────────
   {
     slug: "plans-and-prices", group: "plans", title: "What is free, and what do the paid plans add?",
@@ -697,5 +808,5 @@ export function plainText(blocks: Block[]): string {
   const strip = (s: string) => s.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   return blocks.map((b) =>
     "p" in b ? strip(b.p) : "h" in b ? strip(b.h) : "steps" in b ? b.steps.map(strip).join(" ") : "list" in b ? b.list.map(strip).join(" ")
-      : "tip" in b ? strip(b.tip) : "warn" in b ? strip(b.warn) : b.table.map((r) => r.join(" ")).join(" ")).join(" ");
+      : "tip" in b ? strip(b.tip) : "warn" in b ? strip(b.warn) : "qr" in b ? strip(b.caption) : b.table.map((r) => r.join(" ")).join(" ")).join(" ");
 }

@@ -588,6 +588,9 @@
 .s-htip b { color: var(--s-teal-deep); }
 .s-hwarn { background: #fff1dd; box-shadow: inset 0 0 0 2px rgba(244, 124, 32, 0.45); }
 .s-hwarn b { color: #a64b00; }
+.s-hqr { margin: 18px 0 0; display: flex; align-items: center; gap: 18px; padding: 14px 16px; border-radius: 18px; background: var(--s-card); box-shadow: var(--s-shadow); }
+.s-hqrcode { width: 132px; height: 132px; flex: none; border-radius: 10px; }
+.s-hqr figcaption { font-size: 16px; line-height: 1.45; }
 .s-htable { margin-top: 16px; overflow-x: auto; border-radius: 18px; background: var(--s-card); box-shadow: var(--s-shadow); }
 .s-htable table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
 .s-htable th, .s-htable td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(15, 42, 79, 0.1); white-space: nowrap; }

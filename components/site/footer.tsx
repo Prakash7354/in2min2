@@ -23,6 +23,7 @@ export function SiteFooter() {
           <Link href="/#questions">Questions</Link>
           <Link href="/new/guide">Step-by-step guide</Link>
           <Link href="/help">Help library</Link>
+          <Link href="/help/add-to-home-screen">Add to your phone</Link>
           <Link href="/contact">Contact us</Link>
           <a href="mailto:hello@in2min2.com">hello@in2min2.com</a>
         </nav>

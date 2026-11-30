@@ -1,8 +1,9 @@
 // Shows a help article's blocks (lib/help.ts): paragraphs, steps, lists,
-// tips, warnings and tables. Words may hold **bold** and [label](/link).
+// tips, warnings, tables and QR codes. Words may hold **bold** and [label](/link).
 
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { QrCode } from "@/components/qr-code";
 import type { Block } from "@/lib/help";
 
 const MARK = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
@@ -27,6 +28,12 @@ export function HelpBody({ blocks }: { blocks: Block[] }) {
         if ("list" in b) return <ul key={i} className="s-hlist">{b.list.map((x, j) => <li key={j}><Inline text={x} /></li>)}</ul>;
         if ("tip" in b) return <p key={i} className="s-hnote s-htip"><b>Tip</b><span><Inline text={b.tip} /></span></p>;
         if ("warn" in b) return <p key={i} className="s-hnote s-hwarn"><b>Please note</b><span><Inline text={b.warn} /></span></p>;
+        if ("qr" in b) return (
+          <figure key={i} className="s-hqr">
+            <QrCode text={b.qr} label={b.caption} className="s-hqrcode" />
+            <figcaption>{b.caption}</figcaption>
+          </figure>
+        );
         return (
           <div key={i} className="s-htable" role="region" tabIndex={0} aria-label="Table">
             <table>

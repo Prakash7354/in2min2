@@ -49,7 +49,7 @@ export default async function HelpArticle({ params }: PageProps<"/help/[slug]">)
         { "@type": "ListItem", position: 3, name: a.title, item: `${SITE}/help/${a.slug}` },
       ] },
       { "@type": "Article", headline: a.title, description: a.summary, articleBody: plainText(blocks), inLanguage: "en-GB",
-        dateModified: "2026-11-27", mainEntityOfPage: `${SITE}/help/${a.slug}`, author: { "@type": "Organization", name: "in2min2" }, publisher: { "@type": "Organization", name: "in2min2", url: `${SITE}/` } },
+        dateModified: "2026-11-30", mainEntityOfPage: `${SITE}/help/${a.slug}`, author: { "@type": "Organization", name: "in2min2" }, publisher: { "@type": "Organization", name: "in2min2", url: `${SITE}/` } },
     ],
   };
   return (

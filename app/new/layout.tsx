@@ -14,11 +14,17 @@
 
 import type { Metadata, Viewport } from "next";
 import { eventFontVariables } from "@/components/event/fonts";
+import PwaSetup from "@/components/pwa-setup";
 import "./new.css";
 
 export const metadata: Metadata = {
   title: "in2min2 · Make your invitation in two minutes",
   description: "Beautiful invitations and event pages in two minutes, free to start: replies, photos and comments on the day, and a thank-you page after.",
+  // The host's app on the home screen (no app store). Only /new links the
+  // manifest, so guests' pages never offer to install. Icons: public/pwa/.
+  manifest: "/app.webmanifest",
+  appleWebApp: { title: "in2min2", statusBarStyle: "black" },
+  icons: { apple: "/pwa/apple-touch-180.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#0e0c1c" };
@@ -30,6 +36,7 @@ export default function NewLayout({ children }: LayoutProps<"/new">) {
     <div id="b2" className={`b2 ${eventFontVariables}`} data-theme="dark" suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: setTheme }} />
       {children}
+      <PwaSetup />
     </div>
   );
 }

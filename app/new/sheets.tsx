@@ -26,6 +26,7 @@ import { dateLine } from "./kinds";
 import { previewAt } from "./panels/preview";
 import { DRAFT } from "@/components/legal/legal-page";
 import { EventsBody } from "./events";
+import { InstallRow } from "./install";
 import { Chips, Hint, markHint, RoundButton, Sheet, Toggle, useTheme } from "./ui";
 import { CAPTCHA_FAILED, useCaptcha } from "@/components/captcha";
 
@@ -454,6 +455,8 @@ function AccountBody() {
           <span className="b2-grow"><strong>Start a new event</strong><small>“{b.d.title || t.label}” stays in Your events</small></span>
         </button>
       )}
+
+      <InstallRow />
 
       <Link className="b2-row" href="/new/guide">
         <span className="b2-ico b2-ico-soft" aria-hidden="true"><Icon name="book" className="" /></span>

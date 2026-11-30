@@ -16,6 +16,7 @@ import { useB2 } from "./context";
 import { TYPE_ART } from "./kinds";
 import type { Panel } from "./nav";
 import { YourEventsChip } from "./events";
+import { InstallNudge } from "./install";
 import { TopButtons } from "./sheets";
 import { BottomBar, Hint, markHint, PANEL_HUE, spring, useHint } from "./ui";
 
@@ -71,6 +72,7 @@ export function Home() {
         </motion.section>
 
         {b.pub.note && <p className="b2-note">{b.pub.note}</p>}
+        <InstallNudge />
         {!live && missing.length > 0 && (
           <button type="button" className="b2-note b2-notebtn" data-tone="warn" onClick={() => b.goToMissing()}>
             <span><strong>Still needed to publish:</strong> {missing.map((m) => m.text.toLowerCase()).join(", ")}.</span>

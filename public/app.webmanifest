@@ -1,0 +1,18 @@
+{
+  "id": "/new",
+  "name": "in2min2: invitations and event pages",
+  "short_name": "in2min2",
+  "description": "Make your invitation in two minutes, see who is coming, and collect everyone's photos.",
+  "lang": "en-GB",
+  "start_url": "/new?source=app",
+  "scope": "/new",
+  "display": "standalone",
+  "background_color": "#0e0c1c",
+  "theme_color": "#0e0c1c",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

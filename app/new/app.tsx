@@ -17,6 +17,7 @@ import { applyType, clearDraft, fingerprint, loadDraft, markBoxes, missingForPub
 import { saveMedia } from "@/lib/media-upload";
 import { listMyEvents, loadEvent, readShelf, shelfKey, shelve, takeFromShelf, worthKeeping, type MyEvent, type Shelved } from "@/lib/my-events";
 import { publishDraft } from "@/lib/publish";
+import { isStandalone } from "@/lib/pwa";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "../builder/account";
 import { usePhotos } from "../builder/photos";
@@ -103,6 +104,15 @@ export default function Builder2() {
       document.removeEventListener("visibilitychange", onHide);
     };
   }, []);
+
+  // Opened from the home-screen icon by a signed-in host with nothing started
+  // on this device: go straight to Your events, not the welcome screen.
+  const landed = useRef(false);
+  useEffect(() => {
+    if (landed.current || !session || nav.sheet || !isStandalone()) return;
+    landed.current = true;
+    if (!latest.current.eventType) go({ sheet: "events" });
+  }, [session, nav.sheet, go]);
 
   // Back: close the sheet, then the panel, then the previous Quick start screen.
   const back = useCallback(() => navBack((cur) => {

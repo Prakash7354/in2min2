@@ -5,6 +5,8 @@
 // themselves next time the page is open (CONCEPT 12a). Where the phone
 // can't keep them (some private-browsing modes), they wait in memory instead.
 
+import { keepMySavedData } from "@/lib/persist-storage";
+
 export type Queued = {
   qid: string;
   wall: string;                   // "{type}/{slug}"
@@ -48,6 +50,7 @@ function run<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<
 }
 
 export async function queuePut(item: Queued): Promise<void> {
+  keepMySavedData();
   const r = await run("readwrite", (s) => s.put(item));
   if (r === null) memory.set(item.qid, item);
 }

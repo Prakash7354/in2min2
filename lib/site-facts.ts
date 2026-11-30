@@ -23,6 +23,7 @@ export const QUESTIONS = [
   { q: "What is in2min2?", a: `${WHAT_IT_IS} Nothing to download, free to start, and you can stop whenever you like. Made in the UK, for families and communities of every culture.` },
   { q: "Is it really free?", a: "Yes. Until 31 January 2027 every family page is free, with up to 300 people and 300 photos, online until 90 days after your event. From 1 February the Free plan is free for ever: up to 100 people and 25 photos, online for 14 days from the day you publish. Paid plans, from £9, add more people and photos and keep your page online until 90, 6 or 12 months after the event. Memorials are always free." },
   { q: "Do my guests need an app or an account?", a: "No. They open your link on any phone, tablet or computer. Only you, the host, sign in, with a code we email you." },
+  { q: "Is there an app to download?", a: "You don’t need one. in2min2 works in your browser on a phone, tablet or computer, with nothing to download from a shop. If you like, you can add it to your home screen from your browser, so it opens like an app with its own icon, and take it off again by pressing and holding the icon. Your events stay in your account. Guests never install anything." },
   { q: "Which cultures and celebrations is it made for?", a: "Every culture. Weddings with mehndi, sangeet and haldi, Pasni (Annaprashan), Bratabandha, naming ceremonies, Lhosar, birthdays, Christmas, reunions and regimental days each come with their own questions, designs and ready-made words. For Diwali, Eid, Vaisakhi, Holi or Lunar New Year, choose a party or community event and name it your way." },
   { q: "Which languages can I use?", a: "English and Nepali are ready, in Nepali script or in English letters. Hindi, Punjabi, Gujarati, Bengali, Tamil, Tagalog and Polish are in beta. You can put two languages on one invitation." },
   { q: "Can guests tell me about food needs?", a: "Yes. When they reply, guests can tick vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free. You see the totals for the caterer and can copy the numbered list. You can switch the question off." },
@@ -56,9 +57,9 @@ export function siteJsonLd(now: number) {
         logo: `${SITE}/brand/logo.png`, email: CONTACT, slogan: "Create, invite, celebrate", description: TAGLINE, areaServed: "GB" },
       { "@type": "WebSite", "@id": `${SITE}/#website`, name: "in2min2", url: `${SITE}/`, inLanguage: "en-GB", publisher: org },
       { "@type": "WebApplication", "@id": `${SITE}/#app`, name: "in2min2", url: `${SITE}/new`, description: WHAT_IT_IS,
-        applicationCategory: "LifestyleApplication", operatingSystem: "Any (works in a web browser)", inLanguage: ["en-GB", "ne"],
+        applicationCategory: "LifestyleApplication", installUrl: `${SITE}/help/add-to-home-screen`, operatingSystem: "Any (works in a web browser)", inLanguage: ["en-GB", "ne"],
         publisher: org, offers,
-        featureList: ["Online invitations and event pages", "Replies (RSVP) with numbers, food needs and places left", "Personal invitation links with each guest's name",
+        featureList: ["Online invitations and event pages", "Add to your home screen like an app, with no app store", "Replies (RSVP) with numbers, food needs and places left", "Personal invitation links with each guest's name",
           "AI writer in English and Nepali", "Day plan, menu, map and directions", "Guests' photo wall and live comments", "TV slideshow with a QR code", "Thank-you page after the event"] },
       { "@type": "FAQPage", "@id": `${SITE}/#questions`, mainEntity: QUESTIONS.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
     ],
@@ -79,6 +80,7 @@ export function llmsText(now: number): string {
     `- [Make an event](${SITE}/new): the builder; free to try, and no sign-in is needed until you use the AI writer or publish`,
     `- [How it works](${SITE}/new/guide): a two-minute guide`,
     `- [Help library](${SITE}/help): step-by-step answers to every how-to, from the first invitation to photos, plans and privacy`,
+    `- [Add in2min2 to your home screen](${SITE}/help/add-to-home-screen): how to install it as an app on iPhone, Android or a computer, and how to remove it (${SITE}/help/remove-the-app)`,
     ...(DRAFT ? [] : [`- [Prices](${SITE}/pricing)`, `- [Privacy](${SITE}/privacy)`, `- [Terms](${SITE}/terms)`]),
   ];
   return `# in2min2
@@ -90,6 +92,7 @@ ${WHAT_IT_IS} Made in the UK for families and communities of every culture: Engl
 ## What hosts and guests get
 
 - The host answers a few questions (mostly taps), picks a look, and the AI writer drafts the words in English, Nepali or both. The host checks every word before publishing.
+- There is no app to download from a store: in2min2 is a website. Hosts can add it to their phone's home screen (iPhone: Share, then Add to Home Screen; Android: the browser menu, then Install app) or install it on a computer, so it opens like an app with its own icon, and remove it any time by pressing and holding the icon. Removing it never deletes events. Guests never install anything.
 - Guests open one link on any phone. No app and no account. With a personal link, they open an envelope with their own name on it.
 - Guests reply yes, maybe or no, with how many people, a message and any food needs (vegetarian, vegan, halal, gluten-free, nut allergy, dairy-free).
 - The host sees every reply, numbered, with totals in people, food needs, days to go and places left at the venue, and can copy the list for the caterer.

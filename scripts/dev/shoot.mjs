@@ -10,6 +10,7 @@
 //   { "scroll": ".b2-panel", "by": 600 },            // scroll an element (or the page with "window")
 //   { "wait": 800 },
 //   { "shot": "look-background" }                    // saves outDir/look-background.png
+// Optional at the top level: "ua": "a phone's user-agent text", to look like an iPhone or Android.
 // ] }
 // Prints console errors and anything wider than the screen after each shot.
 
@@ -53,6 +54,7 @@ const w = plan.width ?? 390, h = plan.height ?? 844;
 await send("Page.enable");
 await send("Runtime.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: w < 700 });
+if (plan.ua) await send("Emulation.setUserAgentOverride", { userAgent: plan.ua });
 await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: plan.dark === false ? "light" : "dark" }, { name: "prefers-reduced-motion", value: plan.reduced ? "reduce" : "no-preference" }] });
 
 for (const s of plan.steps) {

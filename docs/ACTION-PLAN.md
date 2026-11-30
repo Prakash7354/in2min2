@@ -131,7 +131,7 @@ Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks diff
 3. **Edit, save and remove beside the invitation** on Home (remove asks first, and can be undone for 30 days).
 4. **Co-hosts** (a mum and son building together): invite by link. The database already has co-hosts; this adds the screens.
 5. **Link pictures:** each event's own picture when its link is shared on WhatsApp or Facebook, and a share-as-image button for Instagram.
-6. **Install on the phone:** "Add to Home Screen" with the In2Min2 icon. No app store needed.
+6. **Install on the phone (built 30 Nov, not yet tried on a real phone):** "Add to Home Screen" with the in2min2 icon. No app store needed. Opens from **You › Add in2min2 to your home screen** once signed in; steps and a QR code are in Help › in2min2 as an app. **You:** try it on your iPhone and an Android phone; decide on the icon (it has the 2 and the ticket but nothing celebratory).
 7. **3D-style icons** from Microsoft's free Fluent Emoji set.
 8. After the real-event test: the **marketing website** with the animated "how it works", then the ads and the quiz.
 9. After the tests: AI quick-fill from one sentence, an "Other" event type, "show the thank-you page now", and "What's new" notes for hosts.
