@@ -11,6 +11,7 @@ import { TrustBand } from "@/components/site/trust";
 import { PAY_ORDER, PayCard, StripeLogo } from "@/components/pay-icons";
 import { TryTv } from "@/components/site/try-tv";
 import { WhySection } from "@/components/site/why";
+import { WhyRepliesSection } from "@/components/site/why-replies";
 import { KIND_PAGES } from "@/lib/kind-pages";
 import { TapHand } from "@/components/tap-hand";
 import { FESTIVE_UNTIL, formatPence, PLANS, type Plan } from "@/lib/catalog";
@@ -141,6 +142,8 @@ export default function Home() {
             <li><b>Fair price</b> Free to start, from £9 to keep longer</li>
           </ul>
         </section>
+
+        <WhyRepliesSection show={shows[0]} now={now} />
 
         {/* ── How it works ── */}
         <section id="how" className="s-section">

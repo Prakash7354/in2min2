@@ -166,6 +166,7 @@ export async function loadEvent(sb: SupabaseClient, id: string): Promise<{ ok: t
     ...(washOf(settings.wash) ? { wash: washOf(settings.wash) as string } : {}),
     ...(envelopeDecoOf(settings.envelope_deco) ? { envDeco: envelopeDecoOf(settings.envelope_deco) as string } : {}),
     ...(settings.search === true ? { searchable: true } : {}),
+    ...(typeof settings.rsvp_by === "string" ? { rsvpBy: settings.rsvp_by } : {}),
     photoRing: photoRingOf(settings.photo_ring) ?? "",
     ...(typeof settings.food === "boolean" ? { askFood: settings.food } : {}),
     eventId: id,

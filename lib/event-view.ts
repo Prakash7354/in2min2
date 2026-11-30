@@ -73,6 +73,7 @@ export type EventViewData = {
   searchable?: boolean;        // the host chose "Show on Google" (public events only)
   photoRing?: string | null;   // a moving decoration round the photo (catalog PHOTO_RINGS)
   askFood?: boolean;           // the reply form asks about food needs (lib/draft.ts asksFood)
+  rsvpBy?: string | null;      // YYYY-MM-DD the host asked for replies by, or null = none set (owner, 30 Nov 2026)
   date: string;       // YYYY-MM-DD in the event's own time zone
   startTime: string;   // HH:MM
   endTime: string;     // HH:MM or ""

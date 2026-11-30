@@ -113,6 +113,11 @@ export type Draft = {
   wash?: string;
   // Show this page on Google and other search engines (owner, 23 Nov 2026; off unless chosen; never for a private event), in feature_toggles.settings.search.
   searchable?: boolean;
+  // A date the host asks for replies by (owner, 30 Nov 2026: "Maybe" guests
+  // need chasing to a firm answer). YYYY-MM-DD or "" = none set, in
+  // feature_toggles.settings.rsvp_by. Shown to guests, and used to word the
+  // host's reminder to anyone who said Maybe.
+  rsvpBy?: string;
   // A moving decoration round the photo (catalog PHOTO_RINGS), in
   // feature_toggles.settings.photo_ring; "" is none, chosen.
   photoRing?: string;

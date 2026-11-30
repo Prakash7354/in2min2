@@ -30,9 +30,19 @@ const MESSAGES: Record<string, string> = {
   no_event: "This event can't be found. Please check the link.",
 };
 
-export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, hostName, askFood = false }: {
+// "Reply by" as a friendly line, e.g. "Please reply by Friday 12 December" or
+// "today" / "tomorrow" close up, and whether that date has already gone.
+function rsvpByLine(rsvpBy: string): { text: string; due: boolean } {
+  const target = new Date(`${rsvpBy}T23:59:59`);
+  const days = Math.ceil((target.getTime() - Date.now()) / 86_400_000);
+  const when = days <= 0 ? "today" : days === 1 ? "tomorrow"
+    : target.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  return { text: when, due: days < 0 };
+}
+
+export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, hostName, askFood = false, rsvpBy = null }: {
   type: string; slug: string; token: string | null; guestName: string | null;
-  guestReply: { status: string; partySize: number } | null; sensitive: boolean; hostName: string; askFood?: boolean;
+  guestReply: { status: string; partySize: number } | null; sensitive: boolean; hostName: string; askFood?: boolean; rsvpBy?: string | null;
 }) {
   const key = `in2min2.reply.${type}/${slug}`;
   const [saved, setSaved] = useState<Saved | null>(null);
@@ -113,10 +123,12 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
       : saved.status === "waitlist" ? `You're on the waiting list for ${people}. If places free up, you'll move up by yourself, in the order people replied.`
       : saved.status === "maybe" ? `You said maybe: ${people}.`
       : sensitive ? "Thank you for letting the family know." : "Sorry you can't make it. Thank you for letting us know.";
+    const nudge = saved.status === "maybe" && rsvpBy ? rsvpByLine(rsvpBy) : null;
     return (
       <div className={s("replyDone")} role="status" aria-live="polite">
         <p className={s("replyBig")}>Thank you, {first}!</p>
         <p>{line}</p>
+        {nudge && <p className={s("replyNudge")}>{nudge.due ? "The host asked for a firm answer" : `Please let ${hostName} know either way by ${nudge.text}`} — tap &ldquo;Change my reply&rdquo; below when you know.</p>}
         {saved.status !== "declined" && <p>The plan for the day will be published on this same link. Please keep it and check back.</p>}
         {askFood && saved.status !== "declined" && !!saved.food?.length && <p>Food needs: {saved.food.map(foodLabel).join(", ")}.</p>}
         <div>
@@ -129,11 +141,15 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
   }
 
   if (mode === "choose") {
+    const by = rsvpBy ? rsvpByLine(rsvpBy) : null;
     return (
-      <div className={s("rsvpRow")}>
-        <button type="button" className={s("btn")} onClick={() => choose("attending")}>{yes}</button>
-        {!sensitive && <button type="button" className={`${s("btn")} ${s("btnGhost")}`} onClick={() => choose("maybe")}>Maybe</button>}
-        <button type="button" className={`${s("btn")} ${s("btnGhost")}`} onClick={() => choose("declined")}>{no}</button>
+      <div className={s("rsvpChoose")}>
+        {by && !by.due && <p className={s("replyNudge")}>Please reply by {by.text}</p>}
+        <div className={s("rsvpRow")}>
+          <button type="button" className={s("btn")} onClick={() => choose("attending")}>{yes}</button>
+          {!sensitive && <button type="button" className={`${s("btn")} ${s("btnGhost")}`} onClick={() => choose("maybe")}>Maybe</button>}
+          <button type="button" className={`${s("btn")} ${s("btnGhost")}`} onClick={() => choose("declined")}>{no}</button>
+        </div>
       </div>
     );
   }

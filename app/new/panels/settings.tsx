@@ -13,7 +13,7 @@ import { useB2 } from "../context";
 import { TYPE_ART } from "../kinds";
 import { PageOnline } from "./online";
 import { PanelShell } from "../panels";
-import { Chips, Note, Section, Toggle } from "../ui";
+import { Chips, Field, Note, Section, Toggle } from "../ui";
 
 const TOGGLE_ICON: Record<ToggleKey, IconName> = {
   ai_copy: "sparkle", rsvp: "envelope", countdown: "hourglass", schedule: "list", menu: "bowlfood", map_directions: "pin", photo_wall: "images",
@@ -62,8 +62,16 @@ export function SettingsPanel() {
               onChange={(v) => update((y) => ({ ...y, toggles: { ...y.toggles, [x.key]: v } }))} />
             {/* Food needs on the reply form (0014), under Replies. */}
             {x.key === "rsvp" && d.toggles.rsvp && (
-              <Toggle icon="bowlfood" label="Ask about food needs" line="Guests can tick vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free when they reply"
-                checked={asksFood(d.askFood, t?.sensitive ?? false)} onChange={(v) => update((y) => ({ ...y, askFood: v }))} />
+              <>
+                <Toggle icon="bowlfood" label="Ask about food needs" line="Guests can tick vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free when they reply"
+                  checked={asksFood(d.askFood, t?.sensitive ?? false)} onChange={(v) => update((y) => ({ ...y, askFood: v }))} />
+                {/* A deadline for "Maybe" to become a firm answer (owner, 30 Nov 2026). */}
+                <Field label="Reply by (optional)"
+                  hint="Shown to guests, and lets you remind anyone who said Maybe to give you a firm answer in time.">
+                  <input className="b2-input b2-input-sm" type="date" aria-label="Reply by" value={d.rsvpBy ?? ""} max={d.date || undefined}
+                    onChange={(e) => update((y) => ({ ...y, rsvpBy: e.target.value }))} />
+                </Field>
+              </>
             )}
           </Fragment>
         ))}

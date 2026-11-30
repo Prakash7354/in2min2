@@ -76,6 +76,8 @@ export function RepliesPanel() {
   const days = d.date ? daysUntil(d.date, d.timezone, now) : null;
   const left = u && u.venue_capacity !== null ? Math.max(0, u.capacity_left ?? 0) : null;
   const reminder = `Reminder: ${title}${d.date ? ` is on ${formatDate(d.date)}` : ""}. If you haven't replied yet, please tap the link and let us know:`;
+  // A reminder aimed at guests who said Maybe, so the host's final numbers are real (owner, 30 Nov 2026).
+  const maybeReminder = `Hi! Just checking in about ${title}${d.date ? ` on ${formatDate(d.date)}` : ""} — could you let us know either way${d.rsvpBy ? ` by ${formatDate(d.rsvpBy, false)}` : ""}? Tap your link to change your reply:`;
 
   return (
     <PanelShell icon="message" title="Replies" line={d.toggles.rsvp ? "Every reply, with its message. New ones also show on the bell." : "Replies are switched off in Settings, so guests can't reply."}>
@@ -103,6 +105,12 @@ export function RepliesPanel() {
           <div key={k} className="b2-stat"><span className="b2-small">{k}</span><strong>{n}</strong><span className="b2-small">{unit}</span></div>
         ))}
       </div>
+      {t.maybe > 0 && (
+        <p className="b2-small">
+          {d.rsvpBy ? `Guests who said Maybe are asked for a firm answer by ${formatDate(d.rsvpBy, false)}.`
+            : <>No reply-by date set — add one in <button type="button" className="b2-link" onClick={() => b.open("settings")}>Settings</button> so Maybes get a deadline too.</>}
+        </p>
+      )}
       {u && (
         <p className="b2-small">
           {u.guest_limit !== null && <>{u.people} of {u.guest_limit} people on your plan{u.level === "near" ? " (nearly full)" : u.level === "full" || u.level === "over" ? " (full)" : ""}. </>}
@@ -128,6 +136,11 @@ export function RepliesPanel() {
       )}
       <div className="b2-chips">
         {link && <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(link, reminder)} target="_blank" rel="noreferrer"><AppIcon app="whatsapp" bare size={18} />Send a reminder</a>}
+        {link && t.maybe > 0 && (
+          <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(link, maybeReminder)} target="_blank" rel="noreferrer">
+            <AppIcon app="whatsapp" bare size={18} />Chase the {t.maybe === 1 ? "Maybe" : `${t.maybe} Maybes`}
+          </a>
+        )}
         <button type="button" className="b2-chip b2-chip-sm" disabled={!rows.length}
           onClick={async () => b.say((await copyLink(copyText(title, rows, u))) === "copied" ? "List copied. Paste it for the caterer or venue." : "Couldn't copy here.")}>
           <Icon name="copy" className="" />Copy the list

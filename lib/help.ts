@@ -429,11 +429,12 @@ export const ARTICLES: Article[] = [
   {
     slug: "how-guests-reply", group: "guests", title: "How guests reply (Yes, No, Maybe)",
     summary: "Guests tap Yes, Maybe or No, say how many are coming, and may leave a message.",
-    also: "rsvp response answer",
+    also: "rsvp response answer reply by deadline",
     body: [
       { p: "On your page, guests see the reply form. They:" },
       { list: ["tap **Yes**, **Maybe** or **No**", "say how many people are coming", "can add a message", "can tick any food needs"] },
       { p: "After a Yes they can **Add to calendar**." },
+      { p: "**Reply by a date.** In **Settings**, under Switches, you can set a date you need replies by. Guests see it on the reply form, and anyone who said Maybe is gently reminded to let you know either way. On Replies, tap **Chase the Maybes** to send them a WhatsApp nudge." },
       { tip: "You can switch Replies off in **Settings** if you do not need them." },
     ],
     related: ["see-replies", "food-needs", "add-to-calendar"],

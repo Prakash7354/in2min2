@@ -144,6 +144,7 @@ export async function publishDraft(sb: SupabaseClient, d: Draft): Promise<Publis
   if (washOf(d.wash)) settings.wash = d.wash; else delete settings.wash;
   if (envelopeDecoOf(d.envDeco)) settings.envelope_deco = d.envDeco; else delete settings.envelope_deco;
   if (d.searchable && !d.isPrivate) settings.search = true; else delete settings.search;
+  if (d.rsvpBy?.trim()) settings.rsvp_by = d.rsvpBy.trim(); else delete settings.rsvp_by;
   if (d.askFood === undefined) delete settings.food; else settings.food = d.askFood;
   if (d.credit === undefined) delete settings.credit;
   else settings.credit = d.credit === null ? { hidden: true } : { label: d.credit.label.trim().slice(0, 30), name: d.credit.name.trim().slice(0, 80) };

@@ -1,0 +1,43 @@
+// "Why counted replies matter" (owner, 30 Nov 2026): straight under the hero,
+// so it explains the Replies dashboard guests just saw there. Bullet points,
+// not paragraphs — the contrast is with counting "yes"es by hand in a
+// WhatsApp or Viber group, which is slow, easy to miscount, and puts the
+// writing-up burden on the host. The same still Dashboard as the hero
+// (components/site/hero-devices.tsx), so the picture matches what it's
+// explaining.
+
+import { PhoneChrome } from "@/components/site/phone-chrome";
+import { Dashboard } from "@/components/site/hero-devices";
+import { daysUntil } from "@/lib/event-view";
+import type { HeroShow } from "@/lib/site-samples";
+
+const POINTS = [
+  "One link, one accurate number — no scrolling a WhatsApp or Viber group counting “yes” replies by hand.",
+  "Nothing missed, nothing double-counted, nothing lost halfway down a chat.",
+  "See who hasn’t replied yet, and send a reminder in one tap — not from memory.",
+  "Real numbers for the caterer, the venue and the seating plan, not a guess.",
+  "One figure everyone helping you can trust: you, your co-host, whoever’s cooking.",
+  "Guests can still greet you or leave a kind message — you just also get a number you can work with.",
+  "Your event deserves the same care as a professionally run one, whatever its size.",
+];
+
+export function WhyRepliesSection({ show, now }: { show: HeroShow; now: number }) {
+  const days = show.card.date ? daysUntil(show.card.date, show.card.timezone, now) : null;
+  return (
+    <section className="s-section s-tint" id="why-replies" aria-labelledby="why-replies-h">
+      <div className="s-wrap s-split">
+        <div>
+          <p className="s-kicker">Replies</p>
+          <h2 className="s-h2" id="why-replies-h">Why counted replies matter</h2>
+          <ul className="s-whyreplies">
+            {POINTS.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+        </div>
+        <div className="s-tablet s-whytablet" aria-hidden="true">
+          <div className="s-tabscreen"><Dashboard d={show.dash} days={days} /></div>
+          <PhoneChrome tablet dark time="9:41" day="Fri 27 Nov" battery={100} />
+        </div>
+      </div>
+    </section>
+  );
+}

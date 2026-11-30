@@ -85,7 +85,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[t
   const reply = page.view === "page" && d.toggles.rsvp ? (
     <Rsvp type={type} slug={slug} token={page.viaGuestLink ? g ?? null : null} guestName={page.guestName} guestReply={page.guestReply}
       sensitive={d.sensitive} hostName={d.stars?.names.trim() || (d.sensitive ? "the family" : d.scale === "community" ? "the organisers" : "the hosts")}
-      askFood={!!d.askFood} />
+      askFood={!!d.askFood} rsvpBy={d.rsvpBy ?? null} />
   ) : undefined;
   const photos = d.toggles.photo_wall && (page.view !== "page" || page.photosEarly) ? (
     <PhotoWall type={type} slug={slug} token={page.viaGuestLink ? g ?? null : null} sensitive={d.sensitive} live={page.view === "live"} motion={d.motion} compact />

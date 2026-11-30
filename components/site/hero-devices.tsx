@@ -88,7 +88,9 @@ function Fit({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Dashboard({ d, days }: { d: Dash; days: number | null }) {
+// Exported so the same Replies dashboard can be shown again, still, beside
+// "Why counted replies matter" (owner, 30 Nov 2026).
+export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
   const total = d.coming + d.maybe + d.cant + d.fourth[1];
   // Numbered like the real Replies: No. 1 the first in, newest at the top.
   const replies = Math.round((d.coming + d.maybe) / 2.4) + d.cant;
