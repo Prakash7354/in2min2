@@ -258,14 +258,28 @@
 @keyframes op-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
 /* ── Opening (2.8 s in all) ── */
-.op[data-phase="opening"] .op-env { animation: op-lift 2.8s ease-in-out forwards; }
+.op[data-phase="opening"] .op-env { animation: op-lift calc(2.8s + var(--d, 0s)) ease-in-out forwards; }
 .op[data-phase="opening"] .op-hand, .op[data-phase="opening"] .op-hint, .op[data-phase="opening"] .op-head { animation: op-fade 0.25s ease-out forwards; }
 .op[data-phase="opening"] .op-front { animation: op-turn-away 0.3s ease-in forwards; }
 .op[data-phase="opening"] .op-backside { visibility: visible; animation: op-turn-to 0.3s ease-out 0.3s forwards; }
 .op[data-phase="opening"] .op-seal { animation: op-seal 0.45s ease-in 0.7s forwards; }
-.op[data-phase="opening"] .op-flap { animation: op-flap 0.7s cubic-bezier(0.5, 0, 0.3, 1) 0.95s forwards; }
-.op[data-phase="opening"] .op-card { animation: op-card 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) 1.55s forwards; }
-.op[data-phase="opening"] { animation: op-out 0.5s ease-in 2.3s forwards; }
+.op[data-phase="opening"] .op-flap { animation: op-flap 0.7s cubic-bezier(0.5, 0, 0.3, 1) calc(0.95s + var(--d, 0s)) forwards; }
+.op[data-phase="opening"] .op-card { animation: op-card 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) calc(1.55s + var(--d, 0s)) forwards; }
+.op[data-phase="opening"] { animation: op-out 0.5s ease-in calc(2.3s + var(--d, 0s)) forwards; }
+
+/* A ribbon or bow adds half a second to untie it, then the flap goes as before. */
+.op[data-seal] { --d: 0.5s; }
+.op[data-phase="opening"] .op-art { animation: op-untie 0.8s cubic-bezier(0.5, 0, 0.5, 1) 0.65s forwards; }
+.op[data-phase="opening"] .op-tie-bow .op-band { animation: op-band-out 0.45s cubic-bezier(0.6, 0, 0.8, 0.4) 1s forwards; }
+.op[data-phase="opening"] .op-tie-ribbon .op-band { animation: op-band-up 0.45s cubic-bezier(0.6, 0, 0.8, 0.4) 1s forwards; }
+@keyframes op-untie {
+  0% { transform: none; opacity: 1; }
+  22% { transform: scale(1.09) rotate(-4deg); opacity: 1; }
+  44% { transform: scale(1.03) rotate(3deg); opacity: 1; }
+  100% { transform: translateY(70%) rotate(-16deg) scale(0.88); opacity: 0; }
+}
+@keyframes op-band-out { to { transform: translateX(115%); } }
+@keyframes op-band-up { to { transform: translateY(-110%); } }
 
 @keyframes op-turn-away { to { transform: scaleX(0); } }
 @keyframes op-turn-to { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -283,6 +297,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .op-env, .op-glints, .op-glints::after, .op-ripple { animation: none; }
+  .op[data-phase="opening"] .op-art, .op[data-phase="opening"] .op-band { animation: none; }
   .op-hand { animation: none; opacity: 1; }
   .op[data-phase="opening"] .op-env, .op[data-phase="opening"] .op-front, .op[data-phase="opening"] .op-backside,
   .op[data-phase="opening"] .op-seal, .op[data-phase="opening"] .op-flap, .op[data-phase="opening"] .op-card { animation: none; }
@@ -343,3 +358,37 @@
 .op[data-embedded] .op-stamp-ini[data-one] { font-size: 15px; }
 .op[data-embedded] .op-postmark { font-size: 5.5px; }
 .op[data-embedded] .op-hint { min-height: 0; padding: 6px 12px; font-size: 12px; }
+
+/* ── Ribbon and bow (owner's stamp designs 001 and 003, Heirloom stage 2) ──
+   A band across the closed flap, and the picture on top of it. The wrapper
+   clips to the envelope, so the band slides off and the picture falls away
+   when it is untied. Colours come from the pictures, so they stay the same
+   on every envelope colour. */
+.op-tie { position: absolute; inset: 0; z-index: 7; display: block; overflow: hidden; border-radius: 10px; pointer-events: none; }
+.op-band, .op-art { position: absolute; display: block; }
+.op-art { background: center / contain no-repeat; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35)); }
+
+/* Ribbon: a red satin band right down the envelope, with the wax seal on it. */
+.op-tie-ribbon .op-band {
+  left: 50.8%; top: -2%; bottom: -2%; width: 13%; translate: -50% 0;
+  background: linear-gradient(90deg, #8f0710 0%, #d8121e 22%, #f23a3a 46%, #d0111c 70%, #8a0510 100%);
+  box-shadow: 0 0 6px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.op-tie-ribbon .op-art { left: 32.2%; top: 8%; width: 35.7%; height: 92%; background-image: url(/art/envelope/ribbon-seal-1.png); }
+.op-tie-ini {
+  position: absolute; left: 46%; top: 47%; translate: -50% -50%; white-space: nowrap;
+  font-family: var(--f-cinzel), var(--ev-display); font-weight: 700; font-size: 6.4cqw; line-height: 1; letter-spacing: 0.02em; color: #F1D28A;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.35), 0 -1px 1px rgb(60 0 0 / 0.6);
+}
+.op-tie-ini[data-two] { font-size: 3.8cqw; }
+
+/* Bow: a burgundy satin band across the middle, gold edges, the bow and crown seal on it. */
+.op-tie-bow .op-band {
+  left: -2%; right: -2%; top: 54%; height: 13%; translate: 0 -50%;
+  background: linear-gradient(180deg, #5c0a22 0%, #8d1a3d 30%, #a9284f 50%, #7a1230 75%, #55091f 100%);
+  box-shadow: inset 0 2px 0 #C9A043, inset 0 -2px 0 #C9A043, 0 3px 6px rgb(0 0 0 / 0.35);
+}
+.op-tie-bow .op-art { left: 24%; top: 54%; width: 52%; aspect-ratio: 560 / 479; translate: 0 -50%; background-image: url(/art/envelope/bow-crown-1.png); }
+.op-env { container-type: inline-size; }
+.op[data-embedded] .op-tie-ini { font-size: 8px; }
+.op[data-embedded] .op-tie-ini[data-two] { font-size: 5px; }

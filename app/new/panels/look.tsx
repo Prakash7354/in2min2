@@ -12,6 +12,8 @@ import { Icon } from "@/components/icons";
 import {
   BACKDROP_GROUPS, BACKDROPS, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, RING_SHAPES,
   ENVELOPE_COLOURS,
+  ENVELOPE_SEALS,
+  envelopeSealOf,
 } from "@/lib/catalog";
 import { toViewData } from "@/lib/draft";
 import { envelopeFrom, envelopeTo } from "@/lib/event-view";
@@ -401,6 +403,19 @@ function Music() {
                 );
               })}
             </div>
+          </div>
+        )}
+        {/* How it's closed (Heirloom stage 2, 30 Nov 2026). */}
+        {d.envelope && !sensitive && (
+          <div className="b2-field">
+            <span className="b2-label">How it&apos;s closed</span>
+            <div className="b2-chips" role="radiogroup" aria-label="How the envelope is closed">
+              {ENVELOPE_SEALS.map((o) => (
+                <button key={o.key || "wax"} type="button" role="radio" aria-checked={(envelopeSealOf(d.envSeal) ?? "") === o.key} className="b2-chip b2-chip-sm"
+                  onClick={() => update((x) => ({ ...x, envSeal: o.key || undefined }))}>{o.label}</button>
+              ))}
+            </div>
+            <p className="b2-small">{ENVELOPE_SEALS.find((o) => o.key === (envelopeSealOf(d.envSeal) ?? ""))?.line}. Tap “See the envelope” to watch it open.</p>
           </div>
         )}
         {d.envelope && (

@@ -8,6 +8,7 @@ import {
   backdropOf,
   washOf,
   envelopeDecoOf,
+  envelopeSealOf,
   musicOf,
   photoRingOf,
   STARTING_MUSIC,
@@ -108,6 +109,7 @@ export type Draft = {
   envTo?: string;
   // The envelope's colour (catalog ENVELOPE_COLOURS), in feature_toggles.settings.envelope_colour.
   envColour?: string;
+  envSeal?: string;   // how the envelope is closed (catalog ENVELOPE_SEALS), in settings.envelope_seal; the gold wax seal when empty
   envDeco?: string;   // the screen round the envelope (catalog ENVELOPE_DECOS), in settings.envelope_deco
   // Soft shading of the background (catalog WASHES), in feature_toggles.settings.wash; empty = the palette's own.
   wash?: string;
@@ -390,6 +392,7 @@ export function toViewData(d: Draft): EventViewData {
     envTo: (d.envTo ?? "").trim().slice(0, 60),
     envColour: d.envColour || null,
     envDeco: envelopeDecoOf(d.envDeco),
+    envSeal: envelopeSealOf(d.envSeal),
     wash: washOf(d.wash),
     searchable: !!d.searchable && !d.isPrivate,
     askFood: asksFood(d.askFood, t?.sensitive ?? false),

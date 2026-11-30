@@ -21,7 +21,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { createPortal } from "react-dom";
 import { Icon, type IconName } from "@/components/icons";
 import { TapHand } from "@/components/tap-hand";
-import { backdropImage, backdropOf, envelopeColourOf, envelopeDecoOf, washCss, washOf } from "@/lib/catalog";
+import { backdropImage, backdropOf, envelopeColourOf, envelopeDecoOf, envelopeSealOf, washCss, washOf } from "@/lib/catalog";
 import { envelopeFrom, envelopeTo, formatDate, openedKey, type EventViewData } from "@/lib/event-view";
 import { eventVars } from "./event-view";
 import { eventFontVariables } from "./fonts";
@@ -73,6 +73,8 @@ type Props = {
 
 export function Opening({ data, title, to, id, preview, embedded = false, autoOpen, onDone }: Props) {
   const already = useSyncExternalStore(noop, () => !preview && !embedded && seen(id), () => false);
+  // How it's closed: the gold wax seal, or a ribbon or bow that untie (Heirloom stage 2). Not for memorials.
+  const tie = data.sensitive ? null : envelopeSealOf(data.envSeal);
   const [phase, setPhase] = useState<"closed" | "opening" | "gone">("closed");
   const music = useMusic(data.music);
   const showEnvelope = (data.envelope || !!preview) && !already && phase !== "gone";
@@ -90,12 +92,13 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
     if (data.music && !embedded) music.start(); // inside the tap, so phones allow it
     setPhase("opening");
     const quick = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // A ribbon or bow takes half a second longer: it has to be untied first.
     window.setTimeout(() => {
       if (embedded) { setPhase("gone"); onDone?.(); return; }
       if (!preview) { try { sessionStorage.setItem(openedKey(id), "1"); } catch { /* fine */ } }
       setPhase(preview ? "closed" : "gone");
       preview?.();
-    }, quick ? 450 : 2800);
+    }, quick ? 450 : tie ? 3300 : 2800);
   }
 
   // The website's phone opens by itself (embedded).
@@ -135,7 +138,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
   const postmark = m ? [`${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}`, m[1]] : null;
 
   const envelope = showEnvelope ? (
-    <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-embedded={embedded ? "" : undefined} style={vars}
+    <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-seal={tie ?? undefined} data-embedded={embedded ? "" : undefined} style={vars}
       role="dialog" aria-modal="true" aria-label="Your invitation">
       <div className="op-sky" aria-hidden="true" data-deco={deco}>
         {!data.sensitive && <span className="op-glints" />}
@@ -161,7 +164,18 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
             <span className="op-pocket op-pocket-r" />
             <span className="op-pocket op-pocket-b" />
             <span className="op-flap"><span className="op-flap-out" /><span className="op-flap-in" /></span>
-            <span className="op-seal"><span data-two={seal.length > 2 ? "" : undefined}>{seal}</span></span>
+            {tie ? (
+              // Over the flap, drawn from the owner's stamp designs: the band, then the picture
+              // (and the initials pressed into the ribbon's wax seal; the bow's crown needs none).
+              <span className={`op-tie op-tie-${tie}`}>
+                <span className="op-band" />
+                <span className="op-art">
+                  {tie === "ribbon" && seal !== "♥" && <span className="op-tie-ini" data-two={seal.length > 2 ? "" : undefined}>{seal}</span>}
+                </span>
+              </span>
+            ) : (
+              <span className="op-seal"><span data-two={seal.length > 2 ? "" : undefined}>{seal}</span></span>
+            )}
           </span>
           {/* The front: what's seen first */}
           <span className="op-front">

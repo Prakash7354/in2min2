@@ -6,7 +6,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS } from "@/lib/ai/copy";
-import { language, musicOf, paletteFor, photoRingOf, washOf, envelopeDecoOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
+import { language, musicOf, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
 import { slugify, type Draft } from "@/lib/draft";
 import { addDays, zonedToUtcIso } from "@/lib/time";
 
@@ -142,6 +142,7 @@ export async function publishDraft(sb: SupabaseClient, d: Draft): Promise<Publis
   if (d.envTo?.trim()) settings.envelope_to = d.envTo.trim().slice(0, 60); else delete settings.envelope_to;
   if (d.envColour) settings.envelope_colour = d.envColour; else delete settings.envelope_colour;
   if (washOf(d.wash)) settings.wash = d.wash; else delete settings.wash;
+  if (envelopeSealOf(d.envSeal)) settings.envelope_seal = d.envSeal; else delete settings.envelope_seal;
   if (envelopeDecoOf(d.envDeco)) settings.envelope_deco = d.envDeco; else delete settings.envelope_deco;
   if (d.searchable && !d.isPrivate) settings.search = true; else delete settings.search;
   if (d.rsvpBy?.trim()) settings.rsvp_by = d.rsvpBy.trim(); else delete settings.rsvp_by;
