@@ -94,7 +94,7 @@ ${WHAT_IT_IS} Made in the UK for families and communities of every culture: Engl
 - Guests reply yes, maybe or no, with how many people, a message and any food needs (vegetarian, vegan, halal, gluten-free, nut allergy, dairy-free).
 - The host sees every reply, numbered, with totals in people, food needs, days to go and places left at the venue, and can copy the list for the caterer.
 - On the day: the running order, the menu, a map with directions, a photo wall guests add to, live comments, and a TV slideshow with a QR code.
-- Afterwards: a thank-you page and everyone's photos.
+- Afterwards: a thank-you page and everyone's photos, and the host can send each guest a personal thank-you with their own link, one tap each from Replies.
 
 ## Events it's made for
 

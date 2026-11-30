@@ -452,6 +452,7 @@ export const ARTICLES: Article[] = [
       ] },
       { p: "Tap **Send a reminder** to nudge guests who haven't replied, and **Refresh** to see new replies." },
       { p: "To remove a reply, open it and tap **Yes, remove**." },
+      { p: "**After your event**, every reply gets a **Send a thank-you** button: it opens WhatsApp with your thank-you words and that guest's own link, which now shows the photos too. There's one button per guest, so you send them one at a time, in whatever order you like, all from this one screen." },
     ],
     related: ["food-needs", "limit-guests"],
   },

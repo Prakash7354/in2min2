@@ -20,6 +20,7 @@ export type Reply = {
   id: string; full_name: string; party_size: number; rsvp_status: "invited" | "attending" | "maybe" | "declined" | "waitlist";
   rsvp_at: string | null; rsvp_note: string | null; created_at: string;
   guest_metadata?: { food?: unknown } | null;   // food needs ticked on the reply form (0014)
+  invite_token: string;   // this guest's own link (every reply gets one, 0001); used to send them a personal thank-you afterwards (owner, 30 Nov 2026)
 };
 type Usage = { people: number; attending: number; guest_limit: number | null; level: string; venue_capacity: number | null; capacity_left: number | null; hosting_until?: string | null };
 
@@ -48,7 +49,7 @@ export function useReplies(eventId: string | undefined, session: Session | null)
     if (!eventId || !session) return;
     const sb = supabase();
     const [r, u] = await Promise.all([
-      sb.from("guest_crm").select("id, full_name, party_size, rsvp_status, rsvp_at, rsvp_note, created_at, guest_metadata")
+      sb.from("guest_crm").select("id, full_name, party_size, rsvp_status, rsvp_at, rsvp_note, created_at, guest_metadata, invite_token")
         .eq("event_id", eventId).order("created_at", { ascending: false }).limit(1000),
       sb.rpc("event_usage", { p_event: eventId }),
     ]);

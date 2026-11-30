@@ -303,8 +303,9 @@ export default function Home() {
             <div>
               <p className="s-kicker">Afterwards</p>
               <h2 className="s-h2">A memory to keep</h2>
-              <p className="s-lead">The day after, your page turns into a thank-you page by itself, with your message and everyone’s photos in one gallery.</p>
+              <p className="s-lead">The day after, your page turns into a thank-you page by itself, with your message and everyone’s photos in one gallery. Most events just go quiet the next day; this one doesn’t have to.</p>
               <ul className="s-ticks">
+                <li><b>Thank each guest by name,</b> with your words and everyone’s photos, sent from Replies, one tap each.</li>
                 <li><b>Save any photo</b> to your phone, free.</li>
                 <li><b>Guests’ messages</b> stay with the photos, to read again later.</li>
                 <li><b>Online until 90 days after the day,</b> free. Longer plans from February.</li>

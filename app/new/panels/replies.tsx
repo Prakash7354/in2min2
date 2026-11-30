@@ -18,7 +18,7 @@ import { foodLabel } from "@/lib/catalog";
 import { copyText, filterCounts, foodIcon, foodOf, foodTotals, isAllergy, matchesFilter, replyNo, totals, type Reply, type ReplyFilter } from "../../builder/replies";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
-import { eventLink } from "../sheets";
+import { eventEnded, eventLink } from "../sheets";
 import { Note } from "../ui";
 
 const LABEL: Record<Reply["rsvp_status"], string> = { attending: "Coming", maybe: "Maybe", declined: "Can't come", waitlist: "Waiting list", invited: "Not replied" };
@@ -78,6 +78,17 @@ export function RepliesPanel() {
   const reminder = `Reminder: ${title}${d.date ? ` is on ${formatDate(d.date)}` : ""}. If you haven't replied yet, please tap the link and let us know:`;
   // A reminder aimed at guests who said Maybe, so the host's final numbers are real (owner, 30 Nov 2026).
   const maybeReminder = `Hi! Just checking in about ${title}${d.date ? ` on ${formatDate(d.date)}` : ""} — could you let us know either way${d.rsvpBy ? ` by ${formatDate(d.rsvpBy, false)}` : ""}? Tap your link to change your reply:`;
+  // A personal thank-you once the day is over (owner, 30 Nov 2026): every
+  // reply already has its own link (invite_token, 0001), personal invitation
+  // or not, so each guest can be thanked by name with the same photos page
+  // they'd open anyway. Sent one at a time, from this one screen.
+  const ended = eventEnded(d, now);
+  const thankYouLink = (r: Reply) => (link ? `${link}?g=${r.invite_token}` : null);
+  const thankYouMessage = (r: Reply) => {
+    const first = r.full_name.trim().split(/\s+/)[0] || r.full_name;
+    const made = d.copy.post_event_thank_you.trim();
+    return `Dear ${first},\n${made || `Thank you for being part of ${title}.`} A memory to keep, with everyone's photos:`;
+  };
 
   return (
     <PanelShell icon="message" title="Replies" line={d.toggles.rsvp ? "Every reply, with its message. New ones also show on the bell." : "Replies are switched off in Settings, so guests can't reply."}>
@@ -105,6 +116,9 @@ export function RepliesPanel() {
           <div key={k} className="b2-stat"><span className="b2-small">{k}</span><strong>{n}</strong><span className="b2-small">{unit}</span></div>
         ))}
       </div>
+      {ended && rows.length > 0 && (
+        <Note>Your event is over. Every reply below now has a <b>Send a thank-you</b> button: each guest gets their own link, with their name, your thank-you words and everyone&apos;s photos, in one tap on WhatsApp.</Note>
+      )}
       {t.maybe > 0 && (
         <p className="b2-small">
           {d.rsvpBy ? `Guests who said Maybe are asked for a firm answer by ${formatDate(d.rsvpBy, false)}.`
@@ -212,6 +226,11 @@ export function RepliesPanel() {
                   </span>
                 ) : <button type="button" className="b2-link" onClick={() => setConfirm(r.id)}>Remove</button>}
               </p>
+              {ended && link && (
+                <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(thankYouLink(r) ?? link, thankYouMessage(r))} target="_blank" rel="noreferrer">
+                  <AppIcon app="whatsapp" bare size={18} />Send {r.full_name.trim().split(/\s+/)[0] || "them"} a thank-you
+                </a>
+              )}
             </div>
           );
         })}
