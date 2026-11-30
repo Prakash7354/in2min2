@@ -43,10 +43,10 @@ The owner's Jeena, Hari & Sita and memorial files are SVGs with one big photo
 inside (2–8 MB each); the web copies are made from that photo. Please send
 JPEGs in future: the SVGs were too big to read in a chat message.
 
-**Logo** (owner's design): `public/brand/logo.png` from in2min2-logo-stars-211126.webp,
+**Logo** (owner's new design, 30 Nov 2026, with people celebrating): `public/brand/logo.png` from `images/in2min2-events-landscape-logo.jpeg` (its checkerboard cut out by `scripts/art/checker-to-alpha.swift`; before that, from in2min2-logo-stars-211126.webp),
 with the white taken off by `scripts/art/white-to-alpha.swift`. The light logo
 for the navy top bar, `public/brand/logo-light.png`, is made from it by
-`scripts/art/dark-to-light.swift` (navy turns cream; the dial and stars stay). Favicon and app
+`scripts/art/dark-to-light.swift` (navy turns cream; the dial and stars stay). From 30 Nov 2026 the favicon and app icons (`app/icon.png`, `app/apple-icon.png`, `public/pwa/`) are made from `images/in2min2-event-celebrate-icon-favicon.jpeg` by `scripts/art/app-icons.swift`. Earlier: favicon and app
 icons (`app/icon.png`, `app/apple-icon.png`) from “in2min2-favicon-281126- Background Removed.png”
 (owner, 21 Nov 2026), trimmed so the ticket fills the icon, by `scripts/art/icons.swift`.
 The sharing picture `public/share/in2min2-festive.jpg` (what WhatsApp, Viber and

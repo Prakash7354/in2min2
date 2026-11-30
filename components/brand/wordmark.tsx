@@ -10,7 +10,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-block align-middle ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the logo, already sized */}
-      <img src="/brand/logo.png" alt="in2min2" width={640} height={330} style={{ display: "block", height: "2.4em", width: "auto" }} />
+      <img src="/brand/logo.png" alt="in2min2" width={960} height={493} style={{ display: "block", height: "2.4em", width: "auto" }} />
     </span>
   );
 }
