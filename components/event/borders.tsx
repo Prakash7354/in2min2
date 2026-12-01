@@ -116,7 +116,6 @@ function Executive() {
     <>
       <span className="ev-lines ev-linesExec" />
       <Corners vb="0 0 40 40" width="12cqi">
-        <path d="M5 20 V5 H20" className="ev-sa" strokeWidth="0.9" />
         <path d="M10.7 30 V10.7 H30" className="ev-sa" strokeWidth="2.4" strokeLinecap="square" />
         <path d="M10.7 7.6 L13.8 10.7 L10.7 13.8 L7.6 10.7Z" className="ev-fa" />
       </Corners>
@@ -128,12 +127,8 @@ function Executive() {
 
 const ORNATE_CORNER = (
   <g className="ev-sa" strokeLinecap="round" fill="none">
-    <path d="M6 66 V14 Q6 6 14 6 H66" strokeWidth="1.8" />
-    <path d="M12 52 V20 Q12 12 20 12 H52" strokeWidth="0.8" />
     <path d="M20 20 C20 34 30 41 40 35 C47 31 45 22 38 23 C33 24 34 30 38 29" strokeWidth="1.4" />
     <path d="M20 20 C34 20 41 30 35 40 C31 47 22 45 23 38 C24 33 30 34 29 38" strokeWidth="1.4" />
-    <path d="M66 6 C73 6 77 11 74 15 C72 18 67 16 68 13" strokeWidth="1.2" />
-    <path d="M6 66 C6 73 11 77 15 74 C18 72 16 67 13 68" strokeWidth="1.2" />
   </g>
 );
 
@@ -152,8 +147,8 @@ function Ornate() {
       <Corners vb="0 0 80 80" width="24cqi">
         {ORNATE_CORNER}
         <circle cx="20" cy="20" r="2.8" className="ev-fa" />
-        <g transform="translate(44 14) rotate(-12)"><path d={leafPath(11, 3.2)} className="ev-fa" /></g>
-        <g transform="translate(14 44) rotate(102)"><path d={leafPath(11, 3.2)} className="ev-fa" /></g>
+        <g transform="translate(44 23) rotate(-12)"><path d={leafPath(11, 3.2)} className="ev-fa" /></g>
+        <g transform="translate(23 44) rotate(102)"><path d={leafPath(11, 3.2)} className="ev-fa" /></g>
       </Corners>
       <Svg vb="0 0 160 30" className="ev-topCentre ev-w34">{flourish}</Svg>
       <Svg vb="0 0 160 30" className="ev-bottomCentre ev-w34">{flourish}</Svg>
@@ -167,11 +162,8 @@ function Ornate() {
 // own drawing, in the event's accent colour, so it suits any palette.
 const ROYAL_CORNER = (
   <g className="ev-sa" strokeLinecap="round" fill="none">
-    <path d="M8 96 V24 Q8 8 24 8 H96" strokeWidth="1.6" />
     <path d="M24 24 C24 48 42 58 56 48 C66 40 60 28 50 32 C43 35 46 44 52 42" strokeWidth="1.5" />
     <path d="M24 24 C48 24 58 42 48 56 C40 66 28 60 32 50 C35 43 44 46 42 52" strokeWidth="1.5" />
-    <path d="M62 15 C70 9 80 11 84 17 C87 22 82 26 78 23" strokeWidth="1.1" />
-    <path d="M15 62 C9 70 11 80 17 84 C22 87 26 82 23 78" strokeWidth="1.1" />
   </g>
 );
 function Lotus({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
@@ -203,10 +195,8 @@ function Royal() {
       <Corners vb="0 0 100 100" width="26cqi">
         {ROYAL_CORNER}
         <path d="M24 18 L30 24 L24 30 L18 24Z" className="ev-fa" />
-        <g transform="translate(47 15) rotate(-10)"><path d={leafPath(10, 3)} className="ev-fa" /></g>
-        <g transform="translate(15 47) rotate(100)"><path d={leafPath(10, 3)} className="ev-fa" /></g>
-        <circle cx="88" cy="8" r="1.5" className="ev-fa" />
-        <circle cx="8" cy="88" r="1.5" className="ev-fa" />
+        <g transform="translate(47 24) rotate(-10)"><path d={leafPath(10, 3)} className="ev-fa" /></g>
+        <g transform="translate(24 47) rotate(100)"><path d={leafPath(10, 3)} className="ev-fa" /></g>
       </Corners>
       <Svg vb="0 0 200 40" className="ev-topCentre ev-w46">{crest}</Svg>
       <Svg vb="0 0 200 40" className="ev-bottomCentre ev-w46">{crest}</Svg>
@@ -222,10 +212,10 @@ function Royal() {
 function Khukuri() {
   return (
     <>
-      <span className="ev-lines ev-linesSingle" />
+      <span className="ev-lines ev-linesSingle ev-linesKhukuri" />
       <Svg vb="0 0 240 40" className="ev-topCentre ev-w46 ev-khukuriRules">
-        <path d="M30 20 H82 M158 20 H210" className="ev-sm" strokeWidth="1" strokeLinecap="round" />
-        <path d="M26 20 L29 17 L32 20 L29 23Z M214 20 L211 17 L208 20 L211 23Z" className="ev-fa" />
+        {/* small diamonds where the frame's top line stops short of the khukuris */}
+        <path d="M64 20 L68 16 L72 20 L68 24Z M168 20 L172 16 L176 20 L172 24Z" className="ev-fa" />
       </Svg>
       <span className="ev-topCentre ev-khukuriMark" />
       <Svg vb="0 0 240 20" className="ev-bottomCentre ev-w52">
@@ -306,8 +296,6 @@ function ArtDeco() {
     <>
       <span className="ev-lines ev-linesBold" />
       <Corners vb="0 0 100 100" width="26cqi">
-        <path d="M4 76 V4 H76" className="ev-sa" strokeWidth="2.2" />
-        <path d="M10 64 V10 H64" className="ev-sa" strokeWidth="0.9" />
         <path d={rays} className="ev-sa" strokeWidth="1.3" />
         <path d="M40 10 A30 30 0 0 1 10 40" className="ev-sa" strokeWidth="1.3" />
         <path d="M48 10 A38 38 0 0 1 10 48" className="ev-sa" strokeWidth="0.7" />
@@ -1018,19 +1006,20 @@ function GoldFlowerFrame() {
       <span className="ev-lines ev-linesFoil" />
       {/* Bottom corners: drawn from the corner outwards, then turned over by <Corners>. */}
       <Corners vb="0 0 140 200" width="40cqi" only={["bl", "br"]}>
-        <Branch p0={{ x: 12, y: 14 }} c={{ x: 4, y: 100 }} p2={{ x: 26, y: 192 }} n={8} size={13} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.16} />
-        <Branch p0={{ x: 14, y: 12 }} c={{ x: 80, y: 6 }} p2={{ x: 134, y: 30 }} n={6} size={13} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.28} />
-        <LineBloom x={44} y={46} r={31} n={9} rot={8} tone="ev-sa" />
-        <LineBloom x={26} y={118} r={14} n={7} rot={20} tone="ev-sa" />
-        <LineBloom x={112} y={36} r={13} n={7} rot={34} tone="ev-sa" />
-        <LineBloom x={78} y={94} r={9} n={6} rot={0} tone="ev-sa" />
-        {[[70, 18], [16, 76], [100, 66], [40, 150]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.5" className="ev-fa" />)}
+        {/* everything stays inside the frame (the frame's corner is at about 15, 15 here), so no stem runs along or across its lines */}
+        <Branch p0={{ x: 31, y: 36 }} c={{ x: 28, y: 100 }} p2={{ x: 33, y: 186 }} n={7} size={11} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.2} />
+        <Branch p0={{ x: 36, y: 31 }} c={{ x: 80, y: 28 }} p2={{ x: 134, y: 36 }} n={5} size={11} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.3} />
+        <LineBloom x={54} y={56} r={28} n={9} rot={8} tone="ev-sa" />
+        <LineBloom x={38} y={122} r={12} n={7} rot={20} tone="ev-sa" />
+        <LineBloom x={114} y={44} r={11} n={7} rot={34} tone="ev-sa" />
+        <LineBloom x={86} y={100} r={8} n={6} rot={0} tone="ev-sa" />
+        {[[72, 27], [48, 84], [102, 74], [50, 152]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.5" className="ev-fa" />)}
       </Corners>
       {/* Top corners: a small sprig. */}
       <Corners vb="0 0 90 90" width="22cqi" only={["tl", "tr"]}>
-        <Branch p0={{ x: 10, y: 12 }} c={{ x: 6, y: 50 }} p2={{ x: 16, y: 84 }} n={4} size={9} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.25} />
-        <Branch p0={{ x: 12, y: 10 }} c={{ x: 48, y: 6 }} p2={{ x: 84, y: 16 }} n={4} size={9} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.25} />
-        <LineBloom x={24} y={24} r={15} n={8} rot={10} tone="ev-sa" />
+        <Branch p0={{ x: 31, y: 44 }} c={{ x: 29, y: 62 }} p2={{ x: 33, y: 82 }} n={3} size={7} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.3} />
+        <Branch p0={{ x: 44, y: 31 }} c={{ x: 62, y: 29 }} p2={{ x: 82, y: 33 }} n={3} size={7} cls="ev-sa" vein={false} stem="ev-sa" sw={sw} from={0.3} />
+        <LineBloom x={31} y={31} r={11} n={8} rot={10} tone="ev-sa" />
       </Corners>
     </>
   );
