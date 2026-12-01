@@ -152,6 +152,8 @@ export function kindDraft(kind: string): Draft {
     case "mela": return draftOf("mela", { ...community, title: "Summer Mela", cover: "/site/festival-s.jpg", venueName: "Town park", startTime: "11:00",
       copy: { card_invite_body: "A day of music, food and dance for the whole community. Bring the family and join the celebration." } }, 8);
     case "sport": return draftOf("sport", { ...community, title: "Football tournament", cover: "/site/sport-s.jpg", venueName: "Sports ground", startTime: "09:00",
+      // the Floodlight stadium border on the site's own navy, gold and cream (owner, 1 Dec 2026)
+      border: "stadium_lights", palette: "navy_gold",
       copy: { card_invite_body: "Teams from across the community come together for a day of football, cheering and friendly rivalry." } }, 8);
     case "charity": return draftOf("charity", { ...community, title: "Charity fun day", cover: "/site/marquee-s.jpg", venueName: "Village green", startTime: "11:00",
       copy: { card_invite_body: "Games, stalls and good company for a good cause. Every penny raised goes straight to the charity." } }, 6);
