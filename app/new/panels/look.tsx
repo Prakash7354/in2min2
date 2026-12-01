@@ -411,7 +411,7 @@ function Music() {
               {[...(sensitive ? [{ key: "", label: "Calm (the page’s colours)", paper: data.palette.main, ink: data.palette.onMain }] : []), ...ENVELOPE_COLOURS].map((c) => {
                 const on = (d.envColour || (sensitive ? "" : "royal_red")) === c.key;
                 return (
-                  <button key={c.key || "page"} type="button" role="radio" aria-checked={on} className="b2-envcol" onClick={() => update((x) => ({ ...x, envColour: c.key }))}>
+                  <button key={c.key || "page"} type="button" role="radio" aria-checked={on} className="b2-envcol" data-metal={"metal" in c && c.metal ? "" : undefined} onClick={() => update((x) => ({ ...x, envColour: c.key }))}>
                     <span style={{ "--p": c.paper, "--i": c.ink } as CSSProperties} aria-hidden="true" />
                     <small>{c.label}</small>
                   </button>

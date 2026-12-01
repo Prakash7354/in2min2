@@ -731,9 +731,10 @@ export type Track = { key: string; name: string; line: string; file: string; sec
 // writing and a gold seal (owner, 23 Nov 2026: "all look VIP"). Saved in
 // feature_toggles.settings.envelope_colour; Royal red unless the host picks
 // another. Memorials keep their own calm colours.
-export type EnvelopeColour = { key: string; label: string; paper: string; ink: string; wax: string; waxText: string };
+export type EnvelopeColour = { key: string; label: string; paper: string; ink: string; wax: string; waxText: string; metal?: boolean }; // metal: shiny paper (a sheen is painted over it)
 export const ENVELOPE_COLOURS: EnvelopeColour[] = [
   { key: "royal_red", label: "Royal red", paper: "#6B0A1B", ink: "#F1D28A", wax: "#D2A848", waxText: "#5C0716" },
+  { key: "gold", label: "Metallic gold", paper: "#C6A04A", ink: "#3D2A06", wax: "#7A1526", waxText: "#F1D28A", metal: true },
   { key: "emerald", label: "Emerald", paper: "#0B4A38", ink: "#F1D28A", wax: "#D2A848", waxText: "#083A2B" },
   { key: "midnight", label: "Midnight blue", paper: "#13235A", ink: "#EFCF86", wax: "#D2A848", waxText: "#0F1C49" },
   { key: "plum", label: "Royal purple", paper: "#4B1748", ink: "#F1D28A", wax: "#D2A848", waxText: "#3A0F37" },

@@ -138,7 +138,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
   const postmark = m ? [`${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}`, m[1]] : null;
 
   const envelope = showEnvelope ? (
-    <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-seal={tie ?? undefined} data-embedded={embedded ? "" : undefined} style={vars}
+    <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-seal={tie ?? undefined} data-metal={env.metal && !(data.sensitive && !data.envColour) ? "" : undefined} data-embedded={embedded ? "" : undefined} style={vars}
       role="dialog" aria-modal="true" aria-label="Your invitation">
       <div className="op-sky" aria-hidden="true" data-deco={deco}>
         {!data.sensitive && <span className="op-glints" />}
