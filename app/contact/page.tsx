@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
+import { SocialLinks } from "@/components/site/social";
 import { CONTACT } from "@/components/legal/legal-page";
 import { ContactForm } from "./form";
 import "../site.css";
@@ -30,6 +31,7 @@ export default function Contact() {
               Prefer email? Write to <a href={`mailto:${CONTACT}`} className="font-semibold underline underline-offset-4">{CONTACT}</a>.
               See how we look after what you send in our <Link href="/privacy" className="font-semibold underline underline-offset-4">privacy notice</Link>.
             </p>
+            <SocialLinks />
           </div>
         </section>
       </main>

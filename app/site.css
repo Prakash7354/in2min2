@@ -405,6 +405,12 @@
 .s-foothead { margin: 0 0 4px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--s-teal-deep); }
 .s-footlow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--s-line); color: var(--s-muted); font-size: 14px; }
 .s-footlow p { margin: 0; }
+.s-social { margin-top: 18px; }
+.s-social .s-foothead { margin-bottom: 8px; }
+.s-socialrow { display: flex; gap: 12px; }
+.s-socialrow a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; transition: transform 0.15s; }
+.s-socialrow a:hover { transform: translateY(-2px); }
+.s-socialrow a:focus-visible { outline: 2px solid var(--s-teal-deep); outline-offset: 2px; }
 .s-legal { display: flex; flex-wrap: wrap; gap: 14px; }
 @media (min-width: 900px) { .s-footgrid { grid-template-columns: 1.4fr 1fr 1.6fr; } }
 

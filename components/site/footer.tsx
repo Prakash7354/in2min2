@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { LegalLinks } from "@/components/legal/legal-page";
 import { KIND_PAGES } from "@/lib/kind-pages";
+import { SocialLinks } from "@/components/site/social";
 
 export function SiteFooter() {
   return (
@@ -14,6 +15,7 @@ export function SiteFooter() {
           {/* eslint-disable-next-line @next/next/no-img-element -- the logo */}
           <img src="/brand/logo.png" alt="in2min2: Create, Invite, Celebrate" width={960} height={493} />
           <p>Beautiful invitations and event pages, from the invitation to the thank-you.</p>
+          <SocialLinks />
         </div>
         <nav aria-label="Make an event">
           <p className="s-foothead">Make an event</p>
