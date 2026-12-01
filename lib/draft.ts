@@ -13,6 +13,7 @@ import {
   photoRingOf,
   STARTING_MUSIC,
   STARTING_RING,
+  ringForMemorial,
   eventType, heroMotionOf, language, ORGANISER_TYPES, paletteFor, plan, togglesFor,
   type CoverFit, type EffectKey, type HeroMotion, type Parking, type PhotoStyle, type PlanKey, type Scale, type Template, type TextStyle, type ToggleKey,
 } from "@/lib/catalog";
@@ -211,7 +212,9 @@ export function applyType(d: Draft, key: string): Draft {
   const music = d.music === undefined || d.music === startingMusic(d.eventType) ? startingMusic(key) : d.music;
   const envelope = d.envelope === undefined || d.envelope === startingEnvelope(d.eventType) ? startingEnvelope(key) : d.envelope;
   const ring = (k: string | null) => (k && STARTING_RING[k]) || "";
-  const photoRing = d.photoRing === undefined || d.photoRing === ring(d.eventType) ? ring(key) : d.photoRing;
+  let photoRing = d.photoRing === undefined || d.photoRing === ring(d.eventType) ? ring(key) : d.photoRing;
+  // A memorial keeps only the quiet effects (1 Dec 2026).
+  if (t.sensitive && photoRing && !ringForMemorial(photoRingOf(photoRing))) photoRing = "";
   return {
     ...d,
     music,

@@ -116,7 +116,7 @@ Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks diff
 - [x] **The hand is gold** in the builder (it was white like the words), and it now guides the whole way: Check your words → Let the AI write → When you're happy (Publish) → Turn on "I've checked it" → All set: publish! → Send it.
 - [x] **Anything missing glows red** with "Needed to publish", and Publish takes you straight to it.
 - [x] **You're live!** after publishing: which plan you're on and for how long, "one step left: send your invitation", and "Enjoy your amazing day!"
-- [x] **Moving touches around the photo** (Look › Photos › Around the photo): Glow, Ripples, Bubbles or Sparkles, in the event's colours, for the arch, heart and polaroid shapes. Weddings and anniversaries start with Glow, engagements Ripples, birthdays Bubbles, Pasni and Bratabandha Sparkles.
+- [x] **Moving touches around the photo** (Look › Photos › Around the photo): Glow, Ripples, Balloons, Shining stars, Hearts or Confetti (1 Dec 2026; Bubbles became Balloons). Glow and Ripples need a shape with an outline; the floating ones work on every shape; the picker greys what doesn't suit and never changes the shape. Memorials get only Glow and Shining stars. Weddings start with Glow, engagements and anniversaries Hearts, birthdays Balloons, Pasni and Bratabandha Shining stars.
 - [x] **Safety job:** the first night's backup didn't arrive. The job now tries again every hour until one works, and notes what happened, so Claude Code can see why. (Step 4E waits for the first backup.)
 
 **Waiting for your decision (20 Nov):** see Claude Code's message of 20 Nov: how long free pages stay up, the festive 90 days, and which kinds of event to build for first.

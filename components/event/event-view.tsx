@@ -7,7 +7,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { partyColours, photoRingOf, RING_SHAPES, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf } from "@/lib/catalog";
+import { partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf } from "@/lib/catalog";
 import {
   daysUntil, directionsUrl, formatDate, formatTime, monogram, runningOrder,
   type EventStageView, type EventViewData, type MenuItem,
@@ -196,7 +196,7 @@ function Title({ icon, children }: { icon: IconName; children: ReactNode }) {
 // slowly zooms closer (or draws back) while it's on top. slide: as before.
 const SHOW_SECONDS: Record<HeroMotion, number> = { zoomin: 6, zoomout: 6, slide: 5 };
 
-function PhotoBox({ d, className }: { d: EventViewData; className: string }) {
+function PhotoBox({ d, className, fx }: { d: EventViewData; className: string; fx?: PhotoRing | null }) {
   const whole = d.coverFit === "whole";
   const all = d.cover ? [d.cover, ...d.moreCovers].slice(0, 5) : [];
   const n = all.length;
@@ -224,6 +224,7 @@ function PhotoBox({ d, className }: { d: EventViewData; className: string }) {
       ) : (
         <span className={s.mono} aria-hidden="true">{monogram((d.scale === "community" ? d.title : d.stars?.names) || d.title || d.typeLabel)}</span>
       )}
+      {fx && <RingFx ring={fx} inside />}
     </div>
   );
 }
@@ -238,17 +239,44 @@ function Still({ src }: { src?: string }) {
   );
 }
 
-// A moving decoration round the photo (catalog PHOTO_RINGS), for the arch,
-// heart and polaroid shapes. Bubbles and sparkles are a few small dots.
-function Ring({ d, children }: { d: EventViewData; children: ReactNode }) {
+// A moving decoration for the photo (catalog PHOTO_RINGS). Shapes with an
+// outline (arch, heart, polaroid, oval, scattered) get a wrapper, so the halo,
+// ripples and floating things can sit round them; the full-width shapes carry
+// the floating things inside the photo itself (PhotoBox `fx`). A choice that
+// doesn't suit the shape shows nothing: the shape is never changed for it.
+const RING_COUNT: Record<PhotoRing, number> = { glow: 0, ripple: 3, balloons: 9, sparkle: 10, hearts: 10, confetti: 20 };
+const HEART_COLOURS = ["#ff4d6d", "#ff8fa3", "#e5383b", "#ffb3c1", "#d90429", "#ff758f"];
+function RingFx({ ring, inside }: { ring: PhotoRing; inside?: boolean }) {
+  const n = RING_COUNT[ring];
+  return (
+    <span className={s.ringFx} data-ring={ring} data-in={inside ? "" : undefined} aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => {
+        const style = {
+          "--i": i,
+          "--x": (i * 47) % 84 + 8,           // across, 8 to 91
+          "--y": (i * 29) % 70 + 12,          // down, for the still version
+          "--s": 0.8 + ((i * 13) % 7) / 10,   // size, 0.8 to 1.4
+          "--t": (i * 0.83) % 6,              // how far into its loop it starts
+          "--dur": 7 + (i % 4) * 1.6,
+          "--c": ring === "hearts" ? HEART_COLOURS[i % HEART_COLOURS.length] : `var(--ev-c${(i % 6) + 1})`,
+        } as CSSProperties;
+        return <i key={i} style={style}>{ring === "sparkle" ? "✦" : null}</i>;
+      })}
+    </span>
+  );
+}
+
+function activeRing(d: EventViewData): PhotoRing | null {
   const ring = photoRingOf(d.photoRing);
-  if (!ring || !RING_SHAPES.includes(d.photoStyle)) return <>{children}</>;
-  const dots = ring === "bubbles" ? 14 : ring === "sparkle" ? 10 : ring === "ripple" ? 3 : 0;
+  return ring && ringFits(ring, d.photoStyle) ? ring : null;
+}
+
+function Ring({ d, children }: { d: EventViewData; children: ReactNode }) {
+  const ring = activeRing(d);
+  if (!ring || !RING_WRAPPED.includes(d.photoStyle)) return <>{children}</>;
   return (
     <div className={s.ring} data-ring={ring} data-shape={d.photoStyle}>
-      <span className={s.ringFx} aria-hidden="true">
-        {Array.from({ length: dots }, (_, i) => <i key={i} style={{ "--i": i } as CSSProperties}>{ring === "sparkle" ? "✦" : null}</i>)}
-      </span>
+      <RingFx ring={ring} />
       {children}
     </div>
   );
@@ -272,14 +300,14 @@ function PhotoShape({ d }: { d: EventViewData }) {
         </div>
       );
     case "split":
-      return <PhotoBox d={d} className={s.photoSplit} />;
+      return <PhotoBox d={d} className={s.photoSplit} fx={activeRing(d)} />;
     case "oval":
       // An oval in a double gold ring (0020).
       return <div className={s.ovalWrap}><PhotoBox d={d} className={s.photoOval} /></div>;
     case "fade":
-      return <PhotoBox d={d} className={s.photoFade} />;
+      return <PhotoBox d={d} className={s.photoFade} fx={activeRing(d)} />;
     case "curve":
-      return <PhotoBox d={d} className={s.photoCurve} />;
+      return <PhotoBox d={d} className={s.photoCurve} fx={activeRing(d)} />;
     case "scatter":
       // The main photo with up to two more tossed beside it, as still prints.
       return (
@@ -293,7 +321,7 @@ function PhotoShape({ d }: { d: EventViewData }) {
       // A soft heart with a fine outline in the event's accent colour (0010).
       return <div className={s.heartWrap}><PhotoBox d={d} className={s.photoHeart} /></div>;
     default:
-      return <PhotoBox d={d} className={s.photoHero} />;
+      return <PhotoBox d={d} className={s.photoHero} fx={activeRing(d)} />;
   }
 }
 

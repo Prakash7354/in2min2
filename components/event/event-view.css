@@ -2489,9 +2489,12 @@ button.ev-btn { cursor: pointer; }
 .ev-ring { position: relative; display: grid; justify-items: center; isolation: isolate; }
 .ev-ring[data-shape="arch"] { width: 58%; }
 .ev-ring[data-shape="heart"], .ev-ring[data-shape="polaroid"] { width: 62%; }
-.ev-ring > .ev-photoArch, .ev-ring > .ev-heartWrap, .ev-ring > .ev-polaroids { width: 100%; }
+.ev-ring[data-shape="oval"] { width: 56%; margin-block: min(calc(var(--u) * 3), 14px) min(calc(var(--u) * 2.4), 12px); }
+.ev-ring[data-shape="scatter"] { width: 74%; margin-block: min(calc(var(--u) * 2), 10px) 5cqi; }
+.ev-ring > .ev-photoArch, .ev-ring > .ev-heartWrap, .ev-ring > .ev-polaroids, .ev-ring > .ev-ovalWrap, .ev-ring > .ev-scatter { width: 100%; margin-block: 0; }
 .ev-ringFx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.ev-ring:is([data-ring="bubbles"], [data-ring="sparkle"]) .ev-ringFx { z-index: 2; }
+.ev-ringFx:is([data-ring="balloons"], [data-ring="hearts"], [data-ring="confetti"], [data-ring="sparkle"]) { z-index: 2; }
+.ev-ringFx[data-in] { z-index: 5; overflow: hidden; }
 .ev-ringFx i { position: absolute; display: block; font-style: normal; }
 
 /* Glow: a soft halo in the party colours, slowly turning */
@@ -2509,6 +2512,7 @@ button.ev-btn { cursor: pointer; }
   animation: ev-ripple 4.5s ease-out infinite; animation-delay: calc(var(--i) * 1.5s);
 }
 .ev-ring[data-ring="ripple"][data-shape="arch"] .ev-ringFx i { border-radius: 999px 999px min(calc(var(--u) * 2), 10px) min(calc(var(--u) * 2), 10px); }
+.ev-ring[data-ring="ripple"][data-shape="oval"] .ev-ringFx i { border-radius: 50%; }
 .ev-ring[data-ring="ripple"][data-shape="polaroid"] .ev-ringFx i { inset: 4% 2%; border-radius: 6px; }
 .ev-ring[data-ring="ripple"][data-shape="heart"] .ev-ringFx i {
   border: 0; background: var(--ev-accent); transform-origin: 50% 46%;
@@ -2518,40 +2522,73 @@ button.ev-btn { cursor: pointer; }
 @keyframes ev-ripple { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(1.3); opacity: 0; } }
 @keyframes ev-rippleFill { 0% { transform: scale(1); opacity: 0.4; } 100% { transform: scale(1.32); opacity: 0; } }
 
-/* Bubbles: little bubbles drifting up around it */
-.ev-ring[data-ring="bubbles"] .ev-ringFx i {
-  bottom: 3%; left: calc(var(--i) * 8.2% - 9%); width: calc(var(--u) * 4.2); aspect-ratio: 1; border-radius: 50%;
-  border: max(1.5px, calc(var(--u) * 0.45)) solid rgba(255, 255, 255, 0.9);
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95) 0 14%, color-mix(in srgb, var(--ev-accent) 45%, transparent) 45%, transparent 72%);
-  box-shadow: 0 0 calc(var(--u) * 1.2) color-mix(in srgb, var(--ev-accent) 40%, transparent);
-  opacity: 0; animation: ev-bubble 6.5s ease-in infinite; animation-delay: calc(var(--i) * -0.47s);
+/* Floating things (balloons, hearts, confetti, stars). Each little piece has its
+   own place across (--x), size (--s), start (--t) and speed (--dur), set in
+   RingFx; they rise or fall through the height of the box. */
+.ev-ringFx:is([data-ring="balloons"], [data-ring="hearts"]) i {
+  top: 100%; left: calc(var(--x) * 1%); opacity: 0;
+  animation: ev-rise calc(var(--dur) * 1s) ease-in-out infinite; animation-delay: calc(var(--t) * -1s);
 }
-.ev-ring[data-ring="bubbles"] .ev-ringFx i:nth-child(3n) { width: calc(var(--u) * 6.2); animation-duration: 8s; }
-.ev-ring[data-ring="bubbles"] .ev-ringFx i:nth-child(3n + 1) { width: calc(var(--u) * 2.8); animation-duration: 5.5s; }
-@keyframes ev-bubble {
-  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
-  12% { opacity: 0.95; }
-  50% { transform: translate(calc(var(--u) * 1.8), calc(var(--u) * -42)) scale(1); }
-  85% { opacity: 0.8; }
-  100% { transform: translate(calc(var(--u) * -1.2), calc(var(--u) * -86)) scale(1.1); opacity: 0; }
+.ev-ring .ev-ringFx:is([data-ring="balloons"], [data-ring="hearts"]) i { left: calc(var(--x) * 1.16% - 8%); }
+@keyframes ev-rise {
+  0% { top: 100%; translate: 0 0; opacity: 0; }
+  10% { opacity: 0.95; }
+  50% { top: 40%; translate: calc(var(--u) * 1.4) 0; }
+  85% { opacity: 0.9; }
+  100% { top: -18%; translate: calc(var(--u) * -1.2) 0; opacity: 0; }
 }
+/* Balloons: a rounded balloon in one of the event's colours, a small knot and a fine string */
+.ev-ringFx[data-ring="balloons"] i {
+  width: calc(var(--u) * 5.4 * var(--s)); aspect-ratio: 0.82; border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.85) 0 9%, transparent 24%), radial-gradient(circle at 60% 70%, rgba(0, 0, 0, 0.16), transparent 62%), var(--c);
+  box-shadow: inset 0 calc(var(--u) * -0.5) calc(var(--u) * 0.9) rgba(0, 0, 0, 0.12);
+}
+.ev-ringFx[data-ring="balloons"] i::before {
+  content: ""; position: absolute; left: 50%; top: 98%; width: 14%; height: 8%; background: inherit;
+  transform: translateX(-50%); clip-path: polygon(0 100%, 100% 100%, 50% 0);
+}
+.ev-ringFx[data-ring="balloons"] i::after {
+  content: ""; position: absolute; left: 50%; top: 104%; width: max(1px, calc(var(--u) * 0.18)); height: 75%;
+  background: color-mix(in srgb, var(--ev-ink, #333) 55%, transparent); transform: translateX(-50%) rotate(4deg); transform-origin: top;
+}
+/* Hearts: soft pink and red, whatever the page colours */
+.ev-ringFx[data-ring="hearts"] i {
+  width: calc(var(--u) * 4.4 * var(--s)); aspect-ratio: 100 / 92;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 45%), var(--c);
+  -webkit-mask: var(--ev-heart) center / 100% 100% no-repeat; mask: var(--ev-heart) center / 100% 100% no-repeat;
+}
+/* Confetti: small paper bits drifting down */
+.ev-ringFx[data-ring="confetti"] i {
+  top: -6%; left: calc(var(--x) * 1%); width: calc(var(--u) * 2.2 * var(--s)); height: calc(var(--u) * 1.2 * var(--s)); background: var(--c); border-radius: 1px; opacity: 0;
+  animation: ev-confetti calc(var(--dur) * 1s) linear infinite, ev-confettiSpin 2.4s linear infinite; animation-delay: calc(var(--t) * -1s), calc(var(--t) * -0.7s);
+}
+.ev-ring .ev-ringFx[data-ring="confetti"] i { left: calc(var(--x) * 1.16% - 8%); }
+.ev-ringFx[data-ring="confetti"] i:nth-child(3n) { border-radius: 50%; height: calc(var(--u) * 2.2 * var(--s)); }
+@keyframes ev-confetti {
+  0% { top: -6%; translate: 0 0; opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 0.9; }
+  100% { top: 108%; translate: calc(var(--u) * 2) 0; opacity: 0; }
+}
+@keyframes ev-confettiSpin { to { rotate: 1turn; } }
 
-/* Sparkles: tiny stars twinkling round the edge */
-.ev-ring[data-ring="sparkle"] .ev-ringFx i {
+/* Shining stars: twinkling round the edge, or over the photo on the full-width shapes */
+.ev-ringFx[data-ring="sparkle"] i {
   color: var(--ev-accent); font-size: calc(var(--u) * 6); line-height: 1;
   text-shadow: 0 0 calc(var(--u) * 1.4) color-mix(in srgb, var(--ev-accent) 70%, transparent);
   animation: ev-sparkle 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.41s);
 }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(1) { left: -9%; top: 8%; }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(2) { right: -8%; top: 2%; font-size: calc(var(--u) * 6.9); }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(3) { left: -12%; top: 42%; font-size: calc(var(--u) * 4.0); }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(4) { right: -12%; top: 34%; }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(5) { left: -7%; bottom: 14%; }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(6) { right: -9%; bottom: 8%; font-size: calc(var(--u) * 4.0); }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(7) { left: 22%; top: -6%; font-size: calc(var(--u) * 3.6); }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(8) { right: 20%; top: -9%; }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(9) { left: 30%; bottom: -7%; font-size: calc(var(--u) * 4.0); }
-.ev-ring[data-ring="sparkle"] .ev-ringFx i:nth-child(10) { right: 28%; bottom: -5%; font-size: calc(var(--u) * 4.6); }
+.ev-ringFx[data-ring="sparkle"][data-in] i { left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); font-size: calc(var(--u) * 4.4 * var(--s)); color: #fff4c4; text-shadow: 0 0 calc(var(--u) * 1.6) #e0b04a, 0 0 calc(var(--u) * 0.5) #fff; }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(1) { left: -9%; top: 8%; }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(2) { right: -8%; top: 2%; font-size: calc(var(--u) * 6.9); }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(3) { left: -12%; top: 42%; font-size: calc(var(--u) * 4.0); }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(4) { right: -12%; top: 34%; }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(5) { left: -7%; bottom: 14%; }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(6) { right: -9%; bottom: 8%; font-size: calc(var(--u) * 4.0); }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(7) { left: 22%; top: -6%; font-size: calc(var(--u) * 3.6); }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(8) { right: 20%; top: -9%; }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(9) { left: 30%; bottom: -7%; font-size: calc(var(--u) * 4.0); }
+.ev-ring .ev-ringFx[data-ring="sparkle"] i:nth-child(10) { right: 28%; bottom: -5%; font-size: calc(var(--u) * 4.6); }
 @keyframes ev-sparkle {
   0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.45; }
   50% { transform: scale(1.15) rotate(30deg); opacity: 1; }
@@ -2560,77 +2597,11 @@ button.ev-btn { cursor: pointer; }
 /* Still: movement switched off, the builder's little cards, or "reduce motion" */
 .ev-root:is([data-motion="off"], [data-thumb]) .ev-ringFx *, .ev-root:is([data-motion="off"], [data-thumb]) .ev-ringFx::before { animation: none; }
 .ev-root:is([data-motion="off"], [data-thumb]) .ev-ring[data-ring="ripple"] .ev-ringFx i:first-child { transform: scale(1.08); opacity: 0.55; }
-.ev-root:is([data-motion="off"], [data-thumb]) .ev-ring[data-ring="bubbles"] .ev-ringFx i { opacity: 0.8; bottom: calc(6% + var(--i) * 5.5%); }
-.ev-root:is([data-motion="off"], [data-thumb]) .ev-ring[data-ring="sparkle"] .ev-ringFx i { opacity: 0.85; }
+.ev-root:is([data-motion="off"], [data-thumb]) .ev-ringFx:is([data-ring="balloons"], [data-ring="hearts"], [data-ring="confetti"]) i { opacity: 0.85; top: calc(var(--y) * 1%); }
+.ev-root:is([data-motion="off"], [data-thumb]) .ev-ringFx[data-ring="sparkle"] i { opacity: 0.85; }
 @media (prefers-reduced-motion: reduce) {
   .ev-ringFx *, .ev-ringFx::before { animation: none !important; }
   .ev-ring[data-ring="ripple"] .ev-ringFx i:first-child { transform: scale(1.08); opacity: 0.55; }
-  .ev-ring[data-ring="bubbles"] .ev-ringFx i { opacity: 0.8; bottom: calc(6% + var(--i) * 5.5%); }
-  .ev-ring[data-ring="sparkle"] .ev-ringFx i { opacity: 0.85; }
-}
-
-/* On the day: quick buttons under the title (photos, directions, what's on) */
-.ev-dayLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em; margin-top: 0.4em; }
-.ev-dayLinks .ev-btn { min-height: 44px; padding: 0.55em 1.05em; font-size: 0.92em; text-decoration: none; }
-.ev-dayLinks .ev-btn svg { width: 1.1em; height: 1.1em; }
-
-/* B9 Imperial gold: the owner's real-gold frame (public/art/gold), in its own colours */
-.ev-gold2 { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; }
-.ev-gold2Top { top: 0; aspect-ratio: 700 / 525; background: url(/art/gold/frame-top.webp) center top / 100% auto; }
-.ev-gold2Bottom { bottom: 0; aspect-ratio: 700 / 525; background: url(/art/gold/frame-bottom.webp) center bottom / 100% auto; }
-/* the double rail down both sides, only in the gap between the two halves, lined up exactly with the rails in the pictures (at 7.2% / 8.5% and 92.15% / 94% of the width). It used to run the full height at slightly different places, so it showed through the scrolls as stray lines. */
-.ev-gold2Rail {
-  inset: calc(75cqi - 1px) 0;
-  --g: linear-gradient(90deg, #E9C75E, #B98A22 50%, #F3DB8A);
-  background:
-    var(--g) calc(7.2% - 0.5px) 0 / 1px 100% no-repeat, var(--g) calc(8.5% - 0.8px) 0 / 1.6px 100% no-repeat,
-    var(--g) calc(92.15% - 0.8px) 0 / 1.6px 100% no-repeat, var(--g) calc(94% - 0.5px) 0 / 1px 100% no-repeat;
-}
-/* The owner's gold dividers between sections, three in turn: Imperial gold, the Royal frame and Golden leaves (memorials). Other borders keep their own tinted ones. */
-.ev-root:is([data-border="imperial_gold"], [data-border="royal"], [data-border="golden_leaves"]) .ev-section { position: relative; border-top-color: transparent; }
-.ev-root:is([data-border="imperial_gold"], [data-border="royal"], [data-border="golden_leaves"]) .ev-section::before {
-  -webkit-mask: none; mask: none;
-  content: ""; position: absolute; top: 0; left: 50%; width: min(86%, 340px); height: 26px; transform: translate(-50%, -50%);
-  background: url(/art/gold/divider-3.webp) center / contain no-repeat; pointer-events: none;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
-}
-.ev-root:is([data-border="imperial_gold"], [data-border="royal"], [data-border="golden_leaves"]) .ev-section:nth-of-type(3n+2)::before { background-image: url(/art/gold/divider-1.webp); height: 24px; }
-.ev-root:is([data-border="imperial_gold"], [data-border="royal"], [data-border="golden_leaves"]) .ev-section:nth-of-type(3n+3)::before { background-image: url(/art/gold/divider-5.webp); height: 16px; }
-
-/* ── Comments in a slide-up sheet, and photo previews while sending (28 Nov 2026) ── */
-.ev-commentsPill {
-  justify-self: center;
-  display: inline-flex; align-items: center; gap: 0.55em; min-height: 48px; padding: 0 1.3em; border: 0; border-radius: 999px;
-  background: var(--ev-main); color: var(--ev-on-main); font: inherit; font-weight: 800; cursor: pointer;
-  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--ev-on-main) 25%, transparent);
-}
-.ev-sendPreviews { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; width: 100%; }
-.ev-sendPreviews img { height: 56px; width: auto; max-width: 30%; object-fit: cover; border-radius: 6px; display: block; }
-.ev-sheetHost { position: fixed; inset: 0; z-index: 90; overflow: visible; background: none; pointer-events: none; }
-.ev-sheetBack { position: absolute; inset: 0; background: rgba(8, 6, 20, 0.55); pointer-events: auto; animation: ev-sheetFade 0.25s ease both; }
-.ev-sheet {
-  position: absolute; left: 0; right: 0; bottom: 0; width: min(100%, 560px); margin: 0 auto; max-height: 84dvh;
-  display: flex; flex-direction: column; border-radius: 22px 22px 0 0; background: var(--ev-bg); color: var(--ev-ink);
-  box-shadow: 0 -20px 50px -10px rgba(0, 0, 0, 0.6); pointer-events: auto; animation: ev-sheetUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.ev-sheetGrip { align-self: center; width: 44px; height: 5px; margin-top: 10px; border-radius: 999px; background: color-mix(in srgb, var(--ev-ink) 22%, transparent); }
-.ev-sheetHead { display: flex; align-items: center; justify-content: space-between; padding: 0.3em 0.5em 0.2em 1.1em; font-size: 1.2em; }
-.ev-sheetClose { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
-.ev-sheetBody { display: grid; gap: 1em; align-content: start; overflow-y: auto; overscroll-behavior: contain; padding: 0.4em 1em 1.2em; }
-@keyframes ev-sheetUp { from { transform: translateY(100%); } to { transform: none; } }
-@keyframes ev-sheetFade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .ev-sheet, .ev-sheetBack { animation: none; } }
-
-/* Very large screens (a 4K TV or monitor showing the page at full size): the
-   title, notice, QR card and button had stopped growing at their set maximum,
-   so they looked small beside the photos. Let them keep growing (owner, 29 Nov
-   2026: the TV must work on big screens). */
-@media (min-width: 2400px) and (orientation: landscape) {
-  .ev-tv .ev-tvTitle { font-size: 2.6vw; }
-  .ev-tvNotice { font-size: 1.5vw; }
-  .ev-tvCorner { width: 9.5vw; }
-  .ev-tvQrTitle { font-size: 1.2vw; }
-  .ev-tvQrLine { font-size: 0.8vw; }
-  .ev-tvFull { font-size: 1.2vw; }
+  .ev-ringFx:is([data-ring="balloons"], [data-ring="hearts"], [data-ring="confetti"]) i { opacity: 0.85; top: calc(var(--y) * 1%); }
+  .ev-ringFx[data-ring="sparkle"] i { opacity: 0.85; }
 }

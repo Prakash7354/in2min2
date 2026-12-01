@@ -786,20 +786,39 @@ export const musicOf = (key: string | null | undefined) => MUSIC.find((m) => m.k
 // Moving decorations around the photo (owner, 20 Nov 2026: "a subtle wave
 // splashing out or a bubbly ring, for some templates, so their photo feels
 // special"). Drawn in CSS in the event's own colours (event-view.css
-// .ev-ring); for the arch, heart and polaroid shapes. Still when the phone
-// asks for less motion. In feature_toggles.settings.photo_ring.
-export type PhotoRing = "glow" | "ripple" | "bubbles" | "sparkle";
-export const PHOTO_RINGS: { key: PhotoRing; name: string; line: string }[] = [
-  { key: "glow", name: "Glow", line: "A soft halo in the event's colours, slowly turning" },
-  { key: "ripple", name: "Ripples", line: "Gentle waves spreading out from the photo" },
-  { key: "bubbles", name: "Bubbles", line: "Little bubbles drifting up around it" },
-  { key: "sparkle", name: "Sparkles", line: "Tiny stars twinkling round the edge" },
+// .ev-ringFx). In feature_toggles.settings.photo_ring. Still when the phone
+// asks for less motion.
+// 1 Dec 2026 (owner): Bubbles became Balloons, Hearts and Confetti were added,
+// and the effects reach every photo shape that suits them. The halo and
+// ripples follow the photo's outline, so they need a shape with one; the
+// floating ones (balloons, stars, hearts, confetti) drift over any shape.
+// Memorials keep only the quiet ones (`quiet`). An older "bubbles" is read as
+// balloons, so nothing already saved needs changing.
+export type PhotoRing = "glow" | "ripple" | "balloons" | "sparkle" | "hearts" | "confetti";
+const OUTLINE_SHAPES: PhotoStyle[] = ["arch", "heart", "polaroid", "oval", "scatter"];
+const ALL_SHAPES: PhotoStyle[] = ["hero", "polaroid", "heart", "split", "arch", "oval", "fade", "curve", "scatter"];
+export const PHOTO_RINGS: { key: PhotoRing; name: string; line: string; shapes: PhotoStyle[]; quiet: boolean }[] = [
+  { key: "glow", name: "Glow", line: "A soft halo in the event's colours, slowly turning", shapes: OUTLINE_SHAPES, quiet: true },
+  { key: "ripple", name: "Ripples", line: "Gentle waves spreading out from the photo", shapes: ["arch", "heart", "polaroid", "oval"], quiet: false },
+  { key: "balloons", name: "Balloons", line: "Little balloons in your colours, floating up", shapes: ALL_SHAPES, quiet: false },
+  { key: "sparkle", name: "Shining stars", line: "Tiny stars twinkling over the photo", shapes: ALL_SHAPES, quiet: true },
+  { key: "hearts", name: "Hearts", line: "Pink and red hearts floating up", shapes: ALL_SHAPES, quiet: false },
+  { key: "confetti", name: "Confetti", line: "Bits of confetti in your colours, drifting down", shapes: ALL_SHAPES, quiet: false },
 ];
-export const photoRingOf = (key: unknown): PhotoRing | null => PHOTO_RINGS.find((r) => r.key === key)?.key ?? null;
-export const RING_SHAPES: PhotoStyle[] = ["arch", "heart", "polaroid"];
-// The decoration a new event starts with, where one suits it.
+export const photoRingOf = (key: unknown): PhotoRing | null => {
+  const k = key === "bubbles" ? "balloons" : key;
+  return PHOTO_RINGS.find((r) => r.key === k)?.key ?? null;
+};
+export const ringFits = (ring: PhotoRing | null, style: PhotoStyle) =>
+  !!ring && !!PHOTO_RINGS.find((r) => r.key === ring)?.shapes.includes(style);
+// Shapes the photo is drawn inside a wrapper for (the rest carry the effect inside the photo).
+export const RING_WRAPPED: PhotoStyle[] = OUTLINE_SHAPES;
+// May a memorial have this one? (Only the quiet ones.)
+export const ringForMemorial = (ring: PhotoRing | null) => !!ring && !!PHOTO_RINGS.find((r) => r.key === ring)?.quiet;
+// The decoration a new event starts with, where one suits it. The host can
+// change or switch it off in Look › Around the photo.
 export const STARTING_RING: Record<string, PhotoRing> = {
-  wedding: "glow", engagement: "ripple", anniversary: "glow", birthday: "bubbles", pasni: "sparkle", bratabandha: "sparkle",
+  wedding: "glow", engagement: "hearts", anniversary: "hearts", birthday: "balloons", pasni: "sparkle", bratabandha: "sparkle",
 };
 
 export const STARTING_MUSIC: Record<string, string> = {

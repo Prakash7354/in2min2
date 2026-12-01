@@ -10,7 +10,7 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, RING_SHAPES,
+  BACKDROP_GROUPS, BACKDROPS, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS,
   envelopeSealOf,
@@ -189,11 +189,26 @@ function Photos() {
         <p className="b2-small">{PHOTO_STYLES.find((p) => p.key === d.photoStyle)?.line}</p>
       </Section>
       <Section icon="sparkle" title="Around the photo" line="A gentle moving touch, in your event's colours.">
-        <Chips label="Around the photo" small value={photoRingOf(d.photoRing) ?? ""}
-          options={[{ key: "", label: "None" }, ...PHOTO_RINGS.map((r) => ({ key: r.key, label: r.name }))]}
-          onChange={(k) => update((x) => ({ ...x, photoRing: k ?? "", photoStyle: k && !RING_SHAPES.includes(x.photoStyle) ? "arch" : x.photoStyle }))} />
-        <p className="b2-small">{PHOTO_RINGS.find((r) => r.key === photoRingOf(d.photoRing))?.line ?? "Nothing round the photo."}
-          {photoRingOf(d.photoRing) && !RING_SHAPES.includes(d.photoStyle) ? "" : " Works with the arch, heart and polaroid shapes."}</p>
+        {(() => {
+          // A memorial keeps only the quiet ones. A choice that doesn't suit the
+          // shape is greyed, never swapped for another shape (1 Dec 2026).
+          const memorial = !!eventType(d.eventType)?.sensitive;
+          const rings = PHOTO_RINGS.filter((r) => !memorial || r.quiet);
+          const cur = photoRingOf(d.photoRing);
+          const curInfo = PHOTO_RINGS.find((r) => r.key === cur);
+          const shape = PHOTO_STYLES.find((p) => p.key === d.photoStyle)?.name ?? "this";
+          const someGrey = rings.some((r) => !ringFits(r.key, d.photoStyle));
+          return (
+            <>
+              <Chips label="Around the photo" small value={cur && rings.some((r) => r.key === cur) ? cur : ""}
+                options={[{ key: "", label: "None" }, ...rings.map((r) => ({ key: r.key, label: r.name, disabled: !ringFits(r.key, d.photoStyle) }))]}
+                onChange={(k) => update((x) => ({ ...x, photoRing: k ?? "" }))} />
+              <p className="b2-small">{curInfo ? curInfo.line : "Nothing moving round the photo."}
+                {curInfo && !ringFits(curInfo.key, d.photoStyle) && ` It isn't shown with the ${shape} shape: pick another photo style (${curInfo.shapes.map((k) => PHOTO_STYLES.find((p) => p.key === k)?.name).join(", ")}) or another effect.`}
+                {someGrey && ` Greyed ones don't suit the ${shape} shape.`}</p>
+            </>
+          );
+        })()}
       </Section>
     </>
   );

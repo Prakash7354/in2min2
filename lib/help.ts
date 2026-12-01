@@ -244,7 +244,7 @@ export const ARTICLES: Article[] = [
         "Add a photo from your phone. You can add more than one.",
         "Choose how the photos change and how the photo fits.",
         "Under **Photo style**, choose a shape, for example arch, heart, polaroid, oval with a gold ring, fade, curve or scattered.",
-        "Under **Around the photo**, choose a decoration if you like.",
+        "Under **Around the photo**, choose a gentle moving touch if you like: Glow, Ripples, Balloons, Shining stars, Hearts or Confetti. Some suit only certain shapes, so a greyed one is not for the shape you chose. Memorials offer only Glow and Shining stars.",
       ] },
       { tip: "If you add no photo, the invitation shows a monogram of your initials on your colours." },
       { warn: "Only add photos you have the right to use. For children, make sure a parent or guardian agrees." },
