@@ -673,10 +673,10 @@ export function StepLook({ d, update, now }: StepProps) {
                 </label>
               )}
             </div>
-            {more.length > 0 && d.photoStyle === "polaroid" && (
-              <p className="text-[15px] text-muted">With the Polaroids photo style, your first three photos show as a still stack.</p>
+            {more.length > 0 && (d.photoStyle === "polaroid" || d.photoStyle === "scatter") && (
+              <p className="text-[15px] text-muted">With this photo style, your first three photos show together, still.</p>
             )}
-            {more.length > 0 && d.photoStyle !== "polaroid" && (
+            {more.length > 0 && d.photoStyle !== "polaroid" && d.photoStyle !== "scatter" && (
               <>
                 <p className="font-semibold">How they change</p>
                 <Choices<HeroMotion> label="How the photos change" value={d.heroMotion ?? "zoomin"} columns="grid-cols-1 sm:grid-cols-3"
@@ -835,6 +835,16 @@ function PhotoShape({ kind }: { kind: PhotoStyle }) {
         <span className="relative h-12 w-12">
           <span className="absolute inset-0 -rotate-12 rounded-sm bg-white p-1 pb-3 shadow"><span className={`block size-full ${box}`} /></span>
           <span className="absolute inset-0 rotate-6 rounded-sm bg-white p-1 pb-3 shadow"><span className={`block size-full ${box}`} /></span>
+        </span>
+      )}
+      {kind === "oval" && <span className={`h-12 w-9 rounded-[50%] ring-2 ring-offset-2 ring-brand/40 ${box}`} />}
+      {kind === "fade" && <span className="h-10 w-24 rounded-md bg-gradient-to-b from-brand/30 to-transparent" />}
+      {kind === "curve" && <span className={`h-10 w-24 rounded-b-[50%] ${box}`} />}
+      {kind === "scatter" && (
+        <span className="relative h-12 w-12">
+          <span className="absolute left-0 top-0 size-7 -rotate-12 rounded-sm bg-white p-0.5 shadow"><span className={`block size-full ${box}`} /></span>
+          <span className="absolute bottom-0 right-0 size-7 rotate-8 rounded-sm bg-white p-0.5 shadow"><span className={`block size-full ${box}`} /></span>
+          <span className="absolute left-2.5 top-2.5 size-6 rounded-sm bg-white p-0.5 shadow"><span className={`block size-full ${box}`} /></span>
         </span>
       )}
       {kind === "split" && (

@@ -166,8 +166,8 @@ function Photos() {
                 </label>
               )}
             </div>
-            {more.length > 0 && d.photoStyle === "polaroid" && <p className="b2-small">With the Polaroids photo style, your first three photos show as a still stack.</p>}
-            {more.length > 0 && d.photoStyle !== "polaroid" && (
+            {more.length > 0 && (d.photoStyle === "polaroid" || d.photoStyle === "scatter") && <p className="b2-small">With this photo style, your first three photos show together, still.</p>}
+            {more.length > 0 && d.photoStyle !== "polaroid" && d.photoStyle !== "scatter" && (
               <div className="b2-field">
                 <span className="b2-label">How they change</span>
                 <Chips label="How the photos change" small value={d.heroMotion ?? "zoomin"} options={HERO_MOTIONS.map((m) => ({ key: m.key, label: m.name }))}

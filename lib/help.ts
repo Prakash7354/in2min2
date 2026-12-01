@@ -236,14 +236,14 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "add-photo", group: "look", title: "Add your photo and choose its shape",
-    summary: "Add a photo in Look, then pick a shape such as arch, heart or polaroid.",
+    summary: "Add a photo in Look, then pick a shape such as arch, heart, polaroid, oval, fade, curve or scattered.",
     also: "picture image upload frame",
     body: [
       { steps: [
         "Tap **Look**, then **Photos at the top**.",
         "Add a photo from your phone. You can add more than one.",
         "Choose how the photos change and how the photo fits.",
-        "Under **Photo style**, choose a shape, for example arch, heart or polaroid.",
+        "Under **Photo style**, choose a shape, for example arch, heart, polaroid, oval with a gold ring, fade, curve or scattered.",
         "Under **Around the photo**, choose a decoration if you like.",
       ] },
       { tip: "If you add no photo, the invitation shows a monogram of your initials on your colours." },

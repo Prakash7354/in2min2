@@ -446,6 +446,87 @@
   border-radius: min(calc(var(--u) * 2.4), 12px);
 }
 
+/* ── Heirloom photo shapes (0020, 1 Dec 2026) ──
+   One gold for all four: a richer one on light pages, a brighter one on dark. */
+.ev-root { --ev-gold: linear-gradient(135deg, #8a5e17, #cfa23f 30%, #f1d98a 50%, #b88a2e 72%, #6d4810); }
+.ev-root[data-dark] { --ev-gold: linear-gradient(135deg, #c8973c, #f6dc93 30%, #fff4c4 50%, #d9ad52 72%, #a87a27); }
+/* Oval, in a double gold ring: a thick gold band, a gap, then a fine gold line. */
+.ev-ovalWrap {
+  position: relative;
+  width: 56%;
+  aspect-ratio: 4 / 5;
+  margin-block: min(calc(var(--u) * 3), 14px) min(calc(var(--u) * 2.4), 12px);
+  display: grid;
+}
+.ev-ovalWrap::before,
+.ev-ovalWrap::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+/* the thick band sits just outside the photo, the fine line further out */
+.ev-ovalWrap::before {
+  inset: calc(var(--u) * -1.9);
+  background: var(--ev-gold);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - min(calc(var(--u) * 1.1), 6px)), #000 calc(100% - min(calc(var(--u) * 1.1), 6px) + 0.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - min(calc(var(--u) * 1.1), 6px)), #000 calc(100% - min(calc(var(--u) * 1.1), 6px) + 0.5px));
+  border-radius: 50%;
+  z-index: 1;
+}
+.ev-ovalWrap::after {
+  inset: calc(var(--u) * -4.2);
+  border: 1px solid transparent;
+  background: var(--ev-gold) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  mask-clip: padding-box, border-box;
+}
+.ev-photoOval { z-index: 0; width: 100%; height: 100%; border-radius: 50%; }
+/* Fade: the photo fills the top and melts into the page's colour. */
+.ev-photoFade {
+  width: 100%;
+  aspect-ratio: 4 / 3.2;
+  -webkit-mask: linear-gradient(#000 55%, transparent 100%);
+  mask: linear-gradient(#000 55%, transparent 100%);
+  margin-bottom: -3cqi;
+}
+.ev-cardInner .ev-photoFade { border-radius: 2.4cqi 2.4cqi 0 0; }
+.ev-hero > .ev-photoFade { max-height: 480px; margin-bottom: calc(var(--u) * -4); }
+.ev-photoFade[data-empty]::after { display: none; }
+/* Curve: a wide photo whose bottom edge sweeps in a gentle curve, with a gap and a fine gold line. */
+.ev-photoCurve {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 0 0 50% 50% / 0 0 13% 13%;
+  box-shadow: 0 min(calc(var(--u) * 1.2), 6px) 0 var(--ev-bg), 0 min(calc(var(--u) * 1.8), 9px) 0 #c9a043;
+  margin-bottom: min(calc(var(--u) * 3), 14px);
+}
+.ev-cardInner .ev-photoCurve { border-radius: 2.4cqi 2.4cqi 50% 50% / 2.4cqi 2.4cqi 13% 13%; }
+.ev-hero > .ev-photoCurve { max-height: 440px; }
+.ev-photoCurve[data-empty]::after { display: none; }
+/* Scattered: the best photo, with up to two more tossed beside it, like prints on a table. */
+.ev-scatter {
+  position: relative;
+  width: 74%;
+  aspect-ratio: 1 / 0.92;
+  margin-block: min(calc(var(--u) * 2), 10px) 5cqi;
+}
+.ev-scatterPrint {
+  position: absolute;
+  background: #fffdf7;
+  padding: 2.2%;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #c9a043, 0 min(calc(var(--u) * 1.2), 6px) min(calc(var(--u) * 3.6), 18px) -6px rgba(0, 0, 0, 0.4);
+}
+.ev-scatterPrint .ev-photo { width: 100%; height: 100%; }
+.ev-scatterPrint:nth-child(1) { width: 42%; height: 48%; right: -2%; top: -4%; transform: rotate(8deg); }
+.ev-scatterPrint:nth-child(2) { width: 40%; height: 46%; left: -3%; bottom: -5%; transform: rotate(-9deg); }
+.ev-scatterPrint.ev-scatterMain { width: 66%; height: 84%; left: 17%; top: 8%; transform: rotate(-2deg); z-index: 1; }
+.ev-scatter > .ev-scatterMain:only-child { width: 72%; height: 90%; left: 14%; top: 4%; }
+
 /* ── Event page ── */
 .ev-hero {
   position: relative;

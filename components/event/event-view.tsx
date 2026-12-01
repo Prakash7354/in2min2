@@ -271,6 +271,22 @@ function PhotoShape({ d }: { d: EventViewData }) {
       );
     case "split":
       return <PhotoBox d={d} className={s.photoSplit} />;
+    case "oval":
+      // An oval in a double gold ring (0020).
+      return <div className={s.ovalWrap}><PhotoBox d={d} className={s.photoOval} /></div>;
+    case "fade":
+      return <PhotoBox d={d} className={s.photoFade} />;
+    case "curve":
+      return <PhotoBox d={d} className={s.photoCurve} />;
+    case "scatter":
+      // The main photo with up to two more tossed beside it, as still prints.
+      return (
+        <div className={s.scatter}>
+          {d.moreCovers[1] && <div className={s.scatterPrint}><Still src={d.moreCovers[1]} /></div>}
+          {d.moreCovers[0] && <div className={s.scatterPrint}><Still src={d.moreCovers[0]} /></div>}
+          <div className={`${s.scatterPrint} ${s.scatterMain}`}><PhotoBox d={{ ...d, moreCovers: [] }} className="" /></div>
+        </div>
+      );
     case "heart":
       // A soft heart with a fine outline in the event's accent colour (0010).
       return <div className={s.heartWrap}><PhotoBox d={d} className={s.photoHeart} /></div>;
@@ -325,7 +341,7 @@ function Hero({ d, children }: { d: EventViewData; children?: ReactNode }) {
       </header>
     );
   }
-  const top = d.photoStyle === "hero";
+  const top = d.photoStyle === "hero" || d.photoStyle === "fade" || d.photoStyle === "curve";
   return (
     <header className={s.hero} data-photo={d.photoStyle}>
       {top && <Photo d={d} />}
