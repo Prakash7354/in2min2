@@ -117,10 +117,13 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
   // Painted backgrounds that already have a frame or a trellis keep it; plain glows get ours.
   const ownArt = !!bd && (!!bd.frame || bd.group === "traditional" || bd.group === "yours" && !!bd.file && /frame/.test(bd.key));
   const deco = decoChoice === "plain" ? undefined : decoChoice === "full" ? "on" : ownArt ? undefined : data.sensitive ? "calm" : "on";
+  // Plain screens take the envelope colour's own screen and filigree; painted backgrounds and memorials keep theirs.
+  const own = deco === "on" && !(data.sensitive && !data.envColour);
   const vars = {
     ...eventVars(p, data.textStyle, data.wash),
-    "--op-sky": bd ? backdropImage(bd) : washCss(p, washOf(data.wash)) ?? (p.gradient ? `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}d9, ${p.bg}f2), ${p.gradient}` : `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}, ${p.bg})`),
-    "--op-text": bd ? (bd.dark ? "#FFFFFF" : p.ink) : p.ink,
+    ...(own ? { "--op-deco": env.deco } : {}),
+    "--op-sky": own ? `radial-gradient(ellipse 85% 55% at 50% 48%, color-mix(in srgb, ${env.sky} 72%, white), ${env.sky} 62%, color-mix(in srgb, ${env.sky} 84%, black))` : bd ? backdropImage(bd) : washCss(p, washOf(data.wash)) ?? (p.gradient ? `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}d9, ${p.bg}f2), ${p.gradient}` : `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}, ${p.bg})`),
+    "--op-text": own ? (env.dark ? "#FFFFFF" : "#2A1A12") : bd ? (bd.dark ? "#FFFFFF" : p.ink) : p.ink,
     // The envelope: a rich colour with gold writing, a gold seal and a gold
     // lining (catalog ENVELOPE_COLOURS; Royal red unless the host chose
     // another), whatever the page's colours (owner, 23 Nov 2026). Memorials
@@ -140,9 +143,9 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
   const envelope = showEnvelope ? (
     <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-seal={tie ?? undefined} data-metal={env.metal && !(data.sensitive && !data.envColour) ? "" : undefined} data-embedded={embedded ? "" : undefined} style={vars}
       role="dialog" aria-modal="true" aria-label="Your invitation">
-      <div className="op-sky" aria-hidden="true" data-deco={deco}>
+      <div className="op-sky" aria-hidden="true" data-deco={deco} data-pat={own ? env.pattern : "a"}>
         {!data.sensitive && <span className="op-glints" />}
-        {deco && <span className="op-frame"><i /><i /><i /><i /></span>}
+        {deco && <span className="op-frame"><i /><i /><i /><i /><b /><b /><em /><em /></span>}
       </div>
       {/* The whole screen is the button: a tap anywhere opens it. */}
       <button ref={button} type="button" className="op-tap" onClick={open}

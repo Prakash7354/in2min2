@@ -22,29 +22,43 @@
    own; memorials keep only a calm line. */
 .op-sky::before {
   content: ""; position: absolute; inset: 0; display: none;
-  background: var(--ev-accent); opacity: 0.1;
+  background: var(--op-deco, var(--ev-accent)); opacity: 0.1;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 0L36 18L18 36L0 18Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M18 9L27 18L18 27L9 18Z' fill='none' stroke='%23000' stroke-width='.8'/%3E%3Ccircle cx='18' cy='18' r='1.7' fill='%23000'/%3E%3Ccircle cx='0' cy='0' r='1.4' fill='%23000'/%3E%3Ccircle cx='36' cy='0' r='1.4' fill='%23000'/%3E%3Ccircle cx='0' cy='36' r='1.4' fill='%23000'/%3E%3Ccircle cx='36' cy='36' r='1.4' fill='%23000'/%3E%3C/svg%3E") 0 0 / 36px 36px repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 0L36 18L18 36L0 18Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M18 9L27 18L18 27L9 18Z' fill='none' stroke='%23000' stroke-width='.8'/%3E%3Ccircle cx='18' cy='18' r='1.7' fill='%23000'/%3E%3Ccircle cx='0' cy='0' r='1.4' fill='%23000'/%3E%3Ccircle cx='36' cy='0' r='1.4' fill='%23000'/%3E%3Ccircle cx='0' cy='36' r='1.4' fill='%23000'/%3E%3Ccircle cx='36' cy='36' r='1.4' fill='%23000'/%3E%3C/svg%3E") 0 0 / 36px 36px repeat;
 }
 .op-sky[data-deco="on"]::before { display: block; }
 .op-frame {
   position: absolute; inset: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
-  border: 1px solid color-mix(in srgb, var(--ev-accent) 38%, transparent); border-radius: 18px; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--op-deco, var(--ev-accent)) 38%, transparent); border-radius: 18px; pointer-events: none;
 }
 /* Nepali filigree (owner's Ornate Floral collection 2, cut out and drawn in one
    soft gold, 1 Dec 2026): a corner piece in each corner and a lotus divider
    top and bottom, very faint so it only gives the screen some fullness. */
 .op-frame i {
-  display: none; position: absolute; width: min(46vw, 210px); aspect-ratio: 438 / 395; background: var(--ev-accent); opacity: 0.3;
+  display: none; position: absolute; width: min(46vw, 210px); aspect-ratio: 438 / 395; background: var(--op-deco, var(--ev-accent)); opacity: 0.3;
   -webkit-mask: url(/art/envelope/nepali-corner.png) center / contain no-repeat; mask: url(/art/envelope/nepali-corner.png) center / contain no-repeat;
 }
 .op-frame::before, .op-frame::after {
   content: ""; display: none; position: absolute; left: 50%; translate: -50% 0; width: min(78%, 330px); aspect-ratio: 620 / 109;
-  background: var(--ev-accent); opacity: 0.26;
+  background: var(--op-deco, var(--ev-accent)); opacity: 0.26;
   -webkit-mask: url(/art/envelope/nepali-divider.png) center / contain no-repeat; mask: url(/art/envelope/nepali-divider.png) center / contain no-repeat;
 }
 .op-frame::before { top: 3%; }
 .op-frame::after { bottom: 3%; transform: scaleY(-1); }
 .op-sky[data-deco="on"] .op-frame::before, .op-sky[data-deco="on"] .op-frame::after { display: block; }
+/* Three arrangements, one per envelope colour (catalog ENVELOPE_COLOURS `pattern`): a = corners and a lotus crest;
+   b = corners and a vine laid across above and below; c = corners and a second, smaller crest above and below the first. */
+.op-frame b, .op-frame em { display: none; position: absolute; background: var(--op-deco, var(--ev-accent)); pointer-events: none; }
+.op-frame b { /* a vine laid on its side, in the free space above and below the envelope */
+  left: 50%; width: min(11vw, 46px); height: min(74vw, 300px); translate: -50% -50%; rotate: 90deg; opacity: 0.26;
+  -webkit-mask: url(/art/envelope/nepali-vine.png) center / contain no-repeat; mask: url(/art/envelope/nepali-vine.png) center / contain no-repeat;
+}
+.op-frame b:nth-of-type(1) { top: 17%; } .op-frame b:nth-of-type(2) { top: 83%; rotate: -90deg; }
+.op-frame em {
+  left: 50%; translate: -50% 0; width: min(54%, 230px); aspect-ratio: 620 / 109; opacity: 0.2;
+  -webkit-mask: url(/art/envelope/nepali-divider.png) center / contain no-repeat; mask: url(/art/envelope/nepali-divider.png) center / contain no-repeat;
+}
+.op-frame em:nth-of-type(1) { top: 11%; } .op-frame em:nth-of-type(2) { bottom: 11%; scale: 1 -1; }
+.op-sky[data-deco="on"][data-pat="b"] .op-frame b, .op-sky[data-deco="on"][data-pat="c"] .op-frame em { display: block; }
 .op-sky[data-deco="on"] .op-frame i { display: block; }
 .op-frame i:nth-child(1) { left: -4px; top: -4px; }
 .op-frame i:nth-child(2) { right: -4px; top: -4px; transform: scaleX(-1); }
@@ -246,12 +260,12 @@
 .op-glints {
   position: absolute; inset: 0; opacity: 0.9;
   background:
-    radial-gradient(circle at 18% 22%, var(--ev-accent) 0 1.6px, transparent 2.6px),
-    radial-gradient(circle at 82% 16%, var(--ev-accent) 0 2px, transparent 3px),
+    radial-gradient(circle at 18% 22%, var(--op-deco, var(--ev-accent)) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 82% 16%, var(--op-deco, var(--ev-accent)) 0 2px, transparent 3px),
     radial-gradient(circle at 70% 30%, #fff 0 1.2px, transparent 2px),
     radial-gradient(circle at 12% 70%, #fff 0 1.4px, transparent 2.4px),
-    radial-gradient(circle at 88% 74%, var(--ev-accent) 0 1.8px, transparent 2.8px),
-    radial-gradient(circle at 30% 86%, var(--ev-accent) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 88% 74%, var(--op-deco, var(--ev-accent)) 0 1.8px, transparent 2.8px),
+    radial-gradient(circle at 30% 86%, var(--op-deco, var(--ev-accent)) 0 1.4px, transparent 2.4px),
     radial-gradient(circle at 62% 90%, #fff 0 1.2px, transparent 2px),
     radial-gradient(circle at 44% 12%, #fff 0 1.4px, transparent 2.2px);
   animation: op-twinkle 3.2s ease-in-out infinite alternate;
@@ -260,10 +274,10 @@
   content: ""; position: absolute; inset: 0;
   background:
     radial-gradient(circle at 26% 40%, #fff 0 1.2px, transparent 2px),
-    radial-gradient(circle at 78% 52%, var(--ev-accent) 0 1.6px, transparent 2.6px),
-    radial-gradient(circle at 8% 44%, var(--ev-accent) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 78% 52%, var(--op-deco, var(--ev-accent)) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 8% 44%, var(--op-deco, var(--ev-accent)) 0 1.4px, transparent 2.4px),
     radial-gradient(circle at 92% 38%, #fff 0 1.2px, transparent 2px),
-    radial-gradient(circle at 54% 76%, var(--ev-accent) 0 1.2px, transparent 2px);
+    radial-gradient(circle at 54% 76%, var(--op-deco, var(--ev-accent)) 0 1.2px, transparent 2px);
   animation: op-twinkle 2.6s ease-in-out 1.3s infinite alternate-reverse;
 }
 @keyframes op-twinkle { from { opacity: 0.25; } to { opacity: 1; } }

@@ -56,7 +56,7 @@ export type EventType = {
 
 export const EVENT_TYPES: EventType[] = [
   { key: "birthday", tag: "popular", label: "Birthday", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: true, sensitive: false,
-    line: "Any age, any size", starLabel: "The birthday person", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
+    line: "Any age, any size", starLabel: "The birthday person", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
   { key: "pasni", tag: "popular", label: "Pasni (rice feeding)", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Baby's first rice", starLabel: "The child", palette: "marigold_indigo", textStyle: "heritage", borders: ["marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "party", label: "Party", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: false, sensitive: false,
@@ -64,11 +64,11 @@ export const EVENT_TYPES: EventType[] = [
   { key: "ceremony", label: "Family ceremony", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Puja, naming, blessing", starLabel: "Who it's for", palette: "saffron", textStyle: "heritage", borders: ["marigold", "mandala", "imperial_gold", "royal", "dhaka", "ornate"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "wedding", tag: "popular", label: "Wedding", scale: "celebration", theme: "classic", toggles: { gift_registry: true, guestbook: true }, repeatsYearly: true, sensitive: false,
-    line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "mandala", "fine_line", "imperial_gold"], photoStyle: "arch", tone: "Formal and elegant" },
+    line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "watercolour_frame", "royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "mandala", "fine_line", "imperial_gold"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "engagement", label: "Engagement", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: false, sensitive: false,
-    line: "Tika, ring ceremony", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "imperial_gold", "floral", "royal", "red_roses", "watercolour_roses", "golden_leaves", "ornate", "art_deco", "stars"], photoStyle: "arch", tone: "Warm and welcoming" },
+    line: "Tika, ring ceremony", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "watercolour_frame", "imperial_gold", "floral", "royal", "red_roses", "watercolour_roses", "golden_leaves", "ornate", "art_deco", "stars"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "anniversary", label: "Wedding anniversary", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
-    line: "Silver, golden or any year", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "imperial_gold", "art_deco", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line"], photoStyle: "arch", tone: "Warm and welcoming" },
+    line: "Silver, golden or any year", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "watercolour_frame", "imperial_gold", "art_deco", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "bratabandha", label: "Bratabandha", scale: "celebration", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Sacred thread ceremony", starLabel: "The boy", palette: "saffron", textStyle: "heritage", borders: ["mandala", "imperial_gold", "royal", "marigold", "dhaka", "ornate"], photoStyle: "arch", tone: "Festive and joyful" },
   { key: "reunion", tag: "new", label: "Reunion or regimental day", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
@@ -616,13 +616,14 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "gold_flower_frame" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches";
+  | "executive" | "gold_flower_frame" | "watercolour_frame" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches";
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag }[] = [
   { key: "none", name: "Plain", line: "No border: let the words speak" },
   { key: "fine_line", name: "Fine lines", line: "A thin double frame: formal and quiet" },
   { key: "ornate", tag: "popular", name: "Ornate scrolls", line: "Curled corners, like an engraved card" },
   { key: "gold_flower_frame", tag: "new", name: "Gold flower frame", line: "A double gold frame, gold line-art flowers and a fine damask edge: the most luxurious" },
+  { key: "watercolour_frame", tag: "new", name: "Watercolour garden frame", line: "Soft painted roses and fine gold lines, in gentle colours: weddings, anniversaries and birthdays; best on light colours" },
   { key: "executive", tag: "new", name: "Executive lines", line: "A fine double gold frame with a glinting rule: dinners, awards, launches" },
   { key: "art_deco", name: "Art Deco", line: "Gold fans and steps: galas and anniversaries" },
   { key: "royal", tag: "new", name: "Royal frame", line: "Gold filigree corners and a lotus crest, like a printed wedding card" },
@@ -731,18 +732,22 @@ export type Track = { key: string; name: string; line: string; file: string; sec
 // writing and a gold seal (owner, 23 Nov 2026: "all look VIP"). Saved in
 // feature_toggles.settings.envelope_colour; Royal red unless the host picks
 // another. Memorials keep their own calm colours.
-export type EnvelopeColour = { key: string; label: string; paper: string; ink: string; wax: string; waxText: string; metal?: boolean }; // metal: shiny paper (a sheen is painted over it)
+// Each colour also has its own screen to sit on (owner, 1 Dec 2026: "match each envelope colour with its own background"):
+// `sky` is the colour of the screen, `deco` the colour of the Nepali filigree drawn on it, `dark` says whether the screen is dark (so the
+// writing above the envelope turns white), `pattern` which filigree arrangement (a: corners and a lotus crest, b: corners and side vines,
+// c: corners and two crests). Plain screens only: painted backgrounds and memorials keep their own.
+export type EnvelopeColour = { key: string; label: string; paper: string; ink: string; wax: string; waxText: string; metal?: boolean; sky: string; deco: string; dark: boolean; pattern: "a" | "b" | "c" }; // metal: shiny paper (a sheen is painted over it)
 export const ENVELOPE_COLOURS: EnvelopeColour[] = [
-  { key: "royal_red", label: "Royal red", paper: "#6B0A1B", ink: "#F1D28A", wax: "#D2A848", waxText: "#5C0716" },
-  { key: "gold", label: "Metallic gold", paper: "#C6A04A", ink: "#3D2A06", wax: "#7A1526", waxText: "#F1D28A", metal: true },
-  { key: "emerald", label: "Emerald", paper: "#0B4A38", ink: "#F1D28A", wax: "#D2A848", waxText: "#083A2B" },
-  { key: "midnight", label: "Midnight blue", paper: "#13235A", ink: "#EFCF86", wax: "#D2A848", waxText: "#0F1C49" },
-  { key: "plum", label: "Royal purple", paper: "#4B1748", ink: "#F1D28A", wax: "#D2A848", waxText: "#3A0F37" },
-  { key: "black", label: "Black and gold", paper: "#17161A", ink: "#E6C774", wax: "#C9A043", waxText: "#17161A" },
-  { key: "ivory", label: "Ivory and gold", paper: "#F3E9D8", ink: "#7A5A1E", wax: "#B8862F", waxText: "#FFF6E3" },
-  { key: "mocha", label: "Mocha and gold", paper: "#4A2F1E", ink: "#F1D28A", wax: "#D2A848", waxText: "#3A2314" },
-  { key: "slate", label: "Slate and gold", paper: "#3B4254", ink: "#EFD58E", wax: "#D2A848", waxText: "#262B38" },
-  { key: "rose_dust", label: "Rose dust", paper: "#E4C3BC", ink: "#6E2C3A", wax: "#9C4D5A", waxText: "#FFF6F2" },
+  { key: "royal_red", label: "Royal red", paper: "#6B0A1B", ink: "#F1D28A", wax: "#D2A848", waxText: "#5C0716", sky: "#F1E3CB", deco: "#A9772A", dark: false, pattern: "a" },
+  { key: "gold", label: "Metallic gold", paper: "#C6A04A", ink: "#3D2A06", wax: "#7A1526", waxText: "#F1D28A", metal: true, sky: "#3A1020", deco: "#E3BE6A", dark: true, pattern: "b" },
+  { key: "emerald", label: "Emerald", paper: "#0B4A38", ink: "#F1D28A", wax: "#D2A848", waxText: "#083A2B", sky: "#E4EAD8", deco: "#8D7A2E", dark: false, pattern: "c" },
+  { key: "midnight", label: "Midnight blue", paper: "#13235A", ink: "#EFCF86", wax: "#D2A848", waxText: "#0F1C49", sky: "#E7E9F1", deco: "#8A7A4A", dark: false, pattern: "b" },
+  { key: "plum", label: "Royal purple", paper: "#4B1748", ink: "#F1D28A", wax: "#D2A848", waxText: "#3A0F37", sky: "#F0E6EE", deco: "#9A6F32", dark: false, pattern: "c" },
+  { key: "black", label: "Black and gold", paper: "#17161A", ink: "#E6C774", wax: "#C9A043", waxText: "#17161A", sky: "#EADFC4", deco: "#A47C2A", dark: false, pattern: "a" },
+  { key: "ivory", label: "Ivory and gold", paper: "#F3E9D8", ink: "#7A5A1E", wax: "#B8862F", waxText: "#FFF6E3", sky: "#1F2A3F", deco: "#D9B565", dark: true, pattern: "c" },
+  { key: "mocha", label: "Mocha and gold", paper: "#4A2F1E", ink: "#F1D28A", wax: "#D2A848", waxText: "#3A2314", sky: "#F2E6DA", deco: "#9C6B3A", dark: false, pattern: "b" },
+  { key: "slate", label: "Slate and gold", paper: "#3B4254", ink: "#EFD58E", wax: "#D2A848", waxText: "#262B38", sky: "#EDE3CF", deco: "#8F7A44", dark: false, pattern: "a" },
+  { key: "rose_dust", label: "Rose dust", paper: "#E4C3BC", ink: "#6E2C3A", wax: "#9C4D5A", waxText: "#FFF6F2", sky: "#4A1F2E", deco: "#E0B97A", dark: true, pattern: "c" },
 ];
 export const envelopeColourOf = (key: string | null | undefined) => ENVELOPE_COLOURS.find((c) => c.key === key) ?? ENVELOPE_COLOURS[0];
 

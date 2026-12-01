@@ -49,6 +49,7 @@
 .ev-root[data-border="fine_line"] { --bt: 0.03; --bb: 0.03; --side: 3cqi; }
 .ev-root[data-border="executive"] { --bt: 0.05; --bb: 0.05; --side: 4cqi; }
 .ev-root[data-border="gold_flower_frame"] { --bt: 0.07; --bb: 0.14; --side: 6cqi; }
+.ev-root[data-border="watercolour_frame"] { --bt: 0.2; --bb: 0.18; --side: 9cqi; }
 .ev-root[data-border="ornate"] { --bt: 0.08; --bb: 0.08; --side: 4cqi; }
 .ev-root[data-border="royal"] { --bt: 0.09; --bb: 0.09; --side: 5cqi; }
 .ev-root[data-border="khukuri"] { --bt: 0.07; --bb: 0.06; --side: 3cqi; }
@@ -2604,4 +2605,80 @@ button.ev-btn { cursor: pointer; }
   .ev-ring[data-ring="ripple"] .ev-ringFx i:first-child { transform: scale(1.08); opacity: 0.55; }
   .ev-ringFx:is([data-ring="balloons"], [data-ring="hearts"], [data-ring="confetti"]) i { opacity: 0.85; top: calc(var(--y) * 1%); }
   .ev-ringFx[data-ring="sparkle"] i { opacity: 0.85; }
+}
+
+/* On the day: quick buttons under the title (photos, directions, what's on) */
+.ev-dayLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em; margin-top: 0.4em; }
+.ev-dayLinks .ev-btn { min-height: 44px; padding: 0.55em 1.05em; font-size: 0.92em; text-decoration: none; }
+.ev-dayLinks .ev-btn svg { width: 1.1em; height: 1.1em; }
+
+/* B9 Imperial gold: the owner's real-gold frame (public/art/gold), in its own colours */
+.ev-gold2 { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; }
+.ev-gold2Top { top: 0; aspect-ratio: 700 / 525; background: url(/art/gold/frame-top.webp) center top / 100% auto; }
+.ev-gold2Bottom { bottom: 0; aspect-ratio: 700 / 525; background: url(/art/gold/frame-bottom.webp) center bottom / 100% auto; }
+/* the double rail down both sides, only in the gap between the two halves, lined up exactly with the rails in the pictures (at 7.2% / 8.5% and 92.15% / 94% of the width). It used to run the full height at slightly different places, so it showed through the scrolls as stray lines. */
+.ev-gold2Rail {
+  inset: calc(75cqi - 1px) 0;
+  --g: linear-gradient(90deg, #E9C75E, #B98A22 50%, #F3DB8A);
+  background:
+    var(--g) calc(7.2% - 0.5px) 0 / 1px 100% no-repeat, var(--g) calc(8.5% - 0.8px) 0 / 1.6px 100% no-repeat,
+    var(--g) calc(92.15% - 0.8px) 0 / 1.6px 100% no-repeat, var(--g) calc(94% - 0.5px) 0 / 1px 100% no-repeat;
+}
+/* The owner's gold dividers between sections, three in turn: Imperial gold, the Royal frame and Golden leaves (memorials). Other borders keep their own tinted ones. */
+.ev-root:is([data-border="imperial_gold"], [data-border="royal"], [data-border="golden_leaves"]) .ev-section { position: relative; border-top-color: transparent; }
+.ev-root:is([data-border="imperial_gold"], [data-border="royal"], [data-border="golden_leaves"]) .ev-section::before {
+  -webkit-mask: none; mask: none;
+  content: ""; position: absolute; top: 0; left: 50%; width: min(86%, 340px); height: 26px; transform: translate(-50%, -50%);
+  background: url(/art/gold/divider-3.webp) center / contain no-repeat; pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
+}
+.ev-root:is([data-border="imperial_gold"], [data-border="royal"], [data-border="golden_leaves"]) .ev-section:nth-of-type(3n+2)::before { background-image: url(/art/gold/divider-1.webp); height: 24px; }
+.ev-root:is([data-border="imperial_gold"], [data-border="royal"], [data-border="golden_leaves"]) .ev-section:nth-of-type(3n+3)::before { background-image: url(/art/gold/divider-5.webp); height: 16px; }
+
+/* ── Comments in a slide-up sheet, and photo previews while sending (28 Nov 2026) ── */
+.ev-commentsPill {
+  justify-self: center;
+  display: inline-flex; align-items: center; gap: 0.55em; min-height: 48px; padding: 0 1.3em; border: 0; border-radius: 999px;
+  background: var(--ev-main); color: var(--ev-on-main); font: inherit; font-weight: 800; cursor: pointer;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--ev-on-main) 25%, transparent);
+}
+.ev-sendPreviews { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; width: 100%; }
+.ev-sendPreviews img { height: 56px; width: auto; max-width: 30%; object-fit: cover; border-radius: 6px; display: block; }
+.ev-sheetHost { position: fixed; inset: 0; z-index: 90; overflow: visible; background: none; pointer-events: none; }
+.ev-sheetBack { position: absolute; inset: 0; background: rgba(8, 6, 20, 0.55); pointer-events: auto; animation: ev-sheetFade 0.25s ease both; }
+.ev-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; width: min(100%, 560px); margin: 0 auto; max-height: 84dvh;
+  display: flex; flex-direction: column; border-radius: 22px 22px 0 0; background: var(--ev-bg); color: var(--ev-ink);
+  box-shadow: 0 -20px 50px -10px rgba(0, 0, 0, 0.6); pointer-events: auto; animation: ev-sheetUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.ev-sheetGrip { align-self: center; width: 44px; height: 5px; margin-top: 10px; border-radius: 999px; background: color-mix(in srgb, var(--ev-ink) 22%, transparent); }
+.ev-sheetHead { display: flex; align-items: center; justify-content: space-between; padding: 0.3em 0.5em 0.2em 1.1em; font-size: 1.2em; }
+.ev-sheetClose { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.ev-sheetBody { display: grid; gap: 1em; align-content: start; overflow-y: auto; overscroll-behavior: contain; padding: 0.4em 1em 1.2em; }
+@keyframes ev-sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes ev-sheetFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ev-sheet, .ev-sheetBack { animation: none; } }
+
+/* Very large screens (a 4K TV or monitor showing the page at full size): the
+   title, notice, QR card and button had stopped growing at their set maximum,
+   so they looked small beside the photos. Let them keep growing (owner, 29 Nov
+   2026: the TV must work on big screens). */
+@media (min-width: 2400px) and (orientation: landscape) {
+  .ev-tv .ev-tvTitle { font-size: 2.6vw; }
+  .ev-tvNotice { font-size: 1.5vw; }
+  .ev-tvCorner { width: 9.5vw; }
+  .ev-tvQrTitle { font-size: 1.2vw; }
+  .ev-tvQrLine { font-size: 0.8vw; }
+  .ev-tvFull { font-size: 1.2vw; }
+}
+
+/* Watercolour garden frame: the owner's painted roses, softened (public/art/frames/watercolour-*.webp) */
+.ev-wf { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; }
+.ev-wfTop { top: 0; aspect-ratio: 700 / 444; background: url(/art/frames/watercolour-top.webp) center top / 100% auto; }
+.ev-wfBottom { bottom: 0; aspect-ratio: 700 / 360; background: url(/art/frames/watercolour-bottom.webp) center bottom / 100% auto; }
+.ev-wfRail {
+  inset: calc(63.4cqi - 1px) 0 calc(51.4cqi - 1px) 0; opacity: 0.8;
+  --g: linear-gradient(90deg, #E8D08A, #C9A24A 50%, #EDD99B);
+  background: var(--g) calc(6.5% - 0.5px) 0 / 1px 100% no-repeat, var(--g) calc(94.4% - 0.5px) 0 / 1px 100% no-repeat;
 }

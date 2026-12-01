@@ -287,6 +287,20 @@ function ImperialGold() {
   );
 }
 
+// Watercolour garden frame (owner's art, 1 Dec 2026): painted roses and fine gold lines,
+// the colours softened and the wash taken off (scripts/art/watercolour-frame.mjs). Same idea
+// as Imperial gold: the top half hangs from the top, the bottom half from the bottom, and a
+// single fine gold rail joins them down both sides when the card is tall.
+function WatercolourFrame() {
+  return (
+    <>
+      <span className="ev-wf ev-wfRail" />
+      <span className="ev-wf ev-wfTop" />
+      <span className="ev-wf ev-wfBottom" />
+    </>
+  );
+}
+
 function ArtDeco() {
   const rays = Array.from({ length: 9 }, (_, i) => {
     const a = (i * 90) / 8 * (Math.PI / 180);
@@ -1111,6 +1125,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   fine_line: FineLine,
   executive: Executive,
   gold_flower_frame: GoldFlowerFrame,
+  watercolour_frame: WatercolourFrame,
   ornate: Ornate,
   art_deco: ArtDeco,
   royal: Royal,
