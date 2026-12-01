@@ -188,7 +188,7 @@
   --ev-foil: linear-gradient(100deg, #5a3a07 0%, #96691c 16%, #cfa23f 32%, #8a5e17 48%, #5a3a07 60%, #a87a26 76%, #d6ad4c 90%, #6d4810 100%);
 }
 .ev-root[data-text="gold_foil"][data-dark] {
-  --ev-foil: linear-gradient(100deg, #c8973c 0%, #f6dc93 18%, #fff4c4 32%, #d9ad52 48%, #a87a27 60%, #e9c56d 76%, #fff1b8 90%, #c8973c 100%);
+  --ev-foil: linear-gradient(100deg, #dcb35a 0%, #f6dc93 18%, #fff4c4 32%, #e6c06a 48%, #d2a547 60%, #efcf7a 76%, #fff1b8 90%, #dcb35a 100%);
 }
 .ev-root[data-text="gold_foil"] .ev-headline {
   font-weight: 400;

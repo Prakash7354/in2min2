@@ -18,6 +18,7 @@ import { replyByLine } from "@/lib/reply-by";
 import { utcToZoned } from "@/lib/time";
 import BorderArt from "./borders";
 import Effect from "./effects";
+import FitHeadline from "./fit-headline";
 // Styles: components/event/event-view.css, loaded once in app/layout.tsx.
 // Class names: s.card → "ev-card" (see event-view.css).
 const s = new Proxy({} as Record<string, string>, { get: (_, key) => `ev-${String(key)}` });
@@ -115,14 +116,13 @@ function Kicker({ children }: { children: ReactNode }) {
 
 function Headline({ d, as = "h2" }: { d: EventViewData; as?: "h1" | "h2" }) {
   const { main, second, secondLang } = words(d);
-  const Tag = as;
   return (
-    <Tag className={s.headline}>
+    <FitHeadline as={as} className={s.headline}>
       {main.card_headline}
       {second?.card_headline?.trim() && (
         <span className={s.headlineSecond} lang={secondLang}>{second.card_headline}</span>
       )}
-    </Tag>
+    </FitHeadline>
   );
 }
 
