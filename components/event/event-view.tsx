@@ -370,7 +370,7 @@ function Hero({ d, children }: { d: EventViewData; children?: ReactNode }) {
       <header className={s.hero} data-photo="split">
         <div className={`${s.heroBody} ${s.heroBand}`}>
           <BorderArt kind={d.border} className={s.heroArt} />
-          <div className={s.splitGrid}>
+          <div className={s.splitGrid} data-split="">
             <Photo d={d} />
             <div className={s.splitText}>
               <Kicker>{kicker}</Kicker>

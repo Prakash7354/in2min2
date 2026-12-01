@@ -80,6 +80,8 @@
 .ev-root[data-border="rainbow"] { --bt: 0.05; --bb: 0.05; --side: 4cqi; }
 .ev-root[data-border="stripes"] { --bt: 0.05; --bb: 0.05; }
 .ev-root[data-border="pitch"] { --bt: 0.1; --bb: 0.1; --side: 2cqi; }
+.ev-root[data-border="football_ribbons"] { --bt: 0.2; --bb: 0.26; --side: 8cqi; }
+.ev-root[data-border="stadium_lights"] { --bt: 0.08; --bb: 0.2; --side: 6.5cqi; }
 
 .ev-second {
   display: block;
@@ -607,6 +609,7 @@
   text-align: left;
   justify-items: start;
 }
+.ev-splitGrid[data-stack] { grid-template-columns: minmax(0, 1fr); }
 .ev-splitText {
   display: grid;
   gap: min(calc(var(--u) * 2.4), 12px);
@@ -2682,3 +2685,36 @@ button.ev-btn { cursor: pointer; }
   --g: linear-gradient(90deg, #E8D08A, #C9A24A 50%, #EDD99B);
   background: var(--g) calc(6.5% - 0.5px) 0 / 1px 100% no-repeat, var(--g) calc(94.4% - 0.5px) 0 / 1px 100% no-repeat;
 }
+
+/* Football borders (owner's two drawings, 1 Dec 2026; code in borders.tsx).
+   Ribbons: deep main colour, strong accent, no pastels. Lighter ribbon = the main colour with white mixed in. */
+.ev-root[data-border="football_ribbons"] {
+  --rb-a: var(--ev-main);
+  --rb-b: color-mix(in oklch, var(--ev-main) 68%, #fff);
+  --rb-g: var(--ev-accent);
+  --rb-ink: var(--ev-ink);
+}
+/* on a dark page the ink colour is pale, which would turn the ball white on white */
+.ev-root[data-dark][data-border="football_ribbons"] { --rb-ink: #0B1628; }
+.ev-fbr { width: 100%; height: auto; }
+.ev-fbrFrame {
+  position: absolute; inset: 4.9cqi; border-radius: 2.4cqi;
+  border: 0.32cqi solid color-mix(in srgb, var(--ev-main) 75%, transparent);
+}
+.ev-fbrFrame::after {
+  content: ""; position: absolute; inset: 1.3cqi; border-radius: 1.8cqi;
+  border: 0.16cqi solid var(--ev-accent); opacity: 0.8;
+}
+/* Floodlight stadium: dark surround, the page as a panel in the middle */
+.ev-slBack { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ev-slPanel {
+  position: absolute; left: 8cqi; right: 8cqi; top: 9.1cqi; bottom: 14.9cqi;
+  background: var(--ev-paper); border: 0.44cqi solid #0B1628;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 8cqi), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 8cqi), transparent);
+}
+.ev-slPanel::after {
+  content: ""; position: absolute; inset: 1.2cqi; border: 0.16cqi solid #D4AF37; opacity: 0.55;
+}
+.ev-slPanel .ev-corner { margin: -1.56cqi; }
+.ev-slBall { position: absolute; right: 8.9cqi; bottom: 10cqi; width: 22.2cqi; }

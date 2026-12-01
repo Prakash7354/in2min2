@@ -1120,6 +1120,274 @@ function GoldBranches() {
   );
 }
 
+// ─────────────── Football borders (owner's two designs, 1 Dec 2026) ───────────────
+// Both come from the owner's SVG drawings (images/football-border-002.svg and
+// football-border=001.svg), cut into a top piece and a bottom piece so they fit
+// a card of any height, and drawn in code. Ribbons take the event's colours and
+// are meant to be bold ("muscular", owner): the deep main colour, strong accent
+// and the ink colour for the ball, with no pastel washes. Floodlights keeps its
+// own night-stadium colours. No gradient here uses a CSS variable, so the fixed
+// ids below are safe when many cards sit on one page.
+
+const FB_INK = { fill: "var(--rb-ink)" };
+const FB_A = { fill: "var(--rb-a)" };
+const FB_B = { fill: "var(--rb-b)" };
+const FB_G = { fill: "var(--rb-g)" };
+const FB_GS = { stroke: "var(--rb-g)" };
+const FB_AS = { stroke: "var(--rb-a)" };
+const FB_BS = { stroke: "var(--rb-b)" };
+
+// The football: white with five dark patches. Drawn at (x, y), size s (1 = 54 across).
+function FbBall({ x, y, s, rot = 0 }: { x: number; y: number; s: number; rot?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s}) rotate(${rot})`}>
+      <circle r="54" fill="#fff" opacity="0.95" />
+      <g clipPath="url(#fbBallClip)">
+        <circle r="49" fill="#fff" />
+        {[0, 72, 144, 216, 288].map((a) => (
+          <g key={a} transform={`rotate(${a})`}>
+            <line x1="0" y1="-17" x2="0" y2="-34" strokeWidth="3.2" style={{ stroke: "var(--rb-ink)" }} />
+            <line x1="16.1" y1="-39.9" x2="32.9" y2="-27.6" strokeWidth="3" style={{ stroke: "var(--rb-ink)" }} />
+            <polygon points="0,-34 -16.1,-39.9 -17.3,-53.3 17.3,-53.3 16.1,-39.9" style={FB_INK} />
+          </g>
+        ))}
+        <polygon points="0,-17 16.2,-5.3 10,13.8 -10,13.8 -16.2,-5.3" style={FB_INK} />
+      </g>
+      <circle r="48.5" fill="none" strokeWidth="5" style={{ stroke: "var(--rb-ink)" }} />
+    </g>
+  );
+}
+
+const FbDefs = () => (
+  <defs><clipPath id="fbBallClip"><circle r="48.5" /></clipPath></defs>
+);
+
+// One top corner's ribbons (the left one; the right is this turned over).
+function FbTopFlow() {
+  return (
+    <>
+      <path d="M -20 315 C 18 220 55 155 128 96 C 188 48 272 20 368 -16 L 296 -16 C 218 16 146 46 88 94 C 28 144 -2 200 -20 264 Z" style={FB_A} />
+      <path d="M -20 250 C 26 164 82 104 166 56 C 228 22 292 4 362 -10 L 320 -10 C 248 10 182 34 126 72 C 58 118 12 168 -20 218 Z" style={FB_B} />
+      <path d="M -20 198 C 34 128 104 72 202 36 C 254 17 308 8 352 4 L 352 -6 C 296 0 236 12 178 36 C 88 74 24 124 -20 176 Z" style={FB_G} />
+      <path d="M -16 276 C 28 188 86 122 176 74 C 232 44 282 26 334 12" fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" opacity="0.9" />
+      <path d="M 142 84 A 42 42 0 0 1 82 146" fill="none" strokeWidth="3.4" strokeLinecap="round" style={FB_AS} />
+      <path d="M 152 96 A 54 54 0 0 1 94 156" fill="none" strokeWidth="2.6" strokeLinecap="round" style={FB_GS} />
+      <path d="M 134 148 A 64 64 0 0 1 70 162" fill="none" strokeWidth="2.4" strokeLinecap="round" style={FB_BS} />
+    </>
+  );
+}
+
+// Little stars, sparkles, dots and squiggles, as the owner drew them.
+const FB_STAR = "M0 -9 L2.4 -2.8 L9 -2.8 L3.6 1.2 L5.6 7.6 L0 3.8 L-5.6 7.6 L-3.6 1.2 L-9 -2.8 L-2.4 -2.8Z";
+const FB_SPARK = "M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10Z";
+type FbBit = ["star" | "spark" | "dot" | "ring" | "tri" | "wave", number, number, number | string, "a" | "b" | "g" | "ink"];
+const FB_TOP_BITS: FbBit[] = [
+  ["star", 216, 84, 0.85, "g"], ["spark", 174, 148, 0.75, "a"], ["dot", 262, 64, 5, "b"], ["ring", 88, 212, 5.5, "g"],
+  ["dot", 132, 186, 4, "b"], ["tri", 62, 262, 1, "g"], ["wave", 190, 112, 1, "a"],
+];
+const FB_BOTTOM_BITS: FbBit[] = [
+  ["spark", 362, 976, 0.9, "g"], ["star", 148, 974, 0.85, "g"], ["spark", 218, 1002, 0.7, "a"], ["dot", 96, 924, 6, "b"],
+  ["dot", 176, 942, 4, "a"], ["ring", 298, 1008, 5.5, "g"], ["dot", 62, 876, 4, "g"], ["tri", 118, 954, 1, "a"], ["tri", 260, 982, 1, "b"],
+];
+const FB_BOTTOM_RIGHT: FbBit[] = [
+  ["star", 744, 838, 0.95, "g"], ["spark", 612, 988, 0.85, "a"], ["spark", 812, 796, 0.75, "b"], ["dot", 696, 884, 6, "g"],
+  ["ring", 776, 892, 5.5, "g"], ["dot", 836, 744, 5, "b"], ["dot", 654, 952, 4, "a"], ["dot", 826, 1008, 5.5, "b"],
+  ["tri", 722, 922, 1, "a"], ["tri", 642, 996, 1, "g"],
+];
+const FB_TONE = { a: FB_A, b: FB_B, g: FB_G, ink: FB_INK } as const;
+const FB_TONE_S = { a: FB_AS, b: FB_BS, g: FB_GS, ink: { stroke: "var(--rb-ink)" } } as const;
+
+function FbBits({ bits, flip = false }: { bits: FbBit[]; flip?: boolean }) {
+  return (
+    <>
+      {bits.map(([kind, x0, y, v, tone], i) => {
+        const x = flip ? 900 - x0 : x0;
+        const k = `${kind}${i}`;
+        if (kind === "star") return <path key={k} d={FB_STAR} transform={`translate(${x} ${y}) scale(${v})`} style={FB_TONE[tone]} />;
+        if (kind === "spark") return <path key={k} d={FB_SPARK} transform={`translate(${x} ${y}) scale(${v})`} style={FB_TONE[tone]} />;
+        if (kind === "dot") return <circle key={k} cx={x} cy={y} r={v as number} style={FB_TONE[tone]} />;
+        if (kind === "ring") return <circle key={k} cx={x} cy={y} r={v as number} fill="none" strokeWidth="2.6" style={FB_TONE_S[tone]} />;
+        if (kind === "tri") return <polygon key={k} points={`${x - 10},${y - 6} ${x},${y - 12} ${x - 3},${y}`} transform={flip ? `translate(${2 * x} 0) scale(-1 1)` : undefined} style={FB_TONE[tone]} />;
+        return <path key={k} d={`M ${x} ${y} Q ${x + 8} ${y - 8} ${x + 16} ${y} T ${x + 32} ${y}`} fill="none" strokeWidth="2.8" strokeLinecap="round" style={FB_TONE_S[tone]} />;
+      })}
+    </>
+  );
+}
+
+// The wave that rises from the middle of the bottom edge to each side.
+function FbBottomWaves() {
+  return (
+    <>
+      <path d="M -20 960 C 95 942 185 1018 282 1068 C 345 1098 400 1106 450 1104 L 450 1126 C 378 1130 302 1114 232 1084 C 138 1044 68 1002 -20 1024 Z" style={FB_A} />
+      <path d="M -20 1048 C 76 1010 176 1040 278 1084 C 342 1110 398 1116 450 1114 L 450 1134 C 382 1140 310 1130 228 1102 C 136 1070 62 1060 -20 1098 Z" style={FB_B} />
+      <path d="M -20 1122 C 62 1062 158 1054 264 1092 C 330 1116 392 1122 450 1118 L 450 1130 C 376 1138 308 1128 232 1104 C 142 1076 68 1098 -20 1164 Z" style={FB_G} />
+      <path d="M -16 998 C 82 978 168 1034 268 1080 C 332 1108 386 1116 436 1114" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.92" />
+      <path d="M 65 1216 C 122 1152 198 1122 292 1128 C 350 1132 402 1128 450 1122 L 450 1142 C 388 1156 320 1166 250 1164 C 186 1162 138 1182 106 1216 Z" style={FB_G} />
+      <path d="M 18 1216 C 84 1142 162 1106 258 1112 C 324 1116 388 1118 450 1116 L 450 1130 C 376 1138 300 1142 224 1140 C 154 1138 104 1166 64 1216 Z" style={FB_A} />
+      <path d="M 450 1104 C 520 1106 588 1086 654 1034 C 742 964 812 886 920 808 L 920 868 C 824 940 752 1018 666 1076 C 598 1122 526 1130 450 1126 Z" style={FB_A} />
+      <path d="M 450 1114 C 524 1118 602 1094 676 1046 C 756 994 824 934 920 886 L 920 936 C 830 980 758 1040 676 1086 C 602 1128 524 1140 450 1134 Z" style={FB_B} />
+      <path d="M 450 1116 C 534 1122 618 1092 698 1042 C 774 994 838 960 920 944 L 920 976 C 842 992 778 1024 704 1068 C 622 1118 538 1138 450 1130 Z" style={FB_G} />
+      <path d="M 450 1122 C 556 1126 664 1106 756 1068 C 818 1042 872 1042 920 1074 L 920 1126 C 864 1084 804 1084 734 1112 C 648 1146 554 1152 450 1142 Z" style={FB_A} />
+      <path d="M 464 1114 C 536 1116 614 1092 688 1042 C 768 988 836 922 914 868" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.92" />
+      <g fill="none" strokeLinecap="round">
+        <path d="M 380 1076 A 70 70 0 0 1 482 1014" strokeWidth="5" style={FB_BS} />
+        <path d="M 366 1070 A 84 84 0 0 1 516 1024" strokeWidth="4.2" style={FB_GS} />
+        <path d="M 352 1064 A 98 98 0 0 1 496 989" strokeWidth="5.5" style={FB_AS} />
+        <path d="M 526 1012 A 98 98 0 0 1 545 1054" strokeWidth="4" style={FB_AS} />
+        <path d="M 548 1106 A 104 104 0 0 1 518 1160" strokeWidth="4.5" style={FB_GS} />
+        <line x1="504" y1="1028" x2="554" y2="972" strokeWidth="3.4" style={FB_GS} />
+        <line x1="518" y1="1044" x2="588" y2="998" strokeWidth="3" style={FB_AS} />
+        <line x1="526" y1="1058" x2="604" y2="1016" strokeWidth="2.6" style={FB_BS} />
+        <line x1="388" y1="1032" x2="342" y2="996" strokeWidth="2.6" style={FB_GS} />
+        <line x1="376" y1="1048" x2="320" y2="1020" strokeWidth="2.2" style={FB_AS} />
+      </g>
+    </>
+  );
+}
+
+function FootballRibbons() {
+  return (
+    <>
+      <span className="ev-fbrFrame" />
+      <svg viewBox="0 0 900 330" className="ev-svg ev-top ev-fbr" aria-hidden="true" focusable="false">
+        <FbDefs />
+        <FbTopFlow />
+        <g transform="translate(900 0) scale(-1 1)"><FbTopFlow /></g>
+        <FbBits bits={FB_TOP_BITS} />
+        <FbBits bits={FB_TOP_BITS} flip />
+        <FbBall x={106} y={106} s={0.52} rot={-18} />
+        <FbBall x={794} y={106} s={0.52} rot={18} />
+      </svg>
+      <svg viewBox="0 800 900 400" className="ev-svg ev-bottom ev-fbr" aria-hidden="true" focusable="false">
+        <FbDefs />
+        <FbBottomWaves />
+        <FbBits bits={FB_BOTTOM_BITS} />
+        <FbBits bits={FB_BOTTOM_RIGHT} />
+        <FbBall x={450} y={1076} s={1.12} />
+        <FbBall x={106} y={1094} s={0.46} rot={14} />
+        <FbBall x={794} y={1094} s={0.46} rot={-14} />
+      </svg>
+    </>
+  );
+}
+
+// Floodlight stadium (owner's first design): night sky with five floodlights,
+// stands down both sides, the pitch along the bottom and a ball in the corner.
+// The page itself is the white panel in the middle.
+function SlTier() {
+  return (
+    <>
+      <path d="M 0 430 Q 48 525 112 612 L 112 1030 L 0 1005 Z" fill="#0A1D38" />
+      <path d="M 0 515 Q 52 595 104 662 L 104 748 Q 48 696 0 640 Z" fill="#16375E" />
+      <g stroke="#8FD4FF" strokeOpacity="0.22" strokeWidth="1.6" fill="none">
+        <path d="M 0 545 Q 48 618 104 682" /><path d="M 0 575 Q 48 644 104 704" /><path d="M 0 606 Q 48 670 104 726" />
+      </g>
+      <path d="M 0 642 Q 48 698 104 750 L 104 764 Q 48 716 0 664 Z" fill="#52C4FF" opacity="0.82" />
+      <path d="M 0 676 Q 48 726 104 774 L 104 888 Q 48 852 0 818 Z" fill="#16375E" opacity="0.88" />
+      <g stroke="#8FD4FF" strokeOpacity="0.18" strokeWidth="1.6" fill="none">
+        <path d="M 0 712 Q 48 758 104 802" /><path d="M 0 748 Q 48 790 104 832" /><path d="M 0 784 Q 48 822 104 860" />
+      </g>
+      <path d="M 0 822 Q 48 856 104 892 L 104 904 Q 48 870 0 838 Z" fill="#52C4FF" opacity="0.65" />
+      <path d="M 0 848 Q 18 852 24 878 Q 36 876 44 902 Q 56 902 64 926 Q 78 928 84 956 L 84 1020 L 0 1005 Z" fill="#0A1D38" opacity="0.96" />
+      <path d="M 0 456 Q 50 546 108 626" stroke="#fff" strokeOpacity="0.35" strokeWidth="2" fill="none" />
+      <path d="M 0 492 Q 52 574 106 646" stroke="#8FD4FF" strokeOpacity="0.28" strokeWidth="1.5" fill="none" />
+    </>
+  );
+}
+
+const SL_LAMPS: [number, number, number, number][] = [[88, 18, 48, 10], [264, 18, 44, 9], [450, 16, 52, 12], [636, 18, 44, 9], [812, 18, 48, 10]];
+
+function StadiumLights() {
+  return (
+    <>
+      {/* sky and stands, stretched to the card's height (soft shapes, so stretching is fine) */}
+      <svg viewBox="0 0 900 1260" preserveAspectRatio="none" className="ev-slBack" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="slSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#05112B" /><stop offset="0.32" stopColor="#0E3B82" /><stop offset="0.68" stopColor="#2F7FD0" /><stop offset="1" stopColor="#05112B" />
+          </linearGradient>
+          <radialGradient id="slFlare" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#fff" stopOpacity="0.95" /><stop offset="0.35" stopColor="#BCE4FF" stopOpacity="0.55" /><stop offset="1" stopColor="#3B95E6" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="900" height="1260" fill="url(#slSky)" />
+        <SlTier />
+        <g transform="translate(900 0) scale(-1 1)"><SlTier /></g>
+        <circle cx="14" cy="468" r="145" fill="url(#slFlare)" /><circle cx="886" cy="468" r="145" fill="url(#slFlare)" />
+        <circle cx="14" cy="280" r="110" fill="url(#slFlare)" opacity="0.55" /><circle cx="886" cy="280" r="110" fill="url(#slFlare)" opacity="0.55" />
+      </svg>
+      {/* the floodlights */}
+      <svg viewBox="0 0 900 330" className="ev-svg ev-top" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="slBeam" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0.62" /><stop offset="0.45" stopColor="#BCE4FF" stopOpacity="0.22" /><stop offset="1" stopColor="#BCE4FF" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id="slHalo" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#fff" /><stop offset="0.28" stopColor="#BCE4FF" stopOpacity="0.78" /><stop offset="1" stopColor="#3B95E6" stopOpacity="0" />
+          </radialGradient>
+          <filter id="slBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12" /></filter>
+        </defs>
+        <path d="M 0 0 L 900 0 L 900 132 Q 450 56 0 132 Z" fill="#05112B" opacity="0.55" />
+        <g filter="url(#slBlur)">
+          {["88,16 14,320 220,320", "264,16 160,310 350,310", "450,14 330,295 570,295", "636,16 550,310 740,310", "812,16 680,320 886,320"].map((p) => <polygon key={p} points={p} fill="url(#slBeam)" />)}
+        </g>
+        {SL_LAMPS.map(([x, y, r, rx]) => (
+          <g key={x}><circle cx={x} cy={y} r={r} fill="url(#slHalo)" /><ellipse cx={x} cy={y - 2} rx={rx} ry={rx / 2} fill="#fff" /></g>
+        ))}
+      </svg>
+      {/* the pitch */}
+      <svg viewBox="0 940 900 320" className="ev-svg ev-bottom" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="slTurf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C8E67A" /><stop offset="0.35" stopColor="#6EA832" /><stop offset="1" stopColor="#3C6B19" /></linearGradient>
+          <linearGradient id="slTurfDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A6CC58" /><stop offset="0.35" stopColor="#4D8020" /><stop offset="1" stopColor="#274A10" /></linearGradient>
+          <clipPath id="slPitchClip"><path d="M 0 1002 Q 450 1072 900 1002 L 900 1260 L 0 1260 Z" /></clipPath>
+        </defs>
+        <g clipPath="url(#slPitchClip)">
+          <rect x="0" y="995" width="900" height="265" fill="url(#slTurf)" />
+          <g fill="url(#slTurfDark)" opacity="0.88">
+            {["450,880 -140,1260 40,1260", "450,880 185,1260 325,1260", "450,880 450,1260 575,1260", "450,880 715,1260 860,1260"].map((p) => <polygon key={p} points={p} />)}
+          </g>
+          <line x1="0" y1="1146" x2="900" y2="1146" stroke="#fff" strokeWidth="2" opacity="0.16" />
+        </g>
+      </svg>
+      <span className="ev-slPanel">
+        <Corners vb="-14 -14 150 150" width="16.7cqi">
+          {/* the corner's double lines, drawn from the panel's corner at 0, 0 */}
+          <g stroke="#0B1628" strokeLinecap="square" fill="none">
+            <path d="M -14 11 H 124 M 11 -14 V 124" strokeWidth="3" />
+            <path d="M -6 22 H 82 M 22 -6 V 82" strokeWidth="2.2" />
+          </g>
+          <rect x="3" y="3" width="5" height="5" fill="#D4AF37" />
+        </Corners>
+      </span>
+      {/* the ball and its shadow */}
+      <svg viewBox="620 980 200 190" className="ev-svg ev-slBall" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="slBallSkin" cx="0.35" cy="0.3" r="0.68"><stop offset="0" stopColor="#fff" /><stop offset="0.48" stopColor="#EBF0F5" /><stop offset="0.82" stopColor="#A6B4C2" /><stop offset="1" stopColor="#7D8C9A" /></radialGradient>
+          <radialGradient id="slBallShadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#0B1A06" stopOpacity="0.72" /><stop offset="0.55" stopColor="#14290A" stopOpacity="0.34" /><stop offset="1" stopColor="#14290A" stopOpacity="0" /></radialGradient>
+          <clipPath id="slBallClip"><circle r="82" /></clipPath>
+        </defs>
+        <ellipse cx="718" cy="1154" rx="74" ry="15" fill="url(#slBallShadow)" />
+        <g transform="translate(718 1072)">
+          <g clipPath="url(#slBallClip)">
+            <circle r="82" fill="url(#slBallSkin)" />
+            <g fill="#161C24">
+              <polygon points="-8,-36 16.7,-18 7.3,11 -23.3,11 -32.7,-18" /><polygon points="-28,-78 -6,-63 22,-75 14,-88 -22,-88" />
+              <polygon points="48,-26 68,-48 86,-22 78,10 56,4" /><polygon points="26,42 56,40 68,66 38,84 16,68" />
+              <polygon points="-42,38 -20,65 -44,84 -74,64 -68,38" /><polygon points="-60,-28 -78,-50 -88,-16 -78,14 -64,4" />
+            </g>
+            <g stroke="#7A8694" strokeWidth="2" strokeLinejoin="round" fill="none">
+              <line x1="-8" y1="-36" x2="-6" y2="-63" /><line x1="16.7" y1="-18" x2="48" y2="-26" /><line x1="7.3" y1="11" x2="26" y2="42" /><line x1="-23.3" y1="11" x2="-42" y2="38" /><line x1="-32.7" y1="-18" x2="-60" y2="-28" />
+            </g>
+            <ellipse cx="-26" cy="-34" rx="22" ry="11" transform="rotate(-32 -26 -34)" fill="#fff" opacity="0.22" />
+          </g>
+          <circle r="82" fill="none" stroke="#1E2B3A" strokeOpacity="0.35" strokeWidth="1.5" />
+        </g>
+      </svg>
+    </>
+  );
+}
+
 const ART: Record<BorderKey, () => ReactNode> = {
   none: () => null,
   fine_line: FineLine,
@@ -1159,6 +1427,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   rainbow: Rainbow,
   stripes: Stripes,
   pitch: Pitch,
+  football_ribbons: FootballRibbons,
+  stadium_lights: StadiumLights,
   snowflakes: Snowflakes,
   fireworks: Fireworks,
   prayer_flags: PrayerFlags,

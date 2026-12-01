@@ -80,7 +80,7 @@ export const EVENT_TYPES: EventType[] = [
     line: "Stalls, food, music, parking", starLabel: "The festival", palette: "festival_rainbow", textStyle: "bold", borders: ["rainbow", "bunting", "sunburst", "dhaka", "confetti", "marigold"], photoStyle: "hero", tone: "Festive and joyful" },
   { key: "sport", tag: "soon", soonNote: "Teams, the draw and live scores arrive in March. You can make the page now.", label: "Sports tournament", scale: "community", theme: "sport",
     toggles: { rsvp: false, tickets: true, team_entries: true, stalls: true, parking: true, sponsors: true, live_scores: true }, repeatsYearly: true, sensitive: false,
-    line: "Teams, draw, fixtures, live scores", starLabel: "The tournament", palette: "pitch_green", textStyle: "bold", borders: ["stripes", "pitch", "laurel", "bunting", "sunburst"], photoStyle: "split", tone: "Sporty and energetic" },
+    line: "Teams, draw, fixtures, live scores", starLabel: "The tournament", palette: "pitch_green", textStyle: "bold", borders: ["football_ribbons", "stadium_lights", "stripes", "pitch", "laurel", "bunting", "sunburst"], photoStyle: "split", tone: "Sporty and energetic" },
   { key: "charity", label: "Charity or fundraiser", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
     line: "Walks, dinners, appeals", starLabel: "The cause", palette: "garden_green", textStyle: "contemporary", borders: ["vines", "rainbow", "sunburst", "floral", "bunting"], photoStyle: "hero", tone: "Warm and welcoming" },
   { key: "community", label: "Community event", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
@@ -616,7 +616,8 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "gold_flower_frame" | "watercolour_frame" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches";
+  | "executive" | "gold_flower_frame" | "watercolour_frame" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
+  | "football_ribbons" | "stadium_lights";
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag }[] = [
   { key: "none", name: "Plain", line: "No border: let the words speak" },
@@ -661,6 +662,9 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag }[
   { key: "rainbow", tag: "new", name: "Festival frame", line: "A bold frame in a colour blend" },
   { key: "stripes", name: "Sport stripes", line: "Diagonal stripes, top and bottom" },
   { key: "pitch", tag: "new", name: "Pitch lines", line: "Football pitch markings" },
+  // From the owner's two football drawings (1 Dec 2026), drawn in code
+  { key: "football_ribbons", tag: "new", name: "Football ribbons", line: "Bold sweeping ribbons, footballs and confetti in your team colours" },
+  { key: "stadium_lights", tag: "new", name: "Floodlight stadium", line: "Night sky, floodlights, stands and a pitch: big matches and finals" },
   { key: "snowflakes", tag: "new", name: "Snowflakes", line: "Falling snowflakes: Christmas and winter" },
   { key: "fireworks", tag: "new", name: "Fireworks", line: "Bursts of colour: New Year and Diwali" },
   { key: "prayer_flags", tag: "new", name: "Prayer flags", line: "Five-colour flags: Lhosar and Buddhist festivals" },
