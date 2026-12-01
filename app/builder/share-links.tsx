@@ -9,7 +9,7 @@
 // Each "moment" below is a ready-typed message with that link (some jump
 // straight to a part of the page), for the host to send when the time comes.
 
-import type { Draft } from "@/lib/draft";
+import { replyByWords, type Draft } from "@/lib/draft";
 import { eventType } from "@/lib/catalog";
 import { formatDate, formatTime } from "@/lib/event-view";
 import { copyLink, shareLink, whatsappUrl } from "@/lib/share";
@@ -29,12 +29,14 @@ export function moments(d: Draft): Moment[] {
   const hasOrder = d.toggles.schedule && d.functions.some((f) => f.title.trim());
   const hasMenu = d.toggles.menu && d.functions.some((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim()));
 
+  const by = replyByWords(d);   // " by Sat 12 Dec" while that date is ahead (1 Dec 2026)
+
   const list: Moment[] = [];
   list.push({
     key: "invite", label: community ? "The announcement" : "The invitation", when: "Now",
     text: sensitive ? `${title}\n${whenWhere}\nDetails from the family:`
       : community ? `${title}\n${whenWhere}\nEveryone is welcome. All the details:`
-      : `You're invited: ${title}\n${whenWhere}\n${d.toggles.rsvp ? "All the details, and please reply here:" : "All the details here:"}`,
+      : `You're invited: ${title}\n${whenWhere}\n${d.toggles.rsvp ? `All the details, and please reply${by} here:` : "All the details here:"}`,
   });
   if (hasOrder) list.push({
     key: "order", label: community ? "The programme" : "The running order", when: "The week before",

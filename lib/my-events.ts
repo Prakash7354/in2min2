@@ -167,7 +167,10 @@ export async function loadEvent(sb: SupabaseClient, id: string): Promise<{ ok: t
     ...(envelopeSealOf(settings.envelope_seal) ? { envSeal: envelopeSealOf(settings.envelope_seal) as string } : {}),
     ...(envelopeDecoOf(settings.envelope_deco) ? { envDeco: envelopeDecoOf(settings.envelope_deco) as string } : {}),
     ...(settings.search === true ? { searchable: true } : {}),
-    ...(typeof settings.rsvp_by === "string" ? { rsvpBy: settings.rsvp_by } : {}),
+    // Reply-by: "N days before" when it was saved that way, else the exact date;
+    // an event saved without one has none (not the automatic date).
+    ...(typeof settings.rsvp_days === "number" && settings.rsvp_days > 0 ? { rsvpDays: settings.rsvp_days }
+      : { rsvpBy: typeof settings.rsvp_by === "string" ? settings.rsvp_by : "" }),
     photoRing: photoRingOf(settings.photo_ring) ?? "",
     ...(typeof settings.food === "boolean" ? { askFood: settings.food } : {}),
     eventId: id,

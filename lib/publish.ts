@@ -7,7 +7,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS } from "@/lib/ai/copy";
 import { language, musicOf, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
-import { slugify, type Draft } from "@/lib/draft";
+import { replyByOfDraft, slugify, type Draft } from "@/lib/draft";
+import { daysBetween } from "@/lib/reply-by";
 import { addDays, zonedToUtcIso } from "@/lib/time";
 
 export type PublishResult =
@@ -145,7 +146,12 @@ export async function publishDraft(sb: SupabaseClient, d: Draft): Promise<Publis
   if (envelopeSealOf(d.envSeal)) settings.envelope_seal = d.envSeal; else delete settings.envelope_seal;
   if (envelopeDecoOf(d.envDeco)) settings.envelope_deco = d.envDeco; else delete settings.envelope_deco;
   if (d.searchable && !d.isPrivate) settings.search = true; else delete settings.search;
-  if (d.rsvpBy?.trim()) settings.rsvp_by = d.rsvpBy.trim(); else delete settings.rsvp_by;
+  // The reply-by date guests see (lib/reply-by.ts). A date that was worked out
+  // is saved as "N days before" too, so the draft keeps following the event.
+  const replyBy = replyByOfDraft(d);
+  if (replyBy) settings.rsvp_by = replyBy; else delete settings.rsvp_by;
+  const replyDays = replyBy && !(d.rsvpBy && d.rsvpDays === undefined) ? daysBetween(replyBy, d.date) : 0;
+  if (replyDays > 0) settings.rsvp_days = replyDays; else delete settings.rsvp_days;
   if (d.askFood === undefined) delete settings.food; else settings.food = d.askFood;
   if (d.credit === undefined) delete settings.credit;
   else settings.credit = d.credit === null ? { hidden: true } : { label: d.credit.label.trim().slice(0, 30), name: d.credit.name.trim().slice(0, 80) };

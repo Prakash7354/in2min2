@@ -17,7 +17,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { AppIcon } from "@/components/app-icons";
 import { Opening } from "@/components/event/opening";
-import { toViewData, unpublishedChanges } from "@/lib/draft";
+import { replyByWords, toViewData, unpublishedChanges } from "@/lib/draft";
 import { defaultTo, envelopeFrom, formatDate, TO_LINES, type InviteWay } from "@/lib/event-view";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
@@ -104,9 +104,10 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
   const own = !choices.includes(current);
   const link = eventLink(d);
   const title = d.title.trim() || "our event";
+  const by = replyByWords(d);
   const message = way === "open"
     ? `You're all invited: ${title}${d.date ? `, ${formatDate(d.date)}` : ""}. Everything you need is here:`
-    : `You're invited: ${title}${d.date ? `, ${formatDate(d.date)}` : ""}. Please open the invitation and let us know if you can come:`;
+    : `You're invited: ${title}${d.date ? `, ${formatDate(d.date)}` : ""}. Please open the invitation and let us know if you can come${by}:`;
   return (
     <Section icon="envelope" title="To" line={way === "open" ? "Who the open invitation is for. Anyone with the link can open it." : "What the envelope says for everyone who opens the shared link."}>
       <div className="b2-chips" role="radiogroup" aria-label="To">
@@ -206,7 +207,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
   const base = `${window.location.origin}${d.shortPath ?? d.publishedPath ?? ""}`;
   const linkFor = (g: Guest) => `${base}?g=${g.invite_token}`;
   const title = d.title.trim() || "our event";
-  const message = (g: Guest) => `Dear ${g.full_name},\nYou're invited: ${title}${d.date ? `, ${formatDate(d.date)}` : ""}. This is your own invitation, with your name on it. Please tap to open it and let us know if you can come:`;
+  const message = (g: Guest) => `Dear ${g.full_name},\nYou're invited: ${title}${d.date ? `, ${formatDate(d.date)}` : ""}. This is your own invitation, with your name on it. Please tap to open it and let us know if you can come${replyByWords(d)}:`;
   async function sent(g: Guest) {
     if (g.invited_at) return;
     await supabase().from("guest_crm").update({ invited_at: new Date().toISOString() }).eq("id", g.id);

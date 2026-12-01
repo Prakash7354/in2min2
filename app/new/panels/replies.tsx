@@ -12,6 +12,7 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { AppIcon } from "@/components/app-icons";
+import { replyByOfDraft } from "@/lib/draft";
 import { daysUntil, formatDate } from "@/lib/event-view";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { foodLabel } from "@/lib/catalog";
@@ -74,10 +75,11 @@ export function RepliesPanel() {
   const active: ReplyFilter = filter === "all" || (filter.startsWith("need:") ? food.some((f) => `need:${f.key}` === filter) : counts[filter as keyof typeof counts] > 0) ? filter : "all";
   const shown = rows.map((r, i) => ({ r, no: replyNo(rows, i) })).filter(({ r }) => matchesFilter(r, active));
   const days = d.date ? daysUntil(d.date, d.timezone, now) : null;
+  const replyBy = replyByOfDraft(d);
   const left = u && u.venue_capacity !== null ? Math.max(0, u.capacity_left ?? 0) : null;
   const reminder = `Reminder: ${title}${d.date ? ` is on ${formatDate(d.date)}` : ""}. If you haven't replied yet, please tap the link and let us know:`;
   // A reminder aimed at guests who said Maybe, so the host's final numbers are real (owner, 30 Nov 2026).
-  const maybeReminder = `Hi! Just checking in about ${title}${d.date ? ` on ${formatDate(d.date)}` : ""} — could you let us know either way${d.rsvpBy ? ` by ${formatDate(d.rsvpBy, false)}` : ""}? Tap your link to change your reply:`;
+  const maybeReminder = `Hi! Just checking in about ${title}${d.date ? ` on ${formatDate(d.date)}` : ""} — could you let us know either way${replyBy ? ` by ${formatDate(replyBy, false)}` : ""}? Tap your link to change your reply:`;
   // A personal thank-you once the day is over (owner, 30 Nov 2026): every
   // reply already has its own link (invite_token, 0001), personal invitation
   // or not, so each guest can be thanked by name with the same photos page
@@ -121,8 +123,8 @@ export function RepliesPanel() {
       )}
       {t.maybe > 0 && (
         <p className="b2-small">
-          {d.rsvpBy ? `Guests who said Maybe are asked for a firm answer by ${formatDate(d.rsvpBy, false)}.`
-            : <>No reply-by date set — add one in <button type="button" className="b2-link" onClick={() => b.open("settings")}>Settings</button> so Maybes get a deadline too.</>}
+          {replyBy ? `Guests are asked to reply by ${formatDate(replyBy, false)}, so anyone who said Maybe is asked for a firm answer by then.`
+            : <>No reply-by date set — add one in <button type="button" className="b2-link" onClick={() => b.open("details")}>When and where</button> so Maybes get a deadline too.</>}
         </p>
       )}
       {u && (

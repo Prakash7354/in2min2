@@ -14,6 +14,8 @@ import {
 } from "@/lib/event-view";
 import { Icon, type IconName } from "@/components/icons";
 import { PreviewWheel } from "@/components/photos/preview-wheel";
+import { replyByLine } from "@/lib/reply-by";
+import { utcToZoned } from "@/lib/time";
 import BorderArt from "./borders";
 import Effect from "./effects";
 // Styles: components/event/event-view.css, loaded once in app/layout.tsx.
@@ -71,7 +73,7 @@ export default function EventView({ data, view, now, thumb = false, anchors = fa
         {data.demo && <span className={s.demo}>Demo</span>}
         {!thumb && data.motion && !data.sensitive && <Effect kind={data.effect} />}
         {view !== "card" && notice}
-        {view === "card" && <Card d={data} />}
+        {view === "card" && <Card d={data} now={now} />}
         {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} />}
         {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} />}
         {view === "after" && <After d={data} a={anchors} photos={photos} thumb={thumb} />}
@@ -295,8 +297,14 @@ function PhotoShape({ d }: { d: EventViewData }) {
   }
 }
 
-function Card({ d }: { d: EventViewData }) {
+// "Please reply by Sat 12 Dec", while that date is still ahead (reply-by, 1 Dec 2026).
+function replyBy(d: EventViewData, now: number): string | null {
+  return replyByLine(d.rsvpBy, utcToZoned(new Date(now).toISOString(), d.timezone).date, d.sensitive);
+}
+
+function Card({ d, now }: { d: EventViewData; now: number }) {
   const { main, second, secondLang } = words(d);
+  const by = d.toggles.rsvp ? replyBy(d, now) : null;
   return (
     <div className={s.cardWrap}>
       <article className={s.card}>
@@ -313,6 +321,7 @@ function Card({ d }: { d: EventViewData }) {
         <p className={s.when}>{whenLine(d)}</p>
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <Blessing d={d} />
+        {by && <p className={s.replyBy}>{by}</p>}
         {d.toggles.rsvp && <span className={s.btn}>{d.sensitive ? "Let the family know" : "Reply"}</span>}
         </div>
       </article>
@@ -410,6 +419,7 @@ function Page({ d, now, a, reply, photos }: { d: EventViewData; now: number; a: 
       {d.toggles.rsvp && (
         <section className={`${s.section} ${s.rsvp}`} id={a ? "reply" : undefined}>
           <Title icon="envelope">{d.sensitive ? "Will you attend?" : "Can you come?"}</Title>
+          {replyBy(d, now) && <p className={s.replyBy}>{replyBy(d, now)}</p>}
           {reply ?? (
             <div className={s.rsvpRow}>
               <span className={s.btn}>{d.sensitive ? "I’ll be there" : "Yes, we’ll come"}</span>

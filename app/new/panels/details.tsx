@@ -11,6 +11,7 @@ import { formatDate, formatTime } from "@/lib/event-view";
 import { useB2 } from "../context";
 import { addMinutes, dateChips, dateLine, kindOf } from "../kinds";
 import { PanelShell } from "../panels";
+import { ReplyBy } from "../reply-by";
 import { time12, venueValue } from "../quick";
 import { Chips, Field, Needed, Note, Section, useNeed } from "../ui";
 
@@ -54,6 +55,12 @@ export function DetailsPanel() {
         </div>
         {d.date && <p className="b2-small">Guests see: <strong style={{ color: "var(--b2-text)" }}>{formatDate(d.date)}{d.startTime ? `, ${formatTime(d.startTime)}` : ""}{d.endTime ? ` to ${formatTime(d.endTime)}` : ""}</strong></p>}
       </Section>
+
+      {d.toggles.rsvp && (
+        <Section icon="envelope" title="Reply by" line="The date you need answers by. Guests see it on the card, next to the Reply button.">
+          <ReplyBy />
+        </Section>
+      )}
 
       <Section icon="pin" title="Where">
         <div className="b2-field">

@@ -23,6 +23,7 @@ import { MilestonePicker, TitleLine } from "./pickers";
 import { AccountButton } from "./sheets";
 import { GuestDemo } from "./demo";
 import { YourEventsRow } from "./events";
+import { ReplyBy } from "./reply-by";
 import { AiHead, BottomBar, Chips, Hint, markHint, Pop, TopBar, spring } from "./ui";
 import { Welcome } from "./welcome";
 
@@ -273,6 +274,13 @@ function WhenScreen() {
         <input className="b2-input b2-input-sm" type="time" aria-label="Or the exact time" value={d.startTime} onChange={(e) => update((x) => ({ ...x, startTime: e.target.value }))} />
       </div>
       {d.date && <p className="b2-h3" aria-live="polite">{formatDate(d.date)}{d.startTime ? `, ${formatTime(d.startTime)}` : ""}</p>}
+      {/* Replies are asked for by a date, set for them from how far away the day is (1 Dec 2026). */}
+      {d.date && d.toggles.rsvp && (
+        <div className="b2-field">
+          <span className="b2-label">Please reply by</span>
+          <ReplyBy />
+        </div>
+      )}
       <BottomBar aside={<Peek />}>
         <button type="button" className="b2-btn b2-primary b2-block" disabled={!d.date} onClick={() => next("when")}>Next</button>
         <button type="button" className="b2-btn b2-quiet" onClick={() => next("when")}>Not sure yet</button>

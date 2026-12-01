@@ -14,6 +14,7 @@ import type { HeroShow } from "@/lib/site-samples";
 const POINTS = [
   "One link, one accurate number — no scrolling a WhatsApp or Viber group counting “yes” replies by hand.",
   "Nothing missed, nothing double-counted, nothing lost halfway down a chat.",
+  "Every card says “Please reply by” a date, set for you (2 weeks before, say), so answers arrive in time to plan.",
   "See who hasn’t replied yet, and send a reminder in one tap — not from memory.",
   "Real numbers for the caterer, the venue and the seating plan, not a guess.",
   "One figure everyone helping you can trust: you, your co-host, whoever’s cooking.",

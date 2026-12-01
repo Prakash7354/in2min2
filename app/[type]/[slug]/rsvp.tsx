@@ -141,10 +141,9 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
   }
 
   if (mode === "choose") {
-    const by = rsvpBy ? rsvpByLine(rsvpBy) : null;
+    // The reply-by line itself sits above these buttons, drawn by EventView.
     return (
       <div className={s("rsvpChoose")}>
-        {by && !by.due && <p className={s("replyNudge")}>Please reply by {by.text}</p>}
         <div className={s("rsvpRow")}>
           <button type="button" className={s("btn")} onClick={() => choose("attending")}>{yes}</button>
           {!sensitive && <button type="button" className={`${s("btn")} ${s("btnGhost")}`} onClick={() => choose("maybe")}>Maybe</button>}

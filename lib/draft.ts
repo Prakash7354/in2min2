@@ -16,6 +16,8 @@ import {
   eventType, heroMotionOf, language, ORGANISER_TYPES, paletteFor, plan, togglesFor,
   type CoverFit, type EffectKey, type HeroMotion, type Parking, type PhotoStyle, type PlanKey, type Scale, type Template, type TextStyle, type ToggleKey,
 } from "@/lib/catalog";
+import { replyByOf, shortDate } from "@/lib/reply-by";
+import { utcToZoned } from "@/lib/time";
 import { asksFood, creditFor, defaultCredit, type CreditChoice, type EventViewData, type InviteWay, type ViewFunction, type ViewPerson } from "@/lib/event-view";
 
 export type Draft = {
@@ -115,11 +117,14 @@ export type Draft = {
   wash?: string;
   // Show this page on Google and other search engines (owner, 23 Nov 2026; off unless chosen; never for a private event), in feature_toggles.settings.search.
   searchable?: boolean;
-  // A date the host asks for replies by (owner, 30 Nov 2026: "Maybe" guests
-  // need chasing to a firm answer). YYYY-MM-DD or "" = none set, in
-  // feature_toggles.settings.rsvp_by. Shown to guests, and used to word the
-  // host's reminder to anyone who said Maybe.
+  // The date guests are asked to reply by (owner, 30 Nov 2026; on every card
+  // from 1 Dec 2026). Left out = worked out from how far away the event is
+  // (lib/reply-by.ts); rsvpDays = N days before the event, following the event
+  // if its date moves; rsvpBy = an exact YYYY-MM-DD, or "" = no date, chosen.
+  // In feature_toggles.settings.rsvp_by (the date) and .rsvp_days. Shown to
+  // guests, and used to word the host's reminder to anyone who said Maybe.
   rsvpBy?: string;
+  rsvpDays?: number;
   // A moving decoration round the photo (catalog PHOTO_RINGS), in
   // feature_toggles.settings.photo_ring; "" is none, chosen.
   photoRing?: string;
@@ -396,5 +401,24 @@ export function toViewData(d: Draft): EventViewData {
     wash: washOf(d.wash),
     searchable: !!d.searchable && !d.isPrivate,
     askFood: asksFood(d.askFood, t?.sensitive ?? false),
+    rsvpBy: replyByOfDraft(d),
   };
+}
+
+// The date on the event's own clock right now.
+function todayFor(timezone: string): string {
+  return utcToZoned(new Date().toISOString(), timezone).date;
+}
+
+// " by Sat 12 Dec" to add to an invitation message, or "" when replies are off,
+// no date is set or the date has gone.
+export function replyByWords(d: Draft): string {
+  const today = todayFor(d.timezone);
+  const by = d.toggles.rsvp ? replyByOfDraft(d, today) : null;
+  return by && by >= today ? ` by ${shortDate(by)}` : "";
+}
+
+// The reply-by date this draft will show and publish, or null for none.
+export function replyByOfDraft(d: Draft, today = todayFor(d.timezone)): string | null {
+  return replyByOf({ date: d.date, rsvpBy: d.rsvpBy, rsvpDays: d.rsvpDays, sensitive: eventType(d.eventType)?.sensitive ?? false }, today);
 }

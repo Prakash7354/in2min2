@@ -83,7 +83,7 @@ export const ARTICLES: Article[] = [
     body: [
       { steps: [
         "Open [in2min2.com/new](/new) and tap what you are celebrating, for example **Birthday** or **Wedding**.",
-        "Answer the quick questions. Most are taps: who it is for, the date, the place.",
+        "Answer the quick questions. Most are taps: who it is for, the date (with a reply-by date set for you), the place.",
         "Tap **Invitation words**. The words are written for you. Read them, and change anything you like.",
         "Tap **Look** to choose colours, a border and your photo.",
         "Tap **Preview** (the little card at the bottom) to see exactly what guests will see.",
@@ -303,6 +303,7 @@ export const ARTICLES: Article[] = [
       { steps: [
         "On Home, tap **When and where**.",
         "Under **When**, tap a quick date or choose **The date**. Add a **Start time** and an **End time**.",
+        "Under **Reply by**, choose how long guests have to reply, such as **2 weeks before**, or pick a date. It shows on the card, by the Reply button. See **Ask guests to reply by a date**.",
         "Under **Where**, type **The place's name** and its **Address and postcode**.",
         "Choose the **Parking** option and add a note if helpful.",
         "Tap **Done**.",
@@ -310,7 +311,7 @@ export const ARTICLES: Article[] = [
       { p: "Guests get a **Directions** button that opens the map on their phone." },
       { tip: "Always add the postcode. It makes the map exact." },
     ],
-    related: ["running-order", "limit-guests", "add-to-calendar"],
+    related: ["reply-by-date", "running-order", "limit-guests", "add-to-calendar"],
   },
   {
     slug: "running-order", group: "day", title: "Add a running order for the day",
@@ -432,15 +433,34 @@ export const ARTICLES: Article[] = [
   {
     slug: "how-guests-reply", group: "guests", title: "How guests reply (Yes, No, Maybe)",
     summary: "Guests tap Yes, Maybe or No, say how many are coming, and may leave a message.",
-    also: "rsvp response answer reply by deadline",
+    also: "rsvp response answer reply by deadline date",
     body: [
       { p: "On your page, guests see the reply form. They:" },
       { list: ["tap **Yes**, **Maybe** or **No**", "say how many people are coming", "can add a message", "can tick any food needs"] },
       { p: "After a Yes they can **Add to calendar**." },
-      { p: "**Reply by a date.** In **Settings**, under Switches, you can set a date you need replies by. Guests see it on the reply form, and anyone who said Maybe is gently reminded to let you know either way. On Replies, tap **Chase the Maybes** to send them a WhatsApp nudge." },
+      { p: "**Reply by a date.** Every invitation asks guests to reply by a date, such as “Please reply by Sat 12 Dec”. It shows on the card, next to the Reply button, and again above the reply buttons on the page. We set it for you from how far away your event is, and you can change it any time: see **Ask guests to reply by a date**. Anyone who said Maybe is asked for a firm answer by then. On Replies, tap **Chase the Maybes** to send them a WhatsApp nudge." },
       { tip: "You can switch Replies off in **Settings** if you do not need them." },
     ],
-    related: ["see-replies", "food-needs", "add-to-calendar"],
+    related: ["reply-by-date", "see-replies", "food-needs", "add-to-calendar"],
+  },
+  {
+    slug: "reply-by-date", group: "guests", title: "Ask guests to reply by a date",
+    summary: "Every invitation can say “Please reply by Sat 12 Dec”. Choose 1 week before, 2 weeks before and so on, or pick a date.",
+    also: "rsvp deadline reply by date weeks before chase maybe closing date",
+    body: [
+      { p: "A reply-by date helps you plan the food, the seating and the numbers. Guests see it in two places: on the **invitation card**, just above the Reply button, and above the reply buttons on the **page**. It is also in the ready-made WhatsApp invitation message, and anyone who said Maybe is asked for a firm answer by that date." },
+      { p: "You do not have to do anything. When you choose your date, we set a reply-by date for you: 2 weeks before if your event is a month or more away, then 1 week, 5 days or 3 days before as it gets closer. If your event is less than a week away, no date is set, but you can still choose one." },
+      { steps: [
+        "On Home, tap **When and where**. (You also see it on the **When is it?** screen as you start.)",
+        "Under **Reply by**, tap a quick choice: **3 days before**, **5 days before**, **1 week before**, **2 weeks before**, **3 weeks before** or **1 month before**. The date is counted back from your event, and moves with it if you change the day.",
+        "Prefer an exact day? Tap **Pick a date** and choose it on the calendar.",
+        "Tap **No date** if you do not want to ask for one.",
+        "Check the line that says what guests see, then tap **Update my page** if your page is already published.",
+      ] },
+      { p: "Once the date has passed, guests no longer see it, and they can still reply. For a memorial, no date is set unless you choose one, and the card says “Please let the family know by …”." },
+      { tip: "Choose a date a few days before you need to give numbers to the caterer or venue. Ask guests to reply by then." },
+    ],
+    related: ["how-guests-reply", "see-replies", "date-time-place"],
   },
   {
     slug: "see-replies", group: "guests", title: "See who is coming and copy the list",
