@@ -74,10 +74,13 @@ export function shortDate(date: string, currentYear?: number): string {
   return `${SHORT_DAYS[dow]} ${d} ${SHORT_MONTHS[m - 1]}${currentYear && y !== currentYear ? ` ${y}` : ""}`;
 }
 
-// The line on the invitation card and the reply section, or null once the
-// date has gone. Memorials ask the family's way: "let the family know".
-export function replyByLine(by: string | null | undefined, today: string, sensitive: boolean): string | null {
-  if (!by || !ISO.test(by) || !ISO.test(today) || by < today) return null;
+// The lines on the invitation card and the reply section. The date stays after
+// it has passed (owner, 1 Dec 2026), so a late opener knows the host planned
+// for it; a note then asks them to check with the host before replying.
+// Memorials ask the family's way: "let the family know".
+export function replyByLine(by: string | null | undefined, today: string, sensitive: boolean): { text: string; note: string | null } | null {
+  if (!by || !ISO.test(by) || !ISO.test(today)) return null;
   const when = shortDate(by, Number(today.slice(0, 4)));
-  return sensitive ? `Please let the family know by ${when}` : `Please reply by ${when}`;
+  const text = sensitive ? `Please let the family know by ${when}` : `Please reply by ${when}`;
+  return { text, note: by < today ? `That date has passed. Please check with ${sensitive ? "the family" : "the host"} before you reply.` : null };
 }

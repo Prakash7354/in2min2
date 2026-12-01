@@ -457,7 +457,7 @@ export const ARTICLES: Article[] = [
         "Tap **No date** if you do not want to ask for one.",
         "Check the line that says what guests see, then tap **Update my page** if your page is already published.",
       ] },
-      { p: "Once the date has passed, guests no longer see it, and they can still reply. For a memorial, no date is set unless you choose one, and the card says “Please let the family know by …”." },
+      { p: "The date stays on the card after it has passed, so late guests know you planned around it. A note under it says “That date has passed. Please check with the host before you reply.” Guests can still reply, and you may want to message anyone who does. For a memorial, no date is set unless you choose one, and the card says “Please let the family know by …”." },
       { tip: "Choose a date a few days before you need to give numbers to the caterer or venue. Ask guests to reply by then." },
     ],
     related: ["how-guests-reply", "see-replies", "date-time-place"],

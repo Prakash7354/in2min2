@@ -53,7 +53,7 @@ export function ReplyBy() {
         <input className="b2-input b2-input-sm" type="date" aria-label="Reply by date" min={today} max={d.date} value={by ?? ""}
           onChange={(e) => update((x) => ({ ...x, rsvpBy: e.target.value || "", rsvpDays: undefined }))} />
       )}
-      {by && by < today && <p className="b2-small">That date has already passed, so guests won’t see it. Choose a later one.</p>}
+      {by && by < today && <p className="b2-small">That date has passed. Guests still see it, with a note asking them to check with you before they reply. Choose a later date if you still want replies.</p>}
       {by && by >= today && (
         <p className="b2-small">Guests see: <strong style={{ color: "var(--b2-text)" }}>Please {sensitive ? "let the family know" : "reply"} by {formatDate(by, false)}</strong>, on the invitation card and beside the reply buttons. Anyone who says Maybe is asked for a firm answer by then.</p>
       )}

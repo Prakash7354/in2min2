@@ -298,8 +298,12 @@ function PhotoShape({ d }: { d: EventViewData }) {
 }
 
 // "Please reply by Sat 12 Dec", while that date is still ahead (reply-by, 1 Dec 2026).
-function replyBy(d: EventViewData, now: number): string | null {
+function replyBy(d: EventViewData, now: number): { text: string; note: string | null } | null {
   return replyByLine(d.rsvpBy, utcToZoned(new Date(now).toISOString(), d.timezone).date, d.sensitive);
+}
+
+function ReplyByNote({ by }: { by: { text: string; note: string | null } | null }) {
+  return by ? <p className={s.replyBy}>{by.text}{by.note && <span className={s.replyLate}>{by.note}</span>}</p> : null;
 }
 
 function Card({ d, now }: { d: EventViewData; now: number }) {
@@ -321,7 +325,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
         <p className={s.when}>{whenLine(d)}</p>
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <Blessing d={d} />
-        {by && <p className={s.replyBy}>{by}</p>}
+        <ReplyByNote by={by} />
         {d.toggles.rsvp && <span className={s.btn}>{d.sensitive ? "Let the family know" : "Reply"}</span>}
         </div>
       </article>
@@ -419,7 +423,7 @@ function Page({ d, now, a, reply, photos }: { d: EventViewData; now: number; a: 
       {d.toggles.rsvp && (
         <section className={`${s.section} ${s.rsvp}`} id={a ? "reply" : undefined}>
           <Title icon="envelope">{d.sensitive ? "Will you attend?" : "Can you come?"}</Title>
-          {replyBy(d, now) && <p className={s.replyBy}>{replyBy(d, now)}</p>}
+          <ReplyByNote by={replyBy(d, now)} />
           {reply ?? (
             <div className={s.rsvpRow}>
               <span className={s.btn}>{d.sensitive ? "I’ll be there" : "Yes, we’ll come"}</span>
