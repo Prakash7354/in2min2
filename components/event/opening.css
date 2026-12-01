@@ -389,6 +389,11 @@
   box-shadow: inset 0 2px 0 #C9A043, inset 0 -2px 0 #C9A043, 0 3px 6px rgb(0 0 0 / 0.35);
 }
 .op-tie-bow .op-art { left: 24%; top: 54%; width: 52%; aspect-ratio: 560 / 479; translate: 0 -50%; background-image: url(/art/envelope/bow-crown-1.png); }
+/* Rosette: a red wax seal with two ribbon tails, hanging from the flap's tip (stamp 002). */
+.op-tie-rosette .op-band { display: none; }
+.op-tie-rosette .op-art { left: 36.5%; top: 32.6%; width: 27%; aspect-ratio: 520 / 860; background-image: url(/art/envelope/rosette-seal-1.png); }
+.op-tie-rosette .op-tie-ini { left: 50%; top: 33.5%; font-size: 4.6cqw; }
+.op-tie-rosette .op-tie-ini[data-two] { font-size: 2.9cqw; }
 .op-env { container-type: inline-size; }
 .op[data-embedded] .op-tie-ini { font-size: 8px; }
 .op[data-embedded] .op-tie-ini[data-two] { font-size: 5px; }

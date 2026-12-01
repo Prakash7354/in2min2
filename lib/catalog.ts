@@ -753,16 +753,18 @@ export const envelopeDecoOf = (key: unknown): EnvelopeDeco | null => (key === "f
 // How the envelope is closed (owner's stamp designs, 30 Nov 2026, Heirloom
 // stage 2): the gold wax seal with the initials (the original, and the
 // default), a red ribbon down the envelope with a wax seal and the initials,
-// or a burgundy satin bow on a ribbon band with a crown seal. The ribbon and
+// a burgundy satin bow on a ribbon band with a crown seal, or a red wax
+// rosette with two gold-edged ribbon tails. The ribbon and
 // bow are pictures (public/art/envelope) that untie when a guest taps.
 // Kept in feature_toggles.settings.envelope_seal.
-export type EnvelopeSeal = "ribbon" | "bow";
+export type EnvelopeSeal = "ribbon" | "bow" | "rosette";
 export const ENVELOPE_SEALS: { key: "" | EnvelopeSeal; label: string; line: string }[] = [
   { key: "", label: "Gold wax seal", line: "Your initials in gold wax" },
   { key: "ribbon", label: "Ribbon and wax", line: "A red ribbon, untied when opened" },
   { key: "bow", label: "Satin bow", line: "A burgundy bow with a crown seal" },
+  { key: "rosette", label: "Wax rosette", line: "A red wax seal with gold-edged ribbon tails" },
 ];
-export const envelopeSealOf = (key: unknown): EnvelopeSeal | null => (key === "ribbon" || key === "bow" ? key : null);
+export const envelopeSealOf = (key: unknown): EnvelopeSeal | null => (key === "ribbon" || key === "bow" || key === "rosette" ? key : null);
 
 export const MUSIC: Track[] = [
   { key: "happy_birthday", name: "Happy Birthday", line: "A cheerful party tune", file: "/music/happy-birthday-1.m4a", seconds: 69, loop: [0, 67.4],

@@ -170,7 +170,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
               <span className={`op-tie op-tie-${tie}`}>
                 <span className="op-band" />
                 <span className="op-art">
-                  {tie === "ribbon" && seal !== "♥" && <span className="op-tie-ini" data-two={seal.length > 2 ? "" : undefined}>{seal}</span>}
+                  {(tie === "ribbon" || tie === "rosette") && seal !== "♥" && <span className="op-tie-ini" data-two={seal.length > 2 ? "" : undefined}>{seal}</span>}
                 </span>
               </span>
             ) : (
