@@ -80,7 +80,7 @@ export const EVENT_TYPES: EventType[] = [
     line: "Stalls, food, music, parking", starLabel: "The festival", palette: "festival_rainbow", textStyle: "bold", borders: ["rainbow", "bunting", "sunburst", "dhaka", "confetti", "marigold"], photoStyle: "hero", tone: "Festive and joyful" },
   { key: "sport", tag: "soon", soonNote: "Teams, the draw and live scores arrive in March. You can make the page now.", label: "Sports tournament", scale: "community", theme: "sport",
     toggles: { rsvp: false, tickets: true, team_entries: true, stalls: true, parking: true, sponsors: true, live_scores: true }, repeatsYearly: true, sensitive: false,
-    line: "Teams, draw, fixtures, live scores", starLabel: "The tournament", palette: "pitch_green", textStyle: "bold", borders: ["football_ribbons", "stadium_lights", "stripes", "pitch", "laurel", "bunting", "sunburst"], photoStyle: "split", tone: "Sporty and energetic" },
+    line: "Teams, draw, fixtures, live scores", starLabel: "The tournament", palette: "pitch_green", textStyle: "bold", borders: ["stadium_lights", "football_ribbons", "stripes", "pitch", "laurel", "bunting", "sunburst"], photoStyle: "split", tone: "Sporty and energetic" },
   { key: "charity", label: "Charity or fundraiser", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
     line: "Walks, dinners, appeals", starLabel: "The cause", palette: "garden_green", textStyle: "contemporary", borders: ["vines", "rainbow", "sunburst", "floral", "bunting"], photoStyle: "hero", tone: "Warm and welcoming" },
   { key: "community", label: "Community event", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
