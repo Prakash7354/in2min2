@@ -140,7 +140,7 @@ export default function Terms() {
           organiser named on the page. The organiser&apos;s own Stripe account receives the money, after Stripe checks who they are.
         </li>
         <li>
-          <strong>Our booking fee</strong> is 4% + 30p per online order, shown before paying. It&apos;s added to the buyer&apos;s total unless the
+          <strong>Our booking fee</strong> (online ticket sales are coming soon, February 2027) will be 4% + 30p per online order, shown before paying. It&apos;s added to the buyer&apos;s total unless the
           organiser chooses to pay it. There&apos;s no fee on cash sales or free tickets.
         </li>
         <li><strong>Refunds to buyers</strong> follow the organiser&apos;s refund policy, shown on the page.</li>
