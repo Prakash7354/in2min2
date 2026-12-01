@@ -425,11 +425,12 @@
     3px 3px 0 color-mix(in srgb, var(--op-env) 42%, black), 4px 5px 0 color-mix(in srgb, var(--op-env) 34%, black);
 }
 .op-back { box-shadow: 1px 1px 0 color-mix(in srgb, var(--op-env) 50%, black), 2px 2px 0 color-mix(in srgb, var(--op-env) 40%, black), 3px 4px 0 color-mix(in srgb, var(--op-env) 32%, black); }
-.op-front::after { /* the lower flap and the side flaps, seen through the paper: fold lines with a light edge beside each */
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70L50 42L100 70Z' fill='%23fff' fill-opacity='.05'/%3E%3Cg fill='none' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0 70L50 42L100 70' stroke='%23000' stroke-opacity='.24' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 69L50 41L100 69' stroke='%23fff' stroke-opacity='.3' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 0L50 42M100 0L50 42' stroke='%23000' stroke-opacity='.1' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat,
-    linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 30%, rgb(0 0 0 / 0.1));
+/* The fold lines (a dark line with a light edge beside it) belong on the inside, along the pockets' seams, not on the front (owner, 1 Dec 2026). */
+.op-backside::after {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M0 0L46.3 48.1M100 0L53.7 48.1M0 100L50 44L100 100' stroke='%23000' stroke-opacity='.28' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 1L46.3 49.1M100 1L53.7 49.1M1 99L50 45L99 99' stroke='%23fff' stroke-opacity='.28' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
+.op-front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 30%, rgb(0 0 0 / 0.1)); }
 .op-env { filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.3)) drop-shadow(0 3px 4px rgb(0 0 0 / 0.2)); }
 .op-env::after { /* the shadow on the ground, shrinking as the envelope floats up */
   content: ""; position: absolute; z-index: -1; left: 9%; right: 9%; bottom: -30px; height: 22px; border-radius: 50%;
