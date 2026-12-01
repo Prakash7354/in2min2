@@ -53,7 +53,7 @@ export function heroWedding(): EventViewData {
 export function wordsSample(): EventViewData {
   return toViewData(draftOf("wedding", {
     title: "Priya & Arjun", stars: { relation: "The couple", names: "Priya & Arjun" }, venueName: "The Manor House", startTime: "12:00",
-    cover: "/site/show-bride-s.jpg", photoStyle: "hero", palette: "burgundy_gold", backdrop: "ivory_frame", border: "golden_roses", envColour: "ivory",
+    cover: "/site/show-bride-s.jpg", photoStyle: "arch", palette: "heirloom_ivory", textStyle: "gold_foil", border: "watercolour_frame", envColour: "ivory",
     languages: ["en", "hi"],
     copy: { card_headline: "Priya & Arjun are getting married", card_invite_body: "With love and joy, we invite you to celebrate our wedding with us.",
       landing_page_story: "", guest_note_box: "", post_event_thank_you: "" },
