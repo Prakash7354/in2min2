@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 
-export const DRAFT = true;
+export const DRAFT = false;
 export const UPDATED = "14 November 2026";
 export const CONTACT = "hello@in2min2.com";
 // The owner's details, until GoChuchuro is incorporated (owner, 14 Nov 2026).

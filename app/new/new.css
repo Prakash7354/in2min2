@@ -1003,7 +1003,7 @@ a.b2-row { color: var(--b2-text); }
 .b2-watch-env span { position: relative; z-index: 1; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 10px; border-radius: 999px; background: #c8102e; color: #fff; font-size: 11px; font-weight: 800; }
 .b2-watch-play { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); }
 .b2-watch-play svg { width: 22px; height: 22px; }
-.b2-watch .b2-hint { right: 8px; top: -4px; }
+.b2-watch .b2-hint { right: 14px; top: -16px; }
 
 /* What guests get: the envelope, then the invitation, with music */
 .b2-demo { position: fixed; inset: 0; z-index: 80; overflow-y: auto; background: #0e0c1c; overscroll-behavior: contain; }

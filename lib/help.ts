@@ -543,7 +543,7 @@ export const ARTICLES: Article[] = [
       { steps: [
         "Open **Photos**, then find **On the day**.",
         "Tap **TV wheel** (photos turning in the sky) or **TV slideshow** (one photo at a time).",
-        "On a smart TV, open its **Internet** or **Browser** app (not every TV has one) and type **in2min2.com/tv**. Then type your event's code (the five letters and numbers at the end of your short link, in2min2.com/e/**code**) and press **Photo wheel** or **Slideshow**. Tap **Short TV address** in Photos to copy these words and send them to whoever runs the TV.",
+        "On a smart TV, open its **Internet** or **Browser** app (not every TV has one) and type **in2min2.com/tv**. Then type your event's code (the short code at the end of your link, in2min2.com/e/**code**) and press **Photo wheel** or **Slideshow**. Tap **Short TV address** in Photos to copy these words and send them to whoever runs the TV.",
         "Or plug a laptop into the venue's TV, open the **TV wheel** or **TV slideshow** link on it, and press **Full screen**.",
         "Tap **Print table cards** for cards with a QR code, four to a page. Guests scan to add photos.",
       ] },

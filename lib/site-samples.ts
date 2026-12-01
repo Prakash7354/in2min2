@@ -119,7 +119,7 @@ export function kindDraft(kind: string): Draft {
       copy: { card_invite_body: "Our daughter Jeena will taste her first rice at this happy ceremony. Please join us and share in the blessing." },
       translation: { card_headline: "", card_invite_body: "आज हाम्रो छोरी जीनाको पास्नी हो। यस खुशीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ।",
         landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } });
-    case "lhosar": return draftOf("lhosar", { title: "Tamu Lhosar 2026", organiserName: "Gurung community", organiserType: "community_group", forProfit: false, startTime: "11:00",
+    case "lhosar": return draftOf("lhosar", { title: "Tamu Lhosar", organiserName: "Gurung community", organiserType: "community_group", forProfit: false, startTime: "11:00",
       cover: "/site/lhosar-s.jpg", palette: "oxblood_gold", wash: "diagonal",
       copy: { card_invite_body: "Join us to welcome the Tamu new year with music, dance and a shared feast for all the family." } }, 5);
     case "memorial": return draftOf("memorial", { stars: { relation: "", names: "" }, title: "Remembering with love", venueName: "Community hall", startTime: "14:00",

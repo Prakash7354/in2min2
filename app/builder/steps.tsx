@@ -423,7 +423,7 @@ function CommunityPrice() {
     <Group icon="coins" title="What it costs" line="No upfront cost. No guesswork. No cash flow needed.">
       <ul className="grid gap-2 text-[16px]">
         <li><strong>Free to set up</strong>, with every organiser tool.</li>
-        <li><strong>4% + 30p</strong> on each online order, only when money comes in. Card costs included.</li>
+        <li>Online sales are coming soon (February 2027). Then <strong>4% + 30p</strong> on each online order, only when money comes in. Card costs included.</li>
         <li><strong>Nothing</strong> on cash on the day, or on free events.</li>
         <li>The page stays up 90 days after the event.</li>
       </ul>
@@ -972,7 +972,7 @@ export function StepPublish({ d, update, session, askSignIn, say, onPreview, onS
 
       <Group icon="tag" title="Price">
         {community ? (
-          <p>Free to set up. 4% + 30p on each online order; nothing on cash or free events. Online sales open in February.</p>
+          <p>Free to set up. Online ticket sales are coming soon (February 2027); then 4% + 30p on each online order, and nothing on cash or free events.</p>
         ) : (
           <div className="grid gap-1">
             <p className="flex items-baseline justify-between gap-4">
@@ -994,11 +994,11 @@ export function StepPublish({ d, update, session, askSignIn, say, onPreview, onS
         {!community && (
           <Notice>
             Paying for a plan opens in February. Until then, a published page is on the free plan: online 90 days after the event,
-            up to 300 people. With the code <strong>LAUNCH50</strong> the first 50 families get a free Keepsake (12 months).
+            up to 300 people. The code <strong>LAUNCH50</strong> (coming soon) will give the first 50 families a free Keepsake (12 months).
           </Notice>
         )}
         {!community && (
-          <Field id="offer" label="Have a code?" hint="For example LAUNCH50: a free Keepsake for the first 50 families. Checked when you publish.">
+          <Field id="offer" label="Have a code?" hint="Coming soon: for example LAUNCH50, a free Keepsake for the first 50 families. Checked when you publish.">
             <input id="offer" className={inputClass} value={d.offerCode} maxLength={20} placeholder="LAUNCH50"
               onChange={(e) => update(set("offerCode", e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "")))} />
           </Field>

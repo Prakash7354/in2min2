@@ -26,7 +26,7 @@ export default function Fees() {
         <>Everyone pays the same published prices, and the same rules apply to everyone.</>,
         <><strong>Festive launch: in2min2 is free until 31 January 2027.</strong></>,
         <>Memorials and funerals are free, with no need to ask. Charities and armed forces welfare events can ask for half price.</>,
-        <>Public events are free to set up. There&apos;s a small fee only on online sales, and nothing on cash or free tickets.</>,
+        <>Public events are free to set up. Online ticket sales are coming soon (February 2027); the small fee applies only to them, and nothing on cash or free tickets.</>,
         <>Ask about a reduced fee at {mail}.</>,
       ]}
     >
@@ -52,7 +52,7 @@ export default function Fees() {
       <h3>Public events: melas, tournaments, fundraisers</h3>
       <ul>
         <li>Free to set up, with every organiser tool.</li>
-        <li>{bookingFee} per online order, not per ticket. It&apos;s shown before paying, and added to the buyer&apos;s total unless the organiser chooses to pay it.</li>
+        <li><strong>Online ticket sales are coming soon (February 2027).</strong> When they open: {bookingFee} per online order, not per ticket. It&apos;s shown before paying, and added to the buyer&apos;s total unless the organiser chooses to pay it.</li>
         <li>Nothing on cash or card sales on the day, and nothing at all on free events.</li>
         <li>Stripe&apos;s own card cost is included in the fee.</li>
         <li>Online payments go through Stripe: about 1.5% + 20p on standard UK cards, more on premium and overseas cards. Card details go straight to Stripe; in2min2 never sees them.</li>
@@ -64,7 +64,7 @@ export default function Fees() {
           <strong>Festive launch: free until 31 January 2027.</strong> Every event page made until then is free, with every switch. It stays online
           until 90 days after the event; after that you can keep it longer at the normal price.
         </li>
-        <li><strong>LAUNCH50:</strong> the first 50 families get a free Keepsake (12 months). One per account; not for public events. Type the code when you publish.</li>
+        <li><strong>LAUNCH50 (code opens soon):</strong> the first 50 families get a free Keepsake (12 months). One per account; not for public events. Type the code when you publish.</li>
         <li>
           <strong>Organisers:</strong> no in2min2 fee on your first event&apos;s online sales, if you sign up by 31 March 2027. Stripe&apos;s card cost
           (about 1.5% + 20p) still applies.

@@ -33,7 +33,7 @@ export function HeroDevices({ shows, now }: { shows: HeroShow[]; now: number }) 
           <div className="s-tabscreen">
             {shows.map((s, i) => <div key={s.key} className="s-slide" data-pos={pos(i)}><Dashboard d={s.dash} days={s.card.date ? daysUntil(s.card.date, s.card.timezone, now) : null} /></div>)}
           </div>
-          <PhoneChrome tablet dark time="9:41" day="Fri 27 Nov" battery={100} />
+          <PhoneChrome tablet dark time="9:41" battery={100} />
         </div>
         <div className="s-phone s-herophone">
           <div className="s-phonescreen s-phonefit">

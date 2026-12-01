@@ -96,7 +96,7 @@ export function PublishPanel() {
 
       <Section icon="tag" title="Price">
         {community ? (
-          <p className="b2-small">Free to set up. 4% + 30p on each online order; nothing on cash or free events. Online sales open in February.</p>
+          <p className="b2-small">Free to set up. Online ticket sales are coming soon (February 2027); then 4% + 30p on each online order, and nothing on cash or free events.</p>
         ) : (
           <>
             <p className="b2-h3">{formatPence(0)} to publish</p>
@@ -105,7 +105,7 @@ export function PublishPanel() {
               : p.key === "memorial" ? "Memorial pages are always free: online until 90 days after the day, for up to 300 people and 300 photos."
               : `Paying for a plan opens in February. Until then a published page is on the free plan: ${onlineWords(p)}, up to ${p.guestLimit ?? 100} people.`}</p>
             {!d.offerClaimed ? (
-              <Field label="Have a code?" hint="For example LAUNCH50: a free Keepsake (12 months) for the first 50 families. Checked when you publish.">
+              <Field label="Have a code?" hint="Coming soon: for example LAUNCH50, a free Keepsake (12 months) for the first 50 families. Checked when you publish.">
                 <input className="b2-input b2-input-sm" value={d.offerCode} maxLength={20} placeholder="LAUNCH50"
                   onChange={(e) => update((x) => ({ ...x, offerCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "") }))} />
               </Field>

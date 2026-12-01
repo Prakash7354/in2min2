@@ -17,7 +17,7 @@ export function TvCodeForm({ code = "", error }: { code?: string; error?: string
           <button type="submit" name="show" value="slideshow" className="min-w-56 rounded-2xl border-2 border-white/60 px-8 py-4 text-[clamp(20px,2.6vw,30px)] font-bold text-white">Slideshow</button>
         </div>
         <p className="m-0 text-[clamp(14px,1.6vw,20px)] text-[#9fb2d0]">The TV and the phones do not need the same wifi. Each one only needs internet.</p>
-        <p className="m-0 text-[clamp(14px,1.6vw,20px)] text-[#9fb2d0]">The code is five letters and numbers. It is on your invitation link: in2min2.com/e/<b>code</b></p>
+        <p className="m-0 text-[clamp(14px,1.6vw,20px)] text-[#9fb2d0]">The code is the last part of your invitation link. It is on your invitation link: in2min2.com/e/<b>code</b></p>
       </form>
     </main>
   );

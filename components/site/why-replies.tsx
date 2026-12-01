@@ -36,7 +36,7 @@ export function WhyRepliesSection({ show, now }: { show: HeroShow; now: number }
         </div>
         <div className="s-tablet s-whytablet" aria-hidden="true">
           <div className="s-tabscreen"><Dashboard d={show.dash} days={days} /></div>
-          <PhoneChrome tablet dark time="9:41" day="Fri 27 Nov" battery={100} />
+          <PhoneChrome tablet dark time="9:41" battery={100} />
         </div>
       </div>
     </section>
