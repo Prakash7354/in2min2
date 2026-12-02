@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { QrCode } from "@/components/qr-code";
+import { StepIcon } from "@/components/site/step-icon";
 import type { Block } from "@/lib/help";
 
 const MARK = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
@@ -24,7 +25,16 @@ export function HelpBody({ blocks }: { blocks: Block[] }) {
       {blocks.map((b, i) => {
         if ("p" in b) return <p key={i}><Inline text={b.p} /></p>;
         if ("h" in b) return <h2 key={i}><Inline text={b.h} /></h2>;
-        if ("steps" in b) return <ol key={i} className="s-hsteps">{b.steps.map((x, j) => <li key={j}><Inline text={x} /></li>)}</ol>;
+        if ("steps" in b) return (
+          <ol key={i} className="s-hsteps">
+            {b.steps.map((x, j) => (
+              <li key={j}>
+                {b.icons?.[j] && <span className="s-hstepicon"><StepIcon icon={b.icons[j]} /></span>}
+                <span><Inline text={x} /></span>
+              </li>
+            ))}
+          </ol>
+        );
         if ("list" in b) return <ul key={i} className="s-hlist">{b.list.map((x, j) => <li key={j}><Inline text={x} /></li>)}</ul>;
         if ("tip" in b) return <p key={i} className="s-hnote s-htip"><b>Tip</b><span><Inline text={b.tip} /></span></p>;
         if ("warn" in b) return <p key={i} className="s-hnote s-hwarn"><b>Please note</b><span><Inline text={b.warn} /></span></p>;

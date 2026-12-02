@@ -10,6 +10,7 @@
 // Inline marks in text: **bold** and [label](/path).
 
 import { FESTIVE_UNTIL, PLANS, formatPence, plan } from "@/lib/catalog";
+import type { StepIconKey } from "@/components/site/step-icon";
 
 export const HELP_UPDATED = "30 November 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
@@ -17,7 +18,7 @@ export const HELP_EMAIL = "hello@in2min2.com";
 export type Block =
   | { p: string }
   | { h: string }
-  | { steps: string[] }
+  | { steps: string[]; icons?: StepIconKey[] }
   | { list: string[] }
   | { tip: string }
   | { warn: string }
@@ -594,30 +595,32 @@ export const ARTICLES: Article[] = [
     related: ["add-to-home-screen", "phone-and-computer", "remove-the-app"],
   },
   {
-    slug: "add-to-home-screen", group: "app", title: "Add in2min2 to your home screen (iPhone, Android and computer)",
-    summary: "Two or three taps. Sign in first, then add it.",
+    slug: "add-to-home-screen", group: "app", title: "Install or add in2min2 to your phone",
+    summary: "No app store. Add it once and it opens from its own icon. Follow the numbers.",
     also: "install add to home screen icon shortcut iphone safari android chrome laptop dock",
     body: [
       { warn: "**Sign in first.** On an iPhone, the home-screen app starts with nothing saved in it, so you sign in again with the same email. An event you have not published yet stays in the browser where you made it. Publish it first, then add in2min2 to your home screen." },
       { h: "iPhone or iPad (Safari)" },
       { steps: [
         "Open in2min2.com/new in **Safari** and sign in.",
-        "Tap the **Share** button (a square with an arrow) at the bottom of the screen.",
+        "Tap the **Share** button at the bottom of the screen.",
         "Scroll down and tap **Add to Home Screen**.",
         "Tap **Add**. The in2min2 icon now sits with your other apps.",
-      ] },
+      ], icons: ["browser", "share", "download", "check"] },
       { h: "Android (Chrome)" },
       { steps: [
         "Open in2min2.com/new in **Chrome** and sign in.",
-        "In the builder, tap **You**, then **Add in2min2 to your home screen**, then **Install**. Or tap the **⋮** menu and choose **Install app** or **Add to Home screen**.",
-        "Tap **Install**. The in2min2 icon now sits with your other apps.",
-      ] },
+        "Tap the **⋮** menu at the top right.",
+        "Tap **Add to Home screen** or **Install app**.",
+        "Tap **Add** or **Install**. The in2min2 icon now sits with your other apps.",
+      ], icons: ["browser", "menu", "download", "check"] },
+      { tip: "Opened the link inside WhatsApp or Facebook? Those apps cannot add it to your home screen. Copy the link into Safari or Chrome first, then follow the steps above." },
       { h: "Computer (Chrome or Edge)" },
       { steps: [
         "Open in2min2.com/new and sign in.",
         "Click the small install icon at the right end of the address bar, or open **You** and tap **Add in2min2 to this computer**.",
         "It opens in its own window. On a Mac with Safari, choose **File**, then **Add to Dock**.",
-      ] },
+      ], icons: ["browser", "install", "check"] },
       { h: "The quick way: scan this" },
       { qr: "https://in2min2.com/new", caption: "Scan with your phone's camera to open in2min2. Sign in, then follow the steps above." },
       { h: "If you can't find the option" },

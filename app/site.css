@@ -585,8 +585,9 @@
 .s-hbody a { color: var(--s-teal-deep); font-weight: 700; text-underline-offset: 3px; }
 .s-hbody strong { color: var(--s-navy); }
 .s-hsteps { list-style: none; counter-reset: hs; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
-.s-hsteps li { counter-increment: hs; position: relative; padding: 14px 16px 14px 62px; border-radius: 18px; background: var(--s-card); box-shadow: var(--s-shadow); }
+.s-hsteps li { counter-increment: hs; position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 62px; border-radius: 18px; background: var(--s-card); box-shadow: var(--s-shadow); }
 .s-hsteps li::before { content: counter(hs); position: absolute; left: 14px; top: 12px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: var(--s-orange); color: var(--s-navy); font-weight: 800; }
+.s-hstepicon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: var(--s-mint); color: var(--s-teal-deep); }
 .s-hlist { margin: 14px 0 0; padding-left: 22px; display: grid; gap: 8px; }
 .s-hnote { display: grid; gap: 4px; margin: 18px 0 0; padding: 14px 16px; border-radius: 18px; }
 .s-hnote b { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
