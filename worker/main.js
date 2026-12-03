@@ -22,6 +22,7 @@
 //     your photos". NOTICE_EMAILS in wrangler.jsonc: "test" (the default) sends
 //     them to the owner only, "on" to the hosts, "off" sends nothing. Needs the
 //     secrets SUPABASE_SECRET_KEY and RESEND_API_KEY.
+//   - a short welcome email to each new account, within the hour (same NOTICE_EMAILS switch).
 //   - on Mondays, a short "all well" email, so the owner knows alerts work.
 //
 // Needs two Worker secrets, set by the owner in the dashboard:
@@ -32,7 +33,7 @@
 import { EmailMessage } from "cloudflare:email";
 import app from "../.open-next/worker.js";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../lib/supabase/config.ts";
-import { compose, dueNotices } from "./notices.js";
+import { compose, composeWelcome, dueNotices } from "./notices.js";
 import { tidy, tidyLine } from "./tidy.js";
 
 export { BucketCachePurge, DOQueueHandler, DOShardedTagCache } from "../.open-next/worker.js";
@@ -107,6 +108,12 @@ async function hourly(env, at) {
     else { state.noticeDay = day; state.lastNotices = { at: at.toISOString(), mode: r.mode, sent: r.sent }; }
   }
 
+  // 2d. Welcome email to anyone new, every hour (so it arrives soon after signing in).
+  {
+    const r = await sendWelcomes(env, at, state).catch((e) => ({ failed: `Welcome emails FAILED: ${e?.message ?? e}` }));
+    if (r.failed && state.welcomeAlertDay !== day) { lines.push(r.failed); state.welcomeAlertDay = day; }
+  }
+
   // 3. Errors noted since the last run.
   const errors = await listErrors(env);
   if (errors.length) {
@@ -142,7 +149,7 @@ async function hourly(env, at) {
       : lines.some((l) => l.includes("answering again")) ? "in2min2: database answering again"
       : enquiryCount ? `in2min2: ${enquiryCount} new enquir${enquiryCount === 1 ? "y" : "ies"}`
       : tidyNote ? "in2min2: photo clean-up"
-      : lines.some((l) => l.startsWith("Host emails")) ? "in2min2: host emails problem"
+      : lines.some((l) => l.startsWith("Host emails") || l.startsWith("Welcome emails")) ? "in2min2: emails problem"
       : weekly ? "in2min2: weekly check" : "in2min2: backup problem";
     const sent = await email(env, subject, `${lines.join("\n\n")}\n\nSent by the in2min2 Worker's hourly check. Give this email to Claude Code if anything needs fixing.\n`);
     state.lastEmail = { at: at.toISOString(), subject, sent: sent === true, ...(sent === true ? {} : { why: sent || "not set up" }) };
@@ -259,6 +266,42 @@ async function sendNotices(env, at, state) {
     });
   }
   return { mode, sent };
+}
+
+// A welcome to each account made in the last 3 days that hasn't had one. "Had one" is
+// kept on the account itself (user_metadata.welcomed_at), so no table is needed. Uses
+// NOTICE_EMAILS like the host emails: "test" sends to the owner only, once per account.
+async function sendWelcomes(env, at, state) {
+  const mode = env.NOTICE_EMAILS === "on" ? "on" : env.NOTICE_EMAILS === "off" ? "off" : "test";
+  const key = env.SUPABASE_SECRET_KEY;
+  if (mode === "off" || !key || !env.RESEND_API_KEY || (mode === "test" && !env.ALERT_EMAIL)) return {};
+  const headers = { apikey: key, "content-type": "application/json", ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}) };
+  const since = at.getTime() - 3 * 86_400_000;
+  const fresh = [];
+  for (let page = 1; page <= 5; page++) {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/admin/users?page=${page}&per_page=1000`, { headers });
+    if (!r.ok) return { failed: `Welcome emails FAILED: the accounts list said ${r.status}.` };
+    const users = (await r.json().catch(() => ({}))).users ?? [];
+    for (const u of users) if (u.email && Date.parse(u.created_at) >= since && !u.user_metadata?.welcomed_at) fresh.push(u);
+    if (users.length < 1000) break;
+  }
+  state.welcomeTest ??= {};
+  const m = composeWelcome();
+  for (const u of fresh.slice(0, 20)) {
+    if (mode === "test") {
+      if (state.welcomeTest[u.id]) continue;
+      const res = await resend(env, env.ALERT_EMAIL, `[TEST: would go to ${u.email}] ${m.subject}`, m.text);
+      if (res !== true) return { failed: `Welcome emails FAILED: Resend said ${res}` };
+      state.welcomeTest[u.id] = at.toISOString().slice(0, 10);
+      continue;
+    }
+    const res = await resend(env, u.email, m.subject, m.text);
+    if (res !== true) return { failed: `Welcome emails FAILED: Resend said ${res}` };
+    await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${u.id}`, {
+      method: "PUT", headers, body: JSON.stringify({ user_metadata: { ...(u.user_metadata ?? {}), welcomed_at: at.toISOString() } }),
+    });
+  }
+  return {};
 }
 
 async function listErrors(env) {

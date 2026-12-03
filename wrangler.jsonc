@@ -71,9 +71,9 @@
 		// Photo clean-up (worker/tidy.js): "dry" counts and emails, deletes nothing;
 		// "orphans" deletes files of deleted events; "all" also files 30 days past closing.
 		"TIDY_PHOTOS": "dry",
-		// Emails to hosts (worker/notices.js): "test" sends them to the owner only,
+		// Emails to hosts (worker/notices.js; switched on 3 Dec 2026): "test" sends them to the owner only,
 		// "on" sends to the hosts, "off" sends nothing.
-		"NOTICE_EMAILS": "test"
+		"NOTICE_EMAILS": "on"
 	},
 	"observability": {
 		"enabled": true

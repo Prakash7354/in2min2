@@ -87,3 +87,31 @@ ${SIGN_OFF}
 `,
   };
 }
+
+// The welcome email: sent within the hour after someone first signs in.
+// Only what is built; the steps are the ones on the home screen.
+export function composeWelcome() {
+  return {
+    subject: "Welcome to in2min2",
+    text: `Hello,
+
+Welcome to in2min2. You can make an invitation page in about two minutes, on your phone.
+
+How it works:
+1. Open ${SITE}/new and tap what you are celebrating.
+2. Answer a few quick questions. The AI can write the words for you.
+3. Tap Publish, then share one link on WhatsApp or as a QR code.
+
+Guests reply with a tap, and add their photos with no app. Your replies and photos come back to you in one place.
+
+Good to know:
+- Free to start. You can change your page whenever you like.
+- Your page stays online for a set time. We email you the date when it goes live, and again before it ends.
+- Stuck? Our help pages answer most questions: ${SITE}/help
+
+If you have a question, just reply to this email. We read every one.
+
+${SIGN_OFF.replace("You are getting this because you made a page on in2min2. If you reply, we read it.", "You are getting this once, because you signed in to in2min2.")}
+`,
+  };
+}
