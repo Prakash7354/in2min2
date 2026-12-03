@@ -17,6 +17,11 @@
 //   - tidies the guests' photo bucket (worker/tidy.js): files of deleted events
 //     and of events 30 days past closing. Practice run (counts only) until
 //     TIDY_PHOTOS in wrangler.jsonc says otherwise.
+//   - emails hosts about their page (worker/notices.js): "your page is live,
+//     online until [date]" and, a little before the end, "ends on [date]; save
+//     your photos". NOTICE_EMAILS in wrangler.jsonc: "test" (the default) sends
+//     them to the owner only, "on" to the hosts, "off" sends nothing. Needs the
+//     secrets SUPABASE_SECRET_KEY and RESEND_API_KEY.
 //   - on Mondays, a short "all well" email, so the owner knows alerts work.
 //
 // Needs two Worker secrets, set by the owner in the dashboard:
@@ -27,6 +32,7 @@
 import { EmailMessage } from "cloudflare:email";
 import app from "../.open-next/worker.js";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../lib/supabase/config.ts";
+import { compose, dueNotices } from "./notices.js";
 import { tidy, tidyLine } from "./tidy.js";
 
 export { BucketCachePurge, DOQueueHandler, DOShardedTagCache } from "../.open-next/worker.js";
@@ -94,6 +100,13 @@ async function hourly(env, at) {
     }
   }
 
+  // 2c. Emails to hosts, once a day in the morning (UTC). Failures are emailed once a day.
+  if (at.getUTCHours() >= 8 && state.noticeDay !== day) {
+    const r = await sendNotices(env, at, state).catch((e) => ({ failed: `Host emails FAILED: ${e?.message ?? e}` }));
+    if (r.failed) { if (state.noticeAlertDay !== day) { lines.push(r.failed); state.noticeAlertDay = day; } }
+    else { state.noticeDay = day; state.lastNotices = { at: at.toISOString(), mode: r.mode, sent: r.sent }; }
+  }
+
   // 3. Errors noted since the last run.
   const errors = await listErrors(env);
   if (errors.length) {
@@ -129,6 +142,7 @@ async function hourly(env, at) {
       : lines.some((l) => l.includes("answering again")) ? "in2min2: database answering again"
       : enquiryCount ? `in2min2: ${enquiryCount} new enquir${enquiryCount === 1 ? "y" : "ies"}`
       : tidyNote ? "in2min2: photo clean-up"
+      : lines.some((l) => l.startsWith("Host emails")) ? "in2min2: host emails problem"
       : weekly ? "in2min2: weekly check" : "in2min2: backup problem";
     const sent = await email(env, subject, `${lines.join("\n\n")}\n\nSent by the in2min2 Worker's hourly check. Give this email to Claude Code if anything needs fixing.\n`);
     state.lastEmail = { at: at.toISOString(), subject, sent: sent === true, ...(sent === true ? {} : { why: sent || "not set up" }) };
@@ -198,6 +212,53 @@ async function tidyPhotos(env, at) {
   const mode = env.TIDY_PHOTOS === "all" ? "all" : env.TIDY_PHOTOS === "orphans" ? "orphans" : "dry";
   const result = await tidy(env.PHOTOS, events, at.getTime(), mode);
   return { line: tidyLine(result), summary: { mode, orphans: result.orphans, expired: result.expired } };
+}
+
+// Resend, from hello@in2min2.com. Replies go to the same address (the owner's inbox).
+async function resend(env, to, subject, text) {
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({ from: "in2min2 <hello@in2min2.com>", to: [to], reply_to: "hello@in2min2.com", subject, text }),
+  }).catch(() => null);
+  if (r?.ok) return true;
+  return r ? `${r.status} ${(await r.text()).slice(0, 160)}` : "no answer from Resend";
+}
+
+// Which hosts are due an email (worker/notices.js), and sending it.
+async function sendNotices(env, at, state) {
+  const mode = env.NOTICE_EMAILS === "on" ? "on" : env.NOTICE_EMAILS === "off" ? "off" : "test";
+  if (mode === "off") return { mode, sent: 0 };
+  const key = env.SUPABASE_SECRET_KEY;
+  if (!key || !env.RESEND_API_KEY) return { failed: "Host emails skipped: the Worker secret SUPABASE_SECRET_KEY or RESEND_API_KEY isn't set. FAILED" };
+  if (mode === "test" && !env.ALERT_EMAIL) return { failed: "Host emails (test) skipped: ALERT_EMAIL isn't set. FAILED" };
+  const headers = { apikey: key, "content-type": "application/json", ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}) };
+  const cols = "id,owner_id,title,short_code,timezone,published_at,hosting_until,closed_at,status,is_demo,keep_for_next_year,live_email_at,end_email_at";
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/events?select=${cols}&status=eq.published&is_demo=eq.false&closed_at=is.null&hosting_until=gt.${encodeURIComponent(at.toISOString())}&or=(live_email_at.is.null,end_email_at.is.null)&order=hosting_until&limit=200`, { headers });
+  if (!r.ok) return { failed: `Host emails FAILED: the database said ${r.status} when listing events.${r.status === 400 ? " Has supabase/migrations/0021_host_notices.sql been run?" : ""}` };
+  const due = dueNotices(await r.json(), at.getTime()).slice(0, 30);   // a day's cap, well inside Resend's free limit
+  state.noticeTest ??= {};
+  let sent = 0;
+  for (const { event: e, kind } of due) {
+    const tag = `${e.id}:${kind}`;
+    if (mode === "test" && state.noticeTest[tag]) continue;
+    const u = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${e.owner_id}`, { headers });
+    const to = u.ok ? (await u.json().catch(() => ({}))).email : null;
+    if (!to) { console.log("host email: no address for", e.id); continue; }
+    const m = compose(kind, e, at.getTime());
+    const res = mode === "on"
+      ? await resend(env, to, m.subject, m.text)
+      : await resend(env, env.ALERT_EMAIL, `[TEST: would go to ${to}] ${m.subject}`, m.text);
+    if (res !== true) return { failed: `Host emails FAILED after ${sent} sent: Resend said ${res}` };
+    sent++;
+    if (mode === "test") { state.noticeTest[tag] = at.toISOString().slice(0, 10); continue; }
+    // Recorded only once the email has gone, so a failure is tried again tomorrow.
+    await fetch(`${SUPABASE_URL}/rest/v1/events?id=eq.${e.id}`, {
+      method: "PATCH", headers: { ...headers, prefer: "return=minimal" },
+      body: JSON.stringify(kind === "live" ? { live_email_at: at.toISOString() } : { end_email_at: at.toISOString() }),
+    });
+  }
+  return { mode, sent };
 }
 
 async function listErrors(env) {

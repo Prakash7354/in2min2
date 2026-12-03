@@ -86,6 +86,8 @@ ok("event_settings returns theme_config + feature_flags", st.s.theme_config.temp
 await expectError("host cannot set plan (paid) on insert", `insert into events (event_type, slug, title, starts_at, plan) values ('party','free-upgrade','x', now(), 'keepsake')`, /permission denied/);
 await expectError("host cannot update plan", `update events set plan = 'keepsake' where id = '${ev.id}'`, /permission denied/);
 await expectError("host cannot set custom_domain", `update events set custom_domain = 'meenu.com' where id = '${ev.id}'`, /permission denied/);
+await expectError("host cannot write live_email_at (only the server records emails sent)", `update events set live_email_at = now() where id = '${ev.id}'`, /permission denied/);
+await expectError("host cannot write end_email_at", `update events set end_email_at = now() where id = '${ev.id}'`, /permission denied/);
 await expectError("headline over 45 chars rejected", `update events set card_headline = repeat('x', 46) where id = '${ev.id}'`, /check constraint/);
 await expectError("bad slug rejected", `insert into events (event_type, slug, title, starts_at) values ('party','Bad Slug!','x', now())`, /check constraint/);
 await expectError("duplicate type+slug rejected", `insert into events (event_type, slug, title, starts_at) values ('wedding','meenu-jose','x', now())`, /unique|duplicate/);

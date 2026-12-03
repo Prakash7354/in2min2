@@ -78,7 +78,7 @@ export default function Terms() {
         <li>use only the companies listed in our <Link href="/privacy#helpers">privacy notice</Link>, and tell you before adding a new one, so you can object;</li>
         <li>help you answer guests who ask to see, correct or delete their details;</li>
         <li>tell you without delay if something goes wrong that affects your guests&apos; details;</li>
-        <li>delete them 30 days after your page closes, or straight away when you press &ldquo;Delete everything&rdquo;, and let you download what you need first;</li>
+        <li>delete them 30 days after your page closes, or promptly when you delete the event, and let you save what you need first (we email you when your page goes live and again before it ends);</li>
         <li>give you the information you need to show you&apos;ve looked after your guests&apos; details properly.</li>
       </ul>
       <h3>You will</h3>
