@@ -26,7 +26,7 @@ export function SidePreview() {
       <div className="b2-sidephone">
         <EventView data={toViewData(d)} view={view} now={now} />
       </div>
-      <button type="button" className="b2-btn b2-quiet" onClick={() => open("preview")}>
+      <button type="button" className="b2-chip b2-chip-sm" onClick={() => open("preview")}>
         <Icon name="eye" className="" />On the day and after
       </button>
     </aside>

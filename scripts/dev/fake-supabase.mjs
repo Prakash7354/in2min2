@@ -202,7 +202,13 @@ http.createServer((req, res) => {
     if (u.pathname === "/rest/v1/events" && req.method === "PATCH") {
       const e = mine.find((x) => x.id === eq("id"));
       if (e && "closed_at" in args) e.closed_at = args.closed_at;   // closing the page early (0015)
+      if (e && args.status) e.status = args.status;                 // cancelling (Your events)
       return send(one ? (e ?? { id: eq("id") }) : e ? [e] : [], 200);
+    }
+    if (u.pathname === "/rest/v1/events" && req.method === "DELETE") {
+      const i = mine.findIndex((x) => x.id === eq("id") && x.owner_id === HOST);
+      const gone = i >= 0 ? mine.splice(i, 1) : [];
+      return send(gone.map((x) => ({ id: x.id })), 200);
     }
     if (u.pathname.startsWith("/rest/v1/") && ["POST", "PATCH", "DELETE"].includes(req.method) && u.pathname !== "/rest/v1/guest_crm") {
       res.statusCode = req.method === "POST" ? 201 : 204; res.end(); return;

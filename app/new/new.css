@@ -825,6 +825,11 @@ a.b2-row { color: var(--b2-text); }
   font: inherit; font-weight: 700; font-size: 15px; text-align: left; cursor: pointer; box-shadow: var(--b2-edge);
 }
 .b2-cardpick-view { display: block; border-radius: 14px; overflow: hidden; pointer-events: none; }
+.b2-cardpick-label { display: flex; align-items: center; gap: 6px; }
+.b2-crown { display: inline-flex; color: #d9a53a; }
+.b2-crown svg { width: 15px; height: 15px; }
+.b2-cardpick[data-locked] { opacity: 0.6; }
+.b2-cardpick[data-locked] .b2-cardpick-view { filter: saturate(0.5); }
 .b2-fontpick { padding: 14px; }
 .b2-fontpick span:first-child { font-size: 24px; line-height: 1.15; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .b2-previewframe { border-radius: 22px; overflow: hidden; box-shadow: var(--b2-shadow); }
@@ -1039,6 +1044,15 @@ a.b2-row { color: var(--b2-text); }
 .b2-eventtag[data-tone="draft"] { background: color-mix(in srgb, var(--b2-accent) 30%, transparent); }
 .b2-eventtag[data-tone="local"] { background: color-mix(in srgb, var(--b2-info) 26%, transparent); }
 .b2-eventtag[data-tone="open"] { background: var(--b2-accent); color: var(--b2-on-accent); }
+.b2-eventitem { display: grid; gap: 8px; }
+.b2-eventacts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 4px; }
+.b2-eventask { display: grid; gap: 8px; }
+.b2-eventask .b2-eventacts { padding: 0; }
+.b2-eventsure { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.b2-eventsure input { width: 20px; height: 20px; accent-color: #d6405a; flex: none; }
+.b2-chip-danger { background: color-mix(in srgb, #d6405a 14%, var(--b2-s2)); box-shadow: inset 0 0 0 1.75px color-mix(in srgb, #d6405a 55%, transparent); }
+.b2-chip-danger-solid { background: #d6405a; color: #fff; box-shadow: none; }
+.b2-chip-danger-solid[disabled] { opacity: 0.4; }
 
 /* Laptops and big screens (19 Nov 2026): the builder on the left, the live
    preview on the right; the bottom bar lines up with the builder's column. */
@@ -1063,7 +1077,7 @@ a.b2-row { color: var(--b2-text); }
     box-shadow: 0 0 0 10px var(--b2-s2), 0 0 0 11px var(--b2-s3), var(--b2-shadow);
     margin: 11px; scrollbar-width: thin;
   }
-  .b2-side .b2-btn { justify-self: center; }
+  .b2-side .b2-btn, .b2-side > .b2-chip { justify-self: center; }
 }
 @media (min-width: 1100px) {
   /* The live preview is beside it, so Home's card doesn't show the invitation twice. */

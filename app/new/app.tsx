@@ -15,7 +15,7 @@ import { COPY_KEYS, type Adjustment, type CopyKey } from "@/lib/ai/copy";
 import { eventType } from "@/lib/catalog";
 import { applyType, clearDraft, fingerprint, loadDraft, markBoxes, missingForPublish, newDraft, saveDraft, unpublishedChanges, type Draft } from "@/lib/draft";
 import { saveMedia } from "@/lib/media-upload";
-import { listMyEvents, loadEvent, readShelf, shelfKey, shelve, takeFromShelf, worthKeeping, type MyEvent, type Shelved } from "@/lib/my-events";
+import { cancelEventRow, deleteEventRow, listMyEvents, loadEvent, readShelf, shelfKey, shelve, takeFromShelf, worthKeeping, type MyEvent, type Shelved } from "@/lib/my-events";
 import { publishDraft } from "@/lib/publish";
 import { isStandalone } from "@/lib/pwa";
 import { supabase } from "@/lib/supabase/client";
@@ -28,6 +28,7 @@ import { Home } from "./home";
 import { suggestedSlug, suggestedWords, titleFor } from "./kinds";
 import { useNav, type Nav, type Screen } from "./nav";
 import { PanelView } from "./panels";
+import { previewAt } from "./panels/preview";
 import { QuickScreen, quickSteps } from "./quick";
 import { Sheets } from "./sheets";
 import { SidePreview } from "./side";
@@ -342,8 +343,11 @@ export default function Builder2() {
     return true;
   }, [say]);
 
-  const openEvent = useCallback(async (key: string, fromAccount: boolean) => {
-    if (shelfKey(latest.current) === key) { await back(); return; }
+  const openEvent = useCallback(async (key: string, fromAccount: boolean, to?: "after") => {
+    if (shelfKey(latest.current) === key) {
+      if (to) { previewAt("after"); go({ sheet: null, panel: "preview" }); } else await back();
+      return;
+    }
     // A copy on this phone with changes not yet live wins over the account's.
     let next = readShelf().find((x) => x.key === key)?.draft ?? null;
     if (!next && fromAccount) {
@@ -358,7 +362,38 @@ export default function Builder2() {
     setShelf(readShelf());
     show(next);
     say(next.eventId && unpublishedChanges(next) ? `Opened “${next.title}”, with your changes that aren't live yet.` : `Opened “${next.title || "your event"}”.`);
-  }, [back, keepCurrent, say, show]);
+    if (to) { previewAt("after"); window.setTimeout(() => go({ panel: "preview" }), 0); }
+  }, [back, go, keepCurrent, say, show]);
+
+  // Leaves the screen if the event removed is the one open now; keeps the events list open.
+  const dropOpen = useCallback((key: string) => {
+    takeFromShelf(key);
+    setShelf(readShelf());
+    if (shelfKey(latest.current) === key) {
+      clearDraft();
+      show(newDraft());
+      replace({ sheet: "events" });
+    }
+  }, [show, replace]);
+
+  const cancelEvent = useCallback(async (key: string) => {
+    const r = await cancelEventRow(supabase(), key);
+    if (!r.ok) { say(`It couldn't be cancelled. ${r.message}`); return false; }
+    say("Cancelled. Guests who open the link will see the page has closed.");
+    await refreshMine();
+    return true;
+  }, [say, refreshMine]);
+
+  const deleteEvent = useCallback(async (key: string, fromAccount: boolean) => {
+    if (fromAccount) {
+      const r = await deleteEventRow(supabase(), key);
+      if (!r.ok) { say(`It couldn't be deleted. ${r.message}`); return false; }
+    }
+    dropOpen(key);
+    say("Deleted.");
+    await refreshMine();
+    return true;
+  }, [say, dropOpen, refreshMine]);
 
   const startAgain = useCallback(() => {
     if (!keepCurrent()) return;
@@ -371,9 +406,9 @@ export default function Builder2() {
   const ctx = useMemo<B2>(() => ({
     d: draft, update, now, saved, session, say, nav, go, back, open, openSheet, askSignIn,
     ai, writeAll, writeOne, pub, publish, replies, photos, startAgain,
-    mine: { ...mine, shelf, opening, refresh: refreshMine }, openEvent, flagMissing, goToMissing,
+    mine: { ...mine, shelf, opening, refresh: refreshMine }, openEvent, cancelEvent, deleteEvent, flagMissing, goToMissing,
   }), [draft, update, now, saved, session, say, nav, go, back, open, openSheet, askSignIn, ai, writeAll, writeOne, pub, publish, replies, photos, startAgain,
-    mine, shelf, opening, refreshMine, openEvent, flagMissing, goToMissing]);
+    mine, shelf, opening, refreshMine, openEvent, cancelEvent, deleteEvent, flagMissing, goToMissing]);
 
   return (
     <B2Context.Provider value={ctx}>

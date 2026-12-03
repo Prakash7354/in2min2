@@ -42,7 +42,9 @@ export type B2 = {
   // Your events: the account's (null until signed in and loaded), the ones
   // kept only on this phone, which one is opening, and opening one.
   mine: { list: MyEvent[] | null; error: string | null; shelf: Shelved[]; opening: string | null; refresh: () => Promise<void> };
-  openEvent: (key: string, fromAccount: boolean) => Promise<void>;
+  openEvent: (key: string, fromAccount: boolean, to?: "after") => Promise<void>;
+  cancelEvent: (key: string) => Promise<boolean>;
+  deleteEvent: (key: string, fromAccount: boolean) => Promise<boolean>;
   // After the host tries to publish with something missing, each empty box
   // that's needed glows red (owner, 20 Nov 2026). `goToMissing` turns that on
   // and opens where the first missing thing is.

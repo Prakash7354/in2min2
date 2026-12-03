@@ -5,6 +5,7 @@
 // only on this phone. Tapping one opens it; the one open now is kept safe.
 // Opened from Home ("Your events"), the You sheet, and the welcome screens.
 
+import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { eventType } from "@/lib/catalog";
 import { formatDate, formatTime } from "@/lib/event-view";
@@ -21,7 +22,10 @@ const todayIso = () => {
 type Item = {
   key: string; fromAccount: boolean; title: string; type: string | null; date: string; time: string;
   colour: string | null; cover: string | null; tag: string; tone: "live" | "draft" | "past" | "local"; owner: boolean;
+  phase: "live" | "off" | "past" | "cancelled" | "local"; guests: number;
 };
+
+const peopleWords = (n: number) => (n === 1 ? "1 person said yes" : `${n} people said yes`);
 
 export function useEventItems(): { items: Item[]; current: string } {
   const { d, mine } = useB2();
@@ -31,17 +35,21 @@ export function useEventItems(): { items: Item[]; current: string } {
   const fromDraft = (x: Draft, key: string): Item => ({
     key, fromAccount: !!x.eventId, title: x.title || eventType(x.eventType)?.label || "Your event", type: x.eventType,
     date: x.date, time: x.startTime, colour: null, cover: x.cover && !x.cover.startsWith("data:") ? x.cover : null,
-    tag: x.eventId ? (unpublishedChanges(x) ? "Changes not live yet" : "Live") : "Only on this phone · not published",
+    tag: x.eventId ? (unpublishedChanges(x) ? "Live · changes not live yet" : "Live") : "Not live · only on this phone",
     tone: x.eventId ? (unpublishedChanges(x) ? "draft" : "live") : "local", owner: true,
+    phase: x.eventId ? "live" : "local", guests: 0,
   });
   const fromAccount = (e: MyEvent): Item => {
+    const phase: Item["phase"] = e.status === "cancelled" ? "cancelled" : e.status !== "published" ? "off" : e.date < today ? "past" : "live";
+    const tag = phase === "cancelled" ? "Cancelled" : phase === "off" ? "Not live" : phase === "past" ? `Past · ${peopleWords(e.yes)}` : "Live";
+    const tone: Item["tone"] = phase === "live" ? "live" : phase === "past" || phase === "cancelled" ? "past" : "draft";
     // The one open now shows as it is on screen; one kept on this phone, as kept.
     const local = e.id === d.eventId ? d : onPhone.get(e.id);
-    if (local) return { ...fromDraft(local, e.id), colour: e.colour, cover: e.cover, owner: e.owner };
+    const changed = !!local && phase === "live" && unpublishedChanges(local);
     return {
-      key: e.id, fromAccount: true, title: e.title, type: e.type, date: e.date, time: e.time, colour: e.colour, cover: e.cover, owner: e.owner,
-      tag: e.status === "cancelled" ? "Cancelled" : e.status !== "published" ? "Not published" : e.date < today ? "Past" : "Live",
-      tone: e.status === "published" ? (e.date < today ? "past" : "live") : "draft",
+      key: e.id, fromAccount: true, title: local?.title || e.title, type: local?.eventType ?? e.type, date: local?.date ?? e.date, time: local?.startTime ?? e.time,
+      colour: e.colour, cover: local?.cover && !local.cover.startsWith("data:") ? local.cover : e.cover, owner: e.owner,
+      tag: changed ? "Live · changes not live yet" : tag, tone: changed ? "draft" : tone, phase, guests: e.yes,
     };
   };
   const items: Item[] = [
@@ -57,6 +65,16 @@ export function EventsBody() {
   const b = useB2();
   const { items, current } = useEventItems();
   const signedIn = !!b.session;
+  const [ask, setAsk] = useState<{ key: string; kind: "cancel" | "delete" } | null>(null);
+  const [sure, setSure] = useState(false);
+  const [working, setWorking] = useState(false);
+  const close = () => { setAsk(null); setSure(false); };
+  const run = async (it: Item) => {
+    setWorking(true);
+    const ok = ask?.kind === "cancel" ? await b.cancelEvent(it.key) : await b.deleteEvent(it.key, it.fromAccount);
+    setWorking(false);
+    if (ok) close();
+  };
   return (
     <div style={{ display: "grid", gap: 10 }}>
       {!signedIn && (
@@ -78,7 +96,7 @@ export function EventsBody() {
             const open = it.key === current;
             const busy = b.mine.opening === it.key;
             return (
-              <li key={it.key}>
+              <li key={it.key} className="b2-eventitem">
                 <button type="button" className="b2-row b2-eventrow" data-open={open ? "" : undefined} data-tone={it.tone}
                   disabled={!!b.mine.opening} onClick={() => void b.openEvent(it.key, it.fromAccount)}>
                   <span className="b2-eventpic" style={{ background: it.colour ?? (art ? `linear-gradient(135deg, ${art.from}, ${art.to})` : "var(--b2-s3)") }} aria-hidden="true">
@@ -98,6 +116,60 @@ export function EventsBody() {
                   </span>
                   {!open && <Icon name="next" className="size-5" />}
                 </button>
+                {ask?.key !== it.key && (
+                  <div className="b2-eventacts">
+                    {(it.phase === "live" || it.phase === "off" || it.phase === "local") && (
+                      <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" disabled={!!b.mine.opening} onClick={() => void b.openEvent(it.key, it.fromAccount)}>
+                        <Icon name="pen" className="" />Edit &amp; publish
+                      </button>
+                    )}
+                    {it.phase === "past" && (
+                      <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" disabled={!!b.mine.opening} onClick={() => void b.openEvent(it.key, it.fromAccount, "after")}>
+                        <Icon name="eye" className="" />After the day
+                      </button>
+                    )}
+                    {it.phase === "live" && it.fromAccount && it.owner && (
+                      <button type="button" className="b2-chip b2-chip-sm" onClick={() => { setAsk({ key: it.key, kind: "cancel" }); setSure(false); }}>
+                        <Icon name="close" className="" />Cancel event
+                      </button>
+                    )}
+                    {(it.owner || !it.fromAccount) && (
+                      <button type="button" className="b2-chip b2-chip-sm b2-chip-danger" onClick={() => { setAsk({ key: it.key, kind: "delete" }); setSure(false); }}>
+                        <Icon name="trash" className="" />Delete
+                      </button>
+                    )}
+                  </div>
+                )}
+                {ask?.key === it.key && (
+                  <div className="b2-note b2-eventask" data-tone="warn" role="alertdialog" aria-label={ask.kind === "cancel" ? "Cancel this event?" : "Delete this event?"}>
+                    {ask.kind === "cancel" ? (
+                      <>
+                        <strong>Cancel “{it.title}”?</strong>
+                        <span>Guests who open the link will see that the page has closed. You keep the event and its replies here, marked Cancelled.</span>
+                      </>
+                    ) : (
+                      <>
+                        <strong>Delete “{it.title}” for good?</strong>
+                        <span>
+                          {it.fromAccount
+                            ? "This removes the page, the guest list, every reply and comment. Anyone with the link will find nothing. It can’t be undone. If the event is only off, choose Cancel event instead."
+                            : "This removes the copy kept on this phone. It can’t be undone."}
+                        </span>
+                        <label className="b2-eventsure">
+                          <input type="checkbox" checked={sure} onChange={(e) => setSure(e.target.checked)} />
+                          <span>I understand this can’t be undone.</span>
+                        </label>
+                      </>
+                    )}
+                    <span className="b2-eventacts">
+                      <button type="button" className="b2-chip b2-chip-sm" disabled={working} onClick={close}>Keep it</button>
+                      <button type="button" className={`b2-chip b2-chip-sm ${ask.kind === "delete" ? "b2-chip-danger-solid" : "b2-chip-strong"}`}
+                        disabled={working || (ask.kind === "delete" && !sure)} onClick={() => void run(it)}>
+                        {working ? "One moment…" : ask.kind === "cancel" ? "Yes, cancel it" : "Delete for good"}
+                      </button>
+                    </span>
+                  </div>
+                )}
               </li>
             );
           })}

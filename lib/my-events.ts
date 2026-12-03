@@ -32,6 +32,7 @@ export type MyEvent = {
   colour: string;        // the event's main colour, for its dot
   cover: string | null;  // its main photo
   owner: boolean;        // false: a co-host or helper
+  yes: number;           // people who said they're coming (party sizes added up)
   path: string;          // "/birthday/sitas-50th-birthday"
 };
 
@@ -41,15 +42,35 @@ export async function listMyEvents(sb: SupabaseClient, userId: string): Promise<
   const r = await sb.from("events").select(LIST).order("starts_at", { ascending: true }).limit(200);
   if (r.error) return { ok: false, message: `${r.error.code ?? ""} ${r.error.message}`.trim() };
   type Row = { id: string; owner_id: string; event_type: string; slug: string; title: string; starts_at: string; timezone: string; status: MyEvent["status"]; palette: string; primary_color: string; cover_image_key: string | null };
+  // Head count of "attending" replies per event. Hosts may read their own guest_crm rows (RLS).
+  const yes = new Map<string, number>();
+  const g = await sb.from("guest_crm").select("event_id, party_size").eq("rsvp_status", "attending").limit(5000);
+  if (!g.error) for (const x of g.data as { event_id: string; party_size: number }[]) yes.set(x.event_id, (yes.get(x.event_id) ?? 0) + (x.party_size || 1));
   const events = (r.data as Row[]).map((e) => {
     const at = utcToZoned(e.starts_at, e.timezone);
     return {
       id: e.id, type: e.event_type, title: e.title, date: at.date, time: at.time, status: e.status,
-      colour: paletteFor(e.palette, e.primary_color).main, cover: mediaUrl(e.cover_image_key), owner: e.owner_id === userId,
+      colour: paletteFor(e.palette, e.primary_color).main, cover: mediaUrl(e.cover_image_key), owner: e.owner_id === userId, yes: yes.get(e.id) ?? 0,
       path: `/${e.event_type}/${e.slug}`,
     };
   });
   return { ok: true, events };
+}
+
+// Cancel: the page stays (guests see it has closed) and the record is kept.
+export async function cancelEventRow(sb: SupabaseClient, id: string): Promise<{ ok: true } | { ok: false; message: string }> {
+  const r = await sb.from("events").update({ status: "cancelled" }).eq("id", id).select("id");
+  if (r.error) return { ok: false, message: `${r.error.code ?? ""} ${r.error.message}`.trim() };
+  return r.data?.length ? { ok: true } : { ok: false, message: "Only the person who made the event can cancel it." };
+}
+
+// Delete for good (owner only: Row Level Security). The guest list, replies,
+// comments and settings go with it (on delete cascade). Photo files in R2 are
+// not removed yet.
+export async function deleteEventRow(sb: SupabaseClient, id: string): Promise<{ ok: true } | { ok: false; message: string }> {
+  const r = await sb.from("events").delete().eq("id", id).select("id");
+  if (r.error) return { ok: false, message: `${r.error.code ?? ""} ${r.error.message}`.trim() };
+  return r.data?.length ? { ok: true } : { ok: false, message: "Only the person who made the event can delete it." };
 }
 
 // Coming up first (soonest at the top), then past ones (most recent first).
