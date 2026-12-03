@@ -70,7 +70,7 @@
 		"GEMINI_MODEL": "gemini-3.5-flash-lite",
 		// Photo clean-up (worker/tidy.js): "dry" counts and emails, deletes nothing;
 		// "orphans" deletes files of deleted events; "all" also files 30 days past closing.
-		"TIDY_PHOTOS": "dry",
+		"TIDY_PHOTOS": "orphans",
 		// Emails to hosts (worker/notices.js; switched on 3 Dec 2026): "test" sends them to the owner only,
 		// "on" sends to the hosts, "off" sends nothing.
 		"NOTICE_EMAILS": "on"
