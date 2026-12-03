@@ -326,6 +326,45 @@ function GoldenPoinsettia() {
   );
 }
 
+// Two Christmas scenes in opposite corners (the owner's choice of Recraft drafts, 3 Dec
+// 2026; scripts/art/christmas-scene-frames.mjs) with little lights twinkling in the pine.
+// Each light: across and down its picture, in per cent.
+const XMAS_LIGHTS: Record<"presentsTop" | "presentsBottom" | "candlesTop" | "candlesBottom", [number, number][]> = {
+  presentsTop: [[41,21],[7,86],[88,5],[6,50],[8,6],[65,5],[32,43],[14,27],[19,70],[28,6],[60,20],[47,8]],
+  presentsBottom: [[53,73],[91,6],[8,92],[93,47],[36,95],[67,95],[82,25],[65,49],[29,80],[52,88],[20,91],[78,39]],
+  candlesTop: [[65,16],[94,70],[5,3],[95,37],[95,3],[36,3],[76,49],[90,19],[75,3],[76,32],[94,54],[56,3],[22,10],[41,14],[86,42],[86,60]],
+  candlesBottom: [[84,83],[5,9],[27,76],[5,48],[26,36],[48,71],[68,92]],
+};
+
+function Lights({ at }: { at: keyof typeof XMAS_LIGHTS }) {
+  return (
+    <>
+      {XMAS_LIGHTS[at].map(([x, y], i) => (
+        <i key={i} className="ev-xmLight" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${((i * 0.73) % 3.4).toFixed(2)}s`, animationDuration: `${2.4 + (i % 4) * 0.5}s` }} />
+      ))}
+    </>
+  );
+}
+
+function PineAndPresents() {
+  return (
+    <>
+      <span className="ev-xm ev-xmLine" />
+      <span className="ev-xm ev-xmPresentsTop"><Lights at="presentsTop" /></span>
+      <span className="ev-xm ev-xmPresentsBottom"><Lights at="presentsBottom" /></span>
+    </>
+  );
+}
+
+function BaublesAndCandles() {
+  return (
+    <>
+      <span className="ev-xm ev-xmCandlesTop"><Lights at="candlesTop" /></span>
+      <span className="ev-xm ev-xmCandlesBottom"><Lights at="candlesBottom" /></span>
+    </>
+  );
+}
+
 function ArtDeco() {
   const rays = Array.from({ length: 9 }, (_, i) => {
     const a = (i * 90) / 8 * (Math.PI / 180);
@@ -1421,7 +1460,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   watercolour_frame: WatercolourFrame,
   golden_lotus: GoldenLotus,
   golden_poinsettia: GoldenPoinsettia,
-  golden_holly: GoldenPoinsettia,
+  christmas_presents: PineAndPresents,
+  christmas_candles: BaublesAndCandles,
   ornate: Ornate,
   art_deco: ArtDeco,
   royal: Royal,

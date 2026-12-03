@@ -122,22 +122,3 @@ await corners(1280 - H, { input: await resize(bauble, 66), left: 383, top: 286 }
 // the little gold holly scrolls half way down each side
 const mid = await piece(A, 0, 515, 140, 245);
 await save(W * 2, 245, [{ input: mid, left: 0, top: 0 }, { input: await sharp(mid).flop().png().toBuffer(), left: W * 2 - 140, top: 0 }], "gold-poinsettia-frame-middle.webp");
-
-// ── "Golden holly": the same art in green and gold. Only the reds change (the gold is more orange). ──
-function toEmerald(r, g, b) {
-  const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
-  if (!d || max !== r) return [r, g, b];
-  const hue = (60 * ((g - b) / d) + 360) % 360;
-  const w = (hue < 180 ? 1 - sm(13, 24, hue) : sm(320, 340, hue)) * sm(0.35, 0.55, d / max);
-  if (w <= 0) return [r, g, b];
-  const s = Math.min(1, (d / max) * 1.12), v = max * (1 - 0.3 * w);
-  const f = (n) => { const k = (n + 146 / 60) % 6; return v * (1 - s * clamp(Math.min(k, 4 - k))); };
-  const green = [f(5), f(3), f(1)];
-  return [r, g, b].map((x, i) => Math.round(x * (1 - w) + green[i] * w));
-}
-for (const n of ["frame-top", "frame-middle", "frame-bottom", "divider-flower", "divider-baubles"]) {
-  const { data, info } = await sharp(`${OUT}gold-poinsettia-${n}.webp`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let i = 0; i < data.length; i += 4) data.set(toEmerald(data[i], data[i + 1], data[i + 2]), i);
-  await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).webp({ quality: 88, alphaQuality: 95, effort: 6 }).toFile(`${OUT}gold-holly-${n}.webp`);
-  console.log(`gold-holly-${n}.webp`);
-}

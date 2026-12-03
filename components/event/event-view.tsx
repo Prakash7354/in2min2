@@ -124,7 +124,7 @@ function Headline({ d, as = "h2" }: { d: EventViewData; as?: "h1" | "h2" }) {
       )}
     </FitHeadline>
   );
-  if (d.border !== "golden_lotus" && d.border !== "golden_poinsettia" && d.border !== "golden_holly") return title;
+  if (!["golden_lotus", "golden_poinsettia", "christmas_presents", "christmas_candles"].includes(d.border)) return title;
   return <>{title}<span className="ev-glUnder" aria-hidden="true" /></>;
 }
 
