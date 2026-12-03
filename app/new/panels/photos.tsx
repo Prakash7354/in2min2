@@ -10,6 +10,7 @@ import { Icon } from "@/components/icons";
 import { SKIES, eventType, paletteFor, skyFor } from "@/lib/catalog";
 import { photoUrl, wallPath } from "@/lib/photos";
 import { copyLink, whatsappUrl } from "@/lib/share";
+import { makeZip, type ZipFile } from "@/lib/zip";
 import { SKY_SWATCH, asked, type HostPhoto, type Photographer, type PhotosState } from "../../builder/photos";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
@@ -109,6 +110,8 @@ export function PhotosPanel() {
       </button>
       <p className="b2-small" style={{ marginTop: -12 }}>They go straight on the wall as from “{ownName}”, and don’t use up any guest’s share.</p>
 
+      <SaveAll photos={shown} eventId={eventId} name={slug || "event"} say={b.say} />
+
       {askedRows.length > 0 && (
         <Section icon="shield" title="Asked to be removed" line="A guest asked for these to come down, so they're hidden.">
           {askedRows.map((p) => (
@@ -205,6 +208,56 @@ export function PhotosPanel() {
         </div>
       )}
     </PanelShell>
+  );
+}
+
+// "Save all photos": the ones on the wall, as zip files made in this browser
+// (the same 1600 px pictures guests see). Several files if there are many, so a
+// phone's memory isn't filled.
+const PART_BYTES = 60 * 1024 * 1024;
+function SaveAll({ photos, eventId, name, say }: { photos: HostPhoto[]; eventId: string; name: string; say: (m: string) => void }) {
+  const [at, setAt] = useState<{ done: number; total: number } | null>(null);
+  if (!photos.length) return null;
+  async function run() {
+    const list = [...photos].reverse();   // oldest first, so photo-001 is the first one added
+    setAt({ done: 0, total: list.length });
+    const parts: ZipFile[][] = [[]];
+    let bytes = 0, done = 0;
+    try {
+      for (const p of list) {
+        const r = await fetch(photoUrl(eventId, p.id, "p"));
+        if (!r.ok) continue;
+        const data = new Uint8Array(await r.arrayBuffer());
+        if (bytes + data.length > PART_BYTES && parts[parts.length - 1].length) { parts.push([]); bytes = 0; }
+        bytes += data.length;
+        const last = parts[parts.length - 1];
+        last.push({ name: `photo-${String(++done).padStart(3, "0")}${p.added_by ? ` ${p.added_by.replace(/[^\p{L}\p{N} ]/gu, "").trim()}` : ""}.jpg`, data });
+        setAt({ done, total: list.length });
+      }
+      if (!done) { say("Couldn't fetch the photos. Check your signal and try again."); return; }
+      for (let i = 0; i < parts.length; i++) {
+        const url = URL.createObjectURL(makeZip(parts[i]));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${name}-photos${parts.length > 1 ? `-${i + 1}-of-${parts.length}` : ""}.zip`;
+        document.body.appendChild(a); a.click(); a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+        if (i < parts.length - 1) await new Promise((r) => window.setTimeout(r, 600));
+      }
+      say(done === list.length ? `Saved ${done} photo${done === 1 ? "" : "s"}. Look in your Downloads.` : `Saved ${done} of ${list.length} photos; some couldn't be fetched.`);
+    } catch {
+      say("That didn't finish. Check your signal and try again.");
+    } finally {
+      setAt(null);
+    }
+  }
+  return (
+    <>
+      <button type="button" className="b2-btn b2-secondary b2-block" disabled={!!at} onClick={() => void run()}>
+        <Icon name="image" className="" />{at ? `Saving ${at.done} of ${at.total}…` : `Save all photos (${photos.length})`}
+      </button>
+      <p className="b2-small" style={{ marginTop: -12 }}>The photos on your wall, as a zip file. Keep them somewhere safe: they leave in2min2 30 days after your page closes.</p>
+    </>
   );
 }
 

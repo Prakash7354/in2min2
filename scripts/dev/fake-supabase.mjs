@@ -191,6 +191,12 @@ http.createServer((req, res) => {
     }
     if (u.pathname === "/rest/v1/event_people" && req.method === "GET") return send(minePeople[eq("event_id")] ?? []);
     if (u.pathname === "/rest/v1/sub_events" && req.method === "GET") return send(mineSubs[eq("event_id")] ?? []);
+    // The host's Photos panel: four photos on the wall (drawn by scripts/dev/photo-proxy.mjs).
+    if (u.pathname === "/rest/v1/event_photos" && req.method === "GET") {
+      return send(Array.from({ length: 4 }, (_, i) => ({ id: `a0000000-0000-4000-8000-${String(i).padStart(12, "0")}`, status: "shown", width: 800, height: 600,
+        added_by: ["Sita", "Hari", null, "Maya ✨"][i], removal_asked_at: null, removal_note: null, kept_at: null, reviewed_at: null, ready_at: new Date(Date.now() - i * 60000).toISOString(),
+        created_at: new Date(Date.now() - i * 60000).toISOString(), favourite: false, love_count: 0, photographer_id: null })));
+    }
     if (u.pathname === "/rest/v1/feature_toggles" && req.method === "GET") { const t = mineToggles[eq("event_id")] ?? { settings: {} }; return send(one ? t : [t]); }
 
     // Publishing (lib/publish.ts, lib/media-upload.ts): accept it and hand back a new event.
