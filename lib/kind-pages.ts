@@ -309,7 +309,7 @@ export const KIND_PAGES: KindPage[] = [
     kicker: "Christmas", h1: "Christmas party invitations",
     intro: "A family Christmas lunch, a party with friends or the office do: make a festive invitation with music, the plan and the menu, and send one link.",
     points: [
-      ["Festive looks", "Christmas greenery, falling snow and red and gold, with your own photo."],
+      ["Festive looks", "Pine, presents, baubles and twinkling lights, falling snow, and your own photo."],
       ["Christmas music", "Guests open the envelope and “We Wish You a Merry Christmas” plays."],
       ["The Christmas menu", "Roast turkey, pigs in blankets, Christmas pudding, mince pies: add dishes with a tap."],
       ["Secret Santa and games", "Add them to the plan with times, so everyone knows what’s happening."],
