@@ -84,6 +84,8 @@ Everything lands in `images/recraft-drafts/` as `<name>-<timestamp>-N.webp` plus
 
 **First finished piece:** "Golden lotus" border (draft A2, 3 Dec 2026). Art `public/art/frames/gold-lotus-frame-{top,bottom}.webp`, made by `scripts/art/gold-lotus-frame.mjs`; copy of the source in `images/borders/gold/gold-lotus-frame-a2.webp`. Season colour versions: not made yet.
 
+**Christmas (3 Dec 2026):** "Golden poinsettia" and "Golden holly" from drafts A and C (`images/recraft-drafts/festive/xmas-frame-*`, four drafts, 140 units), made by `scripts/art/gold-poinsettia-frame.mjs`. Pieces from one draft can be combined with another's, and a colour version can be made in code, both free.
+
 ## 6. Adding a finished piece to the app
 
 1. Process the chosen file (crop, remove background, export WebP/SVG) into `public/art/<category>/`.

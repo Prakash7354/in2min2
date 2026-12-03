@@ -51,6 +51,7 @@
 .ev-root[data-border="gold_flower_frame"] { --bt: 0.07; --bb: 0.14; --side: 6cqi; }
 .ev-root[data-border="watercolour_frame"] { --bt: 0.2; --bb: 0.18; --side: 9cqi; }
 .ev-root[data-border="golden_lotus"] { --bt: 0.23; --bb: 0.22; --side: 8cqi; }
+.ev-root:is([data-border="golden_poinsettia"], [data-border="golden_holly"]) { --bt: 0.2; --bb: 0.22; --side: 8cqi; }
 .ev-root[data-border="ornate"] { --bt: 0.08; --bb: 0.08; --side: 4cqi; }
 .ev-root[data-border="royal"] { --bt: 0.09; --bb: 0.09; --side: 5cqi; }
 .ev-root[data-border="khukuri"] { --bt: 0.07; --bb: 0.06; --side: 3cqi; }
@@ -2753,13 +2754,13 @@ button.ev-btn { cursor: pointer; }
   --slim-colour: var(--ev-accent);
 }
 .ev-root[data-border="watercolour_frame"] { --slim-colour: #C09A45; }
-.ev-root[data-border="golden_lotus"] { --slim-colour: #D9922F; }
+.ev-root:is([data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="golden_holly"]) { --slim-colour: #D9922F; }
 .ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"]) { --s1: var(--slim-hair); --s2: var(--slim-knot); --s3: var(--slim-dots); }
 .ev-root:is([data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"]) { --s1: var(--slim-twin); --s2: var(--slim-dots); --s3: var(--slim-knot); }
 .ev-root:is([data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"]) { --s1: var(--slim-beads); --s2: var(--slim-dots); --s3: var(--slim-knot); }
 .ev-root:is([data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"]) { --s1: var(--slim-beads); --s2: var(--slim-twin); --s3: var(--slim-hair); }
 .ev-root:is([data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); }
-.ev-root:is([data-border="golden_lotus"]) { --s1: var(--slim-twin); --s2: var(--slim-twin); --s3: var(--slim-twin); }
+.ev-root:is([data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="golden_holly"]) { --s1: var(--slim-twin); --s2: var(--slim-twin); --s3: var(--slim-twin); }
 /* sections: three in turn */
 .ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"]) .ev-section { position: relative; border-top-color: transparent; }
 .ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"]) .ev-section::before {
@@ -2772,10 +2773,10 @@ button.ev-btn { cursor: pointer; }
 /* the richer borders keep their own divider on every other section */
 .ev-root:is([data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"]) .ev-section:nth-of-type(even)::before { width: min(56%, 260px); height: 12px; background: var(--slim-colour); -webkit-mask: var(--s1) center / contain no-repeat; mask: var(--s1) center / contain no-repeat; }
 .ev-root:is([data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"]) .ev-section:nth-of-type(4n)::before { -webkit-mask: var(--s2) center / contain no-repeat; mask: var(--s2) center / contain no-repeat; }
-.ev-root:is([data-border="golden_lotus"]) .ev-section:nth-of-type(even)::before { width: min(56%, 260px); height: 12px; background: var(--slim-colour); -webkit-mask: var(--s1) center / contain no-repeat; mask: var(--s1) center / contain no-repeat; }
+.ev-root:is([data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="golden_holly"]) .ev-section:nth-of-type(even)::before { width: min(56%, 260px); height: 12px; background: var(--slim-colour); -webkit-mask: var(--s1) center / contain no-repeat; mask: var(--s1) center / contain no-repeat; }
 /* space fillers: before the footer, and on the card between the words and the date */
-.ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"], [data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"], [data-border="golden_lotus"]) .ev-footer { position: relative; border-top-color: transparent; }
-.ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"], [data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"], [data-border="golden_lotus"]) .ev-footer::before {
+.ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"], [data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"], [data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="golden_holly"]) .ev-footer { position: relative; border-top-color: transparent; }
+.ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"], [data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"], [data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="golden_holly"]) .ev-footer::before {
   content: ""; position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
   width: min(56%, 260px); height: 12px; background: var(--slim-colour);
   -webkit-mask: var(--s3) center / contain no-repeat; mask: var(--s3) center / contain no-repeat;
@@ -2784,3 +2785,42 @@ button.ev-btn { cursor: pointer; }
   content: ""; display: block; width: 9em; max-width: 100%; height: 0.6em; margin: 0 auto 0.8em; background: var(--slim-colour);
   -webkit-mask: var(--slim-knot) center / contain no-repeat; mask: var(--slim-knot) center / contain no-repeat;
 }
+
+/* Golden poinsettia (Christmas, owner, 3 Dec 2026): poinsettia corners with a gold bow
+   and a bauble, gold holly scrolls half way down a fine gold line (public/art/frames/gold-poinsettia-*.webp) */
+.ev-gp { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% auto; }
+.ev-gpTop, .ev-gpBottom { aspect-ratio: 832 / 400; }
+.ev-gpTop { top: 0; background-image: url(/art/frames/gold-poinsettia-frame-top.webp); }
+.ev-gpBottom { bottom: 0; background-image: url(/art/frames/gold-poinsettia-frame-bottom.webp); }
+.ev-gpMid { top: 50%; aspect-ratio: 832 / 245; transform: translateY(-50%); background-image: url(/art/frames/gold-poinsettia-frame-middle.webp); }
+.ev-gpRail {
+  top: 40cqi; bottom: 40cqi;
+  --g: linear-gradient(#DD9A45, #DD9A45);
+  background: var(--g) 7.7% 0 / 0.6cqi 100% no-repeat, var(--g) 92.3% 0 / 0.6cqi 100% no-repeat;
+}
+/* the side scrolls need height to sit clear of the corners */
+.ev-hero[data-photo="split"] .ev-gpMid { display: none; }
+/* its dividers: a slim double line, then the poinsettia or the hanging baubles on every other
+   section (the first stays slim, as it sits right under the frame) */
+.ev-root:is([data-border="golden_poinsettia"], [data-border="golden_holly"]) .ev-section { position: relative; border-top-color: transparent; }
+.ev-root:is([data-border="golden_poinsettia"], [data-border="golden_holly"]) .ev-section::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: min(56%, 260px); height: 12px; transform: translate(-50%, -50%);
+  background: var(--slim-colour); pointer-events: none;
+  -webkit-mask: var(--slim-twin) center / contain no-repeat; mask: var(--slim-twin) center / contain no-repeat;
+}
+.ev-root:is([data-border="golden_poinsettia"], [data-border="golden_holly"]) .ev-section:nth-of-type(even)::before {
+  width: min(78%, 330px); height: 64px; -webkit-mask: none; mask: none;
+  background: url(/art/frames/gold-poinsettia-divider-flower.webp) center / contain no-repeat;
+}
+.ev-root:is([data-border="golden_poinsettia"], [data-border="golden_holly"]) .ev-section:nth-of-type(4n)::before {
+  height: 38px; transform: translate(-50%, -4px);
+  background-image: url(/art/frames/gold-poinsettia-divider-baubles.webp);
+}
+.ev-root:is([data-border="golden_poinsettia"], [data-border="golden_holly"]) .ev-glUnder { height: 14cqi; max-height: 62px; background-image: url(/art/frames/gold-poinsettia-divider-flower.webp); }
+/* the same art in green and gold */
+.ev-root[data-border="golden_holly"] .ev-gpTop { background-image: url(/art/frames/gold-holly-frame-top.webp); }
+.ev-root[data-border="golden_holly"] .ev-gpBottom { background-image: url(/art/frames/gold-holly-frame-bottom.webp); }
+.ev-root[data-border="golden_holly"] .ev-gpMid { background-image: url(/art/frames/gold-holly-frame-middle.webp); }
+.ev-root[data-border="golden_holly"] .ev-glUnder { background-image: url(/art/frames/gold-holly-divider-flower.webp); }
+.ev-root[data-border="golden_holly"] .ev-section:nth-of-type(even)::before { background-image: url(/art/frames/gold-holly-divider-flower.webp); }
+.ev-root[data-border="golden_holly"] .ev-section:nth-of-type(4n)::before { background-image: url(/art/frames/gold-holly-divider-baubles.webp); }

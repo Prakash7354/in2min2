@@ -313,6 +313,19 @@ function GoldenLotus() {
   );
 }
 
+// Golden poinsettia, for Christmas (Recraft drafts A and C, chosen by the owner, 3 Dec 2026;
+// scripts/art/gold-poinsettia-frame.mjs): its own red, green and gold, not tinted.
+function GoldenPoinsettia() {
+  return (
+    <>
+      <span className="ev-gp ev-gpRail" />
+      <span className="ev-gp ev-gpMid" />
+      <span className="ev-gp ev-gpTop" />
+      <span className="ev-gp ev-gpBottom" />
+    </>
+  );
+}
+
 function ArtDeco() {
   const rays = Array.from({ length: 9 }, (_, i) => {
     const a = (i * 90) / 8 * (Math.PI / 180);
@@ -1407,6 +1420,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   gold_flower_frame: GoldFlowerFrame,
   watercolour_frame: WatercolourFrame,
   golden_lotus: GoldenLotus,
+  golden_poinsettia: GoldenPoinsettia,
+  golden_holly: GoldenPoinsettia,
   ornate: Ornate,
   art_deco: ArtDeco,
   royal: Royal,
