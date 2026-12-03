@@ -14,6 +14,9 @@
 //     accounts to the private R2 bucket in2min2-backups (EU), as
 //     db/YYYY-MM-DD.json and auth/YYYY-MM-DD.json, and deletes copies older
 //     than 30 days. R2 encrypts everything it stores.
+//   - tidies the guests' photo bucket (worker/tidy.js): files of deleted events
+//     and of events 30 days past closing. Practice run (counts only) until
+//     TIDY_PHOTOS in wrangler.jsonc says otherwise.
 //   - on Mondays, a short "all well" email, so the owner knows alerts work.
 //
 // Needs two Worker secrets, set by the owner in the dashboard:
@@ -24,6 +27,7 @@
 import { EmailMessage } from "cloudflare:email";
 import app from "../.open-next/worker.js";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../lib/supabase/config.ts";
+import { tidy, tidyLine } from "./tidy.js";
 
 export { BucketCachePurge, DOQueueHandler, DOShardedTagCache } from "../.open-next/worker.js";
 
@@ -75,6 +79,21 @@ async function hourly(env, at) {
     else if (state.backupAlertDay !== day) { lines.push(backupNote); state.backupAlertDay = day; }
   }
 
+  // 2b. Photo clean-up, once a day after the backup hour. Failure is emailed once a day.
+  let tidyNote = null;
+  if (at.getUTCHours() >= 3 && state.tidyDay !== day) {
+    const r = await tidyPhotos(env, at).catch((e) => ({ failed: `Photo clean-up FAILED: ${e?.message ?? e}` }));
+    if (r.failed) {
+      if (state.tidyAlertDay !== day) { lines.push(r.failed); state.tidyAlertDay = day; tidyNote = r.failed; }
+    } else {
+      state.tidyDay = day;
+      state.lastTidy = { at: at.toISOString(), ...r.summary };
+      // Say it when something is there, and only when it changed since the last email.
+      const sig = JSON.stringify(r.summary);
+      if (r.line && sig !== state.tidySig) { lines.push(r.line); state.tidySig = sig; tidyNote = r.line; }
+    }
+  }
+
   // 3. Errors noted since the last run.
   const errors = await listErrors(env);
   if (errors.length) {
@@ -109,6 +128,7 @@ async function hourly(env, at) {
     const subject = errors.length ? `in2min2: ${errors.length} error${errors.length === 1 ? "" : "s"}` : !dbOk ? "in2min2: database not answering"
       : lines.some((l) => l.includes("answering again")) ? "in2min2: database answering again"
       : enquiryCount ? `in2min2: ${enquiryCount} new enquir${enquiryCount === 1 ? "y" : "ies"}`
+      : tidyNote ? "in2min2: photo clean-up"
       : weekly ? "in2min2: weekly check" : "in2min2: backup problem";
     const sent = await email(env, subject, `${lines.join("\n\n")}\n\nSent by the in2min2 Worker's hourly check. Give this email to Claude Code if anything needs fixing.\n`);
     state.lastEmail = { at: at.toISOString(), subject, sent: sent === true, ...(sent === true ? {} : { why: sent || "not set up" }) };
@@ -158,6 +178,26 @@ async function backup(env, at) {
   }
   if (old.length) await env.BACKUPS.delete(old);
   return `Backup saved (${Math.round(data.byteLength / 1024)} KB); ${saved} nightly copies kept.${usersNote}${usersNote ? " FAILED" : ""}`;
+}
+
+// The events the database still holds, then the bucket tidy (worker/tidy.js).
+async function tidyPhotos(env, at) {
+  if (!env.PHOTOS) return { failed: "Photo clean-up skipped: the PHOTOS binding is missing. FAILED" };
+  const key = env.SUPABASE_SECRET_KEY;
+  if (!key) return { failed: "Photo clean-up skipped: the Worker secret SUPABASE_SECRET_KEY isn't set yet. FAILED" };
+  const headers = { apikey: key, ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}) };
+  const events = new Map();
+  for (let from = 0; ; from += 1000) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/events?select=id,hosting_until,closed_at,keep_for_next_year&order=id&limit=1000&offset=${from}`, { headers });
+    // Never guess which events exist: if the list can't be read, delete nothing.
+    if (!r.ok) return { failed: `Photo clean-up FAILED: the database said ${r.status} when listing events.` };
+    const rows = await r.json();
+    for (const e of rows) events.set(e.id, e);
+    if (rows.length < 1000) break;
+  }
+  const mode = env.TIDY_PHOTOS === "all" ? "all" : env.TIDY_PHOTOS === "orphans" ? "orphans" : "dry";
+  const result = await tidy(env.PHOTOS, events, at.getTime(), mode);
+  return { line: tidyLine(result), summary: { mode, orphans: result.orphans, expired: result.expired } };
 }
 
 async function listErrors(env) {

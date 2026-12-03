@@ -67,7 +67,10 @@
 		}
 	],
 	"vars": {
-		"GEMINI_MODEL": "gemini-3.5-flash-lite"
+		"GEMINI_MODEL": "gemini-3.5-flash-lite",
+		// Photo clean-up (worker/tidy.js): "dry" counts and emails, deletes nothing;
+		// "orphans" deletes files of deleted events; "all" also files 30 days past closing.
+		"TIDY_PHOTOS": "dry"
 	},
 	"observability": {
 		"enabled": true
