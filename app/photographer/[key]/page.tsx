@@ -40,7 +40,7 @@ export default async function PhotographerPage({ params }: PageProps<"/photograp
         <PhotographerUpload pgKey={key} name={w.photographer.business || w.photographer.name}
           limit={w.limit} used={w.used} mine={w.mine} wallHref={wallHref} />
       </section>
-      <footer className="ev-footer"><span className="ev-made">Made with In<b>2</b>Min<b>2</b></span></footer>
+      <footer className="ev-footer"><span className="ev-made">Made with in<b>2</b>min<b>2</b></span></footer>
     </WallFrame>
   );
 }

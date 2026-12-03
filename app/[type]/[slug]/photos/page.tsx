@@ -36,7 +36,7 @@ export default async function PhotosPage({ params, searchParams }: PageProps<"/[
       </section>
       <footer className="ev-footer">
         {!ev.private && <Link href={`/${type}/${slug}`} className="ev-btn ev-btnGhost ev-btnSmall">See the event page</Link>}
-        <span className="ev-made">Made with In<b>2</b>Min<b>2</b></span>
+        <span className="ev-made">Made with in<b>2</b>min<b>2</b></span>
       </footer>
     </WallFrame>
   );

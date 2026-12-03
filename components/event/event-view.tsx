@@ -744,7 +744,7 @@ function Footer({ d }: { d: EventViewData }) {
         {d.credit && <span>{d.credit.label} <strong>{d.credit.name}</strong></span>}
         {details && <span className={s.creditMore}>{d.credit?.name === o?.name ? details : `${o?.name} · ${details}`}</span>}
       </span>
-      {!d.hideBranding && <span className={s.made}>Made with In<b>2</b>Min<b>2</b></span>}
+      {!d.hideBranding && <span className={s.made}>Made with in<b>2</b>min<b>2</b></span>}
     </footer>
   );
 }
