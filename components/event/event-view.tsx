@@ -116,7 +116,7 @@ function Kicker({ children }: { children: ReactNode }) {
 
 function Headline({ d, as = "h2" }: { d: EventViewData; as?: "h1" | "h2" }) {
   const { main, second, secondLang } = words(d);
-  return (
+  const title = (
     <FitHeadline as={as} className={s.headline}>
       {main.card_headline}
       {second?.card_headline?.trim() && (
@@ -124,6 +124,8 @@ function Headline({ d, as = "h2" }: { d: EventViewData; as?: "h1" | "h2" }) {
       )}
     </FitHeadline>
   );
+  if (d.border !== "golden_lotus") return title;
+  return <>{title}<span className="ev-glUnder" aria-hidden="true" /></>;
 }
 
 function whenLine(d: EventViewData): string {

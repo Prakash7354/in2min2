@@ -301,6 +301,18 @@ function WatercolourFrame() {
   );
 }
 
+// Golden lotus (Recraft draft chosen by the owner, 3 Dec 2026; scripts/art/gold-lotus-frame.mjs):
+// its own gold and red, not tinted. Built like the watercolour frame.
+function GoldenLotus() {
+  return (
+    <>
+      <span className="ev-gl ev-glRail" />
+      <span className="ev-gl ev-glTop" />
+      <span className="ev-gl ev-glBottom" />
+    </>
+  );
+}
+
 function ArtDeco() {
   const rays = Array.from({ length: 9 }, (_, i) => {
     const a = (i * 90) / 8 * (Math.PI / 180);
@@ -1394,6 +1406,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   executive: Executive,
   gold_flower_frame: GoldFlowerFrame,
   watercolour_frame: WatercolourFrame,
+  golden_lotus: GoldenLotus,
   ornate: Ornate,
   art_deco: ArtDeco,
   royal: Royal,

@@ -69,6 +69,8 @@ const PATHS = {
   music: <><path d="M9 17.5V6l10-2v11.5" /><circle cx="6.5" cy="17.5" r="2.5" /><circle cx="16.5" cy="15.5" r="2.5" /></>,
   play: <path d="M8 5.5v13l10.5-6.5z" />,
   stop: <rect x="6.5" y="6.5" width="11" height="11" rx="2" />,
+  // Premium/Heirloom marker (3 Dec 2026)
+  crown: <><path d="M4 18.5h16l-1.3-7.3-3.7 3-3-5.4-3 5.4-3.7-3z" /><path d="M4 18.5v1.7h16v-1.7" /></>,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof PATHS;

@@ -325,7 +325,11 @@ function Borders() {
         {shown.map((b) => (
           <button key={b.key} type="button" role="radio" aria-checked={d.border === b.key} className="b2-cardpick" onClick={() => update((x) => ({ ...x, border: b.key }))}>
             <span className="b2-cardpick-view" aria-hidden="true"><EventView data={{ ...data, border: b.key }} view="card" now={now} thumb /></span>
-            <span>{b.name}</span>
+            <span className="b2-cardpick-label">
+              {b.name}
+              {/* a mark only: nothing is locked until payments start (owner, 3 Dec 2026) */}
+              {b.premium && <span className="b2-crown" role="img" aria-label="Premium" title="Premium"><Icon name="crown" className="" /></span>}
+            </span>
           </button>
         ))}
       </div>

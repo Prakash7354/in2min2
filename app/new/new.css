@@ -828,8 +828,6 @@ a.b2-row { color: var(--b2-text); }
 .b2-cardpick-label { display: flex; align-items: center; gap: 6px; }
 .b2-crown { display: inline-flex; color: #d9a53a; }
 .b2-crown svg { width: 15px; height: 15px; }
-.b2-cardpick[data-locked] { opacity: 0.6; }
-.b2-cardpick[data-locked] .b2-cardpick-view { filter: saturate(0.5); }
 .b2-fontpick { padding: 14px; }
 .b2-fontpick span:first-child { font-size: 24px; line-height: 1.15; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .b2-previewframe { border-radius: 22px; overflow: hidden; box-shadow: var(--b2-shadow); }

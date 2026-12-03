@@ -50,6 +50,7 @@
 .ev-root[data-border="executive"] { --bt: 0.05; --bb: 0.05; --side: 4cqi; }
 .ev-root[data-border="gold_flower_frame"] { --bt: 0.07; --bb: 0.14; --side: 6cqi; }
 .ev-root[data-border="watercolour_frame"] { --bt: 0.2; --bb: 0.18; --side: 9cqi; }
+.ev-root[data-border="golden_lotus"] { --bt: 0.23; --bb: 0.22; --side: 8cqi; }
 .ev-root[data-border="ornate"] { --bt: 0.08; --bb: 0.08; --side: 4cqi; }
 .ev-root[data-border="royal"] { --bt: 0.09; --bb: 0.09; --side: 5cqi; }
 .ev-root[data-border="khukuri"] { --bt: 0.07; --bb: 0.06; --side: 3cqi; }
@@ -2684,6 +2685,27 @@ button.ev-btn { cursor: pointer; }
   inset: calc(63.4cqi - 1px) 0 calc(51.4cqi - 1px) 0; opacity: 0.8;
   --g: linear-gradient(90deg, #E8D08A, #C9A24A 50%, #EDD99B);
   background: var(--g) calc(6.5% - 0.5px) 0 / 1px 100% no-repeat, var(--g) calc(94.4% - 0.5px) 0 / 1px 100% no-repeat;
+}
+
+/* Golden lotus: gold and red lotus corners (public/art/frames/gold-lotus-frame-*.webp) joined by a double gold line */
+.ev-gl { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; }
+.ev-glTop, .ev-glBottom { aspect-ratio: 832 / 400; background-size: 100% auto; }
+.ev-glTop { top: 0; background-image: url(/art/frames/gold-lotus-frame-top.webp); }
+.ev-glBottom { bottom: 0; background-image: url(/art/frames/gold-lotus-frame-bottom.webp); }
+.ev-glRail {
+  top: 47.6cqi; bottom: 47cqi;
+  --g: linear-gradient(90deg, #E39A3C 0 30%, transparent 30% 66%, #D9822C 66%);
+  background: var(--g) 7.5% 0 / 0.96cqi 100% no-repeat, var(--g) 92.5% 0 / 0.96cqi 100% no-repeat;
+}
+/* its own dividers (owner, 3 Dec 2026): the lotus on a straight line between sections, the lotus with scrolls under the names */
+.ev-root[data-border="golden_lotus"] .ev-section { position: relative; border-top-color: transparent; }
+.ev-root[data-border="golden_lotus"] .ev-section::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: min(70%, 320px); height: 34px; transform: translate(-50%, -50%);
+  background: url(/art/frames/gold-lotus-divider-line.webp) center / contain no-repeat; pointer-events: none;
+}
+.ev-glUnder {
+  display: block; justify-self: center; align-self: center; width: min(72%, 320px); height: 12cqi; max-height: 54px; margin-inline: auto; flex: none;
+  background: url(/art/frames/gold-lotus-divider-scroll.webp) center / contain no-repeat; pointer-events: none;
 }
 
 /* Football borders (owner's two drawings, 1 Dec 2026; code in borders.tsx).
