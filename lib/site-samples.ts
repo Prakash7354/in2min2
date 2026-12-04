@@ -132,7 +132,8 @@ export function kindDraft(kind: string): Draft {
     case "anniversary": return draftOf("anniversary", { stars: { relation: "", names: "Hari & Sita" }, title: "Hari & Sita’s anniversary", startTime: "19:00",
       cover: "/site/harisita-s.jpg", photoStyle: "heart", palette: "royal_navy_foil", textStyle: "gold_foil", border: "gold_flower_frame",
       copy: { card_invite_body: "Many happy years together, and many more to come. Please join us as we celebrate with family and friends." } });
-    case "bratabandha": return draftOf("bratabandha", { stars: { relation: "", names: "Rohan" }, title: "Rohan’s Bratabandha", startTime: "08:00", palette: "sand_gold", wash: "diagonal", languages: ["en", "ne"],
+    case "bratabandha": return draftOf("bratabandha", { stars: { relation: "", names: "Rohan" }, title: "Rohan’s Bratabandha", startTime: "08:00",
+      cover: "/site/bratabandha-s.jpg", palette: "sand_gold", wash: "diagonal", languages: ["en", "ne"],
       copy: { card_invite_body: "Rohan will receive the sacred thread in this age-old ceremony. Your blessings and presence would mean so much to our family." },
       translation: { card_headline: "", card_invite_body: "आज रोहनको ब्रतबन्ध संस्कार हो। यस पवित्र अवसरमा तपाईंको आशीर्वाद र उपस्थितिको हार्दिक अपेक्षा गर्दछौं।",
         landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } });

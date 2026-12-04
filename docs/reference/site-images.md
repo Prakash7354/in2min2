@@ -38,6 +38,7 @@ as with the music in [music.md](music.md), so the source can always be shown.
 | `w-cake-s` | date-of-birth-221126.jpg, cut upright | The photo wheel | (add) |
 | `w-heart-s` | wedding-heart-212226.jpg, cut upright | The photo wheel, the wedding card’s stack | (add) |
 | `w-mist-s` | newlyweds-in-the-mist2231126.jpg, cut upright | The photo wheel | (add) |
+| `bratabandha-s` | bratabandha-pexels-16090056.jpg | Bratabandha card, website and builder sample | [pexels.com/photo/boy-wearing-traditional-clothing-suring-bratabandha-ceremony-16090056](https://www.pexels.com/photo/boy-wearing-traditional-clothing-suring-bratabandha-ceremony-16090056/) (Pexels Free licence) |
 
 The owner's Jeena, Hari & Sita and memorial files are SVGs with one big photo
 inside (2–8 MB each); the web copies are made from that photo. Please send
