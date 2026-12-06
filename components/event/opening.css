@@ -536,7 +536,7 @@
 .op-pdate::before, .op-pdate::after { content: "—"; margin: 0 0.6em; opacity: 0.6; }
 
 /* the seal at the flap's tip, with the sprig tucked under it */
-.op-pseal { top: 52%; z-index: 7; width: 21cqw; }
+.op-pseal { top: 52%; z-index: 7; width: 21cqw; --op-wax: #8E1424; --op-wax-text: #F1D58E; } /* deep red wax, so it stands out on the gold ribbon */
 .op-pseal > span { font-size: 7cqw; }
 .op-pseal > span[data-two] { font-size: 4.6cqw; }
 .op-psprig {
@@ -546,21 +546,77 @@
 .op[data-shape="portrait"] .op-hand { left: 60%; top: 57%; }
 .op[data-shape="portrait"] .op-env::after { left: 6%; right: 6%; }
 
-/* opening: 4 s in all; the card is held up for a moment before the page */
-.op[data-shape="portrait"][data-phase="opening"] .op-env { animation: op-pdrop 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 1.25s forwards; } /* sinks as the card rises, so the card stays on screen */
+/* what makes it precious (owner, 6 Dec 2026): a gilt double frame with corner flourishes,
+   a gold satin ribbon round the envelope with tails under the seal, and a slow sheen */
+.op-pgild, .op-pribbon, .op-pband, .op-ptail, .op-psheen { position: absolute; display: block; pointer-events: none; }
+.op-penv { --op-goldfoil: linear-gradient(135deg, #8A6420, #F3DB8E 30%, #B8892E 52%, #FBE7A6 74%, #9C7426); }
+.op-pgild { inset: 3.2%; z-index: 5; border: 1.4px solid; border-image: var(--op-goldfoil) 1; filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.3)); }
+.op-pgild::before { content: ""; position: absolute; inset: 1.6cqw; border: 0.8px solid; border-image: var(--op-goldfoil) 1; opacity: 0.85; }
+.op-pgild i {
+  position: absolute; width: 15cqw; aspect-ratio: 1; background: var(--op-goldfoil);
+  -webkit-mask: var(--op-flourish) center / contain no-repeat; mask: var(--op-flourish) center / contain no-repeat;
+  --op-flourish: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M5 58V14Q5 5 14 5H58' stroke-width='2.2'/%3E%3Cpath d='M11 44V18Q11 11 18 11H44' stroke-width='1.1'/%3E%3Cpath d='M18 18Q30 16 31 25Q31 32 24 31Q19 30 21 25' stroke-width='1.4'/%3E%3Cpath d='M18 18Q16 30 25 31' stroke-width='1.1'/%3E%3Cpath d='M44 11Q50 16 56 11M11 44Q16 50 11 56' stroke-width='1.1'/%3E%3C/g%3E%3Cpath d='M5 0L9 5L5 10L1 5Z' fill='%23000' transform='translate(0 0)'/%3E%3Ccircle cx='38' cy='17' r='1.8'/%3E%3Ccircle cx='17' cy='38' r='1.8'/%3E%3C/svg%3E");
+}
+.op-pgild i:nth-child(1) { left: -1.2cqw; top: -1.2cqw; }
+.op-pgild i:nth-child(2) { right: -1.2cqw; top: -1.2cqw; scale: -1 1; }
+.op-pgild i:nth-child(3) { left: -1.2cqw; bottom: -1.2cqw; scale: 1 -1; }
+.op-pgild i:nth-child(4) { right: -1.2cqw; bottom: -1.2cqw; scale: -1 -1; }
+
+.op-pribbon { inset: 0; z-index: 5; --rb: var(--op-ribbon, #C39A44); }
+.op-pband, .op-ptail { filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4)); }
+.op-pband { /* wraps round the envelope: darker where it turns over the edges */
+  left: -1.2%; right: -1.2%; top: 52%; height: 10.5cqw; translate: 0 -50%; border-radius: 2px;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 3%, transparent 97%, rgb(0 0 0 / 0.35)),
+    linear-gradient(180deg, color-mix(in srgb, var(--rb) 55%, black) 0, color-mix(in srgb, var(--rb) 70%, #FFF3C4) 9%, var(--rb) 22%, color-mix(in srgb, var(--rb) 45%, #FFF6D6) 40%, var(--rb) 58%, color-mix(in srgb, var(--rb) 82%, black) 84%, color-mix(in srgb, var(--rb) 55%, black) 100%);
+}
+.op-pband::before { /* the fine woven edges of a satin ribbon */
+  content: ""; position: absolute; left: 0; right: 0; top: 12%; bottom: 12%;
+  border-block: 0.7px solid color-mix(in srgb, var(--rb) 40%, #FFF8E0); opacity: 0.55;
+}
+.op-ptail {
+  left: 50%; top: 52%; width: 8.5cqw; height: 25cqw; translate: -50% 0; transform-origin: 50% 0; rotate: 27deg;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--rb) 60%, black), color-mix(in srgb, var(--rb) 50%, #FFF6D6) 35%, var(--rb) 60%, color-mix(in srgb, var(--rb) 70%, black)),
+    var(--rb);
+}
+.op-ptail[data-r] { rotate: -27deg; }
+.op-psheen { /* a soft light passing over the gold every few seconds */
+  inset: 0; z-index: 5; overflow: hidden; border-radius: 8px;
+}
+.op-psheen::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -60%; rotate: 18deg;
+  background: linear-gradient(90deg, transparent, rgb(255 245 215 / 0.22), transparent);
+  animation: op-psweep 6s ease-in-out 1.2s infinite;
+}
+@keyframes op-psweep { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+.op[data-shape="portrait"] .op-pto { top: 70%; }
+
+/* opening: 4.3 s in all; the ribbon slips off, then as before; the card is held up for a moment before the page */
+.op[data-shape="portrait"][data-phase="opening"] .op-env { animation: op-pdrop 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 1.55s forwards; } /* sinks as the card rises, so the card stays on screen */
 .op[data-shape="portrait"][data-phase="opening"] .op-pseal { animation: op-pseal 0.55s ease-in 0.15s forwards; }
 .op[data-shape="portrait"][data-phase="opening"] .op-psprig { animation: op-psprig 0.65s ease-in 0.15s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-flap { animation: op-flap 0.75s cubic-bezier(0.5, 0, 0.3, 1) 0.6s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-pslot { animation: op-prise 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 1.25s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-pto { animation: op-fade 0.4s ease-out 1.2s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] { animation: op-out 0.6s ease-in 3.35s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-ptail { animation: op-fade 0.3s ease-in 0.4s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-pband { animation: op-pslip 0.6s cubic-bezier(0.5, 0, 0.7, 0.4) 0.5s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-pgild { animation: op-pgildcut 0.3s ease-out 0.75s forwards; } /* the pocket keeps its frame */
+.op[data-shape="portrait"][data-phase="opening"] .op-psheen { animation: op-fade 0.35s ease-out 0.6s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-flap { animation: op-flap 0.75s cubic-bezier(0.5, 0, 0.3, 1) 0.9s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-pslot { animation: op-prise 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 1.55s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-pto { animation: op-fade 0.4s ease-out 1.5s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] { animation: op-out 0.6s ease-in 3.65s forwards; }
 @keyframes op-pseal { 30% { transform: scale(1.12); } 100% { transform: translateY(-40%) scale(0.7) rotate(-18deg); opacity: 0; } }
 @keyframes op-psprig { 100% { transform: translate(-30%, -25%) rotate(-30deg); opacity: 0; } }
+@keyframes op-pgildcut { from { clip-path: inset(-10% -10% -10% -10%); } to { clip-path: inset(50.5% -10% -10% -10%); } }
+@keyframes op-pslip { 100% { transform: translateX(115%); opacity: 0.2; } }
 @keyframes op-prise { 0% { transform: translateY(0); } 100% { transform: translateY(-60%) scale(1.06); } }
 @keyframes op-pdrop { to { transform: translateY(24%); } }
 @media (prefers-reduced-motion: reduce) {
+  .op-psheen::after { animation: none; display: none; }
   .op[data-shape="portrait"][data-phase="opening"] .op-pseal, .op[data-shape="portrait"][data-phase="opening"] .op-psprig,
   .op[data-shape="portrait"][data-phase="opening"] .op-pslot, .op[data-shape="portrait"][data-phase="opening"] .op-pto,
+  .op[data-shape="portrait"][data-phase="opening"] .op-ptail, .op[data-shape="portrait"][data-phase="opening"] .op-pband,
+  .op[data-shape="portrait"][data-phase="opening"] .op-pgild, .op[data-shape="portrait"][data-phase="opening"] .op-psheen,
   .op[data-shape="portrait"][data-phase="opening"] .op-env { animation: none; }
   .op[data-shape="portrait"][data-phase="opening"] { animation: op-out 0.4s ease-out forwards; }
 }

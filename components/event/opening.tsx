@@ -103,7 +103,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
       if (!preview) { try { sessionStorage.setItem(openedKey(id), "1"); } catch { /* fine */ } }
       setPhase(preview ? "closed" : "gone");
       preview?.();
-    }, quick ? 450 : portrait ? 4000 : tie ? 3300 : 2800);
+    }, quick ? 450 : portrait ? 4300 : tie ? 3300 : 2800);
   }
 
   // The website's phone opens by itself (embedded).
@@ -176,6 +176,11 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
               </span>
               <span className="op-flap-in" />
             </span>
+            {/* What makes it precious before it opens (owner, 6 Dec 2026): a gilt double frame with
+                corner flourishes, a satin ribbon round it with tails under the seal, a slow sheen. */}
+            <span className="op-pgild"><i /><i /><i /><i /></span>
+            <span className="op-pribbon"><span className="op-pband" /><span className="op-ptail" /><span className="op-ptail" data-r="" /></span>
+            <span className="op-psheen" />
             {scene && <span className="op-psprig" style={{ backgroundImage: `url(${scene.sprig})` }} />}
             <span className="op-seal op-pseal"><span data-two={seal.length > 2 ? "" : undefined}>{seal}</span></span>
           </span>
