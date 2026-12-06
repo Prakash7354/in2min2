@@ -420,6 +420,17 @@ function BlueGarden() {
   );
 }
 
+// Birthday blooms (flagship 5, owner, 6 Dec 2026): the frame, then the flowers above it.
+function BirthdayBlooms() {
+  return (
+    <>
+      <span className="ev-bbl ev-bblRail" />
+      <span className="ev-bbl ev-bblTop" />
+      <span className="ev-bbl ev-bblBottom" />
+    </>
+  );
+}
+
 function PineAndPresents() {
   return (
     <>
@@ -1538,6 +1549,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   blush_rose: BlushRose,
   crimson_dahlia: CrimsonDahlia,
   blue_garden: BlueGarden,
+  birthday_blooms: BirthdayBlooms,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
   ornate: Ornate,

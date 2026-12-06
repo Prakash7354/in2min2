@@ -12,7 +12,7 @@ import {
   Cormorant_Garamond, Fraunces, Great_Vibes, Hind_Siliguri, Inter, Kalam, Lora, Mukta_Mahee, Mukta_Malar,
   Mukta_Vaani, Noto_Sans_Bengali, Noto_Sans_Devanagari, Noto_Sans_Gujarati, Noto_Sans_Gurmukhi, Noto_Sans_Tamil,
   Noto_Serif_Bengali, Noto_Serif_Devanagari, Noto_Serif_Gujarati, Noto_Serif_Gurmukhi, Noto_Serif_Tamil,
-  Pinyon_Script, Playfair_Display, Rozha_One, Style_Script, Tiro_Bangla, Tiro_Devanagari_Hindi, Tiro_Gurmukhi, Tiro_Tamil,
+  Parisienne, Pinyon_Script, Playfair_Display, Rozha_One, Style_Script, Tiro_Bangla, Tiro_Devanagari_Hindi, Tiro_Gurmukhi, Tiro_Tamil,
 } from "next/font/google";
 
 // next/font needs each option written out in full (no shared object).
@@ -24,6 +24,7 @@ const cormorant = Cormorant_Garamond({ display: "swap", preload: false, subsets:
 const greatVibes = Great_Vibes({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-great-vibes" });
 const styleScript = Style_Script({ display: "swap", preload: false, subsets: ["latin"], weight: "400", variable: "--f-style-script" });
 const allura = Allura({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-allura" });
+const parisienne = Parisienne({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-parisienne" });
 const pinyon = Pinyon_Script({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-pinyon" });
 const bebas = Bebas_Neue({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-bebas" });
 const cinzel = Cinzel({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], variable: "--f-cinzel" });
@@ -68,7 +69,7 @@ const balooBeng = Baloo_Da_2({ display: "swap", preload: false, subsets: ["benga
 const balooTaml = Baloo_Thambi_2({ display: "swap", preload: false, subsets: ["tamil"], variable: "--f-baloo-taml" });
 
 export const eventFontVariables = [
-  inter, playfair, cormorant, greatVibes, styleScript, pinyon, allura, bebas, cinzel, fraunces, lora, caveat,
+  inter, playfair, cormorant, greatVibes, styleScript, pinyon, allura, parisienne, bebas, cinzel, fraunces, lora, caveat,
   rozha, amita, kalam, baloo,
   nsDeva, nsGuru, nsGujr, nsBeng, nsTaml,
   nfDeva, nfGuru, nfGujr, nfBeng, nfTaml,

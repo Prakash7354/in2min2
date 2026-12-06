@@ -8,7 +8,7 @@
 
 export type Scale = "personal" | "celebration" | "community";
 export type Template = "classic" | "modern" | "festive" | "sport";
-export type TextStyle = "classic" | "formal" | "executive" | "elegant" | "calligraphy" | "brush_script" | "copperplate" | "garden_script" | "gold_foil" | "heritage" | "contemporary" | "clean" | "bold" | "playful" | "handwritten";
+export type TextStyle = "classic" | "formal" | "executive" | "elegant" | "calligraphy" | "brush_script" | "copperplate" | "garden_script" | "party_script" | "gold_foil" | "heritage" | "contemporary" | "clean" | "bold" | "playful" | "handwritten";
 export type PhotoStyle = "hero" | "arch" | "polaroid" | "split" | "heart" | "oval" | "fade" | "curve" | "scatter";
 export type Parking = "unknown" | "none" | "free" | "paid" | "street";
 export type PlanKey = "popup" | "season" | "half_year" | "keepsake" | "community" | "festive" | "memorial";
@@ -56,11 +56,11 @@ export type EventType = {
 
 export const EVENT_TYPES: EventType[] = [
   { key: "birthday", tag: "popular", label: "Birthday", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: true, sensitive: false,
-    line: "Any age, any size", starLabel: "The birthday person", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
+    line: "Any age, any size", starLabel: "The birthday person", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "birthday_blooms", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
   { key: "pasni", tag: "popular", label: "Pasni (rice feeding)", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Baby's first rice", starLabel: "The child", palette: "marigold_indigo", textStyle: "heritage", borders: ["marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "party", label: "Party", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: false, sensitive: false,
-    line: "House-warming, get-together", starLabel: "Who it's for", palette: "citrus", textStyle: "playful", borders: ["confetti", "bunting", "balloons", "stars", "sunburst"], photoStyle: "hero", tone: "Fun and playful" },
+    line: "House-warming, get-together", starLabel: "Who it's for", palette: "citrus", textStyle: "playful", borders: ["birthday_blooms", "confetti", "bunting", "balloons", "stars", "sunburst"], photoStyle: "hero", tone: "Fun and playful" },
   { key: "ceremony", label: "Family ceremony", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Puja, naming, blessing", starLabel: "Who it's for", palette: "saffron", textStyle: "heritage", borders: ["marigold", "mandala", "imperial_gold", "royal", "dhaka", "ornate"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "wedding", tag: "popular", label: "Wedding", scale: "celebration", theme: "classic", toggles: { gift_registry: true, guestbook: true }, repeatsYearly: true, sensitive: false,
@@ -368,6 +368,9 @@ export const PALETTES: Palette[] = [
   // Blue garden (flagship 4, 6 Dec 2026): cool white turning pale blue at the foot, deep cobalt script, antique gold, navy ink.
   { key: "blue_garden", tag: "new", name: "Blue Garden", family: "Luxe", bg: "#F8FAFD", bg2: "#E1EAF6", wash: "up", main: "#1B3F8F", onMain: "#FFFFFF", accent: "#A57823", onAccent: "#1D1405", soft: "#E4ECF7", ink: "#14213D", muted: "#4D5C7A",
     party: ["#1B3F8F", "#3E6BC4", "#9DB9E3", "#A57823", "#0E2257", "#E4ECF7"] },
+  // Birthday blooms (flagship 5, 6 Dec 2026): warm cream, raspberry script, antique gold, deep plum ink; the garden's coral, sunflower and turquoise for party colours.
+  { key: "birthday_blooms", tag: "new", name: "Birthday Blooms", family: "Luxe", bg: "#FFFAF1", bg2: "#FBE9DD", wash: "up", main: "#B0185A", onMain: "#FFFFFF", accent: "#A57823", onAccent: "#1D1405", soft: "#FBE7E3", ink: "#3A1230", muted: "#7A4B63",
+    party: ["#B0185A", "#F26B4F", "#F2B632", "#2BA5C4", "#A57823", "#FBE7E3"] },
   // Formal: regimental days, memorials, corporate, charities, anniversaries
   { key: "navy_gold", tag: "popular", name: "Navy & Gold", family: "Formal", bg: "#FBF8F1", main: "#14213D", onMain: "#FFFFFF", accent: "#C9A23F", onAccent: "#14213D", soft: "#ECE5D3", ink: "#14213D", muted: "#535A6B" },
   { key: "regimental", name: "Regimental Green", family: "Formal", bg: "#F7F5EE", main: "#1F3A2E", onMain: "#FFFFFF", accent: "#B8973A", onAccent: "#13261D", soft: "#E3E6D8", ink: "#13261D", muted: "#4F5B52" },
@@ -530,6 +533,9 @@ export const TEXT_STYLES: TextStyleDef[] = [
   // Garden script (flagship Blue garden, 6 Dec 2026): a light, flowing, slightly slanted script, as on garden-party wedding stationery.
   { key: "garden_script", name: "Garden script", feel: "A light flowing script: weddings, garden parties and birthdays",
     display: `var(--f-allura), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
+  // Party script (flagship Birthday blooms, 6 Dec 2026): a lively, friendly flowing script for birthdays and celebrations.
+  { key: "party_script", name: "Party script", feel: "A lively flowing script: birthdays and celebrations",
+    display: `var(--f-parisienne), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
   // Gold foil (owner, 30 Nov 2026): the luxury script in shimmering gold, always gold whatever the page's colours; the Heirloom ivory start look uses it.
   { key: "gold_foil", name: "Gold foil", feel: "Shimmering gold script: the most luxurious",
     display: `var(--f-great-vibes), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
@@ -637,14 +643,14 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
+  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
   | "football_ribbons" | "stadium_lights";
 
 // Flagship designs (owner, 6 Dec 2026): printed-stationery quality. With one of these
 // borders the words take the stationery layout: script title with its last word in spaced
 // capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
 // block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
-export const STATIONERY_BORDERS: BorderKey[] = ["christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden"];
+export const STATIONERY_BORDERS: BorderKey[] = ["christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms"];
 export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; premium?: boolean }[] = [
@@ -657,6 +663,7 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "blush_rose", tag: "new", premium: true, name: "Blush rose", line: "Blush and dusty-rose garden roses, a plum dahlia and fine gold line leaves, with a thin gold frame: weddings, engagements, anniversaries and birthdays; best on ivory" },
   { key: "crimson_dahlia", tag: "new", premium: true, name: "Crimson dahlia", line: "Deep crimson dahlias, gilded leaves, gold ferns and red berries in two opposite corners, with a fine gold frame: weddings, engagements, anniversaries and birthdays; best on cream" },
   { key: "blue_garden", tag: "new", premium: true, name: "Blue garden", line: "Deep blue hydrangeas, delphinium, white anemones, eucalyptus and gold leaves in a garland across the top and another along the bottom, with a fine gold frame: weddings, engagements, anniversaries and birthdays; best on cool white" },
+  { key: "birthday_blooms", tag: "new", premium: true, name: "Birthday blooms", line: "Sunflowers, zinnias, dahlias and ranunculus in bold colours with gold ribbons, stars and leaves, in two opposite corners, with a fine gold frame: birthdays and parties; best on cream" },
   { key: "golden_poinsettia", tag: "new", premium: true, name: "Golden poinsettia", line: "Rich red poinsettias, holly, gold scrolls, a gold bow and baubles: Christmas; best on deep red, deep green or navy" },
   { key: "christmas_bow", tag: "new", premium: true, name: "Christmas bow", line: "A red satin bow, pine garland and hanging baubles above, holly below, gold stars and a fine red frame: Christmas; best on ivory" },
   { key: "christmas_presents", tag: "new", premium: true, name: "Pine and presents", line: "Fir, holly and berries in one corner, a pile of presents in the other, with twinkling lights: Christmas" },
@@ -848,6 +855,8 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
   christmas: { file: "/art/scenes/christmas-table.webp", sprig: "/art/scenes/christmas-sprig.webp", dark: true, fx: ["sparkle"] },
   blush_rose: { file: "/art/scenes/blush-table.webp", sprig: "/art/scenes/blush-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#FFD9DF", "#F4A3B5", "#E0617F", "#C23B5E", "#F8C1CB", "#9E2748"] } },
+  birthday_blooms: { file: "/art/scenes/birthday-table.webp", sprig: "/art/scenes/birthday-sprig.webp", dark: true, fx: ["confetti", "sparkle", "glow"],
+    fxColours: { confetti: ["#B0185A", "#F26B4F", "#F2B632", "#2BA5C4", "#E2487E", "#D9B35F", "#FFFFFF"] } },
   blue_garden: { file: "/art/scenes/bluegarden-table.webp", sprig: "/art/scenes/bluegarden-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#1B3F8F", "#3E6BC4", "#9DB9E3", "#F4F7FB", "#2A55B0", "#D9B35F"] } },
   crimson_dahlia: { file: "/art/scenes/dahlia-table.webp", sprig: "/art/scenes/dahlia-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],

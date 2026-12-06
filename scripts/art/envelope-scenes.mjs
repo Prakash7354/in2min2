@@ -48,3 +48,13 @@ const cut4 = await sharp(W + "sprig-bluegarden-1796591307375-1-no-bg.webp").trim
 const sprig4 = await sharp(cut4.data).resize(520, null, { kernel: "lanczos3" })
   .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + "bluegarden-sprig.webp");
 console.log("bluegarden-sprig.webp", sprig4.width, sprig4.height, Math.round(sprig4.size / 1024) + " KB");
+
+// Birthday blooms (flagship 5): a plum velvet table with sunflowers, zinnias, dahlias and ranunculus
+// round the edges, gold stars, confetti and ribbons, and a flower sprig with gold ribbons for the seal.
+const scene5 = await sharp(W + "scene-birthday-1796592335099-2-crisp.webp").resize(1080, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(OUT + "birthday-table.webp");
+console.log("birthday-table.webp", scene5.width, scene5.height, Math.round(scene5.size / 1024) + " KB");
+const cut5 = await sharp(W + "sprig-birthday-1796592339161-1-no-bg.webp").trim().toBuffer({ resolveWithObject: true });
+const sprig5 = await sharp(cut5.data).resize(520, null, { kernel: "lanczos3" })
+  .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + "birthday-sprig.webp");
+console.log("birthday-sprig.webp", sprig5.width, sprig5.height, Math.round(sprig5.size / 1024) + " KB");

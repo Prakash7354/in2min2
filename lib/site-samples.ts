@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -159,6 +159,10 @@ export function kindDraft(kind: string): Draft {
     case "blue-garden": return applyLook(draftOf("wedding", { title: "Sophie & Daniel", stars: { relation: "The couple", names: "Sophie & Daniel" },
       venueName: "Hartwell House, Aylesbury", startTime: "14:00", cover: null, moreCovers: [],
       copy: { card_headline: "Sophie & Daniel", card_invite_body: "Together with their families, Sophie and Daniel invite you to celebrate their wedding." } }, 40), BLUE_GARDEN);
+    // The fifth flagship design, Birthday blooms (owner, 6 Dec 2026): a 40th birthday on the Birthday blooms look, one name, no photo.
+    case "birthday-blooms": return applyLook(draftOf("birthday", { title: "Maya’s 40th birthday", stars: { relation: "The birthday star", names: "Maya" }, milestone: "40th",
+      venueName: "The Orangery, Kew Gardens", startTime: "18:00", cover: null, moreCovers: [],
+      copy: { card_headline: "Maya’s 40th birthday", card_invite_body: "Join us for an evening of food, music and dancing to celebrate Maya turning 40." } }, 21), BIRTHDAY_BLOOMS);
     case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/newyear-s.jpg", startTime: "19:30",
       copy: { card_invite_body: "See out the old year and welcome the new one with us: music, dancing and a midnight countdown together." } }, 4);
     case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/office-s.jpg", venueName: "The Grand Hotel", startTime: "19:00",
