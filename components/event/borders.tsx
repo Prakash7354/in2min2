@@ -349,12 +349,30 @@ function Lights({ at }: { at: keyof typeof XMAS_LIGHTS }) {
 // Christmas bow, the first flagship design (Recraft draft chosen 6 Dec 2026;
 // scripts/art/christmas-bow-frame.mjs): its own red, green and gold. The fine red frame is
 // drawn here, so it stays sharp at any height; the garland and holly sit over it.
+// A bright glint on each painted gold star, twinkling in turn (owner, 6 Dec 2026: "a little
+// sparkling, sharper"). Found by `node scripts/art/christmas-bow-frame.mjs --stars`: across
+// and down each picture in per cent, and 1 for the big stars.
+const BOW_STARS: Record<"top" | "bottom", [number, number, 0 | 1][]> = {
+  top: [[62.5,33.7,1],[75.3,43.6,0],[81.4,46.2,0],[21.5,46.9,0],[18.6,51.7,0],[33.9,57.8,1],[71.3,59.4,1],[85,64.9,0],[18.5,73.4,0],[13.1,75.5,0],[7.7,93.2,1],[92.6,96.7,1]],
+  bottom: [[6.8,7.6,0],[93.8,7.7,0],[87.6,34.5,0],[82.7,47,1],[18.9,49.6,1],[78.5,57.3,0],[76.3,66.6,0],[24.2,69.2,0],[32.2,87.5,0],[67.7,88.6,1]],
+};
+function Glints({ at }: { at: keyof typeof BOW_STARS }) {
+  return (
+    <>
+      {BOW_STARS[at].map(([x, y, big], i) => (
+        <i key={i} className="ev-cbGlint" data-big={big ? "" : undefined}
+          style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${((i * 1.37) % 4.2).toFixed(2)}s`, animationDuration: `${3.2 + (i % 3) * 0.7}s` }} />
+      ))}
+    </>
+  );
+}
+
 function ChristmasBow() {
   return (
     <>
       <span className="ev-cb ev-cbRail" />
-      <span className="ev-cb ev-cbTop" />
-      <span className="ev-cb ev-cbBottom" />
+      <span className="ev-cb ev-cbTop"><Glints at="top" /></span>
+      <span className="ev-cb ev-cbBottom"><Glints at="bottom" /></span>
     </>
   );
 }

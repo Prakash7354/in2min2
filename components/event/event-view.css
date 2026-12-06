@@ -2916,5 +2916,23 @@ button.ev-btn { cursor: pointer; }
 .ev-cbBottom { bottom: 0; aspect-ratio: 832 / 400; background-image: url(/art/frames/christmas-bow-bottom.webp); }
 .ev-cbRail { top: 40cqi; bottom: 2.3cqi; left: 2.1cqi; right: 2.1cqi; border: 0.55cqi solid #A3182C; border-top: 0; opacity: 0.85; }
 .ev-cbRail::after { content: ""; position: absolute; inset: 0 1.1cqi 1.1cqi; border: 0.2cqi solid #B8892E; border-top: 0; }
+/* the glints: a sharp four-point sparkle on each painted star; still (a little smaller) in
+   thumbnails, with motion off and with Reduce Motion */
+.ev-cbGlint {
+  position: absolute; width: 4cqi; height: 4cqi; margin: -2cqi 0 0 -2cqi; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 22%, #fff6d6 38%, #f5cf6a 60%, rgb(245 207 106 / 0) 78%);
+  -webkit-mask: var(--cb-spark) center / contain no-repeat; mask: var(--cb-spark) center / contain no-repeat;
+  filter: drop-shadow(0 0 0.6cqi rgb(255 222 130 / 0.95)) drop-shadow(0 0 1.4cqi rgb(255 205 90 / 0.5));
+  transform: scale(0.6); opacity: 0.85;
+  --cb-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0Z'/%3E%3C/svg%3E");
+}
+.ev-cbGlint[data-big] { width: 7cqi; height: 7cqi; margin: -3.5cqi 0 0 -3.5cqi; }
+.ev-root[data-motion="on"]:not([data-thumb]) .ev-cbGlint { animation: ev-cbTwinkle 3.6s ease-in-out infinite; }
+@keyframes ev-cbTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.4) rotate(0deg); }
+  40% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+  55% { opacity: 1; transform: scale(0.95) rotate(26deg); }
+}
+@media (prefers-reduced-motion: reduce) { .ev-root .ev-cbGlint { animation: none !important; } }
 .ev-root[data-border="christmas_bow"] .ev-glUnder { height: 12cqi; max-height: 54px; background-image: url(/art/frames/xmas-divider-bow.webp); }
 .ev-root[data-border="christmas_bow"] .ev-heroBody { padding-inline: 12cqi; }

@@ -8,6 +8,7 @@
 //   node scripts/art/generate-border.mjs generate --style heirloom-gold --prompt "gold line-art floral corner frame, inner 70% solid white" --out gold/new-corner --n 2
 //   node scripts/art/generate-border.mjs generate --style-id <uuid> --prompt "..." --out gold/new-corner --draft
 //   node scripts/art/generate-border.mjs remove-bg --file images/recraft-drafts/gold/new-corner-1.webp
+//   node scripts/art/generate-border.mjs crisp-upscale --file images/recraft-drafts/gold/new-corner-1.webp
 //
 // Drafts always land in images/recraft-drafts/<out>-N.webp plus a sidecar .json noting the
 // prompt, model and credits spent, so a good result can be found and regenerated later.
@@ -136,14 +137,27 @@ async function cmdRemoveBg(args) {
   console.log(`Saved ${dest} (cost ${data.credits ?? "?"} units).`);
 }
 
+// twice the size, sharper (6 Dec 2026: drafts are 832 px wide, soft on a phone's sharp screen)
+async function cmdCrispUpscale(args) {
+  const file = args.file;
+  if (!file) throw new Error("Need --file <path>");
+  const form = new FormData();
+  form.append("file", new Blob([readFileSync(file)]), path.basename(file));
+  const data = await api("/images/crispUpscale", { form });
+  const dest = file.replace(/\.(webp|png|jpg|jpeg)$/i, "") + "-crisp.webp";
+  await saveUrl(data.image.url, dest);
+  console.log(`Saved ${dest} (cost ${data.credits ?? "?"} units).`);
+}
+
 const args = parseArgs(process.argv.slice(2));
 const cmd = args._[0];
 try {
   if (cmd === "create-style") await cmdCreateStyle(args);
   else if (cmd === "generate") await cmdGenerate(args);
   else if (cmd === "remove-bg") await cmdRemoveBg(args);
+  else if (cmd === "crisp-upscale") await cmdCrispUpscale(args);
   else {
-    console.log("Usage: node scripts/art/generate-border.mjs <create-style|generate|remove-bg> --...");
+    console.log("Usage: node scripts/art/generate-border.mjs <create-style|generate|remove-bg|crisp-upscale> --...");
     console.log("See the top of this file for examples.");
   }
 } catch (err) {
