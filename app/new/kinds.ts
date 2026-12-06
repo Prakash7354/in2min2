@@ -61,10 +61,14 @@ export const BLUSH_ROSE: Look = { key: "blush_rose", name: "Blush rose", palette
 // Crimson dahlia (flagship 3, owner, 6 Dec 2026): deep crimson dahlias and gilded leaves on warm cream, crimson copperplate script; its tall envelope is Ivory and gold on a walnut table.
 export const CRIMSON_DAHLIA: Look = { key: "crimson_dahlia", name: "Crimson dahlia", palette: "crimson_dahlia", border: "crimson_dahlia", textStyle: "copperplate", template: "classic", photoStyle: "arch",
   envelope: { shape: "portrait", colour: "ivory" } };
+// Blue garden (flagship 4, owner, 6 Dec 2026): deep blue hydrangeas and delphinium with white anemones and gold leaves on cool white, cobalt garden script; its tall envelope is Ivory and gold on a midnight-blue velvet table.
+export const BLUE_GARDEN: Look = { key: "blue_garden", name: "Blue garden", palette: "blue_garden", border: "blue_garden", textStyle: "garden_script", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "ivory" } };
 const GENERAL: Look[] = [
   HEIRLOOM,
   BLUSH_ROSE,
   CRIMSON_DAHLIA,
+  BLUE_GARDEN,
   RUBY,
   EMERALD,
   ROYAL_NAVY,

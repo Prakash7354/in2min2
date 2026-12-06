@@ -409,6 +409,17 @@ function CrimsonDahlia() {
   );
 }
 
+// Blue garden (flagship 4, owner, 6 Dec 2026): the frame, then the garlands above it.
+function BlueGarden() {
+  return (
+    <>
+      <span className="ev-bgd ev-bgdRail" />
+      <span className="ev-bgd ev-bgdTop" />
+      <span className="ev-bgd ev-bgdBottom" />
+    </>
+  );
+}
+
 function PineAndPresents() {
   return (
     <>
@@ -1526,6 +1537,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   christmas_bow: ChristmasBow,
   blush_rose: BlushRose,
   crimson_dahlia: CrimsonDahlia,
+  blue_garden: BlueGarden,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
   ornate: Ornate,

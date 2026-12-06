@@ -46,6 +46,14 @@ const DAHLIA: Case[] = [
   { label: "With a photo", change: { cover: "/site/w-heart-s.jpg" } },
 ];
 
+const BLUE: Case[] = [
+  { label: "The sample", change: {} },
+  { label: "Long names and place", change: { title: "Alexandra & Christopher", stars: { relation: "The couple", names: "Alexandra & Christopher" }, venueName: "Ashdown Manor and Orangery, Wych Cross, Forest Row, East Sussex", startTime: "14:30", endTime: "23:00", copy: { card_headline: "Alexandra & Christopher" } as Draft["copy"] } },
+  { label: "One name (a birthday)", change: { eventType: "birthday", title: "Grace’s 40th birthday", stars: { relation: "The birthday star", names: "Grace" }, milestone: "40th", copy: { card_headline: "Grace’s 40th birthday", card_invite_body: "Join us for dinner, drinks and dancing to celebrate Grace’s 40th." } as Draft["copy"] } },
+  { label: "English and Nepali", change: { languages: ["en", "ne"], translation: { card_headline: "सोफी र ड्यानियल", card_invite_body: "सोफी र ड्यानियलको विवाहमा तपाईंलाई हार्दिक निमन्त्रणा छ।", landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } } },
+  { label: "With a photo", change: { cover: "/site/w-heart-s.jpg" } },
+];
+
 function Section({ title, note, cases, kind }: { title: string; note: string; cases: Case[]; kind: string }) {
   return (
     <section style={{ marginBottom: 40 }}>
@@ -72,6 +80,7 @@ export default function Studio() {
     <main style={{ background: "#e9e4da", minHeight: "100dvh", padding: 24, fontFamily: "system-ui, sans-serif" }}>
       <Section title="Studio · Christmas bow" note="Flagship design 1 of 5. Cards at phone width, then the guest page." cases={CHRISTMAS} kind="christmas" />
       <Section title="Studio · Blush rose" note="Flagship design 2 of 5. The envelope: /studio/envelope?kind=blush-rose (try &fx=petals, glow, confetti, sparkle)." cases={BLUSH} kind="blush-rose" />
+      <Section title="Studio · Blue garden" note="Flagship design 4 of 5. The envelope: /studio/envelope?kind=blue-garden (try &fx=petals, glow, sparkle)." cases={BLUE} kind="blue-garden" />
       <Section title="Studio · Crimson dahlia" note="Flagship design 3 of 5. The envelope: /studio/envelope?kind=crimson-dahlia (try &fx=petals, glow, sparkle)." cases={DAHLIA} kind="crimson-dahlia" />
     </main>
   );

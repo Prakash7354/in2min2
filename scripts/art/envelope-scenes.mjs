@@ -38,3 +38,13 @@ const cut3 = await sharp(W + "sprig-dahlia-1796587351320-1-no-bg.webp").trim().t
 const sprig3 = await sharp(cut3.data).resize(520, null, { kernel: "lanczos3" })
   .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + "dahlia-sprig.webp");
 console.log("dahlia-sprig.webp", sprig3.width, sprig3.height, Math.round(sprig3.size / 1024) + " KB");
+
+// Blue garden (flagship 4): a midnight-blue velvet table with blue hydrangeas, delphinium, white
+// anemones and eucalyptus round the edges and a candle, and a sprig tied with gold cord for the seal.
+const scene4 = await sharp(W + "scene-bluegarden-1796591302869-1-crisp.webp").resize(1080, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(OUT + "bluegarden-table.webp");
+console.log("bluegarden-table.webp", scene4.width, scene4.height, Math.round(scene4.size / 1024) + " KB");
+const cut4 = await sharp(W + "sprig-bluegarden-1796591307375-1-no-bg.webp").trim().toBuffer({ resolveWithObject: true });
+const sprig4 = await sharp(cut4.data).resize(520, null, { kernel: "lanczos3" })
+  .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + "bluegarden-sprig.webp");
+console.log("bluegarden-sprig.webp", sprig4.width, sprig4.height, Math.round(sprig4.size / 1024) + " KB");

@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, BLUSH_ROSE, CRIMSON_DAHLIA, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -155,6 +155,10 @@ export function kindDraft(kind: string): Draft {
     case "crimson-dahlia": return applyLook(draftOf("wedding", { title: "Olivia & James", stars: { relation: "The couple", names: "Olivia & James" },
       venueName: "Ashdown Manor, Forest Row", startTime: "16:00", cover: null, moreCovers: [],
       copy: { card_headline: "Olivia & James", card_invite_body: "Together with their families, Olivia and James request the pleasure of your company at their wedding." } }, 33), CRIMSON_DAHLIA);
+    // The fourth flagship design, Blue garden (owner, 6 Dec 2026): a wedding on the Blue garden look, two names, no photo.
+    case "blue-garden": return applyLook(draftOf("wedding", { title: "Sophie & Daniel", stars: { relation: "The couple", names: "Sophie & Daniel" },
+      venueName: "Hartwell House, Aylesbury", startTime: "14:00", cover: null, moreCovers: [],
+      copy: { card_headline: "Sophie & Daniel", card_invite_body: "Together with their families, Sophie and Daniel invite you to celebrate their wedding." } }, 40), BLUE_GARDEN);
     case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/newyear-s.jpg", startTime: "19:30",
       copy: { card_invite_body: "See out the old year and welcome the new one with us: music, dancing and a midnight countdown together." } }, 4);
     case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/office-s.jpg", venueName: "The Grand Hotel", startTime: "19:00",
