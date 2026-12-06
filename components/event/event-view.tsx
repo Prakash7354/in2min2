@@ -490,7 +490,7 @@ function Page({ d, now, a, reply, photos }: { d: EventViewData; now: number; a: 
       <WhenWhere d={d} a={a} />
       {/* The host's special instructions come first, before the running order (owner, 24 Nov 2026). */}
       {main.guest_note_box && (
-        <section className={s.section}>
+        <section className={`${s.section} ${s.sectionJoin}`}>
           <p className={s.note}>
             <span className={s.noteIcon} aria-hidden="true">i</span>
             <span>
@@ -782,7 +782,7 @@ function After({ d, a, photos, thumb }: { d: EventViewData; a: boolean; photos?:
 // Shown where a part of the page isn't ready yet, so guests know to come back to the same link.
 function ComingSoon({ children }: { children: ReactNode }) {
   return (
-    <section className={s.section}>
+    <section className={`${s.section} ${s.sectionJoin}`}>
       <p className={s.muted}>{children}</p>
     </section>
   );

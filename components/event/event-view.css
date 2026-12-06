@@ -2994,3 +2994,9 @@ button.ev-btn { cursor: pointer; }
 /* the column is narrower than Blush rose's (the ferns), so the day and month are set a little tighter */
 .ev-root[data-border="crimson_dahlia"] .ev-dateSide { letter-spacing: 0.07em; padding-inline: 0.6em; }
 .ev-root[data-border="crimson_dahlia"] .ev-cdhBottom { left: auto; width: 94%; }
+
+/* Small notes (the host's note, "coming soon") sit with the section above them instead of getting
+   a divider each, so a run of three dividers never builds up before "Can you come?" (6 Dec 2026). */
+.ev-root .ev-section.ev-sectionJoin { border-top: 0; padding-top: 0 !important; }
+.ev-root .ev-section.ev-sectionJoin::before,
+.ev-root .ev-section.ev-sectionJoin::after { display: none !important; }

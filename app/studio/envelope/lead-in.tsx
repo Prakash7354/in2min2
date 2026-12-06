@@ -20,7 +20,7 @@
 //     a live blur made headless Chrome drop the push-in's frames);
 //  5. warm light on the hands from the scene (baked into the picture by scripts/art/hand-phone.mjs),
 //     and a soft vignette;
-//  6. a faint in2min2.com from the landing to the end.
+//  6. (no logo or name on the clip: owner, 6 Dec 2026)
 // Every one of them is gone by the time the camera lands, so the plain clip carries on untouched.
 
 import { useEffect, useRef, type ReactNode } from "react";
@@ -47,7 +47,6 @@ export function LeadIn({ pic, backdrop, hook, title, children }: { pic: LeadPict
   const glass = useRef<HTMLSpanElement>(null);
   const note = useRef<HTMLDivElement>(null);
   const hookEl = useRef<HTMLDivElement>(null);
-  const mark = useRef<HTMLDivElement>(null);
   const ripple = useRef<HTMLSpanElement>(null);
 
   // the picture's screen, in frame units: as tall as the frame, centred
@@ -76,7 +75,7 @@ export function LeadIn({ pic, backdrop, hook, title, children }: { pic: LeadPict
     const vp = document.querySelector('meta[name="viewport"]');
     if (vp) vp.setAttribute("content", "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1");
     const fr = frame.current!, w = world.current!, s = screen.current!, p = photo.current!, b = back.current!;
-    const sh = shade.current!, g = glass.current!, n = note.current!, hk = hookEl.current, mk = mark.current!, r = ripple.current!;
+    const sh = shade.current!, g = glass.current!, n = note.current!, hk = hookEl.current, r = ripple.current!;
     const clip = (k: number) => {                // k 0: the phone's screen; 1: the whole frame
       const inset = side * (1 - k), round = pic.screen.r * f * (1 - k);
       s.style.clipPath = `inset(0 ${inset}px round ${round}px)`;
@@ -133,7 +132,6 @@ export function LeadIn({ pic, backdrop, hook, title, children }: { pic: LeadPict
             fr.style.overflowY = "visible"; fr.style.height = "auto"; // sideways it stays clipped: the ribbon slides off past the edge
             s.style.clipPath = "none"; s.style.height = "auto"; s.style.overflow = "visible";
             for (const el of [p, b, sh, g, n, r]) el.style.display = "none";
-            mk.dataset.on = "";
             done();
           }
         };
@@ -155,9 +153,7 @@ export function LeadIn({ pic, backdrop, hook, title, children }: { pic: LeadPict
         <span ref={glass} className="lead-glass" style={{ left: side, width: winW, borderRadius: pic.screen.r * f }} />
         {/* the notification that has just arrived */}
         <div ref={note} className="lead-note" style={{ left: side + 16, width: winW - 32 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- studio only */}
-          <img src="/brand/icon-512.png" alt="" />
-          <span><b>in2min2 <i>now</i></b>{title} · You’re invited 💌</span>
+          <span>{title} · You’re invited 💌</span>
         </div>
         {/* the hands (already lit warm and faded at the wrist by scripts/art/hand-phone.mjs) */}
         <div ref={photo} className="lead-photo" style={{ left, top, width: pw, height: ph }}>
@@ -169,7 +165,6 @@ export function LeadIn({ pic, backdrop, hook, title, children }: { pic: LeadPict
       </div>
       <div ref={shade} className="lead-vignette" />
       {hook ? <div ref={hookEl} className="lead-hook">{hook}</div> : null}
-      <div ref={mark} className="lead-mark">in2min2.com</div>
       <style>{`
         html, body { background: #120a0d; overflow-x: clip; }
         .lead-back { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 40%, #4a2030, #120a0d 75%) center / cover;
@@ -206,12 +201,6 @@ export function LeadIn({ pic, backdrop, hook, title, children }: { pic: LeadPict
           text-shadow: 0 2px 14px rgb(0 0 0 / 0.75); animation: lead-hook-in 0.6s ease-out 0.15s both; }
         .lead-hook[data-off] { animation: none; opacity: 0; transform: translateY(-8px); transition: opacity 0.3s ease-in, transform 0.3s ease-in; }
         @keyframes lead-hook-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-        /* the mark: small and faint, upper left, inside the safe area */
-        .lead-mark { position: fixed; left: 22px; top: 112px; z-index: 200; pointer-events: none; opacity: 0;
-          color: rgb(255 255 255 / 0.92); font: 700 13px/1 system-ui, sans-serif; letter-spacing: 0.04em;
-          padding: 6px 10px; border-radius: 999px; background: rgb(0 0 0 / 0.28);
-          transition: opacity 0.6s ease 0.3s; }
-        .lead-mark[data-on] { opacity: 0.85; }
         .lead-world .op-hand { display: none; } /* the real finger taps, not the drawn hand */
       `}</style>
     </>
