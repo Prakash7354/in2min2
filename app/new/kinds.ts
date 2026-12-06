@@ -58,9 +58,13 @@ const ROYAL_NAVY: Look = { key: "royal_navy", name: "Royal navy & gold", palette
 // Blush rose (flagship 2, owner, 6 Dec 2026): blush and dusty-rose roses, burgundy brush script, fine gold frame; its tall envelope is Rose dust on a wine-velvet table.
 export const BLUSH_ROSE: Look = { key: "blush_rose", name: "Blush rose", palette: "blush_rose", border: "blush_rose", textStyle: "brush_script", template: "classic", photoStyle: "arch",
   envelope: { shape: "portrait", colour: "rose_dust" } };
+// Crimson dahlia (flagship 3, owner, 6 Dec 2026): deep crimson dahlias and gilded leaves on warm cream, crimson copperplate script; its tall envelope is Ivory and gold on a walnut table.
+export const CRIMSON_DAHLIA: Look = { key: "crimson_dahlia", name: "Crimson dahlia", palette: "crimson_dahlia", border: "crimson_dahlia", textStyle: "copperplate", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "ivory" } };
 const GENERAL: Look[] = [
   HEIRLOOM,
   BLUSH_ROSE,
+  CRIMSON_DAHLIA,
   RUBY,
   EMERALD,
   ROYAL_NAVY,

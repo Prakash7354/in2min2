@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, BLUSH_ROSE, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, BLUSH_ROSE, CRIMSON_DAHLIA, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -151,6 +151,10 @@ export function kindDraft(kind: string): Draft {
     case "blush-rose": return applyLook(draftOf("wedding", { title: "Isabella & Thomas", stars: { relation: "The couple", names: "Isabella & Thomas" },
       venueName: "The Walled Garden, Hartley Park", startTime: "15:00", cover: null, moreCovers: [],
       copy: { card_headline: "Isabella & Thomas", card_invite_body: "Together with their families, Isabella and Thomas invite you to celebrate their wedding." } }, 26), BLUSH_ROSE);
+    // The third flagship design, Crimson dahlia (owner, 6 Dec 2026): a wedding on the Crimson dahlia look, two names, no photo.
+    case "crimson-dahlia": return applyLook(draftOf("wedding", { title: "Olivia & James", stars: { relation: "The couple", names: "Olivia & James" },
+      venueName: "Ashdown Manor, Forest Row", startTime: "16:00", cover: null, moreCovers: [],
+      copy: { card_headline: "Olivia & James", card_invite_body: "Together with their families, Olivia and James request the pleasure of your company at their wedding." } }, 33), CRIMSON_DAHLIA);
     case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/newyear-s.jpg", startTime: "19:30",
       copy: { card_invite_body: "See out the old year and welcome the new one with us: music, dancing and a midnight countdown together." } }, 4);
     case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/office-s.jpg", venueName: "The Grand Hotel", startTime: "19:00",

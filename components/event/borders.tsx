@@ -361,6 +361,11 @@ const ROSE_GLINTS: Record<"top" | "bottom", [number, number, 0 | 1][]> = {
   top: [[64, 9, 0], [85, 3, 0], [95, 27, 0], [79, 41, 0], [93, 58, 0], [5, 70, 0], [8, 87, 0]],
   bottom: [[92.5, 3, 0], [98, 16, 0], [11, 34, 0], [18, 42, 0], [3.5, 58, 0], [36, 87, 0], [27, 80, 0]],
 };
+// gold glints on the dahlias' gold centres and the gold dots (percent of each piece)
+const DAHLIA_GLINTS: Record<"top" | "bottom", [number, number, 0 | 1][]> = {
+  top: [[16.5, 15.7, 1], [40.6, 6.7, 0], [56.5, 1.5, 0], [72.5, 12.5, 0], [60, 27, 0], [2.5, 93, 0]],
+  bottom: [[89, 80, 1], [69, 94.3, 0], [96.8, 5.5, 0], [51.7, 79.4, 0], [84, 30, 0]],
+};
 function Glints({ at, set = BOW_STARS }: { at: keyof typeof BOW_STARS; set?: Record<"top" | "bottom", [number, number, 0 | 1][]> }) {
   return (
     <>
@@ -389,6 +394,17 @@ function BlushRose() {
       <span className="ev-bsr ev-bsrRail" />
       <span className="ev-bsr ev-bsrTop"><Glints at="top" set={ROSE_GLINTS} /></span>
       <span className="ev-bsr ev-bsrBottom"><Glints at="bottom" set={ROSE_GLINTS} /></span>
+    </>
+  );
+}
+
+// Crimson dahlia (flagship 3, owner, 6 Dec 2026): the frame, then the dahlias above it.
+function CrimsonDahlia() {
+  return (
+    <>
+      <span className="ev-cdh ev-cdhRail" />
+      <span className="ev-cdh ev-cdhTop"><Glints at="top" set={DAHLIA_GLINTS} /></span>
+      <span className="ev-cdh ev-cdhBottom"><Glints at="bottom" set={DAHLIA_GLINTS} /></span>
     </>
   );
 }
@@ -1509,6 +1525,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   golden_poinsettia: GoldenPoinsettia,
   christmas_bow: ChristmasBow,
   blush_rose: BlushRose,
+  crimson_dahlia: CrimsonDahlia,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
   ornate: Ornate,

@@ -28,3 +28,13 @@ const cut2 = await sharp(W + "sprig-blush-1796579068456-2-no-bg.webp").trim().to
 const sprig2 = await sharp(cut2.data).resize(520, null, { kernel: "lanczos3" })
   .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + "blush-sprig.webp");
 console.log("blush-sprig.webp", sprig2.width, sprig2.height, Math.round(sprig2.size / 1024) + " KB");
+
+// Crimson dahlia (flagship 3): a round walnut table with crimson dahlias, gold leaves and ferns round
+// the edges and a candle, and a dahlia sprig tied with gold cord for the seal.
+const scene3 = await sharp(W + "scene-dahlia-1796587352647-1-crisp.webp").resize(1080, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(OUT + "dahlia-table.webp");
+console.log("dahlia-table.webp", scene3.width, scene3.height, Math.round(scene3.size / 1024) + " KB");
+const cut3 = await sharp(W + "sprig-dahlia-1796587351320-1-no-bg.webp").trim().toBuffer({ resolveWithObject: true });
+const sprig3 = await sharp(cut3.data).resize(520, null, { kernel: "lanczos3" })
+  .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + "dahlia-sprig.webp");
+console.log("dahlia-sprig.webp", sprig3.width, sprig3.height, Math.round(sprig3.size / 1024) + " KB");
