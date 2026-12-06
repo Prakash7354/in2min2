@@ -56,3 +56,6 @@ supabase/.branches/
 # The owner's own design and music folders (originals; never committed)
 /images/
 /music/
+
+# social clips (made by scripts/dev/make-clip.mjs)
+/clips/
