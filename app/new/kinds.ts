@@ -42,7 +42,8 @@ export const MORE_TYPES = EVENT_TYPES.map((t) => t.key).filter((k) => !FIRST_TYP
 // Colours, border, letters, layout and photo shape chosen together, so the
 // host chooses once instead of six times.
 
-export type Look = { key: string; name: string; palette: string; border: BorderKey; textStyle: TextStyle; template: Template; photoStyle: PhotoStyle };
+// `envelope`: a flagship look also brings its own envelope (the tall one, in its own colour) and, through its border, its own scene and opening effects.
+export type Look = { key: string; name: string; palette: string; border: BorderKey; textStyle: TextStyle; template: Template; photoStyle: PhotoStyle; envelope?: { shape: string; colour: string } };
 // Royal red & gold and Regimental (owner, 16 Nov 2026): in the style of the
 // community's favourite printed cards, and for regimental days.
 const ROYAL: Look = { key: "sindoor", name: "Royal red & gold", palette: "sindoor", border: "royal", textStyle: "heritage", template: "classic", photoStyle: "heart" };
@@ -54,8 +55,12 @@ const HEIRLOOM: Look = { key: "heirloom", name: "Heirloom ivory", palette: "heir
 const RUBY: Look = { key: "ruby", name: "Ruby & gold", palette: "ruby_foil", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
 const EMERALD: Look = { key: "emerald", name: "Emerald & gold", palette: "emerald_foil", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
 const ROYAL_NAVY: Look = { key: "royal_navy", name: "Royal navy & gold", palette: "royal_navy_foil", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
+// Blush rose (flagship 2, owner, 6 Dec 2026): blush and dusty-rose roses, burgundy brush script, fine gold frame; its tall envelope is Rose dust on a wine-velvet table.
+export const BLUSH_ROSE: Look = { key: "blush_rose", name: "Blush rose", palette: "blush_rose", border: "blush_rose", textStyle: "brush_script", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "rose_dust" } };
 const GENERAL: Look[] = [
   HEIRLOOM,
+  BLUSH_ROSE,
   RUBY,
   EMERALD,
   ROYAL_NAVY,
@@ -90,12 +95,13 @@ export function looksFor(typeKey: string | null): Look[] {
     key: "own", name: `Made for ${t.label.toLowerCase()}`, palette: t.palette, border: (t.borders?.[0] ?? "none") as BorderKey,
     textStyle: t.textStyle, template: t.theme as Template, photoStyle: t.photoStyle,
   } : null;
-  const pool = t?.sensitive ? CALM : t?.scale === "community" ? [...COMMUNITY_LOOKS, ...GENERAL.slice(0, 3)] : GENERAL;
+  const pool = t?.sensitive ? CALM : t?.scale === "community" ? [...COMMUNITY_LOOKS, HEIRLOOM, RUBY, EMERALD] : GENERAL;
   return [...(own ? [own] : []), ...pool.filter((l) => l.palette !== own?.palette)];
 }
 
 export function applyLook(d: Draft, l: Look): Draft {
-  return { ...d, palette: l.palette, border: l.border, textStyle: l.textStyle, template: l.template, photoStyle: l.photoStyle };
+  return { ...d, palette: l.palette, border: l.border, textStyle: l.textStyle, template: l.template, photoStyle: l.photoStyle,
+    ...(l.envelope ? { envShape: l.envelope.shape, envColour: l.envelope.colour } : {}) };
 }
 
 // Which look a draft is wearing, if it's one of the complete looks.

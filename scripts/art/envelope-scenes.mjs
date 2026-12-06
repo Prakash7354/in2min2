@@ -17,3 +17,14 @@ const sprig = await sharp(cut.data).extract({ left: 0, top: 0, width: cut.info.w
   .resize(520, null, { kernel: "lanczos3" })
   .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + "christmas-sprig.webp");
 console.log("christmas-sprig.webp", sprig.width, sprig.height, Math.round(sprig.size / 1024) + " KB");
+
+// Blush rose (flagship 2): a wine-velvet table with roses round the edges, and a rose sprig for the seal.
+// The sprig's cast shadow is removed by the cut-out; the picture is trimmed to the flowers.
+const W = "images/recraft-drafts/wedding/";
+const scene2 = await sharp(W + "scene-blush-1796579069717-1-crisp.webp").resize(1080, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(OUT + "blush-table.webp");
+console.log("blush-table.webp", scene2.width, scene2.height, Math.round(scene2.size / 1024) + " KB");
+const cut2 = await sharp(W + "sprig-blush-1796579068456-2-no-bg.webp").trim().toBuffer({ resolveWithObject: true });
+const sprig2 = await sharp(cut2.data).resize(520, null, { kernel: "lanczos3" })
+  .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + "blush-sprig.webp");
+console.log("blush-sprig.webp", sprig2.width, sprig2.height, Math.round(sprig2.size / 1024) + " KB");

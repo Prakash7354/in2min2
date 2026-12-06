@@ -21,7 +21,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { createPortal } from "react-dom";
 import { Icon, type IconName } from "@/components/icons";
 import { TapHand } from "@/components/tap-hand";
-import { backdropImage, backdropOf, ENVELOPE_SCENES, envelopeColourOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, washCss, washOf } from "@/lib/catalog";
+import { backdropImage, backdropOf, envelopeSceneOf, type EnvelopeEffect, envelopeColourOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, washCss, washOf } from "@/lib/catalog";
 import { envelopeFrom, envelopeTo, formatDate, openedKey, type EventViewData } from "@/lib/event-view";
 import EventView, { eventVars } from "./event-view";
 import { eventFontVariables } from "./fonts";
@@ -69,22 +69,71 @@ type Props = {
   embedded?: boolean;
   autoOpen?: number;
   onDone?: () => void;
+  fx?: EnvelopeEffect[];     // the studio: try other effects than the scene's own
 };
 
-// Gold sparks, thrown out in every direction from the seal (angle, distance, size, delay).
+// What bursts out of the seal as it breaks away (catalog ENVELOPE_EFFECTS). All of it is worked out
+// from the piece's number, never at random, so the page the server draws is the page the phone draws.
+const rnd = (i: number, k: number) => ((i * 9301 + k * 49297 + 12345) % 233280) / 233280;
+const px = (n: number) => `${n.toFixed(1)}cqw`;
+
+// Gold and white sparks, thrown out in every direction (angle, distance, size, delay).
 const SPARKS = Array.from({ length: 44 }, (_, i) => {
   const a = (i / 44) * Math.PI * 2 + (i % 3) * 0.19;
   const r = 20 + ((i * 37) % 44);
-  return { "--sx": `${(Math.cos(a) * r).toFixed(1)}cqw`, "--sy": `${(Math.sin(a) * r * 1.1).toFixed(1)}cqw`, "--ss": `${(3 + (i * 5) % 6) / 4}`, "--sd": `${((i * 29) % 12) / 100}s` } as React.CSSProperties;
+  return { "--sx": px(Math.cos(a) * r), "--sy": px(Math.sin(a) * r * 1.1), "--ss": `${(3 + (i * 5) % 6) / 4}`, "--sd": `${((i * 29) % 12) / 100}s` } as React.CSSProperties;
 });
+// A few lights that drift up from the glow.
+const MOTES = Array.from({ length: 16 }, (_, i) => {
+  const a = rnd(i, 1) * Math.PI * 2, r = 12 + rnd(i, 2) * 40;
+  return { "--mx": px(Math.cos(a) * r), "--my": px(Math.sin(a) * r * 0.9 - 6 - rnd(i, 3) * 16), "--md": `${(0.1 + rnd(i, 4) * 0.7).toFixed(2)}s`, "--ms": `${(0.5 + rnd(i, 5) * 0.9).toFixed(2)}` } as React.CSSProperties;
+});
+const RAYS = Array.from({ length: 14 }, (_, i) => ({ "--rr": `${(i * 360) / 14 + (i % 2) * 5}deg`, "--rl": `${(46 + rnd(i, 7) * 34).toFixed(0)}cqw` } as React.CSSProperties));
+// Petals and confetti: thrown up and out in a loose fan (bx, by), then falling and turning (dx, dy).
+function pieces(n: number, kind: "petals" | "confetti", colours: string[]) {
+  return Array.from({ length: n }, (_, i) => {
+    // spread by the golden angle with a little wobble, so it never looks arranged
+    const a = -Math.PI / 2 + (((i * 0.61803398875) % 1) - 0.5) * Math.PI * 1.45 + (rnd(i, 1) - 0.5) * 0.5;
+    const R = (kind === "petals" ? 18 : 14) + rnd(i, 2) * (kind === "petals" ? 44 : 34);
+    const bx = Math.cos(a) * R, by = Math.sin(a) * R * (0.7 + rnd(i, 8) * 0.5) - 4;
+    const dx = bx * (1.05 + rnd(i, 3) * 0.45) + (rnd(i, 4) - 0.5) * 22, dy = Math.abs(by) * 0.2 + 46 + rnd(i, 5) * 70;
+    return {
+      "--bx": px(bx), "--by": px(by), "--dx": px(dx), "--dy": px(dy),
+      "--ps": `${(kind === "petals" ? 4.6 + rnd(i, 6) * 3.4 : 1.5 + rnd(i, 6) * 1.1).toFixed(2)}cqw`,
+      "--pr": `${Math.round(240 + rnd(i, 9) * 420) * (i % 2 ? 1 : -1)}deg`, "--pd": `${(2.0 + rnd(i, 10) * 0.45).toFixed(2)}s`, "--pl": `${(rnd(i, 11) * 0.22).toFixed(2)}s`,
+      "--sw": `${(2.5 + rnd(i, 12) * 4.5).toFixed(1)}cqw`, "--pc": colours[Math.floor(rnd(i, 13) * colours.length)],
+    } as React.CSSProperties;
+  });
+}
+const PETAL_COLOURS = ["#FFD9DF", "#F4A3B5", "#E0617F", "#C23B5E", "#F8C1CB", "#9E2748"];
+const CONFETTI_COLOURS = ["#F3C969", "#E8607A", "#FFFFFF", "#5BB4E5", "#7ACB8A", "#B58AE0"];
 
-export function Opening({ data, title, to, id, preview, embedded = false, autoOpen, onDone }: Props) {
+function Burst({ fx, colours }: { fx: EnvelopeEffect[]; colours?: { petals?: string[]; confetti?: string[] } }) {
+  const petals = fx.includes("petals") ? pieces(30, "petals", colours?.petals?.length ? colours.petals : PETAL_COLOURS) : [];
+  const confetti = fx.includes("confetti") ? pieces(36, "confetti", colours?.confetti?.length ? colours.confetti : CONFETTI_COLOURS) : [];
+  return (
+    <>
+      {fx.includes("glow") && (
+        <span className="op-glow">
+          <span className="op-rays">{RAYS.map((k, i) => <i key={i} style={k} />)}</span>
+          <span className="op-motes">{MOTES.map((k, i) => <i key={i} style={k} />)}</span>
+        </span>
+      )}
+      {petals.length > 0 && <span className="op-petals">{petals.map((k, i) => <i key={i} style={k}><u><b /></u></i>)}</span>}
+      {confetti.length > 0 && <span className="op-confetti">{confetti.map((k, i) => <i key={i} style={k} data-round={i % 3 === 0 ? "" : undefined}><u><b /></u></i>)}</span>}
+      {fx.includes("sparkle") && <span className="op-sparks">{SPARKS.map((k, i) => <i key={i} style={k} />)}</span>}
+    </>
+  );
+}
+
+export function Opening({ data, title, to, id, preview, embedded = false, autoOpen, onDone, fx: fxChoice }: Props) {
   const already = useSyncExternalStore(noop, () => !preview && !embedded && seen(id), () => false);
   // How it's closed: the gold wax seal, or a ribbon or bow that untie (Heirloom stage 2). Not for memorials.
   // Its shape: the tall portrait envelope (flagship designs, 6 Dec 2026) always has the wax
   // seal with a sprig, and the real card rises out of it. Not for memorials.
   const portrait = !data.sensitive && envelopeShapeOf(data.envShape) === "portrait";
-  const scene = portrait ? ENVELOPE_SCENES[data.typeKey] : undefined;
+  const scene = portrait ? envelopeSceneOf(data.border, data.typeKey) : undefined;
+  const fx: EnvelopeEffect[] = fxChoice ?? scene?.fx ?? ["sparkle"];
   const tie = data.sensitive || portrait ? null : envelopeSealOf(data.envSeal);
   const [now] = useState(() => Date.now());
   const [phase, setPhase] = useState<"closed" | "opening" | "gone">("closed");
@@ -189,8 +238,8 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
             <span className="op-pribbon"><span className="op-pband" /><span className="op-ptail" /><span className="op-ptail" data-r="" /></span>
             <span className="op-psheen" />
             {scene && <span className="op-psprig" style={{ backgroundImage: `url(${scene.sprig})` }} />}
-            {/* A surprise: gold sparks burst from the seal as it breaks away (owner, 6 Dec 2026) */}
-            <span className="op-sparks">{SPARKS.map((k, i) => <i key={i} style={k} />)}</span>
+            {/* A surprise as the seal breaks away (owner, 6 Dec 2026): sparks, a glow, petals or confetti, whichever the design has */}
+            <Burst fx={fx} colours={scene?.fxColours} />
             <span className="op-seal op-pseal"><span data-two={seal.length > 2 ? "" : undefined}>{seal}</span></span>
           </span>
           <span className="op-hand">

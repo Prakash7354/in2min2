@@ -30,23 +30,40 @@ function view(kind: string, change: Partial<Draft>) {
   return toViewData({ ...d, ...change, copy: { ...d.copy, ...headline, ...(change.copy ?? {}) } });
 }
 
-export default function Studio() {
+const BLUSH: Case[] = [
+  { label: "The sample", change: {} },
+  { label: "Long names and place", change: { title: "Alexandra & Christopher", stars: { relation: "The couple", names: "Alexandra & Christopher" }, venueName: "Hartley Park Walled Garden and Orangery, Basingstoke Road, Reading", startTime: "14:30", endTime: "23:00", copy: { card_headline: "Alexandra & Christopher" } as Draft["copy"] } },
+  { label: "One name (a birthday)", change: { eventType: "birthday", title: "Amelia’s 30th birthday", stars: { relation: "The birthday star", names: "Amelia" }, milestone: "30th", copy: { card_headline: "Amelia’s 30th birthday", card_invite_body: "Come and celebrate Amelia’s 30th with us: champagne, dinner and dancing." } as Draft["copy"] } },
+  { label: "English and Nepali", change: { languages: ["en", "ne"], translation: { card_headline: "इजाबेला र थोमस", card_invite_body: "इजाबेला र थोमसको विवाहमा तपाईंलाई हार्दिक निमन्त्रणा छ।", landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } } },
+  { label: "With a photo", change: { cover: "/site/w-heart-s.jpg" } },
+];
+
+function Section({ title, note, cases, kind }: { title: string; note: string; cases: Case[]; kind: string }) {
   return (
-    <main style={{ background: "#e9e4da", minHeight: "100dvh", padding: 24, fontFamily: "system-ui, sans-serif" }}>
-      <h1 style={{ fontSize: 20, margin: "0 0 4px" }}>Studio · Christmas bow</h1>
-      <p style={{ margin: "0 0 20px", color: "#555", fontSize: 14 }}>Flagship design 1 of 5. Cards at phone width, then the guest page.</p>
+    <section style={{ marginBottom: 40 }}>
+      <h1 style={{ fontSize: 20, margin: "0 0 4px" }}>{title}</h1>
+      <p style={{ margin: "0 0 20px", color: "#555", fontSize: 14 }}>{note}</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
-        {CHRISTMAS.map((c) => (
+        {cases.map((c) => (
           <figure key={c.label} style={{ margin: 0, width: 360 }}>
             <figcaption style={{ fontSize: 13, color: "#444", margin: "0 0 6px" }}>{c.label}</figcaption>
-            <EventView data={view("christmas", c.change)} view="card" now={NOW} />
+            <EventView data={view(kind, c.change)} view="card" now={NOW} />
           </figure>
         ))}
         <figure style={{ margin: 0, width: 390 }}>
           <figcaption style={{ fontSize: 13, color: "#444", margin: "0 0 6px" }}>Guest page</figcaption>
-          <EventView data={view("christmas", {})} view="page" now={NOW} />
+          <EventView data={view(kind, {})} view="page" now={NOW} />
         </figure>
       </div>
+    </section>
+  );
+}
+
+export default function Studio() {
+  return (
+    <main style={{ background: "#e9e4da", minHeight: "100dvh", padding: 24, fontFamily: "system-ui, sans-serif" }}>
+      <Section title="Studio · Christmas bow" note="Flagship design 1 of 5. Cards at phone width, then the guest page." cases={CHRISTMAS} kind="christmas" />
+      <Section title="Studio · Blush rose" note="Flagship design 2 of 5. The envelope: /studio/envelope?kind=blush-rose (try &fx=petals, glow, confetti, sparkle)." cases={BLUSH} kind="blush-rose" />
     </main>
   );
 }

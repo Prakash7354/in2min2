@@ -8,7 +8,7 @@
 
 export type Scale = "personal" | "celebration" | "community";
 export type Template = "classic" | "modern" | "festive" | "sport";
-export type TextStyle = "classic" | "formal" | "executive" | "elegant" | "calligraphy" | "gold_foil" | "heritage" | "contemporary" | "clean" | "bold" | "playful" | "handwritten";
+export type TextStyle = "classic" | "formal" | "executive" | "elegant" | "calligraphy" | "brush_script" | "gold_foil" | "heritage" | "contemporary" | "clean" | "bold" | "playful" | "handwritten";
 export type PhotoStyle = "hero" | "arch" | "polaroid" | "split" | "heart" | "oval" | "fade" | "curve" | "scatter";
 export type Parking = "unknown" | "none" | "free" | "paid" | "street";
 export type PlanKey = "popup" | "season" | "half_year" | "keepsake" | "community" | "festive" | "memorial";
@@ -56,7 +56,7 @@ export type EventType = {
 
 export const EVENT_TYPES: EventType[] = [
   { key: "birthday", tag: "popular", label: "Birthday", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: true, sensitive: false,
-    line: "Any age, any size", starLabel: "The birthday person", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
+    line: "Any age, any size", starLabel: "The birthday person", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "blush_rose", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
   { key: "pasni", tag: "popular", label: "Pasni (rice feeding)", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Baby's first rice", starLabel: "The child", palette: "marigold_indigo", textStyle: "heritage", borders: ["marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "party", label: "Party", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: false, sensitive: false,
@@ -64,11 +64,11 @@ export const EVENT_TYPES: EventType[] = [
   { key: "ceremony", label: "Family ceremony", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Puja, naming, blessing", starLabel: "Who it's for", palette: "saffron", textStyle: "heritage", borders: ["marigold", "mandala", "imperial_gold", "royal", "dhaka", "ornate"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "wedding", tag: "popular", label: "Wedding", scale: "celebration", theme: "classic", toggles: { gift_registry: true, guestbook: true }, repeatsYearly: true, sensitive: false,
-    line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "golden_lotus", "watercolour_frame", "royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "mandala", "fine_line", "imperial_gold"], photoStyle: "arch", tone: "Formal and elegant" },
+    line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "blush_rose", "golden_lotus", "watercolour_frame", "royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "mandala", "fine_line", "imperial_gold"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "engagement", label: "Engagement", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: false, sensitive: false,
-    line: "Tika, ring ceremony", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "golden_lotus", "watercolour_frame", "imperial_gold", "floral", "royal", "red_roses", "watercolour_roses", "golden_leaves", "ornate", "art_deco", "stars"], photoStyle: "arch", tone: "Warm and welcoming" },
+    line: "Tika, ring ceremony", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "blush_rose", "golden_lotus", "watercolour_frame", "imperial_gold", "floral", "royal", "red_roses", "watercolour_roses", "golden_leaves", "ornate", "art_deco", "stars"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "anniversary", label: "Wedding anniversary", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
-    line: "Silver, golden or any year", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "golden_lotus", "watercolour_frame", "imperial_gold", "art_deco", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line"], photoStyle: "arch", tone: "Warm and welcoming" },
+    line: "Silver, golden or any year", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "blush_rose", "golden_lotus", "watercolour_frame", "imperial_gold", "art_deco", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "bratabandha", label: "Bratabandha", scale: "celebration", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Sacred thread ceremony", starLabel: "The boy", palette: "saffron", textStyle: "heritage", borders: ["imperial_gold", "mandala", "royal", "marigold", "dhaka", "ornate"], photoStyle: "arch", tone: "Festive and joyful" },
   { key: "reunion", tag: "new", label: "Reunion or regimental day", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
@@ -359,6 +359,9 @@ export const PALETTES: Palette[] = [
     party: ["#F1D28A", "#D2A848", "#FFF8E6", "#3DBE82", "#12684F", "#F2C4BF"] },
   { key: "royal_navy_foil", tag: "new", name: "Royal Navy & Gold", family: "Luxe", dark: true, bg: "#0E1B4D", bg2: "#22398A", wash: "glow", main: "#EFCF86", onMain: "#0A1544", accent: "#D4AE55", onAccent: "#0A1544", soft: "#0A1544", ink: "#FFFFFF", muted: "#CBD5F0",
     party: ["#EFCF86", "#D4AE55", "#FFFFFF", "#6C8CFF", "#22398A", "#9CC9F5"] },
+  // Blush rose (flagship 2, 6 Dec 2026): warm blush ivory, deep burgundy script, soft gold, plum ink, as on printed rose stationery.
+  { key: "blush_rose", tag: "new", name: "Blush Rose", family: "Luxe", bg: "#FFF5EF", bg2: "#F8E4DE", wash: "up", main: "#8A1F3F", onMain: "#FFFFFF", accent: "#A87A22", onAccent: "#1D1405", soft: "#F6E1DB", ink: "#4A1D2B", muted: "#7A5560",
+    party: ["#8A1F3F", "#C98A94", "#E9B8BE", "#B88A3A", "#7C8F78", "#F6E1DB"] },
   // Formal: regimental days, memorials, corporate, charities, anniversaries
   { key: "navy_gold", tag: "popular", name: "Navy & Gold", family: "Formal", bg: "#FBF8F1", main: "#14213D", onMain: "#FFFFFF", accent: "#C9A23F", onAccent: "#14213D", soft: "#ECE5D3", ink: "#14213D", muted: "#535A6B" },
   { key: "regimental", name: "Regimental Green", family: "Formal", bg: "#F7F5EE", main: "#1F3A2E", onMain: "#FFFFFF", accent: "#B8973A", onAccent: "#13261D", soft: "#E3E6D8", ink: "#13261D", muted: "#4F5B52" },
@@ -512,6 +515,9 @@ export const TEXT_STYLES: TextStyleDef[] = [
     display: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
   { key: "calligraphy", name: "Calligraphy", feel: "Flowing script for weddings",
     display: `var(--f-great-vibes), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
+  // Brush script (flagship Blush rose, 6 Dec 2026): a confident hand-lettered script with more weight than Calligraphy, as on printed rose and floral stationery.
+  { key: "brush_script", name: "Brush script", feel: "A confident hand-lettered script: weddings and birthdays",
+    display: `var(--f-style-script), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
   // Gold foil (owner, 30 Nov 2026): the luxury script in shimmering gold, always gold whatever the page's colours; the Heirloom ivory start look uses it.
   { key: "gold_foil", name: "Gold foil", feel: "Shimmering gold script: the most luxurious",
     display: `var(--f-great-vibes), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
@@ -619,14 +625,14 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
+  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "blush_rose" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
   | "football_ribbons" | "stadium_lights";
 
 // Flagship designs (owner, 6 Dec 2026): printed-stationery quality. With one of these
 // borders the words take the stationery layout: script title with its last word in spaced
 // capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
 // block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
-export const STATIONERY_BORDERS: BorderKey[] = ["christmas_bow"];
+export const STATIONERY_BORDERS: BorderKey[] = ["christmas_bow", "blush_rose"];
 export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; premium?: boolean }[] = [
@@ -636,6 +642,7 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "gold_flower_frame", tag: "new", premium: true, name: "Gold flower frame", line: "A double gold frame, gold line-art flowers and a fine damask edge: the most luxurious" },
   { key: "watercolour_frame", tag: "new", premium: true, name: "Watercolour garden frame", line: "Soft painted roses and fine gold lines, in gentle colours: weddings, anniversaries and birthdays; best on light colours" },
   { key: "golden_lotus", tag: "new", premium: true, name: "Golden lotus", line: "Rich gold and red lotus corners with a double gold line: weddings, engagements, anniversaries and big days" },
+  { key: "blush_rose", tag: "new", premium: true, name: "Blush rose", line: "Blush and dusty-rose garden roses, a plum dahlia and fine gold line leaves, with a thin gold frame: weddings, engagements, anniversaries and birthdays; best on ivory" },
   { key: "golden_poinsettia", tag: "new", premium: true, name: "Golden poinsettia", line: "Rich red poinsettias, holly, gold scrolls, a gold bow and baubles: Christmas; best on deep red, deep green or navy" },
   { key: "christmas_bow", tag: "new", premium: true, name: "Christmas bow", line: "A red satin bow, pine garland and hanging baubles above, holly below, gold stars and a fine red frame: Christmas; best on ivory" },
   { key: "christmas_presents", tag: "new", premium: true, name: "Pine and presents", line: "Fir, holly and berries in one corner, a pile of presents in the other, with twinkling lights: Christmas" },
@@ -812,9 +819,24 @@ export const STARTING_ENV_SHAPE: Record<string, EnvelopeShape> = { christmas: "p
 
 // What the portrait envelope sits on, per kind of event, and what is tucked under its seal
 // (Recraft art, scripts/art/envelope-scenes.mjs). Kinds without one keep the envelope colour's screen.
-export const ENVELOPE_SCENES: Record<string, { file: string; sprig: string; dark: boolean }> = {
-  christmas: { file: "/art/scenes/christmas-table.webp", sprig: "/art/scenes/christmas-sprig.webp", dark: true },
+//
+// What bursts out of the seal as it breaks away (owner, 6 Dec 2026: "natural", and a few to choose between for each flagship):
+//   sparkle  fine gold and white sparks, like New Year sparklers
+//   glow     a soft warm light swelling out of the seal, with slow rays and a few drifting lights
+//   petals   petals thrown out, then drifting down and turning as they fall
+//   confetti little paper pieces thrown up, then fluttering down
+// `fx` is the list for a scene (sparkle alone when it has none); `fxColours` colours its petals and confetti (confetti is multicoloured when not given).
+// A scene is found by the border first (a flagship design, such as Blush rose), then by the kind of event.
+export type EnvelopeEffect = "sparkle" | "glow" | "petals" | "confetti";
+export const ENVELOPE_EFFECTS: EnvelopeEffect[] = ["sparkle", "glow", "petals", "confetti"];
+export type EnvelopeScene = { file: string; sprig: string; dark: boolean; fx?: EnvelopeEffect[]; fxColours?: Partial<Record<"petals" | "confetti", string[]>> };
+export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
+  christmas: { file: "/art/scenes/christmas-table.webp", sprig: "/art/scenes/christmas-sprig.webp", dark: true, fx: ["sparkle"] },
+  blush_rose: { file: "/art/scenes/blush-table.webp", sprig: "/art/scenes/blush-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+    fxColours: { petals: ["#FFD9DF", "#F4A3B5", "#E0617F", "#C23B5E", "#F8C1CB", "#9E2748"] } },
 };
+export const envelopeSceneOf = (border: string | null | undefined, typeKey: string | null | undefined): EnvelopeScene | undefined =>
+  (border && ENVELOPE_SCENES[border]) || (typeKey && ENVELOPE_SCENES[typeKey]) || undefined;
 
 export const MUSIC: Track[] = [
   { key: "happy_birthday", name: "Happy Birthday", line: "A cheerful party tune", file: "/music/happy-birthday-1.m4a", seconds: 69, loop: [0, 67.4],

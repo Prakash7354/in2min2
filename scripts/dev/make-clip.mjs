@@ -4,6 +4,9 @@
 // in ~/in2min2-tools) and `npm run dev` (or the live site via BASE) running.
 //
 //   node scripts/dev/make-clip.mjs christmas [outDir]      -> clips/christmas.mp4
+//   node scripts/dev/make-clip.mjs blush-rose              -> clips/blush-rose.mp4   (the "kind" is a sample in lib/site-samples.ts kindDraft)
+//   FX=confetti OPENING_ONLY=1 node scripts/dev/make-clip.mjs blush-rose   -> clips/blush-rose-confetti.mp4: just the opening,
+//   with another effect than the design's own (sparkle, glow, petals, confetti; several with commas), to compare them
 //
 // Method: Chrome's screencast sends each frame with its time; the frames are written out and
 // ffmpeg joins them keeping those times, and it stops as the page finishes (no end card, so it loops).
@@ -16,6 +19,8 @@ import { join } from "node:path";
 const kind = process.argv[2] ?? "christmas";
 const outDir = process.argv[3] ?? "clips";
 const BASE = process.env.BASE ?? "http://localhost:3100";
+const FX = process.env.FX ?? "";
+const OPENING_ONLY = !!process.env.OPENING_ONLY;
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const FFMPEG = process.env.FFMPEG ?? [join(homedir(), "in2min2-tools/ffmpeg"), "/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg"].find(existsSync) ?? "ffmpeg";
 if (spawnSync(FFMPEG, ["-version"]).status !== 0) { console.error("ffmpeg not found. Set FFMPEG=/path/to/ffmpeg"); process.exit(1); }
@@ -47,7 +52,7 @@ const run = async (expr) => (await send("Runtime.evaluate", { expression: expr, 
 // 540 x 960 css pixels at 2x = 1080 x 1920
 await send("Page.enable"); await send("Runtime.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: 540, height: 960, deviceScaleFactor: 2, mobile: true });
-await send("Page.navigate", { url: `${BASE}/studio/envelope?kind=${kind}` });
+await send("Page.navigate", { url: `${BASE}/studio/envelope?kind=${kind}${FX ? `&fx=${FX}` : ""}` });
 await sleep(3500); // fonts, pictures and the closed envelope
 await run(`document.head.append(Object.assign(document.createElement("style"), { textContent: "nextjs-portal{display:none!important}" }))`); // the dev badge
 
@@ -55,9 +60,12 @@ await send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1080
 await sleep(1800); // the closed envelope, sitting still
 await run(`(document.querySelector(".op-penv") ?? document.body).click()`); // the guest taps
 await sleep(2700); // sparks, the card up in a split second, then the page
+if (OPENING_ONLY) await sleep(800);
+else {
 // the page scrolls up at one steady, unhurried speed (a short ease-in), and the video stops the moment it does,
 // so a clip played over and over never makes anyone wait
 await run(`new Promise((res) => { const el = document.scrollingElement; const max = Math.min(el.scrollHeight - innerHeight, 1500); const v = max / 6200; const t0 = performance.now(); const step = (t) => { const ms = t - t0; const ease = Math.min(1, ms / 500); el.scrollTop = Math.min(max, v * (ms - 250 * ease)); el.scrollTop >= max ? res() : requestAnimationFrame(step); }; requestAnimationFrame(step); })`);
+}
 await send("Page.stopScreencast");
 
 ws.close(); chrome.kill();
@@ -72,7 +80,7 @@ frames.forEach((f, i) => {
 });
 lines.push(`file '${`f${String(frames.length - 1).padStart(5, "0")}.jpg`}'`); // last line repeated, as concat requires
 writeFileSync(join(work, "list.txt"), lines.join("\n"));
-const out = join(outDir, `${kind}.mp4`);
+const out = join(outDir, `${kind}${FX ? `-${FX.replace(/,/g, "-")}` : ""}.mp4`);
 const r = spawnSync(FFMPEG, ["-y", "-f", "concat", "-safe", "0", "-i", join(work, "list.txt"), "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", "-an", out], { stdio: "inherit" });
 if (r.status !== 0) process.exit(1);
 rmSync(work, { recursive: true, force: true });

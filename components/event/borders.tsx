@@ -356,10 +356,15 @@ const BOW_STARS: Record<"top" | "bottom", [number, number, 0 | 1][]> = {
   top: [[62.5,33.7,1],[75.3,43.6,0],[81.4,46.2,0],[21.5,46.9,0],[18.6,51.7,0],[33.9,57.8,1],[71.3,59.4,1],[85,64.9,0],[18.5,73.4,0],[13.1,75.5,0],[7.7,93.2,1],[92.6,96.7,1]],
   bottom: [[6.8,7.6,0],[93.8,7.7,0],[87.6,34.5,0],[82.7,47,1],[18.9,49.6,1],[78.5,57.3,0],[76.3,66.6,0],[24.2,69.2,0],[32.2,87.5,0],[67.7,88.6,1]],
 };
-function Glints({ at }: { at: keyof typeof BOW_STARS }) {
+// Blush rose: a few soft glints on the tips of the gold line-art leaves, found by eye on the two pictures.
+const ROSE_GLINTS: Record<"top" | "bottom", [number, number, 0 | 1][]> = {
+  top: [[64, 9, 0], [85, 3, 0], [95, 27, 0], [79, 41, 0], [93, 58, 0], [5, 70, 0], [8, 87, 0]],
+  bottom: [[92.5, 3, 0], [98, 16, 0], [11, 34, 0], [18, 42, 0], [3.5, 58, 0], [36, 87, 0], [27, 80, 0]],
+};
+function Glints({ at, set = BOW_STARS }: { at: keyof typeof BOW_STARS; set?: Record<"top" | "bottom", [number, number, 0 | 1][]> }) {
   return (
     <>
-      {BOW_STARS[at].map(([x, y, big], i) => (
+      {set[at].map(([x, y, big], i) => (
         <i key={i} className="ev-cbGlint" data-big={big ? "" : undefined}
           style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${((i * 1.37) % 4.2).toFixed(2)}s`, animationDuration: `${3.2 + (i % 3) * 0.7}s` }} />
       ))}
@@ -373,6 +378,17 @@ function ChristmasBow() {
       <span className="ev-cb ev-cbRail" />
       <span className="ev-cb ev-cbTop"><Glints at="top" /></span>
       <span className="ev-cb ev-cbBottom"><Glints at="bottom" /></span>
+    </>
+  );
+}
+
+// Blush rose (flagship 2, owner, 6 Dec 2026): the frame, then the roses above it.
+function BlushRose() {
+  return (
+    <>
+      <span className="ev-bsr ev-bsrRail" />
+      <span className="ev-bsr ev-bsrTop"><Glints at="top" set={ROSE_GLINTS} /></span>
+      <span className="ev-bsr ev-bsrBottom"><Glints at="bottom" set={ROSE_GLINTS} /></span>
     </>
   );
 }
@@ -1492,6 +1508,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   golden_lotus: GoldenLotus,
   golden_poinsettia: GoldenPoinsettia,
   christmas_bow: ChristmasBow,
+  blush_rose: BlushRose,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
   ornate: Ornate,

@@ -6,9 +6,10 @@
 import { useEffect, useState } from "react";
 import EventView from "@/components/event/event-view";
 import { Opening } from "@/components/event/opening";
+import type { EnvelopeEffect } from "@/lib/catalog";
 import type { EventViewData } from "@/lib/event-view";
 
-export function Stage({ data, title }: { data: EventViewData; title: string }) {
+export function Stage({ data, title, fx }: { data: EventViewData; title: string; fx?: EnvelopeEffect[] }) {
   // made in the browser only, so the server's copy never differs from it
   const [ready, setReady] = useState<{ id: string; now: number } | null>(null);
   useEffect(() => { setReady({ id: `studio/${Math.random().toString(36).slice(2)}`, now: Date.now() }); }, []); // eslint-disable-line react-hooks/set-state-in-effect -- once, after mounting
@@ -17,7 +18,7 @@ export function Stage({ data, title }: { data: EventViewData; title: string }) {
   return (
     <>
       <EventView data={data} view="page" now={now} />
-      <Opening data={data} title={title} id={id} />
+      <Opening data={data} title={title} id={id} fx={fx} />
     </>
   );
 }

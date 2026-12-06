@@ -231,6 +231,7 @@ export const ARTICLES: Article[] = [
         "Tap **Done**.",
       ] },
       { p: "Under **Colours** you can pick a suggested set, or choose **Your own colour**." },
+      { p: "Under **Looks**, swipe through complete looks. Each one sets the colours, border and letters together, and some set the envelope too. Swipe to one, then tap the **Use** button under it. **Blush rose** is a soft garden look with dusty-rose roses, thin gold lines and a tall (portrait) envelope." },
       { tip: "The guest page uses your colours, so an invitation can match your outfit, your theme or your flag." },
     ],
     related: ["add-photo", "envelope-settings", "preview-as-guest"],
@@ -255,7 +256,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "envelope-settings", group: "look", title: "Turn the envelope on or off, and change its colour",
     summary: "Guests can open an envelope with their name on it before they see the invitation.",
-    also: "seal stamp flap opening animation portrait landscape tall shape",
+    also: "seal stamp flap opening animation portrait landscape tall shape sparkle sparks petals glow scene surprise",
     body: [
       { steps: [
         "Tap **Look**, then **Envelope**.",
@@ -266,6 +267,7 @@ export const ARTICLES: Article[] = [
       ] },
       { p: "The envelope has your names on the stamp. With a personal link, the guest's own name is on the envelope." },
       { p: "Christmas invitations start with the portrait envelope on a Christmas table. You can change it at any time." },
+      { p: "A portrait envelope sits on a scene that goes with the design: a candlelit table for Christmas, and a wine-red velvet table with roses for the **Blush rose** border. When a guest taps, the seal breaks with a burst of tiny gold and white sparks. With Blush rose there is also a soft glow and falling rose petals. The scene and the sparks come with the design, so you can't change them yet." },
       { p: "To change who it is **From** and **To**, tap **Who's invited**." },
     ],
     related: ["music", "personal-links"],
