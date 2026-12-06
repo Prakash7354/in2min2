@@ -15,7 +15,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { backdropOf, washOf, envelopeDecoOf, envelopeSealOf, heroMotionOf, musicOf, paletteFor, photoRingOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
+import { backdropOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, heroMotionOf, musicOf, paletteFor, photoRingOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
 import { fingerprint, newDraft, unpublishedChanges, type Draft } from "@/lib/draft";
 import { creditChoice } from "@/lib/event-view";
 import { mediaUrl } from "@/lib/media";
@@ -186,6 +186,8 @@ export async function loadEvent(sb: SupabaseClient, id: string): Promise<{ ok: t
     ...(typeof settings.envelope_colour === "string" ? { envColour: settings.envelope_colour } : {}),
     ...(washOf(settings.wash) ? { wash: washOf(settings.wash) as string } : {}),
     ...(envelopeSealOf(settings.envelope_seal) ? { envSeal: envelopeSealOf(settings.envelope_seal) as string } : {}),
+    // an event saved without a shape is landscape ("" stops a kind's starting shape taking over)
+    envShape: envelopeShapeOf(settings.envelope_shape) ?? "",
     ...(envelopeDecoOf(settings.envelope_deco) ? { envDeco: envelopeDecoOf(settings.envelope_deco) as string } : {}),
     ...(settings.search === true ? { searchable: true } : {}),
     // Reply-by: "N days before" when it was saved that way, else the exact date;

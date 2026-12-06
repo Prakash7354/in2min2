@@ -21,9 +21,9 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { createPortal } from "react-dom";
 import { Icon, type IconName } from "@/components/icons";
 import { TapHand } from "@/components/tap-hand";
-import { backdropImage, backdropOf, envelopeColourOf, envelopeDecoOf, envelopeSealOf, washCss, washOf } from "@/lib/catalog";
+import { backdropImage, backdropOf, ENVELOPE_SCENES, envelopeColourOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, washCss, washOf } from "@/lib/catalog";
 import { envelopeFrom, envelopeTo, formatDate, openedKey, type EventViewData } from "@/lib/event-view";
-import { eventVars } from "./event-view";
+import EventView, { eventVars } from "./event-view";
 import { eventFontVariables } from "./fonts";
 import { useMusic } from "./music";
 import "./opening.css";
@@ -74,7 +74,12 @@ type Props = {
 export function Opening({ data, title, to, id, preview, embedded = false, autoOpen, onDone }: Props) {
   const already = useSyncExternalStore(noop, () => !preview && !embedded && seen(id), () => false);
   // How it's closed: the gold wax seal, or a ribbon or bow that untie (Heirloom stage 2). Not for memorials.
-  const tie = data.sensitive ? null : envelopeSealOf(data.envSeal);
+  // Its shape: the tall portrait envelope (flagship designs, 6 Dec 2026) always has the wax
+  // seal with a sprig, and the real card rises out of it. Not for memorials.
+  const portrait = !data.sensitive && envelopeShapeOf(data.envShape) === "portrait";
+  const scene = portrait ? ENVELOPE_SCENES[data.typeKey] : undefined;
+  const tie = data.sensitive || portrait ? null : envelopeSealOf(data.envSeal);
+  const [now] = useState(() => Date.now());
   const [phase, setPhase] = useState<"closed" | "opening" | "gone">("closed");
   const music = useMusic(data.music);
   const showEnvelope = (data.envelope || !!preview) && !already && phase !== "gone";
@@ -98,7 +103,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
       if (!preview) { try { sessionStorage.setItem(openedKey(id), "1"); } catch { /* fine */ } }
       setPhase(preview ? "closed" : "gone");
       preview?.();
-    }, quick ? 450 : tie ? 3300 : 2800);
+    }, quick ? 450 : portrait ? 4000 : tie ? 3300 : 2800);
   }
 
   // The website's phone opens by itself (embedded).
@@ -116,14 +121,15 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
   const decoChoice = envelopeDecoOf(data.envDeco);
   // Painted backgrounds that already have a frame or a trellis keep it; plain glows get ours.
   const ownArt = !!bd && (!!bd.frame || bd.group === "traditional" || bd.group === "yours" && !!bd.file && /frame/.test(bd.key));
-  const deco = decoChoice === "plain" ? undefined : decoChoice === "full" ? "on" : ownArt ? undefined : data.sensitive ? "calm" : "on";
+  const deco = scene ? undefined : decoChoice === "plain" ? undefined : decoChoice === "full" ? "on" : ownArt ? undefined : data.sensitive ? "calm" : "on";
   // Plain screens take the envelope colour's own screen and filigree; painted backgrounds and memorials keep theirs.
   const own = deco === "on" && !(data.sensitive && !data.envColour);
   const vars = {
     ...eventVars(p, data.textStyle, data.wash),
     ...(own ? { "--op-deco": env.deco } : {}),
     "--op-sky": own ? `radial-gradient(ellipse 85% 55% at 50% 48%, color-mix(in srgb, ${env.sky} 72%, white), ${env.sky} 62%, color-mix(in srgb, ${env.sky} 84%, black))` : bd ? backdropImage(bd) : washCss(p, washOf(data.wash)) ?? (p.gradient ? `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}d9, ${p.bg}f2), ${p.gradient}` : `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}, ${p.bg})`),
-    "--op-text": own ? (env.dark ? "#FFFFFF" : "#2A1A12") : bd ? (bd.dark ? "#FFFFFF" : p.ink) : p.ink,
+    ...(scene ? { "--op-scene": `url(${scene.file})` } : {}),
+    "--op-text": scene ? (scene.dark ? "#FFFFFF" : "#2A1A12") : own ? (env.dark ? "#FFFFFF" : "#2A1A12") : bd ? (bd.dark ? "#FFFFFF" : p.ink) : p.ink,
     // The envelope: a rich colour with gold writing, a gold seal and a gold
     // lining (catalog ENVELOPE_COLOURS; Royal red unless the host chose
     // another), whatever the page's colours (owner, 23 Nov 2026). Memorials
@@ -141,7 +147,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
   const postmark = m ? [`${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}`, m[1]] : null;
 
   const envelope = showEnvelope ? (
-    <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-seal={tie ?? undefined} data-metal={env.metal && !(data.sensitive && !data.envColour) ? "" : undefined} data-embedded={embedded ? "" : undefined} style={vars}
+    <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-seal={tie ?? undefined} data-shape={portrait ? "portrait" : undefined} data-scene={scene ? "" : undefined} data-metal={env.metal && !(data.sensitive && !data.envColour) ? "" : undefined} data-embedded={embedded ? "" : undefined} style={vars}
       role="dialog" aria-modal="true" aria-label="Your invitation">
       <div className="op-sky" aria-hidden="true" data-deco={deco} data-pat={own ? env.pattern : "a"}>
         {!data.sensitive && <span className="op-glints" />}
@@ -154,6 +160,31 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
           <span className="op-kicker">{data.sensitive ? "Please open" : "You’re invited"}</span>
           <span className="op-title" data-long={Array.from(title).length > 34 ? "" : undefined}>{title}</span>
         </span>
+        {portrait ? (
+        <span className="op-env op-penv" aria-hidden="true">
+          <span className="op-pstage">
+            {/* The real invitation card, tucked in the pocket until it rises out */}
+            <span className="op-pslot"><span className="op-pcard"><EventView data={{ ...data, motion: false }} view="card" now={now} /></span></span>
+            <span className="op-pbody" />
+            <span className="op-pto" data-long={Array.from(toLine).length > 24 ? "" : undefined}><small>For</small><span>{toLine}</span></span>
+            <span className="op-flap op-pflap">
+              <span className="op-flap-out op-pflap-out">
+                <span className="op-pwords">
+                  <span className="op-ptitle" data-long={Array.from(title).length > 26 ? "" : undefined}>{title}</span>
+                  {postmark && <span className="op-pdate">{formatDate(data.date)}</span>}
+                </span>
+              </span>
+              <span className="op-flap-in" />
+            </span>
+            {scene && <span className="op-psprig" style={{ backgroundImage: `url(${scene.sprig})` }} />}
+            <span className="op-seal op-pseal"><span data-two={seal.length > 2 ? "" : undefined}>{seal}</span></span>
+          </span>
+          <span className="op-hand">
+            <span className="op-ripple" />
+            <TapHand />
+          </span>
+        </span>
+        ) : (
         <span className="op-env" aria-hidden="true">
           {/* The back: what opens */}
           <span className="op-backside">
@@ -201,6 +232,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
             <TapHand />
           </span>
         </span>
+        )}
         <span className="op-hint" aria-hidden="true">
           Tap anywhere to open{data.music ? <span className="op-hint-music"> · with music ♪</span> : null}
         </span>

@@ -255,15 +255,17 @@ export const ARTICLES: Article[] = [
   {
     slug: "envelope-settings", group: "look", title: "Turn the envelope on or off, and change its colour",
     summary: "Guests can open an envelope with their name on it before they see the invitation.",
-    also: "seal stamp flap opening animation",
+    also: "seal stamp flap opening animation portrait landscape tall shape",
     body: [
       { steps: [
         "Tap **Look**, then **Envelope**.",
         "Switch **Open with an envelope** on or off.",
         "Choose an **Envelope colour**.",
+        "Under **Shape**, choose **Landscape** (like real post, with a stamp) or **Portrait** (tall, to fit a phone, with your real card rising out of it).",
         "Under **Round the envelope**, choose a pattern, or keep it plain.",
       ] },
       { p: "The envelope has your names on the stamp. With a personal link, the guest's own name is on the envelope." },
+      { p: "Christmas invitations start with the portrait envelope on a Christmas table. You can change it at any time." },
       { p: "To change who it is **From** and **To**, tap **Who's invited**." },
     ],
     related: ["music", "personal-links"],

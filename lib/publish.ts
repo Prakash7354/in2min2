@@ -6,7 +6,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS } from "@/lib/ai/copy";
-import { language, musicOf, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
+import { language, musicOf, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
 import { replyByOfDraft, slugify, type Draft } from "@/lib/draft";
 import { daysBetween } from "@/lib/reply-by";
 import { addDays, zonedToUtcIso } from "@/lib/time";
@@ -144,6 +144,7 @@ export async function publishDraft(sb: SupabaseClient, d: Draft): Promise<Publis
   if (d.envColour) settings.envelope_colour = d.envColour; else delete settings.envelope_colour;
   if (washOf(d.wash)) settings.wash = d.wash; else delete settings.wash;
   if (envelopeSealOf(d.envSeal)) settings.envelope_seal = d.envSeal; else delete settings.envelope_seal;
+  if (envelopeShapeOf(d.envShape)) settings.envelope_shape = d.envShape; else delete settings.envelope_shape;
   if (envelopeDecoOf(d.envDeco)) settings.envelope_deco = d.envDeco; else delete settings.envelope_deco;
   if (d.searchable && !d.isPrivate) settings.search = true; else delete settings.search;
   // The reply-by date guests see (lib/reply-by.ts). A date that was worked out

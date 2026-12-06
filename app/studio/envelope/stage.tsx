@@ -1,0 +1,23 @@
+"use client";
+
+// The guest's first moment, full screen: the envelope over the real guest page (studio only).
+// A fresh id each load, so it always starts closed.
+
+import { useEffect, useState } from "react";
+import EventView from "@/components/event/event-view";
+import { Opening } from "@/components/event/opening";
+import type { EventViewData } from "@/lib/event-view";
+
+export function Stage({ data, title }: { data: EventViewData; title: string }) {
+  // made in the browser only, so the server's copy never differs from it
+  const [ready, setReady] = useState<{ id: string; now: number } | null>(null);
+  useEffect(() => { setReady({ id: `studio/${Math.random().toString(36).slice(2)}`, now: Date.now() }); }, []); // eslint-disable-line react-hooks/set-state-in-effect -- once, after mounting
+  if (!ready) return null;
+  const { id, now } = ready;
+  return (
+    <>
+      <EventView data={data} view="page" now={now} />
+      <Opening data={data} title={title} id={id} />
+    </>
+  );
+}

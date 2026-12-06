@@ -9,6 +9,8 @@ import {
   washOf,
   envelopeDecoOf,
   envelopeSealOf,
+  envelopeShapeOf,
+  STARTING_ENV_SHAPE,
   musicOf,
   photoRingOf,
   STARTING_MUSIC,
@@ -112,6 +114,7 @@ export type Draft = {
   envTo?: string;
   // The envelope's colour (catalog ENVELOPE_COLOURS), in feature_toggles.settings.envelope_colour.
   envColour?: string;
+  envShape?: string;  // the envelope's shape (catalog ENVELOPE_SHAPES), in settings.envelope_shape; landscape when empty
   envSeal?: string;   // how the envelope is closed (catalog ENVELOPE_SEALS), in settings.envelope_seal; the gold wax seal when empty
   envDeco?: string;   // the screen round the envelope (catalog ENVELOPE_DECOS), in settings.envelope_deco
   // Soft shading of the background (catalog WASHES), in feature_toggles.settings.wash; empty = the palette's own.
@@ -211,6 +214,9 @@ export function applyType(d: Draft, key: string): Draft {
   const scale = t.scale;
   const music = d.music === undefined || d.music === startingMusic(d.eventType) ? startingMusic(key) : d.music;
   const envelope = d.envelope === undefined || d.envelope === startingEnvelope(d.eventType) ? startingEnvelope(key) : d.envelope;
+  // the envelope's shape: a kind's starting shape follows the kind until the host picks one
+  const shapeOf = (k: string | null) => (k && STARTING_ENV_SHAPE[k]) || "";
+  const envShape = (d.envShape ?? "") === shapeOf(d.eventType) ? shapeOf(key) : d.envShape;
   const ring = (k: string | null) => (k && STARTING_RING[k]) || "";
   let photoRing = d.photoRing === undefined || d.photoRing === ring(d.eventType) ? ring(key) : d.photoRing;
   // A memorial keeps only the quiet effects (1 Dec 2026).
@@ -219,6 +225,7 @@ export function applyType(d: Draft, key: string): Draft {
     ...d,
     music,
     envelope,
+    envShape,
     photoRing,
     eventType: key,
     scale,
@@ -401,6 +408,7 @@ export function toViewData(d: Draft): EventViewData {
     envColour: d.envColour || null,
     envDeco: envelopeDecoOf(d.envDeco),
     envSeal: envelopeSealOf(d.envSeal),
+    envShape: envelopeShapeOf(d.envShape),
     wash: washOf(d.wash),
     searchable: !!d.searchable && !d.isPrivate,
     askFood: asksFood(d.askFood, t?.sensitive ?? false),

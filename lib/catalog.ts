@@ -796,6 +796,26 @@ export const ENVELOPE_SEALS: { key: "" | EnvelopeSeal; label: string; line: stri
 ];
 export const envelopeSealOf = (key: unknown): EnvelopeSeal | null => (key === "ribbon" || key === "bow" || key === "rosette" ? key : null);
 
+// The envelope's shape (flagship designs, owner 6 Dec 2026): the original landscape envelope
+// (front with stamp and address, turns over, flap, card), or a tall one that suits a phone's
+// screen: seen from the flap side with the event's name in gold, a wax seal with a sprig tucked
+// under it, and the real invitation card rising out of it. Kept in settings.envelope_shape;
+// empty = landscape, so nothing published before changes.
+export type EnvelopeShape = "portrait";
+export const ENVELOPE_SHAPES: { key: "" | EnvelopeShape; label: string; line: string }[] = [
+  { key: "", label: "Landscape", line: "Like real post: the front with a stamp, then it turns over and opens" },
+  { key: "portrait", label: "Portrait", line: "Tall, to fit a phone: a wax seal, and your real card rising out of it" },
+];
+export const envelopeShapeOf = (key: unknown): EnvelopeShape | null => (key === "portrait" ? key : null);
+// Kinds that start on the portrait envelope (the flagships so far).
+export const STARTING_ENV_SHAPE: Record<string, EnvelopeShape> = { christmas: "portrait" };
+
+// What the portrait envelope sits on, per kind of event, and what is tucked under its seal
+// (Recraft art, scripts/art/envelope-scenes.mjs). Kinds without one keep the envelope colour's screen.
+export const ENVELOPE_SCENES: Record<string, { file: string; sprig: string; dark: boolean }> = {
+  christmas: { file: "/art/scenes/christmas-table.webp", sprig: "/art/scenes/christmas-sprig.webp", dark: true },
+};
+
 export const MUSIC: Track[] = [
   { key: "happy_birthday", name: "Happy Birthday", line: "A cheerful party tune", file: "/music/happy-birthday-1.m4a", seconds: 69, loop: [0, 67.4],
     kinds: ["birthday", "party", "pasni"] },

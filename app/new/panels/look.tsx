@@ -12,7 +12,7 @@ import { Icon } from "@/components/icons";
 import {
   BACKDROP_GROUPS, BACKDROPS, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
   ENVELOPE_COLOURS,
-  ENVELOPE_SEALS,
+  ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
 } from "@/lib/catalog";
 import { toViewData } from "@/lib/draft";
@@ -424,8 +424,21 @@ function Music() {
             </div>
           </div>
         )}
-        {/* How it's closed (Heirloom stage 2, 30 Nov 2026). */}
+        {/* Its shape (flagship designs, 6 Dec 2026): landscape, or tall with the real card rising out. */}
         {d.envelope && !sensitive && (
+          <div className="b2-field">
+            <span className="b2-label">Shape</span>
+            <div className="b2-chips" role="radiogroup" aria-label="The envelope's shape">
+              {ENVELOPE_SHAPES.map((o) => (
+                <button key={o.key || "landscape"} type="button" role="radio" aria-checked={(envelopeShapeOf(d.envShape) ?? "") === o.key} className="b2-chip b2-chip-sm"
+                  onClick={() => update((x) => ({ ...x, envShape: o.key }))}>{o.label}</button>
+              ))}
+            </div>
+            <p className="b2-small">{ENVELOPE_SHAPES.find((o) => o.key === (envelopeShapeOf(d.envShape) ?? ""))?.line}.</p>
+          </div>
+        )}
+        {/* How it's closed (Heirloom stage 2, 30 Nov 2026); the portrait envelope always has its wax seal and sprig. */}
+        {d.envelope && !sensitive && !envelopeShapeOf(d.envShape) && (
           <div className="b2-field">
             <span className="b2-label">How it&apos;s closed</span>
             <div className="b2-chips" role="radiogroup" aria-label="How the envelope is closed">

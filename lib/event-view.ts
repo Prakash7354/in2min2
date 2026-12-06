@@ -69,6 +69,7 @@ export type EventViewData = {
   envTo: string;
   envColour?: string | null;   // ENVELOPE_COLOURS key; Royal red when empty
   envSeal?: string | null;     // "ribbon" | "bow" | empty = the gold wax seal (catalog ENVELOPE_SEALS)
+  envShape?: string | null;    // "portrait" | empty = landscape (catalog ENVELOPE_SHAPES)
   envDeco?: string | null;     // "full" | "plain" | empty = chosen by the system (catalog ENVELOPE_DECOS)
   wash?: string | null;        // soft shading of the background (catalog WASHES); the palette's own when empty
   searchable?: boolean;        // the host chose "Show on Google" (public events only)
