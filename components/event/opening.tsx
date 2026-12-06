@@ -72,10 +72,10 @@ type Props = {
 };
 
 // Gold sparks, thrown out in every direction from the seal (angle, distance, size, delay).
-const SPARKS = Array.from({ length: 28 }, (_, i) => {
-  const a = (i / 28) * Math.PI * 2 + (i % 3) * 0.19;
-  const r = 22 + ((i * 37) % 34);
-  return { "--sx": `${(Math.cos(a) * r).toFixed(1)}cqw`, "--sy": `${(Math.sin(a) * r * 1.1).toFixed(1)}cqw`, "--ss": `${(6 + (i * 5) % 7) / 4}`, "--sd": `${((i * 29) % 12) / 100}s` } as React.CSSProperties;
+const SPARKS = Array.from({ length: 44 }, (_, i) => {
+  const a = (i / 44) * Math.PI * 2 + (i % 3) * 0.19;
+  const r = 20 + ((i * 37) % 44);
+  return { "--sx": `${(Math.cos(a) * r).toFixed(1)}cqw`, "--sy": `${(Math.sin(a) * r * 1.1).toFixed(1)}cqw`, "--ss": `${(3 + (i * 5) % 6) / 4}`, "--sd": `${((i * 29) % 12) / 100}s` } as React.CSSProperties;
 });
 
 export function Opening({ data, title, to, id, preview, embedded = false, autoOpen, onDone }: Props) {

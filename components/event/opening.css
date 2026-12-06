@@ -606,9 +606,10 @@
 .op[data-shape="portrait"][data-phase="opening"] .op-pto { animation: op-fade 0.3s ease-out 0.7s forwards; }
 .op[data-shape="portrait"][data-phase="opening"] { animation: op-out 0.5s ease-in 2.1s forwards; }
 .op-sparks { position: absolute; left: 50%; top: 52%; width: 0; height: 0; z-index: 8; display: block; pointer-events: none; }
-.op-sparks i { position: absolute; left: -3.5cqw; top: -3.5cqw; width: 7cqw; height: 7cqw; opacity: 0; display: block;
-  background: radial-gradient(circle, #FFF6D0 0 18%, #F3C94F 45%, #D49A22 80%); filter: drop-shadow(0 0 6px #FFD76A) drop-shadow(0 0 2px #fff);
+.op-sparks i { position: absolute; left: -1.6cqw; top: -1.6cqw; width: 3.2cqw; height: 3.2cqw; opacity: 0; display: block;
+  background: radial-gradient(circle, #FFFFFF 0 25%, #F6D676 60%, #E0AC3A 90%); filter: drop-shadow(0 0 4px #FFE08A) drop-shadow(0 0 1.5px #fff);
   clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.op-sparks i:nth-child(2n) { background: radial-gradient(circle, #FFFFFF 0 45%, #F4F1E8 80%); filter: drop-shadow(0 0 4px #fff); } /* every other one is white */
 .op[data-shape="portrait"][data-phase="opening"] .op-sparks i { animation: op-spark 0.95s cubic-bezier(0.1, 0.7, 0.3, 1) var(--sd) forwards; }
 .op-sparks::before { content: ""; position: absolute; left: -16cqw; top: -16cqw; width: 32cqw; height: 32cqw; border-radius: 50%; opacity: 0; display: block;
   background: radial-gradient(circle, rgb(255 240 190 / 0.95), rgb(255 205 90 / 0.4) 40%, transparent 70%); }
