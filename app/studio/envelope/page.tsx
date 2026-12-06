@@ -3,10 +3,22 @@
 // recorded from; never linked, kept out of search.
 
 import type { Metadata } from "next";
-import { ENVELOPE_EFFECTS, type EnvelopeEffect } from "@/lib/catalog";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { ENVELOPE_EFFECTS, envelopeSceneOf, type EnvelopeEffect } from "@/lib/catalog";
 import { kindDraft } from "@/lib/site-samples";
 import { toViewData } from "@/lib/draft";
 import { Stage } from "./stage";
+import type { LeadPicture } from "./lead-in";
+
+// &lead=hand: the hand-and-phone lead-in. The picture (Canva Pro) is made by
+// scripts/art/hand-phone.mjs into the git-ignored public/_studio/, so it exists only on our Mac.
+function leadPicture(name: string): LeadPicture | undefined {
+  const dir = join(process.cwd(), "public/_studio");
+  const box = join(dir, `${name}.json`);
+  if (!existsSync(box) || !existsSync(join(dir, `${name}.webp`))) return undefined;
+  return { src: `/_studio/${name}.webp`, ...JSON.parse(readFileSync(box, "utf8")) };
+}
 
 export const metadata: Metadata = { title: "Studio · envelope", robots: { index: false, follow: false } };
 
@@ -18,5 +30,7 @@ export default async function EnvelopeStudio({ searchParams }: PageProps<"/studi
   // &fx=petals,glow tries other opening effects than the design's own
   const fx = typeof q.fx === "string" ? q.fx.split(",").filter((x): x is EnvelopeEffect => (ENVELOPE_EFFECTS as string[]).includes(x)) : undefined;
   const data = toViewData({ ...draft, envelope: true, envShape: shape });
-  return <main style={{ minHeight: "100dvh" }}><Stage data={data} title={data.copy.card_headline?.trim() || data.title} fx={fx?.length ? fx : undefined} /></main>;
+  const lead = q.lead === "hand" ? leadPicture(typeof q.pic === "string" ? q.pic : "finger-tapping-002") : undefined;
+  const backdrop = envelopeSceneOf(data.border, data.typeKey)?.file;
+  return <main style={{ minHeight: "100dvh" }}><Stage data={data} title={data.copy.card_headline?.trim() || data.title} fx={fx?.length ? fx : undefined} lead={lead} backdrop={backdrop} /></main>;
 }

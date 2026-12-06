@@ -7,6 +7,8 @@
 //   node scripts/dev/make-clip.mjs blush-rose              -> clips/blush-rose.mp4   (the "kind" is a sample in lib/site-samples.ts kindDraft)
 //   FX=confetti OPENING_ONLY=1 node scripts/dev/make-clip.mjs blush-rose   -> clips/blush-rose-confetti.mp4: just the opening,
 //   with another effect than the design's own (sparkle, glow, petals, confetti; several with commas), to compare them
+//   LEAD=hand node scripts/dev/make-clip.mjs blush-rose   -> clips/blush-rose-hand.mp4: starts on a hand holding the phone with
+//   the envelope on its screen; the finger taps and the camera pushes into the screen (picture: run scripts/art/hand-phone.mjs first)
 //
 // Method: Chrome's screencast sends each frame with its time; the frames are written out and
 // ffmpeg joins them keeping those times, and it stops as the page finishes (no end card, so it loops).
@@ -21,6 +23,7 @@ const outDir = process.argv[3] ?? "clips";
 const BASE = process.env.BASE ?? "http://localhost:3100";
 const FX = process.env.FX ?? "";
 const OPENING_ONLY = !!process.env.OPENING_ONLY;
+const LEAD = process.env.LEAD ?? "";             // LEAD=hand: starts on a hand holding the phone (app/studio/envelope/lead-in.tsx)
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const FFMPEG = process.env.FFMPEG ?? [join(homedir(), "in2min2-tools/ffmpeg"), "/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg"].find(existsSync) ?? "ffmpeg";
 if (spawnSync(FFMPEG, ["-version"]).status !== 0) { console.error("ffmpeg not found. Set FFMPEG=/path/to/ffmpeg"); process.exit(1); }
@@ -52,14 +55,21 @@ const run = async (expr) => (await send("Runtime.evaluate", { expression: expr, 
 // 540 x 960 css pixels at 2x = 1080 x 1920
 await send("Page.enable"); await send("Runtime.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: 540, height: 960, deviceScaleFactor: 2, mobile: true });
-await send("Page.navigate", { url: `${BASE}/studio/envelope?kind=${kind}${FX ? `&fx=${FX}` : ""}` });
+await send("Page.navigate", { url: `${BASE}/studio/envelope?kind=${kind}${FX ? `&fx=${FX}` : ""}${LEAD ? `&lead=${LEAD}` : ""}` });
 await sleep(3500); // fonts, pictures and the closed envelope
 await run(`document.head.append(Object.assign(document.createElement("style"), { textContent: "nextjs-portal{display:none!important}" }))`); // the dev badge
 
 await send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1080, maxHeight: 1920, everyNthFrame: 1 });
-await sleep(1800); // the closed envelope, sitting still
-await run(`(document.querySelector(".op-penv") ?? document.body).click()`); // the guest taps
-await sleep(2700); // sparks, the card up in a split second, then the page
+if (LEAD) {
+  if (!(await run(`typeof window.__leadTap === "function"`))) throw new Error("No lead-in on the page: run node scripts/art/hand-phone.mjs first");
+  await sleep(1300); // the hand holds the phone, the envelope just arrived
+  await run(`window.__leadTap()`); // the finger taps; resolves when the camera has landed inside the screen
+  await sleep(1650); // the card rises, then the page
+} else {
+  await sleep(1800); // the closed envelope, sitting still
+  await run(`(document.querySelector(".op-penv") ?? document.body).click()`); // the guest taps
+  await sleep(2700); // sparks, the card up in a split second, then the page
+}
 if (OPENING_ONLY) await sleep(800);
 else {
 // the page scrolls up at one steady, unhurried speed (a short ease-in), and the video stops the moment it does,
@@ -80,8 +90,8 @@ frames.forEach((f, i) => {
 });
 lines.push(`file '${`f${String(frames.length - 1).padStart(5, "0")}.jpg`}'`); // last line repeated, as concat requires
 writeFileSync(join(work, "list.txt"), lines.join("\n"));
-const out = join(outDir, `${kind}${FX ? `-${FX.replace(/,/g, "-")}` : ""}.mp4`);
-const r = spawnSync(FFMPEG, ["-y", "-f", "concat", "-safe", "0", "-i", join(work, "list.txt"), "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", "-an", out], { stdio: "inherit" });
+const out = join(outDir, `${kind}${LEAD ? `-${LEAD}` : ""}${FX ? `-${FX.replace(/,/g, "-")}` : ""}.mp4`);
+const r = spawnSync(FFMPEG, ["-y", "-f", "concat", "-safe", "0", "-i", join(work, "list.txt"), "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", "-an", out], { stdio: "inherit" });
 if (r.status !== 0) process.exit(1);
 rmSync(work, { recursive: true, force: true });
 console.log(`Made ${out} from ${frames.length} frames (no sound).`);

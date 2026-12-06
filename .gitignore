@@ -59,3 +59,6 @@ supabase/.branches/
 
 # social clips (made by scripts/dev/make-clip.mjs)
 /clips/
+
+# licensed pictures used only inside our videos (Canva Pro): never deployed as loose files
+/public/_studio/
