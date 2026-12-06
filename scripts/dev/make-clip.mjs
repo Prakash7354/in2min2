@@ -62,8 +62,10 @@ await run(`document.head.append(Object.assign(document.createElement("style"), {
 await send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1080, maxHeight: 1920, everyNthFrame: 1 });
 if (LEAD) {
   if (!(await run(`typeof window.__leadTap === "function"`))) throw new Error("No lead-in on the page: run node scripts/art/hand-phone.mjs first");
-  await sleep(1300); // the hand holds the phone, the envelope just arrived
+  await sleep(1900); // the hand holds the phone; the hook line and the notification arrive and can be read
+  globalThis.zoomFrom = frames.at(-1)?.t ?? 0;
   await run(`window.__leadTap()`); // the finger taps; resolves when the camera has landed inside the screen
+  globalThis.zoomTo = frames.at(-1)?.t ?? 0;
   await sleep(1650); // the card rises, then the page
 } else {
   await sleep(1800); // the closed envelope, sitting still
@@ -80,6 +82,7 @@ await send("Page.stopScreencast");
 
 ws.close(); chrome.kill();
 
+if (process.env.GAPS) frames.forEach((f, i) => { const g = (frames[i + 1]?.t ?? f.t) - f.t; if (g > 0.1) console.log(`gap ${g.toFixed(2)} s after ${(f.t - frames[0].t).toFixed(2)} s`); }); // GAPS=1: where Chrome sent no frames
 if (frames.length < 10) throw new Error(`Only ${frames.length} frames came back; is the dev server running at ${BASE}?`);
 const lines = [];
 frames.forEach((f, i) => {
@@ -90,8 +93,12 @@ frames.forEach((f, i) => {
 });
 lines.push(`file '${`f${String(frames.length - 1).padStart(5, "0")}.jpg`}'`); // last line repeated, as concat requires
 writeFileSync(join(work, "list.txt"), lines.join("\n"));
+// motion blur on the lead-in's push-in only: each frame mixed with its neighbours (seconds from the first frame)
+// only the fastest middle of the 1 s move (it starts 0.24 s after the tap); stronger mixing showed as double pictures
+const z0 = globalThis.zoomFrom ? globalThis.zoomFrom - frames[0].t + 0.5 : 0, z1 = globalThis.zoomTo ? globalThis.zoomTo - frames[0].t - 0.3 : 0;
+const blurZoom = LEAD && z1 > z0 ? `tmix=frames=3:weights='1 4 1':enable='between(t,${z0.toFixed(2)},${z1.toFixed(2)})',` : "";
 const out = join(outDir, `${kind}${LEAD ? `-${LEAD}` : ""}${FX ? `-${FX.replace(/,/g, "-")}` : ""}.mp4`);
-const r = spawnSync(FFMPEG, ["-y", "-f", "concat", "-safe", "0", "-i", join(work, "list.txt"), "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", "-an", out], { stdio: "inherit" });
+const r = spawnSync(FFMPEG, ["-y", "-f", "concat", "-safe", "0", "-i", join(work, "list.txt"), "-vf", `scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,${blurZoom}scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`, "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", "-an", out], { stdio: "inherit" });
 if (r.status !== 0) process.exit(1);
 rmSync(work, { recursive: true, force: true });
 console.log(`Made ${out} from ${frames.length} frames (no sound).`);

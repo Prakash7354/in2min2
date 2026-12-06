@@ -30,7 +30,9 @@ export default async function EnvelopeStudio({ searchParams }: PageProps<"/studi
   // &fx=petals,glow tries other opening effects than the design's own
   const fx = typeof q.fx === "string" ? q.fx.split(",").filter((x): x is EnvelopeEffect => (ENVELOPE_EFFECTS as string[]).includes(x)) : undefined;
   const data = toViewData({ ...draft, envelope: true, envShape: shape });
-  const lead = q.lead === "hand" ? leadPicture(typeof q.pic === "string" ? q.pic : "finger-tapping-002") : undefined;
+  const lead = q.lead === "hand" ? leadPicture(typeof q.pic === "string" ? q.pic : "phone-on-hand-002") : undefined;
+  // &hook=… the line over the first second ("" for none); the envelope's names go on the phone's notification
+  const hook = typeof q.hook === "string" ? q.hook : "Your invitation just arrived 💌";
   const backdrop = envelopeSceneOf(data.border, data.typeKey)?.file;
-  return <main style={{ minHeight: "100dvh" }}><Stage data={data} title={data.copy.card_headline?.trim() || data.title} fx={fx?.length ? fx : undefined} lead={lead} backdrop={backdrop} /></main>;
+  return <main style={{ minHeight: "100dvh" }}><Stage data={data} title={data.copy.card_headline?.trim() || data.title} fx={fx?.length ? fx : undefined} lead={lead} backdrop={backdrop} hook={hook} /></main>;
 }

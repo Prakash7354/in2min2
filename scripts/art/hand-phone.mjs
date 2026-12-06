@@ -39,9 +39,29 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (inScreen[y * W + x])
 if (x0 === 0 || y0 === 0 || x1 === W - 1 || y1 === H - 1) throw new Error("the screen isn't walled in by the phone");
 // corner radius: how far in from the box's corner the first screen pixel on the top row sits
 let r = 0; while (r < 200 && !inScreen[y0 * W + x0 + r]) r++;
+// the lowest solid row: where the picture's wrist is cut off (the studio fades it out there)
+let bottom = 0;
+for (let y = H - 1; y > 0 && !bottom; y--) for (let x = 0; x < W; x += 2) if (data[px(x, y) + 3] > 128) { bottom = y; break; }
 const name = src.split("/").pop().replace(/\.png$/, "");
-await sharp(src).webp({ quality: 90, alphaQuality: 95 }).toFile(`${OUT}${name}.webp`);
-const box = { w: W, h: H, screen: { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, r: r * 1.6 }, tap: null };
+// The picture as the clip shows it, baked here so the browser only moves it (live blends and masks
+// made headless Chrome drop the push-in's frames): warm light from the upper left, a little shade
+// lower right (soft-light, like the scene's candlelight), and the cut-off wrist faded out.
+const light = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+  <defs><linearGradient id="l" x1="0" y1="0.15" x2="1" y2="0.85">
+    <stop offset="0" stop-color="#ffbe96" stop-opacity="0.85"/><stop offset="0.38" stop-color="#ffaa82" stop-opacity="0.25"/>
+    <stop offset="0.55" stop-color="#808080" stop-opacity="0"/><stop offset="1" stop-color="#14060a" stop-opacity="0.55"/>
+  </linearGradient></defs><rect width="100%" height="100%" fill="url(#l)"/></svg>`);
+// (two steps: sharp always composites last, whatever the order it is written in)
+const litPng = await sharp(src).ensureAlpha().composite([{ input: light, blend: "soft-light" }]).png().toBuffer();
+const lit = await sharp(litPng).removeAlpha().raw().toBuffer();
+const alpha = Buffer.alloc(W * H);
+for (let y = 0; y < H; y++) {
+  const fade = y <= bottom - 40 ? 1 : y >= bottom ? 0 : (bottom - y) / 40;
+  for (let x = 0; x < W; x++) alpha[y * W + x] = Math.round(data[px(x, y) + 3] * fade);
+}
+await sharp(lit, { raw: { width: W, height: H, channels: 3 } }).joinChannel(alpha, { raw: { width: W, height: H, channels: 1 } })
+  .webp({ quality: 90, alphaQuality: 95 }).toFile(`${OUT}${name}.webp`);
+const box = { w: W, h: H, bottom, screen: { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, r: r * 1.6 }, tap: null };
 // where the finger touches: the highest solid point inside the screen (away from its edges)
 find: for (let y = y0 + 20; y <= y1; y++) for (let x = x0 + 15; x <= x1 - 15; x++) {
   if (!clear(px(x, y))) { box.tap = { x, y: y + 6 }; break find; }
