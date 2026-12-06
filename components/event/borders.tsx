@@ -346,6 +346,19 @@ function Lights({ at }: { at: keyof typeof XMAS_LIGHTS }) {
   );
 }
 
+// Christmas bow, the first flagship design (Recraft draft chosen 6 Dec 2026;
+// scripts/art/christmas-bow-frame.mjs): its own red, green and gold. The fine red frame is
+// drawn here, so it stays sharp at any height; the garland and holly sit over it.
+function ChristmasBow() {
+  return (
+    <>
+      <span className="ev-cb ev-cbRail" />
+      <span className="ev-cb ev-cbTop" />
+      <span className="ev-cb ev-cbBottom" />
+    </>
+  );
+}
+
 function PineAndPresents() {
   return (
     <>
@@ -1460,6 +1473,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   watercolour_frame: WatercolourFrame,
   golden_lotus: GoldenLotus,
   golden_poinsettia: GoldenPoinsettia,
+  christmas_bow: ChristmasBow,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
   ornate: Ornate,

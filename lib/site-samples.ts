@@ -144,8 +144,9 @@ export function kindDraft(kind: string): Draft {
       copy: { card_invite_body: "Asha and Rohit are engaged! Join us for an evening of celebration as we look ahead to the big day." } }, 5);
     case "party": return draftOf("party", { title: "House-warming party", cover: "/site/party-s.jpg", startTime: "19:00",
       copy: { card_invite_body: "Come and see the new place! Food, drinks and good company, no need to bring a thing but yourself." } });
-    case "christmas": return draftOf("christmas", { title: "Christmas lunch", cover: "/site/christmas-s.jpg", startTime: "13:00",
-      copy: { card_invite_body: "Come together for a warm Christmas lunch with family and friends, good food and good company." } }, 2);
+    // The first flagship design, Christmas bow (owner, 6 Dec 2026): stationery look, no photo.
+    case "christmas": return draftOf("christmas", { title: "Christmas party", venueName: "The Old Barn, Mill Lane", startTime: "19:00",
+      copy: { card_invite_body: "Join us for an evening of good food, mulled wine and festive cheer with family and friends." } }, 2);
     case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/newyear-s.jpg", startTime: "19:30",
       copy: { card_invite_body: "See out the old year and welcome the new one with us: music, dancing and a midnight countdown together." } }, 4);
     case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/office-s.jpg", venueName: "The Grand Hotel", startTime: "19:00",

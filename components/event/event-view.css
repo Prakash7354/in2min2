@@ -2756,13 +2756,13 @@ button.ev-btn { cursor: pointer; }
   --slim-colour: var(--ev-accent);
 }
 .ev-root[data-border="watercolour_frame"] { --slim-colour: #C09A45; }
-.ev-root:is([data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"]) { --slim-colour: #D9922F; }
+.ev-root:is([data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) { --slim-colour: #D9922F; }
 .ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"]) { --s1: var(--slim-hair); --s2: var(--slim-knot); --s3: var(--slim-dots); }
 .ev-root:is([data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"]) { --s1: var(--slim-twin); --s2: var(--slim-dots); --s3: var(--slim-knot); }
 .ev-root:is([data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"]) { --s1: var(--slim-beads); --s2: var(--slim-dots); --s3: var(--slim-knot); }
 .ev-root:is([data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"]) { --s1: var(--slim-beads); --s2: var(--slim-twin); --s3: var(--slim-hair); }
 .ev-root:is([data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); }
-.ev-root:is([data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"]) { --s1: var(--slim-twin); --s2: var(--slim-twin); --s3: var(--slim-twin); }
+.ev-root:is([data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) { --s1: var(--slim-twin); --s2: var(--slim-twin); --s3: var(--slim-twin); }
 /* sections: three in turn */
 .ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"]) .ev-section { position: relative; border-top-color: transparent; }
 .ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"]) .ev-section::before {
@@ -2775,10 +2775,10 @@ button.ev-btn { cursor: pointer; }
 /* the richer borders keep their own divider on every other section */
 .ev-root:is([data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"]) .ev-section:nth-of-type(even)::before { width: min(56%, 260px); height: 12px; background: var(--slim-colour); -webkit-mask: var(--s1) center / contain no-repeat; mask: var(--s1) center / contain no-repeat; }
 .ev-root:is([data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"]) .ev-section:nth-of-type(4n)::before { -webkit-mask: var(--s2) center / contain no-repeat; mask: var(--s2) center / contain no-repeat; }
-.ev-root:is([data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-section:nth-of-type(even)::before { width: min(56%, 260px); height: 12px; background: var(--slim-colour); -webkit-mask: var(--s1) center / contain no-repeat; mask: var(--s1) center / contain no-repeat; }
+.ev-root:is([data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(even)::before { width: min(56%, 260px); height: 12px; background: var(--slim-colour); -webkit-mask: var(--s1) center / contain no-repeat; mask: var(--s1) center / contain no-repeat; }
 /* space fillers: before the footer, and on the card between the words and the date */
-.ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"], [data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"], [data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-footer { position: relative; border-top-color: transparent; }
-.ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"], [data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"], [data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-footer::before {
+.ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"], [data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"], [data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-footer { position: relative; border-top-color: transparent; }
+.ev-root:is([data-border="gold_flower_frame"], [data-border="watercolour_frame"], [data-border="fine_line"], [data-border="art_deco"], [data-border="golden_roses"], [data-border="ornate_flowers"], [data-border="wedding_lines"], [data-border="christmas_greenery"], [data-border="balloons"], [data-border="confetti"], [data-border="bunting"], [data-border="stars"], [data-border="sunburst"], [data-border="rainbow"], [data-border="garden_blooms"], [data-border="prayer_flags"], [data-border="red_roses"], [data-border="watercolour_roses"], [data-border="vines"], [data-border="gold_branches"], [data-border="gold_line_blooms"], [data-border="winter_poinsettia"], [data-border="lali_gurans"], [data-border="snowflakes"], [data-border="fireworks"], [data-border="night_fireworks"], [data-border="stripes"], [data-border="pitch"], [data-border="football_ribbons"], [data-border="stadium_lights"], [data-border="ornate"], [data-border="floral"], [data-border="mandala"], [data-border="marigold"], [data-border="golden_lotus"], [data-border="golden_poinsettia"], [data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-footer::before {
   content: ""; position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
   width: min(56%, 260px); height: 12px; background: var(--slim-colour);
   -webkit-mask: var(--s3) center / contain no-repeat; mask: var(--s3) center / contain no-repeat;
@@ -2835,23 +2835,86 @@ button.ev-btn { cursor: pointer; }
 @keyframes ev-xmTwinkle { 0%, 100% { opacity: 0.12; transform: scale(0.55); } 50% { opacity: 1; transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .ev-root .ev-xmLight { animation: none !important; } }
 /* their dividers: a slim double line, then the presents or the hanging ornaments on every other section */
-.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-section { position: relative; border-top-color: transparent; }
-.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-section::before {
+.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section { position: relative; border-top-color: transparent; }
+.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section::before {
   content: ""; position: absolute; top: 0; left: 50%; width: min(56%, 260px); height: 12px; transform: translate(-50%, -50%);
   background: var(--slim-colour); pointer-events: none;
   -webkit-mask: var(--slim-twin) center / contain no-repeat; mask: var(--slim-twin) center / contain no-repeat;
 }
-.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-section:nth-of-type(even)::before {
+.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(even)::before {
   width: min(82%, 340px); height: 68px; transform: translate(-50%, -74%); -webkit-mask: none; mask: none;
   background: url(/art/frames/xmas-divider-gifts.webp) center / contain no-repeat;
 }
-.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-section:nth-of-type(4n)::before {
+.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(4n)::before {
   height: 70px; transform: translate(-50%, -5px); background-image: url(/art/frames/xmas-divider-ornaments.webp);
 }
 /* room for the ornaments that hang into a section */
-.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-section:nth-of-type(4n) { padding-top: 76px; }
-.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-section:nth-of-type(4n+2) { padding-top: 40px; }
-.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-glUnder { height: 13cqi; max-height: 58px; background-image: url(/art/frames/xmas-divider-bow.webp); }
+.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(4n) { padding-top: 76px; }
+.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(4n+2) { padding-top: 40px; }
+.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-glUnder { height: 13cqi; max-height: 58px; background-image: url(/art/frames/xmas-divider-bow.webp); }
 /* on the page's shorter header, keep the words clear of what hangs down the sides */
-.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"]) .ev-heroBody { padding-inline: 13cqi; }
+.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-heroBody { padding-inline: 13cqi; }
 .ev-root[data-border="christmas_candles"] .ev-heroBody { padding-inline: 18cqi; }
+
+/* ── Flagship stationery designs (owner, 6 Dec 2026) ──
+   Printed-stationery layout for the borders in STATIONERY_BORDERS (lib/catalog.ts): spaced serif
+   capitals, a script title with its last word in capitals or a small "and" between two names,
+   and the centred date block (DateBlock in event-view.tsx). */
+.ev-root[data-stationery] .ev-kicker {
+  background: none; padding: 0; border-radius: 0;
+  font-family: var(--f-cormorant), var(--ev-body); font-weight: 600;
+  color: var(--ev-ink); letter-spacing: 0.3em; font-size: 0.8em;
+}
+.ev-root[data-stationery] .ev-headline { font-size: min(calc(var(--u) * 15), 78px); line-height: 1.05; }
+.ev-root[data-stationery] .ev-card .ev-headline { font-size: min(16cqi, 80px); }
+.ev-titleCaps {
+  display: block; margin-top: 0.12em; padding-left: 0.34em;
+  font-family: var(--f-cinzel), var(--ev-body); font-size: 0.4em; font-weight: 500;
+  letter-spacing: 0.34em; text-transform: uppercase; line-height: 1.2;
+}
+.ev-titleAnd {
+  display: block; margin: 0.02em 0 0.06em;
+  font-size: 0.48em; line-height: 1; color: var(--ev-accent);
+}
+.ev-root[data-stationery] .ev-body { font-size: 1.02em; font-style: italic; }
+.ev-root[data-stationery] .ev-where {
+  color: var(--ev-ink); font-family: var(--f-cormorant), var(--ev-body); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.16em;
+}
+.ev-root[data-stationery] .ev-replyBy { letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.78em; }
+.ev-root[data-stationery] .ev-btn { letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.82em; padding: 0.85em 1.9em; }
+
+.ev-dateBlock {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; width: 100%; max-width: 22em;
+  margin: 0.4em auto 0.1em; color: var(--ev-ink);
+  font-family: var(--f-cormorant), var(--ev-body); font-weight: 600;
+}
+.ev-dateSide { min-width: 0; text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.84em; line-height: 1.25; padding-inline: 0.75em; }
+.ev-dateSide:first-child { text-align: right; }
+.ev-dateSide:nth-child(3) { text-align: left; }
+.ev-dateSide small { display: block; font-size: 1em; letter-spacing: 0.14em; font-style: italic; font-weight: 500; text-transform: none; }
+.ev-dateDay {
+  padding: 0 0.3em; border-inline: 1.5px solid var(--ev-accent);
+  font-family: var(--f-playfair), var(--ev-display); font-weight: 600; font-size: 2.6em; line-height: 1.05; color: var(--ev-main);
+}
+.ev-dateTime { grid-column: 1 / -1; margin-top: 0.55em; letter-spacing: 0.2em; font-size: 0.98em; }
+
+/* Stationery paper: smooth cotton with a soft sheen and a very fine grain, no weave or dots,
+   as the printed cards it is measured against. */
+.ev-root[data-stationery] {
+  --ev-paper:
+    radial-gradient(ellipse 120% 70% at 50% 0%, color-mix(in srgb, var(--ev-bg) 60%, white), transparent 65%),
+    radial-gradient(ellipse 140% 110% at 50% 45%, transparent 62%, color-mix(in srgb, var(--ev-bg) 93%, #6b4a2a) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+    var(--ev-wash, var(--ev-bg));
+}
+/* Christmas bow (scripts/art/christmas-bow-frame.mjs): garland and bow above, holly below,
+   the fine red frame drawn here so it stays sharp at any height. */
+.ev-root[data-border="christmas_bow"] { --bt: 0.5; --bb: 0.2; --side: 3cqi; --slim-colour: #B8892E; }
+.ev-cb { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% auto; }
+.ev-cbTop { top: 0; aspect-ratio: 832 / 660; background-image: url(/art/frames/christmas-bow-top.webp); }
+.ev-cbBottom { bottom: 0; aspect-ratio: 832 / 400; background-image: url(/art/frames/christmas-bow-bottom.webp); }
+.ev-cbRail { top: 40cqi; bottom: 2.3cqi; left: 2.1cqi; right: 2.1cqi; border: 0.55cqi solid #A3182C; border-top: 0; opacity: 0.85; }
+.ev-cbRail::after { content: ""; position: absolute; inset: 0 1.1cqi 1.1cqi; border: 0.2cqi solid #B8892E; border-top: 0; }
+.ev-root[data-border="christmas_bow"] .ev-glUnder { height: 12cqi; max-height: 54px; background-image: url(/art/frames/xmas-divider-bow.webp); }
+.ev-root[data-border="christmas_bow"] .ev-heroBody { padding-inline: 12cqi; }

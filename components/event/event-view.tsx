@@ -7,7 +7,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf } from "@/lib/catalog";
+import { isStationery, partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf } from "@/lib/catalog";
 import {
   daysUntil, directionsUrl, formatDate, formatTime, monogram, runningOrder,
   type EventStageView, type EventViewData, type MenuItem,
@@ -66,6 +66,7 @@ export default function EventView({ data, view, now, thumb = false, anchors = fa
         data-text={data.textStyle}
         data-motion={data.motion ? "on" : "off"}
         data-border={data.border}
+        data-stationery={isStationery(data.border) ? "" : undefined}
         data-gradient={p.gradient ? "on" : "off"}
         data-dark={p.dark ? "" : undefined}
         data-thumb={thumb ? "" : undefined}
@@ -114,17 +115,32 @@ function Kicker({ children }: { children: ReactNode }) {
   return <span className={s.kicker}>{children}</span>;
 }
 
+// The stationery layout's title (flagship designs, 6 Dec 2026): two names get a small
+// "and" between them, on its own line; a last word such as "party" or "lunch" goes
+// underneath in spaced capitals, as on printed cards ("Christmas" / "PARTY").
+const CAPS_WORD = /^(party|lunch|dinner|brunch|celebration|ball|gala|night|eve|social|drinks|feast|festival|fair|reunion|picnic|disco|dance)$/i;
+function stationeryTitle(text: string): ReactNode {
+  const t = text.trim();
+  const names = /^(\S+(?:\s\S+)?)\s+(?:&|and)\s+(\S+(?:\s\S+)?)$/i.exec(t);
+  if (names) return <>{names[1]}<span className={s.titleAnd}>and</span>{names[2]}</>;
+  const parts = t.split(/\s+/);
+  if (parts.length >= 2 && CAPS_WORD.test(parts[parts.length - 1])) {
+    return <>{parts.slice(0, -1).join(" ")}<span className={s.titleCaps}>{parts[parts.length - 1]}</span></>;
+  }
+  return t;
+}
+
 function Headline({ d, as = "h2" }: { d: EventViewData; as?: "h1" | "h2" }) {
   const { main, second, secondLang } = words(d);
   const title = (
     <FitHeadline as={as} className={s.headline}>
-      {main.card_headline}
+      {isStationery(d.border) ? stationeryTitle(main.card_headline) : main.card_headline}
       {second?.card_headline?.trim() && (
         <span className={s.headlineSecond} lang={secondLang}>{second.card_headline}</span>
       )}
     </FitHeadline>
   );
-  if (!["golden_lotus", "golden_poinsettia", "christmas_presents", "christmas_candles"].includes(d.border)) return title;
+  if (!["golden_lotus", "golden_poinsettia", "christmas_bow", "christmas_presents", "christmas_candles"].includes(d.border)) return title;
   return <>{title}<span className="ev-glUnder" aria-hidden="true" /></>;
 }
 
@@ -133,6 +149,30 @@ function whenLine(d: EventViewData): string {
   const time = formatTime(d.startTime);
   const end = formatTime(d.endTime);
   return [formatDate(d.date), time && (end ? `${time} to ${end}` : time)].filter(Boolean).join(" · ");
+}
+
+// The stationery layout's date (flagship designs, 6 Dec 2026): the day of the week and the
+// month either side of a big date number, fine lines between, the time underneath:
+//   SATURDAY | 12 | DECEMBER 2026
+//            7:00 PM
+function clockTime(time: string): string {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(time);
+  if (!m) return "";
+  const h = +m[1];
+  return `${h % 12 === 0 ? 12 : h % 12}:${m[2]} ${h >= 12 ? "PM" : "AM"}`;
+}
+function DateBlock({ d }: { d: EventViewData }) {
+  const [dow, day, month, year] = d.date ? formatDate(d.date).split(" ") : [];
+  if (!day) return <p className={s.when}>Date to follow</p>;
+  const time = clockTime(d.startTime), end = clockTime(d.endTime);
+  return (
+    <div className={s.dateBlock}>
+      <span className={s.dateSide}>{dow}</span>
+      <span className={s.dateDay}>{day}</span>
+      <span className={s.dateSide}>{month}<small>{year}</small></span>
+      {time && <span className={s.dateTime}>{end ? `${time} to ${end}` : time}</span>}
+    </div>
+  );
 }
 
 function Blessing({ d }: { d: EventViewData }) {
@@ -339,20 +379,21 @@ function ReplyByNote({ by }: { by: { text: string; note: string | null } | null 
 function Card({ d, now }: { d: EventViewData; now: number }) {
   const { main, second, secondLang } = words(d);
   const by = d.toggles.rsvp ? replyBy(d, now) : null;
+  const stationery = isStationery(d.border);
   return (
     <div className={s.cardWrap}>
       <article className={s.card}>
         <BorderArt kind={d.border} />
         <div className={s.cardInner}>
         {d.topLine && <p className={s.topLine} lang="ne">{d.topLine}</p>}
-        <Photo d={d} />
+        {(d.cover || !stationery) && <Photo d={d} />}
         <Kicker>{d.sensitive ? "In loving memory" : d.scale === "community" ? d.typeLabel : "You’re invited"}</Kicker>
         <Headline d={d} />
         <p className={s.body}>
           {main.card_invite_body}
           <Second text={second?.card_invite_body} lang={secondLang} />
         </p>
-        <p className={s.when}>{whenLine(d)}</p>
+        {stationery ? <DateBlock d={d} /> : <p className={s.when}>{whenLine(d)}</p>}
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <Blessing d={d} />
         <ReplyByNote by={by} />
@@ -366,7 +407,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
 // The top of the page. A "hero" photo runs edge to edge ABOVE the border, so
 // the border frames the words and never sits under the picture.
 function Hero({ d, children }: { d: EventViewData; children?: ReactNode }) {
-  const kicker = d.sensitive ? "In loving memory" : d.typeLabel;
+  const kicker = d.sensitive ? "In loving memory" : isStationery(d.border) && d.scale !== "community" ? "You’re invited" : d.typeLabel;
   if (d.photoStyle === "split") {
     return (
       <header className={s.hero} data-photo="split">
@@ -385,6 +426,19 @@ function Hero({ d, children }: { d: EventViewData; children?: ReactNode }) {
     );
   }
   const top = d.photoStyle === "hero" || d.photoStyle === "fade" || d.photoStyle === "curve";
+  if (!d.cover && isStationery(d.border)) {
+    return (
+      <header className={s.hero} data-photo="none">
+        <div className={`${s.heroBody} ${s.heroBand}`}>
+          <BorderArt kind={d.border} className={s.heroArt} />
+          {d.topLine && <p className={s.topLine} lang="ne">{d.topLine}</p>}
+          <Kicker>{kicker}</Kicker>
+          <Headline d={d} as="h1" />
+          {children}
+        </div>
+      </header>
+    );
+  }
   return (
     <header className={s.hero} data-photo={d.photoStyle}>
       {top && <Photo d={d} />}
@@ -416,7 +470,7 @@ function Page({ d, now, a, reply, photos }: { d: EventViewData; now: number; a: 
   return (
     <>
       <Hero d={d}>
-        <p className={s.when}>{whenLine(d)}</p>
+        {isStationery(d.border) ? <DateBlock d={d} /> : <p className={s.when}>{whenLine(d)}</p>}
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <Countdown d={d} now={now} />
       </Hero>

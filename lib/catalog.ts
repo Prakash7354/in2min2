@@ -89,7 +89,7 @@ export const EVENT_TYPES: EventType[] = [
     line: "Funeral, prayers, remembrance", starLabel: "In memory of", palette: "calm", textStyle: "formal", borders: ["fine_line", "laurel", "golden_leaves", "khukuri", "vines", "none"], photoStyle: "arch", tone: "Gentle and respectful" },
   // Festive season (owner, 14 Nov 2026: seasonal designs to show off the festive launch; 0004)
   { key: "christmas", tag: "new", label: "Christmas party", scale: "personal", theme: "festive", toggles: {}, repeatsYearly: true, sensitive: false,
-    line: "Family, friends or work", starLabel: "Who it's for", palette: "emerald_gold", textStyle: "classic", borders: ["christmas_presents", "christmas_candles", "golden_poinsettia", "winter_poinsettia", "christmas_greenery", "gold_branches", "snowflakes", "stars", "floral", "bunting"], photoStyle: "hero", tone: "Festive and joyful", effect: "snow" },
+    line: "Family, friends or work", starLabel: "Who it's for", palette: "christmas_ivory", textStyle: "calligraphy", borders: ["christmas_bow", "christmas_presents", "christmas_candles", "golden_poinsettia", "winter_poinsettia", "christmas_greenery", "gold_branches", "snowflakes", "stars", "floral", "bunting"], photoStyle: "hero", tone: "Festive and joyful" }, // no snow by default: the Christmas bow is calm, printed-card luxury (6 Dec 2026)
   { key: "new-year", tag: "new", label: "New Year’s Eve party", scale: "personal", theme: "festive", toggles: {}, repeatsYearly: true, sensitive: false,
     line: "Countdown to midnight", starLabel: "Who it's for", palette: "new_year_navy", textStyle: "contemporary", borders: ["night_fireworks", "fireworks", "gold_line_blooms", "stars", "art_deco", "confetti"], photoStyle: "arch", tone: "Festive and joyful", effect: "fireworks" },
   { key: "lhosar", tag: "new", label: "Lhosar celebration", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
@@ -373,6 +373,9 @@ export const PALETTES: Palette[] = [
   { key: "sindoor", tag: "new", name: "Sindoor Red & Gold", family: "Nepali and South Asian", dark: true, bg: "#7A1020", main: "#F3C969", onMain: "#4A0A12", accent: "#E8B04B", onAccent: "#3D0710", soft: "#5A0B16", ink: "#FFF3DE", muted: "#F0D3B0",
     party: ["#F3C969", "#E8B04B", "#FFF3DE", "#F28C28", "#D9485F"] },
   // Jewel tones with gold (owner, 19 Nov 2026): the page carries on in the colour of the drawn backgrounds.
+  // Christmas ivory (flagship, 6 Dec 2026): warm white card, deep red script, gold, pine-green words, as on printed Christmas stationery.
+  { key: "christmas_ivory", tag: "new", name: "Christmas Ivory", family: "Seasonal", bg: "#FFFCF6", main: "#A3182C", onMain: "#FFFFFF", accent: "#B8892E", onAccent: "#21160A", soft: "#F1E7D6", ink: "#1F3328", muted: "#56645A",
+    party: ["#A3182C", "#B8892E", "#1F5A3A", "#E9C46A", "#FFFFFF"] },
   { key: "emerald_gold", tag: "new", name: "Emerald & Gold", family: "Nepali and South Asian", dark: true, bg: "#0E4D32", main: "#F3C969", onMain: "#0A2E1E", accent: "#E8B04B", onAccent: "#0A2E1E", soft: "#0A3A26", ink: "#FFF6E0", muted: "#D5E6C8",
     party: ["#F3C969", "#E8B04B", "#FFF6E0", "#3FB27F", "#D9485F"] },
   { key: "royal_blue_gold", tag: "new", name: "Royal Blue & Gold", family: "Nepali and South Asian", dark: true, bg: "#13297A", main: "#F3C969", onMain: "#0B1A4F", accent: "#E8B04B", onAccent: "#0B1A4F", soft: "#0D1F5E", ink: "#FFF6E0", muted: "#CBD5F5",
@@ -616,8 +619,15 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
+  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
   | "football_ribbons" | "stadium_lights";
+
+// Flagship designs (owner, 6 Dec 2026): printed-stationery quality. With one of these
+// borders the words take the stationery layout: script title with its last word in spaced
+// capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
+// block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
+export const STATIONERY_BORDERS: BorderKey[] = ["christmas_bow"];
+export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; premium?: boolean }[] = [
   { key: "none", name: "Plain", line: "No border: let the words speak" },
@@ -627,6 +637,7 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "watercolour_frame", tag: "new", premium: true, name: "Watercolour garden frame", line: "Soft painted roses and fine gold lines, in gentle colours: weddings, anniversaries and birthdays; best on light colours" },
   { key: "golden_lotus", tag: "new", premium: true, name: "Golden lotus", line: "Rich gold and red lotus corners with a double gold line: weddings, engagements, anniversaries and big days" },
   { key: "golden_poinsettia", tag: "new", premium: true, name: "Golden poinsettia", line: "Rich red poinsettias, holly, gold scrolls, a gold bow and baubles: Christmas; best on deep red, deep green or navy" },
+  { key: "christmas_bow", tag: "new", premium: true, name: "Christmas bow", line: "A red satin bow, pine garland and hanging baubles above, holly below, gold stars and a fine red frame: Christmas; best on ivory" },
   { key: "christmas_presents", tag: "new", premium: true, name: "Pine and presents", line: "Fir, holly and berries in one corner, a pile of presents in the other, with twinkling lights: Christmas" },
   { key: "christmas_candles", tag: "new", premium: true, name: "Baubles and candles", line: "Hanging baubles, bells and stars above, candles and presents below, with twinkling lights: Christmas" },
   { key: "executive", tag: "new", premium: true, name: "Executive lines", line: "A fine double gold frame with a glinting rule: dinners, awards, launches" },

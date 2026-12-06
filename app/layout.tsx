@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import ErrorReporter from "@/components/error-reporter";
 import { fontVariables } from "./fonts";
+import { eventFontVariables } from "@/components/event/fonts";
 import "./globals.css";
 import "@/components/event/event-view.css";
 import { DEFAULT_OPEN_GRAPH } from "@/lib/site-share";
@@ -23,7 +24,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${fontVariables} h-full antialiased`}>
+    // The invitation fonts too (6 Dec 2026): the website's sample invitations showed their
+    // script and serif titles in a fallback font without them. None is preloaded, so a page
+    // downloads only the fonts it actually shows.
+    <html lang="en-GB" className={`${fontVariables} ${eventFontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col">{children}<ErrorReporter /></body>
     </html>
   );
