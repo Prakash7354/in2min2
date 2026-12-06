@@ -593,23 +593,33 @@
 @keyframes op-psweep { 0% { left: -60%; } 45%, 100% { left: 130%; } }
 .op[data-shape="portrait"] .op-pto { top: 70%; }
 
-/* opening: 4.3 s in all; the ribbon slips off, then as before; the card is held up for a moment before the page */
-.op[data-shape="portrait"][data-phase="opening"] .op-env { animation: op-pdrop 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 1.55s forwards; } /* sinks as the card rises, so the card stays on screen */
-.op[data-shape="portrait"][data-phase="opening"] .op-pseal { animation: op-pseal 0.55s ease-in 0.15s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-psprig { animation: op-psprig 0.65s ease-in 0.15s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-ptail { animation: op-fade 0.3s ease-in 0.4s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-pband { animation: op-pslip 0.6s cubic-bezier(0.5, 0, 0.7, 0.4) 0.5s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-pgild { animation: op-pgildcut 0.3s ease-out 0.75s forwards; } /* the pocket keeps its frame */
-.op[data-shape="portrait"][data-phase="opening"] .op-psheen { animation: op-fade 0.35s ease-out 0.6s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-flap { animation: op-flap 0.75s cubic-bezier(0.5, 0, 0.3, 1) 0.9s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-pslot { animation: op-prise 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 1.55s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-pto { animation: op-fade 0.4s ease-out 1.5s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] { animation: op-out 0.6s ease-in 3.65s forwards; }
+/* opening: 2.6 s in all (owner, 6 Dec 2026: no long wait); gold sparks burst as the seal breaks away, the card is rising by 0.8 s and keeps coming toward you as the page appears */
+.op[data-shape="portrait"][data-phase="opening"] .op-env { animation: op-pdrop 1.3s cubic-bezier(0.3, 0.6, 0.2, 1) 0.8s forwards; } /* sinks as the card rises, so the card stays on screen */
+.op[data-shape="portrait"][data-phase="opening"] .op-pseal { animation: op-pseal 0.45s ease-in 0.1s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-psprig { animation: op-psprig 0.5s ease-in 0.1s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-ptail { animation: op-fade 0.25s ease-in 0.2s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-pband { animation: op-pslip 0.5s cubic-bezier(0.5, 0, 0.7, 0.4) 0.25s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-pgild { animation: op-pgildcut 0.25s ease-out 0.4s forwards; } /* the pocket keeps its frame */
+.op[data-shape="portrait"][data-phase="opening"] .op-psheen { animation: op-fade 0.3s ease-out 0.3s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-flap { animation: op-flap 0.6s cubic-bezier(0.5, 0, 0.3, 1) 0.45s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-pslot { animation: op-prise 1.5s cubic-bezier(0.25, 0.5, 0.35, 1) 0.8s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-pto { animation: op-fade 0.3s ease-out 0.7s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] { animation: op-out 0.5s ease-in 2.1s forwards; }
+.op-sparks { position: absolute; left: 50%; top: 52%; width: 0; height: 0; z-index: 8; display: block; pointer-events: none; }
+.op-sparks i { position: absolute; left: -3.5cqw; top: -3.5cqw; width: 7cqw; height: 7cqw; opacity: 0; display: block;
+  background: radial-gradient(circle, #FFF6D0 0 18%, #F3C94F 45%, #D49A22 80%); filter: drop-shadow(0 0 6px #FFD76A) drop-shadow(0 0 2px #fff);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.op[data-shape="portrait"][data-phase="opening"] .op-sparks i { animation: op-spark 0.95s cubic-bezier(0.1, 0.7, 0.3, 1) var(--sd) forwards; }
+.op-sparks::before { content: ""; position: absolute; left: -16cqw; top: -16cqw; width: 32cqw; height: 32cqw; border-radius: 50%; opacity: 0; display: block;
+  background: radial-gradient(circle, rgb(255 240 190 / 0.95), rgb(255 205 90 / 0.4) 40%, transparent 70%); }
+.op[data-shape="portrait"][data-phase="opening"] .op-sparks::before { animation: op-flash 0.6s ease-out 0.1s forwards; }
+@keyframes op-spark { 0% { opacity: 0; transform: translate(0, 0) scale(0.2) rotate(0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(var(--ss)) rotate(160deg); } }
+@keyframes op-flash { 0% { opacity: 0; transform: scale(0.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.4); } }
 @keyframes op-pseal { 30% { transform: scale(1.12); } 100% { transform: translateY(-40%) scale(0.7) rotate(-18deg); opacity: 0; } }
 @keyframes op-psprig { 100% { transform: translate(-30%, -25%) rotate(-30deg); opacity: 0; } }
 @keyframes op-pgildcut { from { clip-path: inset(-10% -10% -10% -10%); } to { clip-path: inset(50.5% -10% -10% -10%); } }
 @keyframes op-pslip { 100% { transform: translateX(115%); opacity: 0.2; } }
-@keyframes op-prise { 0% { transform: translateY(0); } 100% { transform: translateY(-60%) scale(1.06); } }
+@keyframes op-prise { 0% { transform: translateY(0); } 100% { transform: translateY(-62%) scale(1.22); } }
 @keyframes op-pdrop { to { transform: translateY(24%); } }
 @media (prefers-reduced-motion: reduce) {
   .op-psheen::after { animation: none; display: none; }
@@ -617,7 +627,7 @@
   .op[data-shape="portrait"][data-phase="opening"] .op-pslot, .op[data-shape="portrait"][data-phase="opening"] .op-pto,
   .op[data-shape="portrait"][data-phase="opening"] .op-ptail, .op[data-shape="portrait"][data-phase="opening"] .op-pband,
   .op[data-shape="portrait"][data-phase="opening"] .op-pgild, .op[data-shape="portrait"][data-phase="opening"] .op-psheen,
-  .op[data-shape="portrait"][data-phase="opening"] .op-env { animation: none; }
+  .op[data-shape="portrait"][data-phase="opening"] .op-env, .op-sparks { animation: none; display: none; }
   .op[data-shape="portrait"][data-phase="opening"] { animation: op-out 0.4s ease-out forwards; }
 }
 .op[data-embedded] .op-penv { --w: 66%; }

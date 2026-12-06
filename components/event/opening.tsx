@@ -71,6 +71,13 @@ type Props = {
   onDone?: () => void;
 };
 
+// Gold sparks, thrown out in every direction from the seal (angle, distance, size, delay).
+const SPARKS = Array.from({ length: 28 }, (_, i) => {
+  const a = (i / 28) * Math.PI * 2 + (i % 3) * 0.19;
+  const r = 22 + ((i * 37) % 34);
+  return { "--sx": `${(Math.cos(a) * r).toFixed(1)}cqw`, "--sy": `${(Math.sin(a) * r * 1.1).toFixed(1)}cqw`, "--ss": `${(6 + (i * 5) % 7) / 4}`, "--sd": `${((i * 29) % 12) / 100}s` } as React.CSSProperties;
+});
+
 export function Opening({ data, title, to, id, preview, embedded = false, autoOpen, onDone }: Props) {
   const already = useSyncExternalStore(noop, () => !preview && !embedded && seen(id), () => false);
   // How it's closed: the gold wax seal, or a ribbon or bow that untie (Heirloom stage 2). Not for memorials.
@@ -103,7 +110,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
       if (!preview) { try { sessionStorage.setItem(openedKey(id), "1"); } catch { /* fine */ } }
       setPhase(preview ? "closed" : "gone");
       preview?.();
-    }, quick ? 450 : portrait ? 4300 : tie ? 3300 : 2800);
+    }, quick ? 450 : portrait ? 2600 : tie ? 3300 : 2800);
   }
 
   // The website's phone opens by itself (embedded).
@@ -182,6 +189,8 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
             <span className="op-pribbon"><span className="op-pband" /><span className="op-ptail" /><span className="op-ptail" data-r="" /></span>
             <span className="op-psheen" />
             {scene && <span className="op-psprig" style={{ backgroundImage: `url(${scene.sprig})` }} />}
+            {/* A surprise: gold sparks burst from the seal as it breaks away (owner, 6 Dec 2026) */}
+            <span className="op-sparks">{SPARKS.map((k, i) => <i key={i} style={k} />)}</span>
             <span className="op-seal op-pseal"><span data-two={seal.length > 2 ? "" : undefined}>{seal}</span></span>
           </span>
           <span className="op-hand">

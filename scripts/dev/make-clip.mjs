@@ -6,7 +6,7 @@
 //   node scripts/dev/make-clip.mjs christmas [outDir]      -> clips/christmas.mp4
 //
 // Method: Chrome's screencast sends each frame with its time; the frames are written out and
-// ffmpeg joins them keeping those times, then a short in2min2 end card follows.
+// ffmpeg joins them keeping those times, and it stops as the page finishes (no end card, so it loops).
 
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -54,17 +54,12 @@ await run(`document.head.append(Object.assign(document.createElement("style"), {
 await send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1080, maxHeight: 1920, everyNthFrame: 1 });
 await sleep(1800); // the closed envelope, sitting still
 await run(`(document.querySelector(".op-penv") ?? document.body).click()`); // the guest taps
-await sleep(7500); // seal, ribbon, flap, the card rising, then the page
-// the page scrolls slowly, as a guest reading
-await run(`new Promise((res) => { const el = document.scrollingElement; const max = Math.min(el.scrollHeight - innerHeight, 1400); const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 5500); el.scrollTop = max * (k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2); k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); })`);
-await sleep(600);
+await sleep(2700); // sparks, the card up in a split second, then the page
+// the page scrolls up at one steady, unhurried speed (a short ease-in), and the video stops the moment it does,
+// so a clip played over and over never makes anyone wait
+await run(`new Promise((res) => { const el = document.scrollingElement; const max = Math.min(el.scrollHeight - innerHeight, 1500); const v = max / 6200; const t0 = performance.now(); const step = (t) => { const ms = t - t0; const ease = Math.min(1, ms / 500); el.scrollTop = Math.min(max, v * (ms - 250 * ease)); el.scrollTop >= max ? res() : requestAnimationFrame(step); }; requestAnimationFrame(step); })`);
 await send("Page.stopScreencast");
 
-// end card: a still, made in the same Chrome
-const card = `<body style="margin:0;height:100vh;display:grid;place-items:center;background:#0f2a4a;color:#f4ead2;font:600 54px Georgia,serif;text-align:center"><div>Your invitation,<br>in two minutes.<div style="margin-top:56px;font:700 84px Georgia,serif;color:#d9b45a">in2min2.com</div></div></body>`;
-await send("Page.navigate", { url: "data:text/html," + encodeURIComponent(card) });
-await sleep(800);
-const still = (await send("Page.captureScreenshot", { format: "jpeg", quality: 92 })).result.data;
 ws.close(); chrome.kill();
 
 if (frames.length < 10) throw new Error(`Only ${frames.length} frames came back; is the dev server running at ${BASE}?`);
@@ -75,8 +70,7 @@ frames.forEach((f, i) => {
   const next = frames[i + 1]?.t ?? f.t + 0.5;
   lines.push(`file '${name}'`, `duration ${Math.max(0.001, next - f.t).toFixed(4)}`);
 });
-writeFileSync(join(work, "end.jpg"), Buffer.from(still, "base64"));
-lines.push(`file 'end.jpg'`, `duration 2.5`, `file 'end.jpg'`); // last line repeated, as concat requires
+lines.push(`file '${`f${String(frames.length - 1).padStart(5, "0")}.jpg`}'`); // last line repeated, as concat requires
 writeFileSync(join(work, "list.txt"), lines.join("\n"));
 const out = join(outDir, `${kind}.mp4`);
 const r = spawnSync(FFMPEG, ["-y", "-f", "concat", "-safe", "0", "-i", join(work, "list.txt"), "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", "-an", out], { stdio: "inherit" });
