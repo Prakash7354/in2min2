@@ -511,6 +511,27 @@ function Starlight() {
   );
 }
 
+// Gold balloons and gifts, Lanterns and gifts (8 Dec 2026): painted art cut in two pieces
+// (scripts/art/gift-borders-frame.mjs), a fine gold frame drawn here, the art above it.
+function GoldBalloons() {
+  return (
+    <>
+      <span className="ev-gbl ev-gblRail" />
+      <span className="ev-gbl ev-gblTop" />
+      <span className="ev-gbl ev-gblBottom" />
+    </>
+  );
+}
+function LanternGifts() {
+  return (
+    <>
+      <span className="ev-lng ev-lngRail" />
+      <span className="ev-lng ev-lngTop" />
+      <span className="ev-lng ev-lngBottom" />
+    </>
+  );
+}
+
 function PineAndPresents() {
   return (
     <>
@@ -1631,6 +1652,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   blue_garden: BlueGarden,
   birthday_blooms: BirthdayBlooms,
   starlight: Starlight,
+  gold_balloons: GoldBalloons,
+  lantern_gifts: LanternGifts,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
   ornate: Ornate,

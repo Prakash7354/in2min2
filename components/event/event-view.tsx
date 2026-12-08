@@ -155,7 +155,7 @@ function Headline({ d, as = "h2" }: { d: EventViewData; as?: "h1" | "h2" }) {
       )}
     </FitHeadline>
   );
-  if (!["golden_lotus", "golden_poinsettia", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "starlight", "christmas_presents", "christmas_candles"].includes(d.border)) return title;
+  if (!["golden_lotus", "golden_poinsettia", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "starlight", "gold_balloons", "lantern_gifts", "christmas_presents", "christmas_candles"].includes(d.border)) return title;
   return <>{title}<span className="ev-glUnder" aria-hidden="true" /></>;
 }
 

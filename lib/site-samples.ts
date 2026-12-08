@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, STARLIGHT_BLUSH, STARLIGHT_CHAMPAGNE, STARLIGHT_MIDNIGHT, STARLIGHT_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, STARLIGHT_BLUSH, STARLIGHT_CHAMPAGNE, STARLIGHT_MIDNIGHT, STARLIGHT_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -177,6 +177,24 @@ export function kindDraft(kind: string): Draft {
     case "starlight-midnight": return applyLook(draftOf("birthday", { title: "David’s 50th birthday", stars: { relation: "The birthday star", names: "David" }, milestone: "50th",
       venueName: "The Skyline Rooms", startTime: "19:30", cover: null, moreCovers: [],
       copy: { card_headline: "David’s 50th birthday", card_invite_body: "An evening of dinner, drinks and dancing to celebrate David turning 50." } }, 14), STARLIGHT_MIDNIGHT);
+    case "balloons-champagne": return applyLook(draftOf("birthday", { title: "Aarav’s 1st birthday", stars: { relation: "The birthday star", names: "Aarav" }, milestone: "1st",
+      venueName: "The Garden Room", startTime: "14:00", cover: null, moreCovers: [],
+      copy: { card_headline: "Aarav’s 1st birthday", card_invite_body: "Join us for cake, balloons and lots of joy as Aarav turns one!" } }, 9), BALLOONS_CHAMPAGNE);
+    case "balloons-blush": return applyLook(draftOf("birthday", { title: "Sophia’s 30th birthday", stars: { relation: "The birthday star", names: "Sophia" }, milestone: "30th",
+      venueName: "Rosewood Terrace", startTime: "19:00", cover: null, moreCovers: [],
+      copy: { card_headline: "Sophia’s 30th birthday", card_invite_body: "Champagne, dinner and dancing to celebrate Sophia turning 30." } }, 23), BALLOONS_BLUSH);
+    case "balloons-midnight": return applyLook(draftOf("birthday", { title: "Rohan’s 40th birthday", stars: { relation: "The birthday star", names: "Rohan" }, milestone: "40th",
+      venueName: "The Skyline Rooms", startTime: "19:30", cover: null, moreCovers: [],
+      copy: { card_headline: "Rohan’s 40th birthday", card_invite_body: "An evening of dinner, drinks and dancing to celebrate Rohan turning 40." } }, 16), BALLOONS_MIDNIGHT);
+    case "lanterns-emerald": return applyLook(draftOf("birthday", { title: "Meera’s birthday celebration", stars: { relation: "The birthday star", names: "Meera" },
+      venueName: "The Orangery, Kew Gardens", startTime: "18:30", cover: null, moreCovers: [],
+      copy: { card_headline: "Meera’s birthday celebration", card_invite_body: "Lanterns, good food and good company. Come and celebrate with us!" } }, 18), LANTERNS_EMERALD);
+    case "lanterns-midnight": return applyLook(draftOf("birthday", { title: "Imran’s 50th birthday", stars: { relation: "The birthday star", names: "Imran" }, milestone: "50th",
+      venueName: "The Lantern Hall", startTime: "19:00", cover: null, moreCovers: [],
+      copy: { card_headline: "Imran’s 50th birthday", card_invite_body: "An evening under the lanterns to celebrate Imran turning 50." } }, 27), LANTERNS_MIDNIGHT);
+    case "lanterns-ivory": return applyLook(draftOf("birthday", { title: "Grace’s birthday garden party", stars: { relation: "The birthday star", names: "Grace" },
+      venueName: "The Walled Garden", startTime: "15:00", cover: null, moreCovers: [],
+      copy: { card_headline: "Grace’s birthday garden party", card_invite_body: "Tea, cake and fairy lights in the garden. Do join us!" } }, 13), LANTERNS_IVORY);
     case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/newyear-s.jpg", startTime: "19:30",
       copy: { card_invite_body: "See out the old year and welcome the new one with us: music, dancing and a midnight countdown together." } }, 4);
     case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/office-s.jpg", venueName: "The Grand Hotel", startTime: "19:00",

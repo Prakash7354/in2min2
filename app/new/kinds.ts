@@ -73,6 +73,14 @@ export const STARLIGHT_CHAMPAGNE = STARLIGHT("starlight_champagne", "Starlight c
 export const STARLIGHT_BLUSH = STARLIGHT("starlight_blush", "Starlight blush", "rose_dust");
 export const STARLIGHT_SKY = STARLIGHT("starlight_sky", "Starlight sky", "midnight");
 export const STARLIGHT_MIDNIGHT = STARLIGHT("starlight_midnight", "Starlight midnight", "black");
+// Gold balloons and gifts, Lanterns and gifts (owner, 8 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
+const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
+export const BALLOONS_CHAMPAGNE = GIFT("balloons_champagne", "Gold balloons", "starlight_champagne", "gold_balloons", "ivory");
+export const BALLOONS_BLUSH = GIFT("balloons_blush", "Rose balloons", "starlight_blush", "gold_balloons", "rose_dust");
+export const BALLOONS_MIDNIGHT = GIFT("balloons_midnight", "Midnight balloons", "starlight_midnight", "gold_balloons", "midnight");
+export const LANTERNS_EMERALD = GIFT("lanterns_emerald", "Emerald lanterns", "emerald_foil", "lantern_gifts", "emerald");
+export const LANTERNS_MIDNIGHT = GIFT("lanterns_midnight", "Midnight lanterns", "starlight_midnight", "lantern_gifts", "black");
+export const LANTERNS_IVORY = GIFT("lanterns_ivory", "Ivory lanterns", "starlight_champagne", "lantern_gifts", "ivory");
 const GENERAL: Look[] = [
   HEIRLOOM,
   BLUSH_ROSE,
@@ -83,6 +91,12 @@ const GENERAL: Look[] = [
   STARLIGHT_BLUSH,
   STARLIGHT_SKY,
   STARLIGHT_MIDNIGHT,
+  BALLOONS_CHAMPAGNE,
+  LANTERNS_EMERALD,
+  BALLOONS_BLUSH,
+  BALLOONS_MIDNIGHT,
+  LANTERNS_MIDNIGHT,
+  LANTERNS_IVORY,
   RUBY,
   EMERALD,
   ROYAL_NAVY,
