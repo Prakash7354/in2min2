@@ -5,7 +5,7 @@
 import { cache } from "react";
 import type { EventCopy } from "@/lib/ai/copy";
 import { backdropOf, eventType, heroMotionOf, musicOf, ORGANISER_TYPES, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, TOGGLE_DEFAULTS, type CoverFit, type EffectKey, type Parking, type PhotoStyle, type Scale, type Template, type TextStyle, type ToggleKey } from "@/lib/catalog";
-import { asksFood, creditChoice, creditFor, defaultCredit, type EventStageView, type EventViewData } from "@/lib/event-view";
+import { asksFood, parentsOf, creditChoice, creditFor, defaultCredit, type EventStageView, type EventViewData } from "@/lib/event-view";
 import { mediaUrl } from "@/lib/media";
 import { rpc } from "@/lib/supabase/rest";
 import { utcToZoned } from "@/lib/time";
@@ -32,7 +32,7 @@ type PublicEvent = {
     hero_keys?: string[]; hero_motion?: string;
   };
   people?: { role: "star" | "honour"; relation: string | null; names: string; names_local: string | null }[];
-  features?: Partial<Record<ToggleKey, boolean>> & { settings?: { photo_wall?: { early?: boolean }; credit?: unknown; topline?: unknown; backdrop?: unknown; music?: unknown; envelope?: unknown; envelope_from?: unknown; envelope_to?: unknown; envelope_colour?: unknown; envelope_deco?: unknown; envelope_seal?: unknown; envelope_shape?: unknown; wash?: unknown; search?: unknown; photo_ring?: unknown; food?: unknown; rsvp_by?: unknown } };
+  features?: Partial<Record<ToggleKey, boolean>> & { settings?: { photo_wall?: { early?: boolean }; credit?: unknown; topline?: unknown; backdrop?: unknown; music?: unknown; envelope?: unknown; envelope_from?: unknown; envelope_to?: unknown; envelope_colour?: unknown; envelope_deco?: unknown; envelope_seal?: unknown; envelope_shape?: unknown; wash?: unknown; search?: unknown; photo_ring?: unknown; food?: unknown; rsvp_by?: unknown; parents?: unknown } };
   sub_events?: {
     title: string; kind: string; starts_at: string; venue_name: string | null; description: string | null;
     menu?: { course?: string; dish?: string }[] | null;
@@ -128,6 +128,7 @@ export const getPublicEvent = cache(async (type: string, slug: string, token?: s
     envDeco: envelopeDecoOf(features.settings?.envelope_deco),
     envSeal: envelopeSealOf(features.settings?.envelope_seal),
     envShape: envelopeShapeOf(features.settings?.envelope_shape),
+    parents: parentsOf(features.settings?.parents),
     searchable: features.settings?.search === true,
     photoRing: photoRingOf(features.settings?.photo_ring),
     askFood: asksFood(typeof features.settings?.food === "boolean" ? features.settings.food : undefined, t?.sensitive ?? false),

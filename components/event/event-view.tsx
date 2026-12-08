@@ -175,6 +175,25 @@ function DateBlock({ d }: { d: EventViewData }) {
   );
 }
 
+// "Daughter of … / Son of …" (owner, 8 Dec 2026): two sides with a fine rule between,
+// one side alone when there is only one; the parents' names one to a line with "&" between.
+function Parents({ d }: { d: EventViewData }) {
+  const sides = d.parents ?? [];
+  if (!sides.length) return null;
+  return (
+    <div className={s.parents} data-sides={sides.length}>
+      {sides.map((x, i) => (
+        <div key={i} className={s.parentSide}>
+          {x.label && <span className={s.parentLabel}>{x.label}</span>}
+          {x.names.split("\n").map((n, j, all) => (
+            <span key={j} className={s.parentName}>{n}{j < all.length - 1 && <i> &amp;</i>}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Blessing({ d }: { d: EventViewData }) {
   const names = d.family.map((f) => f.names.trim()).filter(Boolean);
   if (!names.length) return null;
@@ -393,6 +412,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
           {main.card_invite_body}
           <Second text={second?.card_invite_body} lang={secondLang} />
         </p>
+        <Parents d={d} />
         {stationery ? <DateBlock d={d} /> : <p className={s.when}>{whenLine(d)}</p>}
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <Blessing d={d} />
@@ -470,6 +490,7 @@ function Page({ d, now, a, reply, photos }: { d: EventViewData; now: number; a: 
   return (
     <>
       <Hero d={d}>
+        <Parents d={d} />
         {isStationery(d.border) ? <DateBlock d={d} /> : <p className={s.when}>{whenLine(d)}</p>}
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <Countdown d={d} now={now} />

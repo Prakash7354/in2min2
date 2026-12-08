@@ -9,11 +9,11 @@ import { Icon } from "@/components/icons";
 import { eventType, ORGANISER_TYPES } from "@/lib/catalog";
 import { CREDIT_LABELS, creditFor, defaultCredit } from "@/lib/event-view";
 import { useB2 } from "../context";
-import { kindOf, MEMORIAL_KINDS, titleFor } from "../kinds";
+import { kindOf, MEMORIAL_KINDS, PARENT_LABELS, titleFor } from "../kinds";
 import { PanelShell } from "../panels";
 import { MilestonePicker } from "../pickers";
 import { ORGANISER_ICON } from "../quick";
-import { AddChips, Chips, Field, Needed, Section, useNeed } from "../ui";
+import { AddChips, Chips, Field, Needed, Section, Toggle, useNeed } from "../ui";
 
 const FAMILY = ["Parents", "Grandparents", "Mother", "Father", "Brothers and sisters", "Uncles and aunts", "The family"];
 
@@ -69,6 +69,8 @@ export function PeoplePanel() {
         </Section>
       )}
 
+      {!community && !t?.sensitive && k.parents && <ParentsSection />}
+
       {!community && (
         <Section icon="heart" title="Family to honour"
           line={t?.sensitive ? "Shown as “With love from”. If you like." : "Parents, grandparents and close family, shown with pride as “With blessings from”. If you like."}>
@@ -95,6 +97,36 @@ export function PeoplePanel() {
       {community && <OrganiserSection />}
       <CreditSection />
     </PanelShell>
+  );
+}
+
+// "Daughter of / Son of" under the names, as on printed wedding cards (owner, 8 Dec 2026).
+// Only kinds that have `parents` in app/new/kinds.ts show it; weddings and engagements start
+// with it on (and empty, so nothing shows until names are typed).
+function ParentsSection() {
+  const { d, update } = useB2();
+  const k = kindOf(d.eventType);
+  const spec = k.parents!;
+  const starting = spec.on ? spec.sides.map((label) => ({ label, names: "" })) : [];
+  const sides = d.parents ?? starting;
+  const on = sides.length > 0;
+  const edit = (i: number, key: "label" | "names", value: string) =>
+    update((x) => ({ ...x, parents: (x.parents ?? starting).map((p, j) => (j === i ? { ...p, [key]: value } : p)) }));
+  return (
+    <Section icon="people" title="Families" line="Shows “Daughter of … / Son of …” under the names, as on printed cards.">
+      <Toggle label="Add the parents' names" checked={on}
+        onChange={(v) => update((x) => ({ ...x, parents: v ? spec.sides.map((label) => ({ label, names: "" })) : [] }))} />
+      {on && sides.map((p, i) => (
+        <div key={i} className="b2-subcard">
+          <input className="b2-input b2-input-sm" list="b2-parent-labels" value={p.label} maxLength={30} aria-label={`Label (${i + 1})`}
+            placeholder="e.g. Daughter of" onChange={(e) => edit(i, "label", e.target.value)} />
+          <textarea className="b2-input b2-input-sm" rows={2} value={p.names} maxLength={160} aria-label={`Parents' names (${i + 1})`}
+            placeholder={"One parent on each line\ne.g. Mr Kesh Bahadur Thapa\nMrs Bhes Kumari Thapa"} onChange={(e) => edit(i, "names", e.target.value)} />
+        </div>
+      ))}
+      <datalist id="b2-parent-labels">{PARENT_LABELS.map((r) => <option key={r} value={r} />)}</datalist>
+      {on && <p className="b2-small">Each line gets an “&” after it, except the last. Leave a side empty to hide it.</p>}
+    </Section>
   );
 }
 

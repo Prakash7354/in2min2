@@ -3042,3 +3042,21 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border="birthday_blooms"] .ev-titleAnd::after { transform: scaleX(-1); }
 .ev-root[data-border="birthday_blooms"] .ev-replyBy { color: var(--ev-main); opacity: 0.9; letter-spacing: 0.08em; }
 .ev-root[data-border="birthday_blooms"] .ev-heroBody { padding-inline: 12cqi; }
+
+/* "Daughter of / Son of" (8 Dec 2026): two columns with a fine rule between; stacks with a small
+   diamond on a narrow card; one side alone is centred. */
+.ev-parents {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; max-width: 26em;
+  margin: 0.9em auto 0.5em; color: var(--ev-ink); font-family: var(--f-cormorant), var(--ev-body);
+  text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72em; line-height: 1.5;
+}
+.ev-parents[data-sides="1"] { grid-template-columns: minmax(0, 1fr); max-width: 18em; }
+.ev-parentSide { display: grid; gap: 0.05em; align-content: start; padding-inline: 0.6em; text-align: center; overflow-wrap: anywhere; }
+.ev-parents[data-sides="2"] .ev-parentSide + .ev-parentSide { border-left: 1px solid var(--ev-accent); }
+.ev-parentLabel { font-size: 0.9em; letter-spacing: 0.14em; opacity: 0.85; margin-bottom: 0.25em; }
+.ev-parentName { font-weight: 600; }
+.ev-parentName i { font-style: normal; font-weight: 500; opacity: 0.8; }
+@container (max-width: 260px) {
+  .ev-parents[data-sides="2"] { grid-template-columns: minmax(0, 1fr); gap: 0.6em; }
+  .ev-parents[data-sides="2"] .ev-parentSide + .ev-parentSide { border-left: 0; border-top: 1px solid var(--ev-accent); padding-top: 0.6em; }
+}

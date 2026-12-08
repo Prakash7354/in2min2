@@ -21,7 +21,7 @@ import {
 } from "@/lib/catalog";
 import { replyByOf, shortDate } from "@/lib/reply-by";
 import { utcToZoned } from "@/lib/time";
-import { asksFood, creditFor, defaultCredit, type CreditChoice, type EventViewData, type InviteWay, type ViewFunction, type ViewPerson } from "@/lib/event-view";
+import { asksFood, parentsOf, creditFor, defaultCredit, type CreditChoice, type EventViewData, type InviteWay, type ViewFunction, type ViewPerson } from "@/lib/event-view";
 
 export type Draft = {
   v: 1;
@@ -128,6 +128,9 @@ export type Draft = {
   // In feature_toggles.settings.rsvp_by (the date) and .rsvp_days. Shown to
   // guests, and used to word the host's reminder to anyone who said Maybe.
   rsvpBy?: string;
+  // "Daughter of / Son of" lines (lib/event-view.ts parentsOf), in feature_toggles.settings.parents.
+  // Left out = the kind's own starting sides, empty; [] = switched off.
+  parents?: { label: string; names: string }[];
   rsvpDays?: number;
   // A moving decoration round the photo (catalog PHOTO_RINGS), in
   // feature_toggles.settings.photo_ring; "" is none, chosen.
@@ -413,6 +416,7 @@ export function toViewData(d: Draft): EventViewData {
     searchable: !!d.searchable && !d.isPrivate,
     askFood: asksFood(d.askFood, t?.sensitive ?? false),
     rsvpBy: replyByOfDraft(d),
+    parents: parentsOf(d.parents),
   };
 }
 

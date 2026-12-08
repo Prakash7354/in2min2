@@ -22,6 +22,19 @@ export const CREDIT_LABELS = ["Hosted by", "Organised by", "With love from", "In
 // The host's own choice: undefined = made for them, null = hidden.
 export type CreditChoice = Credit | null | undefined;
 
+// "Daughter of / Son of" lines on invitations that name the families (owner, 8 Dec 2026).
+// Up to two sides, each a label and the parents' names, one parent to a line.
+export type ParentSide = { label: string; names: string };
+export function parentsOf(raw: unknown): ParentSide[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.slice(0, 2).map((x) => {
+    const o = (x ?? {}) as Record<string, unknown>;
+    const label = typeof o.label === "string" ? o.label.trim().slice(0, 30) : "";
+    const names = typeof o.names === "string" ? o.names.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 3).join("\n").slice(0, 160) : "";
+    return { label, names };
+  }).filter((x) => x.names);
+}
+
 export function defaultCredit(x: { scale: string; sensitive: boolean; organiserName: string; family: { relation: string; names: string }[] }): Credit | null {
   if (x.scale === "community") return x.organiserName.trim() ? { label: "Organised by", name: x.organiserName.trim() } : null;
   const fam = x.family.find((f) => f.names.trim());
@@ -75,6 +88,7 @@ export type EventViewData = {
   searchable?: boolean;        // the host chose "Show on Google" (public events only)
   photoRing?: string | null;   // a moving decoration round the photo (catalog PHOTO_RINGS)
   askFood?: boolean;           // the reply form asks about food needs (lib/draft.ts asksFood)
+  parents?: ParentSide[];      // "Daughter of … / Son of …" (parentsOf), shown under the names
   rsvpBy?: string | null;      // YYYY-MM-DD the host asked for replies by, or null = none set (owner, 30 Nov 2026)
   date: string;       // YYYY-MM-DD in the event's own time zone
   startTime: string;   // HH:MM

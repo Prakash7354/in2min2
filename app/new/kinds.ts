@@ -135,6 +135,9 @@ export type Kind = {
   relations?: string[];        // shown above the names on the card
   milestone?: { label: string; chips: string[]; max: number; other: string };   // "Which birthday?" 50th… or any other number
   memorialKinds?: boolean;     // "What is it?" funeral, prayers…
+  // "Daughter of / Son of" lines under the names (owner, 8 Dec 2026): the starting label of each side,
+  // whether it starts switched on, and the labels offered. Kinds without it never show the switch.
+  parents?: { sides: string[]; on?: boolean };
   // When
   times: string[];             // popular start times, "HH:MM"
   hours: number[];             // how long it usually lasts, for end-time chips
@@ -149,6 +152,7 @@ const NEPALI_VENUES = ["At home", "Community hall", "Temple", "Function hall"];
 
 export const KINDS: Record<string, Kind> = {
   birthday: {
+  parents: { sides: ["Son of"] },
     who: "Whose birthday is it?", label: "Their name", example: "Sita",
     relations: ["The birthday girl", "The birthday boy", "The birthday star"],
     milestone: { label: "Which birthday? (if you like)", chips: ["1st", "16th", "18th", "21st", "30th", "40th", "50th", "60th"], max: 120, other: "Another age" },
@@ -157,6 +161,7 @@ export const KINDS: Record<string, Kind> = {
     plan: [["Guests arrive", 0], ["Games", 30], ["Food", 90, true], ["Cake", 120], ["Party ends", 180]], dishes: "general",
   },
   pasni: {
+  parents: { sides: ["Son of"] },
     who: "Whose Pasni is it?", label: "The baby's name", example: "Aarav",
     relations: ["Our son", "Our daughter", "Our little one"],
     times: ["10:00", "11:00", "12:00"], hours: [3, 4, 5],
@@ -178,6 +183,7 @@ export const KINDS: Record<string, Kind> = {
     plan: [["Guests arrive", 0], ["Puja", 30], ["Lunch", 120, true], ["Tika and blessings", 180]], dishes: "nepali",
   },
   wedding: {
+  parents: { sides: ["Daughter of", "Son of"], on: true },
     who: "Who's getting married?", label: "Their names", example: "Meenu", couple: true,
     relations: ["The couple", "The bride and groom"],
     times: ["10:00", "11:00", "13:00", "18:00"], hours: [5, 6, 8],
@@ -185,6 +191,7 @@ export const KINDS: Record<string, Kind> = {
     plan: [["Guests arrive", 0], ["Ceremony", 60], ["Photos", 150], ["Reception", 210], ["Dinner", 270, true], ["First dance", 360]], dishes: "nepali",
   },
   engagement: {
+  parents: { sides: ["Daughter of", "Son of"], on: true },
     who: "Who's getting engaged?", label: "Their names", example: "Priya", couple: true,
     relations: ["The couple", "The happy couple"],
     times: ["11:00", "13:00", "18:00"], hours: [3, 4, 5],
@@ -200,6 +207,7 @@ export const KINDS: Record<string, Kind> = {
     plan: [["Guests arrive", 0], ["Welcome", 30], ["Cake", 90], ["Dinner", 120, true], ["Dancing", 180]], dishes: "general",
   },
   bratabandha: {
+  parents: { sides: ["Son of"] },
     who: "Whose Bratabandha is it?", label: "His name", example: "Kiran",
     relations: ["Our son", "Our sons", "The boy"],
     times: ["08:00", "09:00", "10:00"], hours: [5, 6],
@@ -553,3 +561,6 @@ export function suggestedWords(d: Draft): EventCopy {
   })();
   return Object.fromEntries(COPY_KEYS.map((k) => [k, clampText(c[k], COPY_FIELDS[k].max)])) as EventCopy;
 }
+
+// The labels offered for a "Daughter of / Son of" line.
+export const PARENT_LABELS = ["Daughter of", "Son of", "Granddaughter of", "Grandson of", "Eldest son of", "Eldest daughter of", "Younger son of", "Younger daughter of"];

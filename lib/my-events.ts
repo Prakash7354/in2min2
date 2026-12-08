@@ -17,7 +17,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
 import { backdropOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, heroMotionOf, musicOf, paletteFor, photoRingOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
 import { fingerprint, newDraft, unpublishedChanges, type Draft } from "@/lib/draft";
-import { creditChoice } from "@/lib/event-view";
+import { creditChoice, parentsOf } from "@/lib/event-view";
 import { mediaUrl } from "@/lib/media";
 import { heroFingerprint, mediaFingerprint } from "@/lib/media-upload";
 import { utcToZoned } from "@/lib/time";
@@ -189,6 +189,7 @@ export async function loadEvent(sb: SupabaseClient, id: string): Promise<{ ok: t
     // an event saved without a shape is landscape ("" stops a kind's starting shape taking over)
     envShape: envelopeShapeOf(settings.envelope_shape) ?? "",
     ...(envelopeDecoOf(settings.envelope_deco) ? { envDeco: envelopeDecoOf(settings.envelope_deco) as string } : {}),
+    ...(parentsOf(settings.parents).length ? { parents: parentsOf(settings.parents) } : {}),
     ...(settings.search === true ? { searchable: true } : {}),
     // Reply-by: "N days before" when it was saved that way, else the exact date;
     // an event saved without one has none (not the automatic date).

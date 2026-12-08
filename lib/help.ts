@@ -187,6 +187,23 @@ export const ARTICLES: Article[] = [
     related: ["write-with-ai", "who-wrote-it"],
   },
   {
+    slug: "parents-names", group: "words", title: "Add “Daughter of / Son of” and the parents’ names",
+    summary: "For weddings, engagements, Pasni, Bratabandha and birthdays: show whose son or daughter someone is, as on printed cards.",
+    also: "daughter of son of parents families names wedding card family line grandson reception",
+    body: [
+      { p: "Many printed invitations say “Daughter of Mr and Mrs …” and “Son of Mr and Mrs …”. You can do the same. It shows under the names, on the card and on the page." },
+      { steps: [
+        "On Home, tap **Who it's for**.",
+        "Find **Families**. For a wedding or engagement it is already switched on. For a Pasni, Bratabandha or birthday, switch on **Add the parents' names**.",
+        "A wedding or engagement has two sides: **Daughter of** and **Son of**. Pasni, Bratabandha and birthdays have one: **Son of**. Change the words if you like, for example to **Daughter of** or **Grandson of**.",
+        "Type the parents’ names, one on each line. We put an “&” between them.",
+      ] },
+      { p: "Leave a side empty and it is hidden, so nothing shows until you type a name. You only see this choice for the kinds of event where it makes sense. It is not offered for memorials, corporate or community events." },
+      { tip: "On a narrow phone the two sides stack, one above the other. Long names wrap onto more lines." },
+    ],
+    related: ["colours-and-style", "date-time-place"],
+  },
+  {
     slug: "language-choice", group: "words", title: "Choose a language, or use two languages",
     summary: "English and Nepali are ready. Choose English, your language, or both on one invitation.",
     also: "nepali hindi punjabi gujarati bengali tamil tagalog polish translate bilingual",

@@ -87,6 +87,7 @@ export function bigDaySample(): EventViewData {
 function weddingDraft(): Draft {
   return draftOf("wedding", {
     title: "Meenu & Jose", stars: { relation: "The couple", names: "Meenu & Jose" }, venueName: "The Grand Hall", startTime: "11:00",
+    parents: [{ label: "Daughter of", names: "Mr Ram Thapa\nMrs Sita Thapa" }, { label: "Son of", names: "Mr Thomas Joseph\nMrs Mary Joseph" }],
     cover: "/site/petals-s.jpg", moreCovers: ["/site/w-heart-s.jpg", "/site/w-ceremony-s.jpg"], photoStyle: "polaroid",
     palette: "sindoor", backdrop: "luminous_red", border: "ornate_flowers",
     languages: ["en", "ne"],
