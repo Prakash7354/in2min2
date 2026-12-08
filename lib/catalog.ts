@@ -933,6 +933,10 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#FFFFFF", "#B8862B", "#1B3F8F", "#E8C468"] } },
   lantern_gifts: { file: "/art/scenes/lanterns-table.webp", sprig: "/art/scenes/lanterns-sprig.webp", dark: true, fx: ["glow", "petals", "sparkle"],
     fxColours: { petals: ["#F28A1E", "#E8650F", "#F7B33C", "#C0283F", "#D9B35F", "#FFD27A"] } },
+  marigold_cascade: { file: "/art/scenes/mgcascade-table.webp", sprig: "/art/scenes/mgcascade-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+    fxColours: { petals: ["#F28A1E", "#E8650F", "#F7B33C", "#C0283F", "#F4A3B5", "#D9B35F"] } },
+  marigold_toran: { file: "/art/scenes/mgtoran-table.webp", sprig: "/art/scenes/mgtoran-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+    fxColours: { petals: ["#F28A1E", "#F7B33C", "#E8650F", "#C0283F", "#F4A3B5", "#D9B35F"] } },
   crimson_dahlia: { file: "/art/scenes/dahlia-table.webp", sprig: "/art/scenes/dahlia-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#C0283F", "#8E1426", "#E0485A", "#6E0C1C", "#D9B35F", "#A8172E"] } },
 };

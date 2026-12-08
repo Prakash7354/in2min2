@@ -76,3 +76,20 @@ for (const [name, scn, spr] of [
     .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + name + "-sprig.webp");
   console.log(name + "-sprig.webp", p.width, p.height, Math.round(p.size / 1024) + " KB");
 }
+
+// Marigold borders (9 Dec 2026): Marigold cascade on a carved teak table (a ring of marigolds, lotus
+// and ferns round a lit brass diya) and Marigold toran on teal silk (garlands, hanging bells, lotus,
+// a lit diya). Both diyas are lit (cultural rule). Drafts in images/recraft-drafts/nepali/.
+const N = "images/recraft-drafts/nepali/";
+for (const [name, scn, spr] of [
+  ["mgcascade", "scene-mgcascade-1796760255485-1-crisp", "sprig-mgcascade-1796760267239-2-no-bg"],
+  ["mgtoran", "scene-mgtoran-1796760261618-1-crisp", "sprig-mgtoran-1796760272371-2-no-bg"],
+]) {
+  const s = await sharp(N + scn + ".webp").resize(1080, null, { kernel: "lanczos3" })
+    .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(OUT + name + "-table.webp");
+  console.log(name + "-table.webp", s.width, s.height, Math.round(s.size / 1024) + " KB");
+  const c = await sharp(N + spr + ".webp").trim().toBuffer({ resolveWithObject: true });
+  const p = await sharp(c.data).resize(520, null, { kernel: "lanczos3" })
+    .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + name + "-sprig.webp");
+  console.log(name + "-sprig.webp", p.width, p.height, Math.round(p.size / 1024) + " KB");
+}
