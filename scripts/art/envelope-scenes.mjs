@@ -77,13 +77,13 @@ for (const [name, scn, spr] of [
   console.log(name + "-sprig.webp", p.width, p.height, Math.round(p.size / 1024) + " KB");
 }
 
-// Marigold borders (9 Dec 2026): Marigold cascade on a carved teak table (a ring of marigolds, lotus
+// Marigold borders (9 Dec 2026, redone with flowers in all four corners at the owner's request): Marigold cascade on a carved teak table (a marigold, lotus
 // and ferns round a lit brass diya) and Marigold toran on teal silk (garlands, hanging bells, lotus,
 // a lit diya). Both diyas are lit (cultural rule). Drafts in images/recraft-drafts/nepali/.
 const N = "images/recraft-drafts/nepali/";
 for (const [name, scn, spr] of [
-  ["mgcascade", "scene-mgcascade-1796760255485-1-crisp", "sprig-mgcascade-1796760267239-2-no-bg"],
-  ["mgtoran", "scene-mgtoran-1796760261618-1-crisp", "sprig-mgtoran-1796760272371-2-no-bg"],
+  ["mgcascade", "scene4-mgcascade-1796761072226-1-crisp", "sprig-mgcascade-1796760267239-2-no-bg"],
+  ["mgtoran", "scene4-mgtoran-1796761077059-1-crisp", "sprig-mgtoran-1796760272371-2-no-bg"],
   ["hmb", "scene-hmb-1796760798507-1-crisp", "sprig-hmb-1796760803711-2-no-bg"], // Himalayan blooms: slate table, a flower cluster in all four corners, a lit butter lamp
 ]) {
   const s = await sharp(N + scn + ".webp").resize(1080, null, { kernel: "lanczos3" })
