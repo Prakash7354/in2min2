@@ -84,6 +84,8 @@ Everything lands in `images/recraft-drafts/` as `<name>-<timestamp>-N.webp` plus
 
 **First finished piece:** "Golden lotus" border (draft A2, 3 Dec 2026). Art `public/art/frames/gold-lotus-frame-{top,bottom}.webp`, made by `scripts/art/gold-lotus-frame.mjs`; copy of the source in `images/borders/gold/gold-lotus-frame-a2.webp`. Season colour versions: not made yet.
 
+**Nepali borders (9 Dec 2026):** "Himalayan blooms" and "Marigold cascade", words only, no style (`recraftv4_1`, 35 units a picture), then crisp upscale (4) and background removal (10), cut by `scripts/art/nepali-frames.mjs`. Lesson: **Recraft's background removal can drop a whole cluster** (it kept only the bottom-right one of two): look at the cut-out on a dark colour before building on it; if one is missing, crop the picture, remove the background of the crop, and merge (the script does this for Marigold cascade). Also: ask for prayer flags "plain, no writing, no symbols" (garbled mantras would be disrespectful) and keep them high; a straight horizontal garland across the top looked old-fashioned to the owner, curved corner garlands mixing flowers with ferns and leaves looked modern.
+
 **Christmas (3 Dec 2026):** "Golden poinsettia" from `images/recraft-drafts/festive/xmas-frame-*` (heirloom-gold style: its greens come out olive). "Pine and presents" and "Baubles and candles" from `xmas2-*`, made **without** a style (`recraftv4_1`, 35 units each), which gave true deep greens; scripts `gold-poinsettia-frame.mjs` and `christmas-scene-frames.mjs`. Pieces from one draft can be combined with another's for free. A colour version made in code (green and gold) looked flat and was dropped.
 
 ## 6. Adding a finished piece to the app

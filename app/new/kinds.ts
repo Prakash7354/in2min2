@@ -67,6 +67,17 @@ export const BLUE_GARDEN: Look = { key: "blue_garden", name: "Blue garden", pale
 // Birthday blooms (flagship 5, owner, 6 Dec 2026): sunflowers, zinnias and dahlias in bold colours with gold ribbons on warm cream, raspberry party script; its tall envelope is Ivory and gold on a plum velvet table with confetti.
 export const BIRTHDAY_BLOOMS: Look = { key: "birthday_blooms", name: "Birthday blooms", palette: "birthday_blooms", border: "birthday_blooms", textStyle: "party_script", template: "classic", photoStyle: "arch",
   envelope: { shape: "portrait", colour: "ivory" } };
+// Marigold cascade (Pasni) and Himalayan blooms (Lhosar), owner, 9 Dec 2026: premium borders made for those two kinds, so they are offered
+// to those kinds only (`KIND_LOOKS`), each in a light and a deep colourway. Their tall envelopes are Royal red (Pasni) and Midnight blue (Lhosar).
+export const MARIGOLD_CASCADE: Look = { key: "marigold_cascade", name: "Marigold cascade", palette: "marigold_cascade", border: "marigold_cascade", textStyle: "brush_script", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "royal_red" } };
+export const MARIGOLD_RUBY: Look = { key: "marigold_ruby", name: "Marigold on ruby", palette: "ruby_foil", border: "marigold_cascade", textStyle: "gold_foil", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "royal_red" } };
+export const HIMALAYAN_BLOOMS: Look = { key: "himalayan_blooms", name: "Himalayan blooms", palette: "himalayan_blooms", border: "himalayan_blooms", textStyle: "copperplate", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "midnight" } };
+export const HIMALAYAN_NIGHT: Look = { key: "himalayan_night", name: "Himalayan night", palette: "royal_navy_foil", border: "himalayan_blooms", textStyle: "gold_foil", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "midnight" } };
+const KIND_LOOKS: Record<string, Look[]> = { pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT] };
 // Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
 const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
 export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");
@@ -130,7 +141,10 @@ export function looksFor(typeKey: string | null): Look[] {
     textStyle: t.textStyle, template: t.theme as Template, photoStyle: t.photoStyle,
   } : null;
   const pool = t?.sensitive ? CALM : t?.scale === "community" ? [...COMMUNITY_LOOKS, HEIRLOOM, RUBY, EMERALD] : GENERAL;
-  return [...(own ? [own] : []), ...pool.filter((l) => l.palette !== own?.palette)];
+  // a kind's own premium looks come first, and stand in for the plain "Made for" look when they start the same way
+  const mine = (typeKey && KIND_LOOKS[typeKey]) || [];
+  const ownIsMine = own && mine[0] && own.palette === mine[0].palette && own.border === mine[0].border;
+  return [...mine, ...(own && !ownIsMine ? [own] : []), ...pool.filter((l) => l.palette !== own?.palette && !mine.some((m) => m.key === l.key))];
 }
 
 export function applyLook(d: Draft, l: Look): Draft {

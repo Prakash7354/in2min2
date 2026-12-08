@@ -71,6 +71,22 @@ const PARTY_CASES: Case[] = [
   { label: "With a photo", change: { cover: "/site/w-heart-s.jpg" } },
 ];
 
+// Marigold cascade (Pasni) and Himalayan blooms (Lhosar), owner, 9 Dec 2026.
+const MARIGOLD: Case[] = [
+  { label: "The sample", change: {} },
+  { label: "Long names and place", change: { title: "Aadhya Bahadur Gurung’s Pasni", stars: { relation: "", names: "Aadhya Bahadur Gurung" }, venueName: "Gurkha Community Hall, 14 Greenfield Road, Farnborough, Hampshire", startTime: "10:30", endTime: "15:00", copy: { card_headline: "Aadhya Bahadur Gurung’s Pasni" } as Draft["copy"] } },
+  { label: "English and Nepali", change: { languages: ["en", "ne"], translation: { card_headline: "जीनाको पास्नी", card_invite_body: "आज हाम्रो छोरी जीनाको पास्नी हो। यस खुशीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ।", landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } as unknown as Draft["translation"] } },
+  { label: "With a photo", change: { cover: "/site/jeena-s.jpg" } },
+  { label: "As a new Pasni starts (festive layout)", change: { template: "festive" } },
+];
+const HIMALAYAN: Case[] = [
+  { label: "The sample", change: {} },
+  { label: "Long title and place", change: { title: "Gurung Community Tamu Lhosar Celebration 2027", venueName: "St Mary’s Church Hall, 14 Greenfield Road, Reading", startTime: "11:00", endTime: "19:00", copy: { card_headline: "Gurung Community Tamu Lhosar Celebration 2027" } as Draft["copy"] } },
+  { label: "English and Nepali", change: { languages: ["en", "ne"], translation: { card_headline: "तमु ल्होसार", card_invite_body: "संगीत, नाच र सबै परिवारसँग भोजको साथ तमु नयाँ वर्ष मनाउन तपाईंलाई हार्दिक निमन्त्रणा छ।", landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } as unknown as Draft["translation"] } },
+  { label: "With a photo", change: { cover: "/site/lhosar-s.jpg" } },
+  { label: "As a new Lhosar starts (festive layout)", change: { template: "festive" } },
+];
+
 function Backgrounds() {
   const groups = ["satin", "patterned"] as const;
   return (
@@ -114,6 +130,10 @@ export default function Studio() {
   return (
     <main style={{ background: "#e9e4da", minHeight: "100dvh", padding: 24, fontFamily: "system-ui, sans-serif" }}>
       <Backgrounds />
+      <Section title="Studio · Marigold cascade" note="Pasni (9 Dec 2026): marigold garlands across the top and down both sides with gold tassels. Light colourway." cases={MARIGOLD} kind="marigold-cascade" />
+      <Section title="Studio · Marigold on ruby" note="Same art on deep red." cases={MARIGOLD.slice(0, 2)} kind="marigold-ruby" />
+      <Section title="Studio · Himalayan blooms" note="Lhosar (9 Dec 2026): prayer flags, Himalayan blue poppies and rhododendron. Snow white colourway." cases={HIMALAYAN} kind="himalayan-blooms" />
+      <Section title="Studio · Himalayan night" note="Same art on deep navy." cases={HIMALAYAN.slice(0, 2)} kind="himalayan-night" />
       <Section title="Studio · Peonies and bubbly · champagne" note="Birthday border for any age (9 Dec 2026), name in capitals and script, details as icons." cases={PARTY_CASES} kind="bubbly-peonies-champagne" />
       <Section title="Studio · Roses and bubbly · blush" note="Soft cream and pink roses on blush." cases={PARTY_CASES.slice(0, 3)} kind="bubbly-roses-blush" />
       <Section title="Studio · Roses and bubbly · sky" note="Same art on sky blue." cases={PARTY_CASES.slice(0, 3)} kind="bubbly-roses-sky" />

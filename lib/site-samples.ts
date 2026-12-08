@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, MARIGOLD_CASCADE, MARIGOLD_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -195,6 +195,19 @@ export function kindDraft(kind: string): Draft {
     case "lanterns-ivory": return applyLook(draftOf("birthday", { title: "Grace’s birthday garden party", stars: { relation: "The birthday star", names: "Grace" },
       venueName: "The Walled Garden", startTime: "15:00", cover: null, moreCovers: [],
       copy: { card_headline: "Grace’s birthday garden party", card_invite_body: "Tea, cake and fairy lights in the garden. Do join us!" } }, 13), LANTERNS_IVORY);
+    // Marigold cascade (Pasni) and Himalayan blooms (Lhosar), owner, 9 Dec 2026: the studio's samples (the website's own Pasni and Lhosar cards are the cases above).
+    case "marigold-cascade": return applyLook(draftOf("pasni", { parents: [{ label: "Daughter of", names: "Mr Sanjay Gurung\nMrs Pema Gurung" }], stars: { relation: "", names: "Jeena" }, title: "Jeena’s Pasni", startTime: "10:00",
+      venueName: "Gurkha Community Hall", cover: null, moreCovers: [],
+      copy: { card_headline: "Jeena’s Pasni", card_invite_body: "Our daughter Jeena will taste her first rice at this happy ceremony. Please join us and share in the blessing." } }, 4), MARIGOLD_CASCADE);
+    case "marigold-ruby": return applyLook(draftOf("pasni", { parents: [{ label: "Son of", names: "Mr Dil Rai\nMrs Sunita Rai" }], stars: { relation: "", names: "Aarav" }, title: "Aarav’s Pasni", startTime: "11:00",
+      venueName: "Community Centre", cover: null, moreCovers: [],
+      copy: { card_headline: "Aarav’s Pasni", card_invite_body: "Our son Aarav will taste his first rice. Please join us for the blessing and a family lunch." } }, 5), MARIGOLD_RUBY);
+    case "himalayan-blooms": return applyLook(draftOf("lhosar", { title: "Tamu Lhosar", organiserName: "Gurung community", organiserType: "community_group", forProfit: false, startTime: "11:00",
+      venueName: "Community hall", cover: null, moreCovers: [],
+      copy: { card_headline: "Tamu Lhosar", card_invite_body: "Join us to welcome the Tamu new year with music, dance and a shared feast for all the family." } }, 5), HIMALAYAN_BLOOMS);
+    case "himalayan-night": return applyLook(draftOf("lhosar", { title: "Sonam Lhosar", organiserName: "Tamang community", organiserType: "community_group", forProfit: false, startTime: "18:00",
+      venueName: "Community hall", cover: null, moreCovers: [],
+      copy: { card_headline: "Sonam Lhosar", card_invite_body: "Come and welcome the new year together with music, dance and good food." } }, 6), HIMALAYAN_NIGHT);
     case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/newyear-s.jpg", startTime: "19:30",
       copy: { card_invite_body: "See out the old year and welcome the new one with us: music, dancing and a midnight countdown together." } }, 4);
     case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/office-s.jpg", venueName: "The Grand Hotel", startTime: "19:00",

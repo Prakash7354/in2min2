@@ -431,6 +431,43 @@ function BirthdayBlooms() {
   );
 }
 
+// Marigold cascade (Pasni, owner, 9 Dec 2026): a lush corner of marigolds, pink lotus, ferns and leaves
+// that flows down the left edge into a strand with a gold tassel, and a curved garland of the same
+// sweeping along the bottom and up the right edge, cut in a step (scripts/art/nepali-frames.mjs); a
+// fine gold frame is drawn here and the art sits above it. Glints twinkle on the tassel, the lotus
+// stamens and the gold-edged leaf (percent of each piece).
+const MARIGOLD_GLINTS: Record<"top" | "bottom", [number, number, 0 | 1][]> = {
+  top: [[5.8, 92, 0], [22.6, 38.5, 0], [33, 36, 0]],
+  bottom: [[85.7, 54, 0], [87, 76.5, 1]],
+};
+function MarigoldCascade() {
+  return (
+    <>
+      <span className="ev-mgc ev-mgcRail" />
+      <span className="ev-mgc ev-mgcTop"><Glints at="top" set={MARIGOLD_GLINTS} /></span>
+      <span className="ev-mgc ev-mgcBottom"><Glints at="bottom" set={MARIGOLD_GLINTS} /></span>
+    </>
+  );
+}
+
+// Himalayan blooms (Lhosar, owner, 9 Dec 2026): two strings of prayer flags high across the top (never
+// low: flags are hung up high, out of respect), a blue poppy and a rhododendron truss in the top-left
+// corner and a matching cluster bottom-right, cut in a step (scripts/art/nepali-frames.mjs); a fine gold
+// frame is drawn here and the art sits above it. Glints on the poppies' gold stamens and the gold sprigs.
+const HIMALAYAN_GLINTS: Record<"top" | "bottom", [number, number, 0 | 1][]> = {
+  top: [[15.5, 13.8, 1], [91, 3, 0], [27, 30, 0], [6, 79, 0]],
+  bottom: [[86, 88, 1], [93, 12, 0]],
+};
+function HimalayanBlooms() {
+  return (
+    <>
+      <span className="ev-hmb ev-hmbRail" />
+      <span className="ev-hmb ev-hmbTop"><Glints at="top" set={HIMALAYAN_GLINTS} /></span>
+      <span className="ev-hmb ev-hmbBottom"><Glints at="bottom" set={HIMALAYAN_GLINTS} /></span>
+    </>
+  );
+}
+
 // Peonies and bubbly, Roses and bubbly (9 Dec 2026): painted garlands with balloons and a toast of
 // champagne flutes, cut in two pieces (scripts/art/bubbly-frames.mjs); a fine gold frame is drawn
 // here and the art sits above it.
@@ -1603,6 +1640,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   bubbly_roses: BubblyRoses,
   gold_balloons: GoldBalloons,
   lantern_gifts: LanternGifts,
+  marigold_cascade: MarigoldCascade,
+  himalayan_blooms: HimalayanBlooms,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
   ornate: Ornate,
