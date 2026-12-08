@@ -196,7 +196,7 @@ function Parents({ d }: { d: EventViewData }) {
 
 // The big date for designs that are not stationery (owner, 8 Dec 2026): the month above, the day
 // large between fine lines with the weekday on one side and the time on the other, the year below,
-// so a date planned a year ahead can't be mixed up. Personal and celebration events; the one-line
+// so a date planned a year ahead can't be mixed up. Every event but memorials; the one-line
 // date stays for memorials, community events and when there is no date yet.
 function DateStack({ d }: { d: EventViewData }) {
   const [dow, day, month, year] = formatDate(d.date).split(" ");
@@ -215,7 +215,7 @@ function DateStack({ d }: { d: EventViewData }) {
 }
 function When({ d }: { d: EventViewData }) {
   if (isStationery(d.border)) return <DateBlock d={d} />;
-  if (d.date && !d.sensitive && d.scale !== "community") return <DateStack d={d} />;
+  if (d.date && !d.sensitive) return <DateStack d={d} />;
   return <p className={s.when}>{whenLine(d)}</p>;
 }
 
