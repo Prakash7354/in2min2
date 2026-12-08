@@ -84,6 +84,7 @@ const N = "images/recraft-drafts/nepali/";
 for (const [name, scn, spr] of [
   ["mgcascade", "scene-mgcascade-1796760255485-1-crisp", "sprig-mgcascade-1796760267239-2-no-bg"],
   ["mgtoran", "scene-mgtoran-1796760261618-1-crisp", "sprig-mgtoran-1796760272371-2-no-bg"],
+  ["hmb", "scene-hmb-1796760798507-1-crisp", "sprig-hmb-1796760803711-2-no-bg"], // Himalayan blooms: slate table, a flower cluster in all four corners, a lit butter lamp
 ]) {
   const s = await sharp(N + scn + ".webp").resize(1080, null, { kernel: "lanczos3" })
     .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(OUT + name + "-table.webp");

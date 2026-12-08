@@ -933,6 +933,8 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#FFFFFF", "#B8862B", "#1B3F8F", "#E8C468"] } },
   lantern_gifts: { file: "/art/scenes/lanterns-table.webp", sprig: "/art/scenes/lanterns-sprig.webp", dark: true, fx: ["glow", "petals", "sparkle"],
     fxColours: { petals: ["#F28A1E", "#E8650F", "#F7B33C", "#C0283F", "#D9B35F", "#FFD27A"] } },
+  himalayan_blooms: { file: "/art/scenes/hmb-table.webp", sprig: "/art/scenes/hmb-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+    fxColours: { petals: ["#2F6FC4", "#5C93DB", "#A31F3F", "#7E1230", "#F4F7FB", "#D9B35F"] } },
   marigold_cascade: { file: "/art/scenes/mgcascade-table.webp", sprig: "/art/scenes/mgcascade-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#F28A1E", "#E8650F", "#F7B33C", "#C0283F", "#F4A3B5", "#D9B35F"] } },
   marigold_toran: { file: "/art/scenes/mgtoran-table.webp", sprig: "/art/scenes/mgtoran-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
