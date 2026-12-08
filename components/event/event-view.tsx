@@ -130,17 +130,32 @@ function stationeryTitle(text: string): ReactNode {
   return t;
 }
 
+// "Name & script" (8 Dec 2026): the name small in capitals, the key word big in script ("ARJUN'S" /
+// "Birthday"); anything after the key word ("party") goes under in spaced capitals. A title with no
+// Latin letters or only one word is left as typed.
+const SCRIPT_WORDS = ["birthday", "anniversary", "celebration", "party", "bash"];
+function nameScriptTitle(text: string): ReactNode {
+  const t = text.trim();
+  const parts = t.split(/\s+/);
+  if (parts.length < 2 || !/[A-Za-z]/.test(t)) return t;
+  let at = -1;
+  for (const w of SCRIPT_WORDS) { at = parts.findIndex((p) => p.toLowerCase().replace(/[^a-z]/g, "") === w); if (at >= 0) break; }
+  if (at < 0) at = parts.length - 1;
+  const before = parts.slice(0, at).join(" "), after = parts.slice(at + 1).join(" ");
+  return <>{before && <span className={s.nsName}>{before}</span>}<span className={s.nsScript}>{parts[at].charAt(0).toUpperCase() + parts[at].slice(1)}</span>{after && <span className={s.titleCaps}>{after}</span>}</>;
+}
+
 function Headline({ d, as = "h2" }: { d: EventViewData; as?: "h1" | "h2" }) {
   const { main, second, secondLang } = words(d);
   const title = (
     <FitHeadline as={as} className={s.headline}>
-      {isStationery(d.border) ? stationeryTitle(main.card_headline) : main.card_headline}
+      {d.textStyle === "name_script" ? nameScriptTitle(main.card_headline) : isStationery(d.border) ? stationeryTitle(main.card_headline) : main.card_headline}
       {second?.card_headline?.trim() && (
         <span className={s.headlineSecond} lang={secondLang}>{second.card_headline}</span>
       )}
     </FitHeadline>
   );
-  if (!["golden_lotus", "golden_poinsettia", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "christmas_presents", "christmas_candles"].includes(d.border)) return title;
+  if (!["golden_lotus", "golden_poinsettia", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "starlight", "christmas_presents", "christmas_candles"].includes(d.border)) return title;
   return <>{title}<span className="ev-glUnder" aria-hidden="true" /></>;
 }
 

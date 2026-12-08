@@ -62,6 +62,13 @@ const BIRTHDAY: Case[] = [
   { label: "With a photo", change: { cover: "/site/w-heart-s.jpg" } },
 ];
 
+const STARLIGHT_CASES: Case[] = [
+  { label: "The sample", change: {} },
+  { label: "Long name and place", change: { title: "Alexander-James’s birthday celebration", stars: { relation: "The birthday star", names: "Alexander-James" }, venueName: "The Grand Pavilion and Terrace, Hartley Park, Reading", startTime: "17:30", endTime: "23:00", copy: { card_headline: "Alexander-James’s birthday celebration" } as Draft["copy"] } },
+  { label: "English and Nepali", change: { languages: ["en", "ne"], translation: { card_headline: "मायाको जन्मदिन", card_invite_body: "मायाको जन्मदिनमा तपाईंलाई हार्दिक निमन्त्रणा छ।", landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } } },
+  { label: "With a photo", change: { cover: "/site/w-heart-s.jpg" } },
+];
+
 function Section({ title, note, cases, kind }: { title: string; note: string; cases: Case[]; kind: string }) {
   return (
     <section style={{ marginBottom: 40 }}>
@@ -86,6 +93,10 @@ function Section({ title, note, cases, kind }: { title: string; note: string; ca
 export default function Studio() {
   return (
     <main style={{ background: "#e9e4da", minHeight: "100dvh", padding: 24, fontFamily: "system-ui, sans-serif" }}>
+      <Section title="Studio · Starlight · champagne" note="Birthday border for any age (8 Dec 2026), name in capitals and script. Four colourways." cases={STARLIGHT_CASES} kind="starlight-champagne" />
+      <Section title="Studio · Starlight · blush (a girl)" note="Same design, blush and rose gold." cases={STARLIGHT_CASES.slice(0, 2)} kind="starlight-blush" />
+      <Section title="Studio · Starlight · sky (a boy)" note="Same design, sky blue and navy." cases={STARLIGHT_CASES.slice(0, 2)} kind="starlight-sky" />
+      <Section title="Studio · Starlight · midnight (a man, a night party)" note="Same design, navy and gold on a dark page." cases={STARLIGHT_CASES.slice(0, 2)} kind="starlight-midnight" />
       <Section title="Studio · Christmas bow" note="Flagship design 1 of 5. Cards at phone width, then the guest page." cases={CHRISTMAS} kind="christmas" />
       <Section title="Studio · Blush rose" note="Flagship design 2 of 5. The envelope: /studio/envelope?kind=blush-rose (try &fx=petals, glow, confetti, sparkle)." cases={BLUSH} kind="blush-rose" />
       <Section title="Studio · Birthday blooms" note="Flagship design 5 of 5. The envelope: /studio/envelope?kind=birthday-blooms (try &fx=confetti, sparkle, glow)." cases={BIRTHDAY} kind="birthday-blooms" />

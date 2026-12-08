@@ -67,12 +67,22 @@ export const BLUE_GARDEN: Look = { key: "blue_garden", name: "Blue garden", pale
 // Birthday blooms (flagship 5, owner, 6 Dec 2026): sunflowers, zinnias and dahlias in bold colours with gold ribbons on warm cream, raspberry party script; its tall envelope is Ivory and gold on a plum velvet table with confetti.
 export const BIRTHDAY_BLOOMS: Look = { key: "birthday_blooms", name: "Birthday blooms", palette: "birthday_blooms", border: "birthday_blooms", textStyle: "party_script", template: "classic", photoStyle: "arch",
   envelope: { shape: "portrait", colour: "ivory" } };
+// Starlight (owner, 8 Dec 2026): one starry design in four colourways so a birthday suits any age and either sex; the name in capitals and a big script word (the "Name & script" style). Each envelope is a rich colour that sets off its gold.
+const STARLIGHT = (key: string, name: string, envelope: string): Look => ({ key, name, palette: key, border: "starlight", textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
+export const STARLIGHT_CHAMPAGNE = STARLIGHT("starlight_champagne", "Starlight champagne", "ivory");
+export const STARLIGHT_BLUSH = STARLIGHT("starlight_blush", "Starlight blush", "rose_dust");
+export const STARLIGHT_SKY = STARLIGHT("starlight_sky", "Starlight sky", "midnight");
+export const STARLIGHT_MIDNIGHT = STARLIGHT("starlight_midnight", "Starlight midnight", "black");
 const GENERAL: Look[] = [
   HEIRLOOM,
   BLUSH_ROSE,
   CRIMSON_DAHLIA,
   BLUE_GARDEN,
   BIRTHDAY_BLOOMS,
+  STARLIGHT_CHAMPAGNE,
+  STARLIGHT_BLUSH,
+  STARLIGHT_SKY,
+  STARLIGHT_MIDNIGHT,
   RUBY,
   EMERALD,
   ROYAL_NAVY,
