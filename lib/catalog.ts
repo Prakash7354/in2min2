@@ -58,7 +58,7 @@ export const EVENT_TYPES: EventType[] = [
   { key: "birthday", tag: "popular", label: "Birthday", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: true, sensitive: false,
     line: "Any age, any size", starLabel: "The birthday person", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
   { key: "pasni", tag: "popular", label: "Pasni (rice feeding)", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
-    line: "Baby's first rice", starLabel: "The child", palette: "marigold_cascade", textStyle: "brush_script", borders: ["marigold_cascade", "marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Warm and welcoming" },
+    line: "Baby's first rice", starLabel: "The child", palette: "marigold_cascade", textStyle: "brush_script", borders: ["marigold_cascade", "marigold_toran", "marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "party", label: "Party", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: false, sensitive: false,
     line: "House-warming, get-together", starLabel: "Who it's for", palette: "citrus", textStyle: "playful", borders: ["birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "confetti", "bunting", "balloons", "stars", "sunburst"], photoStyle: "hero", tone: "Fun and playful" },
   { key: "ceremony", label: "Family ceremony", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
@@ -670,14 +670,14 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "bubbly_blooms" | "bubbly_roses" | "gold_balloons" | "lantern_gifts" | "marigold_cascade" | "himalayan_blooms" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
+  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "bubbly_blooms" | "bubbly_roses" | "gold_balloons" | "lantern_gifts" | "marigold_cascade" | "marigold_toran" | "himalayan_blooms" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
   | "football_ribbons" | "stadium_lights";
 
 // Flagship designs (owner, 6 Dec 2026): printed-stationery quality. With one of these
 // borders the words take the stationery layout: script title with its last word in spaced
 // capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
 // block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
-export const STATIONERY_BORDERS: BorderKey[] = ["christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "himalayan_blooms"];
+export const STATIONERY_BORDERS: BorderKey[] = ["christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms"];
 export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; premium?: boolean }[] = [
@@ -696,6 +696,7 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "gold_balloons", tag: "new", premium: true, name: "Gold balloons and gifts", line: "Glossy champagne, ivory and rose-gold balloons, gift boxes with gold bows, roses and curling ribbons in two opposite corners: birthdays and parties; shows well on cream, blush and dark navy" },
   { key: "lantern_gifts", tag: "new", premium: true, name: "Lanterns and gifts", line: "Gold filigree lanterns glowing on chains, fairy lights, butterflies, white roses and emerald and gold gift boxes: birthdays and celebrations; shows well on emerald, navy and ivory" },
   { key: "marigold_cascade", tag: "new", premium: true, name: "Marigold cascade", line: "Garlands of saffron and golden marigolds across the top and hanging down both sides with gold tassels, with a mound of marigolds at each foot: Pasni, naming days, pujas and family ceremonies; shows well on cream and deep red" },
+  { key: "marigold_toran", tag: "new", premium: true, name: "Marigold toran", line: "A festive toran of looping marigold garlands with crimson rhododendron, pink lotus and ferns across the top, tasselled strands down both sides and a bouquet of marigolds round a lotus in each bottom corner: Pasni, naming days, pujas and family ceremonies; shows well on cream and deep red" },
   { key: "himalayan_blooms", tag: "new", premium: true, name: "Himalayan blooms", line: "Prayer flags strung high across the top, sky-blue Himalayan poppies and crimson rhododendron with gold leaves in two opposite corners: Lhosar and Himalayan celebrations; shows well on snow white and deep navy" },
   { key: "golden_poinsettia", tag: "new", premium: true, name: "Golden poinsettia", line: "Rich red poinsettias, holly, gold scrolls, a gold bow and baubles: Christmas; best on deep red, deep green or navy" },
   { key: "christmas_bow", tag: "new", premium: true, name: "Christmas bow", line: "A red satin bow, pine garland and hanging baubles above, holly below, gold stars and a fine red frame: Christmas; best on ivory" },

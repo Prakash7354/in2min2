@@ -73,11 +73,15 @@ export const MARIGOLD_CASCADE: Look = { key: "marigold_cascade", name: "Marigold
   envelope: { shape: "portrait", colour: "royal_red" } };
 export const MARIGOLD_RUBY: Look = { key: "marigold_ruby", name: "Marigold on ruby", palette: "ruby_foil", border: "marigold_cascade", textStyle: "gold_foil", template: "classic", photoStyle: "arch",
   envelope: { shape: "portrait", colour: "royal_red" } };
+export const MARIGOLD_TORAN: Look = { key: "marigold_toran", name: "Marigold toran", palette: "marigold_cascade", border: "marigold_toran", textStyle: "brush_script", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "royal_red" } };
+export const TORAN_RUBY: Look = { key: "toran_ruby", name: "Toran on ruby", palette: "ruby_foil", border: "marigold_toran", textStyle: "gold_foil", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "royal_red" } };
 export const HIMALAYAN_BLOOMS: Look = { key: "himalayan_blooms", name: "Himalayan blooms", palette: "himalayan_blooms", border: "himalayan_blooms", textStyle: "copperplate", template: "classic", photoStyle: "arch",
   envelope: { shape: "portrait", colour: "midnight" } };
 export const HIMALAYAN_NIGHT: Look = { key: "himalayan_night", name: "Himalayan night", palette: "royal_navy_foil", border: "himalayan_blooms", textStyle: "gold_foil", template: "classic", photoStyle: "arch",
   envelope: { shape: "portrait", colour: "midnight" } };
-const KIND_LOOKS: Record<string, Look[]> = { pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT] };
+const KIND_LOOKS: Record<string, Look[]> = { pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT] };
 // Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
 const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
 export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");

@@ -450,6 +450,29 @@ function MarigoldCascade() {
   );
 }
 
+// Marigold toran (Pasni, owner, 9 Dec 2026: a second Marigold border "close to a toran look"): two looping
+// marigold garlands with crimson rhododendron, pink lotus and ferns across the top, strands with gold
+// tassels down both sides, and a bouquet of marigolds round a lotus in each bottom corner, cut in two
+// pieces (scripts/art/nepali-frames.mjs); a fine gold frame is drawn here and the art sits above it.
+// Glints twinkle on the bells, the strand tassels and the lotus centres (percent of each piece).
+const TORAN_GLINTS: Record<"top" | "bottom", [number, number, 0 | 1][]> = {
+  top: [[20.5, 14.3, 1], [79.5, 14.3, 1], [3.4, 78, 0], [96.6, 78, 0]],
+  bottom: [[18, 74, 0], [82, 74, 0]],
+};
+// The bunch of flowers tied at the top middle, over the place the two garlands meet (owner, 9 Dec 2026: break
+// the all-traditional toran with something modern): lotus, marigolds, rhododendron, jasmine and two strands of bells.
+const TORAN_MID_GLINTS: [number, number, 0 | 1][] = [[48, 48, 1], [39.6, 93, 0], [58, 91, 0]];
+function MarigoldToran() {
+  return (
+    <>
+      <span className="ev-mgt ev-mgtRail" />
+      <span className="ev-mgt ev-mgtTop"><Glints at="top" set={TORAN_GLINTS} /></span>
+      <span className="ev-mgt ev-mgtMid"><Glints at="top" set={{ top: TORAN_MID_GLINTS, bottom: [] }} /></span>
+      <span className="ev-mgt ev-mgtBottom"><Glints at="bottom" set={TORAN_GLINTS} /></span>
+    </>
+  );
+}
+
 // Himalayan blooms (Lhosar, owner, 9 Dec 2026): two strings of prayer flags high across the top (never
 // low: flags are hung up high, out of respect), a blue poppy and a rhododendron truss in the top-left
 // corner and a matching cluster bottom-right, cut in a step (scripts/art/nepali-frames.mjs); a fine gold
@@ -1641,6 +1664,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   gold_balloons: GoldBalloons,
   lantern_gifts: LanternGifts,
   marigold_cascade: MarigoldCascade,
+  marigold_toran: MarigoldToran,
   himalayan_blooms: HimalayanBlooms,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,

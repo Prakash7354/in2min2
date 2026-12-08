@@ -131,6 +131,8 @@ export default function Studio() {
     <main style={{ background: "#e9e4da", minHeight: "100dvh", padding: 24, fontFamily: "system-ui, sans-serif" }}>
       <Backgrounds />
       <Section title="Studio · Marigold cascade" note="Pasni (9 Dec 2026): marigold garlands across the top and down both sides with gold tassels. Light colourway." cases={MARIGOLD} kind="marigold-cascade" />
+      <Section title="Studio · Marigold toran" note="Pasni (9 Dec 2026): a second Marigold border: looping garlands, a bunch of flowers tied at the top middle, tasselled strands, a lotus bouquet in each bottom corner." cases={MARIGOLD} kind="marigold-toran" />
+      <Section title="Studio · Toran on ruby" note="Same art on deep red." cases={MARIGOLD.slice(0, 2)} kind="toran-ruby" />
       <Section title="Studio · Marigold on ruby" note="Same art on deep red." cases={MARIGOLD.slice(0, 2)} kind="marigold-ruby" />
       <Section title="Studio · Himalayan blooms" note="Lhosar (9 Dec 2026): prayer flags, Himalayan blue poppies and rhododendron. Snow white colourway." cases={HIMALAYAN} kind="himalayan-blooms" />
       <Section title="Studio · Himalayan night" note="Same art on deep navy." cases={HIMALAYAN.slice(0, 2)} kind="himalayan-night" />

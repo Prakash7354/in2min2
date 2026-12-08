@@ -6,6 +6,11 @@
 //     "a little modern, not a straight horizontal toran: curve, mix flowers with leaves"). The first
 //     draft, marigold-a-…-1 (a straight garland across the top and two strands down the sides), is kept
 //     in the drafts folder but no longer used.
+//   Marigold toran (Pasni, a second Marigold border, owner, 9 Dec 2026: "close to a toran look"):
+//     toran-t1-…-1 - two looping garlands with crimson rhododendron, pink lotus and ferns in the top
+//     corners, strands with gold tassels and bells down both sides, and a bouquet of marigolds round a
+//     pink lotus with ferns and round leaves in each bottom corner. Cut straight across the empty middle.
+//     (Spare draft: toran-t2-…-2, a pointed-arch toran with a gold pendant and bead drapes.)
 //   Himalayan blooms (Lhosar): lhosar-c-…-2 - two strings of prayer flags high across the top, a big
 //     blue poppy and rhododendron truss in the top-left corner, a matching cluster bottom-right.
 // Each was enlarged by Recraft's crisp upscale (4 units) and cut out by its background removal (10 units).
@@ -54,6 +59,9 @@ function despeckle(buf, w, h) {
 const JOBS = [
   { src: "images/recraft-drafts/nepali/marigold-m1-1796755605344-2", name: "marigold-cascade", topEnd: 0.61, bottomStart: 0.49, topCut: 0.64,
     inTop: (x, y, w, h) => y < h * 0.61 && (x < w * 0.5 || y < h * 0.16) },
+  { src: "images/recraft-drafts/nepali/toran-t1-1796758874176-1", name: "marigold-toran", topEnd: 0.64, bottomStart: 0.64, keepSpecks: true, // the fine leaf strings are made of small pieces
+   
+    inTop: (x, y, w, h) => y < h * 0.64 },
   { src: "images/recraft-drafts/nepali/lhosar-c-1796754780563-2", name: "himalayan-blooms", topEnd: 0.585, bottomStart: 0.50,
     inTop: (x, y, w, h) => y < h * 0.585 && (x < w * 0.5 || y < h * 0.17) },
 ];
@@ -87,7 +95,7 @@ for (const job of JOBS) {
       const s = (y * W + x) * 4, d = ((y - y0) * W + x) * 4;
       whole.copy(buf, d, s, s + 4);
     }
-    const specks = despeckle(buf, W, y1 - y0);
+    const specks = job.keepSpecks ? 0 : despeckle(buf, W, y1 - y0);
     const info = await sharp(buf, { raw: { width: W, height: y1 - y0, channels: 4 } })
       .webp({ quality: 78, alphaQuality: 84, effort: 6, smartSubsample: true }).toFile(OUT + file);
     console.log(file, info.width, info.height, Math.round(info.size / 1024) + " KB" + (specks ? `, ${specks} specks cleared` : ""));
@@ -95,4 +103,20 @@ for (const job of JOBS) {
   await piece(0, topEnd, (x, y) => job.inTop(x, y, W, H), `${job.name}-top.webp`);
   await piece(bottomStart, H, (x, y) => !job.inTop(x, y, W, H), `${job.name}-bottom.webp`);
   console.log(`${job.name}: whole ${W} x ${H}; top ${W} / ${topEnd}, bottom ${W} / ${H - bottomStart}`);
+}
+
+// The flower bunch for the top middle of the Marigold toran (owner, 9 Dec 2026: "add a bunch of flowers in the
+// top middle, break the total traditional toran design with modern style"). Recraft's own cut-out (4096 px,
+// transparent) is trimmed to what is drawn and made 520 px wide: it is shown at about a quarter of the card.
+{
+  const src = "images/recraft-drafts/nepali/toran-mid-1796759117578-2-crisp-no-bg.webp";
+  const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let x0 = info.width, y0 = info.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
+    if (data[(y * info.width + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  const out = await sharp(src).extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 })
+    .resize(520, null, { kernel: "lanczos3" }).sharpen({ sigma: 0.5 })
+    .webp({ quality: 82, alphaQuality: 88, effort: 6, smartSubsample: true }).toFile(OUT + "marigold-toran-mid.webp");
+  console.log("marigold-toran-mid.webp", out.width, out.height, Math.round(out.size / 1024) + " KB");
 }
