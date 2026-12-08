@@ -58,3 +58,21 @@ const cut5 = await sharp(W + "sprig-birthday-1796592339161-1-no-bg.webp").trim()
 const sprig5 = await sharp(cut5.data).resize(520, null, { kernel: "lanczos3" })
   .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + "birthday-sprig.webp");
 console.log("birthday-sprig.webp", sprig5.width, sprig5.height, Math.round(sprig5.size / 1024) + " KB");
+
+// Birthday borders (8 Dec 2026): Peonies and bubbly, Roses and bubbly, Gold balloons, Lanterns.
+// Each table has a birthday cake, gifts in glossy satin ribbons and its own flowers or lights;
+// every candle and lamp is lit (cultural rule). The sprig carries a glossy ribbon bow.
+for (const [name, scn, spr] of [
+  ["peony", "scene-peony-1796749340960-2-crisp", "sprig-peony-1796749323657-2-no-bg"],
+  ["rosebub", "scene-rosebub-1796749325882-1-crisp", "sprig-rosebub-1796749322306-2-no-bg"],
+  ["balloons", "scene-balloons-1796749323631-1-crisp", "sprig-balloons-1796749323248-2-no-bg"],
+  ["lanterns", "scene-lanterns-1796749324516-2-crisp", "sprig-lanterns-1796749365920-2-no-bg"],
+]) {
+  const s = await sharp(W + scn + ".webp").resize(1080, null, { kernel: "lanczos3" })
+    .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(OUT + name + "-table.webp");
+  console.log(name + "-table.webp", s.width, s.height, Math.round(s.size / 1024) + " KB");
+  const c = await sharp(W + spr + ".webp").trim().toBuffer({ resolveWithObject: true });
+  const p = await sharp(c.data).resize(520, null, { kernel: "lanczos3" })
+    .webp({ quality: 80, alphaQuality: 85, effort: 6 }).toFile(OUT + name + "-sprig.webp");
+  console.log(name + "-sprig.webp", p.width, p.height, Math.round(p.size / 1024) + " KB");
+}

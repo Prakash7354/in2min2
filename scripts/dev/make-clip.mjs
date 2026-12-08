@@ -22,6 +22,7 @@ const kind = process.argv[2] ?? "christmas";
 const outDir = process.argv[3] ?? "clips";
 const BASE = process.env.BASE ?? "http://localhost:3100";
 const FX = process.env.FX ?? "";
+const HOOK = process.env.HOOK;                  // HOOK="Your line 🥂": the line over the first seconds ("" for none)
 const OPENING_ONLY = !!process.env.OPENING_ONLY;
 const LEAD = process.env.LEAD ?? "";             // LEAD=hand: starts on a hand holding the phone (app/studio/envelope/lead-in.tsx)
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -55,7 +56,7 @@ const run = async (expr) => (await send("Runtime.evaluate", { expression: expr, 
 // 540 x 960 css pixels at 2x = 1080 x 1920
 await send("Page.enable"); await send("Runtime.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: 540, height: 960, deviceScaleFactor: 2, mobile: true });
-await send("Page.navigate", { url: `${BASE}/studio/envelope?kind=${kind}${FX ? `&fx=${FX}` : ""}${LEAD ? `&lead=${LEAD}` : ""}` });
+await send("Page.navigate", { url: `${BASE}/studio/envelope?kind=${kind}${FX ? `&fx=${FX}` : ""}${LEAD ? `&lead=${LEAD}` : ""}${HOOK !== undefined ? `&hook=${encodeURIComponent(HOOK)}` : ""}` });
 await sleep(3500); // fonts, pictures and the closed envelope
 await run(`document.head.append(Object.assign(document.createElement("style"), { textContent: "nextjs-portal{display:none!important}" }))`); // the dev badge
 
