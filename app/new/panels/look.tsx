@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import EventView from "@/components/event/event-view";
 import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
-import { Icon } from "@/components/icons";
+import { Icon, type IconName } from "@/components/icons";
 import {
   BACKDROP_GROUPS, BACKDROPS, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
   ENVELOPE_COLOURS,
@@ -24,10 +24,10 @@ import { PanelShell } from "../panels";
 import { Chips, Note, Row, Section, Toggle } from "../ui";
 
 type Tab = "looks" | "photos" | "colours" | "background" | "border" | "letters" | "envelope" | "more";
-const TABS: { key: Tab; label: string }[] = [
-  { key: "looks", label: "Looks" }, { key: "photos", label: "Photos" }, { key: "colours", label: "Colours" },
-  { key: "background", label: "Background" }, { key: "border", label: "Border" }, { key: "letters", label: "Letters" },
-  { key: "envelope", label: "Envelope & music" }, { key: "more", label: "More" },
+const TABS: { key: Tab; label: string; icon: IconName }[] = [
+  { key: "looks", label: "Looks", icon: "layout" }, { key: "photos", label: "Photos", icon: "image" }, { key: "colours", label: "Colours", icon: "palette" },
+  { key: "background", label: "Background", icon: "frame" }, { key: "border", label: "Border", icon: "frame" }, { key: "letters", label: "Letters", icon: "type" },
+  { key: "envelope", label: "Envelope & music", icon: "envelope" }, { key: "more", label: "More", icon: "plus" },
 ];
 
 export function LookPanel() {

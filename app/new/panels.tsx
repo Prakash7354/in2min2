@@ -4,7 +4,7 @@
 // heading, the choices, and one button at the bottom. Every change is saved
 // as it's made, so "Done" just goes back.
 
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import type { IconName } from "@/components/icons";
 import { useB2 } from "./context";
 import type { Panel } from "./nav";
@@ -21,7 +21,7 @@ import { RepliesPanel } from "./panels/replies";
 import { SettingsPanel } from "./panels/settings";
 import { WordsPanel } from "./panels/words";
 import { Peek } from "./peek";
-import { BottomBar, PANEL_HUE, PanelHead, TopBar } from "./ui";
+import { BottomBar, PANEL_TONE, PanelHead, TONE_GROUP, toneStyle, TopBar } from "./ui";
 
 export function PanelView({ panel }: { panel: Panel }) {
   switch (panel) {
@@ -45,6 +45,7 @@ export function PanelShell({ icon, title, line, children, footer, wide, peek }: 
   icon: IconName; title: string; line?: ReactNode; children: ReactNode; footer?: ReactNode; wide?: boolean; peek?: boolean;
 }) {
   const b = useB2();
+  const tone = b.nav.panel ? PANEL_TONE[b.nav.panel] : undefined;   // the area's colour, group name and band
   // Opened to fix something missing: bring the first red box into view.
   useEffect(() => {
     if (!b.flagMissing) return;
@@ -58,8 +59,8 @@ export function PanelShell({ icon, title, line, children, footer, wide, peek }: 
   return (
     <>
       <TopBar title={b.d.title || undefined} onBack={() => void b.back()} right={<span />} />
-      <main className="b2-screen" data-wide={wide ? "" : undefined} style={{ "--b2-hue": b.nav.panel ? PANEL_HUE[b.nav.panel] : undefined } as CSSProperties}>
-        <PanelHead icon={icon} title={title} line={line} />
+      <main className="b2-screen" data-wide={wide ? "" : undefined} data-tone={tone} style={tone ? toneStyle(tone) : undefined}>
+        <PanelHead icon={icon} title={title} line={line} group={tone ? TONE_GROUP[tone] : undefined} />
         {children}
       </main>
       <BottomBar aside={peek ? <Peek /> : undefined}>

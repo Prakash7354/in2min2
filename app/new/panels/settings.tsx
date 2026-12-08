@@ -39,7 +39,7 @@ export function SettingsPanel() {
           </button>
         ) : (
           <>
-            <Chips label="Kind of event" small value={d.eventType} options={EVENT_TYPES.map((et) => ({ key: et.key, label: et.label }))}
+            <Chips label="Kind of event" small value={d.eventType} options={EVENT_TYPES.map((et) => ({ key: et.key, label: et.label, icon: TYPE_ART[et.key]?.icon }))}
               onChange={(k) => { if (k) { update((x) => applyType(x, k)); setChangeKind(false); } }} />
             <p className="b2-small">Changing it sets suggested colours and switches for that kind. Names, dates and words stay.</p>
           </>
@@ -49,7 +49,7 @@ export function SettingsPanel() {
 
       {t && (
         <Section icon="people" title="How big is it?" line="This decides which switches you see.">
-          <Chips label="How big is your event?" small value={d.scale} options={(Object.keys(SCALES) as Scale[]).map((s) => ({ key: s, label: SCALES[s].label }))}
+          <Chips label="How big is your event?" small value={d.scale} options={(Object.keys(SCALES) as Scale[]).map((s) => ({ key: s, label: SCALES[s].label, icon: (s === "personal" ? "heart" : s === "celebration" ? "people" : "flag") as IconName }))}
             onChange={(s) => s && update((x) => applyScale(x, s))} />
           <p className="b2-small">{SCALES[d.scale].line}</p>
         </Section>

@@ -8,7 +8,7 @@
 
 import { useState } from "react";
 import { ADJUSTMENTS, COPY_FIELDS, COPY_KEYS, charCount, type Adjustment, type CopyKey } from "@/lib/ai/copy";
-import { Icon } from "@/components/icons";
+import { Icon, type IconName } from "@/components/icons";
 import { LANGUAGES, TONES, language } from "@/lib/catalog";
 import { boxBy, EMPTY_COPY, markBoxes, type Draft } from "@/lib/draft";
 import { useB2 } from "../context";
@@ -22,6 +22,7 @@ const TONE_SHORT: Record<string, string> = {
 // The four tones most hosts want, shown as chips; the rest (kind defaults like Sporty for
 // tournaments, Gentle for memorials) sit under "More…" so they're still reachable but don't
 // crowd the row.
+const TONE_ICON: Record<string, IconName> = { "Warm and welcoming": "heart", "Formal and elegant": "crown", "Fun and playful": "balloon", "Festive and joyful": "sparkle" };
 const TONE_MAIN = ["Warm and welcoming", "Formal and elegant", "Fun and playful", "Festive and joyful"];
 const TONE_MORE = TONES.filter((t) => !TONE_MAIN.includes(t));
 const MAIN_LANGS = ["en", "ne", "ne-Latn"];
@@ -60,7 +61,7 @@ export function WordsPanel() {
           <span className="b2-label">Language</span>
           <span className="b2-small">English only, your language only, or both together.</span>
           <Chips label="Language" small value={mode}
-            options={[{ key: "en", label: "English only" }, { key: "other", label: "Your language only" }, { key: "mix", label: "English + your language" }]}
+            options={[{ key: "en", label: "English only", icon: "type" }, { key: "other", label: "Your language only", icon: "globe" }, { key: "mix", label: "English + your language", icon: "globe" }]}
             onChange={(m) => m && setMode(m as "en" | "other" | "mix")} />
         </div>
         {mode !== "en" && (
@@ -79,7 +80,7 @@ export function WordsPanel() {
         <div className="b2-field">
           <span className="b2-label">Tone</span>
           <Chips label="Tone" small value={allTone ? "more" : d.tone}
-            options={[...TONE_MAIN.map((t) => ({ key: t, label: TONE_SHORT[t] ?? t })), { key: "more", label: "More…" }]}
+            options={[...TONE_MAIN.map((t) => ({ key: t, label: TONE_SHORT[t] ?? t, icon: TONE_ICON[t] })), { key: "more", label: "More…", icon: "plus" as const }]}
             onChange={(t) => { if (t === "more") setAllTone(true); else if (t) { setAllTone(false); update((x) => ({ ...x, tone: t })); } }} />
           {allTone && (
             <Chips label="More tones" small value={d.tone} options={TONE_MORE.map((t) => ({ key: t, label: TONE_SHORT[t] ?? t }))}

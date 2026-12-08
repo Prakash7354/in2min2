@@ -21,6 +21,7 @@ import { useB2 } from "../context";
 import { PanelShell } from "../panels";
 import { eventEnded, eventLink } from "../sheets";
 import { Note } from "../ui";
+import { AnswerDonut, answerSlices, dailyCounts, HBars, Meter, Spark } from "../charts";
 
 const LABEL: Record<Reply["rsvp_status"], string> = { attending: "Coming", maybe: "Maybe", declined: "Can't come", waitlist: "Waiting list", invited: "Not replied" };
 
@@ -77,6 +78,8 @@ export function RepliesPanel() {
   const days = d.date ? daysUntil(d.date, d.timezone, now) : null;
   const replyBy = replyByOfDraft(d);
   const left = u && u.venue_capacity !== null ? Math.max(0, u.capacity_left ?? 0) : null;
+  // Charts earn their place once there is something to chart (about five replies); before that, plain numbers.
+  const showCharts = rows.length >= 5;
   const reminder = `Reminder: ${title}${d.date ? ` is on ${formatDate(d.date)}` : ""}. If you haven't replied yet, please tap the link and let us know:`;
   // A reminder aimed at guests who said Maybe, so the host's final numbers are real (owner, 30 Nov 2026).
   const maybeReminder = `Hi! Just checking in about ${title}${d.date ? ` on ${formatDate(d.date)}` : ""} — could you let us know either way${replyBy ? ` by ${formatDate(replyBy, false)}` : ""}? Tap your link to change your reply:`;
@@ -108,16 +111,30 @@ export function RepliesPanel() {
             <div className="b2-stat" data-k="left" data-full={left === 0 ? "" : undefined}>
               <span className="b2-small">Places left</span>
               <strong>{left === 0 ? "Full" : left}</strong>
+              {u.venue_capacity ? <Meter part={u.venue_capacity - left} of={u.venue_capacity} /> : null}
               <span className="b2-small">{left === 0 ? "New replies join the waiting list" : `of ${u.venue_capacity} at the venue`}</span>
             </div>
           )}
         </div>
       ) : null}
-      <div className="b2-stats">
-        {([["Coming", t.coming, "people"], ["Maybe", t.maybe, "people"], ["Can't come", t.cant, t.cant === 1 ? "reply" : "replies"], ["Waiting", t.waiting, "people"]] as const).map(([k, n, unit]) => (
-          <div key={k} className="b2-stat"><span className="b2-small">{k}</span><strong>{n}</strong><span className="b2-small">{unit}</span></div>
-        ))}
-      </div>
+      {showCharts ? (
+        <>
+          <section className="b2-chart" aria-label="Who is coming">
+            <h3>Who is coming</h3>
+            <AnswerDonut slices={answerSlices(t)} centre={{ n: t.coming, label: "coming" }} />
+          </section>
+          <section className="b2-chart" aria-label="Replies each day">
+            <h3>Replies each day</h3>
+            <Spark values={dailyCounts(rows.map((r) => r.rsvp_at ?? r.created_at), now)} caption={["14 days ago", "Today"]} />
+          </section>
+        </>
+      ) : (
+        <div className="b2-stats">
+          {([["Coming", t.coming, "people"], ["Maybe", t.maybe, "people"], ["Can't come", t.cant, t.cant === 1 ? "reply" : "replies"], ["Waiting", t.waiting, "people"]] as const).map(([k, n, unit]) => (
+            <div key={k} className="b2-stat"><span className="b2-small">{k}</span><strong>{n}</strong><span className="b2-small">{unit}</span></div>
+          ))}
+        </div>
+      )}
       {ended && rows.length > 0 && (
         <Note>Your event is over. Every reply below now has a <b>Send a thank-you</b> button: each guest gets their own link, with their name, your thank-you words and everyone&apos;s photos, in one tap on WhatsApp.</Note>
       )}
@@ -136,19 +153,13 @@ export function RepliesPanel() {
           )}
         </p>
       )}
-      {food.length > 0 && <p className="b2-small" style={{ margin: 0 }}>Food needs (number of replies). Tap one to see who:</p>}
       {food.length > 0 && (
-        <div className="b2-chips" role="radiogroup" aria-label="Food needs, in replies">
-          {food.map((f) => {
-            const k = `need:${f.key}` as const;
-            return (
-              <button key={f.key} type="button" role="radio" aria-checked={active === k} className="b2-chip b2-chip-sm" data-alert={isAllergy(f.key) ? "" : undefined}
-                onClick={() => setFilter(active === k ? "all" : k)}>
-                <span aria-hidden="true">{f.icon}</span> {f.label} · {f.n}
-              </button>
-            );
-          })}
-        </div>
+        <section className="b2-chart" aria-label="Food needs, in replies">
+          <h3>Food needs</h3>
+          <p className="b2-small" style={{ margin: 0 }}>Number of replies. Tap one to see who.</p>
+          <HBars rows={food.map((f) => ({ key: `need:${f.key}`, label: f.label, icon: f.icon, n: f.n, alert: isAllergy(f.key) }))} active={active}
+            onPick={(k) => setFilter(active === k ? "all" : (k as ReplyFilter))} />
+        </section>
       )}
       <div className="b2-chips">
         {link && <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(link, reminder)} target="_blank" rel="noreferrer"><AppIcon app="whatsapp" bare size={18} />Send a reminder</a>}
@@ -188,7 +199,7 @@ export function RepliesPanel() {
           const needs = foodOf(r);
           const note = r.rsvp_note?.trim();
           return (
-            <div key={r.id} className="b2-subcard">
+            <div key={r.id} className="b2-subcard b2-reply" data-status={r.rsvp_status}>
               <p style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "center", margin: 0 }}>
                 <strong style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
                   <span className="b2-num" aria-label={`Reply ${no}`}>{no}</span>

@@ -14,14 +14,14 @@ import { useB2 } from "./context";
 import { GuestDemo, sampleWedding } from "./demo";
 import { YourEventsRow } from "./events";
 import { AccountButton } from "./sheets";
-import { BottomBar, HAND, Hint, markHint, ThemeButton } from "./ui";
+import { BottomBar, Brand, HAND, Hint, markHint, ThemeButton } from "./ui";
 
 export const WELCOMED = "welcome";
 
 const STEPS: { icon: IconName; from: string; to: string; title: string; line: string }[] = [
-  { icon: "cake", from: "#ff7a59", to: "#e5484d", title: "Tap what you’re celebrating", line: "Birthday, wedding, Pasni, Lhosar, a party and more." },
-  { icon: "message", from: "#8b7cff", to: "#5e35b1", title: "Answer a few quick questions", line: "Mostly taps, hardly any typing. The AI can write the words." },
-  { icon: "share", from: "#2fd27a", to: "#0b8a5f", title: "Share one link", line: "On WhatsApp or as a QR code. Replies and photos come back to you." },
+  { icon: "cake", from: "#7a3a96", to: "#5b2a74", title: "Tap what you’re celebrating", line: "Birthday, wedding, Pasni, Lhosar, a party and more." },
+  { icon: "message", from: "#2a8f99", to: "#1c6b73", title: "Answer a few quick questions", line: "Mostly taps, hardly any typing. The AI can write the words." },
+  { icon: "share", from: "#2f8a62", to: "#1e5b43", title: "Share one link", line: "On WhatsApp or as a QR code. Replies and photos come back to you." },
 ];
 
 export function Welcome() {
@@ -32,7 +32,7 @@ export function Welcome() {
   return (
     <>
       <header className="b2-top b2-appbar">
-        <span className="b2-brand">in2min2</span>
+        <Brand />
         <span style={{ display: "flex", gap: 8 }}><ThemeButton /><AccountButton /></span>
       </header>
       <section className="b2-screen b2-welcome">

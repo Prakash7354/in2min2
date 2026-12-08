@@ -16,12 +16,31 @@ import { lockScroll } from "@/lib/scroll-lock";
 export const spring = { type: "spring", stiffness: 420, damping: 38, mass: 0.9 } as const;
 
 // Each area has its own colour (owner, 19 Nov 2026: more colour, and easier
-// to tell which is which): its tile on Home, its panel's icons and the soft
-// wash on its sections. Red for Who's invited, like a postbox.
-export const PANEL_HUE: Record<Panel, string> = {
-  words: "#ffb627", guests: "#e5484d", replies: "#7c6bff", photos: "#ff4f8b", details: "#22b8cf", announce: "#ff7a59",
-  plan: "#45c486", look: "#c56cf0", people: "#f08a5d", settings: "#8d8ab5", publish: "#2fbf71", preview: "#4d9fff",
+// to tell which is which). Since 8 Dec 2026 the colours come in six groups of
+// jobs, so people know which part of the builder they are in (owner: premium,
+// structured by section): plum is your invitation, teal your guests, pine the
+// day, burgundy memories, slate behind the scenes, gold going live. The colours
+// themselves are the --tone-* tokens in new.css (deep in the light look,
+// brighter in the dark one), so one place changes them for both.
+export type Tone = "plum" | "teal" | "pine" | "burgundy" | "slate" | "gold";
+export const PANEL_TONE: Record<Panel, Tone> = {
+  words: "plum", look: "plum", people: "plum",
+  guests: "teal", replies: "teal", announce: "teal",
+  details: "pine", plan: "pine",
+  photos: "burgundy",
+  settings: "slate",
+  publish: "gold", preview: "gold",
 };
+export const TONE_GROUP: Record<Tone, string> = {
+  plum: "Your invitation", teal: "Your guests", pine: "The day", burgundy: "Memories", slate: "Behind the scenes", gold: "Go live",
+};
+export const PANEL_HUE: Record<Panel, string> = Object.fromEntries(
+  (Object.keys(PANEL_TONE) as Panel[]).map((p) => [p, `var(--tone-${PANEL_TONE[p]})`]),
+) as Record<Panel, string>;
+// The style that gives an area's colour (and the right colour for words on it) to everything inside.
+export function toneStyle(tone: Tone): CSSProperties {
+  return { "--b2-hue": `var(--tone-${tone})`, "--b2-on-hue": tone === "gold" ? "#1b1a2e" : "#fff", "--b2-eyebrow": tone === "gold" ? "#1b1a2e" : "#f7e8b8" } as CSSProperties;
+}
 
 // ── Hints: a hand showing where to tap or swipe, until it's been done once ──
 export const HAND = "#FFC94A";   // the builder's hand: gold, so it isn't mistaken for words
@@ -60,19 +79,31 @@ export function Hint({ id, label, kind = "tap", style }: { id: string; label: st
   );
 }
 
+// The in2min2 logo in the app bar: the light look shows the lockup made for light paper, the dark look its twin.
+export function Brand() {
+  return (
+    <span className="b2-brand">
+      {/* eslint-disable @next/next/no-img-element -- the logo, already sized; each look shows its own */}
+      <img className="b2-logo-light" src="/brand/in2min2-logo-lockup.svg" alt="in2min2" width={1763} height={620} />
+      <img className="b2-logo-dark" src="/brand/in2min2-logo-lockup-dark.svg" alt="" width={1763} height={620} aria-hidden="true" />
+      {/* eslint-enable @next/next/no-img-element */}
+    </span>
+  );
+}
+
 // ── Light or dark ──
 type Theme = "dark" | "light";
 const EVENT = "b2-theme";
 function readTheme(): Theme {
   const el = document.getElementById("b2");
-  return el?.dataset.theme === "light" ? "light" : "dark";
+  return el?.dataset.theme === "dark" ? "dark" : "light";   // light unless someone chose dark (8 Dec 2026)
 }
 function subscribe(fn: () => void) {
   window.addEventListener(EVENT, fn);
   return () => window.removeEventListener(EVENT, fn);
 }
 export function useTheme(): [Theme, () => void] {
-  const theme = useSyncExternalStore(subscribe, readTheme, () => "dark" as Theme);
+  const theme = useSyncExternalStore(subscribe, readTheme, () => "light" as Theme);
   const toggle = useCallback(() => {
     const next: Theme = readTheme() === "dark" ? "light" : "dark";
     const el = document.getElementById("b2");
@@ -357,14 +388,17 @@ export function AiHead({ title, line }: { title: string; line?: ReactNode }) {
 }
 
 // A full-screen panel's heading line, under its top bar.
-export function PanelHead({ icon, title, line }: { icon: IconName; title: string; line?: ReactNode }) {
+// The top of every area: a band in the area's own colour with its group name ("Your guests"),
+// the icon, the title and a line of help, over a thin gold line.
+export function PanelHead({ icon, title, line, group }: { icon: IconName; title: string; line?: ReactNode; group?: string }) {
   return (
-    <div style={{ display: "grid", gap: 8 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+    <header className="b2-band">
+      <div className="b2-eyebrow">
         <span className="b2-sicon b2-sicon-lg" aria-hidden="true"><Icon name={icon} className="" /></span>
-        <h1 className="b2-h1" style={{ fontSize: "clamp(28px, 7.5vw, 36px)" }}>{title}</h1>
+        {group && <span>{group}</span>}
       </div>
+      <h1 className="b2-h1">{title}</h1>
       {line && <p className="b2-lead">{line}</p>}
-    </div>
+    </header>
   );
 }

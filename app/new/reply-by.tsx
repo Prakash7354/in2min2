@@ -12,6 +12,7 @@ import { REPLY_BY_CHOICES, daysBetween, replyByIsAuto, replyByOf } from "@/lib/r
 import { eventType } from "@/lib/catalog";
 import { formatDate } from "@/lib/event-view";
 import { useB2 } from "./context";
+import type { IconName } from "@/components/icons";
 import { Chips } from "./ui";
 
 type Key = `d${number}` | "date" | "none";
@@ -39,10 +40,10 @@ export function ReplyBy() {
     else update((x) => ({ ...x, rsvpBy: undefined, rsvpDays: Number(k.slice(1)) }));
   };
 
-  const options: { key: Key; label: string }[] = [
-    ...choices.map((c) => ({ key: `d${c.days}` as Key, label: c.label })),
-    { key: "date", label: "Pick a date" },
-    { key: "none", label: "No date" },
+  const options: { key: Key; label: string; icon: IconName }[] = [
+    ...choices.map((c) => ({ key: `d${c.days}` as Key, label: c.label, icon: "calendar" as IconName })),
+    { key: "date", label: "Pick a date", icon: "pen" },
+    { key: "none", label: "No date", icon: "close" },
   ];
   const lateNote = replyByIsAuto(src) && by === null && !sensitive;
 

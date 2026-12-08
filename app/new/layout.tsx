@@ -8,7 +8,7 @@
 // downloaded only when a letter style uses it); without them, Handwritten,
 // Calligraphy and Elegant fell back to the phone's plain letters.
 //
-// Dark by default with a light option. The choice sits on #b2 as
+// Light (ivory and gold) by default with a dark option (owner, 8 Dec 2026). The choice sits on #b2 as
 // data-theme, set by a tiny script before the first paint so there's no
 // flash; theme.tsx changes it.
 
@@ -23,17 +23,17 @@ export const metadata: Metadata = {
   // The host's app on the home screen (no app store). Only /new links the
   // manifest, so guests' pages never offer to install. Icons: public/pwa/.
   manifest: "/app.webmanifest",
-  appleWebApp: { title: "in2min2", statusBarStyle: "black" },
+  appleWebApp: { title: "in2min2", statusBarStyle: "default" },
   icons: { apple: "/pwa/apple-touch-180.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#0e0c1c" };
+export const viewport: Viewport = { themeColor: "#fbf7ee" };
 
-const setTheme = `try{var t=localStorage.getItem("in2min2.theme");document.currentScript.parentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){}`;
+const setTheme = `try{var t=localStorage.getItem("in2min2.theme");document.currentScript.parentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}`;
 
 export default function NewLayout({ children }: LayoutProps<"/new">) {
   return (
-    <div id="b2" className={`b2 ${eventFontVariables}`} data-theme="dark" suppressHydrationWarning>
+    <div id="b2" className={`b2 ${eventFontVariables}`} data-theme="light" suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: setTheme }} />
       {children}
       <PwaSetup />

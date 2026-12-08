@@ -4,6 +4,7 @@
 // places, parking and numbers for this kind of event, and a box for anything else.
 
 import { useState } from "react";
+import type { IconName } from "@/components/icons";
 import { charCount } from "@/lib/ai/copy";
 import { PARKING_OPTIONS, type Parking } from "@/lib/catalog";
 import { people } from "@/lib/draft";
@@ -34,14 +35,14 @@ export function DetailsPanel() {
         <div className="b2-field">
           <span className="b2-label">The day</span>
           <Chips label="Quick dates" small value={dates.find((x) => x.date === d.date)?.date ?? null}
-            options={dates.map((x) => ({ key: x.date, label: x.label, line: dateLine(x.label, x.date) }))} onChange={(v) => v && update((x) => ({ ...x, date: v }))} />
+            options={dates.map((x) => ({ key: x.date, label: x.label, line: dateLine(x.label, x.date), icon: "calendar" as const }))} onChange={(v) => v && update((x) => ({ ...x, date: v }))} />
           <input className="b2-input b2-input-sm" type="date" aria-label="The date" {...need(!d.date)} value={d.date} onChange={(e) => update((x) => ({ ...x, date: e.target.value }))} />
           <Needed show={flagMissing && !d.date} />
         </div>
         <div className="b2-field">
           <span className="b2-label">Starts</span>
           <Chips label="Usual start times" small value={k.times.includes(d.startTime) ? d.startTime : null}
-            options={k.times.map((v) => ({ key: v, label: time12(v) }))} onChange={(v) => v && update((x) => ({ ...x, startTime: v }))} />
+            options={k.times.map((v) => ({ key: v, label: time12(v), icon: "clock" as const }))} onChange={(v) => v && update((x) => ({ ...x, startTime: v }))} />
           <input className="b2-input b2-input-sm" type="time" aria-label="Start time" {...need(!d.startTime)} value={d.startTime} onChange={(e) => update((x) => ({ ...x, startTime: e.target.value }))} />
           <Needed show={flagMissing && !d.startTime} />
         </div>
@@ -49,7 +50,7 @@ export function DetailsPanel() {
           <span className="b2-label">Ends <span style={{ fontWeight: 500 }}>(if you like)</span></span>
           {ends.length > 0 && (
             <Chips label="Usual end times" small clear value={ends.includes(d.endTime) ? d.endTime : null}
-              options={ends.map((v, i) => ({ key: v, label: `${time12(v)} (${k.hours[i]} hours)` }))} onChange={(v) => update((x) => ({ ...x, endTime: v ?? "" }))} />
+              options={ends.map((v, i) => ({ key: v, label: `${time12(v)} (${k.hours[i]} hours)`, icon: "hourglass" as const }))} onChange={(v) => update((x) => ({ ...x, endTime: v ?? "" }))} />
           )}
           <input className="b2-input b2-input-sm" type="time" aria-label="End time" value={d.endTime} onChange={(e) => update((x) => ({ ...x, endTime: e.target.value }))} />
         </div>
@@ -66,7 +67,7 @@ export function DetailsPanel() {
         <div className="b2-field">
           <span className="b2-label">The place</span>
           <Chips label="Popular places" small value={k.venues.map(venueValue).includes(d.venueName) ? d.venueName : null}
-            options={k.venues.map((v) => ({ key: venueValue(v), label: v }))} onChange={(v) => v && update((x) => ({ ...x, venueName: v }))} />
+            options={k.venues.map((v) => ({ key: venueValue(v), label: v, icon: "pin" as const }))} onChange={(v) => v && update((x) => ({ ...x, venueName: v }))} />
           <input className="b2-input b2-input-sm" {...need(!d.venueName.trim())} value={d.venueName} maxLength={120} placeholder="The place's name" aria-label="The place's name"
             onChange={(e) => update((x) => ({ ...x, venueName: e.target.value }))} />
           <Needed show={flagMissing && !d.venueName.trim()} />
@@ -78,7 +79,7 @@ export function DetailsPanel() {
         <div className="b2-field">
           <span className="b2-label">Parking</span>
           <Chips label="Parking" small clear value={d.parking === "unknown" ? null : d.parking}
-            options={PARKING_OPTIONS.map((o) => ({ key: o.key, label: o.label }))}
+            options={PARKING_OPTIONS.map((o) => ({ key: o.key, label: o.label, icon: (o.key === "paid" ? "coins" : o.key === "none" ? "close" : "pin") as IconName }))}
             onChange={(v) => update((x) => ({ ...x, parking: (v ?? "unknown") as Parking }))} />
           {d.parking !== "unknown" && (
             <input className="b2-input b2-input-sm" value={d.parkingNote} maxLength={140} aria-label="Parking note" placeholder="A note, e.g. 40 spaces behind the hall"
@@ -90,7 +91,7 @@ export function DetailsPanel() {
 
       <Section icon="people" title="How many people?" line="Count everyone, children too. It tells the venue and caterer what to expect.">
         <Chips label="About how many people?" small value={HEADCOUNTS[d.scale].includes(n as never) ? String(n) : null}
-          options={HEADCOUNTS[d.scale].map((c) => ({ key: String(c), label: `About ${c.toLocaleString("en-GB")}` }))}
+          options={HEADCOUNTS[d.scale].map((c) => ({ key: String(c), label: `About ${c.toLocaleString("en-GB")}`, icon: "people" as const }))}
           onChange={(v) => update((x) => ({ ...x, expectedGuests: v ? Number(v) : null }))} />
         <input className="b2-input b2-input-sm" type="number" inputMode="numeric" min={1} max={100000} aria-label="About how many people"
           value={d.expectedGuests ?? ""} placeholder="Or type a number" onChange={(e) => update((x) => ({ ...x, expectedGuests: num(e.target.value) }))} />
