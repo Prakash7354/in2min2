@@ -3060,3 +3060,14 @@ button.ev-btn { cursor: pointer; }
   .ev-parents[data-sides="2"] { grid-template-columns: minmax(0, 1fr); gap: 0.6em; }
   .ev-parents[data-sides="2"] .ev-parentSide + .ev-parentSide { border-left: 0; border-top: 1px solid var(--ev-accent); padding-top: 0.6em; }
 }
+
+/* The big date on non-stationery designs (8 Dec 2026): month above, weekday | day | at time, year below. */
+.ev-dateStack { display: grid; justify-items: center; width: 100%; max-width: 22em; margin: 0.5em auto 0.2em; color: var(--ev-ink); font-family: var(--f-cormorant), var(--ev-body); font-weight: 600; text-transform: uppercase; }
+.ev-stackMonth, .ev-stackYear { letter-spacing: 0.3em; font-size: 0.84em; line-height: 1.3; padding-left: 0.3em; }
+.ev-stackRow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; width: 100%; margin: 0.15em 0; }
+.ev-stackDay { padding: 0 0.35em; border-inline: 1.5px solid var(--ev-accent); font-family: var(--ev-display); font-weight: 700; font-size: 2.5em; line-height: 1.05; color: var(--ev-main); }
+.ev-stackSide { min-width: 0; white-space: nowrap; letter-spacing: 0.1em; font-size: 0.78em; line-height: 1.25; padding-inline: 0.5em; }
+.ev-stackRow > .ev-stackSide:first-child { text-align: right; }
+.ev-stackRow > .ev-stackDay + .ev-stackSide { text-align: left; }
+.ev-dateStack[data-notime] .ev-stackRow { grid-template-columns: auto auto; justify-content: center; }
+.ev-dateStack[data-notime] .ev-stackDay { border-right: 0; }

@@ -194,6 +194,31 @@ function Parents({ d }: { d: EventViewData }) {
   );
 }
 
+// The big date for designs that are not stationery (owner, 8 Dec 2026): the month above, the day
+// large between fine lines with the weekday on one side and the time on the other, the year below,
+// so a date planned a year ahead can't be mixed up. Personal and celebration events; the one-line
+// date stays for memorials, community events and when there is no date yet.
+function DateStack({ d }: { d: EventViewData }) {
+  const [dow, day, month, year] = formatDate(d.date).split(" ");
+  const time = clockTime(d.startTime);
+  return (
+    <div className={s.dateStack} data-notime={time ? undefined : ""}>
+      <span className={s.stackMonth}>{month}</span>
+      <div className={s.stackRow}>
+        <span className={s.stackSide}>{dow}</span>
+        <span className={s.stackDay}>{day}</span>
+        {time && <span className={s.stackSide}>at {time}</span>}
+      </div>
+      <span className={s.stackYear}>{year}</span>
+    </div>
+  );
+}
+function When({ d }: { d: EventViewData }) {
+  if (isStationery(d.border)) return <DateBlock d={d} />;
+  if (d.date && !d.sensitive && d.scale !== "community") return <DateStack d={d} />;
+  return <p className={s.when}>{whenLine(d)}</p>;
+}
+
 function Blessing({ d }: { d: EventViewData }) {
   const names = d.family.map((f) => f.names.trim()).filter(Boolean);
   if (!names.length) return null;
@@ -413,7 +438,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
           <Second text={second?.card_invite_body} lang={secondLang} />
         </p>
         <Parents d={d} />
-        {stationery ? <DateBlock d={d} /> : <p className={s.when}>{whenLine(d)}</p>}
+        <When d={d} />
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <Blessing d={d} />
         <ReplyByNote by={by} />
@@ -491,7 +516,7 @@ function Page({ d, now, a, reply, photos }: { d: EventViewData; now: number; a: 
     <>
       <Hero d={d}>
         <Parents d={d} />
-        {isStationery(d.border) ? <DateBlock d={d} /> : <p className={s.when}>{whenLine(d)}</p>}
+        <When d={d} />
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <Countdown d={d} now={now} />
       </Hero>
