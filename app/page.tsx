@@ -405,15 +405,16 @@ export default function Home() {
             <h2 className="s-h2">Your special day shouldn’t be hard work</h2>
             <p className="s-lead">We love a good celebration. But planning one can be expensive and complicated. in2min2 helps you make the invitation, set the mood on the day, and keep the memories, without the cost and without the stress.</p>
             <p className="s-lead">We keep it simple, creative and fun, and we add new features all the time.</p>
-            {/* The owner's banner (21 Nov 2026), with what the logo means. */}
+            {/* The new logo (8 Dec 2026), with what it means (words for the owner to check). */}
             <div className="s-logomean">
-              {/* eslint-disable-next-line @next/next/no-img-element -- the banner, already sized */}
-              <img src="/brand/logo-banner.png" alt="in2min2: a stopwatch, a ticket and people celebrating. Create, Invite, Celebrate" width={476} height={226} loading="lazy" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- the logo, already sized */}
+              <img src="/brand/in2min2-mark.svg" alt="The in2min2 logo: two people celebrating as they rise from an open envelope, with a heart on it and a swoosh around them" width={512} height={512} loading="lazy" />
               <h3 className="s-h3">What our logo means</h3>
               <ul className="s-meanlist">
-                <li><i aria-hidden="true">⏱️</i><span><b>The stopwatch:</b> your invitation ready in about two minutes.</span></li>
-                <li><i aria-hidden="true">🎟️</i><span><b>The ticket:</b> your invitation, shared with one link.</span></li>
-                <li><i aria-hidden="true">🙌</i><span><b>The people and the star:</b> everyone together, celebrating.</span></li>
+                <li><i aria-hidden="true">✉️</i><span><b>The envelope:</b> your invitation, shared with one link.</span></li>
+                <li><i aria-hidden="true">🙌</i><span><b>The two people:</b> you and your guests, celebrating together.</span></li>
+                <li><i aria-hidden="true">⏱️</i><span><b>The swoosh:</b> quick. Your invitation is ready in about two minutes.</span></li>
+                <li><i aria-hidden="true">💛</i><span><b>The heart:</b> made with care, for the people you love.</span></li>
               </ul>
             </div>
           </div>

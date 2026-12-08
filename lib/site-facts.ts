@@ -55,7 +55,7 @@ export function siteJsonLd(now: number) {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Organization", ...org, name: "in2min2", alternateName: ["In2Min2", "in 2 min 2"], url: `${SITE}/`,
-        logo: `${SITE}/brand/logo.png`, email: CONTACT, slogan: "Create, invite, celebrate", description: TAGLINE, areaServed: "GB" },
+        logo: `${SITE}/brand/icon-512.png`, email: CONTACT, slogan: "Create, invite, celebrate", description: TAGLINE, areaServed: "GB" },
       { "@type": "WebSite", "@id": `${SITE}/#website`, name: "in2min2", url: `${SITE}/`, inLanguage: "en-GB", publisher: org },
       { "@type": "WebApplication", "@id": `${SITE}/#app`, name: "in2min2", url: `${SITE}/new`, description: WHAT_IT_IS,
         applicationCategory: "LifestyleApplication", installUrl: `${SITE}/help/add-to-home-screen`, operatingSystem: "Any (works in a web browser)", inLanguage: ["en-GB", "ne"],

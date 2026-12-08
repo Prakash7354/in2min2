@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className="s-wrap s-footgrid">
         <div className="s-footbrand">
           {/* eslint-disable-next-line @next/next/no-img-element -- the logo */}
-          <img src="/brand/logo.png" alt="in2min2: Create, Invite, Celebrate" width={960} height={493} />
+          <img src="/brand/in2min2-logo-lockup.svg" alt="in2min2: Create, Invite, Celebrate" width={1763} height={620} />
           <p>Beautiful invitations and event pages, from the invitation to the thank-you.</p>
           <SocialLinks />
         </div>

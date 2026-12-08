@@ -1,5 +1,5 @@
 // What WhatsApp, Viber and Facebook show when someone shares in2min2.com
-// (owner, 21 Nov 2026): the picture with the owner's banner, a title and a
+// (owner, 21 Nov 2026): the picture with the logo, a title and a
 // line that says what in2min2 does and invites people in.
 //
 // The picture is a plain file in public/share (made from
@@ -14,7 +14,7 @@
 import type { Metadata } from "next";
 
 export const SHARE_IMAGE = {
-  url: "/share/in2min2-festive.jpg",
+  url: "/share/in2min2-festive-2.jpg",
   width: 1200,
   height: 630,
   type: "image/jpeg",
