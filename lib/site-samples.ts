@@ -115,14 +115,14 @@ export function kindDraft(kind: string): Draft {
   switch (kind) {
     case "birthday": return heroDraft();
     case "wedding": return weddingDraft();
-    case "pasni": return draftOf("pasni", { parents: [{ label: "Daughter of", names: "Mr Sanjay Gurung\nMrs Pema Gurung" }], stars: { relation: "", names: "Jeena" }, title: "Jeena’s Pasni", startTime: "10:00",
-      cover: "/site/jeena-s.jpg", palette: "ruby_foil", backdrop: "sat_ruby", border: "marigold", languages: ["en", "ne"],
+    case "pasni": return applyLook(draftOf("pasni", { parents: [{ label: "Daughter of", names: "Mr Sanjay Gurung\nMrs Pema Gurung" }], stars: { relation: "", names: "Jeena" }, title: "Jeena’s Pasni", startTime: "10:00",
+      cover: "/site/jeena-s.jpg", languages: ["en", "ne"],
       copy: { card_invite_body: "Our daughter Jeena will taste her first rice at this happy ceremony. Please join us and share in the blessing." },
       translation: { card_headline: "", card_invite_body: "आज हाम्रो छोरी जीनाको पास्नी हो। यस खुशीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ।",
-        landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } });
-    case "lhosar": return draftOf("lhosar", { title: "Tamu Lhosar", organiserName: "Gurung community", organiserType: "community_group", forProfit: false, startTime: "11:00",
-      cover: "/site/lhosar-s.jpg", palette: "cherry_foil", backdrop: "sat_cherry", border: "prayer_flags",
-      copy: { card_invite_body: "Join us to welcome the Tamu new year with music, dance and a shared feast for all the family." } }, 5);
+        landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } }), MARIGOLD_TORAN);
+    case "lhosar": return applyLook(draftOf("lhosar", { title: "Tamu Lhosar", organiserName: "Gurung community", organiserType: "community_group", forProfit: false, startTime: "11:00",
+      cover: "/site/lhosar-s.jpg",
+      copy: { card_invite_body: "Join us to welcome the Tamu new year with music, dance and a shared feast for all the family." } }, 5), HIMALAYAN_BLOOMS);
     case "memorial": return draftOf("memorial", { stars: { relation: "", names: "" }, title: "Remembering with love", venueName: "Community hall", startTime: "14:00",
       cover: "/site/memorial-s.jpg", palette: "emerald_gold", border: "fine_line",
       copy: { card_headline: "Remembering with love", card_invite_body: MEMORIAL_WORDS, landing_page_story: MEMORIAL_WORDS, guest_note_box: "",
