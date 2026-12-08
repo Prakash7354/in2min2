@@ -201,7 +201,7 @@ export function YourEventsRow() {
   if (!items.length) return null;
   return (
     <button type="button" className="b2-row" onClick={() => b.openSheet("events")}>
-      <span className="b2-ico" style={{ background: "linear-gradient(135deg, #8b7cff, #5e35b1)", color: "#fff" }} aria-hidden="true"><Icon name="list" className="" /></span>
+      <span className="b2-ico" style={{ background: "linear-gradient(135deg, #34476f, #14213d)", color: "#fff" }} aria-hidden="true"><Icon name="list" className="" /></span>
       <span className="b2-grow"><strong>Your events · {items.length}</strong><small>Carry on with one you’ve made</small></span>
       <Icon name="next" className="size-5" />
     </button>

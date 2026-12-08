@@ -445,7 +445,7 @@ function AccountBody() {
       <Toggle icon="moon" label="Dark look" line="Easier on the eyes at night. Turn off for the light look." checked={theme === "dark"} onChange={() => toggleTheme()} />
 
       <button type="button" className="b2-row" onClick={() => void b.back().then(() => b.openSheet("events"))}>
-        <span className="b2-ico" style={{ background: "linear-gradient(135deg, #8b7cff, #5e35b1)", color: "#fff" }} aria-hidden="true"><Icon name="list" className="" /></span>
+        <span className="b2-ico" style={{ background: "linear-gradient(135deg, #34476f, #14213d)", color: "#fff" }} aria-hidden="true"><Icon name="list" className="" /></span>
         <span className="b2-grow"><strong>Your events</strong><small>Every event you’ve made, on any phone or computer</small></span>
         <Icon name="next" className="size-5" />
       </button>

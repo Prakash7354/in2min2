@@ -359,12 +359,12 @@ export function Note({ tone = "info", children }: { tone?: "info" | "warn" | "ok
 }
 
 // A tappable row with an icon, a label and a line, leading somewhere.
-export function Row({ icon, label, line, onClick, href, tone, end }: {
-  icon: IconName; label: ReactNode; line?: ReactNode; onClick?: () => void; href?: string; tone?: string; end?: ReactNode;
+export function Row({ icon, label, line, onClick, href, tone, ink, end }: {
+  icon: IconName; label: ReactNode; line?: ReactNode; onClick?: () => void; href?: string; tone?: string; ink?: string; end?: ReactNode;
 }) {
   const inner = (
     <>
-      <span className="b2-ico" style={{ background: tone ?? "var(--b2-s3)", color: tone ? "#fff" : "var(--b2-text)" }} aria-hidden="true"><Icon name={icon} className="" /></span>
+      <span className="b2-ico" style={{ background: tone ?? "var(--b2-s3)", color: ink ?? (tone ? "#fff" : "var(--b2-text)") }} aria-hidden="true"><Icon name={icon} className="" /></span>
       <span className="b2-grow"><strong>{label}</strong>{line && <small>{line}</small>}</span>
       {end ?? <Icon name="next" className="size-5" />}
     </>

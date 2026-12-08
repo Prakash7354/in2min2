@@ -333,7 +333,7 @@ function ParkingScreen() {
       <div className="b2-choices">
         {PARKING_OPTIONS.map((o) => (
           <button key={o.key} type="button" className="b2-choice" aria-pressed={d.parking === o.key} onClick={() => answer(o.key)}>
-            <span className="b2-art" style={{ background: "linear-gradient(135deg, #22b8cf, #1e6fd9)" }} aria-hidden="true">
+            <span className="b2-art" style={{ background: "linear-gradient(135deg, var(--tone-pine), color-mix(in srgb, var(--tone-pine) 55%, #000))" }} aria-hidden="true">
               <Icon name={PARKING_ICON[o.key as keyof typeof PARKING_ICON] ?? "pin"} className="" />
             </span>
             <span style={{ display: "grid", gap: 4 }}><strong>{o.label}</strong><span>{o.line}</span></span>

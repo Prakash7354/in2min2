@@ -158,10 +158,10 @@ export function PhotosPanel() {
       {photosLink && (
         <Section icon="tv" title="On the day" line={`${tvLine ? "On a smart TV, use the short address below. " : ""}Or run the TV on a laptop plugged into the venue's TV. Then press Full screen. The TV and phones don't need the same wifi, only internet.${w?.isPrivate ? " These links carry your event's photo key: share them only at the venue." : ""}`}>
           {tvLine && tvCode && (
-            <Row icon="tv" tone="#f47c20" label="Short TV address" line={`${tvHost}/tv, then the code ${tvCode.toUpperCase()}. Tap to copy.`}
+            <Row icon="tv" tone="linear-gradient(135deg, var(--tone-burgundy), color-mix(in srgb, var(--tone-burgundy) 55%, #000))" label="Short TV address" line={`${tvHost}/tv, then the code ${tvCode.toUpperCase()}. Tap to copy.`}
               onClick={async () => b.say((await copyLink(`${tvLine}. Press Photo wheel.`)) === "copied" ? "Copied. You can send it to whoever runs the TV." : "Couldn't copy here.")} end={<span />} />
           )}
-          <Row icon="tv" tone="linear-gradient(135deg, #5e35b1, #22b8cf)" label="TV wheel" line="Photos turning in the sky" href={linkTo("tv", "wheel") ?? undefined} />
+          <Row icon="tv" tone="linear-gradient(135deg, var(--tone-burgundy), color-mix(in srgb, var(--tone-burgundy) 55%, #000))" label="TV wheel" line="Photos turning in the sky" href={linkTo("tv", "wheel") ?? undefined} />
           <Row icon="tv" label="TV slideshow" line="One photo at a time, full screen" href={linkTo("tv") ?? undefined} />
           <Row icon="printer" label="Print table cards" line="Four to a page, with a QR code to add photos" href={linkTo("print") ?? undefined} />
           <Row icon="message" tone="#1faa59" label="Send the photo link on WhatsApp" href={whatsappUrl(photosLink, `Add your photos from ${title} here. No app needed:`)} />

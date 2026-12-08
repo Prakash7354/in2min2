@@ -33,7 +33,7 @@ export function HeroDevices({ shows, now }: { shows: HeroShow[]; now: number }) 
           <div className="s-tabscreen">
             {shows.map((s, i) => <div key={s.key} className="s-slide" data-pos={pos(i)}><Dashboard d={s.dash} days={s.card.date ? daysUntil(s.card.date, s.card.timezone, now) : null} /></div>)}
           </div>
-          <PhoneChrome tablet dark time="9:41" battery={100} />
+          <PhoneChrome tablet dark={false} time="9:41" battery={100} />
         </div>
         <div className="s-phone s-herophone">
           <div className="s-phonescreen s-phonefit">
@@ -89,41 +89,61 @@ function Fit({ children }: { children: React.ReactNode }) {
 }
 
 // Exported so the same Replies dashboard can be shown again, still, beside
-// "Why counted replies matter" (owner, 30 Nov 2026).
+// "Why counted replies matter" (owner, 30 Nov 2026). Drawn like the builder's
+// light Replies screen (8 Dec 2026, owner: the website's demo mock-ups show the
+// new ivory and gold look): a teal "Your guests" band, a ring of the answers,
+// food needs, and each reply with a coloured edge for its answer.
+const ANSWER = { yes: "#1e7a55", maybe: "#b8862b", no: "#a33a4b" } as const;
+
 export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
-  const total = d.coming + d.maybe + d.cant + d.fourth[1];
   // Numbered like the real Replies: No. 1 the first in, newest at the top.
   const replies = Math.round((d.coming + d.maybe) / 2.4) + d.cant;
-  const pc = (n: number) => `${(n / total) * 100}%`;
+  const waiting = d.fourth[0] === "Waiting list";
+  const slices = [
+    { k: "yes", label: "Coming", n: d.coming, c: ANSWER.yes },
+    { k: "maybe", label: "Maybe", n: d.maybe, c: ANSWER.maybe },
+    { k: "no", label: "Can’t come", n: d.cant, c: ANSWER.no },
+    { k: "wait", label: d.fourth[0], n: d.fourth[1], c: waiting ? "#34476f" : "#b7ad93" },
+  ];
+  const total = slices.reduce((a, x) => a + x.n, 0);
+  const R = 38, C = 2 * Math.PI * R;
+  let off = 0;
   return (
     <div className="s-dash">
-      <div className="s-dash-top">
-        <span className="s-dash-app">Replies</span>
-        <span className="s-dash-bell">🔔<i>{d.bell}</i></span>
+      <div className="s-dash-band">
+        <div className="s-dash-eyebrow"><i aria-hidden="true">💬</i>Your guests<span className="s-dash-bell">🔔<b>{d.bell}</b></span></div>
+        <p className="s-dash-app">Replies</p>
       </div>
       <div>
         <p className="s-dash-ev">{d.title}</p>
         <p className="s-dash-when">{d.when}{days !== null && days > 1 && <span className="s-dash-days">{days} days to go</span>}</p>
       </div>
-      <div className="s-dash-stats">
-        <span data-k="yes"><b>{d.coming}</b>Coming</span>
-        <span data-k="maybe"><b>{d.maybe}</b>Maybe</span>
-        <span data-k="no"><b>{d.cant}</b>Can’t come</span>
-        <span data-k="wait"><b>{d.fourth[1]}</b>{d.fourth[0]}</span>
-      </div>
-      <div className="s-dash-bar">
-        <i data-k="yes" style={{ width: pc(d.coming) }} /><i data-k="maybe" style={{ width: pc(d.maybe) }} />
-        <i data-k="no" style={{ width: pc(d.cant) }} /><i data-k="wait" style={{ width: pc(d.fourth[1]) }} />
+      <div className="s-dash-card s-dash-ring">
+        <div className="s-dash-donut">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r={R} fill="none" stroke="#e8dec6" strokeWidth="15" />
+            {slices.map((x) => {
+              const len = (x.n / total) * C;
+              const el = <circle key={x.k} cx="50" cy="50" r={R} fill="none" stroke={x.c} strokeWidth="15" strokeDasharray={`${Math.max(len - 1.6, 1)} ${C}`} strokeDashoffset={-off} />;
+              off += len;
+              return el;
+            })}
+          </svg>
+          <span><b>{d.coming}</b>coming</span>
+        </div>
+        <ul className="s-dash-legend">
+          {slices.map((x) => <li key={x.k} style={{ "--c": x.c } as React.CSSProperties}><i />{x.label}<b>{x.n}</b></li>)}
+        </ul>
       </div>
       <div className="s-dash-food">
         {d.food.map(([k, n]) => {
           const f = FOOD_NEEDS.find((x) => x.key === k);
-          return f ? <span key={k}>{f.icon} {f.label} <b>{n}</b></span> : null;
+          return f ? <span key={k} data-alert={k === "nut_allergy" ? "" : undefined}>{f.icon} {f.label} <b>{n}</b></span> : null;
         })}
       </div>
       <div className="s-dash-list">
         {d.replies.map((r, i) => (
-          <div key={r.name} className="s-dash-row">
+          <div key={r.name} className="s-dash-row" data-k={r.status}>
             <p><b><i className="s-dash-no">{replies - i}</i>{r.name}</b><span className="s-dash-pill" data-k={r.status}>{STATUS[r.status]}{r.size ? ` · ${r.size}` : ""}</span></p>
             <p className="s-dash-note">“{r.note}”</p>
             <p className="s-dash-ago">{r.ago}</p>

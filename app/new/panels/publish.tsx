@@ -55,7 +55,7 @@ export function PublishPanel() {
       line={live ? "Change anything, then update it. The link stays the same." : "A last look, then it's live and ready to share."}>
       {live && link && (
         <Section icon="globe" title={changed ? "Live, with changes waiting" : "Live"} line={changed ? "Guests still see the last version you published." : "Guests see exactly what's here."}>
-          <Row icon="share" tone="linear-gradient(135deg, #8b7cff, #ffb627)" label="Share it" line={link.replace(/^https?:\/\//, "")} onClick={() => b.openSheet("share")} />
+          <Row icon="share" tone="linear-gradient(180deg, #e0be68, #c9a24b)" ink="#1b1a2e" label="Share it" line={link.replace(/^https?:\/\//, "")} onClick={() => b.openSheet("share")} />
           {pub.note && <Note>{pub.note}</Note>}
         </Section>
       )}

@@ -3,19 +3,19 @@
 // browser's error. It never stores pages, replies or photos, so there is
 // nothing to go stale. Registered for /new only (lib/pwa.ts). If this file
 // changes, change CACHE too.
-const CACHE = "in2min2-shell-v3";
+const CACHE = "in2min2-shell-v4";
 const ICON = "/pwa/icon-192.png";
 
 const OFFLINE = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>You're offline · in2min2</title>
 <style>
-html,body{margin:0;height:100%;background:#0e0c1c;color:#f4f2ff;font:18px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{margin:0;height:100%;background:#fbf7ee;color:#1b1a2e;font:18px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 main{min-height:100%;display:grid;place-content:center;justify-items:center;gap:14px;padding:28px;text-align:center}
 img{width:96px;height:96px;border-radius:22px}
-h1{margin:6px 0 0;font-size:26px}
-p{margin:0;max-width:30ch;color:#c9c5e6}
-button{margin-top:8px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:#ffb627;color:#1a1330;font:inherit;font-weight:700}
+h1{margin:6px 0 0;font-size:26px;color:#14213d}
+p{margin:0;max-width:30ch;color:#4e4a5e}
+button{margin-top:8px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#e0be68,#c9a24b);color:#1b1a2e;font:inherit;font-weight:700}
 </style></head><body><main>
 <img src="${ICON}" alt="" width="96" height="96">
 <h1>You're offline</h1>
