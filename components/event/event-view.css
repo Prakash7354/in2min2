@@ -918,7 +918,7 @@
   justify-items: center;
   text-align: center;
   margin-top: 0.6em;
-  padding: 1.1em 1em 1.2em;
+  padding: 1.3em 1em 1.4em;
   background: var(--ev-bg);
   border: 1px solid color-mix(in srgb, var(--ev-accent) 60%, transparent);
   outline: 1px solid color-mix(in srgb, var(--ev-accent) 35%, transparent);
@@ -926,31 +926,46 @@
   border-radius: min(calc(var(--u) * 2), 10px);
 }
 .ev-menuHead {
-  font-family: var(--ev-display);
   color: var(--ev-main);
-  font-size: 1.15em;
+  font-size: 1.2em;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 0.2em;
+  line-height: 1.1;
 }
 .ev-menuHead::before,
 .ev-menuHead::after {
-  content: "·";
-  color: var(--ev-accent);
-  margin-inline: 0.5em;
+  content: "";
+  display: inline-block;
+  width: 0.34em; height: 0.34em;
+  background: var(--ev-accent);
+  transform: rotate(45deg) translateY(-0.12em);
+  margin-inline: 0.6em;
 }
 .ev-menuGroup {
   display: grid;
-  gap: 0.15em;
+  justify-items: center;
+  gap: 0.3em;
+  width: 100%;
+}
+.ev-menuGroup + .ev-menuGroup {
+  padding-top: 0.9em;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ev-accent) 55%, transparent), transparent) top / 55% 1px no-repeat;
 }
 .ev-menuCourse {
-  font-size: 0.74em;
+  font-size: 1em;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ev-muted);
+  color: var(--ev-accent);
+  padding-bottom: 0.3em;
+  margin-bottom: 0.15em;
+  border-bottom: 1px solid color-mix(in srgb, var(--ev-accent) 55%, transparent);
+  min-width: 5em;
 }
 .ev-menuDish {
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .ev-note {
@@ -1255,8 +1270,8 @@
 /* ── Minimum sizes on a full page (not on the builder's small copies) ──
    Small labels never go below a size that's easy to read on a phone. */
 .ev-root:not([data-thumb]) .ev-kicker,
-.ev-root:not([data-thumb]) .ev-relation,
-.ev-root:not([data-thumb]) .ev-menuCourse { font-size: max(0.78em, 12.5px); }
+.ev-root:not([data-thumb]) .ev-relation { font-size: max(0.78em, 12.5px); }
+.ev-root:not([data-thumb]) .ev-menuCourse { font-size: max(0.9em, 13.5px); }
 .ev-root:not([data-thumb]) .ev-btn { font-size: max(0.95em, 15px); }
 .ev-root:not([data-thumb]) .ev-count,
 .ev-root:not([data-thumb]) .ev-factSub,
