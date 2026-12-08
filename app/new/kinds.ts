@@ -67,14 +67,12 @@ export const BLUE_GARDEN: Look = { key: "blue_garden", name: "Blue garden", pale
 // Birthday blooms (flagship 5, owner, 6 Dec 2026): sunflowers, zinnias and dahlias in bold colours with gold ribbons on warm cream, raspberry party script; its tall envelope is Ivory and gold on a plum velvet table with confetti.
 export const BIRTHDAY_BLOOMS: Look = { key: "birthday_blooms", name: "Birthday blooms", palette: "birthday_blooms", border: "birthday_blooms", textStyle: "party_script", template: "classic", photoStyle: "arch",
   envelope: { shape: "portrait", colour: "ivory" } };
-// Starlight (owner, 8 Dec 2026): one starry design in four colourways so a birthday suits any age and either sex; the name in capitals and a big script word (the "Name & script" style). Each envelope is a rich colour that sets off its gold.
-const STARLIGHT = (key: string, name: string, envelope: string): Look => ({ key, name, palette: key, border: "starlight", textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
-export const STARLIGHT_CHAMPAGNE = STARLIGHT("starlight_champagne", "Starlight champagne", "ivory");
-export const STARLIGHT_BLUSH = STARLIGHT("starlight_blush", "Starlight blush", "rose_dust");
-export const STARLIGHT_SKY = STARLIGHT("starlight_sky", "Starlight sky", "midnight");
-export const STARLIGHT_MIDNIGHT = STARLIGHT("starlight_midnight", "Starlight midnight", "black");
-// Gold balloons and gifts, Lanterns and gifts (owner, 8 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
-const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
+// Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
+const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
+export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");
+export const BUBBLY_PEONIES_MIDNIGHT = GIFT("bubbly_peonies_midnight", "Midnight peonies", "starlight_midnight", "bubbly_blooms", "black");
+export const BUBBLY_ROSES_BLUSH = GIFT("bubbly_roses_blush", "Roses and bubbly", "starlight_blush", "bubbly_roses", "rose_dust");
+export const BUBBLY_ROSES_SKY = GIFT("bubbly_roses_sky", "Sky roses", "starlight_sky", "bubbly_roses", "midnight");
 export const BALLOONS_CHAMPAGNE = GIFT("balloons_champagne", "Gold balloons", "starlight_champagne", "gold_balloons", "ivory");
 export const BALLOONS_BLUSH = GIFT("balloons_blush", "Rose balloons", "starlight_blush", "gold_balloons", "rose_dust");
 export const BALLOONS_MIDNIGHT = GIFT("balloons_midnight", "Midnight balloons", "starlight_midnight", "gold_balloons", "midnight");
@@ -87,10 +85,10 @@ const GENERAL: Look[] = [
   CRIMSON_DAHLIA,
   BLUE_GARDEN,
   BIRTHDAY_BLOOMS,
-  STARLIGHT_CHAMPAGNE,
-  STARLIGHT_BLUSH,
-  STARLIGHT_SKY,
-  STARLIGHT_MIDNIGHT,
+  BUBBLY_PEONIES_CHAMPAGNE,
+  BUBBLY_ROSES_BLUSH,
+  BUBBLY_PEONIES_MIDNIGHT,
+  BUBBLY_ROSES_SKY,
   BALLOONS_CHAMPAGNE,
   LANTERNS_EMERALD,
   BALLOONS_BLUSH,

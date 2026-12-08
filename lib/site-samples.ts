@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, STARLIGHT_BLUSH, STARLIGHT_CHAMPAGNE, STARLIGHT_MIDNIGHT, STARLIGHT_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -164,19 +164,19 @@ export function kindDraft(kind: string): Draft {
     case "birthday-blooms": return applyLook(draftOf("birthday", { parents: [{ label: "Daughter of", names: "Mr Rajan Thapa\nMrs Sunita Thapa" }], title: "Maya’s 40th birthday", stars: { relation: "The birthday star", names: "Maya" }, milestone: "40th",
       venueName: "The Orangery, Kew Gardens", startTime: "18:00", cover: null, moreCovers: [],
       copy: { card_headline: "Maya’s 40th birthday", card_invite_body: "Join us for an evening of food, music and dancing to celebrate Maya turning 40." } }, 21), BIRTHDAY_BLOOMS);
-    // Starlight (owner, 8 Dec 2026): the starry birthday design in its four colourways; the name in capitals and a big script word.
-    case "starlight-champagne": return applyLook(draftOf("birthday", { title: "Arjun’s birthday", stars: { relation: "The birthday star", names: "Arjun" },
+    // Peonies and bubbly, Roses and bubbly (owner, 9 Dec 2026): the champagne-toast birthday borders in four colourways; the name in capitals and a big script word.
+    case "bubbly-peonies-champagne": return applyLook(draftOf("birthday", { title: "Arjun’s birthday", stars: { relation: "The birthday star", names: "Arjun" },
       venueName: "The Garden Terrace", startTime: "18:00", cover: null, moreCovers: [],
-      copy: { card_headline: "Arjun’s birthday", card_invite_body: "Join us for an evening of good company, great food and birthday cheer!" } }, 19), STARLIGHT_CHAMPAGNE);
-    case "starlight-blush": return applyLook(draftOf("birthday", { title: "Olivia’s 7th birthday party", stars: { relation: "The birthday star", names: "Olivia" }, milestone: "7th",
-      venueName: "The Party Place", startTime: "16:00", cover: null, moreCovers: [],
-      copy: { card_headline: "Olivia’s 7th birthday party", card_invite_body: "Come and play, eat cake and make beautiful memories with us!" } }, 21), STARLIGHT_BLUSH);
-    case "starlight-sky": return applyLook(draftOf("birthday", { title: "Kabir’s 10th birthday", stars: { relation: "The birthday star", names: "Kabir" }, milestone: "10th",
-      venueName: "Bounce Arena, High Street", startTime: "14:00", cover: null, moreCovers: [],
-      copy: { card_headline: "Kabir’s 10th birthday", card_invite_body: "Games, pizza and a very big cake. Come and celebrate with us!" } }, 12), STARLIGHT_SKY);
-    case "starlight-midnight": return applyLook(draftOf("birthday", { title: "David’s 50th birthday", stars: { relation: "The birthday star", names: "David" }, milestone: "50th",
+      copy: { card_headline: "Arjun’s birthday", card_invite_body: "Join us for an evening of good company, great food and birthday cheer!" } }, 19), BUBBLY_PEONIES_CHAMPAGNE);
+    case "bubbly-roses-blush": return applyLook(draftOf("birthday", { title: "Olivia’s 30th birthday party", stars: { relation: "The birthday star", names: "Olivia" }, milestone: "30th",
+      venueName: "The Rosewood Rooms", startTime: "19:00", cover: null, moreCovers: [],
+      copy: { card_headline: "Olivia’s 30th birthday party", card_invite_body: "Come and raise a glass, share a slice of cake and make beautiful memories with us!" } }, 21), BUBBLY_ROSES_BLUSH);
+    case "bubbly-roses-sky": return applyLook(draftOf("birthday", { title: "Kabir’s 40th birthday", stars: { relation: "The birthday star", names: "Kabir" }, milestone: "40th",
+      venueName: "The Terrace Rooms", startTime: "18:00", cover: null, moreCovers: [],
+      copy: { card_headline: "Kabir’s 40th birthday", card_invite_body: "Good food, good company and a toast to forty years. Come and celebrate with us!" } }, 12), BUBBLY_ROSES_SKY);
+    case "bubbly-peonies-midnight": return applyLook(draftOf("birthday", { title: "David’s 50th birthday", stars: { relation: "The birthday star", names: "David" }, milestone: "50th",
       venueName: "The Skyline Rooms", startTime: "19:30", cover: null, moreCovers: [],
-      copy: { card_headline: "David’s 50th birthday", card_invite_body: "An evening of dinner, drinks and dancing to celebrate David turning 50." } }, 14), STARLIGHT_MIDNIGHT);
+      copy: { card_headline: "David’s 50th birthday", card_invite_body: "An evening of dinner, drinks and dancing to celebrate David turning 50." } }, 14), BUBBLY_PEONIES_MIDNIGHT);
     case "balloons-champagne": return applyLook(draftOf("birthday", { title: "Aarav’s 1st birthday", stars: { relation: "The birthday star", names: "Aarav" }, milestone: "1st",
       venueName: "The Garden Room", startTime: "14:00", cover: null, moreCovers: [],
       copy: { card_headline: "Aarav’s 1st birthday", card_invite_body: "Join us for cake, balloons and lots of joy as Aarav turns one!" } }, 9), BALLOONS_CHAMPAGNE);

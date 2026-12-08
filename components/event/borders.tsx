@@ -431,82 +431,24 @@ function BirthdayBlooms() {
   );
 }
 
-// Starlight (8 Dec 2026, owner: a birthday border for any age, from a glittering gold-star card):
-// faceted stars (each a flat colour split into light and dark facets, so it looks like cut foil
-// without a gradient), curling ribbons and confetti, all drawn here, so it takes the event's
-// colours: gold on navy for a man or a night party, blush for a girl, sky for a boy.
-type StarSpec = [number, number, number, number]; // x, y, radius, turn
-function facetStar(cx: number, cy: number, r: number, turn: number, key: string) {
-  const O = (k: number) => { const a = ((k * 72 + turn - 90) * Math.PI) / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
-  const I = (k: number) => { const a = ((k * 72 + 36 + turn - 90) * Math.PI) / 180; return [cx + r * 0.46 * Math.cos(a), cy + r * 0.46 * Math.sin(a)]; };
-  const pt = (p: number[]) => `${r1(p[0])} ${r1(p[1])}`;
-  let light = "", dark = "";
-  const base = `M${Array.from({ length: 10 }, (_, j) => pt(j % 2 ? I((j - 1) / 2) : O(j / 2))).join(" L")}Z`;
-  for (let k = 0; k < 5; k++) {
-    light += `M${r1(cx)} ${r1(cy)} L${pt(O(k))} L${pt(I(k))}Z `;
-    dark += `M${r1(cx)} ${r1(cy)} L${pt(O(k))} L${pt(I((k + 4) % 5))}Z `;
-  }
-  return (
-    <g key={key}>
-      <path d={base} className="ev-fa" />
-      <path d={light} fill="#fff" fillOpacity="0.4" />
-      <path d={dark} fill="#000" fillOpacity="0.16" />
-    </g>
-  );
-}
-const STL_TOP: StarSpec[] = [
-  [48, 44, 27, -8], [20, 112, 14, 12], [96, 22, 14, 6], [122, 74, 9, -14], [14, 168, 8, 0], [156, 16, 7, 8], [62, 108, 10, 14],
-  [354, 36, 23, 7], [387, 96, 13, -6], [304, 18, 13, -4], [276, 62, 8, 10], [372, 150, 8, 0], [246, 12, 6, 0], [334, 100, 9, -10],
-  [199, 8, 5, 0], [224, 13, 4, 0],
-];
-const STL_BOTTOM: StarSpec[] = [
-  [42, 128, 22, 8], [14, 74, 11, -8], [90, 146, 12, 4], [120, 108, 8, 12], [62, 82, 8, -10],
-  [356, 124, 26, -6], [386, 70, 12, 10], [300, 148, 11, 0], [274, 112, 8, -12], [334, 82, 9, 6], [214, 152, 5, 0],
-];
-const STL_SPARKS: Record<"top" | "bottom", [number, number, number][]> = {
-  top: [[78, 74, 10], [140, 40, 8], [320, 62, 9], [262, 30, 7], [30, 78, 7], [366, 118, 8]],
-  bottom: [[110, 130, 9], [32, 100, 7], [320, 112, 9], [262, 134, 7], [376, 102, 7]],
-};
-// curling ribbons from the corners: a long curve ending in a loose curl
-const STL_CURL_TOP = ["M-6 54 C30 30 78 38 84 78 C88 108 56 112 52 90 C50 76 66 72 70 82", "M-6 128 C20 118 36 132 30 150 C26 162 10 160 12 150"];
-const STL_CURL_BOTTOM = ["M-6 120 C28 140 76 130 82 96 C86 70 56 66 52 86 C50 98 66 100 70 92", "M-6 48 C20 56 36 44 30 28 C26 16 10 20 12 30"];
-function starlightBits(stars: StarSpec[], sparks: [number, number, number][], curls: string[], seed: number, h: number) {
-  const rand = rng(seed);
-  const dots: ReactNode[] = [];
-  for (let i = 0; i < 26; i++) {
-    const side = i % 2 ? 1 : 0;
-    const x = side ? 400 - rand() ** 1.6 * 150 : rand() ** 1.6 * 150, y = rand() * h;
-    dots.push(i % 3 === 0
-      ? <rect key={`d${i}`} x={r1(x)} y={r1(y)} width="5" height="2.4" rx="0.8" transform={`rotate(${Math.round(rand() * 180)} ${r1(x)} ${r1(y)})`} className={C(i)} />
-      : <circle key={`d${i}`} cx={r1(x)} cy={r1(y)} r={r1(1.4 + rand() * 1.6)} className={C(i)} />);
-  }
-  const ribbons = (mirror: boolean) => (
-    <g transform={mirror ? "translate(400 0) scale(-1 1)" : undefined}>
-      {curls.map((d, i) => (
-        <g key={i} fill="none" strokeLinecap="round">
-          <path d={d} className="ev-sa" strokeWidth="3.4" />
-          <path d={d} stroke="#fff" strokeOpacity="0.5" strokeWidth="1" transform="translate(-0.6 -0.8)" />
-        </g>
-      ))}
-    </g>
-  );
+// Peonies and bubbly, Roses and bubbly (9 Dec 2026): painted garlands with balloons and a toast of
+// champagne flutes, cut in two pieces (scripts/art/bubbly-frames.mjs); a fine gold frame is drawn
+// here and the art sits above it.
+function BubblyBlooms() {
   return (
     <>
-      {ribbons(false)}{ribbons(true)}
-      {dots}
-      {stars.map((a, i) => facetStar(a[0], a[1], a[2], a[3], `s${i}`))}
-      {sparks.map(([x, y, r], i) => (
-        <path key={`k${i}`} d={sparklePath(x, y, r)} className="ev-fa ev-stlTw" style={{ animationDelay: `-${((i * 1.19) % 3.6).toFixed(2)}s`, transformOrigin: `${x}px ${y}px` }} />
-      ))}
+      <span className="ev-bub ev-bubRail" />
+      <span className="ev-bub ev-bubBlTop" />
+      <span className="ev-bub ev-bubBlBottom" />
     </>
   );
 }
-function Starlight() {
+function BubblyRoses() {
   return (
     <>
-      <span className="ev-stl ev-stlRail" />
-      <Svg vb="0 0 400 210" className="ev-top">{starlightBits(STL_TOP, STL_SPARKS.top, STL_CURL_TOP, 11, 190)}</Svg>
-      <Svg vb="0 0 400 160" className="ev-bottom">{starlightBits(STL_BOTTOM, STL_SPARKS.bottom, STL_CURL_BOTTOM, 29, 140)}</Svg>
+      <span className="ev-bub ev-bubRail" />
+      <span className="ev-bub ev-bubRsTop" />
+      <span className="ev-bub ev-bubRsBottom" />
     </>
   );
 }
@@ -1657,7 +1599,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   crimson_dahlia: CrimsonDahlia,
   blue_garden: BlueGarden,
   birthday_blooms: BirthdayBlooms,
-  starlight: Starlight,
+  bubbly_blooms: BubblyBlooms,
+  bubbly_roses: BubblyRoses,
   gold_balloons: GoldBalloons,
   lantern_gifts: LanternGifts,
   christmas_presents: PineAndPresents,

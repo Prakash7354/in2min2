@@ -3087,28 +3087,25 @@ button.ev-btn { cursor: pointer; }
 .ev-dateStack[data-notime] .ev-stackRow { grid-template-columns: auto auto; justify-content: center; }
 .ev-dateStack[data-notime] .ev-stackDay { border-right: 0; }
 
-/* ── Starlight (8 Dec 2026) ──
-   Faceted stars, ribbon curls and confetti drawn in code (Starlight in borders.tsx), so they take
-   the event's colours; a fine double frame like the other premium borders. The sparkles twinkle
-   (still in thumbnails, with motion off and with Reduce Motion). */
-.ev-root[data-border="starlight"] { --bt: 0.36; --bb: 0.27; --side: 8cqi; --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
-.ev-stl { position: absolute; pointer-events: none; }
-.ev-stlRail { inset: 3.3cqi; border: 0.34cqi solid var(--ev-accent); opacity: 0.85; }
-.ev-stlRail::after { content: ""; position: absolute; inset: 1.1cqi; border: 0.14cqi solid var(--ev-accent); opacity: 0.75; }
-.ev-stlTw { transform-box: view-box; }
-.ev-root[data-motion="on"]:not([data-thumb]) .ev-stlTw { animation: ev-stlTwinkle 3.4s ease-in-out infinite; }
-@keyframes ev-stlTwinkle {
-  0%, 100% { opacity: 0.45; transform: scale(0.55) rotate(0deg); }
-  45% { opacity: 1; transform: scale(1.15) rotate(20deg); }
-}
-@media (prefers-reduced-motion: reduce) { .ev-root .ev-stlTw { animation: none !important; } }
-.ev-root[data-border="starlight"] .ev-titleAnd { display: flex; align-items: center; justify-content: center; gap: 0.5em; white-space: nowrap; overflow-wrap: normal; }
-.ev-root[data-border="starlight"] .ev-titleAnd::before, .ev-root[data-border="starlight"] .ev-titleAnd::after {
+/* ── Peonies and bubbly, Roses and bubbly (9 Dec 2026) ──
+   Painted garlands cut in two pieces (scripts/art/bubbly-frames.mjs): one sweeps from the top left
+   along the top, the other rises from the bottom right up the right edge, with balloons and a toast
+   of champagne flutes; a fine double gold frame is drawn here, the art above it. */
+.ev-root:is([data-border="bubbly_blooms"], [data-border="bubbly_roses"]) { --bt: 0.5; --bb: 0.5; --side: 11cqi; --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-bub { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% auto; }
+.ev-bubBlTop { top: 0; aspect-ratio: 1248 / 998; background-image: url(/art/frames/bubbly-blooms-top.webp); }
+.ev-bubBlBottom { bottom: 0; aspect-ratio: 1248 / 1651; background-image: url(/art/frames/bubbly-blooms-bottom.webp); }
+.ev-bubRsTop { top: 0; aspect-ratio: 1248 / 1536; background-image: url(/art/frames/bubbly-roses-top.webp); }
+.ev-bubRsBottom { bottom: 0; aspect-ratio: 1248 / 1651; background-image: url(/art/frames/bubbly-roses-bottom.webp); }
+.ev-bubRail { inset: 3.3cqi; border: 0.34cqi solid var(--ev-accent); opacity: 0.85; }
+.ev-bubRail::after { content: ""; position: absolute; inset: 1.1cqi; border: 0.14cqi solid var(--ev-accent); opacity: 0.75; }
+.ev-root:is([data-border="bubbly_blooms"], [data-border="bubbly_roses"]) .ev-titleAnd { display: flex; align-items: center; justify-content: center; gap: 0.5em; white-space: nowrap; overflow-wrap: normal; }
+.ev-root:is([data-border="bubbly_blooms"], [data-border="bubbly_roses"]) .ev-titleAnd::before, .ev-root:is([data-border="bubbly_blooms"], [data-border="bubbly_roses"]) .ev-titleAnd::after {
   content: ""; flex: 1 1 0; min-width: 0; max-width: 3.6em; height: 1px; background: linear-gradient(90deg, transparent, var(--ev-accent));
 }
-.ev-root[data-border="starlight"] .ev-titleAnd::after { transform: scaleX(-1); }
-.ev-root[data-border="starlight"] .ev-replyBy { color: var(--ev-main); opacity: 0.9; letter-spacing: 0.08em; }
-.ev-root[data-border="starlight"] .ev-heroBody { padding-inline: 12cqi; }
+.ev-root:is([data-border="bubbly_blooms"], [data-border="bubbly_roses"]) .ev-titleAnd::after { transform: scaleX(-1); }
+.ev-root:is([data-border="bubbly_blooms"], [data-border="bubbly_roses"]) .ev-replyBy { color: var(--ev-main); opacity: 0.9; letter-spacing: 0.08em; }
+.ev-root:is([data-border="bubbly_blooms"], [data-border="bubbly_roses"]) .ev-heroBody { padding-inline: 8cqi; }
 
 /* Name and script (8 Dec 2026): the name small in bold serif capitals, the key word big in script. */
 .ev-nsName {
@@ -3117,9 +3114,9 @@ button.ev-btn { cursor: pointer; }
 }
 .ev-nsScript { display: block; font-size: 1.12em; line-height: 1; padding-top: 0.06em; color: var(--ev-main); }
 .ev-root[data-template="modern"] .ev-heroBand .ev-nsName, .ev-root[data-template="modern"] .ev-heroBand .ev-nsScript { color: inherit; }
-.ev-root[data-border="starlight"] .ev-dateSide { letter-spacing: 0.07em; padding-inline: 0.6em; }
+.ev-root:is([data-border="bubbly_blooms"], [data-border="bubbly_roses"]) .ev-dateSide { letter-spacing: 0.07em; padding-inline: 0.6em; }
 /* under the title: a fine rule with a small star in the middle, in the accent colour (not Golden lotus's red scroll) */
-.ev-root[data-border="starlight"] .ev-glUnder {
+.ev-root:is([data-border="bubbly_blooms"], [data-border="bubbly_roses"]) .ev-glUnder {
   height: 5cqi; width: min(56%, 240px); background: var(--ev-accent);
   -webkit-mask: var(--stl-rule) center / contain no-repeat; mask: var(--stl-rule) center / contain no-repeat;
   --stl-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='.8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b'%3E%3Cstop offset='.2'/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='11.5' width='126' height='1' fill='url%28%23a%29'/%3E%3Crect x='168' y='11.5' width='126' height='1' fill='url%28%23b%29'/%3E%3Cpath d='M150 2 L153.2 9 L160.5 9.4 L154.8 14 L156.8 21.5 L150 17.4 L143.2 21.5 L145.2 14 L139.5 9.4 L146.8 9Z'/%3E%3Ccircle cx='132' cy='12' r='1.5'/%3E%3Ccircle cx='168' cy='12' r='1.5'/%3E%3C/svg%3E");
