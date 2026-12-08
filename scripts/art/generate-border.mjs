@@ -110,7 +110,9 @@ async function cmdGenerate(args) {
     if (!styleId) throw new Error(`Unknown style "${args.style}". Known: ${Object.keys(styles).join(", ") || "(none yet)"}`);
   }
   const model = args.model || (styleId ? "recraftv4_styles" : "recraftv4_1");
-  const body = { prompt, model, n, image_format: "webp" };
+  const isVector = /vector/.test(model); // vector models give SVG files and refuse webp (8 Dec 2026)
+  const body = { prompt, model, n };
+  if (!isVector) body.image_format = "webp";
   if (styleId) body.style_id = styleId;
   if (args.size) body.size = args.size;
 
@@ -119,9 +121,9 @@ async function cmdGenerate(args) {
   const stamp = Date.now();
   for (let i = 0; i < data.data.length; i++) {
     const destBase = path.join(DRAFTS, `${out}-${stamp}-${i + 1}`);
-    await saveUrl(data.data[i].url, `${destBase}.webp`);
+    await saveUrl(data.data[i].url, `${destBase}.${isVector ? "svg" : "webp"}`);
     writeFileSync(`${destBase}.json`, JSON.stringify({ prompt, model, style_id: styleId || null, size: args.size || null, credits: data.credits, generated: new Date().toISOString() }, null, 2));
-    console.log(`Saved images/recraft-drafts/${out}-${stamp}-${i + 1}.webp`);
+    console.log(`Saved images/recraft-drafts/${out}-${stamp}-${i + 1}.${isVector ? "svg" : "webp"}`);
   }
   console.log(`Total cost: ${data.credits ?? "?"} units.`);
 }

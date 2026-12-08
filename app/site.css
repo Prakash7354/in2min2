@@ -69,7 +69,7 @@
 .s-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--s-teal), var(--s-gold) 55%, var(--s-orange)); }
 .s-headrow { display: flex; align-items: center; gap: 16px; min-height: 70px; }
 .s-logo { display: block; flex: none; }
-.s-logo img { display: block; width: auto; height: 48px; }
+.s-logo img { display: block; width: auto; height: 58px; }
 .s-nav { display: none; gap: 4px; margin: 0 auto; }
 .s-nav a { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; color: #fff; }
 .s-nav a:hover { background: rgba(255, 255, 255, 0.12); }
@@ -83,7 +83,7 @@
 @media (min-width: 900px) {
   .s-nav, .s-signin { display: flex; }
   .s-menubtn, .s-menu, .s-menu[data-open] { display: none; }
-  .s-logo img { height: 54px; }
+  .s-logo img { height: 62px; }
 }
 
 /* Hero (owner, 22 Nov 2026): eight photos fill it, each zooming slowly while

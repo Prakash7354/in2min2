@@ -26,9 +26,10 @@ export function SiteHeader() {
     <header className="s-header">
       <div className="s-wrap s-headrow">
         <Link href="/" className="s-logo" aria-label="in2min2 home">
-          {/* The light logo, for the navy bar (scripts/art/dark-to-light.swift). */}
+          {/* The new lockup for the navy bar (8 Dec 2026): people rising from the envelope, wordmark and tagline,
+              made by scripts/art/in2min2-logo-marks.py. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- the logo, already sized */}
-          <img src="/brand/logo-light.png" alt="in2min2: Create, Invite, Celebrate" width={960} height={493} />
+          <img src="/brand/in2min2-logo-lockup-dark.svg" alt="in2min2: Create, Invite, Celebrate" width={1763} height={620} />
         </Link>
         <nav className="s-nav" aria-label="Main">
           {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
