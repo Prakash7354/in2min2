@@ -522,11 +522,17 @@ function GoldBalloons() {
     </>
   );
 }
+// The two big lanterns were painted with the candle unlit; many Asian families do not like to see
+// a lamp or candle put out (owner, 8 Dec 2026), so a small flame is drawn on each wick here:
+// across and down the top picture, in per cent.
+const LANTERN_FLAMES: [number, number][] = [[12.7, 61.4], [87.9, 65.6]];
 function LanternGifts() {
   return (
     <>
       <span className="ev-lng ev-lngRail" />
-      <span className="ev-lng ev-lngTop" />
+      <span className="ev-lng ev-lngTop">
+        {LANTERN_FLAMES.map(([x, y], i) => <i key={i} className="ev-lngFlame" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${i * 0.9}s` }} />)}
+      </span>
       <span className="ev-lng ev-lngBottom" />
     </>
   );
@@ -546,7 +552,7 @@ function BaublesAndCandles() {
   return (
     <>
       <span className="ev-xm ev-xmCandlesTop"><Lights at="candlesTop" /></span>
-      <span className="ev-xm ev-xmCandlesBottom"><Lights at="candlesBottom" /></span>
+      <span className="ev-xm ev-xmCandlesBottom"><Lights at="candlesBottom" /><i className="ev-lngFlame" style={{ left: "32.9%", top: "48.7%" }} /></span>
     </>
   );
 }

@@ -380,6 +380,15 @@ export const PALETTES: Palette[] = [
     party: ["#1D4E9E", "#4FA3E0", "#F2B632", "#7FD1C7", "#A57823", "#E1EEFC"] },
   { key: "starlight_midnight", tag: "new", name: "Starlight Midnight", family: "Luxe", dark: true, bg: "#0B1433", bg2: "#1B2A66", wash: "up", main: "#E7C766", onMain: "#0B1433", accent: "#E7C766", onAccent: "#0B1433", soft: "#17224F", ink: "#F6F0DC", muted: "#B9C0DC",
     party: ["#E7C766", "#7FA2FF", "#FF8FB1", "#7BE0C3", "#FFFFFF", "#F2A65A"] },
+  // Satin colours (8 Dec 2026): four more deep jewel colours with gold writing, each the match of a satin background.
+  { key: "plum_foil", tag: "new", name: "Plum & Gold", family: "Luxe", dark: true, bg: "#4A1238", bg2: "#7B2860", wash: "glow", main: "#F1D28A", onMain: "#2A0A20", accent: "#E3B65A", onAccent: "#2A0A20", soft: "#36092A", ink: "#FFF6E8", muted: "#E6CFE0",
+    party: ["#F1D28A", "#E3B65A", "#FFF6E8", "#E0709A", "#9C3C80", "#FFD9A8"] },
+  { key: "jade_foil", tag: "new", name: "Jade & Gold", family: "Luxe", dark: true, bg: "#17594D", bg2: "#1D6455", wash: "glow", main: "#F1D28A", onMain: "#08302A", accent: "#D9B35A", onAccent: "#08302A", soft: "#0F463C", ink: "#FFF8E6", muted: "#D3E8E1",
+    party: ["#F1D28A", "#D9B35A", "#FFF8E6", "#7FD1C0", "#E58A6B", "#FFD9A8"] },
+  { key: "copper_foil", tag: "new", name: "Copper & Gold", family: "Luxe", dark: true, bg: "#7A4129", bg2: "#84492F", wash: "glow", main: "#F6DDA6", onMain: "#3A1D10", accent: "#EBC27A", onAccent: "#3A1D10", soft: "#5E3120", ink: "#FFF6EA", muted: "#EBD3C2",
+    party: ["#F6DDA6", "#EBC27A", "#FFF6EA", "#E58A6B", "#B5532F", "#FFD9A8"] },
+  { key: "cherry_foil", tag: "new", name: "Black Cherry & Gold", family: "Luxe", dark: true, bg: "#2B0F0A", bg2: "#5A2216", wash: "glow", main: "#E9C07A", onMain: "#1D0A06", accent: "#D9A85A", onAccent: "#1D0A06", soft: "#3B1710", ink: "#FFF3E2", muted: "#DDBFA9",
+    party: ["#E9C07A", "#D9A85A", "#FFF3E2", "#C23A56", "#8A3A1E", "#FFD9A8"] },
   // Formal: regimental days, memorials, corporate, charities, anniversaries
   { key: "navy_gold", tag: "popular", name: "Navy & Gold", family: "Formal", bg: "#FBF8F1", main: "#14213D", onMain: "#FFFFFF", accent: "#C9A23F", onAccent: "#14213D", soft: "#ECE5D3", ink: "#14213D", muted: "#535A6B" },
   { key: "regimental", name: "Regimental Green", family: "Formal", bg: "#F7F5EE", main: "#1F3A2E", onMain: "#FFFFFF", accent: "#B8973A", onAccent: "#13261D", soft: "#E3E6D8", ink: "#13261D", muted: "#4F5B52" },
@@ -735,10 +744,10 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
 // the middle a little where a bright centre makes the words hard to read.
 // The owner's are pictures (`file`); ours are drawn in CSS (`css`), so they
 // cost nothing to load. The last layer of `css` is sized to cover the card.
-export type BackdropGroup = "yours" | "glowing" | "traditional" | "modern";
+export type BackdropGroup = "yours" | "satin" | "patterned" | "glowing" | "traditional" | "modern";
 export type Backdrop = { key: string; name: string; group: BackdropGroup; file?: string; css?: string; dark: boolean; palette: string; frame?: boolean; shade?: number };
 export const BACKDROP_GROUPS: { key: BackdropGroup; name: string }[] = [
-  { key: "yours", name: "Painted" }, { key: "glowing", name: "Glowing" }, { key: "traditional", name: "Traditional" }, { key: "modern", name: "Modern" },
+  { key: "yours", name: "Painted" }, { key: "satin", name: "Satin" }, { key: "patterned", name: "Patterned" }, { key: "glowing", name: "Glowing" }, { key: "traditional", name: "Traditional" }, { key: "modern", name: "Modern" },
 ];
 const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 // A fine grain, so a glow looks printed rather than flat.
@@ -753,6 +762,20 @@ const trellis = (a: string, b: string, c: string) =>
 const mesh = (base: string, spots: [string, string, string, string]) =>
   `radial-gradient(at 12% 8%, ${spots[0]} 0, transparent 52%), radial-gradient(at 88% 18%, ${spots[1]} 0, transparent 48%), radial-gradient(at 85% 88%, ${spots[2]} 0, transparent 52%), radial-gradient(at 10% 92%, ${spots[3]} 0, transparent 48%), linear-gradient(${base}, ${base})`;
 
+// Satin (owner, 8 Dec 2026, from satin and silk colour swatches): what makes a plain colour look
+// expensive is a soft light band across it (darker at the edges, brightest a little left of the
+// middle), faint folds, a darker top and foot, and a fine grain. Drawn in code, so it costs no
+// download and always sits calmly behind the words (the brightest point of each colour is kept
+// dark enough, or light enough, for its palette's letters: checked in the catalogue tests).
+const satin = (edge: string, dark: string, base: string, light: string, extra = "", lightPage = false) =>
+  `${extra}${GRAIN}, linear-gradient(180deg, rgb(0 0 0 / ${lightPage ? 0.08 : 0.26}) 0%, transparent 16%, transparent 78%, rgb(0 0 0 / ${lightPage ? 0.1 : 0.34}) 100%), linear-gradient(104deg, transparent 8%, rgb(255 255 255 / ${lightPage ? 0.28 : 0.06}) 22%, transparent 34%, transparent 62%, rgb(255 255 255 / ${lightPage ? 0.2 : 0.05}) 74%, transparent 90%), linear-gradient(106deg, ${edge} 0%, ${dark} 14%, ${base} 32%, ${light} 50%, ${base} 68%, ${dark} 86%, ${edge} 100%)`;
+// Tiny gold stars and dots, a fine diamond quilt, and a light scatter of party confetti, each a tile.
+const STARDUST = `${svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><g fill='#F1D28A'><circle cx='20' cy='28' r='1.3' fill-opacity='.7'/><circle cx='96' cy='16' r='1' fill-opacity='.5'/><circle cx='64' cy='70' r='1.5' fill-opacity='.65'/><circle cx='122' cy='88' r='1.1' fill-opacity='.55'/><circle cx='34' cy='112' r='1' fill-opacity='.5'/><circle cx='104' cy='128' r='1.3' fill-opacity='.6'/><path d='M80 38 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z' fill-opacity='.4'/><path d='M14 78 l1.1 2.9 2.9 1.1 -2.9 1.1 -1.1 2.9 -1.1 -2.9 -2.9 -1.1 2.9 -1.1z' fill-opacity='.35'/></g></svg>")} 0 0 / 140px 140px repeat`;
+const QUILT = `${svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M22 0 L44 22 L22 44 L0 22Z' fill='none' stroke='#fff' stroke-opacity='.07' stroke-width='1'/><circle cx='22' cy='22' r='1.2' fill='#fff' fill-opacity='.12'/></svg>")} 0 0 / 44px 44px repeat`;
+const CONFETTI = `${svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill-opacity='.42'><circle cx='22' cy='30' r='3.4' fill='#F08CA8'/><rect x='74' y='18' width='9' height='4' rx='1.4' fill='#F2B632' transform='rotate(28 78 20)'/><circle cx='140' cy='44' r='2.8' fill='#3FA9D4'/><rect x='200' y='24' width='9' height='4' rx='1.4' fill='#E86A4F' transform='rotate(-24 204 26)'/><circle cx='238' cy='84' r='3.2' fill='#7FD1C0'/><rect x='40' y='96' width='9' height='4' rx='1.4' fill='#3FA9D4' transform='rotate(-30 44 98)'/><circle cx='110' cy='112' r='3' fill='#F2B632'/><rect x='168' y='120' width='9' height='4' rx='1.4' fill='#F08CA8' transform='rotate(40 172 122)'/><circle cx='20' cy='170' r='2.8' fill='#E86A4F'/><rect x='84' y='186' width='9' height='4' rx='1.4' fill='#7FD1C0' transform='rotate(-18 88 188)'/><circle cx='150' cy='214' r='3.4' fill='#3FA9D4'/><rect x='222' y='176' width='9' height='4' rx='1.4' fill='#F2B632' transform='rotate(22 226 178)'/><circle cx='46' cy='240' r='3' fill='#F08CA8'/><circle cx='214' cy='238' r='2.6' fill='#E86A4F'/></g></svg>")} 0 0 / 260px 260px repeat`;
+const confetti = (top: string, bottom: string) =>
+  `${CONFETTI}, ${GRAIN}, radial-gradient(ellipse 80% 50% at 50% 38%, rgb(255 255 255 / 0.55), transparent 70%), linear-gradient(180deg, ${top}, ${bottom})`;
+
 export const BACKDROPS: Backdrop[] = [
   { key: "ivory_frame", group: "yours", name: "Ivory and gold", file: "/art/backgrounds/minimalist-ivory-elegant-bg.webp", dark: false, palette: "navy_gold", frame: true },
   { key: "rose_frame", group: "yours", name: "Rose blush", file: "/art/backgrounds/rose-pink-whimsical-bg.webp", dark: false, palette: "lali_gurans", frame: true },
@@ -763,6 +786,24 @@ export const BACKDROPS: Backdrop[] = [
   { key: "luminous_teal", group: "yours", name: "Glowing teal", file: "/art/backgrounds/luminous-teal-gradient-bg.webp", dark: true, palette: "black_gold", shade: 0.5 },
   { key: "fireworks_blue", group: "yours", name: "Fireworks", file: "/art/backgrounds/royal-blue-celebration-bg.webp", dark: true, palette: "midnight_gold" },
   { key: "festive_teal", group: "yours", name: "Festive baubles", file: "/art/backgrounds/scarlet-festive-party-bg.webp", dark: true, palette: "black_gold" },
+  // Satin: deep jewel colours and two light ones, each with a soft light band (8 Dec 2026).
+  { key: "sat_emerald", group: "satin", name: "Satin emerald", css: satin("#04120C", "#082B1F", "#0E3B2C", "#1F6B50"), dark: true, palette: "emerald_foil" },
+  { key: "sat_ruby", group: "satin", name: "Satin ruby", css: satin("#2A050B", "#5C0C19", "#8E1426", "#B0213A"), dark: true, palette: "ruby_foil" },
+  { key: "sat_sapphire", group: "satin", name: "Satin sapphire", css: satin("#03061E", "#0A1248", "#12206B", "#2A44B0"), dark: true, palette: "royal_navy_foil" },
+  { key: "sat_plum", group: "satin", name: "Satin plum", css: satin("#16040F", "#340B28", "#4A1238", "#7B2860"), dark: true, palette: "plum_foil" },
+  { key: "sat_amethyst", group: "satin", name: "Satin amethyst", css: satin("#0C0724", "#1C1250", "#2C1E78", "#5A44B0"), dark: true, palette: "indigo_gold" },
+  { key: "sat_jade", group: "satin", name: "Satin jade", css: satin("#04201B", "#0D3F36", "#17594D", "#247262"), dark: true, palette: "jade_foil" },
+  { key: "sat_copper", group: "satin", name: "Satin copper", css: satin("#2A1209", "#512818", "#7A4129", "#8E5236"), dark: true, palette: "copper_foil" },
+  { key: "sat_cherry", group: "satin", name: "Satin black cherry", css: satin("#0A0302", "#1A0804", "#2B0F0A", "#5A2216"), dark: true, palette: "cherry_foil" },
+  { key: "sat_champagne", group: "satin", name: "Satin champagne", css: satin("#C9A55B", "#E3CB92", "#F1DFB0", "#FFF4D6", "", true), dark: false, palette: "starlight_champagne" },
+  { key: "sat_blush", group: "satin", name: "Satin blush pearl", css: satin("#D7AFA6", "#EACBC3", "#F5E1DB", "#FFF6F2", "", true), dark: false, palette: "starlight_blush" },
+  // Patterned: the same satin with a little stardust, a diamond quilt, or confetti.
+  { key: "star_sapphire", group: "patterned", name: "Starry sapphire", css: satin("#03061E", "#0A1248", "#12206B", "#2A44B0", `${STARDUST}, `), dark: true, palette: "royal_navy_foil" },
+  { key: "star_plum", group: "patterned", name: "Starry plum", css: satin("#16040F", "#340B28", "#4A1238", "#7B2860", `${STARDUST}, `), dark: true, palette: "plum_foil" },
+  { key: "quilt_emerald", group: "patterned", name: "Quilted emerald", css: satin("#04120C", "#082B1F", "#0E3B2C", "#1F6B50", `${QUILT}, `), dark: true, palette: "emerald_foil" },
+  { key: "quilt_ruby", group: "patterned", name: "Quilted ruby", css: satin("#2A050B", "#5C0C19", "#8E1426", "#B0213A", `${QUILT}, `), dark: true, palette: "ruby_foil" },
+  { key: "confetti_cream", group: "patterned", name: "Confetti cream", css: confetti("#FFFAF0", "#F7E5C0"), dark: false, palette: "starlight_champagne" },
+  { key: "confetti_sky", group: "patterned", name: "Confetti sky", css: confetti("#F5F9FF", "#D6E7FB"), dark: false, palette: "starlight_sky" },
   // Drawn by us (19 Nov 2026): the colours the owner asked for, in three styles.
   { key: "glow_rani", group: "glowing", name: "Glowing pink", css: glowing("#FF6FAE", "#C2185B", "#5E0A31", "#2E0418"), dark: true, palette: "rani_gold", shade: 0.3 },
   { key: "glow_indigo", group: "glowing", name: "Glowing indigo", css: glowing("#8C7CFF", "#3B2BB0", "#160F55", "#0A0628"), dark: true, palette: "indigo_gold", shade: 0.2 },

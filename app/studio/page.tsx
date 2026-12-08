@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import EventView from "@/components/event/event-view";
 import { toViewData, type Draft } from "@/lib/draft";
 import { kindDraft } from "@/lib/site-samples";
+import { BACKDROPS } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Studio", robots: { index: false, follow: false } };
 
@@ -21,6 +22,7 @@ const CHRISTMAS: Case[] = [
   { label: "Two names", change: { title: "Sophia and Daniel", copy: { card_invite_body: "Sophia and Daniel invite you to their Christmas drinks." } as Draft["copy"] } },
   { label: "English and Nepali", change: { languages: ["en", "ne"], translation: { card_headline: "क्रिसमस पार्टी", card_invite_body: "परिवार र साथीहरूसँग राम्रो खाना र रमाइलोको साँझमा हामीसँग सामेल हुनुहोस्।", landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } } },
   { label: "With a photo", change: { cover: "/site/christmas-s.jpg" } },
+  { label: "Baubles and candles border", change: { border: "christmas_candles" } },
 ];
 
 function view(kind: string, change: Partial<Draft>) {
@@ -69,6 +71,24 @@ const STARLIGHT_CASES: Case[] = [
   { label: "With a photo", change: { cover: "/site/w-heart-s.jpg" } },
 ];
 
+function Backgrounds() {
+  const groups = ["satin", "patterned"] as const;
+  return (
+    <section style={{ marginBottom: 40 }}>
+      <h1 style={{ fontSize: 20, margin: "0 0 4px" }}>Studio · New backgrounds (8 Dec 2026)</h1>
+      <p style={{ margin: "0 0 20px", color: "#555", fontSize: 14 }}>Satin and patterned, each with its matching palette and the Starlight frame on top.</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "flex-start" }}>
+        {BACKDROPS.filter((b) => (groups as readonly string[]).includes(b.group)).map((b) => (
+          <figure key={b.key} style={{ margin: 0, width: 300 }}>
+            <figcaption style={{ fontSize: 13, color: "#444", margin: "0 0 6px" }}>{b.name}</figcaption>
+            <EventView data={view("starlight-champagne", { backdrop: b.key, palette: b.palette })} view="card" now={NOW} />
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Section({ title, note, cases, kind }: { title: string; note: string; cases: Case[]; kind: string }) {
   return (
     <section style={{ marginBottom: 40 }}>
@@ -93,6 +113,7 @@ function Section({ title, note, cases, kind }: { title: string; note: string; ca
 export default function Studio() {
   return (
     <main style={{ background: "#e9e4da", minHeight: "100dvh", padding: 24, fontFamily: "system-ui, sans-serif" }}>
+      <Backgrounds />
       <Section title="Studio · Starlight · champagne" note="Birthday border for any age (8 Dec 2026), name in capitals and script. Four colourways." cases={STARLIGHT_CASES} kind="starlight-champagne" />
       <Section title="Studio · Starlight · blush (a girl)" note="Same design, blush and rose gold." cases={STARLIGHT_CASES.slice(0, 2)} kind="starlight-blush" />
       <Section title="Studio · Starlight · sky (a boy)" note="Same design, sky blue and navy." cases={STARLIGHT_CASES.slice(0, 2)} kind="starlight-sky" />

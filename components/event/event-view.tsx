@@ -234,6 +234,40 @@ function When({ d }: { d: EventViewData }) {
   return <p className={s.when}>{whenLine(d)}</p>;
 }
 
+// "Name & script" shows the details as picture 2 of the owner's birthday cards does (8 Dec 2026):
+// a gold circle with a small icon for the date, the time and the place, each with its label.
+// Everything else keeps the date and the place line.
+function DetailIcon({ kind }: { kind: "date" | "time" | "place" }) {
+  const paths = {
+    date: <><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>,
+    time: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
+    place: <><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z" /><circle cx="12" cy="10" r="2.3" /></>,
+  }[kind];
+  return <span className={s.iconDot} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths}</svg></span>;
+}
+function IconRows({ d }: { d: EventViewData }) {
+  const time = clockTime(d.startTime), end = clockTime(d.endTime);
+  const rows: { kind: "date" | "time" | "place"; label: string; value: string }[] = [
+    { kind: "date", label: "Date", value: d.date ? formatDate(d.date) : "Date to follow" },
+    ...(time ? [{ kind: "time" as const, label: "Time", value: end ? `${time} to ${end}` : time }] : []),
+    ...(d.venueName ? [{ kind: "place" as const, label: "Venue", value: d.venueName }] : []),
+  ];
+  return (
+    <div className={s.iconRows}>
+      {rows.map((r) => (
+        <div key={r.kind} className={s.iconRow}>
+          <DetailIcon kind={r.kind} />
+          <span><span className={s.iconLabel}>{r.label}</span><span className={s.iconValue}>{r.value}</span></span>
+        </div>
+      ))}
+    </div>
+  );
+}
+function Details({ d }: { d: EventViewData }) {
+  if (d.textStyle === "name_script" && !d.sensitive) return <IconRows d={d} />;
+  return <><When d={d} />{d.venueName && <p className={s.where}>{d.venueName}</p>}</>;
+}
+
 function Blessing({ d }: { d: EventViewData }) {
   const names = d.family.map((f) => f.names.trim()).filter(Boolean);
   if (!names.length) return null;
@@ -453,8 +487,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
           <Second text={second?.card_invite_body} lang={secondLang} />
         </p>
         <Parents d={d} />
-        <When d={d} />
-        {d.venueName && <p className={s.where}>{d.venueName}</p>}
+        <Details d={d} />
         <Blessing d={d} />
         <ReplyByNote by={by} />
         {d.toggles.rsvp && <span className={s.btn}>{d.sensitive ? "Let the family know" : "Reply"}</span>}
@@ -531,8 +564,7 @@ function Page({ d, now, a, reply, photos }: { d: EventViewData; now: number; a: 
     <>
       <Hero d={d}>
         <Parents d={d} />
-        <When d={d} />
-        {d.venueName && <p className={s.where}>{d.venueName}</p>}
+        <Details d={d} />
         <Countdown d={d} now={now} />
       </Hero>
 
