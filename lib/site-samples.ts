@@ -51,7 +51,7 @@ export function heroWedding(): EventViewData {
 // the top's wedding): ivory and gold with golden roses, a wide photo, and
 // Hindi under the English, as the site is for every culture.
 export function wordsSample(): EventViewData {
-  return toViewData(draftOf("wedding", {
+  return toViewData(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Vikram Sharma\nMrs Anita Sharma" }, { label: "Son of", names: "Mr David Okafor\nMrs Grace Okafor" }],
     title: "Priya & Arjun", stars: { relation: "The couple", names: "Priya & Arjun" }, venueName: "The Manor House", startTime: "12:00",
     cover: "/site/show-bride-s.jpg", photoStyle: "arch", palette: "heirloom_ivory", textStyle: "gold_foil", border: "watercolour_frame", envColour: "ivory",
     languages: ["en", "hi"],
@@ -67,7 +67,7 @@ export function wordsSample(): EventViewData {
 // the envelope, then the whole page with the mehndi, sangeet, ceremony and
 // reception, each with its own day, time and place, and the dinner menu.
 export function bigDaySample(): EventViewData {
-  const d = draftOf("wedding", {
+  const d = draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Harpreet Gill\nMrs Jasleen Gill" }, { label: "Son of", names: "Mr Suresh Rai\nMrs Maya Rai" }],
     title: "Simran & Dev", stars: { relation: "The couple", names: "Simran & Dev" }, venueName: "The Grand Hall", startTime: "11:00",
     cover: "/site/w-heart-s.jpg", photoStyle: "arch", palette: "emerald_gold", backdrop: "jali_emerald", border: "wedding_lines", envColour: "emerald",
     copy: { card_headline: "Simran & Dev are getting married", card_invite_body: "Two families, one celebration. Join us for the mehndi, the sangeet, our wedding and the reception." },
@@ -115,7 +115,7 @@ export function kindDraft(kind: string): Draft {
   switch (kind) {
     case "birthday": return heroDraft();
     case "wedding": return weddingDraft();
-    case "pasni": return draftOf("pasni", { stars: { relation: "", names: "Jeena" }, title: "Jeena’s Pasni", startTime: "10:00",
+    case "pasni": return draftOf("pasni", { parents: [{ label: "Daughter of", names: "Mr Sanjay Gurung\nMrs Pema Gurung" }], stars: { relation: "", names: "Jeena" }, title: "Jeena’s Pasni", startTime: "10:00",
       cover: "/site/jeena-s.jpg", palette: "sindoor", backdrop: "red_gold_frame", border: "none", languages: ["en", "ne"],
       copy: { card_invite_body: "Our daughter Jeena will taste her first rice at this happy ceremony. Please join us and share in the blessing." },
       translation: { card_headline: "", card_invite_body: "आज हाम्रो छोरी जीनाको पास्नी हो। यस खुशीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ।",
@@ -133,14 +133,14 @@ export function kindDraft(kind: string): Draft {
     case "anniversary": return draftOf("anniversary", { stars: { relation: "", names: "Hari & Sita" }, title: "Hari & Sita’s anniversary", startTime: "19:00",
       cover: "/site/harisita-s.jpg", photoStyle: "heart", palette: "royal_navy_foil", textStyle: "gold_foil", border: "gold_flower_frame",
       copy: { card_invite_body: "Many happy years together, and many more to come. Please join us as we celebrate with family and friends." } });
-    case "bratabandha": return draftOf("bratabandha", { stars: { relation: "", names: "Rohan" }, title: "Rohan’s Bratabandha", startTime: "08:00",
+    case "bratabandha": return draftOf("bratabandha", { parents: [{ label: "Son of", names: "Mr Bikash Adhikari\nMrs Laxmi Adhikari" }], stars: { relation: "", names: "Rohan" }, title: "Rohan’s Bratabandha", startTime: "08:00",
       cover: "/site/bratabandha-s.jpg", palette: "sand_gold", wash: "diagonal", languages: ["en", "ne"],
       copy: { card_invite_body: "Rohan will receive the sacred thread in this age-old ceremony. Your blessings and presence would mean so much to our family." },
       translation: { card_headline: "", card_invite_body: "आज रोहनको ब्रतबन्ध संस्कार हो। यस पवित्र अवसरमा तपाईंको आशीर्वाद र उपस्थितिको हार्दिक अपेक्षा गर्दछौं।",
         landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } });
     case "ceremony": return draftOf("ceremony", { title: "Naming ceremony for our daughter", startTime: "10:00", palette: "rose_dust",
       copy: { card_invite_body: "We'd love for you to be there as we welcome our daughter with her name, blessings and a small family gathering." } });
-    case "engagement": return draftOf("engagement", { stars: { relation: "", names: "Asha & Rohit" }, title: "Asha & Rohit’s engagement", startTime: "17:00",
+    case "engagement": return draftOf("engagement", { parents: [{ label: "Daughter of", names: "Mr John Fernandes\nMrs Maria Fernandes" }, { label: "Son of", names: "Mr Anil Mehta\nMrs Kavita Mehta" }], stars: { relation: "", names: "Asha & Rohit" }, title: "Asha & Rohit’s engagement", startTime: "17:00",
       cover: "/site/w-heart-s.jpg", photoStyle: "heart",
       copy: { card_invite_body: "Asha and Rohit are engaged! Join us for an evening of celebration as we look ahead to the big day." } }, 5);
     case "party": return draftOf("party", { title: "House-warming party", cover: "/site/party-s.jpg", startTime: "19:00",
@@ -149,19 +149,19 @@ export function kindDraft(kind: string): Draft {
     case "christmas": return draftOf("christmas", { title: "Christmas party", venueName: "The Old Barn, Mill Lane", startTime: "19:00",
       copy: { card_invite_body: "Join us for an evening of good food, mulled wine and festive cheer with family and friends." } }, 2);
     // The second flagship design, Blush rose (owner, 6 Dec 2026): a wedding on the Blush rose look, two names, no photo.
-    case "blush-rose": return applyLook(draftOf("wedding", { title: "Isabella & Thomas", stars: { relation: "The couple", names: "Isabella & Thomas" },
+    case "blush-rose": return applyLook(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Richard Hale\nMrs Eleanor Hale" }, { label: "Son of", names: "Mr Kenji Tanaka\nMrs Yuki Tanaka" }], title: "Isabella & Thomas", stars: { relation: "The couple", names: "Isabella & Thomas" },
       venueName: "The Walled Garden, Hartley Park", startTime: "15:00", cover: null, moreCovers: [],
       copy: { card_headline: "Isabella & Thomas", card_invite_body: "Together with their families, Isabella and Thomas invite you to celebrate their wedding." } }, 26), BLUSH_ROSE);
     // The third flagship design, Crimson dahlia (owner, 6 Dec 2026): a wedding on the Crimson dahlia look, two names, no photo.
-    case "crimson-dahlia": return applyLook(draftOf("wedding", { title: "Olivia & James", stars: { relation: "The couple", names: "Olivia & James" },
+    case "crimson-dahlia": return applyLook(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Abdul Rahman\nMrs Fatima Rahman" }, { label: "Son of", names: "Mr Michael Brown\nMrs Susan Brown" }], title: "Olivia & James", stars: { relation: "The couple", names: "Olivia & James" },
       venueName: "Ashdown Manor, Forest Row", startTime: "16:00", cover: null, moreCovers: [],
       copy: { card_headline: "Olivia & James", card_invite_body: "Together with their families, Olivia and James request the pleasure of your company at their wedding." } }, 33), CRIMSON_DAHLIA);
     // The fourth flagship design, Blue garden (owner, 6 Dec 2026): a wedding on the Blue garden look, two names, no photo.
-    case "blue-garden": return applyLook(draftOf("wedding", { title: "Sophie & Daniel", stars: { relation: "The couple", names: "Sophie & Daniel" },
+    case "blue-garden": return applyLook(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Tenzin Sherpa\nMrs Dolma Sherpa" }, { label: "Son of", names: "Mr Peter Novak\nMrs Eva Novak" }], title: "Sophie & Daniel", stars: { relation: "The couple", names: "Sophie & Daniel" },
       venueName: "Hartwell House, Aylesbury", startTime: "14:00", cover: null, moreCovers: [],
       copy: { card_headline: "Sophie & Daniel", card_invite_body: "Together with their families, Sophie and Daniel invite you to celebrate their wedding." } }, 40), BLUE_GARDEN);
     // The fifth flagship design, Birthday blooms (owner, 6 Dec 2026): a 40th birthday on the Birthday blooms look, one name, no photo.
-    case "birthday-blooms": return applyLook(draftOf("birthday", { title: "Maya’s 40th birthday", stars: { relation: "The birthday star", names: "Maya" }, milestone: "40th",
+    case "birthday-blooms": return applyLook(draftOf("birthday", { parents: [{ label: "Daughter of", names: "Mr Rajan Thapa\nMrs Sunita Thapa" }], title: "Maya’s 40th birthday", stars: { relation: "The birthday star", names: "Maya" }, milestone: "40th",
       venueName: "The Orangery, Kew Gardens", startTime: "18:00", cover: null, moreCovers: [],
       copy: { card_headline: "Maya’s 40th birthday", card_invite_body: "Join us for an evening of food, music and dancing to celebrate Maya turning 40." } }, 21), BIRTHDAY_BLOOMS);
     case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/newyear-s.jpg", startTime: "19:30",
