@@ -33,7 +33,7 @@ function heroDraft(): Draft {
     // 23, as on the balloons in the photo; named for who the photo actually
     // shows at the centre, candle and all (owner, 27 Nov 2026).
     title: "Sagar’s 23rd birthday", stars: { relation: "The birthday star", names: "Sagar" }, milestone: "23rd",
-    venueName: "Riverside Hall", cover: "/site/birthday-s.jpg", coverFit: "fill", languages: ["en", "ne"], palette: "plum_velvet", wash: "up",
+    venueName: "Riverside Hall", cover: "/site/birthday-s.jpg", coverFit: "fill", languages: ["en", "ne"], palette: "plum_foil", backdrop: "sat_plum", border: "bubbly_blooms", textStyle: "name_script", template: "classic",
     copy: { card_invite_body: "Come and celebrate Sagar’s 23rd birthday with us. There’ll be food, fun and cake, and we’d love you to be there." },
     translation: { card_headline: "", card_invite_body: "सागरको २३ औँ जन्मदिनको उत्सवमा तपाईंलाई न्यानो निमन्त्रणा छ। खाना, रमाइलो र केक हुनेछ, तपाईंको उपस्थितिले हामीलाई खुशी बनाउनेछ।",
       landing_page_story: "", guest_note_box: "", post_event_thank_you: "" },
@@ -116,12 +116,12 @@ export function kindDraft(kind: string): Draft {
     case "birthday": return heroDraft();
     case "wedding": return weddingDraft();
     case "pasni": return draftOf("pasni", { parents: [{ label: "Daughter of", names: "Mr Sanjay Gurung\nMrs Pema Gurung" }], stars: { relation: "", names: "Jeena" }, title: "Jeena’s Pasni", startTime: "10:00",
-      cover: "/site/jeena-s.jpg", palette: "sindoor", backdrop: "red_gold_frame", border: "none", languages: ["en", "ne"],
+      cover: "/site/jeena-s.jpg", palette: "ruby_foil", backdrop: "sat_ruby", border: "marigold", languages: ["en", "ne"],
       copy: { card_invite_body: "Our daughter Jeena will taste her first rice at this happy ceremony. Please join us and share in the blessing." },
       translation: { card_headline: "", card_invite_body: "आज हाम्रो छोरी जीनाको पास्नी हो। यस खुशीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ।",
         landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } });
     case "lhosar": return draftOf("lhosar", { title: "Tamu Lhosar", organiserName: "Gurung community", organiserType: "community_group", forProfit: false, startTime: "11:00",
-      cover: "/site/lhosar-s.jpg", palette: "oxblood_gold", wash: "diagonal",
+      cover: "/site/lhosar-s.jpg", palette: "cherry_foil", backdrop: "sat_cherry", border: "prayer_flags",
       copy: { card_invite_body: "Join us to welcome the Tamu new year with music, dance and a shared feast for all the family." } }, 5);
     case "memorial": return draftOf("memorial", { stars: { relation: "", names: "" }, title: "Remembering with love", venueName: "Community hall", startTime: "14:00",
       cover: "/site/memorial-s.jpg", palette: "emerald_gold", border: "fine_line",
@@ -131,7 +131,7 @@ export function kindDraft(kind: string): Draft {
       cover: "/site/reunion-s.jpg", photoStyle: "hero", palette: "royal_blue_gold", backdrop: "glow_royal", border: "khukuri",
       copy: { card_invite_body: "25 years on, it’s time to get together again: old friends, good food and plenty of stories." } }, 8);
     case "anniversary": return draftOf("anniversary", { stars: { relation: "", names: "Hari & Sita" }, title: "Hari & Sita’s anniversary", startTime: "19:00",
-      cover: "/site/harisita-s.jpg", photoStyle: "heart", palette: "royal_navy_foil", textStyle: "gold_foil", border: "gold_flower_frame",
+      cover: "/site/harisita-s.jpg", photoStyle: "heart", palette: "royal_navy_foil", textStyle: "gold_foil", border: "golden_lotus",
       copy: { card_invite_body: "Many happy years together, and many more to come. Please join us as we celebrate with family and friends." } });
     case "bratabandha": return draftOf("bratabandha", { parents: [{ label: "Son of", names: "Mr Bikash Adhikari\nMrs Laxmi Adhikari" }], stars: { relation: "", names: "Rohan" }, title: "Rohan’s Bratabandha", startTime: "08:00",
       cover: "/site/bratabandha-s.jpg", palette: "sand_gold", wash: "diagonal", languages: ["en", "ne"],
