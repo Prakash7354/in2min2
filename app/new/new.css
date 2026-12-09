@@ -1113,12 +1113,13 @@ a.b2-row { color: var(--b2-text); }
     position: sticky; top: 16px; height: calc(100dvh - 32px); padding-top: 8px;
   }
   .b2-sidehead { display: grid; gap: 10px; }
+  .b2-sideviews { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .b2-sidephone {
     overflow-y: auto; border-radius: 34px; background: var(--b2-s1);
     box-shadow: 0 0 0 10px var(--b2-s2), 0 0 0 11px var(--b2-s3), var(--b2-shadow);
     margin: 11px; scrollbar-width: thin;
   }
-  .b2-side .b2-btn, .b2-side > .b2-chip { justify-self: center; }
+  .b2-side .b2-btn { justify-self: center; }
 }
 @media (min-width: 1100px) {
   /* The live preview is beside it, so Home's card doesn't show the invitation twice. */

@@ -22,14 +22,16 @@ export function SidePreview() {
     <aside className="b2-side" aria-label="Live preview">
       <div className="b2-sidehead">
         <p className="b2-kicker">Live preview</p>
-        <Chips label="Which part" small value={view} options={VIEWS} onChange={(v) => v && setView(v)} />
+        <div className="b2-sideviews">
+          <Chips label="Which part" small value={view} options={VIEWS} onChange={(v) => v && setView(v)} />
+          <button type="button" className="b2-chip b2-chip-sm" aria-label="See it on the day and after" title="See it on the day and after" onClick={() => open("preview")}>
+            <Icon name="eye" className="" />On the day
+          </button>
+        </div>
       </div>
       <div className="b2-sidephone">
         <EventView data={toViewData(previewDraft(d))} view={view} now={now} />
       </div>
-      <button type="button" className="b2-chip b2-chip-sm" onClick={() => open("preview")}>
-        <Icon name="eye" className="" />On the day and after
-      </button>
     </aside>
   );
 }
