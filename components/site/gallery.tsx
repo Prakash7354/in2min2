@@ -10,10 +10,10 @@
 // so the hash picks the kind. Try it free opens the builder on that kind
 // (/new?type=), with nothing saved until the host publishes.
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 
-export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; node: ReactNode };
+export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; tone: { glow: string; deep: string; accent: string }; node: ReactNode };
 
 const PREFIX = "invitations-";
 
@@ -24,6 +24,7 @@ export const FAMILIES: { id: string; name: string; kinds: string[] }[] = [
   { id: "culture", name: "Family & cultural", kinds: ["pasni", "bratabandha", "ceremony", "lhosar", "mela"] },
   { id: "community", name: "Seasons & community", kinds: ["christmas", "community", "charity", "corporate", "sport", "memorial"] },
 ];
+const toneVars = (t: GalleryItem["tone"]) => ({ "--g-glow": t.glow, "--g-deep": t.deep, "--g-accent": t.accent }) as CSSProperties;
 const familyOf = (type: string) => FAMILIES.find((f) => f.kinds.includes(type))?.id ?? FAMILIES[0]!.id;
 
 export function Gallery({ items }: { items: GalleryItem[] }) {
@@ -52,7 +53,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
   const stage = shelf.find((i) => i.id === pickedId) ?? shelf[0];
 
   return (
-    <div className="s-stagewrap">
+    <div className="s-showcase">
       <div className="s-galpills" role="group" aria-label="Kinds of invitation">
         {FAMILIES.map((f) => (
           <button key={f.id} type="button" aria-pressed={family === f.id}
@@ -61,15 +62,15 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
       </div>
 
       {stage && (
-        <div className="s-stage2" key={stage.id}>
-          <div className="s-gframe s-gframe-big">{stage.node}</div>
+        <div className="s-stage2" key={stage.id} style={toneVars(stage.tone)}>
+          <div className="s-stagecard"><div className="s-gframe s-gframe-big">{stage.node}</div></div>
           <div className="s-stagetext">
             <p className="s-kicker">{stage.pill}</p>
             <h3>{stage.name.includes(" · ") ? stage.name.split(" · ")[1] : stage.name}</h3>
             <p>{stage.line}</p>
             <div className="s-gbtns">
               <Link href={`/new?design=${stage.id}`} className="s-btn s-btn-go">Try it free</Link>
-              <Link href={`/${stage.type}`} className="s-gmore">See the whole {stage.pill.toLowerCase()} page →</Link>
+              <Link href={`/${stage.type}`} className="s-gmore">See the whole page →</Link>
             </div>
             <p className="s-stagenote">Free until you publish. Nothing is sent until you press Publish.</p>
           </div>
@@ -80,8 +81,8 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
         {shelf.map((i) => (
           <button key={i.id} type="button" className="s-shelfitem" aria-pressed={i.id === stage?.id}
             onClick={() => setPickedId(i.id)} aria-label={i.name}>
-            <span className="s-gframe s-gframe-small" aria-hidden="true">{i.node}</span>
-            <span className="s-shelfname">{i.name.includes(" · ") ? i.name.split(" · ")[1] : i.name}</span>
+            <span className="s-shelftile" style={toneVars(i.tone)}><span className="s-gframe s-gframe-small" aria-hidden="true">{i.node}</span></span>
+            <span className="s-shelfname" style={toneVars(i.tone)}>{i.name.includes(" · ") ? i.name.split(" · ")[1] : i.name}</span>
           </button>
         ))}
       </div>

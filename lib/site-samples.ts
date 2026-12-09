@@ -117,7 +117,27 @@ export function designSample(id: string): EventViewData | null {
   const base = kindDraft(dsg.kind);
   // kinds whose own look is a new rich design wear it in the gallery; the others keep their hand-made sample
   const fresh = ["ceremony", "bratabandha", "community"].includes(dsg.kind);
-  return toViewData(id.endsWith("-own") && !fresh ? base : { ...applyLook(base, dsg.look), backdrop: undefined });
+  return showcase(toViewData(id.endsWith("-own") && !fresh ? base : { ...applyLook(base, dsg.look), backdrop: undefined }));
+}
+
+// The home page's showcase shows the card only (owner, 9 Dec 2026): a name, the date, the place and the reply
+// button, so a headline such as "Meenu & Jose are getting married" is just "Meenu & Jose". The longer words
+// are for the demo and the page itself.
+const shortTitle = (t: string) => t.replace(/\s+are getting married$/i, "").replace(/\s+are engaged$/i, "");
+export function showcase(v: EventViewData): EventViewData {
+  return { ...v, copy: { ...v.copy, card_headline: shortTitle(v.copy.card_headline) },
+    translation: v.translation ? { ...v.translation, card_headline: "" } : v.translation };
+}
+
+// The colours a showcase design stands on: a deep version of its main colour with a lit middle, and its accent.
+const mix = (hex: string, to: number, f: number) => {
+  const n = parseInt(hex.replace("#", ""), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map((x) => Math.round(x + (to - x) * f));
+  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+};
+export function designTone(data: EventViewData): { glow: string; deep: string; accent: string } {
+  const pal = data.palette;
+  return { glow: mix(pal.dark ? pal.bg : pal.main, 0, 0.4), deep: mix(pal.dark ? pal.bg : pal.main, 0, 0.78), accent: pal.accent };
 }
 
 export function kindDraft(kind: string): Draft {
