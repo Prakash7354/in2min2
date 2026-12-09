@@ -16,14 +16,14 @@ import { DEMO_PICS, demoPhoto } from "@/lib/tv-demo";
 const PHOTOS: WallPhoto[] = DEMO_PICS.map((p, i) => demoPhoto(p, i)).map((p, i) => (i === 3 ? { ...p, fav: true } : p));
 // The hero's TV wheel: one steady mix of real photos for every example (owner, 9 Dec 2026: the wheel changing with the
 // example made the whole top shake), birthdays and weddings of every age and family, with a little venue atmosphere
-// (Pexels, free to use; sources in docs/reference/site-images.md). Every photo is different, none repeats. Their own
+// (Pexels, free to use; sources in docs/reference/site-images.md), and the website's own wedding photos. Every photo is different, none repeats. Their own
 // sizes, separate from the TV demo's twelve pictures (those ids are fixed in the database, 0019). Alternating birthdays
 // and weddings, upright and wide.
 const HERO_MIX: [string, number, number][] = [
-  ["bd-grandad-s", 675, 900], ["wd-forehead-kiss-s", 675, 900], ["bd-family-baby-s", 675, 900], ["wd-cornfield-couple-s", 900, 682], ["bd-friends-hats-s", 748, 900],
-  ["wd-embrace-black-s", 900, 600], ["bd-gran65-s", 675, 900], ["wd-field-asian-s", 675, 900], ["bd-sparkler-s", 900, 600], ["wd-wheat-embrace-s", 900, 600],
-  ["bd-mixed-family-s", 675, 900], ["wd-asian-embrace-s", 900, 900], ["bd-girl-garden-s", 675, 900], ["wd-aisle-guests-s", 675, 900], ["at-pink-room-s", 900, 600],
-  ["bd-grandpa-cake-s", 675, 900], ["wd-confetti-walk-s", 900, 600], ["bd-family-cake-s", 675, 900], ["wd-sofa-couple-s", 675, 900], ["at-balloon-party-s", 900, 600],
+  ["bd-grandad-s", 675, 900], ["wd-forehead-kiss-s", 675, 900], ["w-mist-s", 480, 640], ["bd-family-baby-s", 675, 900], ["wd-cornfield-couple-s", 900, 682], ["bd-friends-hats-s", 748, 900],
+  ["wd-embrace-black-s", 900, 600], ["w-heart-s", 480, 640], ["bd-gran65-s", 675, 900], ["wd-field-asian-s", 675, 900], ["show-bride-s", 900, 600], ["bd-sparkler-s", 900, 600], ["wd-wheat-embrace-s", 900, 600],
+  ["bd-mixed-family-s", 675, 900], ["wd-asian-embrace-s", 900, 900], ["petals-s", 600, 393], ["bd-girl-garden-s", 675, 900], ["wd-aisle-guests-s", 675, 900], ["harisita-s", 600, 900], ["at-pink-room-s", 900, 600],
+  ["bd-grandpa-cake-s", 675, 900], ["wd-confetti-walk-s", 900, 600], ["show-reception-s", 900, 506], ["bd-family-cake-s", 675, 900], ["wd-sofa-couple-s", 675, 900], ["at-balloon-party-s", 900, 600],
 ];
 const HERO_PHOTOS: WallPhoto[] = HERO_MIX.map(([id, w, h], i) => ({ id, w, h, by: null, at: "", loves: [18, 27, 12, 33, 9, 21, 14, 7, 16, 24][i % 10] }));
 const CHEERS: Cheer[] = [

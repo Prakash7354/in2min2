@@ -118,7 +118,18 @@ const birthday = (title: string, name: string, milestone: string, cover: string,
   photoRing: "sparkle",   // not the balloons: they float over the face
   body, ...more,
 });
+// The wedding gallery cards (owner, 9 Dec 2026): each its own couple and real photo, English only and no parents' lines, so
+// the home page's weddings read as neutral and for everyone (the longer two-language wedding is the "Your words" sample).
+const wedding = (names: string, cover: string, venueName: string, body: string, more: Partial<Draft> = {}): Partial<Draft> & { body: string } => ({
+  title: names, stars: { relation: "The couple", names }, cover, moreCovers: [], coverFit: "fill", venueName, parents: [], languages: ["en"],
+  photoRing: "sparkle", body, ...more,
+});
 const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
+  "wedding-heirloom": wedding("Emma & James", "/site/wd-forehead-kiss-s.jpg", "Hartwell House, Aylesbury", "With joy in our hearts, we invite you to celebrate our wedding with us."),
+  "wedding-blush-rose": wedding("Olivia & Ethan", "/site/wd-wheat-embrace-s.jpg", "The Walled Garden, Hartley Park", "Please join us as we say “I do”. Dinner, dancing and a day to remember."),
+  "wedding-crimson-dahlia": wedding("Mei & Daniel", "/site/wd-sofa-couple-s.jpg", "Ashdown Manor", "We are getting married, and we would love you to be there with us."),
+  "wedding-blue-garden": wedding("Hannah & Leo", "/site/wd-field-asian-s.jpg", "The Orchard Barn", "Together with our families, we invite you to celebrate our wedding."),
+  "wedding-emerald": wedding("Isabella & Marco", "/site/wd-cornfield-couple-s.jpg", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
   "birthday-peonies": birthday("Priya’s 30th birthday", "Priya", "30th", "/site/bd-friends-hats-s.jpg", "The Rooftop Room", "Join us for dinner, drinks and a toast to Priya turning 30. Say yes and bring your dancing shoes."),
   "birthday-roses": birthday("Margaret’s 65th birthday", "Margaret", "65th", "/site/bd-gran65-s.jpg", "Ashford Garden Room", "Come and celebrate Margaret’s 65th with a family lunch, cake and lots of stories."),
   "birthday-balloons": birthday("Amara’s 5th birthday", "Amara", "5th", "/site/bd-girl-garden-s.jpg", "The Village Hall", "Amara is turning 5! Come for games, cake and lots of balloons."),

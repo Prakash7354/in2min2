@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 
 // The gallery's order and the one line under each invitation: what the host gets (owner, 9 Dec 2026).
 const GALLERY: [string, string][] = [
-  ["wedding", "Every ceremony on one link, in two languages, for hundreds of guests."],
+  ["wedding", "Every ceremony on one link, in the languages your guests read, for hundreds of people."],
   ["birthday", "Looks like a party before it starts. Music, cake and everyone’s photos."],
   ["pasni", "The day plan, the menu and Nepali beside English, on one page."],
   ["anniversary", "Twenty-five years or fifty: a card worth keeping."],

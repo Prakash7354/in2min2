@@ -638,6 +638,8 @@ const FIRST_DESIGNS: Design[] = [
   D("wedding-heirloom", "wedding", HEIRLOOM),
   D("wedding-blush-rose", "wedding", BLUSH_ROSE),
   D("wedding-crimson-dahlia", "wedding", CRIMSON_DAHLIA),
+  D("wedding-blue-garden", "wedding", BLUE_GARDEN),
+  D("wedding-emerald", "wedding", EMERALD),
   D("birthday-blooms", "birthday", BIRTHDAY_BLOOMS),
   D("birthday-peonies", "birthday", BUBBLY_PEONIES_CHAMPAGNE),
   // More birthdays, each with its own people and age in the gallery (owner, 9 Dec 2026; words and photos in `BIRTHDAY_CARDS`, lib/site-samples.ts).
