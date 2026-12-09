@@ -19,7 +19,7 @@ import { lockScroll } from "@/lib/scroll-lock";
 export type Reply = {
   id: string; full_name: string; party_size: number; rsvp_status: "invited" | "attending" | "maybe" | "declined" | "waitlist";
   rsvp_at: string | null; rsvp_note: string | null; created_at: string;
-  guest_metadata?: { food?: unknown } | null;   // food needs ticked on the reply form (0014)
+  guest_metadata?: { food?: unknown; gift?: unknown } | null;   // food needs (0014) and the gift note (0022) from the reply form
   invite_token: string;   // this guest's own link (every reply gets one, 0001); used to send them a personal thank-you afterwards (owner, 30 Nov 2026)
 };
 type Usage = { people: number; attending: number; guest_limit: number | null; level: string; venue_capacity: number | null; capacity_left: number | null; hosting_until?: string | null };
@@ -88,8 +88,11 @@ export function useReplies(eventId: string | undefined, session: Session | null)
 export function totals(rows: Reply[]) {
   const sum = (st: Reply["rsvp_status"]) => rows.filter((r) => r.rsvp_status === st).reduce((n, r) => n + r.party_size, 0);
   const count = (st: Reply["rsvp_status"]) => rows.filter((r) => r.rsvp_status === st).length;
-  return { coming: sum("attending"), maybe: sum("maybe"), cant: count("declined"), waiting: sum("waitlist"), replies: rows.filter((r) => r.rsvp_status !== "invited").length };
+  return { coming: sum("attending"), maybe: sum("maybe"), cant: count("declined"), gift: rows.filter(hasGift).length, waiting: sum("waitlist"), replies: rows.filter((r) => r.rsvp_status !== "invited").length };
 }
+
+// "I can't come, but I'm sending a gift" (0022): only a declined reply carries it. A note, never money.
+export const hasGift = (r: Reply) => r.rsvp_status === "declined" && r.guest_metadata?.gift === true;
 
 // Food needs (0014): each reply's, and how many replies (not declined) ticked
 // each, for the caterer.
@@ -105,27 +108,28 @@ export const isAllergy = (k: FoodNeed) => k === "nut_allergy";
 
 // Filters for the host's list (24 Nov 2026): by answer, only those who left a
 // comment, only those with a food need, or one food need ("need:nut_allergy").
-export type ReplyFilter = "all" | Exclude<Reply["rsvp_status"], "invited"> | "comment" | "food" | `need:${FoodNeed}`;
+export type ReplyFilter = "all" | Exclude<Reply["rsvp_status"], "invited"> | "comment" | "food" | "gift" | `need:${FoodNeed}`;
 export const hasComment = (r: Reply) => !!r.rsvp_note?.trim();
 export function matchesFilter(r: Reply, f: ReplyFilter): boolean {
   if (f === "all") return true;
   if (f === "comment") return hasComment(r);
   if (f === "food") return foodOf(r).length > 0;
+  if (f === "gift") return hasGift(r);
   if (f.startsWith("need:")) return foodOf(r).includes(f.slice(5) as FoodNeed);
   return r.rsvp_status === f;
 }
 // How many replies each filter would show, so the screen offers only those
 // that show something.
-export function filterCounts(rows: Reply[]): Record<"all" | "attending" | "maybe" | "declined" | "waitlist" | "comment" | "food", number> {
+export function filterCounts(rows: Reply[]): Record<"all" | "attending" | "maybe" | "declined" | "waitlist" | "comment" | "food" | "gift", number> {
   const n = (f: ReplyFilter) => rows.filter((r) => matchesFilter(r, f)).length;
-  return { all: rows.length, attending: n("attending"), maybe: n("maybe"), declined: n("declined"), waitlist: n("waitlist"), comment: n("comment"), food: n("food") };
+  return { all: rows.length, attending: n("attending"), maybe: n("maybe"), declined: n("declined"), waitlist: n("waitlist"), comment: n("comment"), food: n("food"), gift: n("gift") };
 }
 
 // One line per reply for "Copy the list", and the summary above it.
 const LIST_LABEL: Record<Reply["rsvp_status"], string> = { attending: "Coming", maybe: "Maybe", declined: "Can't come", waitlist: "Waiting list", invited: "Not replied" };
 export function listLine(r: Reply): string {
   const food = foodOf(r);
-  return `${r.full_name} · ${LIST_LABEL[r.rsvp_status]}${r.rsvp_status === "declined" ? "" : ` · ${r.party_size}`}`
+  return `${r.full_name} · ${LIST_LABEL[r.rsvp_status]}${r.rsvp_status === "declined" ? (hasGift(r) ? " · gift sent" : "") : ` · ${r.party_size}`}`
     + `${food.length ? ` · ${food.map(foodLabel).join(", ")}` : ""}${r.rsvp_note ? ` · "${r.rsvp_note}"` : ""}`;
 }
 export function foodSummary(rows: Reply[]): string {
@@ -139,7 +143,7 @@ export const replyNo = (rows: Reply[], i: number) => rows.length - i;
 // first, with the same numbers as on the screen.
 export function copyText(title: string, rows: Reply[], u?: { venue_capacity: number | null; capacity_left: number | null } | null): string {
   const t = totals(rows);
-  const head = `${title}: ${t.replies} ${t.replies === 1 ? "reply" : "replies"}. ${t.coming} people coming, ${t.maybe} maybe, ${t.cant} can't come`
+  const head = `${title}: ${t.replies} ${t.replies === 1 ? "reply" : "replies"}. ${t.coming} people coming, ${t.maybe} maybe, ${t.cant} can't come${t.gift ? ` (${t.gift} sending a gift)` : ""}`
     + `${t.waiting ? `, ${t.waiting} on the waiting list` : ""}.`;
   const venue = u?.venue_capacity != null ? `\nPlaces left at the venue: ${Math.max(0, u.capacity_left ?? 0)} of ${u.venue_capacity}.` : "";
   const list = [...rows].reverse().map((r, i) => `${i + 1}. ${listLine(r)}`).join("\n");

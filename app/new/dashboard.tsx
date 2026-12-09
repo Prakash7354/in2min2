@@ -12,11 +12,12 @@ import { Icon, type IconName } from "@/components/icons";
 import { FoodIcon, foodColour } from "@/components/food-icons";
 import { AppIcon } from "@/components/app-icons";
 import { eventType } from "@/lib/catalog";
-import { countdownRing, directionsUrl, longDate } from "@/lib/event-view";
+import { directionsUrl, longDate } from "@/lib/event-view";
+import { CountdownRing } from "@/components/countdown-ring";
 import { venueLines } from "@/lib/venue-lines";
 import { whatsappUrl } from "@/lib/share";
 import { foodLabel } from "@/lib/catalog";
-import { foodOf, isAllergy, type Reply } from "../builder/replies";
+import { foodOf, hasGift, isAllergy, type Reply } from "../builder/replies";
 import { TYPE_ART } from "./kinds";
 import { AnswerDonut, HBars, Meter, Spark } from "./charts";
 import type { Slice } from "./charts";
@@ -38,15 +39,10 @@ export function KindChip({ kind }: { kind: string | null }) {
 
 // Days to go as a gold badge. The ring fills as the day comes closer (the last 60 days).
 export function CountdownBadge({ days }: { days: number }) {
-  const R = 27, C = 2 * Math.PI * R;
-  const { done, colour } = countdownRing(days);
   const big = days === 0 ? "Today" : days === 1 ? "Tomorrow" : String(days);
   return (
     <div className="b2-cd" data-soon={days <= 7 ? "" : undefined} role="img" aria-label={days === 0 ? "The event is today" : days === 1 ? "The event is tomorrow" : `${days} days to go`}>
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r={R} fill="none" stroke="rgba(42,31,6,.18)" strokeWidth="4.5" />
-        <circle cx="32" cy="32" r={R} fill="none" stroke={colour} strokeWidth="5" strokeLinecap="round" strokeDasharray={`${Math.max(done * C, 2)} ${C}`} />
-      </svg>
+      <CountdownRing days={days} thickness="3.5px" inset="5px" />
       <span><strong data-word={days <= 1 ? "" : undefined}>{big}</strong>{days > 1 && <small>days to go</small>}{days === 0 && <small>enjoy it!</small>}</span>
     </div>
   );
@@ -55,7 +51,7 @@ export function CountdownBadge({ days }: { days: number }) {
 type HeroProps = {
   kind: string | null; title: string; date: string; startTime?: string; venueName: string; venueAddress: string;
   days: number | null; showBadge: boolean;
-  slices: Slice[]; centre: { n: number; label: string }; charts: boolean;
+  slices: Slice[]; centre: { n: number; label: string }; charts: boolean; gift: number;
   nums: { coming: number; maybe: number; cant: number; waiting: number };
   left: { left: number; capacity: number } | null;
   daily: number[] | null;
@@ -86,7 +82,10 @@ export function DashHero(p: HeroProps) {
 
       <div className="b2-dash-sec">
         {p.charts ? (
-          <AnswerDonut slices={p.slices} centre={p.centre} />
+          <>
+            <AnswerDonut slices={p.slices} centre={p.centre} />
+            {p.gift > 0 && <p className="b2-dash-giftnote">Gift sent: they can&apos;t come, but have sent or are sending a gift.</p>}
+          </>
         ) : (
           <div className="b2-dash-nums">
             {([["Coming", p.nums.coming, "people"], ["Maybe", p.nums.maybe, "people"], ["Can't come", p.nums.cant, p.nums.cant === 1 ? "reply" : "replies"], ["Waiting", p.nums.waiting, "people"]] as const).map(([k, n, unit]) => (
@@ -157,6 +156,7 @@ export function ReplyGroups({ items, ago, twice, ended, link, thankYouLink, than
               <strong>{g.label}</strong>
               <span className="b2-rgroup-n">
                 {rows.length} {rows.length === 1 ? "reply" : "replies"}{g.status !== "declined" && <> · {people} {people === 1 ? "person" : "people"}</>}
+                {g.status === "declined" && rows.some((x) => hasGift(x.r)) && <> · {rows.filter((x) => hasGift(x.r)).length} with a gift</>}
               </span>
               <Icon name="next" className="b2-rgroup-chev" />
             </button>
@@ -170,6 +170,7 @@ export function ReplyGroups({ items, ago, twice, ended, link, thankYouLink, than
                   const when = ago(r.rsvp_at ?? r.created_at);
                   const meta = (
                     <>
+                      {hasGift(r) && <span className="b2-giftchip"><Icon name="gift" className="" />Gift sent</span>}
                       {r.rsvp_status !== "declined" && <span className="b2-ppl" aria-label={`${r.party_size} ${r.party_size === 1 ? "person" : "people"}`}><Icon name="people" className="" />{r.party_size}</span>}
                       {needs.length > 0 && (
                         <span className="b2-rrow-food" aria-label={`Food needs: ${needs.map(foodLabel).join(", ")}`}>

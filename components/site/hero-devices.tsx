@@ -14,7 +14,8 @@ import { FoodIcon, foodColour } from "@/components/food-icons";
 import { Icon } from "@/components/icons";
 import { TYPE_ART } from "@/app/new/kinds";
 import { eventType, FOOD_NEEDS } from "@/lib/catalog";
-import { countdownRing, daysUntil } from "@/lib/event-view";
+import { daysUntil } from "@/lib/event-view";
+import { CountdownRing } from "@/components/countdown-ring";
 import type { Dash, HeroShow } from "@/lib/site-samples";
 
 const EVERY = 5500;
@@ -108,7 +109,8 @@ export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
   const slices = [
     { k: "yes", label: "Coming", n: d.coming, c: ANSWER.yes },
     { k: "maybe", label: "Maybe", n: d.maybe, c: ANSWER.maybe },
-    { k: "no", label: "Can’t come", n: d.cant, c: ANSWER.no },
+    { k: "no", label: "Can’t come", n: d.cant - (d.gift ?? 0), c: ANSWER.no },
+    ...(d.gift ? [{ k: "gift", label: "Gift sent", n: d.gift, c: "url(#dash-stripe)" }] : []),
     { k: "wait", label: d.fourth[0], n: d.fourth[1], c: waiting ? "#9fb3e6" : "#8a97ad" },
   ];
   const total = slices.reduce((a, x) => a + x.n, 0);
@@ -130,10 +132,7 @@ export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
           </span>
           {days !== null && days >= 0 && (
             <span className="s-dash-badge" data-word={days <= 1 ? "" : undefined}>
-              <svg viewBox="0 0 64 64" aria-hidden="true">
-                <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(42,31,6,.18)" strokeWidth="5" />
-                <circle cx="32" cy="32" r="27" fill="none" stroke={countdownRing(days).colour} strokeWidth="5" strokeLinecap="round" strokeDasharray={`${Math.max(countdownRing(days).done * 169.6, 2)} 169.6`} />
-              </svg>
+              <CountdownRing days={days} thickness="0.22em" inset="0.28em" />
               <b>{days === 0 ? "Today" : days === 1 ? "Tomorrow" : days}</b>{days > 1 && <small>days to go</small>}</span>
           )}
         </div>
@@ -143,6 +142,11 @@ export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
         <div className="s-dash-ring">
           <div className="s-dash-donut">
             <svg viewBox="0 0 100 100">
+              <defs>
+                <pattern id="dash-stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="6" height="6" fill="#f7b9cb" /><rect width="3" height="6" fill={ANSWER.no} />
+                </pattern>
+              </defs>
               <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="15" />
               {slices.map((x) => {
                 const len = (x.n / total) * C;
@@ -154,7 +158,7 @@ export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
             <span><b>{d.coming}</b>coming</span>
           </div>
           <ul className="s-dash-legend">
-            {slices.map((x) => <li key={x.k} style={{ "--c": x.c } as React.CSSProperties}><i />{x.label}<b>{x.n}</b></li>)}
+            {slices.map((x) => <li key={x.k} style={{ "--c": x.c } as React.CSSProperties}><i data-striped={x.k === "gift" ? "" : undefined} />{x.label}<b>{x.n}</b></li>)}
           </ul>
         </div>
         <div className="s-dash-food">
@@ -173,7 +177,7 @@ export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
           <div key={r.name} className="s-dash-row" data-k={r.status} data-note={r.note ? "" : undefined}>
             <i className="s-dash-no">{replies - i}</i>
             <b className="s-dash-name">{r.name}</b>
-            <span className="s-dash-meta"><Icon name="people" className="" />{r.status === "no" ? "—" : r.size}<span className="s-dash-pill" data-k={r.status}>{STATUS[r.status]}</span></span>
+            <span className="s-dash-meta">{r.gift && <span className="s-dash-gift"><Icon name="gift" className="" />Gift sent</span>}<Icon name="people" className="" />{r.status === "no" ? "—" : r.size}<span className="s-dash-pill" data-k={r.status}>{STATUS[r.status]}</span></span>
             {r.note && <span className="s-dash-note">“{r.note}”</span>}
             <span className="s-dash-ago">{r.ago}</span>
           </div>

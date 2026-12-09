@@ -95,19 +95,19 @@ const guests = [];
 // names (the dashboard, 9 Dec 2026). VENUE_CAP=120: the venue's safe capacity.
 if (process.env.SEED_REPLIES) {
   const many = [["Priya Sharma", "attending", 3, "Can’t wait! Two of us are vegetarian.", ["vegetarian"]], ["Tom Whitfield", "maybe", 2, "Hoping to come after work.", []],
-    ["Fatima Khan", "declined", 1, "So sorry, we’re away. Happy birthday Sagar!", []], ["Aarav Thapa Magar", "attending", 4, "", ["vegetarian", "nut_allergy"]],
+    ["Fatima Khan", "declined", 1, "So sorry, we’re away. Happy birthday Sagar!", [], true], ["Aarav Thapa Magar", "attending", 4, "", ["vegetarian", "nut_allergy"]],
     ["Grace Okafor", "attending", 2, "Wouldn’t miss it!", ["vegan"]], ["Bikash Rai", "attending", 1, "See you there", ["halal"]],
     ["Sunita Gurung", "attending", 5, "Lots of love to the whole family 🎉", ["vegetarian", "dairy_free"]], ["Daniel Brooks", "maybe", 1, "", []],
     ["Mei Ling Chen", "attending", 2, "", []], ["Hari Prasad Adhikari", "attending", 2, "We’ll bring a cake!", ["gluten_free"]],
-    ["Olivia Hart", "declined", 2, "Sorry, a wedding that day.", []], ["Jasmine Kaur", "attending", 3, "", ["vegetarian"]],
+    ["Olivia Hart", "declined", 2, "Sorry, a wedding that day.", [], true], ["Jasmine Kaur", "attending", 3, "", ["vegetarian"]],
     ["Kamala Shrestha", "attending", 2, "Congratulations Sagar!", []], ["Liam O’Connor", "maybe", 2, "Will confirm Friday.", []]];
   const seed = process.env.SEED_REPLIES === "many" ? many : [["Asha Gurung", "attending", 3, "Can't wait!", ["vegetarian"]], ["Hari", "maybe", 2, "Hoping to come after work.", []],
     ["Kamala", "declined", 1, "So sorry, we're away.", []], ["Sunita & family", "attending", 4, "", ["vegetarian", "nut_allergy"]],
     ["Bikash", "attending", 1, "See you there", ["halal"]], ["Maya", "attending", 2, "", []]];
-  seed.forEach(([n, st, size, note, food], i) => {
+  seed.forEach(([n, st, size, note, food, gift], i) => {
     const at = new Date(Date.now() - (seed.length - i) * 3_600_000).toISOString();
     guests.push({ id: randomUUID(), invite_token: randomBytes(16).toString("hex"), invited_at: null, created_at: at, rsvp_at: at, source: "rsvp_form",
-      full_name: n, party_size: size, rsvp_status: st, rsvp_note: note || null, guest_metadata: { food } });
+      full_name: n, party_size: size, rsvp_status: st, rsvp_note: note || null, guest_metadata: { food, ...(gift ? { gift: true } : {}) } });
   });
   for (const n of ["Uncle Ram", "Didi"]) guests.push({ id: randomUUID(), invite_token: randomBytes(16).toString("hex"), invited_at: new Date().toISOString(),
     created_at: new Date(Date.now() - 9 * 3_600_000).toISOString(), rsvp_at: null, source: "host", full_name: n, party_size: 2, rsvp_status: "invited", rsvp_note: null, guest_metadata: {} });
@@ -175,6 +175,11 @@ http.createServer((req, res) => {
       if (!g) { g = { id: randomUUID(), invite_token: randomBytes(16).toString("hex"), created_at: new Date().toISOString(), source: "rsvp_form", guest_metadata: {} }; guests.push(g); }
       Object.assign(g, { full_name: r.name, party_size: r.party_size ?? 1, rsvp_status: r.status, rsvp_at: new Date().toISOString(), rsvp_note: r.note || null });
       if (Array.isArray(r.food)) g.guest_metadata = { ...(g.guest_metadata ?? {}), food: FOOD.filter((k) => r.food.includes(k)) };
+      // 0022: only a "can't come" reply carries a gift note
+      const meta = { ...(g.guest_metadata ?? {}) };
+      if (r.status !== "declined" || ("gift" in r && r.gift !== true)) delete meta.gift;
+      else if (r.gift === true) meta.gift = true;
+      g.guest_metadata = meta;
       return send({ ok: true, status: g.rsvp_status, name: g.full_name, party_size: g.party_size, token: g.invite_token });
     }
     if (u.pathname === "/rest/v1/rpc/resolve_short_code") return send({ type: "wedding", slug: "meenu-jose" });

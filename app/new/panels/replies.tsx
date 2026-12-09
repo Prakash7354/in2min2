@@ -97,7 +97,7 @@ export function RepliesPanel() {
   const filterRow = rows.length > 0 && (
     <div className="b2-chips" role="radiogroup" aria-label="Show these replies">
       {([["all", "All", counts.all], ["attending", "Coming", counts.attending], ["maybe", "Maybe", counts.maybe], ["declined", "Can't come", counts.declined],
-        ["waitlist", "Waiting list", counts.waitlist], ["comment", "With a message", counts.comment], ["food", "With food needs", counts.food]] as const)
+        ["waitlist", "Waiting list", counts.waitlist], ["gift", "Gift sent", counts.gift], ["comment", "With a message", counts.comment], ["food", "With food needs", counts.food]] as const)
         .filter(([k, , n]) => k === "all" || n > 0).map(([k, label, n]) => (
           <button key={k} type="button" role="radio" aria-checked={active === k} className="b2-chip b2-chip-sm" onClick={() => setFilter(k)}>{label} · {n}</button>
         ))}
@@ -111,7 +111,7 @@ export function RepliesPanel() {
         <div className="b2-dashcol">
           <DashHero kind={d.eventType} title={title} date={d.date} venueName={d.venueName} venueAddress={d.venueAddress}
             days={days} showBadge={!kindSensitive && d.toggles.countdown !== false}
-            slices={answerSlices(t)} centre={{ n: t.coming, label: "coming" }} charts={showCharts}
+            slices={answerSlices(t)} centre={{ n: t.coming, label: "coming" }} charts={showCharts} gift={t.gift}
             nums={{ coming: t.coming, maybe: t.maybe, cant: t.cant, waiting: t.waiting }}
             left={left !== null && u?.venue_capacity ? { left, capacity: u.venue_capacity } : null}
             daily={showCharts ? dailyCounts(rows.map((r) => r.rsvp_at ?? r.created_at), now) : null}

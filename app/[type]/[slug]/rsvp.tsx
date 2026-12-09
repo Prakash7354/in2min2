@@ -2,8 +2,9 @@
 
 // The reply form on the public event page (0004, submit_rsvp). Made for
 // everyone, grandparents included: three big buttons, then a name, how many,
-// food needs if the host asks (0014: one tap each, optional), an optional
-// message, and one "Send my reply". No account, no email.
+// food needs if the host asks (0014: one tap each, optional), for a guest who
+// can't come a tick that a gift is on its way (0022: only a note for the host,
+// never money), an optional message, and one "Send my reply". No account, no email.
 //
 // The guest's private token is kept on their phone, so coming back shows
 // their reply and "Change my reply" changes it rather than adding another.
@@ -13,7 +14,7 @@ import { FOOD_NEEDS, foodLabel, foodNeedsOf, type FoodNeed } from "@/lib/catalog
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
 type Status = "attending" | "maybe" | "declined";
-type Saved = { token: string; name: string; status: Status | "waitlist"; partySize: number; note: string; food?: FoodNeed[] };
+type Saved = { token: string; name: string; status: Status | "waitlist"; partySize: number; note: string; food?: FoodNeed[]; gift?: boolean };
 
 const s = (k: string) => `ev-${k}`;
 
@@ -54,6 +55,7 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
   // Food needs: null until known (from this phone) or touched, so a reply
   // changed on another phone doesn't wipe what was ticked before.
   const [food, setFood] = useState<FoodNeed[] | null>(null);
+  const [gift, setGift] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -65,12 +67,12 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
       if (raw) mine = JSON.parse(raw) as Saved;
     } catch { /* private browsing: nothing saved */ }
     if (token && guestReply && guestReply.status !== "invited") {
-      mine = { token, name: guestName ?? mine?.name ?? "", status: guestReply.status as Saved["status"], partySize: guestReply.partySize, note: mine?.note ?? "", food: mine?.food };
+      mine = { token, name: guestName ?? mine?.name ?? "", status: guestReply.status as Saved["status"], partySize: guestReply.partySize, note: mine?.note ?? "", food: mine?.food, gift: mine?.gift };
     }
     if (mine) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- reading this phone's saved reply once, after the first draw
       setSaved(mine);
-      setName(mine.name); setSize(mine.partySize); setNote(mine.note); setFood(mine.food ? foodNeedsOf(mine.food) : null);
+      setName(mine.name); setSize(mine.partySize); setNote(mine.note); setFood(mine.food ? foodNeedsOf(mine.food) : null); setGift(!!mine.gift);
       setMode("done");
     }
   }, [key, token, guestReply, guestName]);
@@ -92,7 +94,8 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
         body: JSON.stringify({
           p_type: type, p_slug: slug, p_token: saved?.token ?? token ?? null,
           p_reply: { name: name.trim(), status, party_size: status === "declined" ? 1 : size, note: note.trim(),
-            ...(askFood && status !== "declined" && food !== null ? { food } : {}) },
+            ...(askFood && status !== "declined" && food !== null ? { food } : {}),
+            ...(!sensitive && status === "declined" ? { gift } : {}) },
         }),
       });
       const body = await res.json().catch(() => null) as { ok?: boolean; reason?: string; status?: Saved["status"]; token?: string; name?: string; party_size?: number; message?: string; code?: string } | null;
@@ -102,7 +105,7 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
       }
       if (!body.ok) { setError(MESSAGES[body.reason ?? ""] ?? "Something went wrong. Please try again."); return; }
       const next: Saved = { token: body.token ?? "", name: body.name ?? name.trim(), status: body.status ?? status, partySize: body.party_size ?? size, note: note.trim(),
-        ...(food !== null ? { food } : {}) };
+        ...(food !== null ? { food } : {}), ...(!sensitive && status === "declined" ? { gift } : {}) };
       try { window.localStorage.setItem(key, JSON.stringify(next)); } catch { /* still replied; just not remembered here */ }
       setSaved(next);
       setMode("done");
@@ -122,7 +125,8 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
     const line = saved.status === "attending" ? (sensitive ? `You'll be there: ${people}.` : `You're coming: ${people}.`)
       : saved.status === "waitlist" ? `You're on the waiting list for ${people}. If places free up, you'll move up by yourself, in the order people replied.`
       : saved.status === "maybe" ? `You said maybe: ${people}.`
-      : sensitive ? "Thank you for letting the family know." : "Sorry you can't make it. Thank you for letting us know.";
+      : sensitive ? "Thank you for letting the family know."
+      : saved.gift ? "Sorry you can't make it. Thank you for letting us know, and for the gift." : "Sorry you can't make it. Thank you for letting us know.";
     const nudge = saved.status === "maybe" && rsvpBy ? rsvpByLine(rsvpBy) : null;
     return (
       <div className={s("replyDone")} role="status" aria-live="polite">
@@ -193,6 +197,16 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
             })}
           </div>
           <span className={s("hint")}>How many of you, or anything else? Add it to your message below.</span>
+        </div>
+      )}
+      {status === "declined" && !sensitive && (
+        <div className={s("field")}>
+          <div className={s("foodChips")}>
+            <button type="button" className={s("foodChip")} aria-pressed={gift} onClick={() => setGift((g) => !g)}>
+              <span aria-hidden="true">🎁</span> I’ve sent, or I’m sending, a gift
+            </button>
+          </div>
+          <span className={s("hint")}>Just so {hostName} knows. in2min2 never handles gifts or money.</span>
         </div>
       )}
       <label className={s("field")}>

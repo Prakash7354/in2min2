@@ -197,12 +197,27 @@ export function daysUntil(date: string, timezone: string, now: number): number |
   return Math.round((Date.UTC(p.y, p.m - 1, p.d) - Date.UTC(t.y, t.m - 1, t.d)) / 86_400_000);
 }
 
-// The days-to-go badge's ring (9 Dec 2026, owner): it fills over the last 60 days and
-// shifts from calm blue, through violet, to crimson as the day comes. Deep tones, because green and amber
-// disappear against the gold badge.
-export function countdownRing(days: number): { done: number; colour: string } {
+// The days-to-go badge's ring (9 Dec 2026, owner): a thin ring that fills over the last 60 days.
+// Its colour is one smooth gradient that moves a little every day: calm blue far away, then teal,
+// green, deep amber and red, ending in crimson on the day. Deep tones, so they read on the gold badge.
+const RING_STOPS: [number, [number, number, number]][] = [
+  [0, [30, 111, 208]], [0.3, [16, 151, 165]], [0.52, [31, 154, 90]], [0.74, [184, 98, 10]], [0.88, [201, 56, 31]], [1, [168, 16, 48]],
+];
+export function ringColour(t: number): string {
+  const x = Math.min(1, Math.max(0, t));
+  let i = 1;
+  while (i < RING_STOPS.length - 1 && x > RING_STOPS[i][0]) i++;
+  const [t0, c0] = RING_STOPS[i - 1], [t1, c1] = RING_STOPS[i];
+  const k = (x - t0) / (t1 - t0);
+  return `rgb(${c0.map((v, n) => Math.round(v + (c1[n] - v) * k)).join(",")})`;
+}
+// `deg` is how far round the ring is filled; `gradient` is a CSS conic-gradient's colour stops along that arc.
+export function countdownRing(days: number): { done: number; deg: number; start: string; end: string; gradient: string } {
   const done = days <= 0 ? 1 : 1 - Math.min(days, 60) / 60;
-  return { done, colour: `hsl(${Math.round(222 + 123 * done)} 78% 34%)` };
+  const deg = Math.max(done, 0.05) * 360;
+  const N = 14;
+  const gradient = Array.from({ length: N + 1 }, (_, i) => `${ringColour((i / N) * done)} ${((i / N) * deg).toFixed(1)}deg`).join(", ");
+  return { done, deg, start: ringColour(0), end: ringColour(done), gradient };
 }
 
 export function directionsUrl(d: Pick<EventViewData, "venueName" | "venueAddress">): string | null {

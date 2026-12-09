@@ -458,8 +458,8 @@ export const ARTICLES: Article[] = [
     also: "rsvp response answer reply by deadline date",
     body: [
       { p: "On your page, guests see the reply form. They:" },
-      { list: ["tap **Yes**, **Maybe** or **No**", "say how many people are coming", "can add a message", "can tick any food needs"] },
-      { p: "After a Yes they can **Add to calendar**." },
+      { list: ["tap **Yes**, **Maybe** or **No**", "say how many people are coming", "can add a message", "can tick any food needs", "if they tap **No**, can tick **I’ve sent, or I’m sending, a gift** (not offered on memorial pages)"] },
+      { p: "After a Yes they can **Add to calendar**. The gift tick is only a note so you can thank them: in2min2 never handles gifts or money." },
       { p: "**Reply by a date.** Every invitation asks guests to reply by a date, such as “Please reply by Sat 12 Dec”. It shows on the card, next to the Reply button, and again above the reply buttons on the page. We set it for you from how far away your event is, and you can change it any time: see **Ask guests to reply by a date**. Anyone who said Maybe is asked for a firm answer by then. On Replies, tap **Chase the Maybes** to send them a WhatsApp nudge." },
       { tip: "You can switch Replies off in **Settings** if you do not need them." },
     ],
@@ -492,7 +492,7 @@ export const ARTICLES: Article[] = [
       { steps: [
         "On Home, tap **Replies**.",
         "At the top, a dark panel shows your kind of event, its day and date, the venue (tap it to open Google Maps), a gold **days to go** badge, a ring of who is coming, **Places left** and the **Food needs**. On a laptop it sits beside the replies.",
-        "Below it the replies are grouped as **Coming**, **Maybe**, **Can't come** and **Waiting list**. Tap a group's heading to fold it. No. 1 is the first reply in.",
+        "Below it the replies are grouped as **Coming**, **Maybe**, **Can't come** and **Waiting list**. Tap a group's heading to fold it. A guest who can't come but has sent a gift shows a pink **Gift sent** tag, a striped slice on the ring, and a **Gift sent** filter. No. 1 is the first reply in.",
         "Tap **Copy the list**, then paste it in a message or document.",
       ] },
       { p: "Tap **Send a reminder** to nudge guests who haven't replied, and **Refresh** to see new replies." },

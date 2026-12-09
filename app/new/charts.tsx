@@ -5,21 +5,27 @@
 // Coming green, Maybe gold, Can't come rose, Waiting slate (the same in the
 // light and dark looks, each chosen to pass 3:1 against its page).
 
-import type { CSSProperties, ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 
-export type Slice = { key: string; label: string; n: number; colour: string; unit?: string };
+export type Slice = { key: string; label: string; n: number; colour: string; unit?: string; striped?: boolean };
 
 // The answers, in the order they are drawn and listed.
 // Each reads a CSS variable first so the dark data panel on Replies (9 Dec 2026) can use lighter ones.
 export const ANSWER_COLOURS = {
   coming: "var(--a-coming, #1e7a55)", maybe: "var(--a-maybe, #b8862b)", cant: "var(--a-cant, #a33a4b)", waiting: "var(--a-waiting, #34476f)",
+  gift: "var(--a-gift, #e2a0b3)",
 } as const;
 
-export function answerSlices(t: { coming: number; maybe: number; cant: number; waiting: number }): Slice[] {
+// "Can't come" is counted in replies, not people (as the numbers above always were). Replies that say a
+// gift is coming (0022) are cut out of it as their own striped slice: the same rose, so it still reads as "can't come".
+export function answerSlices(t: { coming: number; maybe: number; cant: number; waiting: number; gift?: number }): Slice[] {
+  const gift = Math.min(t.gift ?? 0, t.cant);
+  const plain = t.cant - gift;
   return [
     { key: "coming", label: "Coming", n: t.coming, colour: ANSWER_COLOURS.coming },
     { key: "maybe", label: "Maybe", n: t.maybe, colour: ANSWER_COLOURS.maybe },
-    { key: "cant", label: "Can't come", n: t.cant, colour: ANSWER_COLOURS.cant, unit: t.cant === 1 ? "reply" : "replies" },   // counted in replies, not people (as the numbers above always were)
+    ...(plain > 0 || gift === 0 ? [{ key: "cant", label: "Can't come", n: plain, colour: ANSWER_COLOURS.cant, unit: plain === 1 ? "reply" : "replies" }] : []),
+    ...(gift > 0 ? [{ key: "gift", label: "Gift sent", n: gift, colour: ANSWER_COLOURS.gift, striped: true, unit: gift === 1 ? "reply" : "replies" }] : []),
     { key: "waiting", label: "Waiting list", n: t.waiting, colour: ANSWER_COLOURS.waiting },
   ];
 }
@@ -29,13 +35,19 @@ function Ring({ slices, size, r, w, gap, className }: { slices: Slice[]; size: n
   const total = slices.reduce((a, s) => a + s.n, 0);
   const C = 2 * Math.PI * r;
   let off = 0;
+  const stripe = `stripe${useId().replace(/[^a-z0-9]/gi, "")}`;
   return (
     <svg className={className} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+      <defs>
+        <pattern id={stripe} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="var(--a-gift, #e2a0b3)" /><rect width="3" height="6" fill="var(--a-cant, #a33a4b)" />
+        </pattern>
+      </defs>
       <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--ring-track, var(--b2-s3))" strokeWidth={w} />
       {total > 0 && slices.filter((s) => s.n > 0).map((s) => {
         const len = (s.n / total) * C;
         const el = (
-          <circle key={s.key} cx={size / 2} cy={size / 2} r={r} fill="none" stroke={s.colour} strokeWidth={w}
+          <circle key={s.key} cx={size / 2} cy={size / 2} r={r} fill="none" stroke={s.striped ? `url(#${stripe})` : s.colour} strokeWidth={w}
             strokeDasharray={`${Math.max(len - (slices.filter((x) => x.n > 0).length > 1 ? gap : 0), 1)} ${C}`} strokeDashoffset={-off} />
         );
         off += len;
@@ -61,7 +73,7 @@ export function AnswerDonut({ slices, centre }: { slices: Slice[]; centre: { n: 
       </div>
       <ul className="b2-legend">
         {slices.map((s) => (
-          <li key={s.key} style={{ "--c": s.colour } as CSSProperties}><i aria-hidden="true" />{s.label}<b>{s.n}{s.unit && <small> {s.unit}</small>}</b></li>
+          <li key={s.key} style={{ "--c": s.colour } as CSSProperties}><i aria-hidden="true" data-striped={s.striped ? "" : undefined} />{s.label}<b>{s.n}{s.unit && <small> {s.unit}</small>}</b></li>
         ))}
       </ul>
     </div>
