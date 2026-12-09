@@ -10,12 +10,12 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, backdropOf, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
+  BACKDROP_GROUPS, BACKDROPS, backdropOf, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, isStationery, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
 } from "@/lib/catalog";
-import { toViewData } from "@/lib/draft";
+import { EDGE_PHOTO_STYLES, toViewData } from "@/lib/draft";
 import { envelopeFrom, envelopeTo } from "@/lib/event-view";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "../context";
@@ -184,7 +184,7 @@ function Photos() {
         )}
       </Section>
       <Section icon="image" title="Photo style">
-        <Chips label="Photo style" small value={d.photoStyle} options={PHOTO_STYLES.map((p) => ({ key: p.key, label: p.name }))}
+        <Chips label="Photo style" small value={d.photoStyle} options={PHOTO_STYLES.filter((p) => !isStationery(d.border) || !EDGE_PHOTO_STYLES.includes(p.key)).map((p) => ({ key: p.key, label: p.name }))}
           onChange={(k) => k && update((x) => ({ ...x, photoStyle: k as PhotoStyle }))} />
         <p className="b2-small">{PHOTO_STYLES.find((p) => p.key === d.photoStyle)?.line}</p>
       </Section>

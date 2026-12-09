@@ -16,7 +16,7 @@ import {
   STARTING_MUSIC,
   STARTING_RING,
   ringForMemorial,
-  eventType, heroMotionOf, language, ORGANISER_TYPES, paletteFor, plan, togglesFor,
+  eventType, heroMotionOf, isStationery, language, ORGANISER_TYPES, paletteFor, plan, togglesFor,
   type CoverFit, type EffectKey, type HeroMotion, type Parking, type PhotoStyle, type PlanKey, type Scale, type Template, type TextStyle, type ToggleKey,
 } from "@/lib/catalog";
 import { replyByOf, shortDate } from "@/lib/reply-by";
@@ -369,6 +369,13 @@ function readablePalette(d: Draft) {
   return bd && !!pal.dark !== bd.dark ? paletteFor(bd.palette, d.customColor) : pal;
 }
 
+// Photos stay inside their frame (owner, 9 Dec 2026: "no images outside the invitation card"): a painted border has its art
+// at the edges, so a photo that runs edge to edge (Hero, Fade, Curve, Split) is shown in the arch instead.
+export const EDGE_PHOTO_STYLES: string[] = ["hero", "fade", "curve", "split"];
+function framedPhotoStyle(d: Draft) {
+  return isStationery(d.border) && EDGE_PHOTO_STYLES.includes(d.photoStyle) ? "arch" : d.photoStyle;
+}
+
 export function toViewData(d: Draft): EventViewData {
   const t = eventType(d.eventType);
   const organiserLabel = ORGANISER_TYPES.find((o) => o.key === d.organiserType)?.label ?? "";
@@ -399,7 +406,7 @@ export function toViewData(d: Draft): EventViewData {
     palette: readablePalette(d),
     textStyle: d.textStyle,
     border: d.border,
-    photoStyle: d.photoStyle,
+    photoStyle: framedPhotoStyle(d),
     motion: d.motion,
     effect: d.effect,
     cover: d.cover,
