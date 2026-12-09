@@ -53,9 +53,9 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
 
   return (
     <div className="s-stagewrap">
-      <div className="s-galpills" role="tablist" aria-label="Kinds of invitation">
+      <div className="s-galpills" role="group" aria-label="Kinds of invitation">
         {FAMILIES.map((f) => (
-          <button key={f.id} type="button" role="tab" aria-selected={family === f.id} aria-pressed={family === f.id}
+          <button key={f.id} type="button" aria-pressed={family === f.id}
             onClick={() => { setFamily(f.id); setPickedId(null); history.replaceState(null, "", "#invitations"); }}>{f.name}</button>
         ))}
       </div>
@@ -76,9 +76,9 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
         </div>
       )}
 
-      <div className="s-shelf" role="list" aria-label="More designs">
+      <div className="s-shelf" role="group" aria-label="More designs">
         {shelf.map((i) => (
-          <button key={i.id} type="button" role="listitem" className="s-shelfitem" aria-pressed={i.id === stage?.id}
+          <button key={i.id} type="button" className="s-shelfitem" aria-pressed={i.id === stage?.id}
             onClick={() => setPickedId(i.id)} aria-label={i.name}>
             <span className="s-gframe s-gframe-small" aria-hidden="true">{i.node}</span>
             <span className="s-shelfname">{i.name.includes(" · ") ? i.name.split(" · ")[1] : i.name}</span>
