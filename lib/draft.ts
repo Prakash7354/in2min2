@@ -233,7 +233,7 @@ export function applyType(d: Draft, key: string): Draft {
     eventType: key,
     scale,
     stars: { ...d.stars, relation: t.starLabel },
-    template: t.theme,
+    template: isStationery(t.borders[0] ?? "none") ? "classic" : t.theme,   // painted designs use the classic layout (the database keeps each kind's own theme)
     palette: t.palette,
     textStyle: t.textStyle,
     border: t.borders[0] ?? "none",

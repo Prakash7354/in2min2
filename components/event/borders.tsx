@@ -398,6 +398,18 @@ function BlushRose() {
   );
 }
 
+// Hibiscus and gold filigree (owner's Ornate Gold Floral Filigree Collection-2, 9 Dec 2026; scripts/art/filigree-frame.mjs):
+// red hibiscus, cream jasmine and gold scrolls in the corners over a fine gold frame, in its own colours.
+function GoldFiligree() {
+  return (
+    <>
+      <span className="ev-gfl ev-gflRail" />
+      <span className="ev-gfl ev-gflTop" />
+      <span className="ev-gfl ev-gflBottom" />
+    </>
+  );
+}
+
 // Crimson dahlia (flagship 3, owner, 6 Dec 2026): the frame, then the dahlias above it.
 function CrimsonDahlia() {
   return (
@@ -1655,6 +1667,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   golden_lotus: GoldenLotus,
   golden_poinsettia: GoldenPoinsettia,
   christmas_bow: ChristmasBow,
+  gold_filigree: GoldFiligree,
   blush_rose: BlushRose,
   crimson_dahlia: CrimsonDahlia,
   blue_garden: BlueGarden,

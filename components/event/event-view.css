@@ -2970,7 +2970,13 @@ button.ev-btn { cursor: pointer; }
    (scripts/art/blush-rose-frame.mjs; each picture is half of one painting, so they join
    on a card the shape of the painting), a thin double gold frame drawn here so it stays
    sharp at any height, and a gold heart between the sections. The frame runs under the roses. */
+.ev-root[data-border="gold_filigree"] { --bt: 0.3; --bb: 0.28; --side: 7cqi; --s1: var(--slim-twin); --s2: var(--slim-hair); --s3: var(--slim-dots); }
 .ev-root[data-border="blush_rose"] { --bt: 0.36; --bb: 0.3; --side: 7cqi; --s1: var(--slim-heart); --s2: var(--slim-hair); --s3: var(--slim-heart); }
+.ev-gfl { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% auto; }
+.ev-gflTop { top: 0; aspect-ratio: 940 / 400; background-image: url(/art/frames/gold-filigree-top.webp); }
+.ev-gflBottom { bottom: 0; aspect-ratio: 790 / 384; background-image: url(/art/frames/gold-filigree-bottom.webp); }
+.ev-gflRail { inset: 3.3cqi; border: 0.34cqi solid var(--ev-accent); opacity: 0.85; }
+.ev-gflRail::after { content: ""; position: absolute; inset: 1.1cqi; border: 0.14cqi solid var(--ev-accent); opacity: 0.8; }
 .ev-bsr { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% auto; }
 .ev-bsrTop { top: 0; aspect-ratio: 1248 / 960; background-image: url(/art/frames/blush-rose-top.webp); }
 .ev-bsrBottom { bottom: 0; aspect-ratio: 1248 / 960; background-image: url(/art/frames/blush-rose-bottom.webp); }

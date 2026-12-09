@@ -56,13 +56,13 @@ export type EventType = {
 
 export const EVENT_TYPES: EventType[] = [
   { key: "birthday", tag: "popular", label: "Birthday", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: true, sensitive: false,
-    line: "Any age, any size", starLabel: "The birthday person", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["gold_flower_frame", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
+    line: "Any age, any size", starLabel: "The birthday person", palette: "birthday_blooms", textStyle: "party_script", borders: ["birthday_blooms", "gold_flower_frame", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Fun and playful" },
   { key: "pasni", tag: "popular", label: "Pasni (rice feeding)", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
-    line: "Baby's first rice", starLabel: "The child", palette: "marigold_cascade", textStyle: "brush_script", borders: ["marigold_cascade", "marigold_toran", "marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Warm and welcoming" },
+    line: "Baby's first rice", starLabel: "The child", palette: "marigold_cascade", textStyle: "brush_script", borders: ["marigold_cascade", "marigold_toran", "gold_filigree", "marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "party", label: "Party", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: false, sensitive: false,
     line: "House-warming, get-together", starLabel: "Who it's for", palette: "citrus", textStyle: "playful", borders: ["birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "confetti", "bunting", "balloons", "stars", "sunburst"], photoStyle: "hero", tone: "Fun and playful" },
   { key: "ceremony", label: "Family ceremony", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
-    line: "Puja, naming, blessing", starLabel: "Who it's for", palette: "saffron", textStyle: "heritage", borders: ["marigold", "mandala", "imperial_gold", "royal", "dhaka", "ornate"], photoStyle: "arch", tone: "Warm and welcoming" },
+    line: "Puja, naming, blessing", starLabel: "Who it's for", palette: "saffron", textStyle: "heritage", borders: ["gold_filigree", "marigold", "mandala", "imperial_gold", "royal", "dhaka", "ornate"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "wedding", tag: "popular", label: "Wedding", scale: "celebration", theme: "classic", toggles: { gift_registry: true, guestbook: true }, repeatsYearly: true, sensitive: false,
     line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "gold_flower_frame", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "mandala", "fine_line"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "engagement", label: "Engagement", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: false, sensitive: false,
@@ -70,7 +70,7 @@ export const EVENT_TYPES: EventType[] = [
   { key: "anniversary", label: "Wedding anniversary", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
     line: "Silver, golden or any year", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "gold_flower_frame", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "art_deco", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line"], photoStyle: "arch", tone: "Warm and welcoming" },
   { key: "bratabandha", label: "Bratabandha", scale: "celebration", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
-    line: "Sacred thread ceremony", starLabel: "The boy", palette: "saffron", textStyle: "heritage", borders: ["imperial_gold", "mandala", "royal", "marigold", "dhaka", "ornate"], photoStyle: "arch", tone: "Festive and joyful" },
+    line: "Sacred thread ceremony", starLabel: "The boy", palette: "saffron", textStyle: "heritage", borders: ["gold_filigree", "imperial_gold", "mandala", "royal", "marigold", "dhaka", "ornate"], photoStyle: "arch", tone: "Festive and joyful" },
   { key: "reunion", tag: "new", label: "Reunion or regimental day", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
     line: "Old comrades, classmates, family", starLabel: "Who's coming together", palette: "regimental", textStyle: "formal", borders: ["laurel", "khukuri", "fine_line", "art_deco", "bunting", "dhaka"], photoStyle: "hero", tone: "Warm and welcoming" },
   { key: "corporate", label: "Corporate event", scale: "celebration", theme: "modern", toggles: { sponsors: true }, repeatsYearly: true, sensitive: false,
@@ -670,17 +670,17 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "bubbly_blooms" | "bubbly_roses" | "gold_balloons" | "lantern_gifts" | "marigold_cascade" | "marigold_toran" | "himalayan_blooms" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
+  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "gold_filigree" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "bubbly_blooms" | "bubbly_roses" | "gold_balloons" | "lantern_gifts" | "marigold_cascade" | "marigold_toran" | "himalayan_blooms" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
   | "football_ribbons" | "stadium_lights";
 
 // Flagship designs (owner, 6 Dec 2026): printed-stationery quality. With one of these
 // borders the words take the stationery layout: script title with its last word in spaced
 // capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
 // block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
-export const STATIONERY_BORDERS: BorderKey[] = ["christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms"];
+export const STATIONERY_BORDERS: BorderKey[] = ["gold_filigree", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms"];
 // Painted borders that are drawn for light paper: only light colour sets and no painted background go with them, so the
 // words always read (owner, 9 Dec 2026). The others (marigold, Himalayan, the party borders) also have dark looks.
-export const LIGHT_ONLY_BORDERS: BorderKey[] = ["blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "christmas_bow"];
+export const LIGHT_ONLY_BORDERS: BorderKey[] = ["gold_filigree", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "christmas_bow"];
 export const lightOnly = (border: string) => (LIGHT_ONLY_BORDERS as string[]).includes(border);
 export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
@@ -691,6 +691,7 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "gold_flower_frame", tag: "new", premium: true, name: "Gold flower frame", line: "A double gold frame, gold line-art flowers and a fine damask edge: the most luxurious" },
   { key: "watercolour_frame", tag: "new", premium: true, name: "Watercolour garden frame", line: "Soft painted roses and fine gold lines, in gentle colours: weddings, anniversaries and birthdays; best on light colours" },
   { key: "golden_lotus", tag: "new", premium: true, name: "Golden lotus", line: "Rich gold and red lotus corners with a double gold line: weddings, engagements, anniversaries and big days" },
+  { key: "gold_filigree", tag: "new", premium: true, name: "Hibiscus and gold filigree", line: "Red hibiscus, cream jasmine and gold scrollwork in the corners, with a fine gold frame: pujas, naming and family ceremonies, Pasni and Bratabandha; best on cream" },
   { key: "blush_rose", tag: "new", premium: true, name: "Blush rose", line: "Blush and dusty-rose garden roses, a plum dahlia and fine gold line leaves, with a thin gold frame: weddings, engagements, anniversaries and birthdays; best on ivory" },
   { key: "crimson_dahlia", tag: "new", premium: true, name: "Crimson dahlia", line: "Deep crimson dahlias, gilded leaves, gold ferns and red berries in two opposite corners, with a fine gold frame: weddings, engagements, anniversaries and birthdays; best on cream" },
   { key: "blue_garden", tag: "new", premium: true, name: "Blue garden", line: "Deep blue hydrangeas, delphinium, white anemones, eucalyptus and gold leaves in a garland across the top and another along the bottom, with a fine gold frame: weddings, engagements, anniversaries and birthdays; best on cool white" },

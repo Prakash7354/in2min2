@@ -115,7 +115,9 @@ export function designSample(id: string): EventViewData | null {
   const dsg = designOf(id);
   if (!dsg) return null;
   const base = kindDraft(dsg.kind);
-  return toViewData(id.endsWith("-own") ? base : { ...applyLook(base, dsg.look), backdrop: undefined });
+  // kinds whose own look is a new rich design wear it in the gallery; the others keep their hand-made sample
+  const fresh = ["ceremony", "bratabandha"].includes(dsg.kind);
+  return toViewData(id.endsWith("-own") && !fresh ? base : { ...applyLook(base, dsg.look), backdrop: undefined });
 }
 
 export function kindDraft(kind: string): Draft {

@@ -11,7 +11,7 @@ import { kindDraft } from "@/lib/site-samples";
 export const metadata: Metadata = { title: "Studio · text stress", robots: { index: false, follow: false } };
 const NOW = Date.UTC(2026, 11, 6, 12);
 
-const IDS = ["wedding-heirloom", "wedding-blush-rose", "wedding-crimson-dahlia", "birthday-blooms", "birthday-peonies", "pasni-marigold", "lhosar-himalayan", "christmas-own"];
+const IDS = ["wedding-heirloom", "wedding-blush-rose", "wedding-crimson-dahlia", "birthday-blooms", "birthday-peonies", "pasni-marigold", "lhosar-himalayan", "christmas-own", "ceremony-own"];
 const LONG_BODY = "Together with their families, Alexandra-Louise and Christopher-James invite you to celebrate their wedding with an evening of dinner, music and dancing.";   // ~160 characters
 type Case = { label: string; change: (d: Draft) => Partial<Draft>; copy?: Partial<Draft["copy"]> };
 
@@ -34,7 +34,7 @@ const CASES: Case[] = [
 function view(id: string, c: Case) {
   const dsg = designOf(id)!;
   const base = kindDraft(dsg.kind);
-  const d = id.endsWith("-own") ? base : { ...applyLook(base, dsg.look), backdrop: undefined };
+  const d = id.endsWith("-own") && !["ceremony", "bratabandha"].includes(dsg.kind) ? base : { ...applyLook(base, dsg.look), backdrop: undefined };
   const copy = { ...d.copy, ...(c.copy ?? {}) };
   return toViewData({ ...d, ...c.change(d), copy: copy as Draft["copy"] });
 }
