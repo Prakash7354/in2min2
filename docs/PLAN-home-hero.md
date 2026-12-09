@@ -2,6 +2,9 @@
 
 Mock-up: [hero-1.png](mockups/hero-1.png) (source `hero-1.html`; the dashboard and card are real screenshots, the wheel is drawn from the site's own photos).
 
+## Update after review (9 Dec 2026)
+Owner: the TV looked smaller than the tablet and phone (less real), and the wheel should travel on an **oval seen from slightly above** (front cards low and big, back cards high, small and dim). New mock-up [hero-2.png](mockups/hero-2.png): the TV is the biggest thing, at the back; the tablet and phone stand in front of it. The wheel change is a small tilt in `components/photos/photo-wheel.tsx` (back cards up, front cards down), as an option so the real TV and guests' pages stay as they are. Hero wheel as a short looping video (about 400 KB per event type, recorded from the real wheel), the live wheel stays in "On the day" behind a Start button.
+
 ## What changes
 - **Left:** short words (pill, headline, one line, two buttons, share icons), then the **TV photo wheel** under them, big, mostly pictures. Real component (`PhotoWheel` size "tv"), no overlay panels.
 - **Right:** the **host dashboard** (tablet) and the **invitation** (phone), larger than now, overlapped a little so both stay readable. Both **scroll up slowly by themselves** (the invitation like a guest's phone; the dashboard through its replies) and stop when touched.
