@@ -10,7 +10,7 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, backdropOf, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, isStationery, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
+  BACKDROP_GROUPS, BACKDROPS, backdropOf, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, isStationery, lightOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
@@ -218,14 +218,15 @@ function Colours() {
   const { d, update } = useB2();
   const [all, setAll] = useState(false);
   const t = eventType(d.eventType);
-  const bd = backdropOf(d.backdrop);
+  const bd = isStationery(d.border) ? undefined : backdropOf(d.backdrop);
   // Suggested: this kind's own colours, those in its looks, and the popular ones.
   const picks = [...new Set([t?.palette, ...looksFor(d.eventType).map((l) => l.palette), ...PALETTES.filter((p) => p.tag === "popular").map((p) => p.key), ...PALETTES.filter((p) => p.family === "Luxe").slice(0, 4).map((p) => p.key), d.palette])]
     .filter(Boolean).slice(0, 13) as string[];
   const swatch = (key: string) => {
     const p = PALETTES.find((x) => x.key === key);
     if (!p) return null;
-    if (bd && !!p.dark !== bd.dark && d.palette !== p.key) return null;   // only colour sets that read on this background
+    if (bd && !!p.dark !== bd.dark && d.palette !== p.key) return null;
+    if (lightOnly(d.border) && p.dark && d.palette !== p.key) return null;   // this border is drawn for light paper   // only colour sets that read on this background
     return (
       <button key={p.key} type="button" role="radio" aria-checked={d.palette === p.key} className="b2-palette" onClick={() => update((x) => ({ ...x, palette: p.key, wash: p.wash ?? x.wash }))}>
         <span className="b2-palette-sw" style={{ background: p.gradient ?? `linear-gradient(135deg, ${p.main} 0 50%, ${p.accent} 50% 75%, ${p.soft} 75%)` }} aria-hidden="true" />
@@ -281,6 +282,11 @@ function Backgrounds() {
   const { d, update, now, say } = useB2();
   const data = toViewData(d);
   const sensitive = !!eventType(d.eventType)?.sensitive;
+  if (isStationery(d.border)) return (
+    <Section icon="image" title="Background" line="This design is painted on its own paper, so it keeps its own background. To use a painted background, pick a simpler border first." >
+      <Note>Painted designs bring their own background so the words always read well.</Note>
+    </Section>
+  );
   return (
     <Section icon="image" title="Background" line="A painted background behind your words. The colours change to suit it; you can still change them after.">
       {sensitive && <Note>These are bright and festive. For a memorial, a plain background is usually kinder.</Note>}

@@ -16,7 +16,7 @@ import { applyType, toViewData, type Draft } from "@/lib/draft";
 import { formatDate, formatTime } from "@/lib/event-view";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "./context";
-import { applyLook, currentLook, dateChips, dateLine, FIRST_TYPES, kindOf, looksFor, MEMORIAL_KINDS, MORE_TYPES, TYPE_ART } from "./kinds";
+import { applyLook, currentLook, dateChips, dateLine, FIRST_TYPES, kindOf, looksFor, MEMORIAL_KINDS, MORE_TYPES, previewDraft, TYPE_ART } from "./kinds";
 import type { Screen } from "./nav";
 import { Peek } from "./peek";
 import { MilestonePicker, TitleLine } from "./pickers";
@@ -410,7 +410,7 @@ function PhotoScreen() {
       <p className="b2-lead">{t?.sensitive ? "A favourite photo of them." : d.scale === "community" ? "A poster, a logo or last year’s best photo." : "The star of the day, or the place."} Its hidden location is removed.</p>
       {d.cover ? (
         <div className="b2-stage">
-          <div className="b2-float" style={{ animation: "none" }}><EventView data={toViewData(d)} view="card" now={now} thumb /></div>
+          <div className="b2-float" style={{ animation: "none" }}><EventView data={toViewData(previewDraft(d))} view="card" now={now} thumb /></div>
         </div>
       ) : (
         <label className="b2-drop">
@@ -444,7 +444,7 @@ function ReadyScreen() {
   const sensitive = !!t?.sensitive;
   const writing = ai.busy === "all";
   const [watching, setWatching] = useState(false);
-  const data = toViewData(d);
+  const data = toViewData(previewDraft(d));
   return (
     <section className="b2-screen" style={{ position: "relative" }}>
       <p className="b2-kicker">Ready</p>
@@ -452,7 +452,7 @@ function ReadyScreen() {
       <motion.div className="b2-stage" initial={{ rotateY: -35, scale: 0.85, opacity: 0 }} animate={{ rotateY: 0, scale: 1, opacity: 1 }}
         transition={{ ...spring, delay: 0.1 }}>
         <button type="button" className="b2-float b2-cardbtn" style={{ width: "min(66%, 290px)" }} onClick={() => open("preview")} aria-label="See it full-screen">
-          <EventView data={toViewData(d)} view="card" now={now} thumb />
+          <EventView data={toViewData(previewDraft(d))} view="card" now={now} thumb />
           {writing && <span className="b2-writing"><Icon name="sparkle" className="" />The AI is writing your words…</span>}
         </button>
       </motion.div>

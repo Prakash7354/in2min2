@@ -11,6 +11,7 @@ import { useAnimate } from "motion/react";
 import EventView from "@/components/event/event-view";
 import { Icon } from "@/components/icons";
 import { toViewData } from "@/lib/draft";
+import { previewDraft } from "./kinds";
 import { useB2 } from "./context";
 
 export function Peek() {
@@ -32,7 +33,7 @@ export function Peek() {
   if (!d.eventType) return null;
   return (
     <button type="button" ref={scope} className="b2-peek" onClick={() => openSheet("preview")} aria-label="Preview: see it as your guests will">
-      <span className="b2-peek-card" aria-hidden="true"><EventView data={toViewData(d)} view="card" now={now} thumb /></span>
+      <span className="b2-peek-card" aria-hidden="true"><EventView data={toViewData(previewDraft(d))} view="card" now={now} thumb /></span>
       <span className="b2-peek-label" aria-hidden="true"><Icon name="eye" className="" />Preview</span>
     </button>
   );

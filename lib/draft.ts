@@ -16,7 +16,7 @@ import {
   STARTING_MUSIC,
   STARTING_RING,
   ringForMemorial,
-  eventType, heroMotionOf, isStationery, language, ORGANISER_TYPES, paletteFor, plan, togglesFor,
+  eventType, heroMotionOf, isStationery, lightOnly, language, ORGANISER_TYPES, paletteFor, plan, togglesFor,
   type CoverFit, type EffectKey, type HeroMotion, type Parking, type PhotoStyle, type PlanKey, type Scale, type Template, type TextStyle, type ToggleKey,
 } from "@/lib/catalog";
 import { replyByOf, shortDate } from "@/lib/reply-by";
@@ -365,7 +365,8 @@ export function people(d: Draft): number {
 // lettering and a light one dark lettering. If the colour set doesn't match, the background's own set is used instead.
 function readablePalette(d: Draft) {
   const pal = paletteFor(d.palette, d.customColor);
-  const bd = backdropOf(d.backdrop);
+  const bd = isStationery(d.border) ? undefined : backdropOf(d.backdrop);   // a painted design brings its own background
+  if (lightOnly(d.border) && pal.dark) return paletteFor(eventType(d.eventType)?.palette ?? "heirloom_ivory", d.customColor);
   return bd && !!pal.dark !== bd.dark ? paletteFor(bd.palette, d.customColor) : pal;
 }
 
@@ -417,7 +418,7 @@ export function toViewData(d: Draft): EventViewData {
     hideBranding: plan(d.plan).hideBranding,
     credit: creditFor(d.credit, defaultCredit({ scale: d.scale, sensitive: t?.sensitive ?? false, organiserName: d.organiserName, family: d.family })),
     topLine: (d.topLine ?? "").trim().slice(0, 40),
-    backdrop: backdropOf(d.backdrop)?.key ?? null,
+    backdrop: isStationery(d.border) ? null : (backdropOf(d.backdrop)?.key ?? null),
     music: musicOf(d.music)?.key ?? null,
     envelope: !!d.envelope,
     photoRing: photoRingOf(d.photoRing),

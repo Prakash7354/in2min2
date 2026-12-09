@@ -678,6 +678,10 @@ export type BorderKey =
 // capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
 // block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
 export const STATIONERY_BORDERS: BorderKey[] = ["christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms"];
+// Painted borders that are drawn for light paper: only light colour sets and no painted background go with them, so the
+// words always read (owner, 9 Dec 2026). The others (marigold, Himalayan, the party borders) also have dark looks.
+export const LIGHT_ONLY_BORDERS: BorderKey[] = ["blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "christmas_bow"];
+export const lightOnly = (border: string) => (LIGHT_ONLY_BORDERS as string[]).includes(border);
 export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; premium?: boolean }[] = [

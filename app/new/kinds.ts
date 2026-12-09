@@ -353,6 +353,24 @@ export function ordinal(n: number): string {
 
 // The event's name made from the names and the milestone, until the host
 // types their own.
+// While the host is still typing, the live preview shows an example in the blanks (names, a date three weeks off, a
+// venue) so the card already looks like a finished invitation. Preview only: nothing here is saved or published.
+export function previewDraft(d: Draft): Draft {
+  const k = d.eventType ? KINDS[d.eventType] : null;
+  if (!k) return d;
+  let x = d;
+  if (!x.title.trim() && !x.stars.names.trim()) {
+    if (k.titleFirst) x = { ...x, title: k.example };
+    else { const names = k.couple ? "Meenu & Jose" : k.example; x = { ...x, stars: { ...x.stars, names } }; x = { ...x, title: titleFor(x) }; }
+  }
+  if (!x.date) {
+    const t = new Date(); t.setDate(t.getDate() + 21 + ((6 - t.getDay() + 7) % 7));
+    x = { ...x, date: `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}` };
+  }
+  if (!x.venueName.trim() && !x.venueAddress.trim()) x = { ...x, venueName: "Your venue" };
+  return x;
+}
+
 export function titleFor(d: Draft): string {
   const names = d.stars.names.trim();
   if (!names) return d.title;
