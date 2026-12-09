@@ -69,7 +69,7 @@ export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[
             {/* The TV, biggest, at the back (owner, 9 Dec 2026). The tablet and phone sit together below it, at different angles. */}
             <div className="s-herotv">
               <div className="s-tvscreen s-herotvscreen">
-                <div key={shows[at].key} className="s-tvfade"><WheelDemo vars={tvVars} hero kind={shows[at].key} motion={seen} /></div>
+                <WheelDemo vars={tvVars} hero motion={seen} />
                 <span className="s-tvurl">in2min2.com/tv <b>demo</b></span>
               </div>
               <div className="s-tvstand" />

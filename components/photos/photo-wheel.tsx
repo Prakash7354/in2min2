@@ -61,6 +61,8 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
   const cards = useRef<(HTMLDivElement | null)[]>([]);
   const shades = useRef<(HTMLSpanElement | null)[]>([]);
   const [slots, setSlots] = useState<string[]>(() => fill(photos));
+  const slotsNow = useRef(slots);   // what is on the wheel now, so a swapped-in photo is never one already showing
+  useEffect(() => { slotsNow.current = slots; }, [slots]);
   const [front, setFront] = useState(0);
   const [fresh, setFresh] = useState<string[]>([]);
   const [bursts, setBursts] = useState<number[]>([]);
@@ -83,8 +85,17 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
     const starIds = starList.current;
     g.swaps++;
     let next = g.queue.shift();
-    if (!next && starIds.length && g.swaps % 3 === 0) next = starIds[g.starPointer++ % starIds.length];
-    if (!next && all.length > SLOTS) next = all[g.pointer++ % all.length]?.id;
+    if (!next && starIds.length && g.swaps % 3 === 0) {
+      const star = starIds[g.starPointer++ % starIds.length];
+      if (star && !slotsNow.current.includes(star)) next = star;   // a favourite comes round more often, but never twice at once
+    }
+    if (!next && all.length > SLOTS) {
+      // the next one in turn that is not already on the wheel (so nothing shows twice)
+      for (let tries = 0; tries < all.length; tries++) {
+        const id = all[g.pointer++ % all.length]?.id;
+        if (id && !slotsNow.current.includes(id)) { next = id; break; }
+      }
+    }
     if (next) setSlots((prev) => prev.map((id, j) => (j === i ? next : id)));
   };
 

@@ -14,27 +14,18 @@ import type { WallPhoto } from "@/lib/photos";
 import { DEMO_PICS, demoPhoto } from "@/lib/tv-demo";
 
 const PHOTOS: WallPhoto[] = DEMO_PICS.map((p, i) => demoPhoto(p, i)).map((p, i) => (i === 3 ? { ...p, fav: true } : p));
-// The hero's wheel leads with the upright photos (owner, 9 Dec 2026), and shows
-// the photos that suit the example beside it (stage 2). Interim: only the
-// pictures we already have; new real or drawn ones come later.
-const HERO_SETS: Record<string, string[]> = {
-  birthday: [],   // real birthday photos: BIRTHDAY below
-  pasni: ["w-cake-s", "jeena-s", "harisita-s", "party-s", "birthday-s", "w-heart-s", "w-ceremony-s", "christmas-s"],
-  wedding: ["harisita-s", "w-heart-s", "w-mist-s", "w-ceremony-s", "party-s", "christmas-s", "birthday-s", "newyear-s"],
-  lhosar: ["harisita-s", "lhosar-s", "party-s", "w-cake-s", "jeena-s", "birthday-s", "christmas-s", "reunion-s"],
-  anniversary: ["harisita-s", "w-heart-s", "w-mist-s", "party-s", "w-ceremony-s", "christmas-s", "birthday-s", "newyear-s"],
-  reunion: ["party-s", "reunion-s", "w-cake-s", "christmas-s", "birthday-s", "newyear-s", "harisita-s", "lhosar-s"],
-};
-// Real birthday photos for the hero (Pexels, free to use; sources in docs/reference/site-images.md), a mix of ages and
-// families as in the UK (owner, 9 Dec 2026). Their own sizes, so they are separate from the TV demo's twelve pictures
-// (those ids are fixed in the database, 0019). Upright first.
-const BIRTHDAY: [string, number, number][] = [
-  ["bd-grandad-s", 675, 900], ["bd-family-baby-s", 675, 900], ["bd-friends-hats-s", 748, 900], ["bd-gran65-s", 675, 900], ["bd-sparkler-s", 900, 600],
-  ["bd-mixed-family-s", 675, 900], ["bd-girl-garden-s", 675, 900], ["bd-grandpa-cake-s", 675, 900], ["bd-friends-laugh-s", 900, 600], ["bd-family-cake-s", 675, 900],
+// The hero's TV wheel: one steady mix of real photos for every example (owner, 9 Dec 2026: the wheel changing with the
+// example made the whole top shake), birthdays and weddings of every age and family, with a little venue atmosphere
+// (Pexels, free to use; sources in docs/reference/site-images.md). Every photo is different, none repeats. Their own
+// sizes, separate from the TV demo's twelve pictures (those ids are fixed in the database, 0019). Alternating birthdays
+// and weddings, upright and wide.
+const HERO_MIX: [string, number, number][] = [
+  ["bd-grandad-s", 675, 900], ["wd-forehead-kiss-s", 675, 900], ["bd-family-baby-s", 675, 900], ["wd-cornfield-couple-s", 900, 682], ["bd-friends-hats-s", 748, 900],
+  ["wd-embrace-black-s", 900, 600], ["bd-gran65-s", 675, 900], ["wd-field-asian-s", 675, 900], ["bd-sparkler-s", 900, 600], ["wd-wheat-embrace-s", 900, 600],
+  ["bd-mixed-family-s", 675, 900], ["wd-asian-embrace-s", 900, 900], ["bd-girl-garden-s", 675, 900], ["wd-aisle-guests-s", 675, 900], ["at-pink-room-s", 900, 600],
+  ["bd-grandpa-cake-s", 675, 900], ["wd-confetti-walk-s", 900, 600], ["bd-family-cake-s", 675, 900], ["wd-sofa-couple-s", 675, 900], ["at-balloon-party-s", 900, 600],
 ];
-const BIRTHDAY_PHOTOS: WallPhoto[] = BIRTHDAY.map(([id, w, h], i) => ({ id, w, h, by: null, at: "", loves: [18, 27, 12, 33, 9, 21, 14, 7, 16, 24][i] }));
-const heroPhotos = (kind: string): WallPhoto[] => !HERO_SETS[kind]?.length ? BIRTHDAY_PHOTOS : HERO_SETS[kind]
-  .map((id) => PHOTOS.find((p) => p.id === id)).filter((p): p is WallPhoto => !!p).map((p) => ({ ...p, fav: false }));
+const HERO_PHOTOS: WallPhoto[] = HERO_MIX.map(([id, w, h], i) => ({ id, w, h, by: null, at: "", loves: [18, 27, 12, 33, 9, 21, 14, 7, 16, 24][i % 10] }));
 const CHEERS: Cheer[] = [
   { id: "c1", name: "Asha", body: "What a beautiful evening! 😍", emoji: null, at: "" },
   { id: "c2", name: "Hari", body: "Congratulations from all of us", emoji: "love", at: "" },
@@ -42,8 +33,8 @@ const CHEERS: Cheer[] = [
 
 // tv: the TV's own layout (size "tv") filling a 16:9 box, for the "Try it on a TV" picture
 // (components/site/try-tv.tsx). The box is sized by its parent; no comments or floating hearts.
-// hero: the website's top picture: seen straight on (`level`), upright photos first, the set following `kind`, and turning only while `motion` is true (in view).
-export function WheelDemo({ vars, tv = false, hero = false, kind = "birthday", motion = true }: { vars: React.CSSProperties; tv?: boolean; hero?: boolean; kind?: string; motion?: boolean }) {
+// hero: the website's top picture: seen straight on (`level`), one steady mix of photos, and turning only while `motion` is true (in view).
+export function WheelDemo({ vars, tv = false, hero = false, motion = true }: { vars: React.CSSProperties; tv?: boolean; hero?: boolean; motion?: boolean }) {
   // A few cheers float up every few seconds, as guests send them.
   const [round, setRound] = useState(0);
   useEffect(() => {
@@ -52,7 +43,7 @@ export function WheelDemo({ vars, tv = false, hero = false, kind = "birthday", m
     return () => window.clearInterval(t);
   }, []);
   const floats: Float[] = (["love", "clap", "party", "love"] as const).map((emoji, i) => ({ key: `f${round}-${i}`, emoji }));
-  if (hero) return <HeroWheel vars={vars} kind={kind} motion={motion} />;
+  if (hero) return <HeroWheel vars={vars} motion={motion} />;
   if (tv) {
     return (
       <div className="ev-frame s-tvframe">
@@ -81,8 +72,8 @@ export function WheelDemo({ vars, tv = false, hero = false, kind = "birthday", m
 // over it once its first card is really in place (it needs the page's scripts and the photos first, which on a
 // slow phone is several seconds). Nothing is ever an empty box (owner, 9 Dec 2026: "different things appear and
 // disappear as it loads").
-function HeroWheel({ vars, kind, motion }: { vars: React.CSSProperties; kind: string; motion: boolean }) {
-  const photos = heroPhotos(kind);
+function HeroWheel({ vars, motion }: { vars: React.CSSProperties; motion: boolean }) {
+  const photos = HERO_PHOTOS;
   const box = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
   useEffect(() => {
@@ -106,7 +97,7 @@ function HeroWheel({ vars, kind, motion }: { vars: React.CSSProperties; kind: st
   ];
   return (
     <div className="ev-frame s-tvframe">
-      <div className="s-tvposter" data-live={live ? "" : undefined} aria-hidden="true">
+      <div className="s-herostill" data-live={live ? "" : undefined} aria-hidden="true">
         {spots.map((p, i) => p.id && (
           // eslint-disable-next-line @next/next/no-img-element -- a plain still picture, so it is there before any script runs
           <img key={p.id} src={`/site/${p.id}.jpg`} alt="" width={300} height={400} loading="eager" decoding="async" fetchPriority={i === 4 ? "high" : "auto"}

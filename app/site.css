@@ -185,9 +185,9 @@
 .s-tvfade { position: absolute; inset: 0; animation: s-tvin 0.7s ease both; }
 @keyframes s-tvin { from { opacity: 0; } to { opacity: 1; } }
 /* The hero wheel's still picture (shown at once) and the turning wheel that fades in over it (components/site/wheel-demo.tsx, HeroWheel). */
-.s-tvposter { position: absolute; inset: 0; transition: opacity 0.7s ease; }
-.s-tvposter[data-live] { opacity: 0; }
-.s-tvposter img { position: absolute; top: 50%; aspect-ratio: 3 / 4; width: auto; transform: translate(-50%, -50%); border-radius: 12px; object-fit: cover; box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.7); }
+.s-herostill { position: absolute; inset: 0; transition: opacity 0.7s ease; }
+.s-herostill[data-live] { opacity: 0; }
+.s-herostill img { position: absolute; top: 50%; aspect-ratio: 3 / 4; width: auto; transform: translate(-50%, -50%); border-radius: 12px; object-fit: cover; box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.7); }
 .s-tvlive { opacity: 0; transition: opacity 0.7s ease; }
 .s-tvlive[data-live] { opacity: 1; }
 .s-tablet { position: absolute; left: 0; top: 0; width: 63%; padding: 2.4%; border-radius: 22px; background: #0a0a12; box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.85), inset 0 0 0 1.5px rgba(255, 255, 255, 0.12); }
@@ -222,10 +222,10 @@
 .s-herophone .ev-body, .s-herophone .ev-replyBy, .s-herophone .ev-iconRow:nth-child(2) { display: none !important; }
 @keyframes s-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 /* One example at a time: it slides in from the right, the last one out to the left. */
-.s-slide { position: absolute; inset: 0; transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.6s ease; }
-.s-slide[data-pos="next"] { transform: translateX(105%); opacity: 0; }
-.s-slide[data-pos="gone"] { transform: translateX(-30%); opacity: 0; }
-.s-slide[data-pos="on"] { transform: none; opacity: 1; }
+/* The examples change by a slow cross-fade in the same place, nothing slides or jumps (owner, 9 Dec 2026: the sideways slide made the whole top shake). */
+.s-slide { position: absolute; inset: 0; transition: opacity 1.1s ease; pointer-events: none; }
+.s-slide[data-pos="next"], .s-slide[data-pos="gone"] { opacity: 0; }
+.s-slide[data-pos="on"] { opacity: 1; pointer-events: auto; }
 .s-fit { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
 .s-fitin { width: 100%; transform-origin: 50% 50%; }
 .s-devdots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; }

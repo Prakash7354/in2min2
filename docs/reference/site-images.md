@@ -93,3 +93,24 @@ Also used (9 Dec 2026): the home gallery's birthday cards, one person and age ea
 Not yet used: the TV demo's twelve pictures (ids fixed in `0019_tv_demo.sql` and `lib/tv-demo.ts`; changing them needs a
 migration), the home hero card's "Sagar's 23rd" photo (the owner's own choice).
 
+## Wedding and atmosphere photos for the hero TV wheel (9 Dec 2026)
+
+Owner's rule: **neutral, no deeply cultural or religious imagery** in the website's shared pictures (a Hindu ceremony, a
+sword, traditional dress were looked at and left out), so the site reads as neutral to every society. Same Pexels
+licence and notes as above; photographer names not shown by the searches, **owner: please add from each page**. Used in
+`HERO_MIX` (`components/site/wheel-demo.tsx`), one steady mix for every example, birthdays and weddings alternating.
+
+| Web copy | Pexels page | Who and what |
+| --- | --- | --- |
+| `wd-forehead-kiss-s` | https://www.pexels.com/photo/photo-of-man-kissing-woman-s-forehead-3738671/ | couple, forehead kiss on a footbridge |
+| `wd-embrace-black-s` | https://www.pexels.com/photo/bride-and-groom-photoshoot-1801263/ (Git Stephen Gitau) | Black couple, foreheads together |
+| `wd-field-asian-s` | https://www.pexels.com/photo/bride-and-groom-on-a-field-14283862/ | East Asian couple in a field |
+| `wd-asian-embrace-s` | https://www.pexels.com/photo/groom-and-the-bride-embracing-on-a-bridge-15984476/ | East Asian couple embracing |
+| `wd-cornfield-couple-s` | https://www.pexels.com/photo/romantic-outdoor-wedding-portrait-at-golden-hour-37407400/ | couple in a field at golden hour |
+| `wd-wheat-embrace-s` | https://www.pexels.com/photo/bride-and-groom-embracing-outdoors-7945026/ | couple with a wheat bouquet |
+| `wd-aisle-guests-s` | https://www.pexels.com/photo/newlywed-couple-walking-down-aisle-during-outdoor-wedding-20874810/ | couple walking between guests |
+| `wd-confetti-walk-s` | https://www.pexels.com/photo/married-couple-walking-between-people-with-confetti-and-flowers-26800729/ (Fotografia Lui Vlad) | couple, confetti and flowers |
+| `wd-sofa-couple-s` | https://www.pexels.com/photo/wedding-photography-of-a-couple-13470038/ | East Asian couple seated |
+| `at-pink-room-s` | https://www.pexels.com/photo/wedding-reception-venue-decoration-11282245/ | decorated party room, no people |
+| `at-balloon-party-s` | https://www.pexels.com/photo/balloon-decorations-in-the-party-area-7548036/ (amanda cavalcante) | balloon party area, no people |
+
