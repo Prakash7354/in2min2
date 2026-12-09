@@ -511,6 +511,9 @@ function WovenDhaka() {
       <span className="ev-wvd ev-wvdRail" />
       <span className="ev-wvd ev-wvdTop" />
       <span className="ev-wvd ev-wvdBottom" />
+      <span className="ev-wvd ev-wvdVine ev-wvdVineL" />
+      <span className="ev-wvd ev-wvdVine ev-wvdVineR" />
+      <span className="ev-wvd ev-wvdCrest" />
     </>
   );
 }

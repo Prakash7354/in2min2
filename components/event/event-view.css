@@ -3233,7 +3233,13 @@ button.ev-btn { cursor: pointer; }
 .ev-wvdBottom { bottom: 0; aspect-ratio: 1248 / 622; background-image: url(/art/frames/woven-dhaka-bottom.webp); }
 .ev-wvdRail { inset: 3.3cqi; border: 0.34cqi solid var(--ev-accent); opacity: 0.85; }
 .ev-wvdRail::after { content: ""; position: absolute; inset: 1.1cqi; border: 0.14cqi solid var(--ev-accent); opacity: 0.75; }
-.ev-root[data-border="woven_dhaka"] { --bt: 0.3; --bb: 0.3; --side: 12cqi; }
+.ev-root[data-border="woven_dhaka"] { --bt: 0.3; --bb: 0.3; --side: 14cqi; --s1: url(/art/frames/woven-dhaka-divider-a.svg); --s2: url(/art/frames/woven-dhaka-divider-b.svg); --s3: url(/art/frames/woven-dhaka-divider-a.svg); }
+/* Added 9 Dec 2026 (owner: "too linear"): a wavy lali gurans vine down each side between the corners, a crest in the middle of the top band, and Dhaka dividers (temples with a flower, diamonds). Drawn in code as flat woven-style motifs. */
+.ev-wvdVine { left: auto; right: auto; top: 46cqi; bottom: 46cqi; width: 8cqi; background-image: url(/art/frames/woven-dhaka-vine.svg); background-repeat: repeat-y; background-size: 100% auto;
+  -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent); }
+.ev-wvdVineL { left: 4.6cqi; }
+.ev-wvdVineR { right: 4.6cqi; transform: scaleX(-1); }
+.ev-wvdCrest { top: 2.2cqi; left: 50%; right: auto; width: 24cqi; aspect-ratio: 120 / 76; transform: translateX(-50%); background-image: url(/art/frames/woven-dhaka-crest.svg); background-size: 100% 100%; }
 
 /* Carved window (9 Dec 2026): carved walnut and gold cornice and base, a fine frame, a faint carved lattice in the paper. */
 .ev-cwn { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% auto; }
