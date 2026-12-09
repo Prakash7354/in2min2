@@ -3229,11 +3229,11 @@ button.ev-btn { cursor: pointer; }
 
 /* Woven Dhaka (9 Dec 2026): woven bands top and bottom with a tassel fringe, woven corners, a fine frame under them. */
 .ev-wvd { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% auto; }
-.ev-wvdTop { top: 0; aspect-ratio: 1248 / 1190; background-image: url(/art/frames/woven-dhaka-top.webp); }
-.ev-wvdBottom { bottom: 0; aspect-ratio: 1248 / 730; background-image: url(/art/frames/woven-dhaka-bottom.webp); }
+.ev-wvdTop { top: 0; aspect-ratio: 1248 / 626; background-image: url(/art/frames/woven-dhaka-top.webp); }
+.ev-wvdBottom { bottom: 0; aspect-ratio: 1248 / 622; background-image: url(/art/frames/woven-dhaka-bottom.webp); }
 .ev-wvdRail { inset: 3.3cqi; border: 0.34cqi solid var(--ev-accent); opacity: 0.85; }
 .ev-wvdRail::after { content: ""; position: absolute; inset: 1.1cqi; border: 0.14cqi solid var(--ev-accent); opacity: 0.75; }
-.ev-root[data-border="woven_dhaka"] { --bt: 0.33; --bb: 0.5; --side: 12cqi; }
+.ev-root[data-border="woven_dhaka"] { --bt: 0.3; --bb: 0.3; --side: 12cqi; }
 
 /* Carved window (9 Dec 2026): carved walnut and gold cornice and base, a fine frame, a faint carved lattice in the paper. */
 .ev-cwn { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% auto; }
