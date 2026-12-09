@@ -6,7 +6,7 @@
 // Only these twelve pictures can be sent (public/site/{id}.jpg, the same
 // ones as the website's wheel). The phone never types anything or uploads
 // anything, so nobody can put their own words or pictures on someone's TV.
-// The same twelve ids are the check in 0019_tv_demo.sql: change both together.
+// The same twelve ids are the check in 0023_tv_demo_pictures.sql (first made in 0019_tv_demo.sql): change both together.
 
 import { publicRpc } from "@/lib/photos";
 import type { WallPhoto } from "@/lib/photos";
@@ -15,9 +15,9 @@ export const DEMO_CODE = "demo";
 
 // id, width, height, who "sent" it (the first names are made up).
 export const DEMO_PICS: [string, number, number, string][] = [
-  ["w-ceremony-s", 600, 400, "Asha"], ["party-s", 480, 719, "Hari"], ["birthday-s", 600, 452, "Gita"], ["harisita-s", 600, 900, "Bikash"],
-  ["lhosar-s", 640, 360, "Maya"], ["w-cake-s", 480, 640, "Kamala"], ["reunion-s", 640, 454, "Ram"], ["w-mist-s", 480, 640, "Suman"],
-  ["christmas-s", 600, 400, "Anita"], ["jeena-s", 600, 400, "Dipak"], ["w-heart-s", 480, 640, "Sarita"], ["newyear-s", 600, 431, "Bimala"],
+  ["wd-forehead-kiss-s", 675, 900, "Emma"], ["bd-friends-hats-s", 748, 900, "Tom"], ["bd-sparkler-s", 900, 600, "Gita"], ["w-mist-s", 480, 640, "Sam"],
+  ["bd-gran65-s", 675, 900, "Asha"], ["wd-confetti-walk-s", 900, 600, "Maya"], ["bd-family-baby-s", 675, 900, "Ben"], ["wd-field-asian-s", 675, 900, "Priya"],
+  ["bd-girl-garden-s", 675, 900, "Grace"], ["w-heart-s", 480, 640, "Liam"], ["at-pink-room-s", 900, 600, "Anita"], ["bd-grandad-s", 675, 900, "Sarita"],
 ];
 
 // The wheel's starting photos (the first five); everything else arrives from phones.

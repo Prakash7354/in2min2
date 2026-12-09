@@ -90,8 +90,7 @@ result showed them; owner: please add the rest from each page**. Web copies are 
 
 Also used (9 Dec 2026): the home gallery's birthday cards, one person and age each (`BIRTHDAY_CARDS` in `lib/site-samples.ts`): `bd-friends-hats-s` Priya 30th, `bd-gran65-s` Margaret 65th, `bd-girl-garden-s` Amara 5th, `bd-grandpa-cake-s` Grandad 74th, `bd-grandad-s` Mark 50th (the gold-ringed oval).
 
-Not yet used: the TV demo's twelve pictures (ids fixed in `0019_tv_demo.sql` and `lib/tv-demo.ts`; changing them needs a
-migration), the home hero card's "Sagar's 23rd" photo (the owner's own choice).
+The TV demo's twelve pictures (`DEMO_PICS` in `lib/tv-demo.ts`, ids fixed in the database by `0023_tv_demo_pictures.sql`) are now a mix of these birthday and wedding photos. Not yet used: the home hero card's "Sagar's 23rd" photo (the owner's own choice).
 
 ## Wedding and atmosphere photos for the hero TV wheel (9 Dec 2026)
 
