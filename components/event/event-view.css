@@ -2446,15 +2446,24 @@ button.ev-btn { cursor: pointer; }
   }
 }
 
-/* Ornate flowers (the website's wedding cards): its side scrolls reach in toward the middle and crossed the second-language headline and the message (owner, 9 Dec 2026). Same as B5: all of the corner, then only the outer band down the side. */
+/* Ornate flowers, Golden roses, Wedding lines (owner, 9 Dec 2026: the website's wedding cards): the scrolls and roses of these whole frames reach in toward the middle and crossed the headline, the second-language line and the message. Same as B5: all of the corner, then only the outer band down the side. */
 @supports (mask-composite: intersect) {
-  .ev-root[data-border="ornate_flowers"] .ev-frame2 {
-    mask-image: var(--frame), linear-gradient(90deg, #000 13%, transparent 19%, transparent 81%, #000 87%), linear-gradient(180deg, #000 36%, transparent 46%);
+  .ev-root:is([data-border="ornate_flowers"], [data-border="wedding_lines"]) .ev-frame2 {
+    mask-image: var(--frame), linear-gradient(90deg, #000 11%, transparent 16%, transparent 84%, #000 89%), linear-gradient(180deg, #000 34%, transparent 44%);
     mask-size: 100% auto, 100% 100%, 100% 100%; mask-repeat: no-repeat; mask-position: center top, 0 0, 0 0;
     mask-composite: intersect, add;
   }
-  .ev-root[data-border="ornate_flowers"] .ev-frame2Bottom {
-    mask-image: var(--frame), linear-gradient(90deg, #000 13%, transparent 19%, transparent 81%, #000 87%), linear-gradient(0deg, #000 36%, transparent 46%);
+  .ev-root:is([data-border="ornate_flowers"], [data-border="wedding_lines"]) .ev-frame2Bottom {
+    mask-image: var(--frame), linear-gradient(90deg, #000 11%, transparent 16%, transparent 84%, #000 89%), linear-gradient(0deg, #000 34%, transparent 44%);
+    mask-position: center bottom, 0 0, 0 0;
+  }
+  .ev-root[data-border="golden_roses"] .ev-frame2 {
+    mask-image: var(--frame), linear-gradient(90deg, #000 10%, transparent 15%, transparent 85%, #000 90%), linear-gradient(180deg, #000 26%, transparent 36%);
+    mask-size: 100% auto, 100% 100%, 100% 100%; mask-repeat: no-repeat; mask-position: center top, 0 0, 0 0;
+    mask-composite: intersect, add;
+  }
+  .ev-root[data-border="golden_roses"] .ev-frame2Bottom {
+    mask-image: var(--frame), linear-gradient(90deg, #000 10%, transparent 15%, transparent 85%, #000 90%), linear-gradient(0deg, #000 26%, transparent 36%);
     mask-position: center bottom, 0 0, 0 0;
   }
 }
