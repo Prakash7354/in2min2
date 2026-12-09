@@ -62,7 +62,7 @@ const live = () => ({
 
 // ── Your events: three in the host's account ──
 const ev = (o) => ({
-  owner_id: HOST, timezone: "Europe/London", ends_at: null, venue_address: null, parking: "unknown", parking_note: null, expected_guests: null, venue_capacity: null,
+  owner_id: HOST, timezone: "Europe/London", ends_at: null, venue_address: "Station Road, Reading RG1 1AA, United Kingdom", parking: "unknown", parking_note: null, expected_guests: null, venue_capacity: null,
   organiser_name: null, organiser_type: null, for_profit: null, charity_number: null, organiser_contact: null, languages: ["en"], landing_page_story: "",
   guest_note_box: "", post_event_thank_you: "", copy_translations: {}, cover_fit: "fill", motion: true, effect: "none", is_private: false, plan: "popup",
   cover_image_key: null, share_image_key: null, hero_keys: [], hero_motion: "zoomin", status: "published", closed_at: null, ...o,
@@ -91,9 +91,17 @@ const mineToggles = { [mine[0].id]: { rsvp: true, photo_wall: true, settings: { 
 
 const guests = [];
 // SEED_REPLIES=1: replies already in (oldest first) and two personal invitations
-// not answered, for the Replies panel. VENUE_CAP=120: the venue's safe capacity.
+// not answered, for the Replies panel. SEED_REPLIES=many: fourteen replies with full
+// names (the dashboard, 9 Dec 2026). VENUE_CAP=120: the venue's safe capacity.
 if (process.env.SEED_REPLIES) {
-  const seed = [["Asha Gurung", "attending", 3, "Can't wait!", ["vegetarian"]], ["Hari", "maybe", 2, "Hoping to come after work.", []],
+  const many = [["Priya Sharma", "attending", 3, "Can’t wait! Two of us are vegetarian.", ["vegetarian"]], ["Tom Whitfield", "maybe", 2, "Hoping to come after work.", []],
+    ["Fatima Khan", "declined", 1, "So sorry, we’re away. Happy birthday Sagar!", []], ["Aarav Thapa Magar", "attending", 4, "", ["vegetarian", "nut_allergy"]],
+    ["Grace Okafor", "attending", 2, "Wouldn’t miss it!", ["vegan"]], ["Bikash Rai", "attending", 1, "See you there", ["halal"]],
+    ["Sunita Gurung", "attending", 5, "Lots of love to the whole family 🎉", ["vegetarian", "dairy_free"]], ["Daniel Brooks", "maybe", 1, "", []],
+    ["Mei Ling Chen", "attending", 2, "", []], ["Hari Prasad Adhikari", "attending", 2, "We’ll bring a cake!", ["gluten_free"]],
+    ["Olivia Hart", "declined", 2, "Sorry, a wedding that day.", []], ["Jasmine Kaur", "attending", 3, "", ["vegetarian"]],
+    ["Kamala Shrestha", "attending", 2, "Congratulations Sagar!", []], ["Liam O’Connor", "maybe", 2, "Will confirm Friday.", []]];
+  const seed = process.env.SEED_REPLIES === "many" ? many : [["Asha Gurung", "attending", 3, "Can't wait!", ["vegetarian"]], ["Hari", "maybe", 2, "Hoping to come after work.", []],
     ["Kamala", "declined", 1, "So sorry, we're away.", []], ["Sunita & family", "attending", 4, "", ["vegetarian", "nut_allergy"]],
     ["Bikash", "attending", 1, "See you there", ["halal"]], ["Maya", "attending", 2, "", []]];
   seed.forEach(([n, st, size, note, food], i) => {

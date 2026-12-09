@@ -137,6 +137,13 @@ export function formatDate(date: string, withYear = true): string {
   return `${DAYS[dow]} ${p.d} ${MONTHS[p.m - 1]}${withYear ? " " + p.y : ""}`;
 }
 
+// "Saturday 2 January 2026": the whole day name and the year, for planning screens.
+export function longDate(date: string): string {
+  const p = parseDate(date);
+  if (!p) return "";
+  return new Date(Date.UTC(p.y, p.m - 1, p.d)).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
 // "12 noon", "2pm", "2:30pm"
 export function formatTime(time: string): string {
   const m = /^(\d{1,2}):(\d{2})$/.exec(time);
@@ -188,6 +195,14 @@ export function daysUntil(date: string, timezone: string, now: number): number |
   const t = parseDate(today);
   if (!t) return null;
   return Math.round((Date.UTC(p.y, p.m - 1, p.d) - Date.UTC(t.y, t.m - 1, t.d)) / 86_400_000);
+}
+
+// The days-to-go badge's ring (9 Dec 2026, owner): it fills over the last 60 days and
+// shifts from calm blue, through violet, to crimson as the day comes. Deep tones, because green and amber
+// disappear against the gold badge.
+export function countdownRing(days: number): { done: number; colour: string } {
+  const done = days <= 0 ? 1 : 1 - Math.min(days, 60) / 60;
+  return { done, colour: `hsl(${Math.round(222 + 123 * done)} 78% 34%)` };
 }
 
 export function directionsUrl(d: Pick<EventViewData, "venueName" | "venueAddress">): string | null {

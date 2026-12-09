@@ -7,7 +7,7 @@ import { applyLook, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY,
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
-import type { EventViewData } from "@/lib/event-view";
+import { longDate, type EventViewData } from "@/lib/event-view";
 
 // A date a few weeks ahead, so "Saturday 12 December" never looks out of date.
 function saturdayAhead(weeks: number, from = new Date()): string {
@@ -250,48 +250,62 @@ export function fullSample(kind: string): EventViewData {
 // community event), each reply with its note, "Send a reminder" and "Copy the
 // list", and the food needs ticked (0014), as the host sees them.
 export type DashReply = { name: string; status: "yes" | "maybe" | "no"; size?: number; note: string; ago: string };
-export type Dash = { title: string; when: string; coming: number; maybe: number; cant: number; fourth: [string, number]; bell: number;
+export type Dash = { kind: string; title: string; dateLong: string; venue: string[]; coming: number; maybe: number; cant: number; fourth: [string, number]; bell: number;
   food: [FoodNeed, number][]; replies: DashReply[] };
 export type HeroShow = { key: string; label: string; card: EventViewData; full: EventViewData; dash: Dash };
 
-function whenOf(d: EventViewData): string {
-  const day = d.date ? new Date(`${d.date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) : "";
-  return [day, d.venueName].filter(Boolean).join(" · ");
-}
-
 export function heroShows(): HeroShow[] {
-  const show = (key: string, label: string, card: EventViewData, dash: Omit<Dash, "title" | "when">): HeroShow =>
-    ({ key, label, card, full: fullSample(key), dash: { title: card.title, when: whenOf(card), ...dash } });
+  // `where` is the town and country that go under the venue's name (the real dashboard makes them from the address box).
+  const show = (key: string, label: string, card: EventViewData, where: [string, string], dash: Omit<Dash, "kind" | "title" | "dateLong" | "venue">): HeroShow =>
+    ({ key, label, card, full: fullSample(key), dash: { kind: key, title: card.title, dateLong: longDate(card.date), venue: [card.venueName, ...where].filter(Boolean), ...dash } });
   return [
-    show("birthday", "Birthday", heroSample(), { coming: 41, maybe: 6, cant: 4, fourth: ["Not replied", 18], bell: 3, food: [["vegetarian", 9], ["vegan", 2], ["nut_allergy", 1]], replies: [
-      { name: "Priya", status: "yes", size: 3, note: "Can’t wait! Two of us are vegetarian 🌱", ago: "2 min ago" },
-      { name: "Tom", status: "maybe", size: 2, note: "Hoping to come after work.", ago: "1 hour ago" },
-      { name: "Fatima", status: "no", note: "So sorry, we’re away. Happy birthday Sagar! 🎉", ago: "Yesterday" },
+    show("birthday", "Birthday", heroSample(), ["Reading", "United Kingdom"], { coming: 41, maybe: 6, cant: 4, fourth: ["Not replied", 18], bell: 3, food: [["nut_allergy", 1], ["vegetarian", 9], ["vegan", 2]], replies: [
+      { name: "Priya Sharma", status: "yes", size: 3, note: "Can’t wait! Two of us are vegetarian 🌱", ago: "2 min ago" },
+      { name: "Tom Whitfield", status: "maybe", size: 2, note: "Hoping to come after work.", ago: "1 hour ago" },
+      { name: "Aarav Thapa Magar", status: "yes", size: 4, note: "", ago: "3 hours ago" },
+      { name: "Fatima Khan", status: "no", note: "So sorry, we’re away. Happy birthday Sagar! 🎉", ago: "Yesterday" },
+      { name: "Grace Okafor", status: "yes", size: 2, note: "Wouldn’t miss it!", ago: "Yesterday" },
+      { name: "Daniel Brooks", status: "maybe", size: 1, note: "", ago: "2 days ago" },
     ] }),
-    show("pasni", "Pasni", kindSample("pasni"), { coming: 52, maybe: 5, cant: 3, fourth: ["Not replied", 11], bell: 2, food: [["vegetarian", 14], ["vegan", 3], ["dairy_free", 1]], replies: [
-      { name: "Bimala", status: "yes", size: 4, note: "Blessings to little Jeena 🙏 One of us is vegan.", ago: "5 min ago" },
-      { name: "Dipak", status: "yes", size: 2, note: "We’ll be there for the ceremony.", ago: "2 hours ago" },
-      { name: "Gita", status: "no", note: "Sorry to miss it. Lots of love to Jeena 💛", ago: "Yesterday" },
+    show("pasni", "Pasni", kindSample("pasni"), ["Reading", "United Kingdom"], { coming: 52, maybe: 5, cant: 3, fourth: ["Not replied", 11], bell: 2, food: [["vegetarian", 14], ["vegan", 3], ["dairy_free", 1]], replies: [
+      { name: "Bimala Gurung", status: "yes", size: 4, note: "Blessings to little Jeena 🙏 One of us is vegan.", ago: "5 min ago" },
+      { name: "Dipak Adhikari", status: "yes", size: 2, note: "We’ll be there for the ceremony.", ago: "2 hours ago" },
+      { name: "Emma Collins", status: "yes", size: 3, note: "", ago: "4 hours ago" },
+      { name: "Gita Shrestha", status: "no", note: "Sorry to miss it. Lots of love to Jeena 💛", ago: "Yesterday" },
+      { name: "Rohan Mehta", status: "maybe", size: 2, note: "Will confirm after the weekend.", ago: "Yesterday" },
+      { name: "Sunita Rai", status: "yes", size: 5, note: "", ago: "2 days ago" },
     ] }),
-    show("wedding", "Wedding", heroWedding(), { coming: 128, maybe: 14, cant: 9, fourth: ["Not replied", 37], bell: 5, food: [["vegetarian", 38], ["halal", 12], ["vegan", 6], ["nut_allergy", 3]], replies: [
-      { name: "Simran", status: "yes", size: 2, note: "Congratulations! ❤️ One vegetarian meal, please.", ago: "Just now" },
-      { name: "Arjun", status: "maybe", size: 3, note: "Waiting to hear about leave. Will confirm soon.", ago: "3 hours ago" },
-      { name: "Sarah", status: "no", note: "Sorry we’ll miss it. Sending love from Hong Kong!", ago: "Yesterday" },
+    show("wedding", "Wedding", heroWedding(), ["Reading", "United Kingdom"], { coming: 128, maybe: 14, cant: 9, fourth: ["Not replied", 37], bell: 5, food: [["nut_allergy", 3], ["vegetarian", 38], ["halal", 12], ["vegan", 6]], replies: [
+      { name: "Simran Kaur", status: "yes", size: 2, note: "Congratulations! ❤️ One vegetarian meal, please.", ago: "Just now" },
+      { name: "Arjun Nair", status: "maybe", size: 3, note: "Waiting to hear about leave. Will confirm soon.", ago: "3 hours ago" },
+      { name: "Oliver Hughes", status: "yes", size: 2, note: "", ago: "5 hours ago" },
+      { name: "Sarah Lim", status: "no", note: "Sorry we’ll miss it. Sending love from Hong Kong!", ago: "Yesterday" },
+      { name: "Imran Siddiqui", status: "yes", size: 4, note: "Halal for the four of us, please.", ago: "Yesterday" },
+      { name: "Maya Thapa", status: "yes", size: 2, note: "", ago: "2 days ago" },
     ] }),
-    show("lhosar", "Lhosar", kindSample("lhosar"), { coming: 236, maybe: 31, cant: 12, fourth: ["Waiting list", 8], bell: 4, food: [["vegetarian", 61], ["halal", 9], ["gluten_free", 4]], replies: [
-      { name: "Suman", status: "yes", size: 5, note: "Lhosar ko shubhakamana! 🎉 Is there vegetarian food?", ago: "10 min ago" },
-      { name: "Maya", status: "yes", size: 2, note: "We’ll join the cultural dance 💃", ago: "1 hour ago" },
-      { name: "Dil", status: "maybe", size: 4, note: "Coming if the children finish football in time.", ago: "Today" },
+    show("lhosar", "Lhosar", kindSample("lhosar"), ["Reading", "United Kingdom"], { coming: 236, maybe: 31, cant: 12, fourth: ["Waiting list", 8], bell: 4, food: [["vegetarian", 61], ["halal", 9], ["gluten_free", 4]], replies: [
+      { name: "Suman Tamang", status: "yes", size: 5, note: "Lhosar ko shubhakamana! 🎉 Is there vegetarian food?", ago: "10 min ago" },
+      { name: "Maya Lama", status: "yes", size: 2, note: "We’ll join the cultural dance 💃", ago: "1 hour ago" },
+      { name: "Dil Bahadur Gurung", status: "maybe", size: 4, note: "Coming if the children finish football in time.", ago: "Today" },
+      { name: "Chloe Bennett", status: "yes", size: 2, note: "", ago: "Today" },
+      { name: "Pema Sherpa", status: "yes", size: 3, note: "", ago: "Yesterday" },
+      { name: "Hannah Price", status: "no", note: "Wishing you all a happy Lhosar!", ago: "Yesterday" },
     ] }),
-    show("anniversary", "Anniversary", kindSample("anniversary"), { coming: 46, maybe: 4, cant: 2, fourth: ["Not replied", 6], bell: 2, food: [["vegetarian", 11], ["gluten_free", 2], ["dairy_free", 1]], replies: [
-      { name: "Neha", status: "yes", size: 2, note: "So happy for you both 💛 A no-sugar dessert for Dad, please.", ago: "15 min ago" },
-      { name: "Raj", status: "yes", size: 4, note: "Wouldn’t miss it! Congratulations!", ago: "2 hours ago" },
-      { name: "Laxmi", status: "no", note: "Sorry, we’re in Nepal. Happy anniversary! 🌹", ago: "Yesterday" },
+    show("anniversary", "Anniversary", kindSample("anniversary"), ["Reading", "United Kingdom"], { coming: 46, maybe: 4, cant: 2, fourth: ["Not replied", 6], bell: 2, food: [["vegetarian", 11], ["gluten_free", 2], ["dairy_free", 1]], replies: [
+      { name: "Neha Joshi", status: "yes", size: 2, note: "So happy for you both 💛 A no-sugar dessert for Dad, please.", ago: "15 min ago" },
+      { name: "Raj Patel", status: "yes", size: 4, note: "Wouldn’t miss it! Congratulations!", ago: "2 hours ago" },
+      { name: "Margaret Ellis", status: "yes", size: 2, note: "", ago: "4 hours ago" },
+      { name: "Laxmi Poudel", status: "no", note: "Sorry, we’re in Nepal. Happy anniversary! 🌹", ago: "Yesterday" },
+      { name: "George Adeyemi", status: "maybe", size: 2, note: "", ago: "Yesterday" },
+      { name: "Anita Shah", status: "yes", size: 3, note: "Gluten-free for one, please.", ago: "2 days ago" },
     ] }),
-    show("reunion", "Reunion", kindSample("reunion"), { coming: 86, maybe: 10, cant: 7, fourth: ["Not replied", 22], bell: 3, food: [["vegetarian", 15], ["halal", 4], ["gluten_free", 2]], replies: [
-      { name: "Bikash", status: "yes", size: 2, note: "25 years! Can’t wait to see the old faces 👋", ago: "Just now" },
-      { name: "Nabin", status: "yes", size: 1, note: "Vegetarian, please. See you all there!", ago: "1 hour ago" },
-      { name: "Dipak", status: "no", note: "Sorry, I’m overseas that week. Cheers to all!", ago: "Yesterday" },
+    show("reunion", "Reunion", kindSample("reunion"), ["Reading", "United Kingdom"], { coming: 86, maybe: 10, cant: 7, fourth: ["Not replied", 22], bell: 3, food: [["vegetarian", 15], ["halal", 4], ["gluten_free", 2]], replies: [
+      { name: "Bikash Limbu", status: "yes", size: 2, note: "25 years! Can’t wait to see the old faces 👋", ago: "Just now" },
+      { name: "Nabin Rana", status: "yes", size: 1, note: "Vegetarian, please. See you all there!", ago: "1 hour ago" },
+      { name: "James Whitaker", status: "yes", size: 2, note: "", ago: "3 hours ago" },
+      { name: "Dipak Thapa", status: "no", note: "Sorry, I’m overseas that week. Cheers to all!", ago: "Yesterday" },
+      { name: "Krishna Pun", status: "maybe", size: 2, note: "", ago: "Yesterday" },
+      { name: "Tariq Ahmed", status: "yes", size: 1, note: "", ago: "2 days ago" },
     ] }),
   ];
 }

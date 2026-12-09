@@ -72,8 +72,8 @@ export function DetailsPanel() {
             onChange={(e) => update((x) => ({ ...x, venueName: e.target.value }))} />
           <Needed show={flagMissing && !d.venueName.trim()} />
         </div>
-        <Field label="Address and postcode" hint="Guests get a Directions button that opens maps on their phone.">
-          <textarea className="b2-input b2-textarea" rows={2} value={d.venueAddress} maxLength={300} placeholder="Street, town and postcode"
+        <Field label="Address and postcode" hint="Guests get a Directions button that opens maps on their phone. Your Replies screen shows the town and country, not the postcode.">
+          <textarea className="b2-input b2-textarea" rows={2} value={d.venueAddress} maxLength={300} placeholder="Street, town, country, postcode"
             onChange={(e) => update((x) => ({ ...x, venueAddress: e.target.value }))} />
         </Field>
         <div className="b2-field">

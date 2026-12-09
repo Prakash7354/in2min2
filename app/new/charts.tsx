@@ -5,12 +5,15 @@
 // Coming green, Maybe gold, Can't come rose, Waiting slate (the same in the
 // light and dark looks, each chosen to pass 3:1 against its page).
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export type Slice = { key: string; label: string; n: number; colour: string; unit?: string };
 
 // The answers, in the order they are drawn and listed.
-export const ANSWER_COLOURS = { coming: "#1e7a55", maybe: "#b8862b", cant: "#a33a4b", waiting: "#34476f" } as const;
+// Each reads a CSS variable first so the dark data panel on Replies (9 Dec 2026) can use lighter ones.
+export const ANSWER_COLOURS = {
+  coming: "var(--a-coming, #1e7a55)", maybe: "var(--a-maybe, #b8862b)", cant: "var(--a-cant, #a33a4b)", waiting: "var(--a-waiting, #34476f)",
+} as const;
 
 export function answerSlices(t: { coming: number; maybe: number; cant: number; waiting: number }): Slice[] {
   return [
@@ -28,7 +31,7 @@ function Ring({ slices, size, r, w, gap, className }: { slices: Slice[]; size: n
   let off = 0;
   return (
     <svg className={className} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--b2-s3)" strokeWidth={w} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--ring-track, var(--b2-s3))" strokeWidth={w} />
       {total > 0 && slices.filter((s) => s.n > 0).map((s) => {
         const len = (s.n / total) * C;
         const el = (
@@ -98,14 +101,15 @@ export function Spark({ values, caption }: { values: number[]; caption: [string,
 // Horizontal bars with the number at the end (food needs). Each bar is a button: tap one to
 // show only those replies (tap again for all).
 export function HBars({ rows, active, onPick }: {
-  rows: { key: string; label: string; icon?: string; n: number; alert?: boolean }[]; active?: string; onPick?: (key: string) => void;
+  rows: { key: string; label: string; icon?: ReactNode; colour?: string; n: number; alert?: boolean }[]; active?: string; onPick?: (key: string) => void;
 }) {
   const max = Math.max(...rows.map((r) => r.n), 1);
   return (
     <div className="b2-hbars">
       {rows.map((r) => (
-        <button key={r.key} type="button" className="b2-hbar" data-alert={r.alert ? "" : undefined} aria-pressed={active === r.key} onClick={() => onPick?.(r.key)}>
-          <span>{r.icon && <span aria-hidden="true">{r.icon}</span>}{r.label}</span>
+        <button key={r.key} type="button" className="b2-hbar" data-alert={r.alert ? "" : undefined} aria-pressed={active === r.key} onClick={() => onPick?.(r.key)}
+          style={r.colour ? ({ "--bar": r.colour } as CSSProperties) : undefined}>
+          <span>{r.icon && <span aria-hidden="true" className="b2-hbar-ic">{r.icon}</span>}{r.label}</span>
           <span><i style={{ width: `${(r.n / max) * 100}%` }} /></span>
           <b>{r.n}</b>
         </button>

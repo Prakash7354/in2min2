@@ -1,0 +1,219 @@
+"use client";
+
+// The host's Replies dashboard, drawn in two parts (9 Dec 2026, owner's brief):
+// a dark data panel (what kind of event, its title, day, date and year, the
+// venue as place / town / country with a tap to Google Maps, a countdown badge,
+// the ring of answers, places left, food needs each in its own colour), and
+// below it the replies, grouped by answer in thin rows, each with its time on
+// the right of the message. On a laptop the panel sits beside the list.
+
+import { useState } from "react";
+import { Icon, type IconName } from "@/components/icons";
+import { FoodIcon, foodColour } from "@/components/food-icons";
+import { AppIcon } from "@/components/app-icons";
+import { eventType } from "@/lib/catalog";
+import { countdownRing, directionsUrl, longDate } from "@/lib/event-view";
+import { venueLines } from "@/lib/venue-lines";
+import { whatsappUrl } from "@/lib/share";
+import { foodLabel } from "@/lib/catalog";
+import { foodOf, isAllergy, type Reply } from "../builder/replies";
+import { TYPE_ART } from "./kinds";
+import { AnswerDonut, HBars, Meter, Spark } from "./charts";
+import type { Slice } from "./charts";
+
+const KIND_SHORT = (label: string) => label.replace(/\s*\(.*\)\s*/, "").trim();
+
+// The kind of event as a small coloured tile and its name (the tile colours are the ones on the first screen).
+export function KindChip({ kind }: { kind: string | null }) {
+  const t = kind ? eventType(kind) : undefined;
+  const art = kind ? TYPE_ART[kind] : undefined;
+  if (!t || !art) return null;
+  return (
+    <span className="b2-dash-kind">
+      <span className="b2-kindtile" aria-hidden="true" style={{ background: `linear-gradient(145deg, ${art.from}, ${art.to})` }}><Icon name={art.icon} className="" /></span>
+      <span>{KIND_SHORT(t.label)}</span>
+    </span>
+  );
+}
+
+// Days to go as a gold badge. The ring fills as the day comes closer (the last 60 days).
+export function CountdownBadge({ days }: { days: number }) {
+  const R = 27, C = 2 * Math.PI * R;
+  const { done, colour } = countdownRing(days);
+  const big = days === 0 ? "Today" : days === 1 ? "Tomorrow" : String(days);
+  return (
+    <div className="b2-cd" data-soon={days <= 7 ? "" : undefined} role="img" aria-label={days === 0 ? "The event is today" : days === 1 ? "The event is tomorrow" : `${days} days to go`}>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r={R} fill="none" stroke="rgba(42,31,6,.18)" strokeWidth="4.5" />
+        <circle cx="32" cy="32" r={R} fill="none" stroke={colour} strokeWidth="5" strokeLinecap="round" strokeDasharray={`${Math.max(done * C, 2)} ${C}`} />
+      </svg>
+      <span><strong data-word={days <= 1 ? "" : undefined}>{big}</strong>{days > 1 && <small>days to go</small>}{days === 0 && <small>enjoy it!</small>}</span>
+    </div>
+  );
+}
+
+type HeroProps = {
+  kind: string | null; title: string; date: string; startTime?: string; venueName: string; venueAddress: string;
+  days: number | null; showBadge: boolean;
+  slices: Slice[]; centre: { n: number; label: string }; charts: boolean;
+  nums: { coming: number; maybe: number; cant: number; waiting: number };
+  left: { left: number; capacity: number } | null;
+  daily: number[] | null;
+  food: { key: string; label: string; n: number }[];
+  active: string; onPickFood: (key: string) => void;
+};
+
+export function DashHero(p: HeroProps) {
+  const lines = venueLines(p.venueName, p.venueAddress);
+  const maps = directionsUrl({ venueName: p.venueName, venueAddress: p.venueAddress });
+  // Safety first: an allergy is always the first bar.
+  const food = [...p.food].sort((a, b) => Number(isAllergy(b.key as never)) - Number(isAllergy(a.key as never)));
+  return (
+    <section className="b2-dash" aria-label="Your event at a glance">
+      <div className="b2-dash-top">
+        <KindChip kind={p.kind} />
+        {p.showBadge && p.days !== null && p.days >= 0 && <CountdownBadge days={p.days} />}
+      </div>
+      <h2 className="b2-dash-title">{p.title}</h2>
+      {p.date && <p className="b2-dash-date"><Icon name="calendar" className="" />{longDate(p.date)}</p>}
+      {lines.length > 0 && (maps ? (
+        <a className="b2-dash-venue" href={maps} target="_blank" rel="noreferrer" aria-label={`${lines.join(", ")}. Open in Google Maps`}>
+          <Icon name="pin" className="" />
+          <span>{lines.map((l, i) => <span key={i} data-first={i === 0 ? "" : undefined}>{l}</span>)}</span>
+          <small>Open in Maps</small>
+        </a>
+      ) : <div className="b2-dash-venue"><Icon name="pin" className="" /><span>{lines.map((l, i) => <span key={i}>{l}</span>)}</span></div>)}
+
+      <div className="b2-dash-sec">
+        {p.charts ? (
+          <AnswerDonut slices={p.slices} centre={p.centre} />
+        ) : (
+          <div className="b2-dash-nums">
+            {([["Coming", p.nums.coming, "people"], ["Maybe", p.nums.maybe, "people"], ["Can't come", p.nums.cant, p.nums.cant === 1 ? "reply" : "replies"], ["Waiting", p.nums.waiting, "people"]] as const).map(([k, n, unit]) => (
+              <div key={k}><span>{k}</span><strong>{n}</strong><small>{unit}</small></div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {p.left && (
+        <div className="b2-dash-sec b2-dash-left" data-full={p.left.left === 0 ? "" : undefined}>
+          <div><span>Places left</span><strong>{p.left.left === 0 ? "Full" : p.left.left}</strong></div>
+          <Meter part={p.left.capacity - p.left.left} of={p.left.capacity} />
+          <small>{p.left.left === 0 ? "New replies join the waiting list" : `of ${p.left.capacity} at the venue`}</small>
+        </div>
+      )}
+
+      {food.length > 0 && (
+        <div className="b2-dash-sec" aria-label="Food needs, in replies">
+          <h3>Food needs</h3>
+          <HBars rows={food.map((f) => ({ key: `need:${f.key}`, label: f.label, icon: <FoodIcon k={f.key} size={20} dark />, colour: foodColour(f.key, true), n: f.n, alert: isAllergy(f.key as never) }))}
+            active={p.active} onPick={p.onPickFood} />
+          <small className="b2-dash-hint">Number of replies. Tap one to see who.</small>
+        </div>
+      )}
+
+      {p.daily && (
+        <div className="b2-dash-sec">
+          <h3>Replies each day</h3>
+          <Spark values={p.daily} caption={["14 days ago", "Today"]} />
+        </div>
+      )}
+    </section>
+  );
+}
+
+// ───────── The replies, grouped by answer ─────────
+
+const GROUPS: { status: Reply["rsvp_status"]; label: string; icon: IconName | "maybe" }[] = [
+  { status: "attending", label: "Coming", icon: "check" },
+  { status: "maybe", label: "Maybe", icon: "maybe" },
+  { status: "declined", label: "Can't come", icon: "close" },
+  { status: "waitlist", label: "Waiting list", icon: "hourglass" },
+];
+
+export type ReplyItem = { r: Reply; no: number };
+
+export function ReplyGroups({ items, ago, twice, ended, link, thankYouLink, thankYouMessage, onRemove, say }: {
+  items: ReplyItem[]; ago: (iso: string | null) => string; twice: Set<string>; ended: boolean; link: string | null;
+  thankYouLink: (r: Reply) => string | null; thankYouMessage: (r: Reply) => string;
+  onRemove: (id: string) => Promise<boolean>; say: (m: string) => void;
+}) {
+  const [folded, setFolded] = useState<Set<string>>(new Set());
+  const [open, setOpen] = useState<string | null>(null);
+  const [confirm, setConfirm] = useState<string | null>(null);
+  const flip = (s: string) => setFolded((f) => { const n = new Set(f); if (n.has(s)) n.delete(s); else n.add(s); return n; });
+  return (
+    <div className="b2-rgroups">
+      {GROUPS.map((g) => {
+        const rows = items.filter((x) => x.r.rsvp_status === g.status);
+        if (!rows.length) return null;
+        const people = rows.reduce((a, x) => a + x.r.party_size, 0);
+        const shut = folded.has(g.status);
+        return (
+          <section key={g.status} className="b2-rgroup" data-status={g.status}>
+            <button type="button" className="b2-rgroup-head" aria-expanded={!shut} onClick={() => flip(g.status)}>
+              <span className="b2-rgroup-ic" aria-hidden="true">{g.icon === "maybe" ? "?" : <Icon name={g.icon} className="" />}</span>
+              <strong>{g.label}</strong>
+              <span className="b2-rgroup-n">
+                {rows.length} {rows.length === 1 ? "reply" : "replies"}{g.status !== "declined" && <> · {people} {people === 1 ? "person" : "people"}</>}
+              </span>
+              <Icon name="next" className="b2-rgroup-chev" />
+            </button>
+            {!shut && (
+              <div className="b2-rgroup-body">
+                {rows.map(({ r, no }) => {
+                  const needs = foodOf(r);
+                  const note = r.rsvp_note?.trim();
+                  const isOpen = open === r.id;
+                  const first = r.full_name.trim().split(/\s+/)[0] || r.full_name;
+                  const when = ago(r.rsvp_at ?? r.created_at);
+                  const meta = (
+                    <>
+                      {r.rsvp_status !== "declined" && <span className="b2-ppl" aria-label={`${r.party_size} ${r.party_size === 1 ? "person" : "people"}`}><Icon name="people" className="" />{r.party_size}</span>}
+                      {needs.length > 0 && (
+                        <span className="b2-rrow-food" aria-label={`Food needs: ${needs.map(foodLabel).join(", ")}`}>
+                          {needs.map((k) => <span key={k} className="b2-fi" data-alert={isAllergy(k) ? "" : undefined} title={foodLabel(k)}><FoodIcon k={k} size={16} /></span>)}
+                        </span>
+                      )}
+                    </>
+                  );
+                  return (
+                    <div key={r.id} className="b2-rrow" data-open={isOpen ? "" : undefined}>
+                      <button type="button" className="b2-rrow-main" data-note={note ? "" : undefined} aria-expanded={isOpen}
+                        onClick={() => { setOpen(isOpen ? null : r.id); setConfirm(null); }}>
+                        <span className="b2-num" aria-label={`Reply ${no}`}>{no}</span>
+                        <span className="b2-rrow-name">{r.full_name}</span>
+                        <span className="b2-rrow-meta">{meta}{!note && <span className="b2-rrow-ago">{when}</span>}</span>
+                        {note && <span className="b2-rrow-note">&ldquo;{note}&rdquo;</span>}
+                        {note && <span className="b2-rrow-ago">{when}</span>}
+                      </button>
+                      {isOpen && (
+                        <div className="b2-rrow-more">
+                          {twice.has(r.full_name.trim().toLowerCase()) && <p className="b2-small" style={{ margin: 0 }}>Same name as another reply.</p>}
+                          <div className="b2-chips">
+                            {ended && link && (
+                              <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(thankYouLink(r) ?? link, thankYouMessage(r))} target="_blank" rel="noreferrer">
+                                <AppIcon app="whatsapp" bare size={18} />Send {first} a thank-you
+                              </a>
+                            )}
+                            {confirm === r.id ? (
+                              <>
+                                <button type="button" className="b2-chip b2-chip-sm" onClick={async () => { setConfirm(null); say((await onRemove(r.id)) ? "Reply removed." : "Couldn't remove it. Only the owner and co-hosts can."); }}>Yes, remove</button>
+                                <button type="button" className="b2-chip b2-chip-sm" onClick={() => setConfirm(null)}>Keep</button>
+                              </>
+                            ) : <button type="button" className="b2-chip b2-chip-sm" onClick={() => setConfirm(r.id)}><Icon name="trash" className="" />Remove this reply</button>}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}

@@ -144,8 +144,8 @@ export default function Builder2() {
   const placeKey = nav.panel ? `p:${nav.panel}` : `s:${nav.screen}`;
   // Laptops: the live preview beside the builder, once there's an event to
   // show (not on the welcome or the first question, nor beside the full
-  // preview). #b2 carries it, so the bottom bar (portalled there) can line up.
-  const side = !!draft.eventType && !["welcome", "what"].includes(nav.screen) && nav.panel !== "preview";
+  // preview, nor on Replies, which uses the width for its own two columns). #b2 carries it, so the bottom bar (portalled there) can line up.
+  const side = !!draft.eventType && !["welcome", "what"].includes(nav.screen) && nav.panel !== "preview" && nav.panel !== "replies";
   useEffect(() => {
     const root = document.getElementById("b2");
     if (!root) return;
@@ -414,7 +414,7 @@ export default function Builder2() {
     <B2Context.Provider value={ctx}>
       <MotionConfig reducedMotion="user">
         <div className="b2-desk">
-          <div className="b2-shell" data-wide={placeKey === "s:home" ? "" : undefined}>
+          <div className="b2-shell" data-wide={placeKey === "s:home" ? "" : undefined} data-dash={placeKey === "p:replies" ? "" : undefined}>
             <AnimatePresence mode="wait" custom={dir} initial={false} onExitComplete={() => window.scrollTo(0, scrollTo.current)}>
               <motion.div key={placeKey} custom={dir} variants={slide} initial="enter" animate="centre" exit="exit" transition={spring}>
                 {nav.panel ? <PanelView panel={nav.panel} /> : nav.screen === "home" ? <Home /> : <QuickScreen screen={nav.screen} />}
