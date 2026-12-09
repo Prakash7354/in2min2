@@ -6,7 +6,7 @@
 // the real reflection, vertical and horizontal", not only weddings). Files in
 // public/site, sources in docs/reference/site-images.md.
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheerFloats, LiveOverlay } from "@/components/live/cheers";
 import { PhotoWheel } from "@/components/photos/photo-wheel";
 import type { Cheer, Float } from "@/lib/live";
@@ -44,16 +44,7 @@ export function WheelDemo({ vars, tv = false, hero = false, kind = "birthday", m
     return () => window.clearInterval(t);
   }, []);
   const floats: Float[] = (["love", "clap", "party", "love"] as const).map((emoji, i) => ({ key: `f${round}-${i}`, emoji }));
-  if (hero) {
-    return (
-      <div className="ev-frame s-tvframe">
-        <div className="ev-root ev-tv" style={vars} data-motion="on" data-cheers="off">
-          <PhotoWheel size="tv" level eventId="site" photos={heroPhotos(kind)} stars={[]} arrivals={{ ids: [], n: 0 }} motion={motion} celebrate={false}
-            sky="night" srcOf={(p) => `/site/${p.id}.jpg`} />
-        </div>
-      </div>
-    );
-  }
+  if (hero) return <HeroWheel vars={vars} kind={kind} motion={motion} />;
   if (tv) {
     return (
       <div className="ev-frame s-tvframe">
@@ -73,6 +64,50 @@ export function WheelDemo({ vars, tv = false, hero = false, kind = "birthday", m
           <LiveOverlay cheers={CHEERS} />
           <CheerFloats floats={floats} />
         </div>
+      </div>
+    </div>
+  );
+}
+
+// The hero's wheel: a still picture of five photos is there from the first paint, and the turning wheel fades in
+// over it once its first card is really in place (it needs the page's scripts and the photos first, which on a
+// slow phone is several seconds). Nothing is ever an empty box (owner, 9 Dec 2026: "different things appear and
+// disappear as it loads").
+function HeroWheel({ vars, kind, motion }: { vars: React.CSSProperties; kind: string; motion: boolean }) {
+  const photos = heroPhotos(kind);
+  const box = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const started = performance.now();
+    const look = () => {
+      const shown = [...(box.current?.querySelectorAll<HTMLElement>(".ev-wheelCard") ?? [])].some((c) => Number(c.style.opacity) > 0.9);
+      if (shown || performance.now() - started > 8000) { setLive(true); return; }
+      raf = requestAnimationFrame(look);
+    };
+    raf = requestAnimationFrame(look);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  // left to right: the back-left, left, front, right and back-right cards, each smaller and dimmer farther round
+  const spots = [
+    { id: photos[3]?.id, x: 8, h: 44, o: 0.5 },
+    { id: photos[1]?.id, x: 27, h: 58, o: 0.8 },
+    { id: photos[2]?.id, x: 73, h: 58, o: 0.8 },
+    { id: photos[4]?.id, x: 92, h: 44, o: 0.5 },
+    { id: photos[0]?.id, x: 50, h: 76, o: 1 },
+  ];
+  return (
+    <div className="ev-frame s-tvframe">
+      <div className="s-tvposter" data-live={live ? "" : undefined} aria-hidden="true">
+        {spots.map((p, i) => p.id && (
+          // eslint-disable-next-line @next/next/no-img-element -- a plain still picture, so it is there before any script runs
+          <img key={p.id} src={`/site/${p.id}.jpg`} alt="" width={300} height={400} loading="eager" decoding="async" fetchPriority={i === 4 ? "high" : "auto"}
+            style={{ left: `${p.x}%`, height: `${p.h}%`, opacity: p.o, zIndex: i === 4 ? 2 : 1 }} />
+        ))}
+      </div>
+      <div ref={box} className="ev-root ev-tv s-tvlive" data-live={live ? "" : undefined} style={vars} data-motion="on" data-cheers="off">
+        <PhotoWheel size="tv" level eventId="site" photos={photos} stars={[]} arrivals={{ ids: [], n: 0 }} motion={motion} celebrate={false}
+          sky="night" srcOf={(p) => `/site/${p.id}.jpg`} />
       </div>
     </div>
   );

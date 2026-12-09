@@ -21,7 +21,9 @@ import { daysUntil } from "@/lib/event-view";
 import { CountdownRing } from "@/components/countdown-ring";
 import type { Dash, HeroShow } from "@/lib/site-samples";
 
-const EVERY = 5500;
+// The examples change slowly (8 s), and only for one full round: after the sixth the top of the page settles on the first example
+// and stays still, so it never keeps moving while someone reads (owner, 9 Dec 2026). Tapping a button still chooses one.
+const EVERY = 8000;
 const STATUS = { yes: "Coming", maybe: "Maybe", no: "Can’t come" } as const;
 
 export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[]; now: number; tvVars: React.CSSProperties; children: React.ReactNode }) {
@@ -39,7 +41,12 @@ export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[
   }, []);
   useEffect(() => {
     if (held || !seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => setAt((i) => (i + 1) % shows.length), EVERY);
+    let steps = 0;
+    const t = window.setInterval(() => {
+      steps += 1;
+      setAt((i) => (i + 1) % shows.length);
+      if (steps >= shows.length) window.clearInterval(t);
+    }, EVERY);
     return () => window.clearInterval(t);
   }, [held, seen, shows.length]);
   const pos = (i: number) => (i === at ? "on" : i === (at - 1 + shows.length) % shows.length ? "gone" : "next");

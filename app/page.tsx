@@ -93,11 +93,16 @@ export default function Home() {
   const shows = heroShows();
   const bigDay = bigDaySample();
   const wedding = heroWedding();
+  // The first example's border art (Peonies and bubbly), asked for in the page's head so the invitation in the hero
+  // phone is whole at its first paint, not filled in several seconds later (9 Dec 2026). Keep in step with the first `show()` in heroShows().
   const family = PLANS.filter((p) => ["popup", "season", "half_year", "keepsake"].includes(p.key));
   return (
     <div className="s-site">
       {/* What in2min2 is, for Google, Bing and AI assistants (lib/site-facts.ts). */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd(now)).replace(/</g, "\\u003c") }} />
+      {/* The first hero example's border art (Peonies and bubbly), so the hero phone's invitation is whole at first paint, not filled in seconds later (9 Dec 2026). Keep in step with the first show() in heroShows(). */}
+      <link rel="preload" as="image" href="/art/frames/bubbly-blooms-top.webp" fetchPriority="high" />
+      <link rel="preload" as="image" href="/art/frames/bubbly-blooms-bottom.webp" fetchPriority="high" />
       <SiteHeader />
 
       <main>
