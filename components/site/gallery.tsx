@@ -3,7 +3,10 @@
 // The home page's gallery of invitations (owner, 9 Dec 2026: "our product is
 // the invitation card, not the events"). The cards are the real invitations
 // (made on the server, passed in as `node`); a row of pills picks one kind of
-// event. The top menu's "Invitations" list links here as /#invitations-{type},
+// event. (Stage and shelf, 9 Dec 2026, owner: it felt "all over the place".)
+// Four families of occasion are the tabs; one big card stands on the stage, the
+// family's other designs sit on a shelf under it, and every card sits in the
+// same fixed-height frame so nothing is taller than its neighbour. The top menu's "Invitations" list links here as /#invitations-{type},
 // so the hash picks the kind. Try it free opens the builder on that kind
 // (/new?type=), with nothing saved until the host publishes.
 
@@ -14,15 +17,26 @@ export type GalleryItem = { id: string; type: string; name: string; pill: string
 
 const PREFIX = "invitations-";
 
+// The tabs. Every kind of event sits in exactly one family (owner, 9 Dec 2026).
+export const FAMILIES: { id: string; name: string; kinds: string[] }[] = [
+  { id: "love", name: "Weddings & love", kinds: ["wedding", "engagement", "anniversary"] },
+  { id: "party", name: "Birthdays & parties", kinds: ["birthday", "party", "new-year", "reunion"] },
+  { id: "culture", name: "Family & cultural", kinds: ["pasni", "bratabandha", "ceremony", "lhosar", "mela"] },
+  { id: "community", name: "Seasons & community", kinds: ["christmas", "community", "charity", "corporate", "sport", "memorial"] },
+];
+const familyOf = (type: string) => FAMILIES.find((f) => f.kinds.includes(type))?.id ?? FAMILIES[0]!.id;
+
 export function Gallery({ items }: { items: GalleryItem[] }) {
-  const [kind, setKind] = useState("all");
+  const [family, setFamily] = useState(FAMILIES[0]!.id);
+  const [pickedId, setPickedId] = useState<string | null>(null);
 
   const fromHash = useCallback((scroll: boolean) => {
     const h = window.location.hash.replace("#", "");
-    if (h === "invitations" || h === "events") { setKind("all"); if (scroll) document.getElementById("invitations")?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (h === "invitations" || h === "events") { setFamily(FAMILIES[0]!.id); setPickedId(null); if (scroll) document.getElementById("invitations")?.scrollIntoView({ behavior: "smooth" }); return; }
     if (!h.startsWith(PREFIX)) return;
     const t = h.slice(PREFIX.length);
-    setKind(items.some((i) => i.type === t) ? t : "all");
+    const first = items.find((i) => i.type === t);
+    if (first) { setFamily(familyOf(t)); setPickedId(first.id); }
     if (scroll) document.getElementById("invitations")?.scrollIntoView({ behavior: "smooth" });
   }, [items]);
 
@@ -33,34 +47,44 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
     return () => { window.clearTimeout(first); window.removeEventListener("hashchange", on); };
   }, [fromHash]);
 
-  const pick = (t: string) => {
-    setKind(t);
-    history.replaceState(null, "", t === "all" ? "#invitations" : `#${PREFIX}${t}`);
-  };
-  const pills = items.filter((i, n) => items.findIndex((x) => x.type === i.type) === n);
-  const shown = kind === "all" ? items : items.filter((i) => i.type === kind);
+  const shelf = items.filter((i) => familyOf(i.type) === family)
+    .sort((a, b) => FAMILIES.find((f) => f.id === family)!.kinds.indexOf(a.type) - FAMILIES.find((f) => f.id === family)!.kinds.indexOf(b.type));
+  const stage = shelf.find((i) => i.id === pickedId) ?? shelf[0];
 
   return (
-    <>
-      <div className="s-galpills" role="group" aria-label="Show invitations for">
-        <button type="button" aria-pressed={kind === "all"} onClick={() => pick("all")}>All</button>
-        {pills.map((i) => <button key={i.type} type="button" aria-pressed={kind === i.type} onClick={() => pick(i.type)}>{i.pill}</button>)}
-      </div>
-      <div className="s-gal" data-one={shown.length === 1 ? "" : undefined}>
-        {shown.map((i) => (
-          <article key={i.id} className="s-gcard">
-            <div className="s-gpic">{i.node}</div>
-            <div className="s-gtext">
-              <b>{i.name}</b>
-              <span>{i.line}</span>
-              <div className="s-gbtns">
-                <Link href={`/new?design=${i.id}`} className="s-btn s-btn-go s-btn-sm">Try it free</Link>
-                <Link href={`/${i.type}`} className="s-gmore">See the whole page →</Link>
-              </div>
-            </div>
-          </article>
+    <div className="s-stagewrap">
+      <div className="s-galpills" role="tablist" aria-label="Kinds of invitation">
+        {FAMILIES.map((f) => (
+          <button key={f.id} type="button" role="tab" aria-selected={family === f.id} aria-pressed={family === f.id}
+            onClick={() => { setFamily(f.id); setPickedId(null); history.replaceState(null, "", "#invitations"); }}>{f.name}</button>
         ))}
       </div>
-    </>
+
+      {stage && (
+        <div className="s-stage2" key={stage.id}>
+          <div className="s-gframe s-gframe-big">{stage.node}</div>
+          <div className="s-stagetext">
+            <p className="s-kicker">{stage.pill}</p>
+            <h3>{stage.name.includes(" · ") ? stage.name.split(" · ")[1] : stage.name}</h3>
+            <p>{stage.line}</p>
+            <div className="s-gbtns">
+              <Link href={`/new?design=${stage.id}`} className="s-btn s-btn-go">Try it free</Link>
+              <Link href={`/${stage.type}`} className="s-gmore">See the whole {stage.pill.toLowerCase()} page →</Link>
+            </div>
+            <p className="s-stagenote">Free until you publish. Nothing is sent until you press Publish.</p>
+          </div>
+        </div>
+      )}
+
+      <div className="s-shelf" role="list" aria-label="More designs">
+        {shelf.map((i) => (
+          <button key={i.id} type="button" role="listitem" className="s-shelfitem" aria-pressed={i.id === stage?.id}
+            onClick={() => setPickedId(i.id)} aria-label={i.name}>
+            <span className="s-gframe s-gframe-small" aria-hidden="true">{i.node}</span>
+            <span className="s-shelfname">{i.name.includes(" · ") ? i.name.split(" · ")[1] : i.name}</span>
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
