@@ -592,6 +592,8 @@
 .ev-root[data-template="modern"] .ev-heroBand .ev-where {
   color: color-mix(in srgb, var(--ev-on-main) 82%, transparent);
 }
+/* The date (day, month, year) on the coloured band takes the band's text colour too: dark ink on a deep band was unreadable (owner's screenshot, 9 Dec 2026). */
+.ev-root[data-template="modern"] .ev-heroBand [class*="ev-stack"] { color: var(--ev-on-main); }
 .ev-root[data-template="modern"] .ev-heroBand .ev-chip {
   background: color-mix(in srgb, var(--ev-on-main) 16%, transparent);
   color: var(--ev-on-main);
