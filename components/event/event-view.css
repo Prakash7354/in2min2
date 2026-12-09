@@ -2446,6 +2446,19 @@ button.ev-btn { cursor: pointer; }
   }
 }
 
+/* Ornate flowers (the website's wedding cards): its side scrolls reach in toward the middle and crossed the second-language headline and the message (owner, 9 Dec 2026). Same as B5: all of the corner, then only the outer band down the side. */
+@supports (mask-composite: intersect) {
+  .ev-root[data-border="ornate_flowers"] .ev-frame2 {
+    mask-image: var(--frame), linear-gradient(90deg, #000 13%, transparent 19%, transparent 81%, #000 87%), linear-gradient(180deg, #000 36%, transparent 46%);
+    mask-size: 100% auto, 100% 100%, 100% 100%; mask-repeat: no-repeat; mask-position: center top, 0 0, 0 0;
+    mask-composite: intersect, add;
+  }
+  .ev-root[data-border="ornate_flowers"] .ev-frame2Bottom {
+    mask-image: var(--frame), linear-gradient(90deg, #000 13%, transparent 19%, transparent 81%, #000 87%), linear-gradient(0deg, #000 36%, transparent 46%);
+    mask-position: center bottom, 0 0, 0 0;
+  }
+}
+
 /* Painted backgrounds (catalog BACKDROPS) behind the card and the top of the page */
 .ev-root[data-backdrop] :is(.ev-card, .ev-hero) {
   background: radial-gradient(ellipse 72% 58% at 50% 55%, rgb(0 0 0 / var(--ev-shade, 0)), transparent), var(--ev-backdrop) center / cover no-repeat, var(--ev-bg);

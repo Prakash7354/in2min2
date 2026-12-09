@@ -788,3 +788,29 @@
 }
 #invitations { scroll-margin-top: 84px; }
 .s-gframe .ev-root[data-border="carved_window"] .ev-kicker { display: none; }
+
+/* "How it works" phone in the builder's current look (owner, 9 Dec 2026: it still showed the old purple builder):
+   ivory paper, navy ink, Playfair headings, plum for "Your invitation", teal for "Your guests", the chosen answer in gold. */
+.s-howscreen { background: #fbf7ee; color: #1b1a2e; }
+.s-howscreen .s-statusbar { color: #1b1a2e; }
+.s-howscreen .s-sigs i, .s-howscreen .s-sigs em { background: #1b1a2e; }
+.s-howscreen .s-homebar { background: #1b1a2e; }
+.s-howscreen .s-mini-h { font-family: var(--f-playfair), var(--font-display); font-weight: 700; color: #1b1a2e; }
+.s-howscreen .s-mini-lab { color: #5a5670; }
+.s-howscreen .s-mini-step { background: #5b2a74; color: #fff; padding: 4px 11px; }
+.s-howscreen .s-scene4 .s-mini-step { background: #1c6b73; }
+.s-howscreen .s-mt { background: #fff; box-shadow: 0 6px 14px -10px rgba(27, 26, 46, 0.45), inset 3px 0 0 var(--tone, #5b2a74), inset 0 0 0 1px rgba(27, 26, 46, 0.1); }
+.s-howscreen .s-mt.s-c1, .s-howscreen .s-mt.s-c2, .s-howscreen .s-mt.s-c3, .s-howscreen .s-mt.s-c4 { background: #fff; }
+.s-howscreen .s-mt.s-c1 { --tone: #8b2a3d; } .s-howscreen .s-mt.s-c2 { --tone: #5b2a74; } .s-howscreen .s-mt.s-c3 { --tone: #b8862b; } .s-howscreen .s-mt.s-c4 { --tone: #1e5b43; }
+@keyframes s-press { 0%, 9% { box-shadow: none; } 11%, 22% { box-shadow: 0 0 0 3px #c9a24b, 0 8px 18px -6px rgba(201, 162, 75, 0.7); } 26%, 100% { box-shadow: none; } }
+.s-howscreen .s-mini-input { box-shadow: 0 6px 14px -10px rgba(27, 26, 46, 0.45), inset 0 0 0 1.5px #5b2a74; color: #1b1a2e; }
+.s-howscreen .s-typed { border-right-color: #5b2a74; }
+.s-howscreen .s-mini-chips span { background: #f1e9f6; color: #5b2a74; box-shadow: inset 0 0 0 1.5px rgba(91, 42, 116, 0.25); }
+.s-howscreen .s-mini-chips .s-on { background: linear-gradient(180deg, #e0be68, #c9a24b); color: #1b1a2e; box-shadow: 0 4px 10px -4px rgba(184, 134, 43, 0.7); }
+.s-howscreen .s-mini-ai { color: #5b2a74; }
+.s-howscreen .s-mini-line { box-shadow: inset 4px 0 0 #5b2a74, 0 6px 14px -10px rgba(27, 26, 46, 0.45); }
+.s-howscreen .s-mini-ok { background: #e6f2ee; color: #1e5b43; box-shadow: inset 4px 0 0 #1e8a5a, 0 4px 10px -8px rgba(15, 106, 63, 0.5); }
+.s-howscreen .s-mini-ok.s-maybe { background: #fbf0d6; color: #7a5410; box-shadow: inset 4px 0 0 #c9a24b, 0 4px 10px -8px rgba(138, 90, 0, 0.5); }
+.s-howscreen .s-scene::after { color: #1b1a2e; background: linear-gradient(180deg, #e0be68, #c9a24b); box-shadow: 0 10px 20px -12px rgba(184, 134, 43, 0.9); }
+.s-howscreen .s-scene4::after { color: #fff; background: linear-gradient(135deg, #1faa59, #25d366); box-shadow: 0 10px 20px -10px rgba(31, 170, 89, 0.8); }
+.s-step:nth-child(2) .s-stepnum { background: #f1e9f6; color: #5b2a74; }
