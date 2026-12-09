@@ -13,7 +13,7 @@ export type HelpGroup = { key: string; title: string; line: string };
 
 export function HelpSearch({ groups, entries }: { groups: HelpGroup[]; entries: HelpEntry[] }) {
   const [q, setQ] = useState("");
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = q.toLowerCase().replace(/'/g, "’").split(/\s+/).filter(Boolean);
   const hit = (e: HelpEntry) => words.every((w) => e.text.includes(w));
   const shown = entries.filter(hit);
   return (

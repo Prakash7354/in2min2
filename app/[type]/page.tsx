@@ -119,7 +119,7 @@ export default async function KindPage({ params }: PageProps<"/[type]">) {
             </div>
             <div className="s-fullphone">
               <div className="s-phone"><div className="s-phonescreen" tabIndex={0} aria-label={`The full page for ${title}, as guests see it`}>
-                <EventView data={full} view="page" now={now} />
+                <EventView data={full} view="page" heading="h2" now={now} />
               </div><PhoneChrome bg={full.palette.bg} battery={90} /></div>
             </div>
           </div>

@@ -12,7 +12,7 @@
 import { FESTIVE_UNTIL, PLANS, formatPence, plan } from "@/lib/catalog";
 import type { StepIconKey } from "@/components/site/step-icon";
 
-export const HELP_UPDATED = "30 November 2026";
+export const HELP_UPDATED = "9 December 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -44,9 +44,9 @@ export const GROUPS: Group[] = [
   { key: "day", title: "Day plan and details", line: "When, where and what happens" },
   { key: "share", title: "Sharing", line: "Publish, send and keep it private" },
   { key: "guests", title: "Replies and guests", line: "Who is coming, and what they need" },
-  { key: "photos", title: "Photos on the day and after", line: "Guests' photos, the TV and keeping them" },
+  { key: "photos", title: "Photos on the day and after", line: "Guests’ photos, the TV and keeping them" },
   { key: "app", title: "in2min2 as an app", line: "On your home screen, on your phone and computer" },
-  { key: "plans", title: "Plans, payment and your page", line: "What's free, how long it's online, closing" },
+  { key: "plans", title: "Plans, payment and your page", line: "What’s free, how long it’s online, closing" },
   { key: "privacy", title: "Privacy and contact", line: "Your data, and how to reach us" },
 ];
 
@@ -65,7 +65,7 @@ export const ARTICLES: Article[] = [
         "An invitation they open on any phone. No app and no account.",
         "A reply in one tap: yes, maybe or no, how many are coming, and a message.",
         "The date, time, directions and day plan on the same page.",
-        "On the day and after: everyone's photos, comments and a thank-you page.",
+        "On the day and after: everyone’s photos, comments and a thank-you page.",
       ] },
       { h: "What you get" },
       { list: [
@@ -105,12 +105,12 @@ export const ARTICLES: Article[] = [
       { list: ["use the AI writer", "publish your page", "look at replies or photos"] },
       { p: "There is no password. We email you a code (see [Sign in with an email code](/help/sign-in))." },
       { p: "**Your guests never need an app or an account.** They open your link and reply." },
-      { p: "**You don't need an app either.** in2min2 works in your browser. If you like, you can [add it to your home screen](/help/add-to-home-screen) so it opens like an app." },
+      { p: "**You don’t need an app either.** in2min2 works in your browser. If you like, you can [add it to your home screen](/help/add-to-home-screen) so it opens like an app." },
     ],
     related: ["sign-in", "first-invitation", "web-app"],
   },
   {
-    slug: "sign-in", group: "start", title: "Sign in with an email code (what to do if it doesn't arrive)",
+    slug: "sign-in", group: "start", title: "Sign in with an email code (what to do if it doesn’t arrive)",
     summary: "We email you a 6-digit code. No password to remember.",
     also: "login code email not received spam promotions captcha",
     body: [
@@ -119,7 +119,7 @@ export const ARTICLES: Article[] = [
         "If a small box asks you to prove you are a person, tick it.",
         "We email you a **6-digit code**. Type it in.",
       ] },
-      { h: "If the code doesn't arrive" },
+      { h: "If the code doesn’t arrive" },
       { list: [
         "Wait a minute, then look in **Spam**, **Junk** and **Promotions**.",
         "Check you typed your email address correctly. Tap **Use another email** to try again.",
@@ -140,7 +140,7 @@ export const ARTICLES: Article[] = [
         ["If your event is…", "Pick"],
         ["A birthday of any age", "Birthday"],
         ["A wedding, mehndi, sangeet or reception", "Wedding"],
-        ["A baby's first rice (Pasni or Annaprashan)", "Pasni"],
+        ["A baby’s first rice (Pasni or Annaprashan)", "Pasni"],
         ["A puja, naming ceremony or blessing", "Family ceremony"],
         ["A funeral or memorial", "Memorial"],
         ["Diwali, Eid, Vaisakhi, Holi or Lunar New Year at home", "Party"],
@@ -162,7 +162,7 @@ export const ARTICLES: Article[] = [
         "On Home, tap **Invitation words**.",
         "Choose the **Language**, then the **Tone**, for example warm or formal.",
         "Tap **Let the AI write**. The words appear one box at a time.",
-        "Read every box. Change anything that isn't right.",
+        "Read every box. Change anything that isn’t right.",
         "Tap **Done**.",
       ] },
       { p: "Not happy with one sentence? Tap a quick choice such as **Shorter**, **Warmer**, **More formal** or **More fun**, and the AI rewrites just that part." },
@@ -178,7 +178,7 @@ export const ARTICLES: Article[] = [
     body: [
       { steps: [
         "Tap **Invitation words**.",
-        "Tap any box and type. You can delete the AI's words and write your own.",
+        "Tap any box and type. You can delete the AI’s words and write your own.",
         "Tap **Done**. Your changes show in the little card straight away.",
       ] },
       { tip: "Your own words are never overwritten unless you tap **Let the AI write** again." },
@@ -193,8 +193,8 @@ export const ARTICLES: Article[] = [
     body: [
       { p: "Many printed invitations say “Daughter of Mr and Mrs …” and “Son of Mr and Mrs …”. You can do the same. It shows under the names, on the card and on the page." },
       { steps: [
-        "On Home, tap **Who it's for**.",
-        "Find **Families**. For a wedding or engagement it is already switched on. For a Pasni, Bratabandha or birthday, switch on **Add the parents' names**.",
+        "On Home, tap **Who it’s for**.",
+        "Find **Families**. For a wedding or engagement it is already switched on. For a Pasni, Bratabandha or birthday, switch on **Add the parents’ names**.",
         "A wedding or engagement has two sides: **Daughter of** and **Son of**. Pasni, Bratabandha and birthdays have one: **Son of**. Change the words if you like, for example to **Daughter of** or **Grandson of**.",
         "Type the parents’ names, one on each line. We put an “&” between them.",
       ] },
@@ -282,10 +282,10 @@ export const ARTICLES: Article[] = [
         "Under **Shape**, choose **Landscape** (like real post, with a stamp) or **Portrait** (tall, to fit a phone, with your real card rising out of it).",
         "Under **Round the envelope**, choose a pattern, or keep it plain.",
       ] },
-      { p: "The envelope has your names on the stamp. With a personal link, the guest's own name is on the envelope." },
+      { p: "The envelope has your names on the stamp. With a personal link, the guest’s own name is on the envelope." },
       { p: "Christmas invitations start with the portrait envelope on a Christmas table. You can change it at any time." },
-      { p: "A portrait envelope sits on a scene that goes with the design: a candlelit table for Christmas, a wine-red velvet table with roses for the **Blush rose** border, a candlelit walnut table with dahlias for the **Crimson dahlia** border, a midnight-blue velvet table with hydrangeas for the **Blue garden** border, and a plum velvet table with sunflowers and gold stars for the **Birthday blooms** border. When a guest taps, the seal breaks with a burst of tiny gold and white sparks. With Blush rose, Crimson dahlia and Blue garden there is also a soft glow and falling petals; Birthday blooms throws confetti. The scene and the sparks come with the design, so you can't change them yet." },
-      { p: "To change who it is **From** and **To**, tap **Who's invited**." },
+      { p: "A portrait envelope sits on a scene that goes with the design: a candlelit table for Christmas, a wine-red velvet table with roses for the **Blush rose** border, a candlelit walnut table with dahlias for the **Crimson dahlia** border, a midnight-blue velvet table with hydrangeas for the **Blue garden** border, and a plum velvet table with sunflowers and gold stars for the **Birthday blooms** border. When a guest taps, the seal breaks with a burst of tiny gold and white sparks. With Blush rose, Crimson dahlia and Blue garden there is also a soft glow and falling petals; Birthday blooms throws confetti. The scene and the sparks come with the design, so you can’t change them yet." },
+      { p: "To change who it is **From** and **To**, tap **Who’s invited**." },
     ],
     related: ["music", "personal-links"],
   },
@@ -296,7 +296,7 @@ export const ARTICLES: Article[] = [
     body: [
       { steps: ["Tap **Look**, then **Music**.", "Pick a tune from the list.", "To have no music, choose the option that says so, or leave music off."] },
       { p: "Phones do not allow a page to make a sound until the guest has touched the screen. That is why the music starts when the guest taps the envelope." },
-      { tip: "If the phone is on silent, guests won't hear it. That is normal." },
+      { tip: "If the phone is on silent, guests won’t hear it. That is normal." },
     ],
     related: ["envelope-settings", "preview-as-guest"],
   },
@@ -326,7 +326,7 @@ export const ARTICLES: Article[] = [
         "On Home, tap **When and where**.",
         "Under **When**, tap a quick date or choose **The date**. Add a **Start time** and an **End time**.",
         "Under **Reply by**, choose how long guests have to reply, such as **2 weeks before**, or pick a date. It shows on the card, by the Reply button. See **Ask guests to reply by a date**.",
-        "Under **Where**, type **The place's name** and its **Address and postcode**.",
+        "Under **Where**, type **The place’s name** and its **Address and postcode**.",
         "Choose the **Parking** option and add a note if helpful.",
         "Tap **Done**.",
       ] },
@@ -344,7 +344,7 @@ export const ARTICLES: Article[] = [
         "On Home, tap **Day plan**.",
         "Tap a suggested step to add it, or use **Quick add**.",
         "For each step choose the **Time** and **What**. You can add the place, a different date, or a short note.",
-        "Switch on **It's a meal** to add the dishes. Tap **Popular dishes** for ideas.",
+        "Switch on **It’s a meal** to add the dishes. Tap **Popular dishes** for ideas.",
         "Tap **Done**.",
       ] },
       { p: "Guests see the running order in time order. For a wedding with several days, give each step its own date." },
@@ -420,9 +420,9 @@ export const ARTICLES: Article[] = [
     also: "invite names envelope named guests token",
     body: [
       { steps: [
-        "Tap **Who's invited**, then choose **Personal**.",
+        "Tap **Who’s invited**, then choose **Personal**.",
         "Open **Personal invitations**.",
-        "Type each guest's name as it should be on the envelope, or paste several, **one per line**.",
+        "Type each guest’s name as it should be on the envelope, or paste several, **one per line**.",
         "Send each guest their own link on WhatsApp or copy it.",
       ] },
       { p: "Their reply is joined to their name, so you know who has answered." },
@@ -440,13 +440,13 @@ export const ARTICLES: Article[] = [
       { h: "Private event" },
       { p: "Only guests with their own **personal link** can open the page. A shared link will not work. Good for family events." },
       { h: "Show on Google" },
-      { p: "Off unless you choose it. When on, anyone can find your page by searching, with its date and place shown in Google's event listings. It can be a good way to connect family and friends at home and abroad, or to fill a community day." },
+      { p: "Off unless you choose it. When on, anyone can find your page by searching, with its date and place shown in Google’s event listings. It can be a good way to connect family and friends at home and abroad, or to fill a community day." },
       { list: [
         "Never available for a private event.",
-        "Guests' photos are never shown on Google.",
+        "Guests’ photos are never shown on Google.",
         "Personal links are never shown on Google.",
       ] },
-      { warn: "Leave it off if your page has a child's name or your home address." },
+      { warn: "Leave it off if your page has a child’s name or your home address." },
     ],
     related: ["personal-links", "photos-wall", "privacy-summary"],
   },
@@ -492,36 +492,36 @@ export const ARTICLES: Article[] = [
       { steps: [
         "On Home, tap **Reply dashboard**.",
         "At the top, a dark panel shows your kind of event, its day and date, the venue address on one line, a gold **days to go** badge, a **reply-by bar** (how many days guests have left, and how many personal invitations have not answered yet), a ring of who is coming, **Plan for about** (everyone coming plus about half of the Maybes, so you know how many to cater for), **Places left** and the **Food needs**. On a laptop it sits beside the replies.",
-        "Below it the replies are grouped as **Coming**, **Maybe**, **Can't come** and **Waiting list**. Tap a group's heading to fold it. A guest who can't come but has sent a gift shows a pink **Gift sent** tag, a striped slice on the ring, and a **Gift sent** filter. No. 1 is the first reply in.",
+        "Below it the replies are grouped as **Coming**, **Maybe**, **Can’t come** and **Waiting list**. Tap a group’s heading to fold it. A guest who can’t come but has sent a gift shows a pink **Gift sent** tag, a striped slice on the ring, and a **Gift sent** filter. No. 1 is the first reply in.",
         "Tap **Share with caterer** under **Plan for about** to copy a short message with the numbers and food needs, ready to paste to your caterer. Or tap **Copy the list** for every name, then paste it in a message or document.",
       ] },
-      { p: "Tap **Send a reminder** to nudge guests who haven't replied, and **Refresh** to see new replies." },
+      { p: "Tap **Send a reminder** to nudge guests who haven’t replied, and **Refresh** to see new replies." },
       { p: "Tap a reply to open it. To remove it, tap **Remove this reply**, then **Yes, remove**." },
-      { p: "**After your event**, tap a reply to see its **Send a thank-you** button: it opens WhatsApp with your thank-you words and that guest's own link, which now shows the photos too. There's one button per guest, so you send them one at a time, in whatever order you like, all from this one screen." },
+      { p: "**After your event**, tap a reply to see its **Send a thank-you** button: it opens WhatsApp with your thank-you words and that guest’s own link, which now shows the photos too. There’s one button per guest, so you send them one at a time, in whatever order you like, all from this one screen." },
     ],
     related: ["food-needs", "limit-guests"],
   },
   {
     slug: "food-needs", group: "guests", title: "Ask about food needs (vegetarian, halal, allergies and so on)",
-    summary: "Guests tick their needs when they reply. You see totals and each person's needs.",
+    summary: "Guests tick their needs when they reply. You see totals and each person’s needs.",
     also: "diet vegan vegetarian halal gluten nut allergy dairy caterer",
     body: [
       { p: "Guests can tick: vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free." },
-      { p: "In the **Reply dashboard** the **Food needs** panel shows each need in its own colour with its total (tap one to see who), and each reply carries small icons for that guest's needs. **Copy the list** includes them for your caterer." },
+      { p: "In the **Reply dashboard** the **Food needs** panel shows each need in its own colour with its total (tap one to see who), and each reply carries small icons for that guest’s needs. **Copy the list** includes them for your caterer." },
       { h: "Turn it off" },
       { p: "Go to **Settings**. Under **Replies (RSVP)** switch off **Ask about food needs**. It is off by default for memorials." },
-      { tip: "A nut allergy is marked clearly so it isn't missed." },
+      { tip: "A nut allergy is marked clearly so it isn’t missed." },
     ],
     related: ["see-replies", "running-order"],
   },
   {
     slug: "limit-guests", group: "guests", title: "Limit how many people can come",
-    summary: "Two limits matter: your plan's people limit, and the venue's safe capacity.",
+    summary: "Two limits matter: your plan’s people limit, and the venue’s safe capacity.",
     also: "capacity waiting list full maximum places",
     body: [
-      { h: "The venue's safe capacity" },
-      { p: "On **When and where**, fill in **The venue's safe capacity**. When it is reached, replies stop and a waiting list takes over." },
-      { h: "Your plan's people limit" },
+      { h: "The venue’s safe capacity" },
+      { p: "On **When and where**, fill in **The venue’s safe capacity**. When it is reached, replies stop and a waiting list takes over." },
+      { h: "Your plan’s people limit" },
       { p: "Each plan allows a number of people (see [What is free, and what do the paid plans add?](/help/plans-and-prices)). If you need more, you can add **+100 people** packs once paying opens." },
     ],
     related: ["date-time-place", "plans-and-prices", "see-replies"],
@@ -565,15 +565,15 @@ export const ARTICLES: Article[] = [
       { steps: [
         "Open **Photos**, then find **On the day**.",
         "Tap **TV wheel** (photos turning in the sky) or **TV slideshow** (one photo at a time).",
-        "On a smart TV, open its **Internet** or **Browser** app (not every TV has one) and type **in2min2.com/tv**. Then type your event's code (the short code at the end of your link, in2min2.com/e/**code**) and press **Photo wheel** or **Slideshow**. Tap **Short TV address** in Photos to copy these words and send them to whoever runs the TV.",
-        "Or plug a laptop into the venue's TV, open the **TV wheel** or **TV slideshow** link on it, and press **Full screen**.",
+        "On a smart TV, open its **Internet** or **Browser** app (not every TV has one) and type **in2min2.com/tv**. Then type your event’s code (the short code at the end of your link, in2min2.com/e/**code**) and press **Photo wheel** or **Slideshow**. Tap **Short TV address** in Photos to copy these words and send them to whoever runs the TV.",
+        "Or plug a laptop into the venue’s TV, open the **TV wheel** or **TV slideshow** link on it, and press **Full screen**.",
         "Tap **Print table cards** for cards with a QR code, four to a page. Guests scan to add photos.",
       ] },
-      { p: "**Do the TV and phones need the same wifi?** No. The TV, your phone and your guests' phones only each need an internet connection. Guests can use their own mobile data. The venue's wifi only matters for the TV, so check it works before the day." },
-      { p: "TVs have no camera, so the screen also shows the short address guests can type, as well as the QR code. Private events don't have a short TV address yet: use the **TV wheel** or **TV slideshow** link from Photos." },
+      { p: "**Do the TV and phones need the same wifi?** No. The TV, your phone and your guests’ phones only each need an internet connection. Guests can use their own mobile data. The venue’s wifi only matters for the TV, so check it works before the day." },
+      { p: "TVs have no camera, so the screen also shows the short address guests can type, as well as the QR code. Private events don’t have a short TV address yet: use the **TV wheel** or **TV slideshow** link from Photos." },
       { p: "Want to see it first? Open the browser on a TV or laptop, type **in2min2.com/tv** and then **demo**. Then open **in2min2.com/e/demo** on your phone and tap a picture. It turns up on the TV. There is also a page for it at in2min2.com/try." },
       { p: "New photos and comments appear on the screen as guests add them. Each photo keeps its own shape: on a wide screen two upright photos show side by side." },
-      { tip: "Try it at home first. Check the venue's wifi on the day." },
+      { tip: "Try it at home first. Check the venue’s wifi on the day." },
     ],
     related: ["photos-wall", "qr-code"],
   },
@@ -583,7 +583,7 @@ export const ARTICLES: Article[] = [
     also: "download keep delete storage expire",
     body: [
       { p: "Photos stay while your page is online. Your plan sets how long that is: see [How long does my page stay online?](/help/how-long-online)." },
-      { p: "When your page closes, guests' photos and details are deleted 30 days later. They cannot be brought back after that." },
+      { p: "When your page closes, guests’ photos and details are deleted 30 days later. They cannot be brought back after that." },
       { p: "We email you when your page goes live, and again shortly before it ends, with the date and a reminder to save what you want." },
       { h: "Saving all the photos" },
       { steps: ["Open your event and tap **Photos**.", "Tap **Save all photos**.", "Wait for the count to finish. A zip file arrives in your Downloads."] },
@@ -601,7 +601,7 @@ export const ARTICLES: Article[] = [
     summary: "No app store needed. in2min2 opens in your browser, and you can add it to your home screen so it works like an app.",
     also: "app download install app store play store ios android iphone pwa web app home screen",
     body: [
-      { p: "**You don't need to download anything.** in2min2 works in the browser on any phone, tablet or computer." },
+      { p: "**You don’t need to download anything.** in2min2 works in the browser on any phone, tablet or computer." },
       { p: "If you like, you can add it to your home screen. It then gets its own icon and opens full-screen, like an app. This is the **web app**. It is the same in2min2, with the same account and the same events." },
       { h: "Why it is not in an app store" },
       { list: [
@@ -646,8 +646,8 @@ export const ARTICLES: Article[] = [
         "It opens in its own window. On a Mac with Safari, choose **File**, then **Add to Dock**.",
       ], icons: ["browser", "install", "check"] },
       { h: "The quick way: scan this" },
-      { qr: "https://in2min2.com/new", caption: "Scan with your phone's camera to open in2min2. Sign in, then follow the steps above." },
-      { h: "If you can't find the option" },
+      { qr: "https://in2min2.com/new", caption: "Scan with your phone’s camera to open in2min2. Sign in, then follow the steps above." },
+      { h: "If you can’t find the option" },
       { list: [
         "On an iPhone, use **Safari**. If you opened the link from inside WhatsApp, Facebook or Instagram, tap the **⋯** or share icon and choose **Open in Safari** first.",
         "On Android, use **Chrome**. Some other browsers hide the option in their menu.",
@@ -682,7 +682,7 @@ export const ARTICLES: Article[] = [
     summary: "Press and hold the icon, then remove it. Your events stay in your account.",
     also: "uninstall remove delete app icon free up space storage memory phone full",
     body: [
-      { warn: "Removing the icon does **not** delete your events, your account, or your guests' replies and photos. They stay safe in your account." },
+      { warn: "Removing the icon does **not** delete your events, your account, or your guests’ replies and photos. They stay safe in your account." },
       { h: "iPhone or iPad" },
       { steps: [
         "Press and hold the in2min2 icon.",
@@ -746,8 +746,8 @@ export const ARTICLES: Article[] = [
       { steps: ["Open **Settings**.", "Under **Your page online**, tap **Close the page now**.", "Tap **Yes, close it now**."] },
       { p: "Guests who open the link then see **This page is now closed**." },
       { h: "Open it again" },
-      { p: "Tap **Open it again**. You can do this **within 30 days of closing, and only while your plan's time has not run out**. After that it cannot be reopened." },
-      { warn: "Once a page has closed for good, guests' details and photos are deleted and cannot be brought back." },
+      { p: "Tap **Open it again**. You can do this **within 30 days of closing, and only while your plan’s time has not run out**. After that it cannot be reopened." },
+      { warn: "Once a page has closed for good, guests’ details and photos are deleted and cannot be brought back." },
     ],
     related: ["photos-kept", "plans-and-prices", "delete-event-account"],
   },
@@ -761,15 +761,15 @@ export const ARTICLES: Article[] = [
       { p: "You pay once for one event, by card, Apple Pay or Google Pay. Payments are taken securely by **Stripe**. We never see your card number. You see the price before you pay." },
       { h: "Cancelling within 14 days" },
       { p: "If you buy a paid plan, UK law gives you **14 days to cancel**, without giving a reason. Your page goes live when you publish, so when you pay we ask you to tick a box to say you want us to start straight away. If you cancel within the 14 days, we may keep a fair amount for the time your page has been live and refund the rest." },
-      { p: "The Free plan's 14 days is a different thing. It is only how long a Free page stays online." },
+      { p: "The Free plan’s 14 days is a different thing. It is only how long a Free page stays online." },
       { h: "Refunds in genuine cases" },
-      { p: `After the 14 days, or if something has gone wrong, you may be given a full or part refund in genuine cases, for example if your page didn't work on the day or you were charged twice. Write to ${MAIL} and tell us what happened. Attach anything that helps, such as a screenshot, your receipt or the order email. We look at every request and tell you our decision in writing.` },
+      { p: `After the 14 days, or if something has gone wrong, you may be given a full or part refund in genuine cases, for example if your page didn’t work on the day or you were charged twice. Write to ${MAIL} and tell us what happened. Attach anything that helps, such as a screenshot, your receipt or the order email. We look at every request and tell you our decision in writing.` },
       { p: "None of this affects your legal rights as a consumer." },
     ],
     related: ["plans-and-prices", "contact-us"],
   },
   {
-    slug: "delete-event-account", group: "plans", title: "Delete my event or my account, and what happens to guests' data",
+    slug: "delete-event-account", group: "plans", title: "Delete my event or my account, and what happens to guests’ data",
     summary: "When an account is closed, everything is deleted. Write to us and we do it.",
     also: "remove erase data gdpr close account forget",
     body: [
@@ -780,7 +780,7 @@ export const ARTICLES: Article[] = [
       { h: "What is deleted" },
       { list: [
         "Your event pages, words, photos and settings.",
-        "Guests' replies, names, messages, food needs and photos.",
+        "Guests’ replies, names, messages, food needs and photos.",
         "Your account and email address.",
       ] },
       { p: "Once an account is closed we do not keep any of it. UK data protection law does not let us keep personal data longer than we need it." },
@@ -802,8 +802,8 @@ export const ARTICLES: Article[] = [
     body: [
       { list: [
         "Only people you send the link to can open your page, unless you switch on **Show on Google**.",
-        "Guests' details and photos are visible to you, and your co-hosts. Never to other hosts.",
-        "Guests' details and photos are deleted 30 days after your page closes.",
+        "Guests’ details and photos are visible to you, and your co-hosts. Never to other hosts.",
+        "Guests’ details and photos are deleted 30 days after your page closes.",
         "Payment records are kept for tax. Backups clear within 30 days.",
         "We use what you add only to run your event, and never in our own advertising unless you say yes.",
       ] },

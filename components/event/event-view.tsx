@@ -33,7 +33,9 @@ const s = new Proxy({} as Record<string, string>, { get: (_, key) => `ev-${Strin
 // photos: the public page's working photo wall (components/photos). Shown on
 // the day and afterwards; before the day only if the host opened it early.
 // notice: the public page's live announcements (app/[type]/[slug]/live-notices.tsx), at the very top.
-type Props = { data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode };
+// heading: the invitation's title is the page's main heading (h1) by default. A sample shown inside another page
+// (the website's phones) passes "h2", so that page keeps one h1 of its own.
+type Props = { data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode; heading?: "h1" | "h2" };
 
 // The event's colours and fonts as CSS variables. Also used by the photos
 // page, the TV slideshow and the table cards, which wear the event's design.
@@ -50,7 +52,7 @@ export function eventVars(p: Palette, textStyleKey: string, wash?: string | null
   } as CSSProperties;
 }
 
-export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice }: Props) {
+export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading }: Props) {
   const p = data.palette;
   const bd = backdropOf(data.backdrop);
   const base = eventVars(p, data.textStyle, data.wash);
@@ -76,9 +78,9 @@ export default function EventView({ data, view, now, thumb = false, anchors = fa
         {!thumb && data.motion && !data.sensitive && <Effect kind={data.effect} />}
         {view !== "card" && notice}
         {view === "card" && <Card d={data} now={now} />}
-        {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} />}
-        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} />}
-        {view === "after" && <After d={data} a={anchors} photos={photos} thumb={thumb} />}
+        {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} h={heading} />}
+        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} h={heading} />}
+        {view === "after" && <After d={data} a={anchors} photos={photos} thumb={thumb} h={heading} />}
       </div>
     </div>
   );
@@ -503,7 +505,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
 
 // The top of the page. A "hero" photo runs edge to edge ABOVE the border, so
 // the border frames the words and never sits under the picture.
-function Hero({ d, children }: { d: EventViewData; children?: ReactNode }) {
+function Hero({ d, children, h = "h1" }: { d: EventViewData; children?: ReactNode; h?: "h1" | "h2" }) {
   const kicker = d.sensitive ? "In loving memory" : isStationery(d.border) && d.scale !== "community" ? "You’re invited" : d.typeLabel;
   if (d.photoStyle === "split") {
     return (
@@ -514,7 +516,7 @@ function Hero({ d, children }: { d: EventViewData; children?: ReactNode }) {
             <Photo d={d} />
             <div className={s.splitText}>
               <Kicker>{kicker}</Kicker>
-              <Headline d={d} as="h1" />
+              <Headline d={d} as={h} />
               {children}
             </div>
           </div>
@@ -530,7 +532,7 @@ function Hero({ d, children }: { d: EventViewData; children?: ReactNode }) {
           <BorderArt kind={d.border} className={s.heroArt} />
           {d.topLine && <p className={s.topLine} lang="ne">{d.topLine}</p>}
           <Kicker>{kicker}</Kicker>
-          <Headline d={d} as="h1" />
+          <Headline d={d} as={h} />
           {children}
         </div>
       </header>
@@ -544,7 +546,7 @@ function Hero({ d, children }: { d: EventViewData; children?: ReactNode }) {
         {d.topLine && <p className={s.topLine} lang="ne">{d.topLine}</p>}
         {!top && <Photo d={d} />}
         <Kicker>{kicker}</Kicker>
-        <Headline d={d} as="h1" />
+        <Headline d={d} as={h} />
         {children}
       </div>
     </header>
@@ -561,12 +563,12 @@ function Countdown({ d, now }: { d: EventViewData; now: number }) {
   );
 }
 
-function Page({ d, now, a, reply, photos }: { d: EventViewData; now: number; a: boolean; reply?: ReactNode; photos?: ReactNode }) {
+function Page({ d, now, a, reply, photos, h }: { d: EventViewData; now: number; a: boolean; reply?: ReactNode; photos?: ReactNode; h?: "h1" | "h2" }) {
   const { main, second, secondLang } = words(d);
   const story = main.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim());
   return (
     <>
-      <Hero d={d}>
+      <Hero d={d} h={h}>
         <Parents d={d} />
         <Details d={d} />
         <Countdown d={d} now={now} />
@@ -780,7 +782,7 @@ function shortDate(date: string): string {
 // photos"): the whole page, in the order a guest needs it on the day. Quick
 // buttons first (photos, directions, what's on), then what's happening now,
 // the photos, the welcome, the people, where it is and the note.
-function Live({ d, now, a, photos, thumb }: { d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean }) {
+function Live({ d, now, a, photos, thumb, h }: { d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2" }) {
   const { main, second, secondLang } = words(d);
   const story = main.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim());
   const order = d.toggles.schedule && d.functions.length > 0;
@@ -788,7 +790,7 @@ function Live({ d, now, a, photos, thumb }: { d: EventViewData; now: number; a: 
   return (
     <>
       <div className={s.banner}>{d.sensitive ? "Today" : "Happening today"}</div>
-      <Hero d={d}>
+      <Hero d={d} h={h}>
         <p className={s.when}>{whenLine(d)}</p>
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <div className={s.dayLinks}>
@@ -819,7 +821,7 @@ function Live({ d, now, a, photos, thumb }: { d: EventViewData; now: number; a: 
           {thumb ? <Fan d={d} /> : <PreviewWheel d={d} />}
           <span className={`${s.btn} ${s.btnAccent} ${s.btnBig}`}>{d.sensitive ? "Share a photo or memory" : "Add your photos"}</span>
           <div className={s.wall} aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <span key={i} />)}</div>
-          <p className={s.muted}>Preview: guests&apos; photos turn on this wheel, with their comments. Drawn pictures stand in until then, and the button works on the day.</p>
+          <p className={s.muted}>Preview: guests’ photos turn on this wheel, with their comments. Drawn pictures stand in until then, and the button works on the day.</p>
         </section>
       )}
       {(story.length > 0 || main.card_invite_body) && (
@@ -841,11 +843,11 @@ function Live({ d, now, a, photos, thumb }: { d: EventViewData; now: number; a: 
 
 // Afterwards: the thank-you, when and where it was, the gallery, guests'
 // messages and the people, so the page still tells the whole story.
-function After({ d, a, photos, thumb }: { d: EventViewData; a: boolean; photos?: ReactNode; thumb: boolean }) {
+function After({ d, a, photos, thumb, h }: { d: EventViewData; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2" }) {
   const { main, second, secondLang } = words(d);
   return (
     <>
-      <Hero d={d}>
+      <Hero d={d} h={h}>
         <p className={s.body}>
           {main.post_event_thank_you}
           <Second text={second?.post_event_thank_you} lang={secondLang} />

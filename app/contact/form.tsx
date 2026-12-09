@@ -13,7 +13,7 @@ const REASONS: Record<string, string> = {
   email: "Please check your email address.",
   phone: "That phone number is too long.",
   message: "Please write a message of at least 5 letters (up to 2,000).",
-  too_many: "We've had a lot of messages from you just now. Please try again in an hour, or email us.",
+  too_many: "We’ve had a lot of messages from you just now. Please try again in an hour, or email us.",
 };
 
 export function ContactForm() {
@@ -32,8 +32,8 @@ export function ContactForm() {
       p_name: name, p_email: email, p_phone: phone, p_message: message, p_website: website,
     });
     setBusy(false);
-    if (e || !data) { setError("Sorry, that didn't send. Please check your signal and try again, or email us."); return; }
-    if (!data.ok) { setError(REASONS[data.reason as string] ?? "Sorry, that didn't send. Please try again."); return; }
+    if (e || !data) { setError("Sorry, that didn’t send. Please check your signal and try again, or email us."); return; }
+    if (!data.ok) { setError(REASONS[data.reason as string] ?? "Sorry, that didn’t send. Please try again."); return; }
     setSent(true);
   }
 
@@ -41,7 +41,7 @@ export function ContactForm() {
     return (
       <div className="mt-6 grid gap-2 rounded-3xl border border-line bg-card p-6" role="status">
         <h2 className="font-display text-2xl font-extrabold text-brand">Thank you, message sent</h2>
-        <p className="text-[17px]">We&apos;ll reply to <strong>{email.trim()}</strong>. Please check your junk folder if you don&apos;t see us in a day or two.</p>
+        <p className="text-[17px]">We’ll reply to <strong>{email.trim()}</strong>. Please check your junk folder if you don’t see us in a day or two.</p>
       </div>
     );
   }
@@ -54,7 +54,7 @@ export function ContactForm() {
       <Field id="c-email" label="Your email" hint="So we can reply. We never share it.">
         <input id="c-email" type="email" inputMode="email" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" maxLength={254} required />
       </Field>
-      <Field id="c-phone" label="Phone (if you'd like a call)">
+      <Field id="c-phone" label="Phone (if you’d like a call)">
         <input id="c-phone" type="tel" inputMode="tel" className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" maxLength={40} />
       </Field>
       <Field id="c-message" label="Your message" aside={`${message.length}/2000`}>

@@ -28,7 +28,7 @@ export function GuestDemoButton({ data, title, className, label, children }: { d
       <button type="button" className={className} aria-label={label} onClick={() => setStep("envelope")}>{children}</button>
       {step !== "closed" && (
         <div className="s-demo" role="dialog" aria-modal="true" aria-label="What your guests get">
-          <div className="s-demo-page"><EventView data={data} view="page" now={now} /></div>
+          <div className="s-demo-page"><EventView data={data} view="page" heading="h2" now={now} /></div>
           {step === "page" && (
             <div className="s-demo-bar">
               <button type="button" className="s-btn s-btn-ghost-light" onClick={close}>Close</button>

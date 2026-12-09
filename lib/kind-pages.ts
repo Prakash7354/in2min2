@@ -27,7 +27,7 @@ const TICKETS = "Not yet. Online tickets, parking passes and business stalls arr
 export const KIND_PAGES: KindPage[] = [
   {
     type: "birthday", name: "Birthdays",
-    title: "Online birthday invitations with replies and photos | in2min2",
+    title: "Birthday invitations with replies and photos | in2min2",
     description: "Make a birthday invitation on your phone in two minutes, free. Guests reply in one tap, see the plan and directions, and share photos on the day.",
     kicker: "Birthdays", h1: "Birthday invitations, ready in two minutes",
     intro: "From a first birthday to a 60th, make a bright invitation and party page on your phone. Send one link on WhatsApp, and every reply comes back to you, counted and numbered.",
@@ -45,8 +45,8 @@ export const KIND_PAGES: KindPage[] = [
   },
   {
     type: "pasni", name: "Pasni",
-    title: "Pasni and Annaprashan invitations online (rice feeding ceremony) | in2min2",
-    description: "Make a Pasni or Annaprashan invitation on your phone, free, in English, Nepali or Hindi. A day plan with puja, rice feeding and blessings, replies with food needs, and photos.",
+    title: "Pasni and Annaprashan invitations online | in2min2",
+    description: "Make a Pasni or Annaprashan invitation on your phone, free, in English, Nepali or Hindi. A day plan, replies with food needs, and photos.",
     kicker: "Pasni and Annaprashan (rice feeding)", h1: "Pasni and Annaprashan invitations",
     intro: "Invite family and friends to your baby’s first rice: a Pasni, Annaprashan or rice-feeding ceremony. Make a beautiful invitation on your phone in two minutes, in English, Nepali or Hindi, and send one link to everyone, near and far.",
     points: [
@@ -64,7 +64,7 @@ export const KIND_PAGES: KindPage[] = [
   },
   {
     type: "bratabandha", name: "Bratabandha",
-    title: "Bratabandha invitation online, in English and Nepali | in2min2",
+    title: "Bratabandha invitations in English and Nepali | in2min2",
     description: "Make a Bratabandha invitation in English and Nepali, free. A day plan with puja and tika, replies with numbers and food needs, and photos for the whole family.",
     kicker: "Bratabandha", h1: "Bratabandha invitations, in English and Nepali",
     intro: "Invite the family to this important day for your son. Make a Bratabandha invitation on your phone in two minutes, with the plan for the day, the place and directions, all on one link.",
@@ -84,7 +84,7 @@ export const KIND_PAGES: KindPage[] = [
   {
     type: "ceremony", name: "Family ceremonies",
     title: "Invitations for pujas and family ceremonies | in2min2",
-    description: "Invite family to a puja, a naming ceremony (Namkaran or Nwaran), a house blessing or any family ceremony. The day plan, directions, replies and photos on one link, free.",
+    description: "Invite family to a puja, a naming ceremony (Namkaran or Nwaran), a house blessing or any ceremony. Day plan, replies and photos on one link, free.",
     kicker: "Family ceremonies", h1: "Invitations for pujas and family ceremonies",
     intro: "A puja, a naming ceremony (Namkaran or Nwaran), a house blessing, a Satyanarayan katha or a special family prayer: make an invitation that suits the occasion, with the plan for the day and the way to get there.",
     points: [
@@ -101,7 +101,7 @@ export const KIND_PAGES: KindPage[] = [
   },
   {
     type: "wedding", name: "Weddings",
-    title: "Online wedding invitations with RSVP, in English and Nepali | in2min2",
+    title: "Online wedding invitations with RSVP | in2min2",
     description: "Make a wedding invitation and wedding page on your phone, free. Mehndi, ceremony and reception on one link, replies with food needs, and every guest’s photos.",
     kicker: "Weddings and receptions", h1: "Wedding invitations and wedding pages",
     intro: "Make a wedding invitation as special as your day, then share one link for everything: the mehndi, sangeet, ceremony and reception, directions and replies. In two languages if you like.",
@@ -138,7 +138,7 @@ export const KIND_PAGES: KindPage[] = [
   },
   {
     type: "anniversary", name: "Anniversaries",
-    title: "Wedding anniversary invitations online: 25th, 50th or any year | in2min2",
+    title: "Wedding anniversary invitations online | in2min2",
     description: "Make an anniversary invitation for a 25th, 50th or any year, free. Replies, the plan for the evening, directions and everyone’s photos on one link.",
     kicker: "Wedding anniversaries", h1: "Anniversary invitations, for 25, 50 or any year",
     intro: "Celebrate the years together. Make an invitation with the couple’s photo, the plan for the party, and a place where everyone’s photos and good wishes come together.",
@@ -175,7 +175,7 @@ export const KIND_PAGES: KindPage[] = [
   {
     type: "corporate", name: "Work parties",
     title: "Office party and work event invitations | in2min2",
-    description: "Premium invitations for gala dinners, awards nights, launches and office Christmas parties, free to make. Replies with food needs, the plan, directions and photos on one link.",
+    description: "Premium invitations for gala dinners, awards nights and office parties, free to make. Replies with food needs, the plan, directions and photos.",
     kicker: "Work parties", h1: "Work parties and company events",
     intro: "Gala dinner, awards night, product launch or office Christmas party: make a polished, premium invitation in two minutes, collect replies and food needs, and share the photos afterwards.",
     points: [
@@ -246,7 +246,7 @@ export const KIND_PAGES: KindPage[] = [
   },
   {
     type: "community", name: "Community events",
-    title: "Community event pages: programme, replies and photos | in2min2",
+    title: "Community event pages: programme and replies | in2min2",
     description: "Make a page for a community event, society meeting or cultural show, free. The programme, updates on the day, replies, directions and a photo wall.",
     kicker: "Community events", h1: "Community events and cultural shows",
     intro: "For societies, temples, gurdwaras, mosques, churches, clubs and community groups: one page with the programme, the place and updates, shared in every group chat. Members reply and add their photos.",
@@ -264,7 +264,7 @@ export const KIND_PAGES: KindPage[] = [
   },
   {
     type: "lhosar", name: "Lhosar",
-    title: "Lhosar event pages for Tamu, Sonam and Gyalpo Lhosar | in2min2",
+    title: "Lhosar event pages: Tamu, Sonam and Gyalpo | in2min2",
     description: "Make a page for your Lhosar celebration, free: the programme, updates on the day, parking, a photo wall and the big screen. In English and Nepali.",
     kicker: "Lhosar", h1: "Lhosar celebrations: Tamu, Sonam and Gyalpo",
     intro: "Bring the whole community together for the new year. Make one page for your Lhosar celebration with the programme, the place, parking and updates on the day, in English and Nepali.",
@@ -338,7 +338,7 @@ export const KIND_PAGES: KindPage[] = [
   },
   {
     type: "party", name: "Parties",
-    title: "Party invitations online: house-warming, graduation and more | in2min2",
+    title: "Party invitations online: house-warming and more | in2min2",
     description: "Make a party invitation in two minutes, free: house-warming, graduation, baby shower or just because. Replies, directions and photos on one link.",
     kicker: "Parties", h1: "Party invitations for any reason",
     intro: "House-warming, graduation, baby shower, a Diwali or Eid get-together, a Lunar New Year dinner, or just because: make a party invitation on your phone and send one link.",

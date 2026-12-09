@@ -12,7 +12,7 @@ import "../site.css";
 
 export const metadata: Metadata = {
   title: "Try the photo wheel on a TV · in2min2",
-  description: "Show your guests' photos on a TV with a short web address and a code. Try it now with sample pictures and your own phone.",
+  description: "Show your guests’ photos on a TV with a short web address and a code. Try it now with sample pictures and your own phone.",
   alternates: { canonical: "https://in2min2.com/try" },
 };
 

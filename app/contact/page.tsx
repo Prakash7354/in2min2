@@ -25,7 +25,7 @@ export default function Contact() {
           <div className="s-wrap" style={{ maxWidth: 680 }}>
             <p className="s-kicker">Contact us</p>
             <h1 className="s-h1">Ask us anything</h1>
-            <p className="s-lead">A question about a page, a price, or something that isn&apos;t working? Send us a message and we&apos;ll reply by email.</p>
+            <p className="s-lead">A question about a page, a price, or something that isn’t working? Send us a message and we’ll reply by email.</p>
             <ContactForm />
             <p className="mt-6 text-[15px] text-muted">
               Prefer email? Write to <a href={`mailto:${CONTACT}`} className="font-semibold underline underline-offset-4">{CONTACT}</a>.

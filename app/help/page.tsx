@@ -44,7 +44,7 @@ export default function HelpPage() {
             <p className="s-lead">Quick answers, step by step. Search, or pick a group.</p>
             <HelpSearch groups={GROUPS} entries={entries} />
             <div className="s-hstuck">
-              <h2>Can&apos;t find it?</h2>
+              <h2>Can’t find it?</h2>
               <p>Write to us and a real person will reply: <a className="s-hmail" href={`mailto:${HELP_EMAIL}`}>{HELP_EMAIL}</a> or use the <Link href="/contact" className="s-hmail">contact form</Link>.</p>
             </div>
           </div>

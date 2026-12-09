@@ -8,7 +8,7 @@ import Link from "next/link";
 import { ADDRESS, CONTACT, LegalPage, legalMetadata } from "@/components/legal/legal-page";
 import { PLANS, SAME_AGAIN_PERCENT, WELCOME_BACK_PERCENT, formatPence, plan } from "@/lib/catalog";
 
-export const metadata: Metadata = legalMetadata("Prices and fair fees", "in2min2's prices, launch offers, and the rules for reduced fees.");
+export const metadata: Metadata = legalMetadata("Prices and fair fees", "in2min2’s prices, launch offers, and the rules for reduced fees.", "/pricing");
 
 const mail = <a href={`mailto:${CONTACT}`}>{CONTACT}</a>;
 
@@ -46,15 +46,15 @@ export default function Fees() {
       <ul>
         <li>More people on any plan: {pack} for each extra 100. Need more photos or more time? Move up a plan and pay only the difference.</li>
         <li>Every switch works on every plan. You pay for time and size, never for features.</li>
-        <li>No subscription, nothing to cancel. We&apos;re not registered for VAT, so no VAT is added.</li>
+        <li>No subscription, nothing to cancel. We’re not registered for VAT, so no VAT is added.</li>
         <li>Paying opens in February 2027.</li>
       </ul>
       <h3>Public events: melas, tournaments, fundraisers</h3>
       <ul>
         <li>Free to set up, with every organiser tool.</li>
-        <li><strong>Online ticket sales are coming soon (February 2027).</strong> When they open: {bookingFee} per online order, not per ticket. It&apos;s shown before paying, and added to the buyer&apos;s total unless the organiser chooses to pay it.</li>
+        <li><strong>Online ticket sales are coming soon (February 2027).</strong> When they open: {bookingFee} per online order, not per ticket. It’s shown before paying, and added to the buyer’s total unless the organiser chooses to pay it.</li>
         <li>Nothing on cash or card sales on the day, and nothing at all on free events.</li>
-        <li>Stripe&apos;s own card cost is included in the fee.</li>
+        <li>Stripe’s own card cost is included in the fee.</li>
         <li>Online payments go through Stripe: about 1.5% + 20p on standard UK cards, more on premium and overseas cards. Card details go straight to Stripe; in2min2 never sees them.</li>
       </ul>
 
@@ -66,27 +66,27 @@ export default function Fees() {
         </li>
         <li><strong>LAUNCH50 (code opens soon):</strong> the first 50 families get a free Keepsake (12 months). One per account; not for public events. Type the code when you publish.</li>
         <li>
-          <strong>Organisers:</strong> no in2min2 fee on your first event&apos;s online sales, if you sign up by 31 March 2027. Stripe&apos;s card cost
+          <strong>Organisers:</strong> no in2min2 fee on your first event’s online sales, if you sign up by 31 March 2027. Stripe’s card cost
           (about 1.5% + 20p) still applies.
         </li>
       </ul>
 
       <h2 id="reduced">3. Reduced fees: our rules</h2>
-      <p>The system never decides who pays less. These written rules do, and they&apos;re the same for everyone.</p>
+      <p>The system never decides who pays less. These written rules do, and they’re the same for everyone.</p>
       <div className="my-4 grid gap-3">
         <Rule level="Free" who="Memorials and funerals"
           how="Automatic: choose “Memorial or funeral” and the page is free, online until 90 days after the day, like every free page. A grieving family never has to ask, and can close the page sooner at any time. Using it for any other event breaks our terms: we move the event to the normal price, or take the page down." />
         <Rule level="Half" who="Fundraising events run by a registered charity"
           how="Ask by email or letter with your charity number. We check it on the Charity Commission, OSCR (Scotland) or Northern Ireland register." />
-        <Rule level="Half" who="Small charities that don't have to register (income under £5,000), and armed forces welfare or benevolent events"
-          how="Ask by email or letter, with evidence of who you are: for example, a bank statement in the group's name, or a letter from the association." />
+        <Rule level="Half" who="Small charities that don’t have to register (income under £5,000), and armed forces welfare or benevolent events"
+          how="Ask by email or letter, with evidence of who you are: for example, a bank statement in the group’s name, or a letter from the association." />
         <Rule level="Free" who="Showcase events"
-          how="A few events each season that show a kind of event we don't have an example of yet, chosen only with the organiser's permission to show them. We list every showcase event on our website." />
+          how="A few events each season that show a kind of event we don’t have an example of yet, chosen only with the organiser’s permission to show them. We list every showcase event on our website." />
         <Rule level="Full" who="Everyone else" how="The normal prices and launch offers." />
       </div>
       <ul>
-        <li><strong>Half</strong> means half of in2min2&apos;s price or fee: for example, Season {formatPence(plan("season").pricePence / 2)}, or {community.bookingFeeBps / 200}% + {community.bookingFeePence / 2}p per online order.</li>
-        <li>On Half and Free, Stripe&apos;s card cost (about 1.5% + 20p) still applies to online sales. It&apos;s Stripe&apos;s charge, not ours, and we can&apos;t waive it.</li>
+        <li><strong>Half</strong> means half of in2min2’s price or fee: for example, Season {formatPence(plan("season").pricePence / 2)}, or {community.bookingFeeBps / 200}% + {community.bookingFeePence / 2}p per online order.</li>
+        <li>On Half and Free, Stripe’s card cost (about 1.5% + 20p) still applies to online sales. It’s Stripe’s charge, not ours, and we can’t waive it.</li>
       </ul>
 
       <h2 id="fair">4. How we keep it fair</h2>
@@ -94,21 +94,21 @@ export default function Fees() {
         <li>The same rules for everyone. A decision never depends on religion, race, nationality, sex, age, disability, or who you know.</li>
         <li>We record every decision and the reason for it.</li>
         <li>If we say no, we tell you why. You can ask again with more information.</li>
-        <li>Discounts don&apos;t stack: the single best one applies.</li>
+        <li>Discounts don’t stack: the single best one applies.</li>
       </ul>
 
       <h2 id="ask">5. How to ask</h2>
       <p>Email {mail}, or write to us at {ADDRESS}, with:</p>
       <ol>
-        <li>the organiser&apos;s or family&apos;s name;</li>
+        <li>the organiser’s or family’s name;</li>
         <li>the event, and its date;</li>
         <li>which rule above applies, and your evidence: a charity number, or a letter or statement showing who you are.</li>
       </ol>
-      <p>We reply within 5 working days. From February 2027 there&apos;ll also be an &ldquo;Ask about a reduced fee&rdquo; form.</p>
+      <p>We reply within 5 working days. From February 2027 there’ll also be an &ldquo;Ask about a reduced fee&rdquo; form.</p>
 
       <h2 id="later">6. Coming later: automatic discounts</h2>
       <ul>
-        <li><strong>Same event next year:</strong> {SAME_AGAIN_PERCENT}% off, with last year&apos;s guest list and details ready.</li>
+        <li><strong>Same event next year:</strong> {SAME_AGAIN_PERCENT}% off, with last year’s guest list and details ready.</li>
         <li><strong>Welcome back:</strong> {WELCOME_BACK_PERCENT}% off a different event within 12 months of a paid one.</li>
         <li>Both apply by themselves, with no code to type. Memorials are never sent offers.</li>
       </ul>

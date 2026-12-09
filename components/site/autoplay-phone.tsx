@@ -65,7 +65,7 @@ export function AutoPlayPhone({ data, title, label, now }: { data: EventViewData
     <div className="s-phone">
       <div ref={screen} className="s-phonescreen s-autoplay" tabIndex={0} aria-label={label}
         onPointerDown={takeOver} onWheel={takeOver} onKeyDown={takeOver}>
-        <EventView data={data} view="page" now={now} />
+        <EventView data={data} view="page" heading="h2" now={now} />
         {envelope && (
           <Opening key={round} data={{ ...data, envelope: true, music: null }} title={title} id={`autoplay-${round}`}
             embedded autoOpen={visible ? 1700 : undefined} onDone={() => setStage("page")} />

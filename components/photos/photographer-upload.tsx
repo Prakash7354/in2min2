@@ -93,7 +93,7 @@ export function PhotographerUpload({ pgKey, name, limit, used, mine, wallHref }:
   return (
     <div className={s("photoWall")}>
       <p className={s("body")}>
-        Hello {name}. Add your photos here, as many as you like. They go straight on the guests&apos; photo wall with your name on
+        Hello {name}. Add your photos here, as many as you like. They go straight on the guests’ photo wall with your name on
         each one, and a <strong>Book them</strong> card with your link.
       </p>
       <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => void add(e.target.files)} />

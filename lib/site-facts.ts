@@ -40,7 +40,7 @@ export const QUESTIONS = [
 
 const FAMILY_PLANS = PLANS.filter((p) => ["popup", "season", "half_year", "keepsake"].includes(p.key));
 const limits = (p: (typeof PLANS)[number]) =>
-  `${onlineWords(p)}, up to ${p.guestLimit} people and ${p.photoLimit} photos`;
+  `${onlineWords(p)}, up to ${p.guestLimit?.toLocaleString("en-GB")} people and ${p.photoLimit?.toLocaleString("en-GB")} photos`;
 
 // Structured facts for the home page (schema.org JSON-LD). They repeat what
 // the page itself says; search engines ignore facts that aren't on the page.
@@ -116,7 +116,7 @@ ${prices.join("\n")}
 
 ## Privacy
 
-Event pages are never listed by search engines. Replies and food needs are seen only by the hosts. Replies and photos are stored in the UK and Europe. No adverts and no tracking cookies.
+Event pages are open only to people with the link and are not listed by search engines, unless the host of a public event chooses to show theirs. Guests' photos are never listed. Replies and food needs are seen only by the hosts. Replies and photos are stored in the UK and Europe. No adverts and no tracking cookies.
 
 ## A page for each kind of event
 

@@ -10,7 +10,7 @@ import { DEMO_CODE } from "@/lib/tv-demo";
 
 export const metadata: Metadata = {
   title: "Show photos on a TV · in2min2",
-  description: "Type your event's code to show your guests' photos on a TV or big screen.",
+  description: "Type your event’s code to show your guests’ photos on a TV or big screen.",
   robots: { index: false, follow: false },
 };
 
@@ -21,5 +21,5 @@ export default async function TvEntry({ searchParams }: PageProps<"/tv">) {
   const t = await tvTarget(raw, asShow(sp.show));
   if (t.kind === "demo") redirect(`/tv/${DEMO_CODE}?show=${asShow(sp.show)}`);
   if (t.kind === "event") redirect(t.path);
-  return <TvCodeForm code={tidyCode(raw)} error="We can't find that code. Please check it and try again." />;
+  return <TvCodeForm code={tidyCode(raw)} error="We can’t find that code. Please check it and try again." />;
 }
