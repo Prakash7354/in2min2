@@ -113,3 +113,13 @@ licence and notes as above; photographer names not shown by the searches, **owne
 | `at-pink-room-s` | https://www.pexels.com/photo/wedding-reception-venue-decoration-11282245/ | decorated party room, no people |
 | `at-balloon-party-s` | https://www.pexels.com/photo/balloon-decorations-in-the-party-area-7548036/ (amanda cavalcante) | balloon party area, no people |
 
+**Pasni and Lhosar search (9 Dec 2026):** Pexels has almost nothing tagged Pasni, Annaprashan, Lhosar, Gurung or Tamu, so the
+website keeps the owner's own photos (`jeena-s`, `lhosar-s`) for those two kinds. Neutral baby first-birthday stand-ins, used only in the hero TV mix (owner, 9 Dec 2026: keep `jeena-s` and `lhosar-s` on every Pasni and Lhosar card). Mountain-village candidates (Pexels 32225789, 4280389) were looked at and not used. Photographer names still to add.
+
+| File | Pexels page | What it shows |
+|---|---|---|
+| `pa-mother-baby-s` | https://www.pexels.com/photo/mother-and-child-celebrating-first-birthday-outdoors-34572612/ | mother and baby girl, first birthday |
+| `pa-boy-one-s` | https://www.pexels.com/photo/adorable-baby-celebrating-first-birthday-32902184/ | baby boy with "ONE" blocks |
+| `pa-girl-cake-s` | https://www.pexels.com/photo/a-young-girl-touching-a-birthday-cake-7331834/ | baby girl reaching for a cake |
+| `pa-family-balloons-s` | https://www.pexels.com/photo/smiling-parents-with-baby-during-birthday-party-12934446/ | parents with baby, balloons |
+

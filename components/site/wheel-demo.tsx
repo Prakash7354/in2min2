@@ -24,6 +24,7 @@ const HERO_MIX: [string, number, number][] = [
   ["wd-embrace-black-s", 900, 600], ["w-heart-s", 480, 640], ["bd-gran65-s", 675, 900], ["wd-field-asian-s", 675, 900], ["show-bride-s", 900, 600], ["bd-sparkler-s", 900, 600], ["wd-wheat-embrace-s", 900, 600],
   ["bd-mixed-family-s", 675, 900], ["wd-asian-embrace-s", 900, 900], ["petals-s", 600, 393], ["bd-girl-garden-s", 675, 900], ["wd-aisle-guests-s", 675, 900], ["harisita-s", 600, 900], ["at-pink-room-s", 900, 600],
   ["bd-grandpa-cake-s", 675, 900], ["wd-confetti-walk-s", 900, 600], ["show-reception-s", 900, 506], ["bd-family-cake-s", 675, 900], ["wd-sofa-couple-s", 675, 900], ["at-balloon-party-s", 900, 600],
+  ["pa-mother-baby-s", 900, 600], ["pa-girl-cake-s", 600, 900], ["pa-boy-one-s", 900, 600], ["pa-family-balloons-s", 600, 900],
 ];
 const HERO_PHOTOS: WallPhoto[] = HERO_MIX.map(([id, w, h], i) => ({ id, w, h, by: null, at: "", loves: [18, 27, 12, 33, 9, 21, 14, 7, 16, 24][i % 10] }));
 const CHEERS: Cheer[] = [
