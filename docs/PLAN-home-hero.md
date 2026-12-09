@@ -1,0 +1,39 @@
+# Plan: home-page hero (9 Dec 2026, owner's brief)
+
+Mock-up: [hero-1.png](mockups/hero-1.png) (source `hero-1.html`; the dashboard and card are real screenshots, the wheel is drawn from the site's own photos).
+
+## What changes
+- **Left:** short words (pill, headline, one line, two buttons, share icons), then the **TV photo wheel** under them, big, mostly pictures. Real component (`PhotoWheel` size "tv"), no overlay panels.
+- **Right:** the **host dashboard** (tablet) and the **invitation** (phone), larger than now, overlapped a little so both stay readable. Both **scroll up slowly by themselves** (the invitation like a guest's phone; the dashboard through its replies) and stop when touched.
+- **One row of event types** (Birthday, Pasni, Wedding, Lhosar, Anniversary, Reunion) changes the card, the dashboard and the wheel's pictures together every few seconds. Today only the card and dashboard change.
+- **Removed:** the turning party photos behind the hero (`s-heroshow`), and the live TV wheel in "On the day" (it is the same wheel; running two is the heavy part). "On the day" keeps its words, the four steps and the QR, with a still picture of the TV and a **Start the demo** button that starts the live demo only when tapped. `/try` keeps the full demo.
+- **Phone width:** words first, then the TV, then the two devices together, then the row of types.
+
+## Why the invitation on the phone looks small today
+`Fit` in `components/site/hero-devices.tsx` shrinks the whole card to fit the phone's height. The newer cards (borders, date block) are taller, so they shrink more. Fix: show the card at full phone width and let it scroll, as a guest's phone does.
+
+## The wheel, "like on a TV"
+- Upright photos lead; wide ones are mixed in. The same small gap between every pair (already built, `arrange()`), the middle card biggest.
+- Each card sits a little higher or lower than its neighbour and drifts gently up and down (`--top` per card), so it feels alive but calm. Comments and a few emojis float up.
+- Wheel pictures per event type: first the existing photos (`public/site`, `DEMO_PICS`); later the vector scenes (below).
+
+## Weight (the home page once hit Error 1102)
+- Home stays a pre-built page (no new server work).
+- One wheel on the page, not two. Pictures for each event type load only when that type is showing.
+- Wheel, phone and tablet scroll only while the hero is on screen, and not at all with Reduce Motion.
+- The party photo background goes, so the hero is plain navy with soft glows.
+
+## Pictures for the wheel (later, after the layout is approved)
+- Illustrated scenes in the floral borders' vector style (Recraft API): halls with lanterns, tables of food, balloons, glasses raised, crowds from behind, and a few faceless couples and families. Watercolour or fine line; **not** 3D cake-topper dolls (they look cheap beside the luxury borders).
+- About 12 pictures for two event types first (about 400 units), check, then the rest (36 in all, about 1,300 of the ~5,000 units left). Small WebP, about 30 KB each. Own real photos stay where we have them.
+
+## Build order
+1. Layout: left words and TV, right tablet and phone, remove background photos, wheel moved up, "On the day" made light. (Existing photos.)
+2. Self-scrolling card and dashboard, shared event-type row, wheel pictures per type.
+3. Wheel feel (up and down, gaps), check by eye at 1920, 1280, 768 and 390 px.
+4. Vector scenes (first batch), then the rest.
+Tested only in Chrome and with the stand-in until a real phone is used.
+
+## Open choices for the owner
+- TV **under the words** on the left (mock-up) or the TV as a wide stage across the top with the words above it.
+- "On the day" with a **tap-to-start** demo (recommended) or no demo there at all.
