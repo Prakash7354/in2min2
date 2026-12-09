@@ -503,6 +503,18 @@ function HimalayanBlooms() {
   );
 }
 
+// Woven Dhaka (owner, 9 Dec 2026: "richer 4 corners or line pattern"): rows of woven temple triangles with a
+// tassel fringe along the top and bottom and woven corners (scripts/art/dhaka-frame.mjs), over a fine frame.
+function WovenDhaka() {
+  return (
+    <>
+      <span className="ev-wvd ev-wvdRail" />
+      <span className="ev-wvd ev-wvdTop" />
+      <span className="ev-wvd ev-wvdBottom" />
+    </>
+  );
+}
+
 // Peonies and bubbly, Roses and bubbly (9 Dec 2026): painted garlands with balloons and a toast of
 // champagne flutes, cut in two pieces (scripts/art/bubbly-frames.mjs); a fine gold frame is drawn
 // here and the art sits above it.
@@ -1679,6 +1691,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   marigold_cascade: MarigoldCascade,
   marigold_toran: MarigoldToran,
   himalayan_blooms: HimalayanBlooms,
+  woven_dhaka: WovenDhaka,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
   ornate: Ornate,
