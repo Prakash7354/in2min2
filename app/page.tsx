@@ -54,14 +54,6 @@ const COMMUNITY = [
   { type: "reunion", title: "Reunions and regimental days", line: "A 25th year, a regiment or a school: old friends, one link, a day to remember.", card: "reunion" },
 ] as const;
 
-// The photos turning at the top (the owner's eight, 22 Nov 2026), with where
-// to keep the middle when a phone cuts them narrow. Light and dark take turns.
-// Eight here means eight nth-child rules in site.css (.s-heroshow).
-const HERO_PHOTOS: [string, string][] = [
-  ["show-party", "58% 50%"], ["show-mist", "64% 50%"], ["show-lhosar", "62% 40%"], ["show-concert", "50% 50%"],
-  ["show-bench", "52% 50%"], ["show-football", "40% 50%"], ["show-reception", "60% 50%"], ["show-bride", "50% 50%"],
-];
-
 const STEPS = [
   { title: "Choose your event", line: "Birthday, wedding, mehndi, Pasni, a Diwali or Eid party, Lhosar or a tournament. Each one comes with the right questions." },
   { title: "Answer a few questions", line: "Mostly taps: names, the date and the place. Then pick a look you like." },
@@ -103,34 +95,23 @@ export default function Home() {
       <SiteHeader />
 
       <main>
-        {/* ── Hero: the owner's photos turning behind (zooming gently, the
-             next sliding in), the words on a shade only where they sit, and
-             the tablet and phone changing together through six events. ── */}
+        {/* ── Hero (remade 9 Dec 2026, docs/PLAN-home-hero.md): short words on the left, and on the
+             right the TV photo wheel at the back with the tablet and phone in front, changing
+             together through six events. Plain navy; no photos behind. ── */}
         <section className="s-hero">
-          <div className="s-heroshow" aria-hidden="true">
-            {HERO_PHOTOS.map(([name, at], i) => (
-              // eslint-disable-next-line @next/next/no-img-element -- pre-sized copies; Cloudflare has no image resizer here
-              <img key={name} src={`/site/${name}-s.jpg`} srcSet={`/site/${name}-s.jpg 900w, /site/${name}.jpg 1600w`} sizes="100vw" alt=""
-                style={{ objectPosition: at }} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"} decoding="async" />
-            ))}
-          </div>
-          <div className="s-heroshade" aria-hidden="true" />
-          <div className="s-wrap s-herogrid">
-            <div className="s-herotext">
-              <p className="s-pill">Free until 31 January 2027</p>
-              <h1 className="s-h1">Create. Invite. <span>Celebrate.</span></h1>
-              <p className="s-lead"><strong>Your event online in two minutes.</strong> Make a beautiful invitation and event page on your phone. Send one link on WhatsApp, Viber or Facebook. Guests reply, share photos and leave messages, all in one place.</p>
-              <div className="s-btnrow">
-                <Link href="/new" className="s-btn s-btn-go">Start free</Link>
-                <GuestDemoButton data={hero} title={hero.copy.card_headline || hero.title} className="s-btn s-btn-ghost-light">
-                  <span className="s-play" aria-hidden="true">▶</span>See what your guests get
-                </GuestDemoButton>
-              </div>
-              <ShareStrip compact />
-              <p className="s-small">No app to download. Works on any phone.</p>
+          <HeroDevices shows={shows} now={now} tvVars={eventVars(wedding.palette, wedding.textStyle)}>
+            <p className="s-pill">Free until 31 January 2027</p>
+            <h1 className="s-h1">Create. Invite. <span>Celebrate.</span></h1>
+            <p className="s-lead"><strong>Your event online in two minutes.</strong> One link on WhatsApp, Viber or Facebook. Replies, photos and messages all come back to one place.</p>
+            <div className="s-btnrow">
+              <Link href="/new" className="s-btn s-btn-go">Start free</Link>
+              <GuestDemoButton data={hero} title={hero.copy.card_headline || hero.title} className="s-btn s-btn-ghost-light">
+                <span className="s-play" aria-hidden="true">▶</span>See what your guests get
+              </GuestDemoButton>
             </div>
-            <HeroDevices shows={shows} now={now} />
-          </div>
+            <ShareStrip compact />
+            <p className="s-small">No app to download. Works on any phone.</p>
+          </HeroDevices>
         </section>
 
         {/* ── What you get ── */}
@@ -290,7 +271,7 @@ export default function Home() {
             </ul>
             <h3 className="s-h3">Try it on a TV, right now</h3>
             <p className="s-lead">This is the real thing, with sample pictures. You can run it on any TV or laptop and your own phone.</p>
-            <TryTv vars={eventVars(wedding.palette, wedding.textStyle)} />
+            <TryTv vars={eventVars(wedding.palette, wedding.textStyle)} lazy />
           </div>
         </section>
 

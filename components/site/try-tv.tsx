@@ -28,13 +28,25 @@ function CopyChip({ text, copy, big }: { text: string; copy: string; big?: boole
   );
 }
 
-export function TryTv({ vars }: { vars: React.CSSProperties }) {
+// lazy: the live wheel starts only when the visitor taps Start (the home page keeps its weight low; /try starts at once).
+export function TryTv({ vars, lazy = false }: { vars: React.CSSProperties; lazy?: boolean }) {
+  const [on, setOn] = useState(!lazy);
   return (
     <div className="s-try">
       <div className="s-trystage">
         <div className="s-tv">
           <div className="s-tvscreen">
-            <WheelDemo vars={vars} tv />
+            {on ? <WheelDemo vars={vars} tv /> : (
+              <div className="s-tvposter">
+                <div className="s-tvposter-pics" aria-hidden="true">
+                  {["w-mist-s", "harisita-s", "w-cake-s"].map((id) => (
+                    // eslint-disable-next-line @next/next/no-img-element -- small fixed sample pictures
+                    <img key={id} src={`/site/${id}.jpg`} alt="" width={160} height={240} loading="lazy" decoding="async" />
+                  ))}
+                </div>
+                <button type="button" className="s-btn s-btn-go s-tvstart" onClick={() => setOn(true)}><span aria-hidden="true">▶</span> Start the live demo</button>
+              </div>
+            )}
             <span className="s-tvurl" aria-hidden="true">{TV} <b>{DEMO_CODE}</b></span>
             <div className="s-tvqr" aria-hidden="true">
               <QrCode text={`https://${PHONE}`} className="block w-full" />

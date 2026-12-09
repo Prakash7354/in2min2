@@ -1,15 +1,18 @@
 "use client";
 
-// The top of the website (owner, 22 Nov 2026): a tablet with the host's
-// Replies and a phone with the invitation, changing together through six
-// events every few seconds. Each invitation is shrunk to fit the phone's
-// screen whole. Still (no changing) when the phone asks for less motion;
-// the dots below choose one by hand.
+// The top of the website (owner, 22 Nov 2026; remade 9 Dec 2026): the words on
+// the left, and on the right the TV photo wheel biggest at the back with the
+// host's Replies (tablet) and the invitation (phone) standing in front of it.
+// The tablet and phone change together through six events every few seconds;
+// the buttons under the words choose one by hand. Still (no changing, no
+// turning) when the phone asks for less motion or the hero is off screen.
+// The invitation is the short card, so it fits the phone whole (.s-herophone).
 
 import { PhoneChrome } from "@/components/site/phone-chrome";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import EventView from "@/components/event/event-view";
 import { GuestDemoButton } from "@/components/site/guest-demo";
+import { WheelDemo } from "@/components/site/wheel-demo";
 import { FoodIcon, foodColour } from "@/components/food-icons";
 import { Icon } from "@/components/icons";
 import { TYPE_ART } from "@/app/new/kinds";
@@ -21,51 +24,72 @@ import type { Dash, HeroShow } from "@/lib/site-samples";
 const EVERY = 5500;
 const STATUS = { yes: "Coming", maybe: "Maybe", no: "Can’t come" } as const;
 
-export function HeroDevices({ shows, now }: { shows: HeroShow[]; now: number }) {
+export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[]; now: number; tvVars: React.CSSProperties; children: React.ReactNode }) {
   const [at, setAt] = useState(0);
   const [held, setHeld] = useState(false);
+  // The wheel (and the changing examples) only move while the hero is on screen.
+  const stage = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(true);
   useEffect(() => {
-    if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = stage.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.1 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (held || !seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setInterval(() => setAt((i) => (i + 1) % shows.length), EVERY);
     return () => window.clearInterval(t);
-  }, [held, shows.length]);
+  }, [held, seen, shows.length]);
   const pos = (i: number) => (i === at ? "on" : i === (at - 1 + shows.length) % shows.length ? "gone" : "next");
   return (
-    <div className="s-heroart">
-      <div className="s-devices" aria-hidden="true">
-        <div className="s-tablet">
-          <div className="s-tabscreen">
-            {shows.map((s, i) => <div key={s.key} className="s-slide" data-pos={pos(i)}><Dashboard d={s.dash} days={s.card.date ? daysUntil(s.card.date, s.card.timezone, now) : null} /></div>)}
-          </div>
-          <PhoneChrome tablet dark={false} time="9:41" battery={100} />
-        </div>
-        <div className="s-phone s-herophone">
-          <div className="s-phonescreen s-phonefit">
-            {shows.map((s, i) => (
-              <div key={s.key} className="s-slide" data-pos={pos(i)} style={{ background: s.card.palette.bg }}>
-                <Fit><EventView data={s.card} view="card" now={now} thumb /></Fit>
-              </div>
-            ))}
-          </div>
-          <PhoneChrome bg={shows[at].card.palette.bg} battery={85} />
+    <div className="s-wrap s-herogrid">
+      <div className="s-herotext">
+        {children}
+        <div className="s-devdots" role="group" aria-label="Examples">
+          {shows.map((s, i) => (
+            <button key={s.key} type="button" aria-label={`${s.label} example`} aria-pressed={i === at} data-on={i === at ? "" : undefined}
+              onClick={() => { setAt(i); setHeld(true); }}>
+              <span>{s.label}</span>
+            </button>
+          ))}
         </div>
       </div>
-      <div className="s-devdots" role="group" aria-label="Examples">
-        {shows.map((s, i) => (
-          <button key={s.key} type="button" aria-label={`${s.label} example`} aria-pressed={i === at} data-on={i === at ? "" : undefined}
-            onClick={() => { setAt(i); setHeld(true); }}>
-            <span>{s.label}</span>
-          </button>
-        ))}
-      </div>
-      {/* The whole invitation as a guest gets it: the envelope, then the card
-          and the page with the time, place, day plan, menu and reply (owner,
-          23 Nov 2026: show the details too). */}
-      {/* Opening it holds the examples still, so the invitation doesn't change underneath. */}
-      <div onClickCapture={() => setHeld(true)}>
-        <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-devopen">
-          <span aria-hidden="true">▶</span> Open this invitation as a guest
-        </GuestDemoButton>
+      <div className="s-heroart">
+        <div ref={stage} className="s-stage" aria-hidden="true">
+          {/* The TV, biggest, at the back (owner, 9 Dec 2026). The tablet and phone stand in front of it. */}
+          <div className="s-herotv">
+            <div className="s-tvscreen s-herotvscreen">
+              <WheelDemo vars={tvVars} hero motion={seen} />
+              <span className="s-tvurl">in2min2.com/tv <b>demo</b></span>
+            </div>
+            <div className="s-tvstand" />
+          </div>
+          <div className="s-tablet s-herotab">
+            <div className="s-tabscreen">
+              {shows.map((s, i) => <div key={s.key} className="s-slide" data-pos={pos(i)}><Dashboard d={s.dash} days={s.card.date ? daysUntil(s.card.date, s.card.timezone, now) : null} /></div>)}
+            </div>
+            <PhoneChrome tablet dark={false} time="9:41" battery={100} />
+          </div>
+          <div className="s-phone s-herophone">
+            <div className="s-phonescreen s-phonefit">
+              {shows.map((s, i) => (
+                <div key={s.key} className="s-slide" data-pos={pos(i)} style={{ background: s.card.palette.bg }}>
+                  <Fit><EventView data={s.card} view="card" now={now} thumb /></Fit>
+                </div>
+              ))}
+              {/* the invitation here is the short card: the message, the second language and the reply-by line are left for the full page (CSS: .s-herophone) */}
+            </div>
+            <PhoneChrome bg={shows[at].card.palette.bg} battery={85} />
+          </div>
+        </div>
+        {/* Opening it holds the examples still, so the invitation doesn't change underneath. */}
+        <div onClickCapture={() => setHeld(true)} className="s-devopenrow">
+          <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-devopen">
+            <span aria-hidden="true">▶</span> Open this invitation as a guest
+          </GuestDemoButton>
+        </div>
       </div>
     </div>
   );
