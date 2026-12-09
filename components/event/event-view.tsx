@@ -145,8 +145,12 @@ function nameScriptTitle(text: string): ReactNode {
   return <>{before && <span className={s.nsName}>{before}</span>}<span className={s.nsScript}>{parts[at].charAt(0).toUpperCase() + parts[at].slice(1)}</span>{after && <span className={s.titleCaps}>{after}</span>}</>;
 }
 
+// A hyphen in a long name ("Alexandra-Louise") stays with the word before it when the line breaks: never a line that starts with "-".
+const keepHyphen = (t: string) => t.replace(/(\p{L})-(?=\p{L})/gu, "$1\u2060-\u200B");
+
 function Headline({ d, as = "h2" }: { d: EventViewData; as?: "h1" | "h2" }) {
-  const { main, second, secondLang } = words(d);
+  const { main: m0, second, secondLang } = words(d);
+  const main = { ...m0, card_headline: keepHyphen(m0.card_headline) };
   const title = (
     <FitHeadline as={as} className={s.headline}>
       {d.textStyle === "name_script" ? nameScriptTitle(main.card_headline) : isStationery(d.border) ? stationeryTitle(main.card_headline) : main.card_headline}
