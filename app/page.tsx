@@ -16,7 +16,8 @@ import { kindPage } from "@/lib/kind-pages";
 import { Gallery } from "@/components/site/gallery";
 import { TapHand } from "@/components/tap-hand";
 import { FESTIVE_UNTIL, formatPence, PLANS, type Plan } from "@/lib/catalog";
-import { bigDaySample, heroSample, heroShows, heroWedding, kindSample, wordsSample } from "@/lib/site-samples";
+import { designsFor } from "@/app/new/kinds";
+import { bigDaySample, designSample, heroSample, heroShows, heroWedding, kindSample, wordsSample } from "@/lib/site-samples";
 import { QUESTIONS, TAGLINE, siteJsonLd } from "@/lib/site-facts";
 import { SHARE_DESCRIPTION, SHARE_IMAGE, SHARE_TITLE } from "@/lib/site-share";
 import { PhoneChrome } from "@/components/site/phone-chrome";
@@ -204,10 +205,12 @@ export default function Home() {
               <li><b>Fun to open</b><span>An envelope, a seal and music, then your page.</span></li>
               <li><b>Easy for everyone</b><span>One link on WhatsApp. Guests reply in one tap, and you see every answer.</span></li>
             </ul>
-            <Gallery items={GALLERY.flatMap(([type, line]) => {
-              const k = kindPage(type);
-              return k ? [{ type, name: k.name, line, node: <EventView data={kindSample(type)} view="card" now={now} thumb /> }] : [];
-            })} />
+            <Gallery items={designsFor(GALLERY.map(([t]) => t)).flatMap((dsg) => {
+              const k = kindPage(dsg.kind);
+              const data = designSample(dsg.id) ?? kindSample(dsg.kind);
+              const line = GALLERY.find(([t]) => t === dsg.kind)?.[1] ?? "";
+              return k ? [{ id: dsg.id, type: dsg.kind, name: dsg.id.endsWith("-own") ? k.name : `${k.name} · ${dsg.name}`, pill: k.name, line, node: <EventView data={data} view="card" now={now} thumb /> }] : [];
+            }).sort((a, b) => GALLERY.findIndex(([t]) => t === a.type) - GALLERY.findIndex(([t]) => t === b.type))} />
           </div>
         </section>
 

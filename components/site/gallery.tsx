@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 
-export type GalleryItem = { type: string; name: string; line: string; node: ReactNode };
+export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; node: ReactNode };
 
 const PREFIX = "invitations-";
 
@@ -37,23 +37,24 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
     setKind(t);
     history.replaceState(null, "", t === "all" ? "#invitations" : `#${PREFIX}${t}`);
   };
+  const pills = items.filter((i, n) => items.findIndex((x) => x.type === i.type) === n);
   const shown = kind === "all" ? items : items.filter((i) => i.type === kind);
 
   return (
     <>
       <div className="s-galpills" role="group" aria-label="Show invitations for">
         <button type="button" aria-pressed={kind === "all"} onClick={() => pick("all")}>All</button>
-        {items.map((i) => <button key={i.type} type="button" aria-pressed={kind === i.type} onClick={() => pick(i.type)}>{i.name}</button>)}
+        {pills.map((i) => <button key={i.type} type="button" aria-pressed={kind === i.type} onClick={() => pick(i.type)}>{i.pill}</button>)}
       </div>
       <div className="s-gal" data-one={shown.length === 1 ? "" : undefined}>
         {shown.map((i) => (
-          <article key={i.type} className="s-gcard">
+          <article key={i.id} className="s-gcard">
             <div className="s-gpic">{i.node}</div>
             <div className="s-gtext">
               <b>{i.name}</b>
               <span>{i.line}</span>
               <div className="s-gbtns">
-                <Link href={`/new?type=${i.type}`} className="s-btn s-btn-go s-btn-sm">Try it free</Link>
+                <Link href={`/new?design=${i.id}`} className="s-btn s-btn-go s-btn-sm">Try it free</Link>
                 <Link href={`/${i.type}`} className="s-gmore">See the whole page →</Link>
               </div>
             </div>

@@ -361,6 +361,14 @@ export function people(d: Draft): number {
   return Math.max(0, Math.floor(d.expectedGuests ?? 0));
 }
 
+// Readability guard (owner, 9 Dec 2026: dark letters on a red background): a dark painted background always gets light
+// lettering and a light one dark lettering. If the colour set doesn't match, the background's own set is used instead.
+function readablePalette(d: Draft) {
+  const pal = paletteFor(d.palette, d.customColor);
+  const bd = backdropOf(d.backdrop);
+  return bd && !!pal.dark !== bd.dark ? paletteFor(bd.palette, d.customColor) : pal;
+}
+
 export function toViewData(d: Draft): EventViewData {
   const t = eventType(d.eventType);
   const organiserLabel = ORGANISER_TYPES.find((o) => o.key === d.organiserType)?.label ?? "";
@@ -388,7 +396,7 @@ export function toViewData(d: Draft): EventViewData {
     copy: d.copy,
     translation: d.languages.length > 1 ? d.translation : null,
     template: d.template,
-    palette: paletteFor(d.palette, d.customColor),
+    palette: readablePalette(d),
     textStyle: d.textStyle,
     border: d.border,
     photoStyle: d.photoStyle,

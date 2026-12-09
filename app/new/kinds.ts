@@ -51,7 +51,7 @@ const REGIMENT: Look = { key: "regiment", name: "Regimental", palette: "regiment
 // Executive blue (owner, 30 Nov 2026): deep-blue gradient, white bold serif and fine gold lines; the corporate look, there for every event.
 const EXECUTIVE: Look = { key: "executive", name: "Executive blue", palette: "executive_blue", border: "executive", textStyle: "executive", template: "classic", photoStyle: "hero" };
 // The Heirloom collection (owner, 30 Nov 2026): four premium looks with gold foil lettering and a fine gold frame. Heirloom ivory is the one every new celebration starts on (2-minute promise); the others are one tap away.
-const HEIRLOOM: Look = { key: "heirloom", name: "Heirloom ivory", palette: "heirloom_ivory", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
+export const HEIRLOOM: Look = { key: "heirloom", name: "Heirloom ivory", palette: "heirloom_ivory", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
 const RUBY: Look = { key: "ruby", name: "Ruby & gold", palette: "ruby_foil", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
 const EMERALD: Look = { key: "emerald", name: "Emerald & gold", palette: "emerald_foil", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
 const ROYAL_NAVY: Look = { key: "royal_navy", name: "Royal navy & gold", palette: "royal_navy_foil", border: "gold_flower_frame", textStyle: "gold_foil", template: "classic", photoStyle: "arch" };
@@ -604,3 +604,32 @@ export function suggestedWords(d: Draft): EventCopy {
 
 // The labels offered for a "Daughter of / Son of" line.
 export const PARENT_LABELS = ["Daughter of", "Son of", "Granddaughter of", "Grandson of", "Eldest son of", "Eldest daughter of", "Younger son of", "Younger daughter of"];
+
+
+// ─────────────── Designs (owner, 9 Dec 2026) ───────────────
+// A design is what a gallery card on the website shows and what "Try it free" starts the builder with
+// (/new?design={id}): a kind of event and one of its complete looks, so the card a visitor likes is the invitation
+// they begin with. The first eight are the best looks; every other kind keeps its own starting look.
+export type Design = { id: string; kind: string; name: string; look: Look };
+const D = (id: string, kind: string, look: Look, name = look.name): Design => ({ id, kind, name, look });
+const FIRST_DESIGNS: Design[] = [
+  D("wedding-heirloom", "wedding", HEIRLOOM),
+  D("wedding-blush-rose", "wedding", BLUSH_ROSE),
+  D("wedding-crimson-dahlia", "wedding", CRIMSON_DAHLIA),
+  D("birthday-blooms", "birthday", BIRTHDAY_BLOOMS),
+  D("birthday-peonies", "birthday", BUBBLY_PEONIES_CHAMPAGNE),
+  D("pasni-marigold", "pasni", MARIGOLD_CASCADE),
+  D("lhosar-himalayan", "lhosar", HIMALAYAN_BLOOMS),
+];
+export function designsFor(kinds: string[]): Design[] {
+  const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k) || k === "christmas").map((k) => D(`${k}-own`, k, looksFor(k)[0]!, looksFor(k)[0]?.name));
+  return [...FIRST_DESIGNS, ...own];
+}
+export function designOf(id: string | null | undefined): Design | null {
+  if (!id) return null;
+  const first = FIRST_DESIGNS.find((d) => d.id === id);
+  if (first) return first;
+  const m = /^(.+)-own$/.exec(id);
+  const look = m ? looksFor(m[1])[0] : null;
+  return m && look && eventType(m[1]) ? D(id, m[1], look) : null;
+}

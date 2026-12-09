@@ -25,7 +25,7 @@ import { useReplies } from "../builder/replies";
 import { aiWrite } from "./ai";
 import { B2Context, MISSING_PANEL, type AiState, type B2, type PubState } from "./context";
 import { Home } from "./home";
-import { suggestedSlug, suggestedWords, titleFor } from "./kinds";
+import { applyLook, designOf, suggestedSlug, suggestedWords, titleFor } from "./kinds";
 import { useNav, type Nav, type Screen } from "./nav";
 import { PanelView } from "./panels";
 import { previewAt } from "./panels/preview";
@@ -47,7 +47,11 @@ const slide = {
 // new event of that kind; an event already being built is kept.
 function firstDraft(): Draft {
   const d = loadDraft();
-  const asked = new URLSearchParams(window.location.search).get("type");
+  const q = new URLSearchParams(window.location.search);
+  // /new?design=wedding-blush-rose (a gallery card on the website): that kind of event, wearing that card's look.
+  const design = designOf(q.get("design"));
+  if (!d.eventType && design && eventType(design.kind)) return { ...applyLook(applyType(d, design.kind), design.look), backdrop: undefined, quickAt: "who" };
+  const asked = q.get("type");
   return !d.eventType && asked && eventType(asked) ? { ...applyType(d, asked), quickAt: "who" } : d;
 }
 
