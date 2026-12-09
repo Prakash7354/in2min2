@@ -101,7 +101,7 @@ export function Home() {
           </Group>
 
           <Group tone="teal">
-            <Tile icon="message" label="Replies" delay={0.1} panel="replies"
+            <Tile icon="message" label="Reply dashboard" delay={0.1} panel="replies"
               big={r ? String(r.coming) : undefined} tag={b.replies.fresh ? `+${b.replies.fresh} new` : undefined}
               ring={r && r.replies > 0 ? <MiniDonut slices={answerSlices(r)} /> : undefined}
               line={!d.toggles.rsvp ? "Switched off" : r ? `coming · ${r.maybe} maybe` : live ? (b.session ? "Loading…" : "Sign in to see") : "Open once published"} />

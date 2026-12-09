@@ -12,7 +12,8 @@ import { PAY_ORDER, PayCard, StripeLogo } from "@/components/pay-icons";
 import { TryTv } from "@/components/site/try-tv";
 import { WhySection } from "@/components/site/why";
 import { WhyRepliesSection } from "@/components/site/why-replies";
-import { KIND_PAGES } from "@/lib/kind-pages";
+import { kindPage } from "@/lib/kind-pages";
+import { Gallery } from "@/components/site/gallery";
 import { TapHand } from "@/components/tap-hand";
 import { FESTIVE_UNTIL, formatPence, PLANS, type Plan } from "@/lib/catalog";
 import { bigDaySample, heroSample, heroShows, heroWedding, kindSample, wordsSample } from "@/lib/site-samples";
@@ -36,23 +37,27 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
-const FAMILY = [
-  { type: "birthday", title: "Birthdays", line: "From the first birthday to the 60th, with cake, music and everyone’s photos.", photo: "birthday" },
-  { type: "wedding", title: "Weddings and receptions", line: "Mehndi, ceremony and reception on one page, in two languages if you like.", photo: "wedding" },
-  { type: "pasni", title: "Pasni and family ceremonies", line: "Pasni (Annaprashan), Bratabandha, naming ceremonies and pujas, with the day plan and the menu.", card: "pasni" },
-  { type: "anniversary", title: "Anniversaries", line: "25 years, 50 years, or any year worth a party.", card: "anniversary" },
-  { type: "christmas", title: "Christmas", line: "A family lunch or a big get-together.", photo: "christmas" },
-  { type: "new-year", title: "New Year’s Eve", line: "Count down to midnight together, wherever everyone is.", photo: "newyear" },
-  { type: "party", title: "Parties", line: "House-warming, graduation, or just because.", photo: "party" },
-  { type: "memorial", title: "Memorials", line: "A funeral, prayers or a day of remembrance. Gentle, respectful, and always free.", card: "memorial" },
-] as const;
-const COMMUNITY = [
-  { type: "lhosar", title: "Lhosar", line: "Tamu, Sonam and Gyalpo Lhosar, for the whole community.", card: "lhosar" },
-  { type: "mela", title: "Melas and festivals", line: "Music, food and stalls, with the programme for the day.", photo: "festival" },
-  { type: "sport", title: "Tournaments", line: "Teams, supporters and the day’s fixtures, with live updates.", photo: "sport" },
-  { type: "corporate", title: "Work and office parties", line: "Gala dinners, awards nights, launches and Christmas parties.", photo: "office" },
-  { type: "reunion", title: "Reunions and regimental days", line: "A 25th year, a regiment or a school: old friends, one link, a day to remember.", card: "reunion" },
-] as const;
+// The gallery's order and the one line under each invitation: what the host gets (owner, 9 Dec 2026).
+const GALLERY: [string, string][] = [
+  ["wedding", "Every ceremony on one link, in two languages, for hundreds of guests."],
+  ["birthday", "Looks like a party before it starts. Music, cake and everyone’s photos."],
+  ["pasni", "The day plan, the menu and Nepali beside English, on one page."],
+  ["anniversary", "Twenty-five years or fifty: a card worth keeping."],
+  ["christmas", "A warm card that opens like a real envelope."],
+  ["engagement", "Announce it beautifully, then watch the replies come in."],
+  ["new-year", "Count down together, wherever everyone is."],
+  ["party", "House-warming, graduation, or just because."],
+  ["bratabandha", "A sacred day, shown with the care it deserves."],
+  ["ceremony", "Pujas and naming days, simple to send to every relative."],
+  ["lhosar", "Tamu, Sonam and Gyalpo Lhosar, for the whole community."],
+  ["reunion", "Old friends, one link, a day to remember."],
+  ["corporate", "A smart invitation, and a head count for the venue."],
+  ["mela", "The programme, the stalls and the music in one place."],
+  ["sport", "Teams, fixtures and supporters, with photos on the day."],
+  ["charity", "Show the cause, count the guests, thank your helpers."],
+  ["community", "Meetings and gatherings with a clear count of who is coming."],
+  ["memorial", "Gentle and respectful, and always free."],
+];
 
 const STEPS = [
   { title: "Choose your event", line: "Birthday, wedding, mehndi, Pasni, a Diwali or Eid party, Lhosar or a tournament. Each one comes with the right questions." },
@@ -186,24 +191,23 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Events ── */}
-        <section id="events" className="s-section s-tint">
+        {/* ── The invitations (owner, 9 Dec 2026): the product is the card, so the cards come first; the kinds of
+             event are a row of pills here and a list in the top menu (/#invitations-{type}). ── */}
+        <section id="invitations" className="s-section s-tint">
+          <span id="events" aria-hidden="true" />
           <div className="s-wrap">
-            <p className="s-kicker">Events</p>
-            <h2 className="s-h2">For every kind of celebration</h2>
-            <p className="s-lead s-narrow">Each kind of event comes ready: the right questions, a design to match, the day plan and words you can share. Change anything you like.</p>
-            <h3 className="s-h3">For you and your family</h3>
-            <div className="s-cards">
-              {FAMILY.map((e) => <EventCard key={e.type} e={e} now={now} />)}
-            </div>
-            <h3 className="s-h3">For communities and organisations</h3>
-            <div className="s-cards s-cards-5">
-              {COMMUNITY.map((e) => <EventCard key={e.type} e={e} now={now} />)}
-            </div>
-            <nav className="s-related" aria-label="Also made for">
-              <span>Also made for:</span>
-              {KIND_PAGES.filter((k) => ![...FAMILY, ...COMMUNITY].some((e) => e.type === k.type)).map((k) => <Link key={k.type} href={`/${k.type}`}>{k.name}</Link>)}
-            </nav>
+            <p className="s-kicker">The invitations</p>
+            <h2 className="s-h2">Invitations that look made for you</h2>
+            <p className="s-lead s-narrow">This is what your guests get on their phone: a card they open like an envelope, with the date, the place and a reply button. Pick one you love and try it free. Nothing is sent until you press Publish.</p>
+            <ul className="s-galvalue">
+              <li><b>Looks designed</b><span>Rich colours, borders and lettering, ready in two minutes.</span></li>
+              <li><b>Fun to open</b><span>An envelope, a seal and music, then your page.</span></li>
+              <li><b>Easy for everyone</b><span>One link on WhatsApp. Guests reply in one tap, and you see every answer.</span></li>
+            </ul>
+            <Gallery items={GALLERY.flatMap(([type, line]) => {
+              const k = kindPage(type);
+              return k ? [{ type, name: k.name, line, node: <EventView data={kindSample(type)} view="card" now={now} thumb /> }] : [];
+            })} />
           </div>
         </section>
 
@@ -286,7 +290,7 @@ export default function Home() {
               <h2 className="s-h2">A memory to keep</h2>
               <p className="s-lead">The day after, your page turns into a thank-you page by itself, with your message and everyone’s photos in one gallery. Most events just go quiet the next day; this one doesn’t have to.</p>
               <ul className="s-ticks">
-                <li><b>Thank each guest by name,</b> with your words and everyone’s photos, sent from Replies, one tap each.</li>
+                <li><b>Thank each guest by name,</b> with your words and everyone’s photos, sent from the Reply dashboard, one tap each.</li>
                 <li><b>Save any photo</b> to your phone, free.</li>
                 <li><b>Guests’ messages</b> stay with the photos, to read again later.</li>
                 <li><b>Online until 90 days after the day,</b> free. Longer plans from February.</li>
@@ -429,17 +433,3 @@ export default function Home() {
   );
 }
 
-function EventCard({ e, now }: { e: { type: string; title: string; line: string; photo?: string; card?: string }; now: number }) {
-  return (
-    <Link href={`/${e.type}`} className="s-card">
-      <span className="s-cardpic" data-kind={e.card ? "card" : "photo"}>
-        {e.photo ? <Photo name={e.photo} alt="" /> : <span className="s-cardinv"><EventView data={kindSample(e.card!)} view="card" now={now} thumb /></span>}
-      </span>
-      <span className="s-cardtext">
-        <b>{e.title}</b>
-        <span>{e.line}</span>
-        <span className="s-cardgo">See more →</span>
-      </span>
-    </Link>
-  );
-}

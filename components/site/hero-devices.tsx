@@ -168,7 +168,7 @@ export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
     <div className="s-dash">
       <div className="s-dash-band">
         <div className="s-dash-eyebrow"><i aria-hidden="true">💬</i>Your guests<span className="s-dash-bell">🔔<b>{d.bell}</b></span></div>
-        <p className="s-dash-app">Replies</p>
+        <p className="s-dash-app">Reply dashboard</p>
       </div>
       <div className="s-dash-hero">
         <div className="s-dash-top">

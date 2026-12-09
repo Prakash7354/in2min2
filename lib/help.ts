@@ -331,7 +331,7 @@ export const ARTICLES: Article[] = [
         "Tap **Done**.",
       ] },
       { p: "Guests get a **Directions** button that opens the map on their phone." },
-      { tip: "Always add the postcode. It makes the map exact for your guests. Write the address as street, town, country, postcode: your guests get a Google Maps link, and your Replies screen shows the place, the town and the country on one line (not the postcode)." },
+      { tip: "Always add the postcode. It makes the map exact for your guests. Write the address as street, town, country, postcode: your guests get a Google Maps link, and your Reply dashboard shows the place, the town and the country on one line (not the postcode)." },
     ],
     related: ["reply-by-date", "running-order", "limit-guests", "add-to-calendar"],
   },
@@ -486,11 +486,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "see-replies", group: "guests", title: "See who is coming and copy the list",
-    summary: "Replies shows every reply, numbered, with totals. Copy the list for the caterer or venue.",
+    summary: "The Reply dashboard shows every reply, numbered, with totals. Copy the list for the caterer or venue.",
     also: "guest list count total numbered reminder remove",
     body: [
       { steps: [
-        "On Home, tap **Replies**.",
+        "On Home, tap **Reply dashboard**.",
         "At the top, a dark panel shows your kind of event, its day and date, the venue address on one line, a gold **days to go** badge, a **reply-by bar** (how many days guests have left, and how many personal invitations have not answered yet), a ring of who is coming, **Plan for about** (everyone coming plus about half of the Maybes, so you know how many to cater for), **Places left** and the **Food needs**. On a laptop it sits beside the replies.",
         "Below it the replies are grouped as **Coming**, **Maybe**, **Can't come** and **Waiting list**. Tap a group's heading to fold it. A guest who can't come but has sent a gift shows a pink **Gift sent** tag, a striped slice on the ring, and a **Gift sent** filter. No. 1 is the first reply in.",
         "Tap **Share with caterer** under **Plan for about** to copy a short message with the numbers and food needs, ready to paste to your caterer. Or tap **Copy the list** for every name, then paste it in a message or document.",
@@ -507,7 +507,7 @@ export const ARTICLES: Article[] = [
     also: "diet vegan vegetarian halal gluten nut allergy dairy caterer",
     body: [
       { p: "Guests can tick: vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free." },
-      { p: "In **Replies** the **Food needs** panel shows each need in its own colour with its total (tap one to see who), and each reply carries small icons for that guest's needs. **Copy the list** includes them for your caterer." },
+      { p: "In the **Reply dashboard** the **Food needs** panel shows each need in its own colour with its total (tap one to see who), and each reply carries small icons for that guest's needs. **Copy the list** includes them for your caterer." },
       { h: "Turn it off" },
       { p: "Go to **Settings**. Under **Replies (RSVP)** switch off **Ask about food needs**. It is off by default for memorials." },
       { tip: "A nut allergy is marked clearly so it isn't missed." },
@@ -665,7 +665,7 @@ export const ARTICLES: Article[] = [
       { h: "What works well where" },
       { list: [
         "**Computer:** the builder on the left and a live preview on the right, which is easier for long words, the day plan and the guest list.",
-        "**Phone:** quick changes, Replies on the way to the venue, Announce on the day, and the photo wall.",
+        "**Phone:** quick changes, the Reply dashboard on the way to the venue, Announce on the day, and the photo wall.",
       ] },
       { h: "Switch between them" },
       { steps: [
@@ -789,7 +789,7 @@ export const ARTICLES: Article[] = [
         "**Payment records**, such as invoices, which the law requires us to keep for tax (6 years). These stay with our payment company, Stripe, and hold no guest information.",
         "**Backups**, which clear automatically within 30 days.",
       ] },
-      { warn: "Deleting cannot be undone. Tap **Save all photos** in Photos first, and copy your guest list from **Replies**." },
+      { warn: "Deleting cannot be undone. Tap **Save all photos** in Photos first, and copy your guest list from the **Reply dashboard**." },
     ],
     related: ["photos-kept", "how-long-online", "privacy-summary"],
   },

@@ -3,16 +3,46 @@
 // The website's top bar, in navy: the logo, the menu and Start free. On a
 // phone the menu folds into a button; on a laptop the links sit in a row.
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { KIND_PAGES } from "@/lib/kind-pages";
+
+// The gallery on the home page; a kind opens it on that kind (components/site/gallery.tsx reads the hash).
+const galleryAt = (type?: string) => (type ? `/#invitations-${type}` : "/#invitations");
 
 const LINKS = [
   { href: "/#how", label: "How it works" },
-  { href: "/#events", label: "Events" },
   { href: "/#prices", label: "Prices" },
   { href: "/#questions", label: "Questions" },
   { href: "/help", label: "Help" },
 ];
+
+// "Invitations" on a laptop: a list of the kinds of event; each opens the gallery on that kind.
+function InvitationsMenu() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", away);
+    window.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", away); window.removeEventListener("keydown", esc); };
+  }, [open]);
+  return (
+    <div className="s-navdrop" ref={box} onMouseLeave={() => setOpen(false)}>
+      <button type="button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)} onMouseEnter={() => setOpen(true)}>Invitations <span aria-hidden="true">▾</span></button>
+      {open && (
+        <div className="s-navpanel" role="menu">
+          <a href={galleryAt()} role="menuitem" className="s-navall" onClick={() => setOpen(false)}>See all invitations</a>
+          <div className="s-navkinds">
+            {KIND_PAGES.map((k) => <a key={k.type} role="menuitem" href={galleryAt(k.type)} onClick={() => setOpen(false)}>{k.name}</a>)}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -32,6 +62,7 @@ export function SiteHeader() {
           <img src="/brand/in2min2-logo-lockup-dark.svg" alt="in2min2: Create, Invite, Celebrate" width={1763} height={620} />
         </Link>
         <nav className="s-nav" aria-label="Main">
+          <InvitationsMenu />
           {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
         <div className="s-headbtns">
@@ -44,6 +75,10 @@ export function SiteHeader() {
         </div>
       </div>
       <nav id="s-menu" className="s-menu" data-open={open ? "" : undefined} aria-label="Menu">
+        <a href={galleryAt()} onClick={() => setOpen(false)}>All invitations</a>
+        <div className="s-menukinds" aria-label="Invitations by event">
+          {KIND_PAGES.map((k) => <a key={k.type} href={galleryAt(k.type)} onClick={() => setOpen(false)}>{k.name}</a>)}
+        </div>
         {LINKS.map((l) => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
         <Link href="/new" onClick={() => setOpen(false)}>Sign in</Link>
       </nav>

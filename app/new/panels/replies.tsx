@@ -46,7 +46,7 @@ export function RepliesPanel() {
   const link = eventLink(d);
   if (!d.eventId) {
     return (
-      <PanelShell icon="message" title="Replies" line="Guests say yes, no or maybe on your page, and how many are coming.">
+      <PanelShell icon="message" title="Reply dashboard" line="Guests say yes, no or maybe on your page, and how many are coming.">
         <Note>Once your page is published, every reply appears here, with its message, and on the bell.</Note>
         <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}>Check and publish</button>
       </PanelShell>
@@ -54,7 +54,7 @@ export function RepliesPanel() {
   }
   if (!b.session) {
     return (
-      <PanelShell icon="message" title="Replies">
+      <PanelShell icon="message" title="Reply dashboard">
         <Note>Sign in to see who has replied.</Note>
         <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to see your guests' replies.")}>Sign in</button>
       </PanelShell>
@@ -108,7 +108,7 @@ export function RepliesPanel() {
   );
 
   return (
-    <PanelShell icon="message" title="Replies" line={d.toggles.rsvp ? "Every reply, with its message. New ones also show on the bell." : "Replies are switched off in Settings, so guests can't reply."}>
+    <PanelShell icon="message" title="Reply dashboard" line={d.toggles.rsvp ? "Every reply, with its message. New ones also show on the bell." : "Replies are switched off in Settings, so guests can't reply."}>
       {state.error && <Note tone="warn">{state.error}</Note>}
       <div className="b2-dashgrid">
         <div className="b2-dashcol">

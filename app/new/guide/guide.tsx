@@ -123,8 +123,8 @@ export default function Guide() {
           </Step>
 
           <Step n={4} tag={t(4)} icon="envelope" title="Replies come to you"
-            line="Guests reply on the invitation: yes, no or maybe, and how many. You see every reply on Replies, and the bell tells you when new ones arrive."
-            try={{ href: "/new", label: "See Replies" }}>
+            line="Guests reply on the invitation: yes, no or maybe, and how many. You see every reply on your Reply dashboard, and the bell tells you when new ones arrive."
+            try={{ href: "/new", label: "See the Reply dashboard" }}>
             <div className="b2-guidelist" aria-hidden="true">
               <p><strong>12</strong> coming · 3 maybe · 2 can’t come</p>
               {[["Asha Gurung", "Coming · 3", "Can’t wait! We’ll bring the cake."], ["Hari Thapa", "Maybe · 2", ""], ["Gita Rai", "Can’t come", "Sorry, away that weekend"]].map(([n, s, m]) => (
