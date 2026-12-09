@@ -42,16 +42,40 @@ const FAMILY_PLANS = PLANS.filter((p) => ["popup", "season", "half_year", "keeps
 const limits = (p: (typeof PLANS)[number]) =>
   `${onlineWords(p)}, up to ${p.guestLimit?.toLocaleString("en-GB")} people and ${p.photoLimit?.toLocaleString("en-GB")} photos`;
 
+// The price Offers, as schema.org data, for the home page (inside the app) and the prices page. They repeat what the
+// prices page says: the numbers come from PLANS.
+export function offersFor(now: number) {
+  const festive = plan("festive");
+  return [
+    ...(now < FESTIVE_UNTIL ? [{ "@type": "Offer", name: "Festive launch", price: "0.00", priceCurrency: "GBP", validThrough: "2027-01-31",
+      description: `Every family event made before 31 January 2027, ${limits(festive)}.` }] : []),
+    ...FAMILY_PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: (p.pricePence / 100).toFixed(2), priceCurrency: "GBP", description: `${limits(p)}.` })),
+    { "@type": "Offer", name: "Memorials and funerals", price: "0.00", priceCurrency: "GBP", description: "Free, with no need to ask. Online until 90 days after the day." },
+  ];
+}
+
+// Structured facts for the prices page (/pricing): the same offers as a catalogue, so search engines and AI assistants
+// can quote the prices from the page itself.
+export function pricingJsonLd(now: number) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": `${SITE}/pricing#page`, url: `${SITE}/pricing`, name: "Prices and fair fees", inLanguage: "en-GB",
+        isPartOf: { "@id": `${SITE}/#website` }, mainEntity: { "@id": `${SITE}/pricing#prices` } },
+      { "@type": "OfferCatalog", "@id": `${SITE}/pricing#prices`, name: "in2min2 prices (UK pounds, paid once per event)", itemListElement: offersFor(now) },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "in2min2", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Prices and fair fees", item: `${SITE}/pricing` },
+      ] },
+    ],
+  };
+}
+
 // Structured facts for the home page (schema.org JSON-LD). They repeat what
 // the page itself says; search engines ignore facts that aren't on the page.
 export function siteJsonLd(now: number) {
   const org = { "@id": `${SITE}/#org` };
-  const festive = plan("festive");
-  const offers = [
-    ...(now < FESTIVE_UNTIL ? [{ "@type": "Offer", name: "Festive launch", price: "0.00", priceCurrency: "GBP", validThrough: "2027-01-31",
-      description: `Every family event made before 31 January 2027, ${limits(festive)}.` }] : []),
-    ...FAMILY_PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: (p.pricePence / 100).toFixed(2), priceCurrency: "GBP", description: `${limits(p)}.` })),
-  ];
+  const offers = offersFor(now);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -82,6 +106,7 @@ export function llmsText(now: number): string {
     `- [Make an event](${SITE}/new): the builder; free to try, and no sign-in is needed until you use the AI writer or publish`,
     `- [How it works](${SITE}/new/guide): a two-minute guide`,
     `- [Help library](${SITE}/help): step-by-step answers to every how-to, from the first invitation to photos, plans and privacy`,
+    `- [This summary and every help article in one file](${SITE}/llms-full.txt)`,
     `- [Add in2min2 to your home screen](${SITE}/help/add-to-home-screen): how to install it as an app on iPhone, Android or a computer, and how to remove it (${SITE}/help/remove-the-app)`,
     ...(DRAFT ? [] : [`- [Prices](${SITE}/pricing)`, `- [Privacy](${SITE}/privacy)`, `- [Terms](${SITE}/terms)`]),
   ];

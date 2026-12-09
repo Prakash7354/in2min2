@@ -4,6 +4,7 @@ import EventView, { eventVars } from "@/components/event/event-view";
 import { GuestDemoButton } from "@/components/site/guest-demo";
 import { HeroDevices } from "@/components/site/hero-devices";
 import { SiteFooter } from "@/components/site/footer";
+import { PlanCards } from "@/components/site/plan-cards";
 import { SiteHeader } from "@/components/site/header";
 import { ShareStrip } from "@/components/site/share-strip";
 import { AutoPlayPhone } from "@/components/site/autoplay-phone";
@@ -15,7 +16,7 @@ import { WhyRepliesSection } from "@/components/site/why-replies";
 import { kindPage } from "@/lib/kind-pages";
 import { Gallery } from "@/components/site/gallery";
 import { TapHand } from "@/components/tap-hand";
-import { FESTIVE_UNTIL, formatPence, PLANS, type Plan } from "@/lib/catalog";
+import { formatPence, PLANS } from "@/lib/catalog";
 import { designsFor } from "@/app/new/kinds";
 import { bigDaySample, designSample, designTone, heroSample, heroShows, heroWedding, kindSample, wordsSample } from "@/lib/site-samples";
 import { QUESTIONS, TAGLINE, siteJsonLd } from "@/lib/site-facts";
@@ -78,14 +79,6 @@ function madeAt(): number {
   return Date.now();
 }
 
-// What each price card ticks (every one is built; the numbers are PLANS').
-function planTicks(p: Plan): string[] {
-  const online = p.fromPublish ? `${p.duration} online from publishing` : `Online until ${p.duration} after the event`;
-  const last = p.key === "keepsake" ? "Full-quality download, no in2min2 badge"
-    : p.key === "popup" ? "Every design, envelope and music" : p.key === "season" ? "Everything in Free" : "Everything in Season";
-  return [online, `${p.guestLimit} people`, `${p.photoLimit?.toLocaleString("en-GB")} photos`, `${p.aiWrites} AI writes`, last];
-}
-
 export default function Home() {
   const now = madeAt();
   const hero = heroSample();
@@ -95,7 +88,6 @@ export default function Home() {
   const wedding = heroWedding();
   // The first example's border art (Peonies and bubbly), asked for in the page's head so the invitation in the hero
   // phone is whole at its first paint, not filled in several seconds later (9 Dec 2026). Keep in step with the first `show()` in heroShows().
-  const family = PLANS.filter((p) => ["popup", "season", "half_year", "keepsake"].includes(p.key));
   return (
     <div className="s-site">
       {/* What in2min2 is, for Google, Bing and AI assistants (lib/site-facts.ts). */}
@@ -336,33 +328,7 @@ export default function Home() {
               <Link href="/new" className="s-btn s-btn-go">Start free</Link>
             </div>
             <h3 className="s-h3">From 1 February 2027</h3>
-            <div className="s-plans">
-              {family.map((p) => {
-                const offer = p.key === "season" && now < FESTIVE_UNTIL; // the festive offer gives exactly Season's allowance
-                return (
-                  <div key={p.key} className="s-plan" data-best={p.key === "season" ? "" : undefined}>
-                    {p.key === "season" && <span className="s-plan-best">Our pick</span>}
-                    <p className="s-plan-name">{p.name}</p>
-                    {offer ? (
-                      <>
-                        <p className="s-plan-price"><s>{formatPence(p.pricePence)}</s></p>
-                        <p className="s-plan-offer">Free until 31 January</p>
-                        <p className="s-plan-from">then {formatPence(p.pricePence)}</p>
-                      </>
-                    ) : (
-                      <>
-                        <p className="s-plan-price">{p.pricePence ? formatPence(p.pricePence) : "Free"}</p>
-                        <p className="s-plan-from">{p.pricePence ? "from 1 February" : "always"}</p>
-                      </>
-                    )}
-                    <ul className="s-plan-ticks">
-                      {planTicks(p).map((t) => <li key={t}>{t}</li>)}
-                    </ul>
-                    <p className="s-plan-for">Best for: {p.bestFor}</p>
-                  </div>
-                );
-              })}
-            </div>
+            <PlanCards now={now} />
             <p className="s-small s-center-text">Run out on the day? Add 100 people for {formatPence(PLANS[0].packPence ?? 300)}, or move up a plan and pay only the difference. Memorials are always free. Community events: a free page, and a small fee only on online ticket sales (coming soon).</p>
             {/* Paying, with the same trust as sharing (owner, 23 Nov 2026). Payments open in February. */}
             <div className="s-paytrust">

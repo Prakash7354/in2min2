@@ -820,3 +820,32 @@
 .s-howscreen .s-scene::after { color: #1b1a2e; background: linear-gradient(180deg, #e0be68, #c9a24b); box-shadow: 0 10px 20px -12px rgba(184, 134, 43, 0.9); }
 .s-howscreen .s-scene4::after { color: #fff; background: linear-gradient(135deg, #1faa59, #25d366); box-shadow: 0 10px 20px -10px rgba(31, 170, 89, 0.8); }
 .s-step:nth-child(2) .s-stepnum { background: #f1e9f6; color: #5b2a74; }
+
+/* ── The prices page in the website's own look (9 Dec 2026) ── */
+.s-pr-top { padding-bottom: 36px; }
+.s-pr-short { margin-top: 26px; padding: 20px 20px 22px; border-radius: 22px; background: var(--s-card); box-shadow: var(--s-shadow); border-top: 4px solid var(--s-gold); }
+.s-pr-short .s-h3 { margin: 0 0 12px; color: var(--s-navy); }
+.s-pr-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.s-pr-ticks li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.5; color: var(--s-ink); }
+.s-pr-ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--s-teal-deep); }
+.s-pr-ticks a, .s-pr-p a, .s-pr-steps a { color: var(--s-teal-deep); font-weight: 700; text-underline-offset: 3px; }
+.s-pr-notes { margin-top: 22px; }
+.s-pr-card { margin-top: 14px; padding: 18px 18px 20px; border-radius: 20px; background: var(--s-card); box-shadow: var(--s-shadow); }
+.s-pr-card p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--s-ink); }
+.s-pr-card .s-pr-h { margin-bottom: 4px; }
+.s-pr-h { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 800; line-height: 1.25; color: var(--s-navy); }
+.s-pr-cards { display: grid; gap: 4px; margin-top: 8px; }
+.s-pr-rules { display: grid; gap: 12px; margin-top: 22px; }
+.s-pr-rule { display: grid; gap: 10px; padding: 16px 18px 18px; border-radius: 20px; background: var(--s-card); box-shadow: var(--s-shadow); }
+.s-pr-how { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--s-muted); }
+.s-pr-level { justify-self: start; padding: 3px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; letter-spacing: 0.02em; background: var(--s-mint); color: var(--s-navy); }
+.s-pr-level[data-level="Free"] { background: var(--s-teal-deep); color: #fff; }
+.s-pr-level[data-level="Half"] { background: var(--s-gold); color: var(--s-navy); }
+.s-pr-p { margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: var(--s-ink); }
+.s-pr-steps { margin: 10px 0 0; padding-left: 24px; display: grid; gap: 6px; font-size: 17px; line-height: 1.5; color: var(--s-ink); }
+#prices .s-offer { margin-top: 26px; }
+@media (min-width: 700px) {
+  .s-pr-rule { grid-template-columns: 5.5rem 1fr; align-items: start; }
+  .s-pr-cards { grid-template-columns: 1fr; }
+}
+.s-h2 + .s-pr-ticks { margin-top: 16px; }
