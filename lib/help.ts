@@ -331,7 +331,7 @@ export const ARTICLES: Article[] = [
         "Tap **Done**.",
       ] },
       { p: "Guests get a **Directions** button that opens the map on their phone." },
-      { tip: "Always add the postcode. It makes the map exact. Write the address as street, town, country, postcode: your Replies screen then shows the place, the town and the country (not the postcode), and tapping it opens Google Maps." },
+      { tip: "Always add the postcode. It makes the map exact for your guests. Write the address as street, town, country, postcode: your guests get a Google Maps link, and your Replies screen shows the place, the town and the country on one line (not the postcode)." },
     ],
     related: ["reply-by-date", "running-order", "limit-guests", "add-to-calendar"],
   },
@@ -491,7 +491,7 @@ export const ARTICLES: Article[] = [
     body: [
       { steps: [
         "On Home, tap **Replies**.",
-        "At the top, a dark panel shows your kind of event, its day and date, the venue (tap it to open Google Maps), a gold **days to go** badge, a **reply-by bar** (how many days guests have left, and how many personal invitations have not answered yet), a ring of who is coming, **Plan for about** (everyone coming plus about half of the Maybes, so you know how many to cater for), **Places left** and the **Food needs**. On a laptop it sits beside the replies.",
+        "At the top, a dark panel shows your kind of event, its day and date, the venue address on one line, a gold **days to go** badge, a **reply-by bar** (how many days guests have left, and how many personal invitations have not answered yet), a ring of who is coming, **Plan for about** (everyone coming plus about half of the Maybes, so you know how many to cater for), **Places left** and the **Food needs**. On a laptop it sits beside the replies.",
         "Below it the replies are grouped as **Coming**, **Maybe**, **Can't come** and **Waiting list**. Tap a group's heading to fold it. A guest who can't come but has sent a gift shows a pink **Gift sent** tag, a striped slice on the ring, and a **Gift sent** filter. No. 1 is the first reply in.",
         "Tap **Share with caterer** under **Plan for about** to copy a short message with the numbers and food needs, ready to paste to your caterer. Or tap **Copy the list** for every name, then paste it in a message or document.",
       ] },

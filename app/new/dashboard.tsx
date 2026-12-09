@@ -12,7 +12,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { FoodIcon, foodColour } from "@/components/food-icons";
 import { AppIcon } from "@/components/app-icons";
 import { eventType } from "@/lib/catalog";
-import { directionsUrl, longDate, ringColour } from "@/lib/event-view";
+import { longDate, ringColour } from "@/lib/event-view";
 import { shortDate } from "@/lib/reply-by";
 import { CountdownRing } from "@/components/countdown-ring";
 import { venueLines } from "@/lib/venue-lines";
@@ -95,7 +95,6 @@ export function PlanCard({ nums, capacity, onShare }: { nums: { coming: number; 
 
 export function DashHero(p: HeroProps) {
   const lines = venueLines(p.venueName, p.venueAddress);
-  const maps = directionsUrl({ venueName: p.venueName, venueAddress: p.venueAddress });
   // Safety first: an allergy is always the first bar.
   const food = [...p.food].sort((a, b) => Number(isAllergy(b.key as never)) - Number(isAllergy(a.key as never)));
   return (
@@ -106,13 +105,7 @@ export function DashHero(p: HeroProps) {
       </div>
       <h2 className="b2-dash-title">{p.title}</h2>
       {p.date && <p className="b2-dash-date"><Icon name="calendar" className="" />{longDate(p.date)}</p>}
-      {lines.length > 0 && (maps ? (
-        <a className="b2-dash-venue" href={maps} target="_blank" rel="noreferrer" aria-label={`${lines.join(", ")}. Open in Google Maps`}>
-          <Icon name="pin" className="" />
-          <span>{lines.map((l, i) => <span key={i} data-first={i === 0 ? "" : undefined}>{l}</span>)}</span>
-          <small>Open in Maps</small>
-        </a>
-      ) : <div className="b2-dash-venue"><Icon name="pin" className="" /><span>{lines.map((l, i) => <span key={i}>{l}</span>)}</span></div>)}
+      {lines.length > 0 && <p className="b2-dash-where" title={lines.join(", ")}><Icon name="pin" className="" /><span>{lines.join(", ")}</span></p>}
 
       {p.replyBy && <ReplyByBar {...p.replyBy} />}
 

@@ -57,42 +57,64 @@ export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[
         </div>
       </div>
       <div className="s-heroart">
-        <div ref={stage} className="s-stage" aria-hidden="true">
-          {/* The TV, biggest, at the back (owner, 9 Dec 2026). The tablet and phone stand in front of it. */}
-          <div className="s-herotv">
-            <div className="s-tvscreen s-herotvscreen">
-              <WheelDemo vars={tvVars} hero motion={seen} />
-              <span className="s-tvurl">in2min2.com/tv <b>demo</b></span>
+        <div className="s-stagewrap">
+          <div ref={stage} className="s-stage" aria-hidden="true">
+            {/* The TV, biggest, at the back (owner, 9 Dec 2026). The tablet and phone sit together below it, at different angles. */}
+            <div className="s-herotv">
+              <div className="s-tvscreen s-herotvscreen">
+                <div key={shows[at].key} className="s-tvfade"><WheelDemo vars={tvVars} hero kind={shows[at].key} motion={seen} /></div>
+                <span className="s-tvurl">in2min2.com/tv <b>demo</b></span>
+              </div>
+              <div className="s-tvstand" />
             </div>
-            <div className="s-tvstand" />
-          </div>
-          <div className="s-tablet s-herotab">
-            <div className="s-tabscreen">
-              {shows.map((s, i) => <div key={s.key} className="s-slide" data-pos={pos(i)}><Dashboard d={s.dash} days={s.card.date ? daysUntil(s.card.date, s.card.timezone, now) : null} /></div>)}
+            <div className="s-tablet s-herotab">
+              <div className="s-tabscreen">
+                {shows.map((s, i) => <div key={s.key} className="s-slide" data-pos={pos(i)}><DashScroll><Dashboard d={s.dash} days={s.card.date ? daysUntil(s.card.date, s.card.timezone, now) : null} /></DashScroll></div>)}
+              </div>
+              <PhoneChrome tablet dark={false} time="9:41" battery={100} />
             </div>
-            <PhoneChrome tablet dark={false} time="9:41" battery={100} />
-          </div>
-          <div className="s-phone s-herophone">
-            <div className="s-phonescreen s-phonefit">
-              {shows.map((s, i) => (
-                <div key={s.key} className="s-slide" data-pos={pos(i)} style={{ background: s.card.palette.bg }}>
-                  <Fit><EventView data={s.card} view="card" now={now} thumb /></Fit>
-                </div>
-              ))}
-              {/* the invitation here is the short card: the message, the second language and the reply-by line are left for the full page (CSS: .s-herophone) */}
+            <div className="s-phone s-herophone">
+              <div className="s-phonescreen s-phonefit">
+                {shows.map((s, i) => (
+                  <div key={s.key} className="s-slide" data-pos={pos(i)} style={{ background: s.card.palette.bg }}>
+                    <Fit><EventView data={s.card} view="card" now={now} thumb /></Fit>
+                  </div>
+                ))}
+                {/* the invitation here is the short card: the message, the second language and the reply-by line are left for the full page (CSS: .s-herophone) */}
+              </div>
+              <PhoneChrome bg={shows[at].card.palette.bg} battery={85} />
             </div>
-            <PhoneChrome bg={shows[at].card.palette.bg} battery={85} />
           </div>
-        </div>
-        {/* Opening it holds the examples still, so the invitation doesn't change underneath. */}
-        <div onClickCapture={() => setHeld(true)} className="s-devopenrow">
-          <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-devopen">
-            <span aria-hidden="true">▶</span> Open this invitation as a guest
-          </GuestDemoButton>
+          {/* Opening the invitation as a guest: tap the phone, or the button under it. It holds the examples still, so the invitation doesn't change underneath. */}
+          <div onClickCapture={() => setHeld(true)}>
+            <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-phonetap" label="Open this invitation as a guest">
+              <span className="s-tapring" aria-hidden="true" />
+            </GuestDemoButton>
+            <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-devopen s-devopen-under">
+              <span aria-hidden="true">▶</span> Open the invitation
+            </GuestDemoButton>
+          </div>
         </div>
       </div>
     </div>
   );
+}
+
+// The host's Replies slowly scrolls up while its example is showing, so the replies underneath show too (owner, 9 Dec 2026).
+function DashScroll({ children }: { children: React.ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [by, setBy] = useState(0);
+  useLayoutEffect(() => {
+    const el = box.current;
+    const screen = el?.parentElement;
+    if (!el || !screen) return;
+    const measure = () => setBy(Math.max(0, el.offsetHeight - screen.clientHeight));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el); ro.observe(screen);
+    return () => ro.disconnect();
+  }, []);
+  return <div ref={box} className="s-dashmove" style={{ "--by": `${by}px` } as React.CSSProperties}>{children}</div>;
 }
 
 // Shrinks what's inside to fit the box whole (only ever smaller), centred.
@@ -162,7 +184,7 @@ export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
         </div>
         <p className="s-dash-ev">{d.title}</p>
         <p className="s-dash-when"><Icon name="calendar" className="" />{d.dateLong}</p>
-        <p className="s-dash-venue"><Icon name="pin" className="" /><span>{d.venue.map((l, i) => <span key={l} data-first={i === 0 ? "" : undefined}>{l}</span>)}</span><small>Open in Maps</small></p>
+        <p className="s-dash-where"><Icon name="pin" className="" /><span>{d.venue.join(", ")}</span></p>
         <div className="s-dash-ring">
           <div className="s-dash-donut">
             <svg viewBox="0 0 100 100">

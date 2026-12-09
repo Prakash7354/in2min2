@@ -105,14 +105,28 @@
 .s-heroart { position: relative; }
 .s-whytablet .s-tabscreen { aspect-ratio: 3 / 4.9; }
 /* The stage: the TV at the back, the tablet bottom left and the phone bottom right, in front of it. */
-.s-stage { position: relative; width: 100%; max-width: 700px; margin: 0 auto; aspect-ratio: 1 / 0.98; }
+.s-stagewrap { position: relative; width: 100%; max-width: 700px; margin: 0 auto; padding-bottom: 54px; }
+.s-stage { position: relative; width: 100%; aspect-ratio: 1 / 1.16; }
 .s-herotv { position: absolute; left: 0; right: 0; top: 0; z-index: 1; padding: 1%; border-radius: 16px; background: #0b0c10; box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.9), inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
 .s-herotvscreen { position: relative; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: #0f0d24; }
 .s-herotv .s-tvstand { left: 36%; right: 36%; }
-.s-stage .s-herotab { position: absolute; left: -2%; top: auto; bottom: 0; z-index: 2; width: 47%; transform: rotate(-1.5deg); }
+.s-stage .s-herotab { position: absolute; left: 6%; top: auto; bottom: 1%; z-index: 2; width: 50%; transform: rotate(-5deg); transform-origin: 70% 100%; }
 .s-stage .s-herotab .s-tabscreen { aspect-ratio: 1 / 1.18; }
-.s-stage .s-herophone { z-index: 3; width: 31%; right: -1%; bottom: 2%; transform: rotate(1.5deg); animation: none; }
-.s-devopenrow { display: flex; justify-content: center; margin-top: 16px; }
+.s-stage .s-herophone { z-index: 3; width: 31%; left: auto; right: 9%; bottom: 0; transform: rotate(4deg); transform-origin: 30% 100%; animation: none; }
+/* Open the invitation: tap the phone (a ring pulses on it) or the button under it. */
+.s-phonetap { position: absolute; z-index: 4; right: 9%; bottom: calc(54px + 0%); width: 31%; aspect-ratio: 9 / 20.4; transform: rotate(4deg); transform-origin: 30% 100%; border: 0; background: transparent; border-radius: 26px; cursor: pointer; display: grid; place-items: center; padding-top: 42%; }
+.s-tapring { width: 22%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 0 rgba(255, 201, 74, 0.7); animation: s-tap 2.4s ease-out infinite; position: relative; }
+.s-tapring::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center; color: #ffc94a; font-size: 1.1em; padding-left: 2px; }
+@keyframes s-tap { 0% { box-shadow: 0 0 0 0 rgba(255, 201, 74, 0.65); } 70% { box-shadow: 0 0 0 18px rgba(255, 201, 74, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 201, 74, 0); } }
+.s-devopen-under { position: absolute; right: 9%; bottom: 8px; width: 31%; min-width: 150px; white-space: nowrap; text-align: center; padding: 9px 12px; font-size: 14px; transform: translateX(8%); }
+@media (max-width: 899px) { .s-devopen-under { min-width: 0; width: 38%; font-size: 12.5px; padding: 8px 6px; } }
+/* The host's Replies slowly scrolls up while its example is on show (--by is how much is hidden). */
+.s-dashmove { will-change: transform; position: relative; min-height: 100%; background: #fbf7ee; }
+.s-dashmove > .s-dash { position: relative; inset: auto; min-height: 100%; overflow: visible; }
+.s-slide[data-pos="on"] .s-dashmove { animation: s-dashup 4.4s ease-in-out 1s both; }
+@keyframes s-dashup { from { transform: translateY(0); } to { transform: translateY(calc(var(--by, 0px) * -0.85)); } }
+.s-tvfade { position: absolute; inset: 0; animation: s-tvin 0.7s ease both; }
+@keyframes s-tvin { from { opacity: 0; } to { opacity: 1; } }
 .s-tablet { position: absolute; left: 0; top: 0; width: 63%; padding: 2.4%; border-radius: 22px; background: #0a0a12; box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.85), inset 0 0 0 1.5px rgba(255, 255, 255, 0.12); }
 .s-tabscreen { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; container-type: inline-size; background: #fbf7ee; }
 /* A real-looking phone (owner, 23 Nov 2026): a dark metal frame with a fine
@@ -188,7 +202,9 @@
 .s-dash-badge small { margin-top: 0.2em; font-size: 0.48em; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
 .s-dash-ev { font-family: var(--f-playfair), Georgia, serif; font-weight: 700; font-size: 1.2em; line-height: 1.15; color: #fff; }
 .s-dash-when { display: flex; align-items: center; gap: 0.5em; font-size: 0.78em; font-weight: 600; }
-.s-dash-when svg, .s-dash-venue > svg { width: 1.25em; height: 1.25em; flex: none; color: #e8c56b; }
+.s-dash-when svg, .s-dash-where svg, .s-dash-venue > svg { width: 1.25em; height: 1.25em; flex: none; color: #e8c56b; }
+.s-dash-where { display: flex; align-items: center; gap: 0.5em; margin: 0; font-size: 0.78em; color: rgba(246, 241, 228, 0.82); min-width: 0; }
+.s-dash-where > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .s-dash-venue { display: flex; align-items: flex-start; gap: 0.5em; padding: 0.45em 0.6em; border-radius: 0.8em; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(247, 232, 184, 0.2); font-size: 0.72em; }
 .s-dash-venue > span { display: grid; flex: 1; min-width: 0; line-height: 1.3; color: rgba(246, 241, 228, 0.85); }
 .s-dash-venue > span > span[data-first] { color: #fff; font-weight: 700; }
@@ -443,6 +459,7 @@
 @media (prefers-reduced-motion: reduce) {
   .s-herophone, .s-minihand, .s-typed, .s-step, .s-mt-on, .s-mini-line, .s-mini-ok { animation: none !important; }
   .s-slide { transition: none; }
+  .s-dashmove, .s-tvfade, .s-tapring { animation: none !important; }
   .s-scene { animation: none; opacity: 0; }
   .s-scene4 { opacity: 1; }
   .s-mini-ok { opacity: 1; }
@@ -705,7 +722,10 @@
 .s-herotv .ev-wheelBadge, .s-herotv .ev-wheelCaption { display: none; }
 .s-herotext .s-devdots { justify-content: flex-start; }
 @media (max-width: 899px) {
-  .s-stage { aspect-ratio: 1 / 1.1; }
-  .s-stage .s-herotab { width: 54%; }
-  .s-stage .s-herophone { width: 37%; }
+  .s-stage { aspect-ratio: 1 / 1.22; }
+  .s-stage .s-herotab { width: 54%; left: 3%; }
+  .s-stage .s-herophone { width: 36%; right: 5%; }
+  .s-phonetap { width: 36%; right: 5%; }
+  .s-devopen-under { right: 5%; width: auto; min-width: 0; transform: none; white-space: nowrap; }
+  .s-stagewrap { padding-bottom: 60px; }
 }
