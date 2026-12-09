@@ -136,6 +136,34 @@ export function foodSummary(rows: Reply[]): string {
   const f = foodTotals(rows);
   return f.length ? `\nFood needs (replies): ${f.map((x) => `${x.label} ${x.n}`).join(", ")}.` : "";
 }
+// The planning number (owner, 9 Dec 2026): everyone coming, plus about half of
+// those who said Maybe, so a host knows how many to cater and seat for.
+// RECOMMENDED, easy to change: the share.
+export const MAYBE_SHARE = 0.5;
+export function planning(t: { coming: number; maybe: number }): { maybeIn: number; total: number } {
+  const maybeIn = Math.round(t.maybe * MAYBE_SHARE);
+  return { maybeIn, total: t.coming + maybeIn };
+}
+// "Share with caterer": a short message the host pastes into WhatsApp or email.
+// Food needs are counted in replies (a reply may cover a party).
+export function caterMessage(title: string, dateText: string, rows: Reply[], u?: { venue_capacity: number | null } | null): string {
+  const t = totals(rows);
+  const p = planning(t);
+  const people = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
+  const lines = [`Hello! Numbers so far for ${title}${dateText ? ` on ${dateText}` : ""}.`];
+  lines.push(t.maybe > 0
+    ? `Please plan for about ${people(p.total)}: ${t.coming} confirmed, plus about ${p.maybeIn} of the ${t.maybe} who said maybe.`
+    : `Please plan for ${people(t.coming)}. All are confirmed.`);
+  if (t.waiting > 0) lines.push(`${people(t.waiting)} more on a waiting list.`);
+  if (u?.venue_capacity != null) lines.push(`The venue holds ${u.venue_capacity}.`);
+  const f = foodTotals(rows);
+  if (f.length) {
+    lines.push(`Food needs (number of replies, each may cover more than one person): ${f.map((x) => `${x.label} ${x.n}`).join(", ")}.`);
+    if (f.some((x) => isAllergy(x.key))) lines.push("Please take extra care with the nut allergy.");
+  }
+  lines.push("These numbers can still change, and I will send an update.");
+  return lines.join("\n");
+}
 // Each reply's number (owner, 22 Nov 2026): No. 1 is the first that came in,
 // so the numbers stay put as new ones arrive. `rows` are newest first.
 export const replyNo = (rows: Reply[], i: number) => rows.length - i;

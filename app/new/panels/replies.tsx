@@ -16,7 +16,7 @@ import { replyByOfDraft } from "@/lib/draft";
 import { daysUntil, formatDate } from "@/lib/event-view";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { eventType } from "@/lib/catalog";
-import { copyText, filterCounts, foodTotals, matchesFilter, replyNo, totals, type Reply, type ReplyFilter } from "../../builder/replies";
+import { caterMessage, copyText, filterCounts, foodTotals, matchesFilter, replyNo, totals, type Reply, type ReplyFilter } from "../../builder/replies";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
 import { eventEnded, eventLink } from "../sheets";
@@ -94,6 +94,9 @@ export function RepliesPanel() {
   };
 
   const kindSensitive = !!eventType(d.eventType)?.sensitive;
+  const byLeft = replyBy ? daysUntil(replyBy, d.timezone, now) : null;
+  // Shown until the event itself has passed; not for memorials.
+  const replyByInfo = replyBy && byLeft !== null && !kindSensitive && (days === null || days >= 0) ? { by: replyBy, daysLeft: byLeft, toReply: notYet, replies: rows.length } : null;
   const filterRow = rows.length > 0 && (
     <div className="b2-chips" role="radiogroup" aria-label="Show these replies">
       {([["all", "All", counts.all], ["attending", "Coming", counts.attending], ["maybe", "Maybe", counts.maybe], ["declined", "Can't come", counts.declined],
@@ -116,7 +119,9 @@ export function RepliesPanel() {
             left={left !== null && u?.venue_capacity ? { left, capacity: u.venue_capacity } : null}
             daily={showCharts ? dailyCounts(rows.map((r) => r.rsvp_at ?? r.created_at), now) : null}
             food={food.map((f) => ({ key: f.key, label: f.label, n: f.n }))}
-            active={active} onPickFood={(k) => setFilter(active === k ? "all" : (k as ReplyFilter))} />
+            active={active} onPickFood={(k) => setFilter(active === k ? "all" : (k as ReplyFilter))}
+            replyBy={replyByInfo}
+            onShareCaterer={async () => b.say((await copyLink(caterMessage(title, d.date ? formatDate(d.date) : "", rows, u))) === "copied" ? "Copied. Paste it to your caterer." : "Couldn't copy here.")} />
         </div>
         <div className="b2-dashcol">
           {ended && rows.length > 0 && (

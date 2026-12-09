@@ -161,6 +161,10 @@ export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
             {slices.map((x) => <li key={x.k} style={{ "--c": x.c } as React.CSSProperties}><i data-striped={x.k === "gift" ? "" : undefined} />{x.label}<b>{x.n}</b></li>)}
           </ul>
         </div>
+        <p className="s-dash-plan">
+          <span>Plan for about <b>{d.coming + Math.round(d.maybe / 2)}</b></span>
+          <em>Share with caterer</em>
+        </p>
         <div className="s-dash-food">
           {d.food.map(([k, n]) => {
             const f = FOOD_NEEDS.find((x) => x.key === k);

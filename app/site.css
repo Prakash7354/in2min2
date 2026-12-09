@@ -704,3 +704,8 @@
 .s-copychip code { font: 800 17px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--s-gold); letter-spacing: 0.02em; }
 .s-copychip button { padding: 6px 12px; border: 0; border-radius: 9px; background: var(--s-gold); color: var(--s-navy); font: 800 13px/1 inherit; cursor: pointer; }
 .s-tryqr { width: 150px; padding: 8px; border-radius: 14px; background: #fff; justify-self: center; }
+
+/* "Plan for about N" strip in the host demo (9 Dec 2026): coming plus half the maybes, as in the builder */
+.s-dash-plan { display: flex; align-items: center; justify-content: space-between; gap: 0.5em; margin: 0.1em 0 0; padding: 0.5em 0.7em; border-radius: 0.9em; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); font-size: 0.8em; color: rgba(246, 241, 228, 0.85); font-weight: 700; }
+.s-dash-plan b { font-family: var(--font-display, inherit); font-size: 1.5em; color: #f7e8b8; margin-left: 0.2em; }
+.s-dash-plan em { font-style: normal; padding: 0.4em 0.8em; border-radius: 0.8em; background: linear-gradient(145deg, #f3d98f, #d9a93f); color: #3a2a06; font-size: 0.85em; font-weight: 800; white-space: nowrap; }

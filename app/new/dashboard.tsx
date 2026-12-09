@@ -12,12 +12,13 @@ import { Icon, type IconName } from "@/components/icons";
 import { FoodIcon, foodColour } from "@/components/food-icons";
 import { AppIcon } from "@/components/app-icons";
 import { eventType } from "@/lib/catalog";
-import { directionsUrl, longDate } from "@/lib/event-view";
+import { directionsUrl, longDate, ringColour } from "@/lib/event-view";
+import { shortDate } from "@/lib/reply-by";
 import { CountdownRing } from "@/components/countdown-ring";
 import { venueLines } from "@/lib/venue-lines";
 import { whatsappUrl } from "@/lib/share";
 import { foodLabel } from "@/lib/catalog";
-import { foodOf, hasGift, isAllergy, type Reply } from "../builder/replies";
+import { foodOf, hasGift, isAllergy, planning, type Reply } from "../builder/replies";
 import { TYPE_ART } from "./kinds";
 import { AnswerDonut, HBars, Meter, Spark } from "./charts";
 import type { Slice } from "./charts";
@@ -57,7 +58,40 @@ type HeroProps = {
   daily: number[] | null;
   food: { key: string; label: string; n: number }[];
   active: string; onPickFood: (key: string) => void;
+  replyBy: { by: string; daysLeft: number; toReply: number; replies: number } | null;
+  onShareCaterer: () => void;
 };
+
+// How long guests have left to reply, as a thin bar that fills (and warms from blue to crimson) over the last 4 weeks.
+export function ReplyByBar({ by, daysLeft, toReply, replies }: { by: string; daysLeft: number; toReply: number; replies: number }) {
+  const t = daysLeft <= 0 ? 1 : 1 - Math.min(daysLeft, 28) / 28;
+  const words = daysLeft < 0 ? "Reply-by date has passed" : daysLeft === 0 ? "Reply-by date is today" : daysLeft === 1 ? "1 day left to reply" : `${daysLeft} days left to reply`;
+  const who = toReply > 0 ? `${toReply} personal ${toReply === 1 ? "invitation" : "invitations"} still to reply` : `${replies} ${replies === 1 ? "reply" : "replies"} so far`;
+  return (
+    <div className="b2-dash-sec b2-dash-rb" data-late={daysLeft < 0 ? "" : undefined}>
+      <div><span>{words}</span><strong>{shortDate(by)}</strong></div>
+      <div className="b2-rbbar" role="img" aria-label={`${words}, by ${shortDate(by)}`}>
+        <i style={{ width: `${Math.max(t, 0.05) * 100}%`, background: `linear-gradient(90deg, ${ringColour(0)}, ${ringColour(t)})` }} />
+      </div>
+      <small>{who}</small>
+    </div>
+  );
+}
+
+// How many to plan for: those coming plus about half the maybes, and one tap to send it to the caterer.
+export function PlanCard({ nums, capacity, onShare }: { nums: { coming: number; maybe: number }; capacity: number | null; onShare: () => void }) {
+  const p = planning(nums);
+  return (
+    <div className="b2-dash-sec b2-dash-plan">
+      <div><span>Plan for about</span><strong>{p.total}</strong></div>
+      <small>{nums.maybe > 0
+        ? `${nums.coming} coming, plus about ${p.maybeIn} of the ${nums.maybe} who said maybe`
+        : `${nums.coming} coming, all confirmed`}</small>
+      {capacity !== null && p.total > capacity && <small className="b2-dash-warn">That is more than the venue&apos;s {capacity}.</small>}
+      <button type="button" className="b2-btn b2-dash-share" onClick={onShare}><Icon name="copy" className="" />Share with caterer</button>
+    </div>
+  );
+}
 
 export function DashHero(p: HeroProps) {
   const lines = venueLines(p.venueName, p.venueAddress);
@@ -80,6 +114,8 @@ export function DashHero(p: HeroProps) {
         </a>
       ) : <div className="b2-dash-venue"><Icon name="pin" className="" /><span>{lines.map((l, i) => <span key={i}>{l}</span>)}</span></div>)}
 
+      {p.replyBy && <ReplyByBar {...p.replyBy} />}
+
       <div className="b2-dash-sec">
         {p.charts ? (
           <>
@@ -94,6 +130,8 @@ export function DashHero(p: HeroProps) {
           </div>
         )}
       </div>
+
+      {p.nums.coming + p.nums.maybe > 0 && <PlanCard nums={p.nums} capacity={p.left ? p.left.capacity : null} onShare={p.onShareCaterer} />}
 
       {p.left && (
         <div className="b2-dash-sec b2-dash-left" data-full={p.left.left === 0 ? "" : undefined}>

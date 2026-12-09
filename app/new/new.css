@@ -1364,3 +1364,17 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-giftchip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px 2px 7px; border-radius: 99px; font-size: 12.5px; font-weight: 800; white-space: nowrap; color: #8c2c45;
   background: color-mix(in srgb, #e2a0b3 30%, var(--b2-s1)); box-shadow: inset 0 0 0 1px color-mix(in srgb, #a33a4b 40%, transparent); }
 .b2-giftchip svg { width: 14px; height: 14px; }
+
+/* Stage 3 (9 Dec 2026): reply-by bar and the planning number */
+.b2-dash-rb > div:first-child, .b2-dash-plan > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.b2-dash-rb span { font-weight: 700; font-size: 15px; }
+.b2-dash-rb strong { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: #f7e8b8; }
+.b2-dash-rb small, .b2-dash-plan small { color: rgba(246, 241, 228, 0.72); }
+.b2-rbbar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.b2-rbbar i { display: block; height: 100%; border-radius: 6px; }
+.b2-dash-rb[data-late] span { color: #ffb4a6; }
+.b2-dash-plan span { font-weight: 700; font-size: 15px; }
+.b2-dash-plan strong { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; color: #f7e8b8; font-variant-numeric: tabular-nums; }
+.b2-dash-warn { color: #ffb4a6 !important; font-weight: 700; }
+.b2-dash-share { justify-self: start; min-height: 44px; padding: 0 16px; border-radius: 14px; font-weight: 800; background: linear-gradient(145deg, #f3d98f, #d9a93f); color: #3a2a06; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; }
+.b2-dash-share svg { width: 18px; height: 18px; }
