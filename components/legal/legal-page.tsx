@@ -9,7 +9,6 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Wordmark } from "@/components/brand/wordmark";
 
 export const DRAFT = false;
 // Change this whenever the privacy notice, terms or prices page changes (last: 3 December 2026, host emails).
@@ -33,65 +32,11 @@ export function LegalLinks({ className }: { className?: string }) {
   );
 }
 
-const PAGES = [
+export const PAGES = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/pricing", label: "Prices and fair fees" },
 ] as const;
-
-export function LegalPage({ current, title, intro, short, children }: {
-  current: (typeof PAGES)[number]["href"]; title: string; intro: ReactNode; short: ReactNode[]; children: ReactNode;
-}) {
-  return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-line bg-card">
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" aria-label="in2min2 home"><Wordmark className="text-[24px]" /></Link>
-          <nav aria-label="in2min2 documents" className="flex flex-wrap gap-1.5">
-            {PAGES.map((p) => (
-              <Link key={p.href} href={p.href} aria-current={p.href === current ? "page" : undefined}
-                className="rounded-full px-3 py-1.5 text-sm font-bold text-brand hover:bg-wash aria-[current=page]:bg-brand aria-[current=page]:text-white">
-                {p.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16 pt-6 sm:pt-10">
-        {DRAFT && (
-          <p className="mb-6 rounded-2xl border-l-4 border-marigold-deep bg-amber-wash px-4 py-3 text-[15px] leading-snug">
-            <strong>Draft for approval, {UPDATED}.</strong> Not in force yet. Questions for the owner are in yellow boxes.
-          </p>
-        )}
-        <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-brand sm:text-5xl">{title}</h1>
-        <p className="mt-2 text-muted">Last updated {UPDATED}</p>
-        <div className="mt-4 text-lg">{intro}</div>
-
-        <section aria-labelledby="short" className="mt-6 rounded-3xl border border-line bg-card p-5 sm:p-6">
-          <h2 id="short" className="font-display text-xl font-extrabold text-brand">The short version</h2>
-          <ul className="mt-3 grid gap-2.5">
-            {short.map((line, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="mt-2 size-2.5 shrink-0 rounded-full bg-marigold" aria-hidden="true" />
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div className="legal mt-4">{children}</div>
-      </main>
-
-      <footer className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap justify-between gap-2 px-4 py-6 text-sm text-muted">
-          <span>in2min2 is a GoChuchuro product</span>
-          <a href={`mailto:${CONTACT}`} className="font-semibold text-brand underline underline-offset-4">{CONTACT}</a>
-        </div>
-      </footer>
-    </div>
-  );
-}
 
 // A gap the owner still has to fill (an address, a number).
 export function Fill({ children }: { children: ReactNode }) {
@@ -111,14 +56,14 @@ export function Ask({ children }: { children: ReactNode }) {
 // "What, why, how long" as stacked cards: easier on a phone than a wide table.
 export function Items({ items }: { items: { what: string; lines: [string, ReactNode][] }[] }) {
   return (
-    <div className="my-4 grid gap-3">
+    <div className="s-legal-items">
       {items.map((it) => (
-        <div key={it.what} className="rounded-2xl border border-line bg-card p-4">
-          <h3 className="!mt-0 font-bold">{it.what}</h3>
-          <dl className="mt-1 grid gap-1 text-[16px]">
+        <div key={it.what} className="s-pr-card">
+          <h3>{it.what}</h3>
+          <dl>
             {it.lines.map(([k, v]) => (
-              <div key={k} className="grid gap-x-3 sm:grid-cols-[9rem_1fr]">
-                <dt className="font-semibold text-muted">{k}</dt>
+              <div key={k}>
+                <dt>{k}</dt>
                 <dd>{v}</dd>
               </div>
             ))}

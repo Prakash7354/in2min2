@@ -4,7 +4,8 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ADDRESS, CONTACT, Items, LegalPage, OWNER, legalMetadata, ICO_NUMBER } from "@/components/legal/legal-page";
+import { ADDRESS, CONTACT, Items, OWNER, legalMetadata, ICO_NUMBER } from "@/components/legal/legal-page";
+import { LegalPage } from "@/components/legal/legal-frame";
 
 export const metadata: Metadata = legalMetadata("Privacy notice", "What in2min2 collects, why, where it’s kept, and for how long.", "/privacy");
 
@@ -32,7 +33,7 @@ export default function Privacy() {
       <ul>
         <li>Email: {mail}</li>
         <li>Post: {ADDRESS}</li>
-        <li>ICO registration number: {ICO_NUMBER || "to be provided at launch"}</li>
+        {ICO_NUMBER && <li>ICO registration number: {ICO_NUMBER}</li>}
       </ul>
 
       <h2 id="what">2. What we collect, and why</h2>

@@ -5,7 +5,8 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ADDRESS, CONTACT, LegalPage, OWNER, legalMetadata } from "@/components/legal/legal-page";
+import { ADDRESS, CONTACT, OWNER, legalMetadata } from "@/components/legal/legal-page";
+import { LegalPage } from "@/components/legal/legal-frame";
 
 export const metadata: Metadata = legalMetadata("Terms", "The rules for using in2min2: accounts, event pages, payments, refunds and public events.", "/terms");
 
