@@ -88,6 +88,8 @@ result showed them; owner: please add the rest from each page**. Web copies are 
 | `bd-friends-laugh-s` | https://www.pexels.com/photo/cheerful-young-man-with-birthday-cupcake-in-hand-having-fun-with-multiracial-friends-5935242/ | Kampus Production | friends laughing on a rooftop |
 | `bd-family-cake-s` | https://www.pexels.com/photo/joyful-family-celebration-at-a-birthday-party-35445912/ | (add) | East Asian family with baby and cake |
 
+Also used (9 Dec 2026): the home gallery's birthday cards, one person and age each (`BIRTHDAY_CARDS` in `lib/site-samples.ts`): `bd-friends-hats-s` Priya 30th, `bd-gran65-s` Margaret 65th, `bd-girl-garden-s` Amara 5th, `bd-grandpa-cake-s` Grandad 74th, `bd-grandad-s` Mark 50th (the gold-ringed oval).
+
 Not yet used: the TV demo's twelve pictures (ids fixed in `0019_tv_demo.sql` and `lib/tv-demo.ts`; changing them needs a
-migration), the home hero card's "Sagar's 23rd" photo (the owner's own choice) and the gallery's birthday cards.
+migration), the home hero card's "Sagar's 23rd" photo (the owner's own choice).
 

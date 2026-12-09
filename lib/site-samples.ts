@@ -110,14 +110,34 @@ export function kindSample(kind: string): EventViewData {
 // Every kind's sample (the website's page for each kind, lib/kind-pages.ts):
 // the owner's photos where there is one, else the site's stock photos, else
 // the monogram on the event's colours.
+// The birthday gallery cards (owner, 9 Dec 2026: not one photo and one name on every card): each its own person, age and
+// real photo (Pexels, docs/reference/site-images.md), in English only; the look (colours, border) comes from the design.
+// Painted borders keep the arch; "Heirloom portrait" is the one with another shape (the gold-ringed oval).
+const birthday = (title: string, name: string, milestone: string, cover: string, venueName: string, body: string, more: Partial<Draft> = {}): Partial<Draft> & { body: string } => ({
+  title, stars: { relation: "The birthday star", names: name }, milestone, cover, moreCovers: [], coverFit: "fill", venueName, languages: ["en"],
+  photoRing: "sparkle",   // not the balloons: they float over the face
+  body, ...more,
+});
+const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
+  "birthday-peonies": birthday("Priya’s 30th birthday", "Priya", "30th", "/site/bd-friends-hats-s.jpg", "The Rooftop Room", "Join us for dinner, drinks and a toast to Priya turning 30. Say yes and bring your dancing shoes."),
+  "birthday-roses": birthday("Margaret’s 65th birthday", "Margaret", "65th", "/site/bd-gran65-s.jpg", "Ashford Garden Room", "Come and celebrate Margaret’s 65th with a family lunch, cake and lots of stories."),
+  "birthday-balloons": birthday("Amara’s 5th birthday", "Amara", "5th", "/site/bd-girl-garden-s.jpg", "The Village Hall", "Amara is turning 5! Come for games, cake and lots of balloons."),
+  "birthday-lanterns": birthday("Grandad’s 74th birthday", "Grandad", "74th", "/site/bd-grandpa-cake-s.jpg", "Home, with the family", "The whole family is coming to celebrate Grandad’s 74th. Tea, cake and a few speeches."),
+  "birthday-oval": birthday("Mark’s 50th birthday", "Mark", "50th", "/site/bd-grandad-s.jpg", "Hartwell House, Aylesbury", "Fifty years young! Join the family for a long lunch and a very big cake.", { photoStyle: "oval" }),
+};
+
 // A gallery card (app/new/kinds.ts `Design`): the kind's sample wearing that design's complete look, as the builder starts it.
 export function designSample(id: string): EventViewData | null {
   const dsg = designOf(id);
   if (!dsg) return null;
-  const base = kindDraft(dsg.kind);
+  const kd = kindDraft(dsg.kind);
+  const { body, ...card } = BIRTHDAY_CARDS[id] ?? {};
+  const mine: Draft = { ...kd, ...card };
+  // the words are made from the person's own name and age (not Sagar's), then the card's own invitation line
+  const base: Draft = body ? { ...mine, copy: { ...suggestedWords(mine), card_invite_body: body } } : mine;
   // kinds whose own look is a new rich design wear it in the gallery; the others keep their hand-made sample
   const fresh = ["ceremony", "bratabandha", "community", "charity"].includes(dsg.kind);
-  return showcase(toViewData(id.endsWith("-own") && !fresh ? base : { ...applyLook(base, dsg.look), backdrop: undefined }));
+  return showcase(toViewData(id.endsWith("-own") && !fresh ? base : { ...applyLook(base, dsg.look), backdrop: undefined, ...(card.photoStyle ? { photoStyle: card.photoStyle } : {}) }));
 }
 
 // The home page's showcase shows the card only (owner, 9 Dec 2026): a name, the date, the place and the reply

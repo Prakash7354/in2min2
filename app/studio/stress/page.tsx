@@ -11,7 +11,7 @@ import { kindDraft } from "@/lib/site-samples";
 export const metadata: Metadata = { title: "Studio · text stress", robots: { index: false, follow: false } };
 const NOW = Date.UTC(2026, 11, 6, 12);
 
-const IDS = ["wedding-heirloom", "wedding-blush-rose", "wedding-crimson-dahlia", "birthday-blooms", "birthday-peonies", "pasni-marigold", "lhosar-himalayan", "christmas-own", "ceremony-own", "community-own", "charity-own"];
+const IDS = ["wedding-heirloom", "wedding-blush-rose", "wedding-crimson-dahlia", "birthday-blooms", "birthday-peonies", "birthday-roses", "birthday-balloons", "birthday-lanterns", "birthday-oval", "pasni-marigold", "lhosar-himalayan", "christmas-own", "ceremony-own", "community-own", "charity-own"];
 const LONG_BODY = "Together with their families, Alexandra-Louise and Christopher-James invite you to celebrate their wedding with an evening of dinner, music and dancing.";   // ~160 characters
 type Case = { label: string; change: (d: Draft) => Partial<Draft>; copy?: Partial<Draft["copy"]> };
 
