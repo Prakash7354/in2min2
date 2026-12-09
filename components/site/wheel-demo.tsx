@@ -18,14 +18,22 @@ const PHOTOS: WallPhoto[] = DEMO_PICS.map((p, i) => demoPhoto(p, i)).map((p, i) 
 // the photos that suit the example beside it (stage 2). Interim: only the
 // pictures we already have; new real or drawn ones come later.
 const HERO_SETS: Record<string, string[]> = {
-  birthday: ["party-s", "w-cake-s", "birthday-s", "harisita-s", "newyear-s", "w-mist-s", "christmas-s", "jeena-s"],
+  birthday: [],   // real birthday photos: BIRTHDAY below
   pasni: ["w-cake-s", "jeena-s", "harisita-s", "party-s", "birthday-s", "w-heart-s", "w-ceremony-s", "christmas-s"],
   wedding: ["harisita-s", "w-heart-s", "w-mist-s", "w-ceremony-s", "party-s", "christmas-s", "birthday-s", "newyear-s"],
   lhosar: ["harisita-s", "lhosar-s", "party-s", "w-cake-s", "jeena-s", "birthday-s", "christmas-s", "reunion-s"],
   anniversary: ["harisita-s", "w-heart-s", "w-mist-s", "party-s", "w-ceremony-s", "christmas-s", "birthday-s", "newyear-s"],
   reunion: ["party-s", "reunion-s", "w-cake-s", "christmas-s", "birthday-s", "newyear-s", "harisita-s", "lhosar-s"],
 };
-const heroPhotos = (kind: string): WallPhoto[] => (HERO_SETS[kind] ?? HERO_SETS.birthday)
+// Real birthday photos for the hero (Pexels, free to use; sources in docs/reference/site-images.md), a mix of ages and
+// families as in the UK (owner, 9 Dec 2026). Their own sizes, so they are separate from the TV demo's twelve pictures
+// (those ids are fixed in the database, 0019). Upright first.
+const BIRTHDAY: [string, number, number][] = [
+  ["bd-grandad-s", 675, 900], ["bd-family-baby-s", 675, 900], ["bd-friends-hats-s", 748, 900], ["bd-gran65-s", 675, 900], ["bd-sparkler-s", 900, 600],
+  ["bd-mixed-family-s", 675, 900], ["bd-girl-garden-s", 675, 900], ["bd-grandpa-cake-s", 675, 900], ["bd-friends-laugh-s", 900, 600], ["bd-family-cake-s", 675, 900],
+];
+const BIRTHDAY_PHOTOS: WallPhoto[] = BIRTHDAY.map(([id, w, h], i) => ({ id, w, h, by: null, at: "", loves: [18, 27, 12, 33, 9, 21, 14, 7, 16, 24][i] }));
+const heroPhotos = (kind: string): WallPhoto[] => !HERO_SETS[kind]?.length ? BIRTHDAY_PHOTOS : HERO_SETS[kind]
   .map((id) => PHOTOS.find((p) => p.id === id)).filter((p): p is WallPhoto => !!p).map((p) => ({ ...p, fav: false }));
 const CHEERS: Cheer[] = [
   { id: "c1", name: "Asha", body: "What a beautiful evening! 😍", emoji: null, at: "" },

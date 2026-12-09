@@ -64,3 +64,30 @@ taken off as above. Shown in “Why we made in2min2” with what the logo means.
 
 `in2min2-log-human-211126.jpeg` isn't used: its "transparent" background is a
 grey-and-white checkerboard printed into the JPEG.
+
+## Birthday photos for the home page's TV wheel (9 Dec 2026)
+
+Real photos from Pexels (free to use, also commercially, under the Pexels licence, https://www.pexels.com/license/;
+shown only as ordinary scenes, never as someone's testimonial). The owner asked for a mix of ages and families
+that looks like the UK (older and younger, European, Black, South Asian, East Asian). Found with web searches and looked at
+as small previews; Pexels' own pages block automated reading, so **photographer names are filled in only where a search
+result showed them; owner: please add the rest from each page**. Web copies are `public/site/bd-*-s.jpg`
+(longest side 900 px, JPEG 72), cut to between 3:4 and 3:2 keeping the top (the faces). Used in `BIRTHDAY` in
+`components/site/wheel-demo.tsx` (the hero's TV wheel when the Birthday example shows).
+
+| Web copy | Pexels page | Photographer | Who and what |
+| --- | --- | --- | --- |
+| `bd-grandad-s` | https://www.pexels.com/photo/family-celebrating-an-anniversary-7921807/ | Ivan S | grandfather's 50th, family, upright |
+| `bd-family-baby-s` | https://www.pexels.com/photo/smiling-parents-with-baby-during-birthday-party-12934446/ | Patel Ankit | Indian parents with baby, balloons |
+| `bd-friends-hats-s` | https://www.pexels.com/photo/lively-friends-birthday-party-celebration-photo-by-alexander-mass-32333372/ | Alexander Mass | friends in party hats |
+| `bd-gran65-s` | https://www.pexels.com/photo/an-elderly-woman-celebrating-birthday-5729095/ | (add) | woman with a 65 cake |
+| `bd-sparkler-s` | https://www.pexels.com/photo/a-couple-holding-a-birthday-cake-with-sparkling-candle-6800133/ | (add) | couple, sparkler on a cake |
+| `bd-mixed-family-s` | https://www.pexels.com/photo/a-girl-celebrating-her-birthday-with-her-family-6314560/ | (add) | mixed family round a chocolate cake |
+| `bd-girl-garden-s` | https://www.pexels.com/photo/child-s-birthday-party-with-cake-and-balloons-38472156/ | (add) | girl in a pink dress with a cake outdoors |
+| `bd-grandpa-cake-s` | https://www.pexels.com/photo/an-elderly-man-blowing-candles-on-his-birthday-cake-8848792/ | cottonbro studio | grandfather blowing out candles |
+| `bd-friends-laugh-s` | https://www.pexels.com/photo/cheerful-young-man-with-birthday-cupcake-in-hand-having-fun-with-multiracial-friends-5935242/ | Kampus Production | friends laughing on a rooftop |
+| `bd-family-cake-s` | https://www.pexels.com/photo/joyful-family-celebration-at-a-birthday-party-35445912/ | (add) | East Asian family with baby and cake |
+
+Not yet used: the TV demo's twelve pictures (ids fixed in `0019_tv_demo.sql` and `lib/tv-demo.ts`; changing them needs a
+migration), the home hero card's "Sagar's 23rd" photo (the owner's own choice) and the gallery's birthday cards.
+
