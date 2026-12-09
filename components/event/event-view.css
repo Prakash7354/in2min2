@@ -3258,5 +3258,7 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border="carved_window"] { --bt: 0.36; --bb: 0.36; --side: 11cqi; }
 
 /* Woven Dhaka: the date row sizes to its words so SATURDAY never runs into the line beside the day number (owner, 9 Dec 2026). */
-.ev-root[data-border="woven_dhaka"] .ev-stackRow { grid-template-columns: auto auto auto; justify-content: center; }
-.ev-root[data-border="woven_dhaka"] .ev-stackSide { letter-spacing: 0.05em; font-size: 0.72em; padding-inline: 0.45em; }
+.ev-root[data-border="woven_dhaka"] .ev-dateBlock { grid-template-columns: auto auto auto; justify-content: center; }
+.ev-root[data-border="woven_dhaka"] .ev-dateSide { letter-spacing: 0.04em; font-size: 0.74em; padding-inline: 0.5em; }
+.ev-root[data-border="woven_dhaka"] .ev-dateSide:first-child { padding-inline: 0 0.8em; }
+.ev-root[data-border="woven_dhaka"] .ev-dateSide:nth-child(3) { padding-inline: 0.8em 0; }
