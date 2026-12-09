@@ -515,6 +515,20 @@ function WovenDhaka() {
   );
 }
 
+// Carved window (owner, 9 Dec 2026: "vintage ankhi jhyal ... slightly modern"): a carved walnut and gold
+// window frame in a lighter graphic style, top and bottom pieces (scripts/art/jhyal-frame.mjs), a fine
+// frame, and a faint carved lattice worked into the paper that fades out behind the words.
+function CarvedWindow() {
+  return (
+    <>
+      <span className="ev-cwn ev-cwnLattice" />
+      <span className="ev-cwn ev-cwnRail" />
+      <span className="ev-cwn ev-cwnTop" />
+      <span className="ev-cwn ev-cwnBottom" />
+    </>
+  );
+}
+
 // Peonies and bubbly, Roses and bubbly (9 Dec 2026): painted garlands with balloons and a toast of
 // champagne flutes, cut in two pieces (scripts/art/bubbly-frames.mjs); a fine gold frame is drawn
 // here and the art sits above it.
@@ -1692,6 +1706,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   marigold_toran: MarigoldToran,
   himalayan_blooms: HimalayanBlooms,
   woven_dhaka: WovenDhaka,
+  carved_window: CarvedWindow,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
   ornate: Ornate,

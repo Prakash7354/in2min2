@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, designOf, WOVEN_DHAKA, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, designOf, WOVEN_DHAKA, CARVED_WINDOW, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -116,7 +116,7 @@ export function designSample(id: string): EventViewData | null {
   if (!dsg) return null;
   const base = kindDraft(dsg.kind);
   // kinds whose own look is a new rich design wear it in the gallery; the others keep their hand-made sample
-  const fresh = ["ceremony", "bratabandha", "community"].includes(dsg.kind);
+  const fresh = ["ceremony", "bratabandha", "community", "charity"].includes(dsg.kind);
   return showcase(toViewData(id.endsWith("-own") && !fresh ? base : { ...applyLook(base, dsg.look), backdrop: undefined }));
 }
 
@@ -254,8 +254,8 @@ export function kindDraft(kind: string): Draft {
       // the Floodlight stadium border on the site's own navy, gold and cream (owner, 1 Dec 2026)
       border: "stadium_lights", palette: "navy_gold",
       copy: { card_invite_body: "Teams from across the community come together for a day of football, cheering and friendly rivalry." } }, 8);
-    case "charity": return draftOf("charity", { ...community, title: "Charity fun day", cover: "/site/marquee-s.jpg", venueName: "Village green", startTime: "11:00",
-      copy: { card_invite_body: "Games, stalls and good company for a good cause. Every penny raised goes straight to the charity." } }, 6);
+    case "charity": return applyLook(draftOf("charity", { ...community, title: "Charity fun day", cover: "/site/marquee-s.jpg", venueName: "Village green", startTime: "11:00",
+      copy: { card_invite_body: "Games, stalls and good company for a good cause. Every penny raised goes straight to the charity." } }, 6), CARVED_WINDOW);
     case "community": return applyLook(draftOf("community", { ...community, title: "Cultural evening", cover: "/site/show-concert-s.jpg", startTime: "18:00",
       copy: { card_invite_body: "An evening of music, dance and food celebrating our community's culture. All are warmly welcome." } }, 5), WOVEN_DHAKA);
     default: return draftOf(kind, {});

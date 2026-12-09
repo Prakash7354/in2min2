@@ -102,7 +102,7 @@
 .s-stagecard { position: relative; width: min(100%, 320px); }
 .s-stagecard::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -16px; height: 22px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0, 0, 0, 0.5), transparent 70%); filter: blur(4px); }
 /* every card sits in the same tall frame, so no card is taller than its neighbour */
-.s-gframe { display: block; position: relative; aspect-ratio: 9 / 18; overflow: hidden; border-radius: 18px; background: var(--s-card); box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.7); }
+.s-gframe { display: block; position: relative; aspect-ratio: 9 / 20; overflow: hidden; border-radius: 18px; background: var(--s-card); box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.7); }
 .s-gframe > *, .s-gframe .ev-frame, .s-gframe .ev-root { display: block; width: 100%; height: 100%; }
 .s-gframe .ev-body, .s-gframe .ev-replyBy, .s-gframe .ev-parents, .s-gframe .ev-second, .s-gframe .ev-iconRow:nth-child(2) { display: none !important; }
 .s-gframe::after { content: ""; position: absolute; inset: auto 0 0; height: 14%; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, 0.16), transparent); }
@@ -787,3 +787,4 @@
   .s-stagewrap { padding-bottom: 60px; }
 }
 #invitations { scroll-margin-top: 84px; }
+.s-gframe .ev-root[data-border="carved_window"] .ev-kicker { display: none; }
