@@ -6,7 +6,7 @@
 
 import { createContext, useContext } from "react";
 import type { Session } from "@supabase/supabase-js";
-import type { Adjustment, CopyKey } from "@/lib/ai/copy";
+import type { Adjustment, AiKey, CopyKey } from "@/lib/ai/copy";
 import type { Draft } from "@/lib/draft";
 import type { MyEvent, Shelved } from "@/lib/my-events";
 import type { PhotosState } from "../builder/photos";
@@ -14,7 +14,7 @@ import type { RepliesState } from "../builder/replies";
 import type { Nav, Panel, SheetKey } from "./nav";
 
 // `at`: which box the error belongs to ("all": the whole write), so it shows beside it.
-export type AiState = { busy: CopyKey | "all" | null; error: string | null; at?: CopyKey | "all"; trimmed: boolean; done: boolean };
+export type AiState = { busy: AiKey | "all" | null; error: string | null; at?: AiKey | "all"; trimmed: boolean; done: boolean };
 // `first`: this visit's publish was the event's first (Share then celebrates).
 export type PubState = { busy: boolean; error: string | null; note: string | null; done: boolean; first?: boolean };
 
@@ -34,6 +34,7 @@ export type B2 = {
   ai: AiState;
   writeAll: () => Promise<void>;
   writeOne: (key: CopyKey, adjust: Adjustment) => Promise<void>;
+  writeDay: (adjust: Adjustment) => Promise<void>;   // the Welcome words on the day
   pub: PubState;
   publish: () => Promise<void>;
   replies: RepliesState;

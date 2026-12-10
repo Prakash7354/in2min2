@@ -12,6 +12,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { LANGUAGES, TONES, language } from "@/lib/catalog";
 import { boxBy, EMPTY_COPY, markBoxes, type Draft } from "@/lib/draft";
 import { useB2 } from "../context";
+import { useStage } from "../day-focus";
 import { PanelShell } from "../panels";
 import { AiHead, Chips, Hint, markHint, Needed, Note, Section } from "../ui";
 
@@ -36,6 +37,13 @@ export function WordsPanel() {
   const main = language(d.languages[0]) ?? LANGUAGES[0];
   const second = language(d.languages[1]);
   const busyAll = ai.busy === "all";
+  // Only the boxes for the stage being built (owner, 10 Dec 2026): the
+  // thank-you belongs to "3 · After the day". Missing words are always the
+  // invitation's.
+  const stage = useStage();
+  const [after] = useState(() => stage === "after" && !b.flagMissing);
+  const keys: CopyKey[] = after ? ["post_event_thank_you"] : COPY_KEYS.filter((k) => k !== "post_event_thank_you");
+  const thanking = ai.busy === "post_event_thank_you";
   // Three ways to write: English only, your language only, or both together. A mix always
   // pairs English with one other language; whichever was the host's single language stays
   // first when they switch to a mix, so the AI keeps writing that one as the lead text.
@@ -54,9 +62,10 @@ export function WordsPanel() {
   const [allTone, setAllTone] = useState(() => !TONE_MAIN.includes(d.tone));
   const [confirmReset, setConfirmReset] = useState(false);
   return (
-    <PanelShell peek icon="pen" title="The words" line="Shown on the invitation and the page. Changes stay in draft until you publish.">
+    <PanelShell peek icon="pen" tone={after ? "burgundy" : undefined} title={after ? "Thank-you words" : "Invitation words"}
+      line={after ? "What your page says after the day. You can write it now or later." : "Shown on your invitation, before the day."}>
       <section className="b2-ai" aria-label="AI writing assistant">
-        <AiHead title="AI writing assistant" line="Generates all five text boxes from your event details." />
+        <AiHead title="AI writing assistant" line={after ? "Writes your thank-you message from your event details." : "Writes your invitation words from your event details."} />
         <div className="b2-field">
           <span className="b2-label">Language</span>
           <span className="b2-small">English only, your language only, or both together.</span>
@@ -90,20 +99,26 @@ export function WordsPanel() {
         {[main, second].some((l) => l && !l.ready) && (
           <p className="b2-small">Beta language: the AI writes it well, but please ask a native speaker to review it before you publish.</p>
         )}
-        <button type="button" className="b2-btn b2-primary b2-block" disabled={!!ai.busy} style={{ position: "relative" }}
-          onClick={() => { markHint("words-ai"); void b.writeAll(); }}>
-          {d.wordsBy !== "ai" && !ai.busy && <Hint id="words-ai" label="Let the AI write" style={{ right: 16, bottom: 4 }} />}
-          <Icon name="sparkle" className="" />
-          {busyAll ? "Generating…" : !b.session ? "Sign in to generate text" : d.wordsBy === "ai" ? "Regenerate all text" : "Generate text"}
-        </button>
+        {after ? (
+          <button type="button" className="b2-btn b2-primary b2-block" disabled={!!ai.busy} onClick={() => void b.writeOne("post_event_thank_you", "again")}>
+            <Icon name="sparkle" className="" />{thanking ? "Writing…" : !b.session ? "Sign in to write with AI" : "Write the thank-you"}
+          </button>
+        ) : (
+          <button type="button" className="b2-btn b2-primary b2-block" disabled={!!ai.busy} style={{ position: "relative" }}
+            onClick={() => { markHint("words-ai"); void b.writeAll(); }}>
+            {d.wordsBy !== "ai" && !ai.busy && <Hint id="words-ai" label="Let the AI write" style={{ right: 16, bottom: 4 }} />}
+            <Icon name="sparkle" className="" />
+            {busyAll ? "Generating…" : !b.session ? "Sign in to generate text" : d.wordsBy === "ai" ? "Regenerate all text" : "Generate text"}
+          </button>
+        )}
         <p className="b2-small">{b.session ? "Free · up to 20 generations a day · about 10 seconds." : "Signing in is free and takes about a minute."}</p>
         {ai.error && ai.at !== undefined && ai.at !== "all" ? null : ai.error && <Note tone="warn">{ai.error}</Note>}
-        {ai.done && !ai.error && !busyAll && <Note tone="ok">Done. Review each text box below and edit anything you like.</Note>}
-        {ai.trimmed && <Note>Some boxes were over the length limit, so they were shortened to fit. Please review them below.</Note>}
+        {!after && ai.done && !ai.error && !busyAll && <Note tone="ok">Done. Review each text box below and edit anything you like.</Note>}
+        {!after && ai.trimmed && <Note>Some boxes were over the length limit, so they were shortened to fit. Please review them below.</Note>}
       </section>
 
       <Section icon="pen" title="Text content" line="Edit any field directly, or refine it with the AI shortcuts underneath each box."
-        action={d.wordsBy !== "suggested" && !confirmReset ? (
+        action={!after && d.wordsBy !== "suggested" && !confirmReset ? (
           <button type="button" className="b2-chip b2-chip-sm" onClick={() => setConfirmReset(true)}>Restore defaults</button>
         ) : undefined}>
         {confirmReset && (
@@ -124,10 +139,10 @@ export function WordsPanel() {
           <span><i style={{ background: "var(--b2-mine-edge)" }} />Written by you</span>
           <span><i style={{ background: "var(--b2-ready-edge)" }} />Default</span>
         </p>
-        {COPY_KEYS.map((key) => <WordBox key={key} k={key} d={d} second={second?.name} secondCode={second?.code} />)}
+        {keys.map((key) => <WordBox key={key} k={key} d={d} second={second?.name} secondCode={second?.code} />)}
       </Section>
 
-      <Section icon="sparkle" title="Opening blessing" line="Optional. A short line above everything else, as on printed cards.">
+      {!after && <Section icon="sparkle" title="Opening blessing" line="Optional. A short line above everything else, as on printed cards.">
         <Chips label="A blessing at the top" small value={TOP_LINES.includes(d.topLine ?? "") ? d.topLine ?? "" : d.topLine ? "own" : ""}
           options={[{ key: "", label: "None" }, ...TOP_LINES.map((t) => ({ key: t, label: t })), { key: "own", label: "My own" }]}
           onChange={(v) => update((x) => ({ ...x, topLine: v === "own" ? (x.topLine && !TOP_LINES.includes(x.topLine) ? x.topLine : " ") : v ?? "" }))} />
@@ -135,7 +150,7 @@ export function WordsPanel() {
           <input className="b2-input b2-input-sm" value={d.topLine.trimStart()} maxLength={40} aria-label="Your own line at the top" placeholder="e.g. ॥ जय श्री राम ॥"
             onChange={(e) => update((x) => ({ ...x, topLine: e.target.value || " " }))} />
         )}
-      </Section>
+      </Section>}
     </PanelShell>
   );
 }

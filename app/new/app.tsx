@@ -13,7 +13,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { COPY_KEYS, type Adjustment, type CopyKey } from "@/lib/ai/copy";
 import { eventType } from "@/lib/catalog";
-import { applyType, clearDraft, fingerprint, loadDraft, markBoxes, missingForPublish, newDraft, saveDraft, unpublishedChanges, type Draft } from "@/lib/draft";
+import { boxBy, applyType, clearDraft, fingerprint, loadDraft, markBoxes, missingForPublish, newDraft, saveDraft, unpublishedChanges, type Draft } from "@/lib/draft";
 import { saveMedia } from "@/lib/media-upload";
 import { cancelEventRow, deleteEventRow, listMyEvents, loadEvent, readShelf, shelfKey, shelve, takeFromShelf, worthKeeping, type MyEvent, type Shelved } from "@/lib/my-events";
 import { publishDraft } from "@/lib/publish";
@@ -204,8 +204,12 @@ export default function Builder2() {
     aiBusy.current = true;
     autoWrote.current = true;
     setAi({ busy: "all", error: null, trimmed: false, done: false });
-    const w = live([...COPY_KEYS]);
-    const r = await aiWrite(latest.current, undefined, w.onPartial);
+    // A thank-you the host wrote themselves is left alone: it's on another screen.
+    const theirs = boxBy(latest.current, "post_event_thank_you") === "host";
+    const keys = COPY_KEYS.filter((k) => !theirs || k !== "post_event_thank_you");
+    const only = <T extends Partial<Record<string, string>>>(c: T): T => (theirs ? { ...c, post_event_thank_you: undefined } : c);
+    const w = live(keys);
+    const r = await aiWrite(latest.current, undefined, (c, tr) => w.onPartial(only(c), tr && only(tr)));
     aiBusy.current = false;
     if (!r.ok) {
       w.undo();
@@ -213,9 +217,11 @@ export default function Builder2() {
       if (r.signIn) askSignIn("Sign in (free) and the AI writes your words straight away, in up to two languages.", () => void writeAllRef.current());
       return;
     }
+    const got = Object.fromEntries(keys.filter((k) => r.copy[k] !== undefined).map((k) => [k, r.copy[k]!]));
+    const gotSecond = Object.fromEntries(keys.filter((k) => r.translation?.[k] !== undefined).map((k) => [k, r.translation![k]!]));
     update((x) => ({
-      ...x, wordsBy: "ai", copy: { ...x.copy, ...r.copy }, copyBy: markBoxes(x, COPY_KEYS.filter((k) => r.copy[k]), "ai"),
-      translation: r.translation ? { ...x.translation, ...r.translation } : x.translation,
+      ...x, wordsBy: "ai", copy: { ...x.copy, ...got }, copyBy: markBoxes(x, keys.filter((k) => r.copy[k]), "ai"),
+      translation: r.translation ? { ...x.translation, ...gotSecond } : x.translation,
     }));
     setAi({ busy: null, error: null, trimmed: r.trimmed, done: true });
   }, [askSignIn, update, live]);
@@ -242,6 +248,27 @@ export default function Builder2() {
     }));
     setAi((a) => ({ ...a, busy: null, trimmed: r.trimmed }));
   }, [askSignIn, update, live]);
+
+  // The Welcome words on the day, written or changed one at a time.
+  const writeDay = useCallback(async (adjust: Adjustment) => {
+    if (aiBusy.current) return;
+    aiBusy.current = true;
+    setAi((a) => ({ ...a, busy: "day_welcome", error: null }));
+    const before = latest.current.day;
+    const put = (words?: string, second?: string) => {
+      if (words) update((x) => ({ ...x, day: { ...x.day, words, ...(second ? { second } : {}) } }));
+    };
+    const r = await aiWrite(latest.current, { key: "day_welcome", adjust }, (c, tr) => put(c.day_welcome, tr?.day_welcome));
+    aiBusy.current = false;
+    if (!r.ok) {
+      update((x) => ({ ...x, day: before }));
+      setAi((a) => ({ ...a, busy: null, error: r.signIn ? null : r.message, at: "day_welcome" }));
+      if (r.signIn) askSignIn("Sign in (free) to let the AI write your words.");
+      return;
+    }
+    put(r.copy.day_welcome, r.translation?.day_welcome);
+    setAi((a) => ({ ...a, busy: null, trimmed: r.trimmed }));
+  }, [askSignIn, update]);
 
   // Once the facts are in and the host is signed in, the AI writes the words
   // in the background while they choose a look and a photo (once per visit).
@@ -411,9 +438,9 @@ export default function Builder2() {
 
   const ctx = useMemo<B2>(() => ({
     d: draft, update, now, saved, session, say, nav, go, back, open, openSheet, askSignIn,
-    ai, writeAll, writeOne, pub, publish, replies, photos, startAgain,
+    ai, writeAll, writeOne, writeDay, pub, publish, replies, photos, startAgain,
     mine: { ...mine, shelf, opening, refresh: refreshMine }, openEvent, cancelEvent, deleteEvent, flagMissing, goToMissing,
-  }), [draft, update, now, saved, session, say, nav, go, back, open, openSheet, askSignIn, ai, writeAll, writeOne, pub, publish, replies, photos, startAgain,
+  }), [draft, update, now, saved, session, say, nav, go, back, open, openSheet, askSignIn, ai, writeAll, writeOne, writeDay, pub, publish, replies, photos, startAgain,
     mine, shelf, opening, refreshMine, openEvent, cancelEvent, deleteEvent, flagMissing, goToMissing]);
 
   return (

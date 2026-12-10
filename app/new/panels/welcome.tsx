@@ -6,6 +6,7 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
+import { ADJUSTMENTS, type Adjustment } from "@/lib/ai/copy";
 import { language } from "@/lib/catalog";
 import { DAY_LIMITS, DAY_PHOTOS_MAX, DAY_WORDS, DAY_WORDS_MEMORIAL, dayPhotos, type DayWelcome } from "@/lib/event-view";
 import { EVENT_TYPES } from "@/lib/catalog";
@@ -14,7 +15,8 @@ import { useB2 } from "../context";
 import { Field, Note } from "../ui";
 
 export function Welcome() {
-  const { d, update, open } = useB2();
+  const { d, update, open, ai, writeDay } = useB2();
+  const writing = ai.busy === "day_welcome";
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const day: DayWelcome = d.day ?? {};
@@ -45,11 +47,20 @@ export function Welcome() {
           placeholder={memorial ? "Thank you for joining us" : `Welcome to ${d.title.trim() || "our day"}`} />
       </Field>
       <Field label="Your welcome words" aside={`${(day.words ?? "").length}/${DAY_LIMITS.words}`}>
-        <textarea className="b2-input" rows={4} value={day.words ?? ""} maxLength={DAY_LIMITS.words} onChange={(e) => set({ words: e.target.value })}
+        <textarea className="b2-input" rows={4} readOnly={writing} aria-busy={writing} value={day.words ?? ""} maxLength={DAY_LIMITS.words} onChange={(e) => set({ words: e.target.value })}
           placeholder={memorial ? DAY_WORDS_MEMORIAL : DAY_WORDS[0][1]} />
       </Field>
+      <div className="b2-chips b2-chips-scroll" role="group" aria-label="Write the welcome words with the AI">
+        {(["again", "warmer", "formal", "fun", "shorter"] as Adjustment[]).filter((a) => !(memorial && a === "fun")).map((a) => (
+          <button key={a} type="button" className="b2-chip b2-chip-sm b2-chip-ai" disabled={!!ai.busy} onClick={() => void writeDay(a)}>
+            {a === "again" ? <><Icon name="sparkle" className="" />{writing ? "Writing…" : "Write with AI"}</> : ADJUSTMENTS[a].label}
+          </button>
+        ))}
+      </div>
+      {!writing && ai.error && ai.at === "day_welcome" && <Note tone="warn">{ai.error}</Note>}
       {!memorial && (
         <div className="b2-chips" role="group" aria-label="Ready-made words">
+          <span className="b2-small">Ready-made:</span>
           {DAY_WORDS.map(([name, text]) => (
             <button key={name} type="button" className="b2-chip b2-chip-sm" aria-pressed={day.words === text} onClick={() => set({ words: text })}>{name}</button>
           ))}

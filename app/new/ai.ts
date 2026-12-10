@@ -9,16 +9,17 @@
 // of waiting. If nothing arrives for 20 seconds, or it takes over a minute,
 // it stops and says so, rather than showing "Writing…" for ever.
 
-import { COPY_KEYS, type Adjustment, type CopyKey, type EventCopy } from "@/lib/ai/copy";
+import { COPY_KEYS, type Adjustment, type AiKey } from "@/lib/ai/copy";
+import { DAY_WORDS, DAY_WORDS_MEMORIAL } from "@/lib/event-view";
 import { copyRequest } from "@/lib/ai/request";
 import type { Draft } from "@/lib/draft";
 import { supabase } from "@/lib/supabase/client";
 
 export type AiResult =
-  | { ok: true; copy: Partial<EventCopy>; translation?: Partial<EventCopy>; trimmed: boolean }
+  | { ok: true; copy: Boxes; translation?: Boxes; trimmed: boolean }
   | { ok: false; signIn?: boolean; message: string };
 
-type Boxes = Partial<EventCopy>;
+type Boxes = Partial<Record<AiKey, string>>;
 const QUIET_MS = 20_000;
 const LONGEST_MS = 60_000;
 
@@ -28,7 +29,7 @@ function unescape(s: string): string {
   const safe = s.replace(/\\(u[0-9a-fA-F]{0,3})?$/, "");
   try { return JSON.parse(`"${safe}"`) as string; } catch { return safe; }
 }
-export function partialBoxes(raw: string, keys: readonly CopyKey[]): { copy: Boxes; translation?: Boxes } {
+export function partialBoxes(raw: string, keys: readonly AiKey[]): { copy: Boxes; translation?: Boxes } {
   const at = raw.indexOf('"translation"');
   const grab = (src: string): Boxes => {
     const out: Boxes = {};
@@ -41,14 +42,17 @@ export function partialBoxes(raw: string, keys: readonly CopyKey[]): { copy: Box
   return at < 0 ? { copy: grab(raw) } : { copy: grab(raw.slice(0, at)), translation: grab(raw.slice(at)) };
 }
 
-export async function aiWrite(d: Draft, one?: { key: CopyKey; adjust: Adjustment }, onPartial?: (copy: Boxes, translation?: Boxes) => void): Promise<AiResult> {
+export async function aiWrite(d: Draft, one?: { key: AiKey; adjust: Adjustment }, onPartial?: (copy: Boxes, translation?: Boxes) => void): Promise<AiResult> {
   // The token is read fresh, so this also works straight after signing in.
   const { data } = await supabase().auth.getSession();
   const token = data.session?.access_token;
   if (!token) return { ok: false, signIn: true, message: "Sign in (free) and the AI will write your words." };
-  const current = one ? d.copy[one.key].trim().slice(0, 440) : "";
+  // The Welcome words not written yet show a ready-made line: that is what gets rewritten.
+  const now = !one ? "" : one.key !== "day_welcome" ? d.copy[one.key]
+    : d.day?.words || (d.eventType === "memorial" ? DAY_WORDS_MEMORIAL : DAY_WORDS[0][1]);
+  const current = now.trim().slice(0, 440);
   const body = { ...copyRequest(d), ...(one ? { only: one.key, adjust: one.adjust, ...(current ? { current } : {}) } : {}) };
-  const keys = one ? [one.key] : COPY_KEYS;
+  const keys: readonly AiKey[] = one ? [one.key] : COPY_KEYS;
   const stop = new AbortController();
   let why: "quiet" | "long" | null = null;
   let quiet = window.setTimeout(() => { why = "quiet"; stop.abort(); }, QUIET_MS);

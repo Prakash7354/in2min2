@@ -7,7 +7,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Icon, type IconName } from "@/components/icons";
-import type { Draft } from "@/lib/draft";
+import { unpublishedChanges, type Draft } from "@/lib/draft";
 import { EVENT_TYPES } from "@/lib/catalog";
 import { asksFood, dayPhotos, formatTime, type MenuItem } from "@/lib/event-view";
 import { DEFAULT_RUN, MEAL_WORDS, RUN_SUGGESTIONS, nextTime } from "@/lib/running-order";
@@ -29,7 +29,8 @@ const dishes = (f: Item) => (f.meal ? (f.menu ?? []).filter((m) => m.dish.trim()
 const count = (n: number, one: string) => `${n} ${n === 1 ? one : `${one === "dish" ? "dishes" : `${one}s`}`}`;
 
 export function PlanPanel() {
-  const { d, update, open } = useB2();
+  const { d, update, open, say } = useB2();
+  const stale = unpublishedChanges(d);
   const shown = useDayPart();
   const [closed, setClosed] = useState(false);
   const at = closed ? null : shown;
@@ -103,8 +104,9 @@ export function PlanPanel() {
         <>
           <p className="b2-small">Guests add photos from their phones, love them and leave comments. Nothing to fill in.</p>
           <Row icon="camera" label="Photos, rules, TV and table cards" line="How many photos each, checking, the TV address." onClick={() => open("photos")} />
-          <Row icon="printer" label="Print the day pages" line={d.publishedPath ? "Welcome, Programme, Menu and Live with its QR code, one page each." : "Publish your page first, then print from here."}
-            href={d.publishedPath ? `${d.publishedPath}/programme` : undefined} onClick={d.publishedPath ? undefined : () => open("publish")} />
+          <Row icon="printer" label="Print the day pages"
+            line={!d.publishedPath ? "Publish your page first, then print from here." : stale ? "First tap Update my page below: printing uses your published page." : "Welcome, Programme, Menu and Live with its QR code, one page each."}
+            href={d.publishedPath && !stale ? `${d.publishedPath}/programme` : undefined} onClick={!d.publishedPath ? () => open("publish") : stale ? () => say("Tap Update my page first, then print.") : undefined} />
           <p className="b2-small">Coming next: the QR code and link right here.</p>
         </>
       ))}

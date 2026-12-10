@@ -1451,3 +1451,8 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-daypic-x { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #1b1a2e; color: #fff; cursor: pointer; }
 .b2-daypic-x svg { width: 14px; height: 14px; }
 .b2-peek-stage { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding-bottom: 18px; background: var(--b2-hue); color: #fff; font-family: var(--font-display); font-size: 34px; font-weight: 700; }
+.b2-savebar { display: grid; gap: 8px; width: 100%; }
+.b2-savebar p { margin: 0; padding: 4px 8px; border-radius: 10px; background: var(--b2-bg); color: var(--b2-text-2); font-size: 12.5px; font-weight: 700; line-height: 1.3; text-align: center; }
+.b2-saverow { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); gap: 8px; }
+.b2-saverow .b2-btn { white-space: nowrap; padding-inline: 10px; font-size: 16px; }
+.b2-screen[data-save] { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }

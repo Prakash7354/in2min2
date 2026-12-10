@@ -38,6 +38,16 @@ export type EventCopy = Record<CopyKey, string>;
 
 export const COPY_KEYS = Object.keys(COPY_FIELDS) as CopyKey[];
 
+// A box outside the five: the Welcome words on the day page (written one at a
+// time, never by "Generate text"; kept in feature_toggles.settings.day).
+export const DAY_FIELD = {
+  label: "Welcome words on the day",
+  max: 450,
+  hint: "Welcome words for guests who are at the event today, on the day page's Welcome tab. Two or three short sentences in the present tense. No date, time or address.",
+} as const;
+export type AiKey = CopyKey | "day_welcome";
+export const AI_FIELDS: Record<AiKey, { label: string; max: number; hint: string }> = { ...COPY_FIELDS, day_welcome: DAY_FIELD };
+
 // Quick changes to one box (Builder 2.0): the host taps "Shorter", "Warmer"…
 // and only that box is written again.
 export const ADJUSTMENTS = {

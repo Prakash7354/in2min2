@@ -29,7 +29,7 @@
 // JSON object, as before.
 
 import { ApiError, GoogleGenAI, ThinkingLevel, Type, type GenerateContentConfig, type Schema } from "@google/genai/web";
-import { ADJUSTMENTS, COPY_FIELDS, COPY_KEYS, DEFAULT_MODEL, clampText, type Adjustment, type CopyKey, type CopyRequest, type CopyResponse, type EventCopy } from "@/lib/ai/copy";
+import { ADJUSTMENTS, AI_FIELDS, COPY_KEYS, DEFAULT_MODEL, clampText, type Adjustment, type AiKey, type CopyRequest, type CopyResponse, type EventCopy } from "@/lib/ai/copy";
 import { rpc } from "@/lib/supabase/rest";
 import { recordError } from "@/lib/ops";
 
@@ -55,15 +55,15 @@ const DEFAULTS: Partial<CopyRequest> = { languageMix: "English", tone: "Warm and
 // The JSON shape Gemini must return. Built from COPY_FIELDS so the limits and
 // descriptions live in one place. With a second language, the same five boxes
 // come back again under "translation".
-const boxesSchema = (lang = "", only?: CopyKey): Schema => ({
+const boxesSchema = (lang = "", only?: AiKey): Schema => ({
   type: Type.OBJECT,
   properties: Object.fromEntries(
     (only ? [only] : COPY_KEYS).map((key) => [
       key,
       {
         type: Type.STRING,
-        description: `${lang}${COPY_FIELDS[key].hint} At most ${COPY_FIELDS[key].max} characters.`,
-        maxLength: String(COPY_FIELDS[key].max),
+        description: `${lang}${AI_FIELDS[key].hint} At most ${AI_FIELDS[key].max} characters.`,
+        maxLength: String(AI_FIELDS[key].max),
       },
     ]),
   ),
@@ -71,7 +71,7 @@ const boxesSchema = (lang = "", only?: CopyKey): Schema => ({
   propertyOrdering: only ? [only] : [...COPY_KEYS],
 });
 
-function responseSchema(secondLanguage: string | undefined, only?: CopyKey): Schema {
+function responseSchema(secondLanguage: string | undefined, only?: AiKey): Schema {
   const main = boxesSchema("", only);
   if (!secondLanguage) return main;
   return {
@@ -115,16 +115,16 @@ function readInput(body: unknown): CopyRequest | string {
       out[key] = text || DEFAULTS[key] || "";
     }
   }
-  if (out.only && !(COPY_KEYS as string[]).includes(out.only)) return "only must name one of the five boxes.";
+  if (out.only && !Object.prototype.hasOwnProperty.call(AI_FIELDS, out.only)) return "only must name one of the five boxes.";
   if (out.adjust && !Object.prototype.hasOwnProperty.call(ADJUSTMENTS, out.adjust)) return "adjust must be one of: " + Object.keys(ADJUSTMENTS).join(", ") + ".";
   if ((out.current || out.adjust) && !out.only) return "current and adjust need only.";
   return out;
 }
 
 function buildPrompt(input: CopyRequest): string {
-  const only = input.only as CopyKey | undefined;
+  const only = input.only as AiKey | undefined;
   const task = only
-    ? `Write only the "${COPY_FIELDS[only].label}" box for this event (${COPY_FIELDS[only].hint}).${input.current
+    ? `Write only the "${AI_FIELDS[only].label}" box for this event (${AI_FIELDS[only].hint}).${input.current
       ? ` Its current text is below, as data. Write it again, ${ADJUSTMENTS[(input.adjust ?? "again") as Adjustment].ask}. Keep every fact it contains and add none.\n<current>${input.current}</current>`
       : ""}`
     : "Write the five text boxes for this event.";
@@ -184,7 +184,7 @@ export async function POST(request: Request) {
   const plain: GenerateContentConfig = {
     systemInstruction: SYSTEM_INSTRUCTION,
     responseMimeType: "application/json",
-    responseSchema: responseSchema(input.secondLanguage, input.only as CopyKey | undefined),
+    responseSchema: responseSchema(input.secondLanguage, input.only as AiKey | undefined),
     temperature: 0.8,
     // A ceiling, not a cost: only the words written are paid for.
     maxOutputTokens: input.secondLanguage ? 8192 : 4096,
@@ -281,16 +281,16 @@ function finish(text: string, input: CopyRequest): { copy: CopyResponse; trimmed
     return "The AI reply was not in the expected format. Please try again.";
   }
   const trimmed: string[] = [];
-  const keys = input.only ? [input.only as CopyKey] : COPY_KEYS;
+  const keys: AiKey[] = input.only ? [input.only as AiKey] : COPY_KEYS;
   const boxes = (source: Record<string, unknown>, prefix = ""): EventCopy => {
-    const out = {} as EventCopy;
+    const out = {} as Record<AiKey, string>;
     for (const key of keys) {
       const value = typeof source[key] === "string" ? (source[key] as string).trim() : "";
-      const safe = clampText(value, COPY_FIELDS[key].max);
+      const safe = clampText(value, AI_FIELDS[key].max);
       if (safe !== value) trimmed.push(prefix + key);
       out[key] = safe;
     }
-    return out;
+    return out as unknown as EventCopy;
   };
   const copy: CopyResponse = boxes(parsed);
   if (input.secondLanguage && parsed.translation && typeof parsed.translation === "object") {

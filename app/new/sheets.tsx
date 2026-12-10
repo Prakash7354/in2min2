@@ -23,7 +23,7 @@ import { totals } from "../builder/replies";
 import { MISSING_PANEL, useB2, type B2 } from "./context";
 import type { Panel } from "./nav";
 import { dateLine } from "./kinds";
-import { useDayPart, useStage } from "./day-focus";
+import { setStage, useDayPart, useStage } from "./day-focus";
 import { StageBar } from "./stage-bar";
 import { previewAt } from "./panels/preview";
 import { DRAFT } from "@/components/legal/legal-page";
@@ -298,7 +298,7 @@ function PreviewBody() {
 
 type Update = {
   tone: "todo" | "ok" | "info"; icon: IconName; title: string; line?: string; count?: number;
-  action?: { label: string; panel?: Panel; run?: () => void };
+  action?: { label: string; panel?: Panel; run?: () => void; stage?: "after" };
 };
 
 export function updates(b: B2): Update[] {
@@ -319,7 +319,7 @@ export function updates(b: B2): Update[] {
     items.push({ tone: noPlan || noThanks ? "todo" : "info", icon: "clock",
       title: `Your event is ${soon === 0 ? "today" : soon === 1 ? "tomorrow" : `in ${soon} days`}`,
       line: `Check your programme${noPlan ? " (it's empty)" : ""} and your thank-you words${noThanks ? " (not written yet)" : ""}. Guests use the same link on the day and afterwards.`,
-      action: noPlan ? { label: "Programme", panel: "plan" } : { label: "Thank-you words", panel: "words" } });
+      action: noPlan ? { label: "Programme", panel: "plan" } : { label: "Thank-you words", panel: "words", stage: "after" } });
   }
   // How long it stays online, and where to close it sooner (0015).
   const until = b.replies.usage?.hosting_until;
@@ -378,7 +378,7 @@ function BellBody() {
             {it.line && <span className="b2-small">{it.line}</span>}
             {it.action && (
               <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" style={{ justifySelf: "start", marginTop: 4 }}
-                onClick={() => { const a = it.action; if (a?.panel) void fromSheet(a.panel); else { void b.back().then(() => a?.run?.()); } }}>
+                onClick={() => { const a = it.action; if (a?.stage) setStage(a.stage); if (a?.panel) void fromSheet(a.panel); else { void b.back().then(() => a?.run?.()); } }}>
                 {it.action.label}
               </button>
             )}
