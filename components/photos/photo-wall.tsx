@@ -320,8 +320,10 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
               See all {Math.max(wall.shown ?? 0, visible.length)} photos
             </a>
           )}
-          <CheerList cheers={lv.cheers} sensitive={sensitive} />
-          {(lv.rules?.on || words > 0) && <CommentsButton count={words} sensitive={sensitive} onClick={openComments} />}
+          {/* Open on the page, not behind a button: it sits below the photos, so costs them no room. */}
+          <CheerBar type={type} slug={slug} token={token} device={() => device.current} name={name} onName={setName} sensitive={sensitive}
+            rules={lv.rules} count={words} title={ev.headline || ev.title} onSent={lv.mine} live={false} />
+          <CheerList cheers={lv.cheers} sensitive={sensitive} head={!lv.rules?.on} />
         </>
       )}
       {(wall.photographers ?? []).map((g) => {

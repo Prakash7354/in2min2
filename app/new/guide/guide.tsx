@@ -43,7 +43,7 @@ function sample(): Draft {
 }
 
 const CHEERS: Cheer[] = [
-  { id: "c3", name: "Maya", body: "Dancing all night! 💃", emoji: "fire", at: "" },
+  { id: "c3", name: "Maya", body: "Dancing all night! 💃", emoji: "like", at: "" },
   { id: "c2", name: "Hari", body: "What a party! The cake was amazing", emoji: "party", at: "" },
   { id: "c1", name: "Asha", body: "Happy birthday Sita! 🎂", emoji: "love", at: "" },
 ];
@@ -52,7 +52,7 @@ const CHEERS: Cheer[] = [
 function useDemoFloats(): Float[] {
   const [floats, setFloats] = useState<Float[]>([]);
   useEffect(() => {
-    const kinds: CheerEmoji[] = ["clap", "love", "party", "wow", "tears", "fire"];
+    const kinds: CheerEmoji[] = ["love", "like", "pray", "clap", "party", "tears"];
     let n = 0;
     const t = window.setInterval(() => {
       n++;

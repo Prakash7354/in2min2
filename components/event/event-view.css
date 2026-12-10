@@ -2247,7 +2247,7 @@ button.ev-btn { cursor: pointer; }
 .ev-emojiRow { display: flex; gap: 0.4em; overflow-x: auto; scrollbar-width: none; margin: 0 -1em; padding: 2px 1em 4px; }
 .ev-emojiRow::-webkit-scrollbar { display: none; }
 .ev-emojiBtn {
-  flex: none; display: grid; place-items: center; width: 2.35em; height: 2.35em; border: 0; border-radius: 50%;
+  flex: 0 1 2.35em; min-width: 0; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
   background: var(--ev-bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ev-ink) 12%, transparent), 0 4px 10px -6px rgba(0, 0, 0, 0.3);
   font-size: 1.2em; line-height: 1; cursor: pointer; transition: transform 0.12s ease;
 }
@@ -3320,11 +3320,8 @@ button.ev-btn { cursor: pointer; }
 .ev-root .ev-bestGrid .ev-photoTile img { width: 100%; height: 100%; object-fit: cover; }
 .ev-bestBlank { aspect-ratio: 1; border-radius: 10px; background: color-mix(in srgb, var(--ev-main) 14%, var(--ev-bg)); }
 @media (min-width: 640px) { .ev-bestGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-/* The builder's preview of the thank-you page: loves and comments. */
+/* The builder's preview of the thank-you page: loves. */
 .ev-bestSample, .ev-bestBlank { position: relative; }
 .ev-bestSample { aspect-ratio: 1; border-radius: 10px; overflow: hidden; }
 .ev-bestSample img { width: 100%; height: 100%; object-fit: cover; }
 .ev-bestSample > span, .ev-bestBlank > span { position: absolute; right: 4px; bottom: 4px; padding: 1px 6px; border-radius: 999px; background: rgb(0 0 0 / 0.45); color: #fff; font-size: 12px; }
-.ev-sampleSay { display: grid; gap: 6px; margin-top: 14px; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--ev-main) 8%, var(--ev-bg)); text-align: left; }
-.ev-sampleSay p { margin: 0; }
-.ev-sampleSay small { color: var(--ev-muted); }

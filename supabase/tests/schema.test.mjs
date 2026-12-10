@@ -1010,6 +1010,8 @@ await as(null);
 const c3 = await cheer(dev2, "Hari", "Waiting for an OK", null);
 ok("with checking on, words wait for the host's OK", c3.status === "waiting");
 ok("…but an emoji still shows at once", (await cheer(dev2, null, null, "party")).status === "shown");
+ok("a thumbs up is one of the emojis (0025)", (await cheer(dev2, null, null, "like")).status === "shown");
+ok("…and a made-up one is refused", (await cheer(dev2, null, null, "boo")).reason === "bad");
 live = (await q(`select public_live('birthday','live-party') as r`))[0].r;
 ok("…waiting ones stay off the screen, and the TV moves them to the bottom", !live.cheers.some((c) => c.body === "Waiting for an OK") && live.cheer_rules.tv === "bottom");
 await as(C);

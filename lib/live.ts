@@ -14,7 +14,7 @@ import { publicRpc } from "@/lib/photos";
 
 export type AnnouncementKind = "info" | "urgent" | "happy";
 export type Announcement = { id: string; kind: AnnouncementKind; body: string; at: string };
-export type CheerEmoji = "clap" | "love" | "party" | "wow" | "laugh" | "fire" | "pray" | "tears";
+export type CheerEmoji = "love" | "like" | "pray" | "clap" | "party" | "tears" | "wow" | "laugh" | "fire";
 export type Cheer = { id: string; name: string | null; body: string | null; emoji: CheerEmoji | null; at: string };
 export type CheerRules = { on: boolean; approve_first: boolean; tv: "right" | "bottom" | "off"; open: boolean };
 export type PublicLive = {
@@ -22,18 +22,20 @@ export type PublicLive = {
   announcements?: Announcement[]; cheer_rules?: CheerRules; cheers?: Cheer[];
 };
 
-// The popular ones, as on live shows: cheering, love, party, goosebumps…
+// Six to choose from (owner, 10 Dec 2026). The last three are no longer
+// offered, but comments sent with them still show.
 export const CHEER_EMOJI: Record<CheerEmoji, { char: string; label: string }> = {
-  clap: { char: "👏", label: "Cheering" },
   love: { char: "❤️", label: "Love" },
-  party: { char: "🎉", label: "Party" },
+  like: { char: "👍", label: "Like" },
+  pray: { char: "🙏", label: "Namaste" },
+  clap: { char: "👏", label: "Well done" },
+  party: { char: "🎉", label: "Celebrate" },
+  tears: { char: "🥹", label: "Touched" },
   wow: { char: "🤩", label: "Amazing" },
-  tears: { char: "🥹", label: "Goosebumps" },
   laugh: { char: "😂", label: "Funny" },
   fire: { char: "🔥", label: "On fire" },
-  pray: { char: "🙏", label: "Blessings" },
 };
-export const CHEER_ORDER: CheerEmoji[] = ["clap", "love", "party", "wow", "tears", "laugh", "fire", "pray"];
+export const CHEER_ORDER: CheerEmoji[] = ["love", "like", "pray", "clap", "party", "tears"];
 // For memorials: gentle ones only.
 export const GENTLE_ORDER: CheerEmoji[] = ["love", "pray", "tears"];
 

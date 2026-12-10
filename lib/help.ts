@@ -559,6 +559,7 @@ export const ARTICLES: Article[] = [
       { p: "Under **Your photos**, tap a photo to see it big, then **Replace**, **Remove for good**, **Hide** or **Favourite** (it comes round the wheel more often). Tap **+ Upload** to add your own. You also find these on the **On the day page**, under **Live**." },
       { p: "Comments and cheers have their own section, with **Check words before they show**." },
       { p: "Guests see every photo whole, upright or wide, as it was taken. They tap the heart to love a photo, and tap **Comments** to read or write for the whole event." },
+      { p: "Guests have six emojis: ❤️ 👍 🙏 👏 🎉 🥹. On the day, one tap sends an emoji up the screen. After the day, the writing box is open on your thank-you page and a tapped emoji goes into the message, to send with **Send**. Memorials offer only ❤️ 🙏 🥹." },
     ],
     related: ["tv-and-table-cards", "photos-kept", "plans-and-prices"],
   },

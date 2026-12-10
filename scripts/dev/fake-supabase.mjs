@@ -55,7 +55,7 @@ const wallPhotos = SHAPES.map(([w, h], i) => ({
   loves: [12, 3, 0, 7, 1, 0, 5, 2][i % 8], mine: false, fav: i === 3, pg: null,
 }));
 const wall = () => ({
-  stage: "live", event: { id: WALL_EVENT, type: "wedding", slug: "meenu-jose", short_code: "x9k2b", title: "Meenu & Jose", headline: "Meenu & Jose are getting married",
+  stage: process.env.STAGE === "post" ? "post" : "live", event: { id: WALL_EVENT, type: "wedding", slug: "meenu-jose", short_code: "x9k2b", title: "Meenu & Jose", headline: "Meenu & Jose are getting married",
     scale: "celebration", palette: "sindoor", primary_color: "#8B1A1A", text_style: "calligraphy", private: false, sensitive: false },
   rules: { on: true, approve_first: false, early: true, open: true, sky: "night" }, limit: 500, per_guest: 50, shown: wallPhotos.length,
   photos: wallPhotos, featured: [wallPhotos[3], wallPhotos[0]], photographers: [], mine: { added: 0, waiting: 0 },

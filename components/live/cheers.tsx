@@ -7,6 +7,8 @@
 // - LiveOverlay: the newest comments drifting over the wheel on a phone.
 // - CheerBar: right under the wheel: one-tap emojis, a comment box,
 //   ready-made words, and Share. CheerList: every comment, to read later.
+//   On the day one tap on an emoji sends it; at other times it goes into the
+//   message, as in a chat app. CheerPreview: the same, drawn for the builder.
 // - TvCheers: on the TV, a column on the right that scrolls up as new
 //   comments arrive, or a band along the bottom that moves right to left.
 // - Notices: the hosts' announcements, newest first, at the top of a page.
@@ -64,9 +66,9 @@ export function LiveOverlay({ cheers }: { cheers: Cheer[] }) {
 
 // Right under the wheel: love it, comment, share. One-tap emojis, ready-made
 // words or their own, and a Share button for the photos page.
-export function CheerBar({ type, slug, token, device, name, sensitive, rules, count, title, onSent, live = true }: {
+export function CheerBar({ type, slug, token, device, name, sensitive, rules, count, title, onSent, onName, live = true }: {
   type: string; slug: string; token: string | null; device: () => string; name: string; sensitive: boolean;
-  rules: CheerRules | null; count: number; title: string; onSent: () => void; live?: boolean;
+  rules: CheerRules | null; count: number; title: string; onSent: () => void; onName?: (name: string) => void; live?: boolean;
 }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -89,6 +91,14 @@ export function CheerBar({ type, slug, token, device, name, sensitive, rules, co
     setNote(r.status === "waiting" ? { tone: "ok", text: "Sent! It shows once the host has checked it." } : null);
     onSent();
   }
+  // On the day one tap sends the emoji; at other times it joins the message.
+  function tap(k: CheerEmoji) {
+    if (live) { void send(k, ""); return; }
+    setText((t) => {
+      const next = t.trim() ? `${t.trimEnd()} ${CHEER_EMOJI[k].char}` : CHEER_EMOJI[k].char;
+      return next.length <= 140 ? next : t;
+    });
+  }
   async function share() {
     const r = await shareLink(window.location.href, title, sensitive ? "Photos and memories:" : "Add your photos and comments here:");
     if (r === "copied") setNote({ tone: "ok", text: "Link copied. Paste it into WhatsApp or a text." });
@@ -97,19 +107,23 @@ export function CheerBar({ type, slug, token, device, name, sensitive, rules, co
   return (
     <section className={s("cheers")} aria-label="Comments">
       <div className={s("cheersHead")}>
-        <span className={s("liveDot")} aria-hidden="true" />
-        <span>{sensitive ? "Messages" : live ? "Live" : "Comments"}{count ? ` · ${count} ${count === 1 ? "comment" : "comments"}` : ""}</span>
+        {live && <span className={s("liveDot")} aria-hidden="true" />}
+        <span>{sensitive ? "Messages" : live ? "Live" : "Comments"}{count ? (live || sensitive ? ` · ${count} ${count === 1 ? "comment" : "comments"}` : ` · ${count}`) : ""}</span>
         <button type="button" className={s("shareMini")} onClick={() => void share()}><ShareIcon />Share</button>
       </div>
       {rules.open ? (
         <>
-          <div className={s("emojiRow")} role="group" aria-label="Send a cheer">
+          <div className={s("emojiRow")} role="group" aria-label={live ? "Send a cheer" : "Add an emoji"}>
             {order.map((k) => (
-              <button key={k} type="button" className={s("emojiBtn")} disabled={busy} onClick={() => void send(k, "")} aria-label={CHEER_EMOJI[k].label} title={CHEER_EMOJI[k].label}>
+              <button key={k} type="button" className={s("emojiBtn")} disabled={busy} onClick={() => tap(k)} aria-label={CHEER_EMOJI[k].label} title={CHEER_EMOJI[k].label}>
                 {CHEER_EMOJI[k].char}
               </button>
             ))}
           </div>
+          {onName && (
+            <input className={s("input")} value={name} maxLength={40} autoComplete="name" aria-label="Your name" placeholder="Your name (if you like)"
+              onChange={(e) => onName(e.target.value)} />
+          )}
           <form className={s("cheerForm")} onSubmit={(e) => { e.preventDefault(); if (text.trim()) void send(null, text); }}>
             <input className={s("input")} value={text} maxLength={140} placeholder={sensitive ? "Share a few words…" : "Say something nice…"}
               aria-label="Your comment" enterKeyHint="send" onChange={(e) => setText(e.target.value)} onFocus={() => setWriting(true)} />
@@ -122,7 +136,7 @@ export function CheerBar({ type, slug, token, device, name, sensitive, rules, co
                   <button key={p} type="button" className={s("phrase")} disabled={busy} onClick={() => void send(null, p)}>{p}</button>
                 ))}
               </div>
-              <p className={s("muted")}>{name.trim() ? `Shown as ${name.trim()}.` : "Add your name below, if you like."}{rules.approve_first ? " The host checks words before they show." : ""}</p>
+              <p className={s("muted")}>{name.trim() ? `Shown as ${name.trim()}.` : onName ? "" : "Add your name below, if you like."}{rules.approve_first ? " The host checks words before they show." : ""}</p>
             </>
           ) : (
             <button type="button" className={s("phraseMore")} onClick={() => setWriting(true)}>Or tap ready-made words</button>
@@ -137,7 +151,7 @@ export function CheerBar({ type, slug, token, device, name, sensitive, rules, co
 }
 
 // Every comment, newest first, to read during and after the event.
-export function CheerList({ cheers, sensitive, max = 6 }: { cheers: Cheer[]; sensitive: boolean; max?: number }) {
+export function CheerList({ cheers, sensitive, max = 6, head = true }: { cheers: Cheer[]; sensitive: boolean; max?: number; head?: boolean }) {
   const [all, setAll] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const t = window.setInterval(() => setNow(Date.now()), 30_000); return () => window.clearInterval(t); }, []);
@@ -146,7 +160,7 @@ export function CheerList({ cheers, sensitive, max = 6 }: { cheers: Cheer[]; sen
   const shown = all ? words : words.slice(0, max);
   return (
     <section className={s("cheerAll")} aria-label="All comments">
-      <p className={s("cheersHead")}>{sensitive ? "Messages for the family" : "Comments"}</p>
+      {head && <p className={s("cheersHead")}>{sensitive ? "Messages for the family" : "Comments"}</p>}
       <ul className={s("cheerList")}>{shown.map((c) => <Bubble key={c.id} c={c} now={now} />)}</ul>
       {words.length > max && (
         <div><button type="button" className={`${s("btn")} ${s("btnGhost")} ${s("btnSmall")}`} onClick={() => setAll(!all)}>
@@ -154,6 +168,33 @@ export function CheerList({ cheers, sensitive, max = 6 }: { cheers: Cheer[]; sen
         </button></div>
       )}
     </section>
+  );
+}
+
+// The builder's preview of the thank-you page: the box and emojis guests get,
+// for show only (inert), with two example comments.
+export function CheerPreview({ sensitive }: { sensitive: boolean }) {
+  const examples: Cheer[] = [
+    { id: "x1", name: "Aunty Mina (example)", body: sensitive ? "Thinking of you all." : "What a beautiful day!", emoji: sensitive ? "pray" : "love", at: "" },
+    { id: "x2", name: "Sam (example)", body: sensitive ? "Beautiful memories." : "Loved every minute.", emoji: sensitive ? "love" : "like", at: "" },
+  ];
+  return (
+    <>
+      <div inert>
+        <section className={s("cheers")}>
+          <div className={s("cheersHead")}><span>{sensitive ? "Messages" : "Comments"}</span></div>
+          <div className={s("emojiRow")}>
+            {(sensitive ? GENTLE_ORDER : CHEER_ORDER).map((k) => <span key={k} className={s("emojiBtn")}>{CHEER_EMOJI[k].char}</span>)}
+          </div>
+          <input className={s("input")} readOnly placeholder="Your name (if you like)" />
+          <div className={s("cheerForm")}>
+            <input className={s("input")} readOnly placeholder={sensitive ? "Share a few words…" : "Say something nice…"} />
+            <span className={`${s("btn")} ${s("btnAccent")}`}>Send</span>
+          </div>
+        </section>
+      </div>
+      <ul className={s("cheerList")}>{examples.map((c) => <Bubble key={c.id} c={c} />)}</ul>
+    </>
   );
 }
 

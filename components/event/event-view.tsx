@@ -13,6 +13,7 @@ import {
   type EventStageView, type EventViewData, type MenuItem, dayPhotos, DAY_WORDS, DAY_WORDS_MEMORIAL } from "@/lib/event-view";
 import { courseGroups } from "@/lib/running-order";
 import { Icon, type IconName } from "@/components/icons";
+import { CheerPreview } from "@/components/live/cheers";
 import { PreviewWheel, type WallPreview } from "@/components/photos/preview-wheel";
 import { replyByLine } from "@/lib/reply-by";
 import { utcToZoned } from "@/lib/time";
@@ -900,14 +901,7 @@ function After({ d, a, photos, thumb, h, builder, wall }: { d: EventViewData; a:
                 )) : Array.from({ length: 12 }, (_, i) => <span key={i} className={s.bestBlank}>{builder && <span>♡</span>}</span>)}
               </div>
               <p className={s.muted}>The 12 best photos from the day go here: the most loved, or the ones you choose. Guests tap ♡ to love one.</p>
-              {builder && (
-                <div className={s.sampleSay}>
-                  <strong>Comments</strong>
-                  <p><b>Aunty Mina</b> What a beautiful day! <small>(example)</small></p>
-                  <p><b>Sam</b> Loved every minute. <small>(example)</small></p>
-                  <small>Guests write here on your page.</small>
-                </div>
-              )}
+              {builder && <CheerPreview sensitive={d.sensitive} />}
             </>
           ))}
         </section>
