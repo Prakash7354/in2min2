@@ -19,7 +19,7 @@ import { TapHand } from "@/components/tap-hand";
 import { formatPence, PLANS } from "@/lib/catalog";
 import { designsFor } from "@/app/new/kinds";
 import { bigDaySample, designSample, designTone, heroSample, heroShows, heroWedding, kindSample, wordsSample } from "@/lib/site-samples";
-import { QUESTIONS, TAGLINE, siteJsonLd } from "@/lib/site-facts";
+import { QUESTIONS, siteJsonLd, META_DESCRIPTION } from "@/lib/site-facts";
 import { SHARE_DESCRIPTION, SHARE_IMAGE, SHARE_TITLE } from "@/lib/site-share";
 import { PhoneChrome } from "@/components/site/phone-chrome";
 import "./site.css";
@@ -32,7 +32,7 @@ import "./site.css";
 
 export const metadata: Metadata = {
   title: "in2min2 · Your event online in two minutes",
-  description: TAGLINE,
+  description: META_DESCRIPTION,
   alternates: { canonical: "/" },
   // What WhatsApp, Viber and Facebook show (lib/site-share.ts).
   openGraph: { type: "website", siteName: "in2min2", locale: "en_GB", url: "/", title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_IMAGE] },

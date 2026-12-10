@@ -14,6 +14,8 @@ const CONTACT = "hello@in2min2.com";
 // One sentence that says what in2min2 is, the way an AI assistant would quote it.
 // The short line for search results, sharing and the top of the page (owner, 23 Nov 2026).
 export const TAGLINE = "in2min2 makes organising your event simple: a beautiful invitation in two minutes, replies counted for you, and everyone’s photos on one link. Free to start.";
+// What search results show under the home page's title (owner, 10 Dec 2026).
+export const META_DESCRIPTION = "Celebrate every moment that matters. Online invitations with RSVP and photos for birthdays, weddings, Pasni and more. Free to start, ready in 2 minutes.";
 export const WHAT_IT_IS = "in2min2 makes organising your event simple, quick and affordable. "
   + "Make a beautiful invitation on your phone in about two minutes and share one link on WhatsApp, Viber or anywhere. "
   + "Guests reply in a tap, find the plan and directions, and share their photos, and you see every reply counted in one place.";

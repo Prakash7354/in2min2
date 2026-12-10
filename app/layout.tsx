@@ -1,3 +1,4 @@
+import { META_DESCRIPTION } from "@/lib/site-facts";
 import type { Metadata, Viewport } from "next";
 import ErrorReporter from "@/components/error-reporter";
 import { fontVariables } from "./fonts";
@@ -9,7 +10,7 @@ import { DEFAULT_OPEN_GRAPH } from "@/lib/site-share";
 export const metadata: Metadata = {
   metadataBase: new URL("https://in2min2.com"),
   title: "in2min2",
-  description: "in2min2 makes organising your event simple: a beautiful invitation in two minutes, replies counted for you, and everyone’s photos on one link. Free to start.",
+  description: META_DESCRIPTION,
   // The sharing picture for pages that don't set their own (lib/site-share.ts).
   openGraph: DEFAULT_OPEN_GRAPH,
   // Proves to Bing Webmaster Tools that in2min2.com is the owner's (22 Nov
