@@ -471,11 +471,6 @@ function AccountBody() {
         <Icon name="next" className="size-5" />
       </Link>
 
-      <Link className="b2-row" href="/builder">
-        <span className="b2-ico b2-ico-soft" aria-hidden="true"><Icon name="layout" className="" /></span>
-        <span className="b2-grow"><strong>Open the classic builder</strong><small>The same event, in the old look</small></span>
-        <Icon name="next" className="size-5" />
-      </Link>
 
       {b.session && (
         <button type="button" className="b2-row" onClick={() => { void supabase().auth.signOut(); void b.back(); b.say("You're signed out. Your event stays on this phone."); }}>
