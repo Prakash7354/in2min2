@@ -400,7 +400,7 @@ export const ARTICLES: Article[] = [
       ] },
       { p: "**Copy link** puts the link on your phone so you can paste it anywhere." },
       { p: "Under **Later, send these** you find ready-made messages for reminders, the day itself and the thank-you." },
-      { p: "It is the **same link** every time. On the day, your page has four tabs: **Welcome**, **Programme**, **Menu** and **Live** (Menu only when you have added dishes). **Live** is where the photos, loves and comments are. In the builder, open **Day plan** and tap **See the page on the day**. To put the programme and menu on paper, tap **Print programme and menu** there; guests can also tap **Print or save as PDF** under the programme. After the event it becomes the thank-you page." },
+      { p: "It is the **same link** every time. On the day, your page has four tabs: **Welcome**, **Programme**, **Menu** and **Live** (Menu only when you have added dishes). **Live** is where the photos, loves and comments are. For family or venue photos under **Welcome**, tap **Welcome** in **Day plan** and add up to four. In the builder, open **Day plan** and tap **See the page on the day**. To put them on paper, tap **Print programme and menu** there: **Welcome**, **Programme**, **Menu** and **Live** each get a page, and **Live** has a code that opens the live page. Guests can also tap **Print or save as PDF** under the programme. After the event it becomes the thank-you page." },
       { tip: "Facebook is not offered for private events. Messenger shows only on phones." },
     ],
     related: ["qr-code", "personal-links", "private-or-google"],

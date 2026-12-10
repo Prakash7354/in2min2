@@ -13,11 +13,16 @@
 // TV_MODE=bottom|right|off sets where the TV shows comments.
 
 import http from "node:http";
+import { readFileSync } from "node:fs";
 import { randomBytes, randomUUID } from "node:crypto";
 import { SHAPES } from "./sample-shapes.mjs";
 
 const HOST = "22222222-2222-2222-2222-222222222222";
 export const WALL_EVENT = "e1000000-0000-4000-8000-0000000000aa";
+
+// PHOTOS=1: the wedding gets a main photo and three more, from public/site.
+const SAMPLE_PHOTOS = ["w-mist-s", "w-heart-s", "show-reception-s", "petals-s"];
+const photoKey = (i) => `${WALL_EVENT}/cover-sample${i}.jpg`;
 
 // ── Public pages (public_event) ──
 const base = (o) => ({
@@ -29,7 +34,8 @@ const base = (o) => ({
 const pages = {
   "wedding/meenu-jose": { stage: process.env.STAGE || "pre", event: base({ type: "wedding", slug: "meenu-jose", title: "Meenu & Jose", card_headline: "Meenu & Jose are getting married",
       card_invite_body: "With joy in our hearts, we invite you to celebrate our wedding.", venue_name: "The Grand Hall", scale: "celebration", theme: "classic",
-      palette: "sindoor", text_style: "calligraphy", border: "golden_roses" }),
+      palette: "sindoor", text_style: "calligraphy", border: "golden_roses",
+      ...(process.env.PHOTOS ? { cover_image_key: photoKey(0), hero_keys: [photoKey(1), photoKey(2), photoKey(3)] } : {}) }),
     people: [{ role: "star", relation: "The couple", names: "Meenu & Jose", names_local: null }],
     // A day plan with a menu, for the on-the-day page (STAGE=live).
     sub_events: [{ title: "Ceremony", kind: "other", starts_at: "2026-12-12T18:00:00Z", venue_name: null, description: null },
@@ -194,6 +200,8 @@ http.createServer((req, res) => {
       const e = mine.find((x) => x.id === args.p_event);
       return send({ people, attending, guest_limit: 300, level: "ok", venue_capacity: venueCap, capacity_left: venueCap === null ? null : venueCap - attending, hosting_until: e?.hosting_until ?? null });
     }
+    const pic = u.pathname.match(/\/event-media\/.*cover-sample(\d)\.jpg$/);
+    if (pic) { res.writeHead(200, { "content-type": "image/jpeg" }); return res.end(readFileSync(new URL(`../../public/site/${SAMPLE_PHOTOS[pic[1]]}.jpg`, import.meta.url))); }
     if (u.pathname === "/rest/v1/rpc/public_photos") return send(wall());
     if (u.pathname === "/rest/v1/rpc/public_live") return send(live());
     if (u.pathname === "/rest/v1/rpc/love_photo") return send({ ok: true, loves: 13, mine: !!args.p_love });

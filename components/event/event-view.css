@@ -775,6 +775,10 @@
 .ev-dayTabs button[data-live][aria-selected="true"] { box-shadow: 0 0 0 2px var(--ev-bg), 0 0 0 4.5px #c81e2b; }
 /* A note first in a tab doesn't touch the tabs. */
 .ev-root [role="tabpanel"] > .ev-section.ev-sectionJoin:first-child { padding-top: 18px !important; }
+/* Family and venue photos on Welcome: two across, an odd last one the full width. */
+.ev-family { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.ev-root .ev-family > * { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; }
+.ev-root .ev-family > :last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .ev-printLine { margin: 14px 0 0; padding-bottom: 6px; text-align: center; }
 .ev-liveDot { width: 8px; height: 8px; border-radius: 50%; background: #fff; flex: none; animation: ev-livePulse 1.4s ease-in-out infinite; }
 @keyframes ev-livePulse { 50% { opacity: 0.25; } }

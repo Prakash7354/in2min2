@@ -1,7 +1,8 @@
-// in2min2.com/{type}/{slug}/programme: the day's programme and menu on A4, to
-// print or save as PDF (owner, 10 Dec 2026: "exportable as for the physical
-// paper"). It shows what the host last published. The photo QR code is on
-// paper only: someone reading on a phone already has the page.
+// in2min2.com/{type}/{slug}/programme: the day on A4, to print or save as PDF
+// (owner, 10 Dec 2026: "exportable as for the physical paper"). One page each
+// for Welcome, Programme, Menu and Live, the same four as the page on the day.
+// Live carries a QR code and a link to the live page. It shows what the host
+// last published.
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,7 +14,6 @@ import { WallMessage } from "@/components/photos/wall-frame";
 import { QrCode } from "@/components/qr-code";
 import { contrast } from "@/lib/catalog";
 import { formatDate, formatTime, runningOrder } from "@/lib/event-view";
-import { wallPath } from "@/lib/photos";
 import { getPublicEvent } from "@/lib/public-event";
 import { siteOrigin } from "@/lib/public-wall";
 import { courseGroups } from "@/lib/running-order";
@@ -34,11 +34,15 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
   const main = `/${type}/${slug}${g ? `?g=${g}` : ""}`;
   const items = d.toggles.schedule && d.functions.length ? runningOrder(d.functions, d.date, 0, d.timezone) : null;
   const meals = items && d.toggles.menu ? items.items.filter((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : [];
-  // The paper's QR code is read by everyone at the table, so it never carries a
-  // personal link: it is left off a private event.
-  const open = !g || (await getPublicEvent(type, slug)).kind === "event";
-  const qr = d.toggles.photo_wall && open ? `${await siteOrigin()}${wallPath(type, slug)}` : null;
+  // Paper is read by everyone at the table, so it never carries a personal
+  // link: a private event gets no code, only the words.
+  const everyone = g ? await getPublicEvent(type, slug) : page;
+  const origin = await siteOrigin();
+  const live = everyone.kind === "event" ? `${origin}/${type}/${slug}#photos` : null;
+  const tv = everyone.kind === "event" && everyone.tvPath ? everyone.tvPath : null;
   const when = [d.date && formatDate(d.date), formatTime(d.startTime)].filter(Boolean).join(", ");
+  const title = d.title.trim() || page.title;
+  const story = (d.copy.landing_page_story?.trim() || d.copy.card_invite_body?.trim() || "").split(/\n\s*\n/).filter((x) => x.trim());
 
   // Paper is white, so the words are always dark: a dark design's gold and
   // cream can't be read there. The headings keep the design's deep colour.
@@ -47,23 +51,35 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
 
   return (
     <main className={`${eventFontVariables} min-h-dvh bg-wash py-6 print:bg-white print:py-0`}>
-      {/* A margin on every printed page, if the plan runs to a second one. */}
+      {/* A margin on every printed page, also where a long part runs on. */}
       <style>{"@page { size: A4 portrait; margin: 14mm; }"}</style>
       <div className="no-print mx-auto mb-6 grid max-w-2xl gap-3 px-4">
-        <p className="text-[15px] text-muted">Print this on your own printer, or choose <strong>Save as PDF</strong> in the print window.</p>
+        <p className="text-[15px] text-muted">One part on each page. Print it for your tables, or choose <strong>Save as PDF</strong> in the print window.</p>
         <div className="flex flex-wrap items-center gap-2">
           <PrintButton />
           <Link href={main} className="inline-flex min-h-11 items-center rounded-full bg-card px-5 font-bold ring-1 ring-line">Back to the page</Link>
         </div>
       </div>
       <div className="print-doc" style={style}>
-        <header>
+        <section className="print-page print-welcome">
           <p className="print-kick">{d.sensitive ? "Thank you for joining us" : "Welcome to"}</p>
-          <h1>{d.title.trim() || page.title}</h1>
+          <h1>{title}</h1>
           {(when || d.venueName) && <p>{[when, d.venueName].filter(Boolean).join(" · ")}</p>}
-        </header>
+          {/* eslint-disable-next-line @next/next/no-img-element -- the host's own photos, already sized */}
+          {d.cover && <img className="print-photo" src={d.cover} alt="" />}
+          {story.map((x, i) => <p key={i} className="print-story">{x}</p>)}
+          {d.moreCovers.length > 0 && (
+            <div className="print-family">
+              {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
+              {d.moreCovers.map((src, i) => <img key={i} src={src} alt="" />)}
+            </div>
+          )}
+          {d.copy.guest_note_box?.trim() && <p className="print-note">{d.copy.guest_note_box}</p>}
+        </section>
+
         {items && (
-          <section>
+          <section className="print-page">
+            <p className="print-kick">{title}</p>
             <h2>Programme</h2>
             <ol>
               {items.items.map((f, i) => (
@@ -75,26 +91,40 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
             </ol>
           </section>
         )}
-        {meals.map((f, i) => {
-          const dishes = (f.menu ?? []).filter((m) => m.dish.trim());
-          return (
-            <section key={i} className="print-menu">
-              <h2>{meals.length > 1 ? `${f.title || "Meal"} menu` : "Menu"}</h2>
-              {courseGroups(dishes).map((c) => (
-                <div key={c.course}>
-                  {c.course && <h3>{c.course}</h3>}
-                  {c.at.map((n) => <p key={n}>{dishes[n].dish.trim()}</p>)}
+
+        {meals.length > 0 && (
+          <section className="print-page print-menu">
+            <p className="print-kick">{title}</p>
+            {meals.map((f, i) => {
+              const dishes = (f.menu ?? []).filter((m) => m.dish.trim());
+              return (
+                <div key={i}>
+                  <h2>{meals.length > 1 ? `${f.title || "Meal"} menu` : "Menu"}</h2>
+                  {courseGroups(dishes).map((c) => (
+                    <div key={c.course} className="print-course">
+                      {c.course && <h3>{c.course}</h3>}
+                      {c.at.map((n) => <p key={n}>{dishes[n].dish.trim()}</p>)}
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </section>
-          );
-        })}
-        {!items && <p>The programme isn’t published yet.</p>}
-        {qr && (
-          <div className="print-photos">
-            <QrCode text={qr} className="print-photoQr" label="Scan to add your photos" />
-            <p><strong>{d.sensitive ? "Share a photo or memory" : "Share your photos"}</strong><br />Open your phone’s camera and point it at the code.</p>
-          </div>
+              );
+            })}
+          </section>
+        )}
+
+        {d.toggles.photo_wall && (
+          <section className="print-page print-live">
+            <p className="print-kick">{title}</p>
+            <h2>{d.sensitive ? "Photos and memories" : "Live"}</h2>
+            {live ? (
+              <>
+                <p>{d.sensitive ? "See the photos and share your own." : "See the photos as they happen, add yours, love them and leave a comment."}</p>
+                <a href={live}><QrCode text={live} className="print-liveQr" label="Scan to open the live event page" /></a>
+                <p><strong>Go to the live event page</strong><br />Scan the code with your phone’s camera, or <a href={live}>tap here</a>.</p>
+                {tv && <p className="print-tv">To show the photos on a TV, open <strong>{origin.replace(/^https?:\/\//, "")}{tv}</strong> in its browser.</p>}
+              </>
+            ) : <p>Open your own invitation link on your phone and tap <strong>Live</strong>.</p>}
+          </section>
         )}
         {!d.hideBranding && <p className="print-made">Made with in2min2</p>}
       </div>

@@ -30,9 +30,13 @@ const TABS: { key: Tab; label: string; icon: IconName }[] = [
   { key: "envelope", label: "Envelope & music", icon: "envelope" }, { key: "more", label: "More", icon: "plus" },
 ];
 
+// Which part to open on next time (Day plan › Welcome opens "photos").
+let startTab: Tab = "looks";
+export function lookAtPhotos() { startTab = "photos"; }
+
 export function LookPanel() {
   const { d, now } = useB2();
-  const [tab, setTab] = useState<Tab>("looks");
+  const [tab, setTab] = useState<Tab>(() => { const t = startTab; startTab = "looks"; return t; });
   const tabs = useRef<HTMLDivElement>(null);
   useEffect(() => {
     tabs.current?.querySelector('[aria-checked="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
@@ -131,7 +135,7 @@ function Photos() {
   });
   return (
     <>
-      <Section icon="camera" title="Photos at the top" line="Your main photo, and up to four more that take turns. Made smaller on your phone, with the hidden location removed.">
+      <Section icon="camera" title="Photos at the top" line="Your main photo, and up to four more of family or the venue: they take turns at the top, and on the day they also show under Welcome. Made smaller on your phone, with the hidden location removed.">
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <label className="b2-btn b2-secondary" style={{ cursor: "pointer" }}>
             <Icon name="camera" className="" />{busy ? "Preparing…" : d.cover ? "Change main photo" : "Choose a photo"}

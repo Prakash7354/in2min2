@@ -813,7 +813,8 @@ function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref }:
     <>
       {soon && <ComingSoon>This page is still being prepared, so please check back. It goes live on the day.</ComingSoon>}
       <section className={`${s.section} ${s.story}`}>
-        <div className={s.dayHead}><Photo d={d} /></div>
+        {/* The main photo alone here: the others have their own places below. */}
+        <div className={s.dayHead}><Photo d={{ ...d, moreCovers: [], photoStyle: d.photoStyle === "polaroid" || d.photoStyle === "scatter" ? "arch" : d.photoStyle }} /></div>
         <H className={s.welcome}>
           {d.sensitive ? "Thank you for joining us" : <><small>Welcome to</small>{d.title.trim() || "our day"}</>}
         </H>
@@ -823,6 +824,9 @@ function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref }:
             {second.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim()).map((para, i) => <p key={i}>{para}</p>)}
           </div>
         )}
+        {d.moreCovers.length > 0 ? (
+          <div className={s.family}>{d.moreCovers.slice(0, 4).map((src, i) => <Still key={i} src={src} />)}</div>
+        ) : builder && <p className={s.muted}>Family and venue photos go here. Add up to four in Look, under Photos.</p>}
       </section>
       <People d={d} />
       {main.guest_note_box && (

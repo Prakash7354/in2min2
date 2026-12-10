@@ -15,6 +15,7 @@ import { useB2 } from "../context";
 import { MenuEditor } from "./menu-editor";
 import { DISHES, kindOf, planFor } from "../kinds";
 import { PanelShell } from "../panels";
+import { lookAtPhotos } from "./look";
 import { previewAt } from "./preview";
 import { AddChips, AiHead, Field, Note, Row, Section, Toggle } from "../ui";
 
@@ -56,7 +57,7 @@ export function PlanPanel() {
         <button type="button" className="b2-btn b2-primary b2-block" onClick={() => { previewAt("live"); open("preview"); }}>
           <Icon name="eye" className="" />See the page on the day
         </button>
-        <Row icon="pen" label="Welcome" line="Your photo, message and place. Tap for the words." onClick={() => open("words")} />
+        <Row icon="image" label="Welcome" line={`Your main photo, and up to four of family or the venue. ${d.moreCovers?.length ? `${d.moreCovers.length} added.` : "Tap to add them."}`} onClick={() => { lookAtPhotos(); open("look"); }} />
         <Row icon="clock" label="Programme" line={d.functions.length ? "The steps below." : "Add the steps below."} onClick={() => document.getElementById("b2-steps")?.scrollIntoView({ behavior: "smooth" })} />
         <Row icon="bowlfood" label="Menu" line={d.functions.some((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) ? "Dishes added. Tap a meal below to change them." : "Open a meal below and add dishes."} onClick={() => document.getElementById("b2-steps")?.scrollIntoView({ behavior: "smooth" })} />
         <Row icon="camera" label="Live" line="Photos, loves and comments on the day." onClick={() => open("photos")} />
