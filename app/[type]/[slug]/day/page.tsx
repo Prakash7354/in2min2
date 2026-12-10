@@ -10,7 +10,6 @@ import EventView from "@/components/event/event-view";
 import { eventFontVariables } from "@/components/event/fonts";
 import { PhotoWall } from "@/components/photos/photo-wall";
 import { getPublicEvent } from "@/lib/public-event";
-import { DayBar } from "../day-bar";
 
 export const metadata: Metadata = { title: "The page for the day · in2min2", robots: { index: false, follow: false } };
 
@@ -36,8 +35,7 @@ export default async function DayPage({ params, searchParams }: PageProps<"/[typ
   ) : undefined;
   return (
     <main className={`${eventFontVariables} min-h-dvh sm:py-8`} style={{ background: p.gradient ? `linear-gradient(${p.soft}e6, ${p.soft}e6), ${p.gradient}` : p.soft }}>
-      <DayBar d={d} photos={!!photos} />
-      <div className="mx-auto w-full max-w-2xl overflow-hidden sm:rounded-3xl sm:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]">
+      <div className="mx-auto w-full max-w-2xl overflow-clip sm:rounded-3xl sm:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]">
         <EventView data={d} view="live" now={serverNow()} anchors soon photos={photos} />
       </div>
       <p className="px-4 py-6 text-center">

@@ -756,6 +756,30 @@
   margin-bottom: 0.4em;
 }
 #welcome, #running-order, #menu, #photos, #where { scroll-margin-top: 64px; }
+/* The day page's tabs stay at the top; clip, not hidden, lets them stick. */
+.ev-root:has(.ev-dayTabs) { overflow: clip; }
+.ev-dayTabs {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; gap: 4px; padding: 8px 6px;
+  background: var(--ev-bg); border-bottom: 1px solid color-mix(in srgb, var(--ev-accent) 55%, transparent);
+}
+.ev-dayTabs button {
+  flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: 700 15px/1 var(--font-sans, system-ui), sans-serif;
+  color: var(--ev-main); background: transparent; cursor: pointer;
+  border: 1.5px solid color-mix(in srgb, var(--ev-main) 40%, transparent); border-radius: 999px;
+}
+.ev-dayTabs button[aria-selected="true"] { background: var(--ev-main); border-color: var(--ev-main); color: var(--ev-on-main); }
+.ev-dayTabs button[data-live] { background: #c81e2b; border-color: #c81e2b; color: #fff; }
+.ev-dayTabs button[data-live][aria-selected="true"] { box-shadow: 0 0 0 2px var(--ev-bg), 0 0 0 4.5px #c81e2b; }
+/* A note first in a tab doesn't touch the tabs. */
+.ev-root [role="tabpanel"] > .ev-section.ev-sectionJoin:first-child { padding-top: 18px !important; }
+.ev-liveDot { width: 8px; height: 8px; border-radius: 50%; background: #fff; flex: none; animation: ev-livePulse 1.4s ease-in-out infinite; }
+@keyframes ev-livePulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .ev-liveDot { animation: none; } }
+.ev-dayHead { display: grid; justify-items: center; margin-bottom: 1em; }
+.ev-dayHead > * { max-width: 100%; }
 .ev-story p {
   margin: 0 0 0.8em;
 }

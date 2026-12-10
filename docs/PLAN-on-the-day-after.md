@@ -14,16 +14,14 @@ Sizes: S = small, M = medium, L = large. Tick a box when it is built **and** che
 | After | Thank you | Thank-you words, 12 best photos, comments, signature box | No |
 
 Where the build differs today:
-- Reply sits **below** the whole programme and menu on the invitation.
-- The day page is one long page with a jump bar, not four tabs. It repeats the full invitation card and wording.
-- The menu is hidden inside the programme, under its meal.
 - No extra welcome photos, and nothing to print for the programme and menu.
+- The after page has no 12 best photos or signature box yet.
 
 Steps, in order:
 - [x] A. Menu (10 Dec): icon beside the Menu title. In the builder, one box per course, chosen from Starter, Main, Side, Dessert, Drinks, Other; suggested dishes shown inside their own course; picking a dish never adds a course. (Cause of the double "Starter" lines: each suggestion brings its own course and goes to the end of the list.)
 - [x] B. Invitation (10 Dec): Reply straight under the card; programme short; menu folded.
 - [x] B2. "See more" link on the invitation to a separate day page (`/day`), marked as still being prepared (10 Dec).
-- [ ] C. Day page (M, no database file): four tabs, small heading, Menu on its own tab, Live with photos, comments and TV.
+- [x] C. Day page (10 Dec, no database file): four tabs Welcome, Programme, Menu, Live (red), also in the builder preview; Live with photos, comments and TV. Checked in Chrome with stand-in data, not on a real phone.
 - [ ] D. Print or save as PDF: programme and menu, A4, photo QR on paper only (M).
 - [ ] E. 2-4 welcome photos: family, venue (M, may need a database file).
 - [ ] F. **Reminder to give Prakash:** after page, 12 best photos and signature box.

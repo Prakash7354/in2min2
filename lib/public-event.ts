@@ -45,7 +45,7 @@ export type PublicPage =
   | { kind: "private" }
   | { kind: "ended"; title: string }
   | { kind: "event"; view: EventStageView; data: EventViewData; title: string; guestName: string | null;
-      guestReply: { status: string; partySize: number } | null; shareImage: string | null; viaGuestLink: boolean;
+      guestReply: { status: string; partySize: number } | null; shareImage: string | null; viaGuestLink: boolean; tvPath: string | null;
       photosEarly: boolean };
 
 const copy = (c: Partial<EventCopy> | undefined): EventCopy => ({
@@ -139,6 +139,9 @@ export const getPublicEvent = cache(async (type: string, slug: string, token?: s
     kind: "event", view, data, title: e.card_headline || e.title, guestName: p.guest?.name ?? null,
     guestReply: p.guest ? { status: p.guest.rsvp_status, partySize: p.guest.party_size } : null,
     shareImage: mediaUrl(e.share_image_key) ?? mediaUrl(e.cover_image_key), viaGuestLink: !!token && !!p.guest,
+    // Only without a personal link: a private event can't be opened without one,
+    // and its TV needs the host's own link.
+    tvPath: token ? null : `/tv/${e.short_code}`,
     photosEarly: features.settings?.photo_wall?.early === true,
   };
 });

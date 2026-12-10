@@ -19,7 +19,6 @@ import { Rsvp } from "./rsvp";
 import { LiveNotices } from "./live-notices";
 import { ShareButton } from "./share-button";
 import { AddToCalendar } from "./add-to-calendar";
-import { DayBar } from "./day-bar";
 
 const token = (sp: Record<string, string | string[] | undefined>) => (typeof sp.g === "string" && /^[A-Za-z0-9]{16,64}$/.test(sp.g) ? sp.g : undefined);
 
@@ -117,9 +116,9 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[t
       {(d.envelope || d.music) && (
         <Opening data={page.view === "after" ? { ...d, envelope: false } : d} title={page.title} to={page.viaGuestLink ? page.guestName : null} id={`${type}/${slug}`} />
       )}
-      {page.view === "live" && <DayBar d={d} photos={!!photos} />}
-      <div className="mx-auto w-full max-w-2xl overflow-hidden sm:rounded-3xl sm:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]">
+      <div className="mx-auto w-full max-w-2xl overflow-clip sm:rounded-3xl sm:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]">
         <EventView data={page.data} view={page.view} now={serverNow()} anchors reply={reply} photos={photos}
+          tvHref={page.tvPath ?? undefined}
           dayHref={`/${type}/${slug}/day${g ? `?g=${g}` : ""}`}
           notice={<LiveNotices type={type} slug={slug} token={page.viaGuestLink ? g ?? null : null} />} />
       </div>

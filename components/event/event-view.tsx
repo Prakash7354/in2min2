@@ -18,6 +18,7 @@ import { PreviewWheel } from "@/components/photos/preview-wheel";
 import { replyByLine } from "@/lib/reply-by";
 import { utcToZoned } from "@/lib/time";
 import BorderArt from "./borders";
+import { DayTabs, type DayTab } from "./day-tabs";
 import Effect from "./effects";
 import FitHeadline from "./fit-headline";
 // Styles: components/event/event-view.css, loaded once in app/layout.tsx.
@@ -39,7 +40,9 @@ const s = new Proxy({} as Record<string, string>, { get: (_, key) => `ev-${Strin
 // dayHref: the invitation's "See more" link to the day page. soon: that day
 // page, opened before the day (app/[type]/[slug]/day), so nothing is "On now"
 // and photos aren't open.
-type Props = { dayHref?: string; soon?: boolean; data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode; heading?: "h1" | "h2" };
+// builder: the builder's preview, where an empty tab says how to fill it.
+// tvHref: the day page's "Show on a TV" link (public events only).
+type Props = { builder?: boolean; tvHref?: string; dayHref?: string; soon?: boolean; data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode; heading?: "h1" | "h2" };
 
 // The event's colours and fonts as CSS variables. Also used by the photos
 // page, the TV slideshow and the table cards, which wear the event's design.
@@ -56,7 +59,7 @@ export function eventVars(p: Palette, textStyleKey: string, wash?: string | null
   } as CSSProperties;
 }
 
-export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false }: Props) {
+export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false, builder = false, tvHref }: Props) {
   const p = data.palette;
   const bd = backdropOf(data.backdrop);
   const base = eventVars(p, data.textStyle, data.wash);
@@ -82,8 +85,8 @@ export default function EventView({ data, view, now, thumb = false, anchors = fa
         {!thumb && data.motion && !data.sensitive && <Effect kind={data.effect} />}
         {view !== "card" && notice}
         {view === "card" && <Card d={data} now={now} />}
-        {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} h={heading} dayHref={dayHref} />}
-        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} h={heading} soon={soon} />}
+        {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} h={heading} dayHref={dayHref} builder={builder} />}
+        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} h={heading} soon={soon} builder={builder} tvHref={tvHref} />}
         {view === "after" && <After d={data} a={anchors} photos={photos} thumb={thumb} h={heading} />}
       </div>
     </div>
@@ -567,7 +570,7 @@ function Countdown({ d, now }: { d: EventViewData; now: number }) {
   );
 }
 
-function Page({ d, now, a, reply, photos, h, dayHref }: { d: EventViewData; now: number; a: boolean; reply?: ReactNode; photos?: ReactNode; h?: "h1" | "h2"; dayHref?: string }) {
+function Page({ d, now, a, reply, photos, h, dayHref, builder }: { builder: boolean; d: EventViewData; now: number; a: boolean; reply?: ReactNode; photos?: ReactNode; h?: "h1" | "h2"; dayHref?: string }) {
   const { main, second, secondLang } = words(d);
   const story = main.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim());
   return (
@@ -620,9 +623,9 @@ function Page({ d, now, a, reply, photos, h, dayHref }: { d: EventViewData; now:
       <People d={d} />
       {d.toggles.schedule && d.functions.length > 0 && <RunningOrder d={d} now={now} a={a} />}
       {d.toggles.schedule && d.functions.length === 0 && <ComingSoon>The plan for the day will be published here soon. Please keep this link and check back.</ComingSoon>}
-      {dayHref && (
+      {(dayHref || builder) && (
         <section className={`${s.section} ${s.sectionJoin}`}>
-          <p className={s.muted}>On the day, this same link shows the full plan{d.toggles.photo_wall ? " and photos" : ""}. <a className={s.seeMore} href={dayHref}>See more</a></p>
+          <p className={s.muted}>On the day, this same link shows the full plan{d.toggles.photo_wall ? " and photos" : ""}. {dayHref ? <a className={s.seeMore} href={dayHref}>See more</a> : <span className={s.seeMore}>See more</span>}</p>
         </section>
       )}
       <WhenWhere d={d} a={a} />
@@ -732,7 +735,6 @@ function WhenWhere({ d, a = false }: { d: EventViewData; a?: boolean }) {
 // on now and the one coming next are marked.
 function RunningOrder({ d, now, live = false, soon = false, a = false }: { d: EventViewData; now: number; live?: boolean; soon?: boolean; a?: boolean }) {
   const ro = runningOrder(d.functions, d.date, now, d.timezone);
-  const firstMenu = d.toggles.menu ? ro.items.findIndex((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : -1;
   const meals = d.toggles.menu ? ro.items.filter((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : [];
   return (
     <section className={s.section} id={a ? "running-order" : undefined}>
@@ -753,7 +755,6 @@ function RunningOrder({ d, now, live = false, soon = false, a = false }: { d: Ev
                 <span className={s.tTitle}>{f.title || "To follow"}</span>
                 {f.place && <span className={s.factSub}>{f.place}</span>}
                 {live && f.note && <span className={s.tNote}>{f.note}</span>}
-                {live && d.toggles.menu && f.meal && (f.menu?.length ?? 0) > 0 && <MenuCard items={f.menu ?? []} id={a && i === firstMenu ? "menu" : undefined} />}
               </span>
             </li>
           );
@@ -797,41 +798,30 @@ function shortDate(date: string): string {
   return `${dow.slice(0, 3)} ${day} ${month.slice(0, 3)}`;
 }
 
-// On the day, in the order the owner set (10 Dec 2026): welcome, programme
-// (with the menus), photos, then where it is. On the public page a bar at the
-// top jumps between them (app/[type]/[slug]/day-bar.tsx), so the hero keeps
-// only Directions there; previews show all three buttons.
-function Live({ d, now, a, photos, thumb, h, soon }: { d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2"; soon: boolean }) {
+// On the day: four tabs, one part at a time (owner, 10 Dec 2026): Welcome
+// (a small heading, not the whole invitation again), Programme, Menu and Live
+// (the photo wheel, loves and comments). No replies. Guests see only the tabs
+// with something in them; the builder's preview shows all, saying what to add.
+function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref }: { d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2"; soon: boolean; builder: boolean; tvHref?: string }) {
   const { main, second, secondLang } = words(d);
   const story = main.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim());
+  const H = h ?? "h1";
   const order = d.toggles.schedule && d.functions.length > 0;
-  const maps = d.toggles.map_directions && (d.venueName || d.venueAddress) ? directionsUrl(d) : null;
-  return (
+  const meals = d.toggles.menu && order ? d.functions.filter((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : [];
+
+  const welcome = (
     <>
-      <div className={s.banner} id={a ? "welcome" : undefined}>{soon ? "The page for the day" : d.sensitive ? "Today" : "Happening today"}</div>
-      <Hero d={d} h={h}>
-        <p className={s.when}>{whenLine(d)}</p>
-        {d.venueName && <p className={s.where}>{d.venueName}</p>}
-        <div className={s.dayLinks}>
-          {!a && d.toggles.photo_wall && <a className={`${s.btn} ${s.btnAccent}`}><Icon name="camera" className="" />{d.sensitive ? "Photos" : "Photos and comments"}</a>}
-          {maps && <a className={`${s.btn} ${s.btnGhost}`} href={a ? maps : undefined} target="_blank" rel="noreferrer"><Icon name="pin" className="" />Directions</a>}
-          {!a && order && <a className={`${s.btn} ${s.btnGhost}`}><Icon name="clock" className="" />What’s on</a>}
-        </div>
-      </Hero>
       {soon && <ComingSoon>This page is still being prepared, so please check back. It goes live on the day.</ComingSoon>}
       <section className={`${s.section} ${s.story}`}>
-        <h2 className={s.welcome}>
+        <div className={s.dayHead}><Photo d={d} /></div>
+        <H className={s.welcome}>
           {d.sensitive ? "Thank you for joining us" : <><small>Welcome to</small>{d.title.trim() || "our day"}</>}
-        </h2>
-        {(story.length > 0 || main.card_invite_body) && (
-          <>
-            {story.length ? story.map((para, i) => <p key={i}>{para}</p>) : <p>{main.card_invite_body}</p>}
-            {second?.landing_page_story?.trim() && (
-              <div className={s.storySecond} lang={secondLang}>
-                {second.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim()).map((para, i) => <p key={i}>{para}</p>)}
-              </div>
-            )}
-          </>
+        </H>
+        {story.length ? story.map((para, i) => <p key={i}>{para}</p>) : main.card_invite_body && <p>{main.card_invite_body}</p>}
+        {second?.landing_page_story?.trim() && (
+          <div className={s.storySecond} lang={secondLang}>
+            {second.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim()).map((para, i) => <p key={i}>{para}</p>)}
+          </div>
         )}
       </section>
       <People d={d} />
@@ -843,25 +833,42 @@ function Live({ d, now, a, photos, thumb, h, soon }: { d: EventViewData; now: nu
           </p>
         </section>
       )}
-      {order && <RunningOrder d={d} now={now} live soon={soon} a={a} />}
-      {d.toggles.schedule && !order && <ComingSoon>Today’s plan will appear here shortly. Please check back.</ComingSoon>}
-      {d.toggles.photo_wall && photos && (
-        <section className={s.section} id={a ? "photos" : undefined}>
-          <Title icon="camera">{d.sensitive ? "Photos and memories" : "Photos from today"}</Title>
-          {photos}
-        </section>
-      )}
-      {d.toggles.photo_wall && !photos && soon && <ComingSoon>Photos open here on the day.</ComingSoon>}
-      {d.toggles.photo_wall && !photos && !soon && (
-        <section className={s.section}>
-          <Title icon="camera">{d.sensitive ? "Photos and memories" : "Photos from today"}</Title>
+      <WhenWhere d={d} a={a} />
+    </>
+  );
+
+  const tabs: DayTab[] = [{ id: "welcome", label: "Welcome", panel: welcome }];
+  if (d.toggles.schedule) tabs.push({ id: "programme", label: "Programme", panel: order
+    ? <RunningOrder d={d} now={now} live soon={soon} a={a} />
+    : <ComingSoon>{builder ? "Add what happens when in Day plan." : "Today’s plan will appear here shortly. Please check back."}</ComingSoon> });
+  if (d.toggles.schedule && d.toggles.menu && (meals.length > 0 || builder)) tabs.push({ id: "menu", label: "Menu", panel: meals.length ? (
+    <section className={s.section} id={a ? "menu" : undefined}>
+      {meals.map((f, i) => (
+        <div key={i} className={s.menuFoldMeal}>
+          {meals.length > 1 && <span className={s.factMain}>{f.title}</span>}
+          <MenuCard items={f.menu ?? []} />
+        </div>
+      ))}
+    </section>
+  ) : <ComingSoon>No dishes yet. In Day plan, open a meal and add them.</ComingSoon> });
+  if (d.toggles.photo_wall) tabs.push({ id: "live", label: "Live", panel: (
+    <section className={s.section} id={a ? "photos" : undefined}>
+      <Title icon="camera">{d.sensitive ? "Photos and memories" : "Photos from today"}</Title>
+      {photos ?? (soon ? <p className={s.muted}>Photos open here on the day.</p> : (
+        <>
           {thumb ? <Fan d={d} /> : <PreviewWheel d={d} />}
           <span className={`${s.btn} ${s.btnAccent} ${s.btnBig}`}>{d.sensitive ? "Share a photo or memory" : "Add your photos"}</span>
-          <div className={s.wall} aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <span key={i} />)}</div>
-          <p className={s.muted}>Preview: guests’ photos turn on this wheel, with their comments. Drawn pictures stand in until then, and the button works on the day.</p>
-        </section>
-      )}
-      <WhenWhere d={d} a={a} />
+          <p className={s.muted}>Preview: guests’ photos turn on this wheel, with their loves and comments. Drawn pictures stand in until then.</p>
+        </>
+      ))}
+      {tvHref && !soon && <p className={s.muted}><a className={s.seeMore} href={tvHref} target="_blank" rel="noreferrer">Show on a TV</a></p>}
+    </section>
+  ) });
+
+  return (
+    <>
+      <div className={s.banner} id={a ? "welcome" : undefined}>{soon ? "The page for the day" : d.sensitive ? "Today" : "Happening today"}</div>
+      <DayTabs tabs={tabs} links={a} />
       <Footer d={d} />
     </>
   );

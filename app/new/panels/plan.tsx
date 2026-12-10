@@ -15,7 +15,7 @@ import { useB2 } from "../context";
 import { MenuEditor } from "./menu-editor";
 import { DISHES, kindOf, planFor } from "../kinds";
 import { PanelShell } from "../panels";
-import { AddChips, AiHead, Field, Note, Section, Toggle } from "../ui";
+import { AddChips, AiHead, Field, Note, Row, Section, Toggle } from "../ui";
 
 type Item = Draft["functions"][number];
 const mealLine = (menu: MenuItem[]) => {
@@ -49,6 +49,16 @@ export function PlanPanel() {
           <span>The {community ? "programme" : "running order"} is switched off, so guests won’t see it. Turn it on in Settings.</span><Icon name="next" className="size-5" />
         </button>
       )}
+
+      {/* The four tabs guests get on the day, and where each is filled in. */}
+      <Section icon="eye" title="Your page on the day" line="Four tabs: Welcome, Programme, Menu and Live. To look at them, choose On the day in the preview.">
+        <Row icon="pen" label="Welcome" line="Your photo, message and place. Tap for the words." onClick={() => open("words")} />
+        <Row icon="clock" label="Programme" line={d.functions.length ? "The steps below." : "Add the steps below."} onClick={() => document.getElementById("b2-steps")?.scrollIntoView({ behavior: "smooth" })} />
+        <Row icon="bowlfood" label="Menu" line={d.functions.some((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) ? "Dishes added. Tap a meal below to change them." : "Open a meal below and add dishes."} onClick={() => document.getElementById("b2-steps")?.scrollIntoView({ behavior: "smooth" })} />
+        <Row icon="camera" label="Live" line="Photos, loves and comments on the day." onClick={() => open("photos")} />
+      </Section>
+
+      <span id="b2-steps" />
 
       {d.functions.length === 0 && (
         <section className="b2-ai">

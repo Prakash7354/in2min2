@@ -28,7 +28,7 @@ export function PreviewPanel() {
         <Chips label="Which stage" small value={view} options={VIEWS} onChange={(v) => v && setView(v)} />
       </div>
       <div className="b2-previewframe">
-        <EventView data={toViewData(d)} view={view} now={now} />
+        <EventView data={toViewData(d)} view={view} now={now} builder />
       </div>
     </PanelShell>
   );

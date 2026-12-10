@@ -400,7 +400,7 @@ export const ARTICLES: Article[] = [
       ] },
       { p: "**Copy link** puts the link on your phone so you can paste it anywhere." },
       { p: "Under **Later, send these** you find ready-made messages for reminders, the day itself and the thank-you." },
-      { p: "It is the **same link** every time. On the day, your page says welcome, with a bar at the top to jump to **Welcome**, **Programme**, **Menu** and **Photos** (only the parts you have). After the event it becomes the thank-you page." },
+      { p: "It is the **same link** every time. On the day, your page has four tabs: **Welcome**, **Programme**, **Menu** and **Live** (Menu only when you have added dishes). **Live** is where the photos, loves and comments are. In the builder, choose **On the day** above the preview to see it. After the event it becomes the thank-you page." },
       { tip: "Facebook is not offered for private events. Messenger shows only on phones." },
     ],
     related: ["qr-code", "personal-links", "private-or-google"],
