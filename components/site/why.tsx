@@ -5,17 +5,18 @@
 // price. Only what's built. On the home page and the event pages (not the
 // memorial page, which keeps its own gentle words).
 
+import { Icon, type IconName } from "@/components/icons";
 import { ShareStrip } from "@/components/site/share-strip";
 
-const WHY: [string, string, string][] = [
-  ["🪔", "Made for every culture", "Weddings with mehndi and sangeet, Pasni, naming ceremonies, Lhosar and regimental days come with the right questions, day plans, dishes and designs. Diwali, Eid or Lunar New Year? Name your party your way."],
-  ["🗣️", "In your languages", "The AI writer drafts your words in English and Nepali, with Hindi, Punjabi, Gujarati, Bengali, Tamil and more in beta, so grandparents and grandchildren read the same invitation."],
-  ["💌", "Personal to every guest", "Each guest can have their own link, with their name on the envelope. They open it with a tap, like a real card, with music."],
-  ["✨", "Looks as special as your day", "A beautiful invitation and a full event page, not just a line of text lost in a chat. Guests remember it."],
-  ["✅", "Every reply in one place", "Every card asks guests to reply by a date. Who’s coming, how many people, food needs and places left, numbered in one list. No counting messages in a group."],
-  ["🔒", "Private and safe", "Guests don’t share their phone numbers with each other. Only you see replies and food needs, kept in the UK and Europe under UK data protection law."],
-  ["📸", "Together on the day", "Everyone’s photos on one wall and on the big screen, comments and cheers, and a thank-you page to keep."],
-  ["💷", "A fair, simple price", "Free to start. Need more people, photos or time? One price for the whole event, from £9. No adverts."],
+const WHY: [IconName, string, string][] = [
+  ["people", "Made for every culture", "Weddings with mehndi and sangeet, Pasni, naming ceremonies, Lhosar and regimental days come with the right questions, day plans, dishes and designs. Diwali, Eid or Lunar New Year? Name your party your way."],
+  ["globe", "In your languages", "The AI writer drafts your words in English and Nepali, with Hindi, Punjabi, Gujarati, Bengali, Tamil and more in beta, so grandparents and grandchildren read the same invitation."],
+  ["envelope", "Personal to every guest", "Each guest can have their own link, with their name on the envelope. They open it with a tap, like a real card, with music."],
+  ["sparkle", "Looks as special as your day", "A beautiful invitation and a full event page, not just a line of text lost in a chat. Guests remember it."],
+  ["check", "Every reply in one place", "Every card asks guests to reply by a date. Who’s coming, how many people, food needs and places left, numbered in one list. No counting messages in a group."],
+  ["shield", "Private and safe", "Guests don’t share their phone numbers with each other. Only you see replies and food needs, kept in the UK and Europe under UK data protection law."],
+  ["images", "Together on the day", "Everyone’s photos on one wall and on the big screen, comments and cheers, and a thank-you page to keep."],
+  ["tag", "A fair, simple price", "Free to start. Need more people, photos or time? One price for the whole event, from £9. No adverts."],
 ];
 
 export function WhySection({ tint = false }: { tint?: boolean }) {
@@ -28,7 +29,7 @@ export function WhySection({ tint = false }: { tint?: boolean }) {
         <ShareStrip />
         <ul className="s-whygrid">
           {WHY.map(([icon, title, line]) => (
-            <li key={title}><span aria-hidden="true">{icon}</span><b>{title}</b><span>{line}</span></li>
+            <li key={title}><span aria-hidden="true"><Icon name={icon} className="" /></span><b>{title}</b><span>{line}</span></li>
           ))}
         </ul>
       </div>

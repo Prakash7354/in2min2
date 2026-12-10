@@ -3,6 +3,7 @@
 // The top of the website (owner, 22 Nov 2026; remade 9 Dec 2026): the words on
 // the left, and on the right the TV photo wheel biggest at the back with the
 // host's Replies (tablet) and the invitation (phone) standing in front of it.
+// On phones (owner, 10 Dec 2026) nothing overlaps: TV, invitation, then Replies.
 // The tablet and phone change together through six events every few seconds;
 // the buttons under the words choose one by hand. Still (no changing, no
 // turning) when the phone asks for less motion or the hero is off screen.
@@ -64,8 +65,8 @@ export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[
         </div>
       </div>
       <div className="s-heroart">
-        <div className="s-stagewrap">
-          <div ref={stage} className="s-stage" aria-hidden="true">
+        <div ref={stage} className="s-stagewrap">
+          <div className="s-stage" aria-hidden="true">
             {/* The TV, biggest, at the back (owner, 9 Dec 2026). The tablet and phone sit together below it, at different angles. */}
             <div className="s-herotv">
               <div className="s-tvscreen s-herotvscreen">
@@ -93,7 +94,7 @@ export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[
             </div>
           </div>
           {/* Opening the invitation as a guest: tap the phone, or the button under it. It holds the examples still, so the invitation doesn't change underneath. */}
-          <div onClickCapture={() => setHeld(true)}>
+          <div className="s-heroopen" onClickCapture={() => setHeld(true)}>
             <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-phonetap" label="Open this invitation as a guest">
               <span className="s-tapring" aria-hidden="true" />
             </GuestDemoButton>

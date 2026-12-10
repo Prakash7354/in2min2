@@ -139,6 +139,10 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
 
 // A gallery card (app/new/kinds.ts `Design`): the kind's sample wearing that design's complete look, as the builder starts it.
 export function designSample(id: string): EventViewData | null {
+  const d = designDraft(id);
+  return d ? showcase(toViewData(d)) : null;
+}
+function designDraft(id: string): Draft | null {
   const dsg = designOf(id);
   if (!dsg) return null;
   const kd = kindDraft(dsg.kind);
@@ -148,7 +152,7 @@ export function designSample(id: string): EventViewData | null {
   const base: Draft = body ? { ...mine, copy: { ...suggestedWords(mine), card_invite_body: body } } : mine;
   // kinds whose own look is a new rich design wear it in the gallery; the others keep their hand-made sample
   const fresh = ["ceremony", "bratabandha", "community", "charity"].includes(dsg.kind);
-  return showcase(toViewData(id.endsWith("-own") && !fresh ? base : { ...applyLook(base, dsg.look), backdrop: undefined, ...(card.photoStyle ? { photoStyle: card.photoStyle } : {}) }));
+  return id.endsWith("-own") && !fresh ? base : { ...applyLook(base, dsg.look), backdrop: undefined, ...(card.photoStyle ? { photoStyle: card.photoStyle } : {}) };
 }
 
 // The home page's showcase shows the card only (owner, 9 Dec 2026): a name, the date, the place and the reply
@@ -296,12 +300,30 @@ export function kindDraft(kind: string): Draft {
 // The whole page for a kind (what guests see after the envelope): its sample
 // with the day plan ready and a few popular dishes on the menu.
 export function fullSample(kind: string): EventViewData {
-  const d = kindDraft(kind);
+  return wholePage(kind, kindDraft(kind));
+}
+function wholePage(kind: string, d: Draft): EventViewData {
   const dishes = DISHES[kindOf(kind).dishes];
   const menu = [dishes.find(([c]) => c === "Starter"), ...dishes.filter(([c]) => c === "Main").slice(0, 2), dishes.find(([c]) => c === "Dessert")]
     .filter((x): x is [string, string] => !!x).map(([course, dish]) => ({ course, dish }));
   const functions = planFor(d).map((f, i) => ({ ...f, id: `s${i}`, menu: f.meal && kind !== "memorial" ? menu : [] }));
   return toViewData({ ...d, functions });
+}
+
+// The website's page for each kind wears the same design as the home page's
+// gallery (owner, 10 Dec 2026). Only these three differed; every other kind's
+// sample is already the one the gallery shows, and Pasni and Lhosar keep the
+// looks and photos the owner chose.
+const PAGE_DESIGNS: Record<string, string> = { wedding: "wedding-heirloom", ceremony: "ceremony-own", bratabandha: "bratabandha-own" };
+function pageDraft(kind: string): Draft {
+  const id = PAGE_DESIGNS[kind];
+  return (id && designDraft(id)) || kindDraft(kind);
+}
+export function pageCard(kind: string): EventViewData {
+  return toViewData(pageDraft(kind));
+}
+export function pageFull(kind: string): EventViewData {
+  return wholePage(kind, pageDraft(kind));
 }
 
 // The top of the website (owner, 22 Nov 2026): six invitations on a phone,

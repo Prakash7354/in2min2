@@ -21,7 +21,7 @@ import { asksFood } from "@/lib/event-view";
 import { EVENT_TYPES } from "@/lib/catalog";
 import { KIND_PAGES, kindPage } from "@/lib/kind-pages";
 import { QUESTIONS, SITE } from "@/lib/site-facts";
-import { fullSample, kindSample } from "@/lib/site-samples";
+import { pageCard, pageFull } from "@/lib/site-samples";
 import { SHARE_IMAGE } from "@/lib/site-share";
 import "../site.css";
 
@@ -52,8 +52,8 @@ export default async function KindPage({ params }: PageProps<"/[type]">) {
   const k = kindPage((await params).type);
   if (!k) notFound();
   const now = madeAt();
-  const card = kindSample(k.type);
-  const full = fullSample(k.type);
+  const card = pageCard(k.type);
+  const full = pageFull(k.type);
   const plan = (KINDS[k.type] ?? kindOf(k.type)).plan;
   const meal = plan.some(([, , m]) => m);
   const dishes = DISHES[kindOf(k.type).dishes].map(([, dish]) => dish).slice(0, 5);

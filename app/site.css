@@ -553,11 +553,12 @@
 /* Why not just a WhatsApp message? (components/site/why.tsx) */
 .s-whygrid { display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
 .s-whygrid li { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 4px; padding: 18px; border-radius: 20px; background: var(--s-card); box-shadow: var(--s-shadow); }
-.s-whygrid li > span:first-child { grid-row: span 2; font-size: 30px; line-height: 1; }
+.s-whygrid li > span:first-child { grid-row: span 2; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #a3761c; background: #fcf5e3; box-shadow: inset 0 0 0 1.5px #e8cd8a; }
+.s-whygrid li > span:first-child svg { width: 25px; height: 25px; }
 .s-whygrid b { font-family: var(--font-display); font-size: 19px; line-height: 1.2; color: var(--s-navy); }
 .s-whygrid li > span:last-child { color: var(--s-muted); font-size: 16.5px; }
 @media (min-width: 700px) { .s-whygrid { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1100px) { .s-whygrid { grid-template-columns: repeat(4, 1fr); } .s-whygrid li { grid-template-columns: 1fr; } .s-whygrid li > span:first-child { grid-row: auto; } }
+@media (min-width: 1100px) { .s-whygrid { grid-template-columns: repeat(4, 1fr); } .s-whygrid li { grid-template-columns: 1fr; align-content: start; row-gap: 10px; } .s-whygrid li > span:first-child { grid-row: auto; } }
 
 /* The footer's list of event pages */
 .s-footkinds { grid-template-columns: 1fr 1fr; column-gap: 18px; }
@@ -784,13 +785,17 @@
 /* the hero's TV is a picture of the wheel: no "Most loved" tags and no caption under it */
 .s-herotv .ev-wheelBadge, .s-herotv .ev-wheelCaption { display: none; }
 .s-herotext .s-devdots { justify-content: flex-start; }
+/* Phones (owner, 10 Dec 2026): one below another, nothing overlapping: the TV, then a larger invitation with its
+   button, then the host's Replies. The stage and the buttons' box give up their own boxes, so one grid can order all
+   the pieces; the tap ring shares the invitation's row, on top of it. */
 @media (max-width: 899px) {
-  .s-stage { aspect-ratio: 1 / 1.22; }
-  .s-stage .s-herotab { width: 54%; left: 3%; }
-  .s-stage .s-herophone { width: 36%; right: 5%; }
-  .s-phonetap { width: 36%; right: 5%; }
-  .s-devopen-under { right: 5%; width: auto; min-width: 0; transform: none; white-space: nowrap; }
-  .s-stagewrap { padding-bottom: 60px; }
+  .s-stagewrap { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-bottom: 0; }
+  .s-stage, .s-heroopen { display: contents; }
+  .s-herotv { position: relative; grid-area: 1 / 1; width: 100%; margin-bottom: 40px; }
+  .s-stage .s-herophone { position: relative; grid-area: 2 / 1; right: auto; bottom: auto; width: min(76%, 300px); transform: none; }
+  .s-phonetap { position: relative; grid-area: 2 / 1; align-self: stretch; right: auto; bottom: auto; width: min(76%, 300px); aspect-ratio: auto; transform: none; }
+  .s-devopen-under { position: static; grid-area: 3 / 1; width: auto; min-width: 0; margin-top: 14px; transform: none; }
+  .s-stage .s-herotab { position: relative; grid-area: 4 / 1; left: auto; bottom: auto; width: min(94%, 420px); margin-top: 30px; transform: none; }
 }
 #invitations { scroll-margin-top: 84px; }
 .s-gframe .ev-root[data-border="carved_window"] .ev-kicker { display: none; }
