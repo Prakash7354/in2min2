@@ -376,7 +376,7 @@ function readablePalette(d: Draft) {
 
 // Photos stay inside their frame (owner, 9 Dec 2026: "no images outside the invitation card"): a painted border has its art
 // at the edges, so a photo that runs edge to edge (Hero, Fade, Curve, Split) is shown in the arch instead.
-export const EDGE_PHOTO_STYLES: string[] = ["hero", "fade", "curve", "split"];
+export const EDGE_PHOTO_STYLES: string[] = ["hero", "fade", "curve"];
 function framedPhotoStyle(d: Draft) {
   return isStationery(d.border) && EDGE_PHOTO_STYLES.includes(d.photoStyle) ? "arch" : d.photoStyle;
 }

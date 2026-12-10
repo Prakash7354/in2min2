@@ -7,7 +7,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { isStationery, partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf, isBuilt } from "@/lib/catalog";
+import { centredShape, isStationery, partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf, isBuilt } from "@/lib/catalog";
 import {
   daysUntil, directionsUrl, formatDate, formatTime, monogram, runningOrder,
   type EventStageView, type EventViewData, type MenuItem, dayPhotos, DAY_WORDS, DAY_WORDS_MEMORIAL } from "@/lib/event-view";
@@ -58,7 +58,9 @@ export function eventVars(p: Palette, textStyleKey: string, wash?: string | null
   } as CSSProperties;
 }
 
-export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false, builder = false, tvHref, printHref, dayTab, wall }: Props) {
+export default function EventView({ data: given, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false, builder = false, tvHref, printHref, dayTab, wall }: Props) {
+  // Everything sits in the middle: a page saved with the old side-by-side photo is drawn as the arch.
+  const data = given.photoStyle === "split" ? { ...given, photoStyle: centredShape(given.photoStyle) } : given;
   const p = data.palette;
   const bd = backdropOf(data.backdrop);
   const base = eventVars(p, data.textStyle, data.wash);
@@ -446,8 +448,6 @@ function PhotoShape({ d }: { d: EventViewData }) {
           <div className={s.polaroid}><PhotoBox d={{ ...d, moreCovers: [] }} className="" /></div>
         </div>
       );
-    case "split":
-      return <PhotoBox d={d} className={s.photoSplit} fx={activeRing(d)} />;
     case "oval":
       // An oval in a double gold ring (0020).
       return <div className={s.ovalWrap}><PhotoBox d={d} className={s.photoOval} /></div>;
@@ -513,23 +513,6 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
 // the border frames the words and never sits under the picture.
 function Hero({ d, children, h = "h1" }: { d: EventViewData; children?: ReactNode; h?: "h1" | "h2" }) {
   const kicker = d.sensitive ? "In loving memory" : isStationery(d.border) && d.scale !== "community" ? "You’re invited" : d.typeLabel;
-  if (d.photoStyle === "split") {
-    return (
-      <header className={s.hero} data-photo="split">
-        <div className={`${s.heroBody} ${s.heroBand}`}>
-          <BorderArt kind={d.border} className={s.heroArt} />
-          <div className={s.splitGrid} data-split="">
-            <Photo d={d} />
-            <div className={s.splitText}>
-              <Kicker>{kicker}</Kicker>
-              <Headline d={d} as={h} />
-              {children}
-            </div>
-          </div>
-        </div>
-      </header>
-    );
-  }
   const top = d.photoStyle === "hero" || d.photoStyle === "fade" || d.photoStyle === "curve";
   if (!d.cover && isStationery(d.border)) {
     return (

@@ -10,7 +10,7 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, backdropOf, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, isStationery, lightOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
+  BACKDROP_GROUPS, BACKDROPS, backdropOf, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, PHOTO_CHOICES, centredShape, isStationery, lightOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
@@ -182,9 +182,9 @@ function Photos() {
         )}
       </Section>
       <Section icon="image" title="Photo style">
-        <Chips label="Photo style" small value={d.photoStyle} options={PHOTO_STYLES.filter((p) => !isStationery(d.border) || !EDGE_PHOTO_STYLES.includes(p.key)).map((p) => ({ key: p.key, label: p.name }))}
+        <Chips label="Photo style" small value={centredShape(d.photoStyle)} options={PHOTO_CHOICES.filter((p) => !isStationery(d.border) || !EDGE_PHOTO_STYLES.includes(p.key)).map((p) => ({ key: p.key, label: p.name }))}
           onChange={(k) => k && update((x) => ({ ...x, photoStyle: k as PhotoStyle }))} />
-        <p className="b2-small">{PHOTO_STYLES.find((p) => p.key === d.photoStyle)?.line}</p>
+        <p className="b2-small">{PHOTO_STYLES.find((p) => p.key === centredShape(d.photoStyle))?.line}</p>
       </Section>
       <Section icon="sparkle" title="Around the photo" line="A gentle moving touch, in your event's colours.">
         {(() => {
@@ -194,15 +194,15 @@ function Photos() {
           const rings = PHOTO_RINGS.filter((r) => !memorial || r.quiet);
           const cur = photoRingOf(d.photoRing);
           const curInfo = PHOTO_RINGS.find((r) => r.key === cur);
-          const shape = PHOTO_STYLES.find((p) => p.key === d.photoStyle)?.name ?? "this";
-          const someGrey = rings.some((r) => !ringFits(r.key, d.photoStyle));
+          const shape = PHOTO_STYLES.find((p) => p.key === centredShape(d.photoStyle))?.name ?? "this";
+          const someGrey = rings.some((r) => !ringFits(r.key, centredShape(d.photoStyle)));
           return (
             <>
               <Chips label="Around the photo" small value={cur && rings.some((r) => r.key === cur) ? cur : ""}
-                options={[{ key: "", label: "None" }, ...rings.map((r) => ({ key: r.key, label: r.name, disabled: !ringFits(r.key, d.photoStyle) }))]}
+                options={[{ key: "", label: "None" }, ...rings.map((r) => ({ key: r.key, label: r.name, disabled: !ringFits(r.key, centredShape(d.photoStyle)) }))]}
                 onChange={(k) => update((x) => ({ ...x, photoRing: k ?? "" }))} />
               <p className="b2-small">{curInfo ? curInfo.line : "Nothing moving round the photo."}
-                {curInfo && !ringFits(curInfo.key, d.photoStyle) && ` It isn't shown with the ${shape} shape: pick another photo style (${curInfo.shapes.map((k) => PHOTO_STYLES.find((p) => p.key === k)?.name).join(", ")}) or another effect.`}
+                {curInfo && !ringFits(curInfo.key, centredShape(d.photoStyle)) && ` It isn't shown with the ${shape} shape: pick another photo style (${curInfo.shapes.map((k) => PHOTO_STYLES.find((p) => p.key === k)?.name).join(", ")}) or another effect.`}
                 {someGrey && ` Greyed ones don't suit the ${shape} shape.`}</p>
             </>
           );

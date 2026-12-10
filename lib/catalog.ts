@@ -80,7 +80,7 @@ export const EVENT_TYPES: EventType[] = [
     line: "Stalls, food, music, parking", starLabel: "The festival", palette: "festival_rainbow", textStyle: "bold", borders: ["rainbow", "woven_dhaka", "bunting", "sunburst", "dhaka", "confetti", "marigold"], photoStyle: "hero", tone: "Festive and joyful" },
   { key: "sport", tag: "soon", soonNote: "Teams, the draw and live scores arrive in March. You can make the page now.", label: "Sports tournament", scale: "community", theme: "sport",
     toggles: { rsvp: false, tickets: true, team_entries: true, stalls: true, parking: true, sponsors: true, live_scores: true }, repeatsYearly: true, sensitive: false,
-    line: "Teams, draw, fixtures, live scores", starLabel: "The tournament", palette: "pitch_green", textStyle: "bold", borders: ["stadium_lights", "football_ribbons", "stripes", "pitch", "laurel", "bunting", "sunburst"], photoStyle: "split", tone: "Sporty and energetic" },
+    line: "Teams, draw, fixtures, live scores", starLabel: "The tournament", palette: "pitch_green", textStyle: "bold", borders: ["stadium_lights", "football_ribbons", "stripes", "pitch", "laurel", "bunting", "sunburst"], photoStyle: "arch", tone: "Sporty and energetic" },
   { key: "charity", label: "Charity or fundraiser", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
     line: "Walks, dinners, appeals", starLabel: "The cause", palette: "garden_green", textStyle: "contemporary", borders: ["carved_window", "vines", "rainbow", "sunburst", "floral", "bunting"], photoStyle: "hero", tone: "Warm and welcoming" },
   { key: "community", label: "Community event", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
@@ -661,6 +661,8 @@ export const PHOTO_STYLES: { key: PhotoStyle; name: string; line: string }[] = [
   { key: "hero", name: "Hero", line: "The photo fills the top" },
   { key: "polaroid", name: "Polaroid", line: "Tilted like a snapshot, fun for birthdays" },
   { key: "heart", name: "Heart", line: "The photo in a soft heart with a fine outline, for love and birthdays" },
+  // Retired (10 Dec 2026, owner: everything on the card is centred). The database still
+  // allows it; pages saved with it are drawn as the arch (`centredShape`).
   { key: "split", name: "Split", line: "Photo on one side, words on the other" },
   { key: "arch", name: "Arch", line: "The photo in an arch, for a child or a couple" },
   // The Heirloom photo shapes (0020, 1 Dec 2026).
@@ -669,6 +671,8 @@ export const PHOTO_STYLES: { key: PhotoStyle; name: string; line: string }[] = [
   { key: "curve", name: "Curve", line: "A wide photo with a gently curved edge and a fine gold line" },
   { key: "scatter", name: "Scattered", line: "Your best photo with a few more tossed around it, like prints on a table" },
 ];
+export const centredShape = (k: PhotoStyle): PhotoStyle => (k === "split" ? "arch" : k);
+export const PHOTO_CHOICES = PHOTO_STYLES.filter((p) => p.key !== "split");
 
 // Borders and decorations, drawn in code (components/event/borders.tsx) so
 // in2min2 owns them outright and they take the event's colours.

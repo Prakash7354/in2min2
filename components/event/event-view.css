@@ -126,12 +126,6 @@
   padding: calc(100cqi * var(--bt) + 9cqi) calc(8cqi + var(--side)) calc(100cqi * var(--bb) + 9cqi);
   font-size: min(4.4cqi, 18px);
 }
-.ev-root[data-template="modern"] .ev-cardInner,
-.ev-root[data-template="sport"] .ev-cardInner {
-  justify-items: start;
-  text-align: left;
-}
-
 /* A blessing line at the very top: "॥ श्री गणेशाय नमः ॥" */
 .ev-topLine {
   margin: 0; color: var(--ev-accent); font-family: var(--f-tiro-deva), var(--ev-display);
@@ -451,11 +445,6 @@
 .ev-polaroid:nth-child(1) { transform: rotate(-8deg) translate(-8%, 2%); }
 .ev-polaroid:nth-child(2) { transform: rotate(6deg) translate(8%, 0); }
 .ev-polaroid:nth-child(3) { transform: rotate(-1.5deg); }
-.ev-photoSplit {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: min(calc(var(--u) * 2.4), 12px);
-}
 
 /* ── Heirloom photo shapes (0020, 1 Dec 2026) ──
    One gold for all four: a richer one on light pages, a brighter one on dark. */
@@ -571,11 +560,6 @@
   width: min(100%, 560px);
   transform: translateX(-50%);
 }
-.ev-root[data-template="modern"] .ev-heroBody,
-.ev-root[data-template="sport"] .ev-heroBody {
-  justify-items: start;
-  text-align: left;
-}
 .ev-root[data-template="modern"] .ev-heroBand {
   background: var(--ev-main);
   color: var(--ev-on-main);
@@ -609,22 +593,6 @@
 }
 .ev-root[data-gradient="on"]:not([data-template="modern"]) .ev-heroBody {
   background: linear-gradient(180deg, color-mix(in srgb, var(--ev-bg) 88%, transparent), var(--ev-bg)), var(--ev-gradient);
-}
-.ev-splitGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: min(calc(var(--u) * 5), 32px);
-  align-items: center;
-  width: 100%;
-  text-align: left;
-  justify-items: start;
-}
-.ev-splitGrid[data-stack] { grid-template-columns: minmax(0, 1fr); }
-.ev-splitText {
-  display: grid;
-  gap: min(calc(var(--u) * 2.4), 12px);
-  justify-items: start;
-  min-width: 0;
 }
 .ev-chip {
   display: inline-block;
@@ -2903,7 +2871,6 @@ button.ev-btn { cursor: pointer; }
   background: var(--g) 7.7% 0 / 0.6cqi 100% no-repeat, var(--g) 92.3% 0 / 0.6cqi 100% no-repeat;
 }
 /* the side scrolls need height to sit clear of the corners */
-.ev-hero[data-photo="split"] .ev-gpMid { display: none; }
 /* its dividers: a slim double line, then the poinsettia or the hanging baubles on every other
    section (the first stays slim, as it sits right under the frame) */
 .ev-root[data-border="golden_poinsettia"] .ev-section { position: relative; border-top-color: transparent; }

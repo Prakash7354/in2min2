@@ -9,7 +9,7 @@ import { COPY_FIELDS, COPY_KEYS, charCount, type CopyKey, type CopyResponse } fr
 import { copyRequest } from "@/lib/ai/request";
 import { COURSES, DEFAULT_RUN, MEAL_WORDS, RUN_SUGGESTIONS, nextTime } from "@/lib/running-order";
 import {
-  BORDERS, COVER_FITS, EFFECTS, EVENT_TYPES, HERO_MOTIONS, LANGUAGES, MAX_SHOWCASE, ORGANISER_TYPES, PALETTE_FAMILIES, PALETTES, PARKING_OPTIONS, PHOTO_STYLES, SCALES,
+  BORDERS, COVER_FITS, EFFECTS, EVENT_TYPES, HERO_MOTIONS, LANGUAGES, MAX_SHOWCASE, ORGANISER_TYPES, PALETTE_FAMILIES, PALETTES, PARKING_OPTIONS, PHOTO_CHOICES, centredShape, SCALES,
   TEMPLATES, TEXT_STYLES, TOGGLES, TONES, eventType, formatPence, language, onlineWords, paletteFor, plan, plansFor, quote,
   type CoverFit, type EffectKey, type HeroMotion, type Palette, type PhotoStyle, type Scale, type Tag,
 } from "@/lib/catalog";
@@ -769,10 +769,10 @@ export function StepLook({ d, update, now }: StepProps) {
       <Group icon="image" title="Photo style">
         <Choices<PhotoStyle>
           label="Photo style"
-          value={d.photoStyle}
+          value={centredShape(d.photoStyle)}
           columns="grid-cols-2"
           onChange={(k) => update(set("photoStyle", k))}
-          options={PHOTO_STYLES.map((p) => ({ key: p.key, label: p.name, line: p.line, visual: <PhotoShape kind={p.key} /> }))}
+          options={PHOTO_CHOICES.map((p) => ({ key: p.key, label: p.name, line: p.line, visual: <PhotoShape kind={p.key} /> }))}
         />
       </Group>
 
@@ -845,12 +845,6 @@ function PhotoShape({ kind }: { kind: PhotoStyle }) {
           <span className="absolute left-0 top-0 size-7 -rotate-12 rounded-sm bg-white p-0.5 shadow"><span className={`block size-full ${box}`} /></span>
           <span className="absolute bottom-0 right-0 size-7 rotate-8 rounded-sm bg-white p-0.5 shadow"><span className={`block size-full ${box}`} /></span>
           <span className="absolute left-2.5 top-2.5 size-6 rounded-sm bg-white p-0.5 shadow"><span className={`block size-full ${box}`} /></span>
-        </span>
-      )}
-      {kind === "split" && (
-        <span className="flex h-10 w-24 gap-1.5">
-          <span className={`flex-1 rounded-md ${box}`} />
-          <span className="grid flex-1 content-center gap-1"><i className="h-1.5 rounded bg-brand/60" /><i className="h-1.5 w-2/3 rounded bg-brand/30" /></span>
         </span>
       )}
     </span>

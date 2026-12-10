@@ -9,9 +9,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 // whether any word of the title is broken over two lines (measuring "does it
 // overflow its box" fails: a grid box just grows to fit the word). The size
 // is worked out again whenever the width changes, and the shrink stops at 58%
-// of the style's own size. In the side-by-side hero (`data-split`) a word that
-// still won't fit makes the photo stack above the words, which gives the title
-// the whole width. A hyphen is a fair place to break, so "House-warming" may.
+// of the style's own size. A hyphen is a fair place to break, so "House-warming" may.
 const STEP = 0.94;
 const FLOOR = 0.58;
 
@@ -40,7 +38,7 @@ export default function FitHeadline({ as: Tag, className, children }: { as: "h1"
     const el = ref.current;
     if (!el) return;
     let lastWidth = -1;
-    // shrink until no word is broken; true when that worked
+    // shrink until no word is broken
     const shrink = () => {
       el.style.fontSize = "";
       const full = parseFloat(getComputedStyle(el).fontSize);
@@ -49,15 +47,9 @@ export default function FitHeadline({ as: Tag, className, children }: { as: "h1"
         size *= STEP;
         el.style.fontSize = `${size}px`;
       }
-      return !wordIsBroken(el);
     };
     const fit = () => {
-      const grid = el.closest<HTMLElement>("[data-split]");
-      grid?.removeAttribute("data-stack");
-      if (!shrink() && grid) {
-        grid.setAttribute("data-stack", "");
-        shrink();
-      }
+      shrink();
       lastWidth = el.clientWidth;
     };
     fit();
