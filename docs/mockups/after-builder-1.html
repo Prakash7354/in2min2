@@ -1,0 +1,70 @@
+<!DOCTYPE html><meta charset="utf-8"><title>After the day builder, mock-up</title>
+<style>
+body{margin:0;padding:24px;background:#EDE6D8;font:14px/1.35 -apple-system,Helvetica,Arial,sans-serif;color:#1B1A2E}
+h1{margin:0 0 4px;font:800 24px Georgia,serif;color:#8B2A3D}
+.sub{margin:0 0 18px;font-size:15px}
+.row{display:grid;grid-template-columns:repeat(4,340px);gap:20px;align-items:start}
+.cap{font-weight:800;margin:0 0 8px;font-size:15px}
+.ph1{background:#FBF7EE;border:1px solid #DCCFA9;border-radius:30px;padding:14px}
+.bar{width:34px;height:34px;border:1px solid #DCCFA9;border-radius:50%;display:grid;place-items:center;font-size:20px}
+h2{margin:8px 0 2px;font:800 22px Georgia,serif;color:#8B2A3D}
+.lead{margin:0 0 12px;color:#4E4A5E}
+.part{border:2px solid color-mix(in srgb,var(--part) 45%,transparent);border-radius:20px;margin-bottom:10px;background:#fff}
+.head{display:flex;gap:10px;align-items:center;padding:10px 12px}
+.head .g{flex:1}.head b{display:block;font-size:17px}.head small{color:inherit;opacity:.8}
+.no{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--part);color:#fff;font-weight:800}
+.ar{font-size:20px;font-weight:800}
+.open{border-color:var(--part);background:color-mix(in srgb,var(--part) 13%,#FBF7EE)}
+.open .head{background:var(--part);color:#fff;border-radius:17px 17px 0 0}
+.open .no{background:#fff;color:var(--part)}
+.body{padding:12px}
+.here{margin:0 0 10px;font-size:12px;color:#4E4A5E}
+.box{background:#fff;border-radius:14px;padding:11px;margin-bottom:10px;box-shadow:0 0 0 1px #b8862b40}
+.box p{margin:0 0 6px}
+.l{font-weight:800;font-size:13px;margin-bottom:6px}
+.in,.area{border:1px solid #DDD3BA;border-radius:10px;padding:9px 10px;margin-bottom:8px;background:#fff}
+.area{min-height:62px}
+.ph{color:#8a869a}
+.c{display:inline-block;border:1px solid #D9CDA8;background:#FBF7EE;border-radius:999px;padding:6px 11px;margin:0 4px 5px 0;font-size:12px;font-weight:700}
+.c.on{background:linear-gradient(#E0BE68,#C9A24B);border-color:#C9A24B}
+.ai{color:#5B2A74}
+small{color:#6A6780;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}
+.pic{aspect-ratio:1;border-radius:10px;display:flex;align-items:flex-end;padding:5px;font-weight:800;font-size:11px;color:#1B1A2E}
+.p0{background:linear-gradient(#F7D9B5,#D98B5F)}.p1{background:linear-gradient(#BFD9EE,#6E8FB8)}.p2{background:linear-gradient(#F3C4CF,#B8607A)}.p3{background:linear-gradient(#D7E8C4,#7FA36A)}
+.add{border:2px dashed #CDBD8C;align-items:center;justify-content:center;text-align:center;color:#7A5A12;box-sizing:border-box}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-weight:700}
+.sw i{width:38px;height:22px;border-radius:999px;background:linear-gradient(#E0BE68,#C9A24B);position:relative}
+.sw i:after{content:"";position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw i.off{background:#CFC9BA}.sw i.off:after{right:auto;left:2px}
+.wa{background:#1F8F4E;color:#fff;text-align:center;border-radius:14px;padding:11px;font-weight:800;margin-bottom:6px}
+.foot{display:flex;gap:8px}
+.b{flex:1;text-align:center;border-radius:16px;padding:11px;font-weight:800;box-shadow:0 0 0 1px #b8862b70;background:#fff}
+.b.main,.btn{background:linear-gradient(#E0BE68,#C9A24B)}
+.save p{text-align:center;font-size:12px;font-weight:700;color:#4E4A5E;margin:6px 0}
+.btn{border-radius:16px;text-align:center;font-weight:800;padding:13px}
+.new{font:800 9px/1 -apple-system;background:#8B2A3D;color:#fff;border-radius:5px;padding:2px 5px;vertical-align:middle;font-style:normal}
+</style>
+<h1>After the day page: one builder screen (picture only, nothing built yet)</h1>
+<p class="sub">Home › After the day. One part open at a time, and the preview beside it jumps to that part.</p>
+<div class="row"><div><p class="cap">1. Thank-you words</p><div class="ph1">
+<div class="bar">‹</div><h2>After the day page</h2><p class="lead">Four parts, top to bottom, as guests see them.</p><div class="part open" style="--part:#8a5a12"><div class="head"><span class="no">1</span><span class="g"><b>Thank-you words</b><small>Written for you</small></span><span class="ar">⌄</span></div><div class="body"><p class="here">You are on: <b>After the day › Thank-you words</b></p><div class="box"><div class="l">Your thank-you</div>
+<div class="area">Thank you for sharing our day with us. Your love, blessings and laughter made it complete.</div>
+<span class="c ai">✦ Write it again</span></div>
+<div class="box"><div class="l">In Nepali, if you use two languages</div><div class="area">हाम्रो खुसीमा सहभागी हुनुभएकोमा धन्यवाद।</div></div><div class="foot"><span class="b">👁 See this page</span><span class="b main">Next: Photos ›</span></div></div></div><div class="part" style="--part:#1c5f8a"><div class="head"><span class="no">2</span><span class="g"><b>Best 12 photos</b><small>11 chosen · room for 1 more</small></span><span class="ar">›</span></div></div><div class="part" style="--part:#a8451c"><div class="head"><span class="no">3</span><span class="g"><b>Signature</b><small>Meenu & Jose</small></span><span class="ar">›</span></div></div><div class="part" style="--part:#8b2a3d"><div class="head"><span class="no">4</span><span class="g"><b>Comments</b><small>8 comments · 1 waiting</small></span><span class="ar">›</span></div></div>
+<div class="save"><p>Not on your page yet: guests see the old one.</p><div class="btn">Save and update my page</div></div></div></div><div><p class="cap">2. Best 12 photos</p><div class="ph1">
+<div class="bar">‹</div><h2>After the day page</h2><p class="lead">Four parts, top to bottom, as guests see them.</p><div class="part" style="--part:#8a5a12"><div class="head"><span class="no">1</span><span class="g"><b>Thank-you words</b><small>Written for you</small></span><span class="ar">›</span></div></div><div class="part open" style="--part:#1c5f8a"><div class="head"><span class="no">2</span><span class="g"><b>Best 12 photos</b><small>11 chosen · room for 1 more</small></span><span class="ar">⌄</span></div><div class="body"><p class="here">You are on: <b>After the day › Best 12 photos</b></p><div class="box"><small>Chosen for you: your favourites, then the most loved. Tap a photo to see it big, replace it or remove it.</small>
+<div class="grid"><div class="pic p0">1</div><div class="pic p1">2</div><div class="pic p2">3</div><div class="pic p3">4</div><div class="pic p0">5</div><div class="pic p1">6</div><div class="pic p2">7</div><div class="pic p3">8</div><div class="pic p0">9</div><div class="pic p1">10</div><div class="pic p2">11</div><div class="pic add">+<br>Upload</div></div>
+<span class="c">Add one from the wall</span><span class="c">Choose for me again</span></div><div class="foot"><span class="b">👁 See this page</span><span class="b main">Next: Signature ›</span></div></div></div><div class="part" style="--part:#a8451c"><div class="head"><span class="no">3</span><span class="g"><b>Signature</b><small>Meenu & Jose</small></span><span class="ar">›</span></div></div><div class="part" style="--part:#8b2a3d"><div class="head"><span class="no">4</span><span class="g"><b>Comments</b><small>8 comments · 1 waiting</small></span><span class="ar">›</span></div></div>
+<div class="save"><p>Not on your page yet: guests see the old one.</p><div class="btn">Save and update my page</div></div></div></div><div><p class="cap">3. Signature</p><div class="ph1">
+<div class="bar">‹</div><h2>After the day page</h2><p class="lead">Four parts, top to bottom, as guests see them.</p><div class="part" style="--part:#8a5a12"><div class="head"><span class="no">1</span><span class="g"><b>Thank-you words</b><small>Written for you</small></span><span class="ar">›</span></div></div><div class="part" style="--part:#1c5f8a"><div class="head"><span class="no">2</span><span class="g"><b>Best 12 photos</b><small>11 chosen · room for 1 more</small></span><span class="ar">›</span></div></div><div class="part open" style="--part:#a8451c"><div class="head"><span class="no">3</span><span class="g"><b>Signature</b><small>Meenu & Jose</small></span><span class="ar">⌄</span></div><div class="body"><p class="here">You are on: <b>After the day › Signature</b></p><div class="box"><div class="l">Top line <em class="new">NEW</em></div><span class="c on">With love and thanks</span><span class="c">With our blessings</span><span class="c">Thank you from us all</span></div>
+<div class="box"><div class="l">From <em class="new">NEW</em></div><div class="in">Meenu &amp; Jose</div>
+<div class="l">Family</div><div class="in">Parents: Ram &amp; Gita</div><span class="c">+ Another line</span>
+<div class="l" style="margin-top:8px">Hosted by (optional)</div><div class="in ph">e.g. The Thapa family</div>
+<small>Filled in from People. A change here changes the thank-you page only.</small></div><div class="foot"><span class="b">👁 See this page</span><span class="b main">Next: Comments ›</span></div></div></div><div class="part" style="--part:#8b2a3d"><div class="head"><span class="no">4</span><span class="g"><b>Comments</b><small>8 comments · 1 waiting</small></span><span class="ar">›</span></div></div>
+<div class="save"><p>Not on your page yet: guests see the old one.</p><div class="btn">Save and update my page</div></div></div></div><div><p class="cap">4. Comments</p><div class="ph1">
+<div class="bar">‹</div><h2>After the day page</h2><p class="lead">Four parts, top to bottom, as guests see them.</p><div class="part" style="--part:#8a5a12"><div class="head"><span class="no">1</span><span class="g"><b>Thank-you words</b><small>Written for you</small></span><span class="ar">›</span></div></div><div class="part" style="--part:#1c5f8a"><div class="head"><span class="no">2</span><span class="g"><b>Best 12 photos</b><small>11 chosen · room for 1 more</small></span><span class="ar">›</span></div></div><div class="part" style="--part:#a8451c"><div class="head"><span class="no">3</span><span class="g"><b>Signature</b><small>Meenu & Jose</small></span><span class="ar">›</span></div></div><div class="part open" style="--part:#8b2a3d"><div class="head"><span class="no">4</span><span class="g"><b>Comments</b><small>8 comments · 1 waiting</small></span><span class="ar">⌄</span></div><div class="body"><p class="here">You are on: <b>After the day › Comments</b></p><div class="box"><div class="sw"><span>Comments</span><i></i></div><div class="sw"><span>Check words before they show</span><i class="off"></i></div></div>
+<div class="box"><div class="l">Waiting for your OK</div><p><b>Hari</b> ❤️<br>What a lovely day!</p><span class="c on">Show</span><span class="c">Hide</span></div>
+<div class="box"><p><b>Asha</b> <small>just now</small><br>Congratulations to you both! 🙏</p><span class="c">Hide</span></div>
+<div class="box send"><div class="l">Tell your guests</div><div class="wa">Send the thank-you on WhatsApp</div><small>Same link as the invitation.</small></div><div class="foot"><span class="b">👁 See this page</span></div></div></div>
+<div class="save"><p>Not on your page yet: guests see the old one.</p><div class="btn">Save and update my page</div></div></div></div></div>
