@@ -7,18 +7,19 @@
 
 import { useState, type ReactNode } from "react";
 import { Icon, type IconName } from "@/components/icons";
-import { unpublishedChanges, type Draft } from "@/lib/draft";
+import type { Draft } from "@/lib/draft";
 import { EVENT_TYPES } from "@/lib/catalog";
 import { asksFood, dayPhotos, formatTime, type MenuItem } from "@/lib/event-view";
 import { DEFAULT_RUN, MEAL_WORDS, RUN_SUGGESTIONS, nextTime } from "@/lib/running-order";
 import { useB2 } from "../context";
 import { DAY_PART_NAMES, setDayPart, setStage, useDayPart, type DayPart } from "../day-focus";
 import { Welcome } from "./welcome";
+import { LivePart } from "./live-part";
 import { MenuEditor } from "./menu-editor";
 import { DISHES, kindOf, planFor } from "../kinds";
 import { PanelShell } from "../panels";
 import { previewAt } from "./preview";
-import { AddChips, Field, Note, Row, Toggle } from "../ui";
+import { AddChips, Field, Note, Toggle } from "../ui";
 
 type Item = Draft["functions"][number];
 const MAX = 15;
@@ -29,8 +30,7 @@ const dishes = (f: Item) => (f.meal ? (f.menu ?? []).filter((m) => m.dish.trim()
 const count = (n: number, one: string) => `${n} ${n === 1 ? one : `${one === "dish" ? "dishes" : `${one}s`}`}`;
 
 export function PlanPanel() {
-  const { d, update, open, say } = useB2();
-  const stale = unpublishedChanges(d);
+  const { d, update, open } = useB2();
   const shown = useDayPart();
   const [closed, setClosed] = useState(false);
   const at = closed ? null : shown;
@@ -100,16 +100,7 @@ export function PlanPanel() {
 
       {part("menu", "bowlfood", <Menus edit={edit} add={add} />)}
 
-      {part("live", "camera", (
-        <>
-          <p className="b2-small">Guests add photos from their phones, love them and leave comments. Nothing to fill in.</p>
-          <Row icon="camera" label="Photos, rules, TV and table cards" line="How many photos each, checking, the TV address." onClick={() => open("photos")} />
-          <Row icon="printer" label="Print the day pages"
-            line={!d.publishedPath ? "Publish your page first, then print from here." : stale ? "First tap Update my page below: printing uses your published page." : "Welcome, Programme, Menu and Live with its QR code, one page each."}
-            href={d.publishedPath && !stale ? `${d.publishedPath}/programme` : undefined} onClick={!d.publishedPath ? () => open("publish") : stale ? () => say("Tap Update my page first, then print.") : undefined} />
-          <p className="b2-small">Coming next: the QR code and link right here.</p>
-        </>
-      ))}
+      {part("live", "camera", <LivePart />)}
     </PanelShell>
   );
 }

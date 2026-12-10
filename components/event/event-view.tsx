@@ -13,7 +13,7 @@ import {
   type EventStageView, type EventViewData, type MenuItem, dayPhotos, DAY_WORDS, DAY_WORDS_MEMORIAL } from "@/lib/event-view";
 import { courseGroups } from "@/lib/running-order";
 import { Icon, type IconName } from "@/components/icons";
-import { PreviewWheel } from "@/components/photos/preview-wheel";
+import { PreviewWheel, type WallPreview } from "@/components/photos/preview-wheel";
 import { replyByLine } from "@/lib/reply-by";
 import { utcToZoned } from "@/lib/time";
 import BorderArt from "./borders";
@@ -41,7 +41,7 @@ const s = new Proxy({} as Record<string, string>, { get: (_, key) => `ev-${Strin
 // and photos aren't open.
 // builder: the builder's preview, where an empty tab says how to fill it.
 // tvHref: the day page's "Show on a TV" link (public events only).
-type Props = { dayTab?: DayTab["id"]; printHref?: string; builder?: boolean; tvHref?: string; dayHref?: string; soon?: boolean; data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode; heading?: "h1" | "h2" };
+type Props = { wall?: WallPreview; dayTab?: DayTab["id"]; printHref?: string; builder?: boolean; tvHref?: string; dayHref?: string; soon?: boolean; data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode; heading?: "h1" | "h2" };
 
 // The event's colours and fonts as CSS variables. Also used by the photos
 // page, the TV slideshow and the table cards, which wear the event's design.
@@ -58,7 +58,7 @@ export function eventVars(p: Palette, textStyleKey: string, wash?: string | null
   } as CSSProperties;
 }
 
-export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false, builder = false, tvHref, printHref, dayTab }: Props) {
+export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false, builder = false, tvHref, printHref, dayTab, wall }: Props) {
   const p = data.palette;
   const bd = backdropOf(data.backdrop);
   const base = eventVars(p, data.textStyle, data.wash);
@@ -85,8 +85,8 @@ export default function EventView({ data, view, now, thumb = false, anchors = fa
         {view !== "card" && notice}
         {view === "card" && <Card d={data} now={now} />}
         {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} h={heading} dayHref={dayHref} builder={builder} />}
-        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} h={heading} soon={soon} builder={builder} tvHref={tvHref} printHref={printHref} dayTab={dayTab} />}
-        {view === "after" && <After d={data} a={anchors} photos={photos} thumb={thumb} h={heading} />}
+        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} h={heading} soon={soon} builder={builder} tvHref={tvHref} printHref={printHref} dayTab={dayTab} wall={wall} />}
+        {view === "after" && <After d={data} a={anchors} photos={photos} thumb={thumb} h={heading} builder={builder} wall={wall} />}
       </div>
     </div>
   );
@@ -801,7 +801,7 @@ export function shortDate(date: string): string {
 // (a small heading, not the whole invitation again), Programme, Menu and Live
 // (the photo wheel, loves and comments). No replies. Guests see only the tabs
 // with something in them; the builder's preview shows all, saying what to add.
-function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref, dayTab }: { dayTab?: DayTab["id"]; d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2"; soon: boolean; builder: boolean; tvHref?: string; printHref?: string }) {
+function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref, dayTab, wall }: { wall?: WallPreview; dayTab?: DayTab["id"]; d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2"; soon: boolean; builder: boolean; tvHref?: string; printHref?: string }) {
   const { secondLang } = words(d);
   const photos5 = dayPhotos(d);
   const own = !!d.day?.photos?.length;
@@ -869,9 +869,9 @@ function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref, d
       <Title icon="camera">{d.sensitive ? "Photos and memories" : "Photos from today"}</Title>
       {photos ?? (soon ? <p className={s.muted}>Photos open here on the day.</p> : (
         <>
-          {thumb ? <Fan d={d} /> : <PreviewWheel d={d} />}
+          {thumb ? <Fan d={d} /> : <PreviewWheel d={d} wall={wall} />}
           <span className={`${s.btn} ${s.btnAccent} ${s.btnBig}`}>{d.sensitive ? "Share a photo or memory" : "Add your photos"}</span>
-          <p className={s.muted}>Preview: guests’ photos turn on this wheel, with their loves and comments. Drawn pictures stand in until then.</p>
+          <p className={s.muted}>Preview: guests’ photos turn on this wheel, with their loves and comments.{(wall?.all.length ?? 0) < 4 ? " Drawn pictures stand in until there are a few real ones." : ""}</p>
         </>
       ))}
       {tvHref && !soon && <p className={s.muted}><a className={s.seeMore} href={tvHref} target="_blank" rel="noreferrer">Show on a TV</a></p>}
@@ -889,7 +889,7 @@ function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref, d
 
 // Afterwards (owner, 10 Dec 2026): the host's photo and thank-you, signed;
 // then the 12 best photos and the comments. No TV, nothing to print.
-function After({ d, a, photos, thumb, h }: { d: EventViewData; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2" }) {
+function After({ d, a, photos, thumb, h, builder, wall }: { d: EventViewData; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2"; builder: boolean; wall?: WallPreview }) {
   const { main, second, secondLang } = words(d);
   const heading = d.sensitive ? "Photos and memories" : "Our best moments";
   return (
@@ -907,8 +907,24 @@ function After({ d, a, photos, thumb, h }: { d: EventViewData; a: boolean; photo
           <Title icon="images">{heading}</Title>
           {photos ?? (thumb ? <Fan d={d} /> : (
             <>
-              <div className={s.bestGrid} aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i} className={s.bestBlank} />)}</div>
-              <p className={s.muted}>The 12 best photos from the day go here: the most loved, or the ones you choose in Photos. Comments follow.</p>
+              <div className={s.bestGrid} aria-hidden="true">
+                {wall?.best.length ? wall.best.map((p, i) => (
+                  <span key={i} className={s.bestSample}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- the host's own wall */}
+                    <img src={p.url} alt="" />
+                    <span>♡{p.loves ? ` ${p.loves}` : ""}</span>
+                  </span>
+                )) : Array.from({ length: 12 }, (_, i) => <span key={i} className={s.bestBlank}>{builder && <span>♡</span>}</span>)}
+              </div>
+              <p className={s.muted}>The 12 best photos from the day go here: the most loved, or the ones you choose. Guests tap ♡ to love one.</p>
+              {builder && (
+                <div className={s.sampleSay}>
+                  <strong>Comments</strong>
+                  <p><b>Aunty Mina</b> What a beautiful day! <small>(example)</small></p>
+                  <p><b>Sam</b> Loved every minute. <small>(example)</small></p>
+                  <small>Guests write here on your page.</small>
+                </div>
+              )}
             </>
           ))}
         </section>

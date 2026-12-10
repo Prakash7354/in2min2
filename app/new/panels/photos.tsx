@@ -8,16 +8,18 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import { SKIES, eventType, paletteFor, skyFor } from "@/lib/catalog";
-import { PER_PHONE_CHOICES, photoUrl, wallPath } from "@/lib/photos";
+import { photoUrl, wallPath } from "@/lib/photos";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { makeZip, type ZipFile } from "@/lib/zip";
 import { SKY_SWATCH, asked, type HostPhoto, type Photographer, type PhotosState } from "../../builder/photos";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
-import { Chips, Field, Note, Row, Section, Toggle } from "../ui";
+import { Field, Note, Row, Section } from "../ui";
 import { BestPhotos } from "./best";
 import { CheersSection } from "./cheers";
+import { PhotoRules, TvLinks } from "./live-part";
 import { WheelTry } from "./wheel";
+import { setStage, useStage } from "../day-focus";
 
 export function PhotosPanel() {
   const b = useB2();
@@ -26,6 +28,8 @@ export function PhotosPanel() {
   const [own, setOwn] = useState<{ total: number; done: number } | null>(null);
   const ownInput = useRef<HTMLInputElement>(null);
   const { refresh } = state;
+  const stage = useStage();
+  const [best, setBest] = useState(() => stage === "after");
   useEffect(() => { refresh(); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once, on opening
 
   if (!d.eventId) {
@@ -58,10 +62,6 @@ export function PhotosPanel() {
   const key = w?.isPrivate ? w.wallKey : null;
   const linkTo = (page?: "tv" | "print", style?: "wheel") => (type && slug ? `${origin}${wallPath(type, slug, key, page, style)}` : null);
   const photosLink = linkTo();
-  // The short way onto a TV (29 Nov 2026): in2min2.com/tv, then the event's code. Not for private events yet.
-  const tvCode = d.shortPath?.split("/").pop() ?? null;
-  const tvHost = origin.replace(/^https?:\/\//, "");
-  const tvLine = tvCode && !w?.isPrivate ? `On the TV, open its Internet or Browser app, type ${tvHost}/tv and then the code ${tvCode}` : null;
   const title = d.title.trim() || "Our event";
   const wallOff = !d.toggles.photo_wall;
   const autoSky = skyFor(paletteFor(d.palette, d.customColor));
@@ -85,6 +85,14 @@ export function PhotosPanel() {
     b.say([r.added ? `${r.added === 1 ? "Your photo is" : `${r.added} photos are`} on the wall.` : null, r.problem].filter(Boolean).join(" ") || "Nothing was added.");
   }
 
+  if (best) return (
+    <PanelShell icon="star" tone="burgundy" title="Best 12 photos" line="The ones your thank-you page shows after the day.">
+      {shown.length ? <BestPhotos shown={shown} eventId={eventId} state={state} say={b.say} />
+        : <Note>No photos on the wall yet. The best 12 are picked from the wall once photos arrive.</Note>}
+      <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => { setStage("live"); setBest(false); }}>See all the photos</button>
+    </PanelShell>
+  );
+
   return (
     <PanelShell icon="images" title="Photos" line="Guests add photos from their phones, with no app.">
       {state.notReady && <Note tone="warn">Photos switch on once the database file 0006 has been run.</Note>}
@@ -94,24 +102,6 @@ export function PhotosPanel() {
           <span>The photo wall is switched off. Turn on <strong>Photo wall</strong> in Settings, then update your page.</span><Icon name="next" className="size-5" />
         </button>
       )}
-
-      <WheelTry real={shown} sky={w?.sky} tryOwn={false} />
-      {w && !w.early && shown.length < 4 && <p className="b2-small" style={{ marginTop: -8 }}>Want guests to try it before the day too? Turn on <strong>Let guests add photos before the day</strong> under Rules.</p>}
-
-      <div className="b2-stats" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
-        {([["On the wall", shown.length], ["Waiting", waiting.length], ["Hidden", hidden.length + askedRows.length]] as const).map(([k, n]) => (
-          <div key={k} className="b2-stat"><span className="b2-small">{k}</span><strong>{n}</strong></div>
-        ))}
-      </div>
-      {w && <p className="b2-small">{w.photoLimit !== null ? `${rows.length} of ${w.photoLimit} photos on your plan` : `${rows.length} photos`}, up to {w.perGuest} from each phone.</p>}
-
-      <input ref={ownInput} type="file" accept="image/*" multiple hidden onChange={(e) => void addOwn(e.target.files)} />
-      <button type="button" className="b2-btn b2-primary b2-block" disabled={!!own || wallOff || state.notReady} onClick={() => ownInput.current?.click()}>
-        <Icon name="camera" className="" />{own ? `Adding ${Math.min(own.done + 1, own.total)} of ${own.total}…` : "Add your own photos"}
-      </button>
-      <p className="b2-small" style={{ marginTop: -12 }}>They go straight on the wall as from “{ownName}”, and don’t use up any guest’s share.</p>
-
-      <SaveAll photos={shown} eventId={eventId} name={slug || "event"} say={b.say} />
 
       {askedRows.length > 0 && (
         <Section icon="shield" title="Asked to be removed" line="A guest asked for these to come down, so they're hidden.">
@@ -136,7 +126,23 @@ export function PhotosPanel() {
         </Section>
       )}
 
-      <BestPhotos shown={shown} eventId={eventId} state={state} say={b.say} />
+      <WheelTry real={shown} sky={w?.sky} tryOwn={false} />
+      {w && !w.early && shown.length < 4 && <p className="b2-small" style={{ marginTop: -8 }}>Want guests to try it before the day too? Turn on <strong>Let guests add photos before the day</strong> under Rules.</p>}
+
+      <div className="b2-stats" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+        {([["On the wall", shown.length], ["Waiting", waiting.length], ["Hidden", hidden.length + askedRows.length]] as const).map(([k, n]) => (
+          <div key={k} className="b2-stat"><span className="b2-small">{k}</span><strong>{n}</strong></div>
+        ))}
+      </div>
+      {w && <p className="b2-small">{w.photoLimit !== null ? `${rows.length} of ${w.photoLimit} photos on your plan` : `${rows.length} photos`}, up to {w.perGuest} from each phone.</p>}
+
+      <input ref={ownInput} type="file" accept="image/*" multiple hidden onChange={(e) => void addOwn(e.target.files)} />
+      <button type="button" className="b2-btn b2-primary b2-block" disabled={!!own || wallOff || state.notReady} onClick={() => ownInput.current?.click()}>
+        <Icon name="camera" className="" />{own ? `Adding ${Math.min(own.done + 1, own.total)} of ${own.total}…` : "Add your own photos"}
+      </button>
+      <p className="b2-small" style={{ marginTop: -12 }}>They go straight on the wall as from “{ownName}”, and don’t use up any guest’s share.</p>
+
+      <SaveAll photos={shown} eventId={eventId} name={slug || "event"} say={b.say} />
 
       <Section icon="images" title="On the wall" line={shown.length ? "Tap one to make it a favourite (it comes round the wheel more often), hide it or remove it. ♥ shows guests' loves." : "No photos yet. Share the photo link, or put the table cards out."}>
         <Grid photos={shown} eventId={eventId} onPick={setPicked} />
@@ -147,30 +153,13 @@ export function PhotosPanel() {
         </Section>
       )}
 
-      {w && (
-        <Section icon="switches" title="Rules">
-          <p className="b2-small">Photos from each phone</p>
-          <Chips label="Photos from each phone" small value={String(w.perGuest)}
-            options={PER_PHONE_CHOICES.filter((n) => n <= (w.planPerGuest ?? Infinity)).map((n) => ({ key: String(n), label: String(n) }))}
-            onChange={async (k) => k && b.say((await state.saveRules({ per_guest: Number(k) })) ? `Each phone can add ${k} ${k === "1" ? "photo" : "photos"}.` : "Couldn't save. Please try again.")} />
-          <Toggle label="Check each photo before it shows" line="New photos wait here for your OK. Best for community events and memorials." checked={w.approveFirst}
-            onChange={async (v) => b.say((await state.saveRules({ approve_first: v })) ? (v ? "New photos will wait for your OK." : "New photos will show straight away.") : "Couldn't save. Please try again.")} />
-          <Toggle label="Let guests add photos before the day" line="For photos through the years, or to try it out. Otherwise photos open at midnight on the day." checked={w.early}
-            onChange={async (v) => b.say((await state.saveRules({ early: v })) ? (v ? "Guests can add photos now." : "Photos will open on the day.") : "Couldn't save. Please try again.")} />
-        </Section>
-      )}
+      <PhotoRules />
 
       <CheersSection eventId={eventId} checkByDefault={d.scale === "community" || !!eventType(d.eventType)?.sensitive} />
 
+      <TvLinks />
       {photosLink && (
-        <Section icon="tv" title="On the day" line={`${tvLine ? "On a smart TV, use the short address below. " : ""}Or run the TV on a laptop plugged into the venue's TV. Then press Full screen. The TV and phones don't need the same wifi, only internet.${w?.isPrivate ? " These links carry your event's photo key: share them only at the venue." : ""}`}>
-          {tvLine && tvCode && (
-            <Row icon="tv" tone="linear-gradient(135deg, var(--tone-burgundy), color-mix(in srgb, var(--tone-burgundy) 55%, #000))" label="Short TV address" line={`${tvHost}/tv, then the code ${tvCode.toUpperCase()}. Tap to copy.`}
-              onClick={async () => b.say((await copyLink(`${tvLine}. Press Photo wheel.`)) === "copied" ? "Copied. You can send it to whoever runs the TV." : "Couldn't copy here.")} end={<span />} />
-          )}
-          <Row icon="tv" tone="linear-gradient(135deg, var(--tone-burgundy), color-mix(in srgb, var(--tone-burgundy) 55%, #000))" label="TV wheel" line="Photos turning in the sky" href={linkTo("tv", "wheel") ?? undefined} />
-          <Row icon="tv" label="TV slideshow" line="One photo at a time, full screen" href={linkTo("tv") ?? undefined} />
-          <Row icon="printer" label="Print table cards" line="Four to a page, with a QR code to add photos" href={linkTo("print") ?? undefined} />
+        <Section icon="message" title="Share the photo link">
           <Row icon="message" tone="#1faa59" label="Send the photo link on WhatsApp" href={whatsappUrl(photosLink, `Add your photos from ${title} here. No app needed:`)} />
           <Row icon="copy" label="Copy the photo link" onClick={async () => b.say((await copyLink(photosLink)) === "copied" ? "Photo link copied." : "Couldn't copy here.")} end={<span />} />
         </Section>

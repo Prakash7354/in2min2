@@ -25,6 +25,7 @@ import type { Panel } from "./nav";
 import { dateLine } from "./kinds";
 import { setStage, useDayPart, useStage } from "./day-focus";
 import { StageBar } from "./stage-bar";
+import { useWallPreview } from "./wall-preview";
 import { previewAt } from "./panels/preview";
 import { DRAFT } from "@/components/legal/legal-page";
 import { EventsBody } from "./events";
@@ -270,12 +271,13 @@ function PreviewBody() {
   const dayPart = useDayPart();
   // The stage being built (day-focus.ts).
   const view = useStage();
+  const wall = useWallPreview();
   const changes = CHANGES.filter((c) => c.panel !== b.nav.panel)
     .map((c) => (c.panel === "people" && d.scale === "community" ? { ...c, label: "Organiser" } : c));
   return (
     <div style={{ display: "grid", gap: 14 }}>
       <StageBar />
-      <div className="b2-previewframe"><EventView data={toViewData(d)} view={view} dayTab={dayPart} now={now} builder /></div>
+      <div className="b2-previewframe"><EventView data={toViewData(d)} view={view} dayTab={dayPart} now={now} wall={wall} builder /></div>
       <p className="b2-small">
         {!d.eventId ? "Only you can see this until you publish." : unpublishedChanges(d) ? "Your guests still see the last version you published, until you update it." : "This is what your guests see now."}
       </p>
@@ -298,7 +300,7 @@ function PreviewBody() {
 
 type Update = {
   tone: "todo" | "ok" | "info"; icon: IconName; title: string; line?: string; count?: number;
-  action?: { label: string; panel?: Panel; run?: () => void; stage?: "after" };
+  action?: { label: string; panel?: Panel; run?: () => void; stage?: "after" | "live" };
 };
 
 export function updates(b: B2): Update[] {
@@ -337,7 +339,7 @@ export function updates(b: B2): Update[] {
     const onWall = b.photos.rows.filter((p) => p.status === "shown").length;
     items.push({ tone: needsYou ? "todo" : "info", count: needsYou, icon: "images", title: needsYou ? `${needsYou} ${needsYou === 1 ? "photo needs" : "photos need"} you` : "Guests' photos",
       line: needsYou ? "Waiting for your OK, or asked to be removed." : onWall ? `${onWall} on the wall.` : "No photos yet. On the day, guests add them here.",
-      action: { label: "See photos", panel: "photos" } });
+      action: { label: "See photos", panel: "photos", stage: "live" } });
   }
   return items;
 }

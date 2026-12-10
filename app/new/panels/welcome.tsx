@@ -27,18 +27,31 @@ export function Welcome() {
   const second = d.languages.length > 1 ? language(d.languages[1]) : undefined;
   const inviteNote = d.copy.guest_note_box.trim();
 
+  // What you see is what you edit: changing a borrowed photo starts this page's own list.
+  const [picked, setPicked] = useState<number | null>(null);
+  const keep = (photos: string[]) => { setPicked(null); set({ photos }); };
+
+  async function replace(i: number, file: File | undefined) {
+    if (!file) return;
+    setBusy(true); setProblem(null);
+    try {
+      const url = (await resizePhoto(file, 1080, 0.75)).url;
+      keep(shown.map((x, j) => (j === i ? url : x)));
+    } catch { setProblem("That photo couldn't be used. Try another."); }
+    setBusy(false);
+  }
+
   async function add(files: FileList | null) {
-    const list = Array.from(files ?? []).slice(0, DAY_PHOTOS_MAX - own.length);
+    const list = Array.from(files ?? []).slice(0, DAY_PHOTOS_MAX - shown.length);
     if (!list.length) return;
     setBusy(true); setProblem(null);
     const urls: string[] = [];
     for (const f of list) {
       try { urls.push((await resizePhoto(f, 1080, 0.75)).url); } catch { setProblem("One photo couldn't be used. Try another."); }
     }
-    update((x) => ({ ...x, day: { ...x.day, photos: [...(x.day?.photos ?? []), ...urls].slice(0, DAY_PHOTOS_MAX) } }));
+    keep([...shown, ...urls].slice(0, DAY_PHOTOS_MAX));
     setBusy(false);
   }
-  const makeMain = (i: number) => set({ photos: [own[i], ...own.filter((_, j) => j !== i)] });
 
   return (
     <>
@@ -74,30 +87,36 @@ export function Welcome() {
 
       <div className="b2-subcard">
         <p><strong>Photos</strong></p>
-        <p className="b2-small">{own.length ? "Photos for this page only. The first is the big one; tap another to make it first."
-          : shown.length ? "Using your invitation’s photos. Add your own to make this page different."
-          : "One big photo, and up to four of family or the venue."}</p>
+        <p className="b2-small">{shown.length === 0 ? "One big photo, and up to four of family or the venue."
+          : `Tap a photo to replace or remove it. The first is the big one.${own.length ? "" : " These are your invitation’s; changing one here leaves the invitation as it is."}`}</p>
         {shown.length > 0 && (
           <div className="b2-thumbs">
             {shown.map((src, i) => (
-              <span key={`${i}-${src.slice(-24)}`} className="b2-daypic" data-main={i === 0 ? "" : undefined} data-borrowed={own.length ? undefined : ""}>
-                <button type="button" disabled={!own.length || i === 0} onClick={() => makeMain(i)} aria-label={i === 0 ? "Main photo" : `Make photo ${i + 1} the main one`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- the host's own photos */}
-                  <img src={src} alt="" />
-                </button>
-                {own.length > 0 && (
-                  <button type="button" className="b2-daypic-x" aria-label={`Remove photo ${i + 1}`} onClick={() => set({ photos: own.filter((_, j) => j !== i) })}><Icon name="close" className="" /></button>
-                )}
-              </span>
+              <button key={`${i}-${src.slice(-24)}`} type="button" className="b2-daypic" data-main={i === 0 ? "" : undefined} aria-pressed={picked === i}
+                aria-label={`Photo ${i + 1}: replace or remove`} onClick={() => setPicked(picked === i ? null : i)}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- the host's own photos */}
+                <img src={src} alt="" />
+              </button>
             ))}
           </div>
         )}
-        {own.length < DAY_PHOTOS_MAX && (
+        {picked !== null && shown[picked] && (
+          <div className="b2-chips" role="group" aria-label={`Photo ${picked + 1}`}>
+            <label className="b2-chip b2-chip-sm b2-chip-strong" style={{ cursor: "pointer" }}>
+              Replace
+              <input type="file" accept="image/*" hidden onChange={(e) => { void replace(picked, e.target.files?.[0]); e.target.value = ""; }} />
+            </label>
+            <button type="button" className="b2-chip b2-chip-sm" onClick={() => keep(shown.filter((_, j) => j !== picked))}>Remove</button>
+            {picked > 0 && <button type="button" className="b2-chip b2-chip-sm" onClick={() => keep([shown[picked], ...shown.filter((_, j) => j !== picked)])}>Make it the big one</button>}
+          </div>
+        )}
+        {shown.length < DAY_PHOTOS_MAX && (
           <label className="b2-btn b2-secondary" style={{ cursor: "pointer" }}>
-            <Icon name="image" className="" />{busy ? "Adding…" : own.length ? "Add more photos" : "Add photos for this page"}
+            <Icon name="image" className="" />{busy ? "Adding…" : "Add photos"}
             <input type="file" accept="image/*" multiple hidden disabled={busy} onChange={(e) => { void add(e.target.files); e.target.value = ""; }} />
           </label>
         )}
+        {own.length > 0 && !!d.cover && <button type="button" className="b2-morebtn" onClick={() => keep([])}>Use the invitation’s photos again</button>}
         {problem && <Note tone="warn">{problem}</Note>}
       </div>
 

@@ -127,6 +127,15 @@ function Photos() {
     update((x) => ({ ...x, moreCovers: [...(x.moreCovers ?? []), ...urls].slice(0, MAX_SHOWCASE - 1) }));
     setBusy(false);
   }
+  async function swap(i: number, file: File | undefined) {
+    if (!file) return;
+    setBusy(true); setProblem(null);
+    try {
+      const url = (await resizePhoto(file, 1080, 0.75)).url;
+      update((x) => ({ ...x, moreCovers: (x.moreCovers ?? []).map((p, j) => (j === i ? url : p)) }));
+    } catch { setProblem("That photo couldn't be used. Try another."); }
+    setBusy(false);
+  }
   const makeMain = (i: number) => update((x) => {
     if (!x.cover) return x;
     const rest = [...(x.moreCovers ?? [])];
@@ -158,6 +167,10 @@ function Photos() {
                   <img src={src} alt={`Photo ${i + 2}`} />
                   <span style={{ display: "flex", gap: 6 }}>
                     <button type="button" className="b2-chip b2-chip-sm" onClick={() => makeMain(i)}>Main</button>
+                    <label className="b2-chip b2-chip-sm" style={{ cursor: "pointer" }}>
+                      Replace
+                      <input type="file" accept="image/*" hidden onChange={(e) => { void swap(i, e.target.files?.[0]); e.target.value = ""; }} />
+                    </label>
                     <button type="button" className="b2-round b2-round-sm" aria-label={`Remove photo ${i + 2}`}
                       onClick={() => update((x) => ({ ...x, moreCovers: (x.moreCovers ?? []).filter((_, j) => j !== i) }))}><Icon name="close" className="" /></button>
                   </span>

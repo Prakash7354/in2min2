@@ -83,20 +83,16 @@ function SaveBar() {
   const b = useB2();
   const changed = unpublishedChanges(b.d);
   const published = !!b.d.eventId;
-  const save = (kind: string) => <button type="button" className={`b2-btn ${kind} b2-block`} onClick={() => void b.back()}>Save</button>;
   return (
     <div className="b2-savebar">
       <p role="status">{!published ? "Saved on this phone. Guests see it once you publish."
-        : changed ? "Saved here. Guests and printing still show your old page." : "Saved. This is on your page now."}</p>
+        : changed ? "Not on your page yet: guests and printing show the old one." : "Saved. This is on your page now."}</p>
       {published && changed ? (
-        <div className="b2-saverow">
-          {save("b2-secondary")}
-          <button type="button" className="b2-btn b2-primary b2-block" disabled={b.pub.busy}
-            onClick={() => (missingForPublish(b.d).length || !b.d.checked ? b.open("publish") : void b.publish())}>
-            {b.pub.busy ? "Updating…" : "Update my page"}
-          </button>
-        </div>
-      ) : save("b2-primary")}
+        <button type="button" className="b2-btn b2-primary b2-block" disabled={b.pub.busy}
+          onClick={() => (missingForPublish(b.d).length || !b.d.checked ? b.open("publish") : void b.publish())}>
+          {b.pub.busy ? "Saving…" : "Save and update my page"}
+        </button>
+      ) : <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void b.back()}>Save</button>}
       {b.pub.error && <p role="alert">{b.pub.error}</p>}
     </div>
   );
