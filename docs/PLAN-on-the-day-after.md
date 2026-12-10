@@ -14,7 +14,7 @@ Sizes: S = small, M = medium, L = large. Tick a box when it is built **and** che
 | After | Thank you | Thank-you words, 12 best photos, comments, signature box | No |
 
 Where the build differs today:
-- The after page has no 12 best photos or signature box yet.
+- Nothing left from steps A to F. Test on a real phone and TV, and print once.
 
 Steps, in order:
 - [x] A. Menu (10 Dec): icon beside the Menu title. In the builder, one box per course, chosen from Starter, Main, Side, Dessert, Drinks, Other; suggested dishes shown inside their own course; picking a dish never adds a course. (Cause of the double "Starter" lines: each suggestion brings its own course and goes to the end of the list.)
@@ -23,7 +23,7 @@ Steps, in order:
 - [x] C. Day page (10 Dec, no database file): four tabs Welcome, Programme, Menu, Live (red), also in the builder preview; Live with photos, comments and TV. Checked in Chrome with stand-in data, not on a real phone.
 - [x] D. Print or save as PDF (10 Dec): programme and menu, A4, photo QR on paper only. Linked from the day page and Day plan. For a private event only a personal link opens it. Not yet printed on a real printer.
 - [x] E. Up to four family or venue photos under Welcome (10 Dec; uses the photos already kept for the top of the page, no database file). One page each for Welcome, Programme, Menu and Live on paper.
-- [ ] F. **Reminder to give Prakash:** after page, 12 best photos and signature box.
+- [x] F. After page (10 Dec): thank-you words, signature box, 12 best photos (host can replace, remove, add), comments. No TV or printing. A5 choice added for the day printout. Not yet checked on a real phone.
 
 To start in a new chat: "Continue the in2min2 plan in docs/PLAN-on-the-day-after.md: build steps A and B (menu, then invitation page with Reply first)."
 

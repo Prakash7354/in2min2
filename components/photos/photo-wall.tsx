@@ -19,7 +19,7 @@ import { useLive } from "@/lib/live";
 import { PhotoWheel } from "./photo-wheel";
 import { CommentsButton, CommentsSheet, makeSkinHost } from "./comments-sheet";
 import {
-  PHOTO_MESSAGES, RETRY_REASONS, bookingHref, deviceId, loadWall, lovePhoto, photoUrl, publicRpc, shapeOf, wallPath,
+  BEST_MAX, PHOTO_MESSAGES, RETRY_REASONS, bestPhotos, bookingHref, deviceId, loadWall, lovePhoto, photoUrl, publicRpc, shapeOf, wallPath,
   type PublicWall, type WallPhoto,
 } from "@/lib/photos";
 import { lockScroll } from "@/lib/scroll-lock";
@@ -33,7 +33,9 @@ const s = (k: string) => `ev-${k}`;
 // compact: on the event page, the latest 9 photos and 3 comments, then a
 // link to the photos page with all of them (owner, 20 Nov 2026: the photos
 // took over the whole page on the day).
-type Props = { type: string; slug: string; token: string | null; sensitive: boolean; live: boolean; motion?: boolean; notices?: boolean; compact?: boolean };
+// best: given on the thank-you page only (null = choose for the host). It shows
+// 12 photos and the comments, with no wheel (owner, 10 Dec 2026).
+type Props = { type: string; slug: string; token: string | null; sensitive: boolean; live: boolean; motion?: boolean; notices?: boolean; compact?: boolean; best?: string[] | null };
 type Sending = { total: number; done: number; waitingForSignal: number; message: string | null; tone: "info" | "error" };
 
 function ago(iso: string): string {
@@ -54,7 +56,9 @@ function savedName(type: string, slug: string): string {
   } catch { return ""; }
 }
 
-export function PhotoWall({ type, slug, token, sensitive, live, motion = true, notices = false, compact = false }: Props) {
+export function PhotoWall({ type, slug, token, sensitive, live, motion = true, notices = false, compact = false, best }: Props) {
+  const after = best !== undefined;
+  const wanted = (best ?? []).join(",");
   // Announcements and live comments (0011): every 10 seconds on the day.
   const lv = useLive(type, slug, token, live ? 10_000 : 30_000);
   const wallId = `${type}/${slug}`;
@@ -77,13 +81,31 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
   const input = useRef<HTMLInputElement>(null);
   // Photos seen already, so the wheel can celebrate each new one.
   const known = useRef<Set<string> | null>(null);
+  // The order of the thank-you page's photos, kept as first shown, so a love
+  // doesn't move a photo from under the guest's finger.
+  const [order, setOrder] = useState<string[] | null>(null);
   const [arrivals, setArrivals] = useState<{ ids: string[]; n: number }>({ ids: [], n: 0 });
 
   const refresh = useCallback(async () => {
-    const w = await loadWall(type, slug, token, device.current).catch(() => null);
+    const w = await loadWall(type, slug, token, device.current, undefined, after ? 200 : 60).catch(() => null);
+    // A chosen photo can be an older one: look a few pages further back for it.
+    if (w?.photos && wanted) {
+      const missing = new Set(wanted.split(","));
+      let page = w.photos;
+      for (let n = 0; n < 4; n++) {
+        [...page, ...(w.featured ?? [])].forEach((p) => missing.delete(p.id));
+        if (!missing.size || page.length < 200) break;
+        page = (await loadWall(type, slug, token, device.current, page[page.length - 1].at, 200).catch(() => null))?.photos ?? [];
+        w.photos = [...w.photos, ...page];
+      }
+    }
     if (!w) { setWall((old) => (old && old !== "error" ? old : "error")); return; }
     setWall(w);
     setFeatured(w.featured ?? []);
+    if (after) {
+      const all = [...(w.photos ?? []), ...(w.featured ?? []).filter((f) => !(w.photos ?? []).some((p) => p.id === f.id))];
+      setOrder((old) => old ?? (all.length ? bestPhotos(all, wanted ? wanted.split(",") : null).map((p) => p.id) : null));
+    }
     const ids = (w.photos ?? []).map((p) => p.id);
     if (!known.current) known.current = new Set(ids);
     else {
@@ -96,7 +118,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
       const ids = new Set(fresh.map((p) => p.id));
       return [...fresh, ...old.filter((p) => !ids.has(p.id) && fresh.length > 0 && p.at < fresh[fresh.length - 1].at)];
     });
-  }, [type, slug, token]);
+  }, [type, slug, token, after, wanted]);
 
   const openComments = useCallback(() => {
     if (hostRef.current) return;
@@ -242,18 +264,42 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
   const featuredIds = new Set(featured.map((p) => p.id));
   const latest = new Map(visible.map((p) => [p.id, p]));
   const wheelPhotos = [...featured.filter((p) => !broken.has(p.id)).map((p) => latest.get(p.id) ?? p), ...visible.filter((p) => !featuredIds.has(p.id))];
-  const viewList = open?.from === "wheel" ? wheelPhotos : visible;
+  // The grid: all of them, or the thank-you page's best (topped up with newer
+  // ones while there are fewer than 12 and the host hasn't chosen).
+  let grid = compact ? visible.slice(0, 9) : visible;
+  if (after) {
+    const all = [...visible, ...featured.filter((p) => !broken.has(p.id) && !latest.has(p.id))];
+    const kept = (order ?? []).map((id) => all.find((p) => p.id === id)).filter((p): p is WallPhoto => !!p);
+    grid = wanted ? kept : [...kept, ...all.filter((p) => !order?.includes(p.id))].slice(0, BEST_MAX);
+  }
+  const viewList = open?.from === "wheel" ? wheelPhotos : grid;
   const sky = skyFor(paletteFor(ev.palette, ev.primary_color), r.sky);
   const mine = wall.mine;
   const shareLeft = wall.per_guest != null && mine ? Math.max(0, wall.per_guest - mine.added) : null;
   const busy = sending !== null && sending.message === null;
   const words = lv.cheers.filter((c) => c.body).length;
 
+  const tile = (p: WallPhoto, i: number) => (
+    <div key={p.id} className={s("photoCell")} style={{ "--ar": shapeOf(p, 0.62, 2).toFixed(3) } as CSSProperties}>
+      <button type="button" className={s("photoTile")} onClick={() => setOpen({ from: "grid", i })}
+        aria-label={`Open photo ${i + 1}${p.by ? ` by ${p.by}` : ""}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- R2 photos, already sized on the guest's phone */}
+        <img src={photoUrl(ev.id, p.id, "t")} alt="" loading="lazy" decoding="async"
+          onError={() => setBroken((b) => new Set(b).add(p.id))} />
+        {p.fav && <span className={s("tileFav")} aria-hidden="true">★</span>}
+      </button>
+      <button type="button" className={s("tileHeart")} data-on={p.mine ? "" : undefined} aria-pressed={!!p.mine} onClick={() => void love(p.id)}
+        aria-label={`${p.mine ? "Take back your love for" : "Love"} photo ${i + 1}${p.loves ? `, ${p.loves} loves` : ""}`}>
+        <span aria-hidden="true">{p.mine ? "❤️" : "♡"}</span>{p.loves ? p.loves : ""}
+      </button>
+    </div>
+  );
+
   return (
     <div ref={wallRef} className={s("photoWall")}>
       {notices && <Notices list={lv.announcements} />}
       <CheerFloats floats={lv.floats} fixed />
-      {wheelPhotos.length >= 3 && (
+      {!after && wheelPhotos.length >= 3 && (
         <div className={s("wheelHold")} data-quiet={lv.cheers.some((c) => c.body) ? undefined : ""}>
           <PhotoWheel eventId={ev.id} photos={wheelPhotos} stars={featured.map((p) => p.id)} arrivals={arrivals} motion={motion}
             celebrate={motion && !sensitive} onLove={(id) => void love(id)} sky={sky}
@@ -261,7 +307,23 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
           <LiveOverlay cheers={lv.cheers} />
         </div>
       )}
-      {(lv.rules?.on || words > 0) && <CommentsButton count={words} sensitive={sensitive} onClick={openComments} />}
+      {!after && (lv.rules?.on || words > 0) && <CommentsButton count={words} sensitive={sensitive} onClick={openComments} />}
+      {after && (
+        <>
+          {grid.length > 0 && (
+            <div className={s("bestGrid")}>
+              {grid.map((p, i) => tile(p, i))}
+            </div>
+          )}
+          {Math.max(wall.shown ?? 0, visible.length) > grid.length && (
+            <a className={`${s("btn")} ${s("btnGhost")}`} href={wallPath(type, slug, token)} style={{ justifySelf: "center", textDecoration: "none" }}>
+              See all {Math.max(wall.shown ?? 0, visible.length)} photos
+            </a>
+          )}
+          <CheerList cheers={lv.cheers} sensitive={sensitive} />
+          {(lv.rules?.on || words > 0) && <CommentsButton count={words} sensitive={sensitive} onClick={openComments} />}
+        </>
+      )}
       {(wall.photographers ?? []).map((g) => {
         const href = bookingHref(g.link);
         return (
@@ -313,29 +375,14 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
         <p className={s("muted")}>From midnight on the day, guests can add their photos here.</p>
       )}
 
-      {visible.length > 0 ? (
+      {!after && visible.length > 0 && (
         <div className={s("photoGrid")}>
-          {(compact ? visible.slice(0, 9) : visible).map((p, i) => (
-            <div key={p.id} className={s("photoCell")} style={{ "--ar": shapeOf(p, 0.62, 2).toFixed(3) } as CSSProperties}>
-              <button type="button" className={s("photoTile")} onClick={() => setOpen({ from: "grid", i })}
-                aria-label={`Open photo ${i + 1}${p.by ? ` by ${p.by}` : ""}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- R2 photos, already sized on the guest's phone */}
-                <img src={photoUrl(ev.id, p.id, "t")} alt="" loading="lazy" decoding="async"
-                  onError={() => setBroken((b) => new Set(b).add(p.id))} />
-                {p.fav && <span className={s("tileFav")} aria-hidden="true">★</span>}
-              </button>
-              <button type="button" className={s("tileHeart")} data-on={p.mine ? "" : undefined} aria-pressed={!!p.mine} onClick={() => void love(p.id)}
-                aria-label={`${p.mine ? "Take back your love for" : "Love"} photo ${i + 1}${p.loves ? `, ${p.loves} loves` : ""}`}>
-                <span aria-hidden="true">{p.mine ? "❤️" : "♡"}</span>{p.loves ? p.loves : ""}
-              </button>
-            </div>
-          ))}
+          {grid.map((p, i) => tile(p, i))}
           <span className={s("photoFill")} aria-hidden="true" />
         </div>
-      ) : (
-        r.open && <p className={s("muted")}>{sensitive ? "Photos and memories shared by guests will appear here." : "Be the first to add a photo!"}</p>
       )}
-      {compact && visible.length > 9 && (
+      {visible.length === 0 && r.open && <p className={s("muted")}>{sensitive ? "Photos and memories shared by guests will appear here." : after ? "Add your favourite photo from the day." : "Be the first to add a photo!"}</p>}
+      {!after && compact && visible.length > 9 && (
         <a className={`${s("btn")} ${s("btnGhost")}`} href={wallPath(type, slug, token)} style={{ justifySelf: "center", textDecoration: "none" }}>
           See all {Math.max(wall.shown ?? 0, visible.length)} photos
         </a>

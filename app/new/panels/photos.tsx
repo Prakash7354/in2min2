@@ -15,6 +15,7 @@ import { SKY_SWATCH, asked, type HostPhoto, type Photographer, type PhotosState 
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
 import { Chips, Field, Note, Row, Section, Toggle } from "../ui";
+import { BestPhotos } from "./best";
 import { CheersSection } from "./cheers";
 import { WheelTry } from "./wheel";
 
@@ -134,6 +135,8 @@ export function PhotosPanel() {
           ))}
         </Section>
       )}
+
+      <BestPhotos shown={shown} eventId={eventId} state={state} say={b.say} />
 
       <Section icon="images" title="On the wall" line={shown.length ? "Tap one to make it a favourite (it comes round the wheel more often), hide it or remove it. ♥ shows guests' loves." : "No photos yet. Share the photo link, or put the table cards out."}>
         <Grid photos={shown} eventId={eventId} onPick={setPicked} />

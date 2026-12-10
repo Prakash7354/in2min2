@@ -82,10 +82,24 @@ export async function publicRpc<T>(fn: string, args: Record<string, unknown>): P
   return (await res.json()) as T;
 }
 
-export function loadWall(type: string, slug: string, token: string | null, device: string | null, before?: string): Promise<PublicWall | null> {
+export function loadWall(type: string, slug: string, token: string | null, device: string | null, before?: string, limit = 60): Promise<PublicWall | null> {
   return publicRpc<PublicWall | null>("public_photos", {
-    p_type: type, p_slug: slug, p_token: token, p_device: device, p_before: before ?? null, p_limit: 60,
+    p_type: type, p_slug: slug, p_token: token, p_device: device, p_before: before ?? null, p_limit: limit,
   });
+}
+
+// The thank-you page's best photos (owner, 10 Dec 2026): the host's own list
+// (feature_toggles.settings.best) or, without one, favourites first, then the
+// most loved, then the newest. Photos no longer on the wall drop out.
+export const BEST_MAX = 12;
+export function bestChoice(v: unknown): string[] | null {
+  if (!Array.isArray(v)) return null;
+  const ids = v.filter((x): x is string => typeof x === "string" && /^[0-9a-f-]{36}$/i.test(x)).slice(0, BEST_MAX);
+  return ids.length ? ids : null;
+}
+export function bestPhotos<T extends { id: string; fav?: boolean; loves?: number; at: string }>(all: T[], chosen: string[] | null): T[] {
+  if (chosen) return chosen.map((id) => all.find((p) => p.id === id)).filter((p): p is T => !!p);
+  return [...all].sort((a, b) => Number(!!b.fav) - Number(!!a.fav) || (b.loves ?? 0) - (a.loves ?? 0) || b.at.localeCompare(a.at)).slice(0, BEST_MAX);
 }
 
 // How many photos each phone can add (owner, 10 Dec 2026): 3 unless the host

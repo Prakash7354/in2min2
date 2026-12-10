@@ -884,10 +884,11 @@ function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref }:
   );
 }
 
-// Afterwards: the thank-you, when and where it was, the gallery, guests'
-// messages and the people, so the page still tells the whole story.
+// Afterwards (owner, 10 Dec 2026): the host's photo and thank-you, signed;
+// then the 12 best photos and the comments. No TV, nothing to print.
 function After({ d, a, photos, thumb, h }: { d: EventViewData; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2" }) {
   const { main, second, secondLang } = words(d);
+  const heading = d.sensitive ? "Photos and memories" : "Our best moments";
   return (
     <>
       <Hero d={d} h={h}>
@@ -897,18 +898,16 @@ function After({ d, a, photos, thumb, h }: { d: EventViewData; a: boolean; photo
         </p>
         <p className={s.where}>{[d.date && formatDate(d.date), d.venueName].filter(Boolean).join(" · ")}</p>
       </Hero>
-      {d.toggles.photo_wall && photos && (
+      <Signature d={d} />
+      {d.toggles.photo_wall && (
         <section className={s.section} id={a ? "photos" : undefined}>
-          <Title icon="images">{d.sensitive ? "Photos and memories" : "The gallery"}</Title>
-          {photos}
-        </section>
-      )}
-      {d.toggles.photo_wall && !photos && (
-        <section className={s.section}>
-          <Title icon="images">{d.sensitive ? "Photos and memories" : "The gallery"}</Title>
-          {thumb ? <Fan d={d} /> : <PreviewWheel d={d} />}
-          <div className={s.wall} aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <span key={i} />)}</div>
-          <p className={s.muted}>Photos will be shared here soon. Please keep this link and check back.</p>
+          <Title icon="images">{heading}</Title>
+          {photos ?? (thumb ? <Fan d={d} /> : (
+            <>
+              <div className={s.bestGrid} aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i} className={s.bestBlank} />)}</div>
+              <p className={s.muted}>The 12 best photos from the day go here: the most loved, or the ones you choose in Photos. Comments follow.</p>
+            </>
+          ))}
         </section>
       )}
       {d.toggles.guestbook && isBuilt("guestbook") && (
@@ -916,9 +915,28 @@ function After({ d, a, photos, thumb, h }: { d: EventViewData; a: boolean; photo
           <p className={s.muted}>{d.sensitive ? "Messages for the family" : "Messages from guests"} will appear here.</p>
         </section>
       )}
-      <People d={d} />
-      <Footer d={d} />
+      {/* The signature box already says who it is from. */}
+      <Footer d={{ ...d, credit: null }} />
     </>
+  );
+}
+
+// "With love and thanks": the names, the family, and who hosted it. A memorial
+// is signed by the family, never with the name of the person remembered.
+function Signature({ d }: { d: EventViewData }) {
+  const fam = d.family.filter((f) => f.names.trim());
+  const name = (!d.sensitive && d.stars?.names.trim()) || d.credit?.name || "";
+  const credit = d.credit && d.credit.name !== name ? d.credit : null;
+  if (!name && !fam.length) return null;
+  return (
+    <section className={s.section}>
+      <div className={s.sign}>
+        <span className={s.relation}>{d.sensitive ? "With our thanks" : "With love and thanks"}</span>
+        {name && <strong className={s.signName}>{name}</strong>}
+        {fam.map((f, i) => <span key={i} className={s.names}>{f.relation ? `${f.relation}: ` : ""}{f.names}</span>)}
+        {credit && <span className={s.signBy}>{credit.label} {credit.name}</span>}
+      </div>
+    </section>
   );
 }
 // Shown where a part of the page isn't ready yet, so guests know to come back to the same link.

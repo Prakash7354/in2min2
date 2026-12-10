@@ -26,6 +26,8 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
   const sp = await searchParams;
   const g = typeof sp.g === "string" && /^[A-Za-z0-9]{16,64}$/.test(sp.g) ? sp.g : undefined;
   const page = await getPublicEvent(type, slug, g);
+  // A5 is the same shape as A4, so the sheet is simply drawn smaller.
+  const a5 = sp.paper === "a5";
   if (page.kind === "missing") notFound();
   if (page.kind === "private") return <WallMessage title="This is a private event" line="Please open it with the personal link the host sent you." />;
   if (page.kind !== "event") return <WallMessage title={page.title} line="This page is now closed." />;
@@ -52,11 +54,14 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
   return (
     <main className={`${eventFontVariables} min-h-dvh bg-wash py-6 print:bg-white print:py-0`}>
       {/* A margin on every printed page, also where a long part runs on. */}
-      <style>{"@page { size: A4 portrait; margin: 14mm; }"}</style>
+      <style>{a5 ? "@page { size: A5 portrait; margin: 10mm; } @media print { .print-doc { zoom: 0.69; } }" : "@page { size: A4 portrait; margin: 14mm; }"}</style>
       <div className="no-print mx-auto mb-6 grid max-w-2xl gap-3 px-4">
-        <p className="text-[15px] text-muted">One part on each page. Print it for your tables, or choose <strong>Save as PDF</strong> in the print window.</p>
+        <p className="text-[15px] text-muted">One part on each page, on <strong>{a5 ? "A5" : "A4"}</strong> paper. Print it for your tables, or choose <strong>Save as PDF</strong> in the print window.</p>
         <div className="flex flex-wrap items-center gap-2">
           <PrintButton />
+          <Link href={`/${type}/${slug}/programme?${new URLSearchParams({ ...(g ? { g } : {}), ...(a5 ? {} : { paper: "a5" }) })}`} className="inline-flex min-h-11 items-center rounded-full bg-card px-5 font-bold ring-1 ring-line">
+            {a5 ? "Use A4 paper" : "Use A5 paper"}
+          </Link>
           <Link href={main} className="inline-flex min-h-11 items-center rounded-full bg-card px-5 font-bold ring-1 ring-line">Back to the page</Link>
         </div>
       </div>

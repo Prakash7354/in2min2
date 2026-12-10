@@ -1387,3 +1387,13 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-course { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 12px; min-width: 0; border: 1px solid var(--b2-edge); border-radius: 16px; }
 .b2-course select { font-weight: 800; }
 .b2-course .b2-dish { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* The thank-you page's best photos: the tapped tile, the add tile and the picker. */
+.b2-grid3 button[data-picked] { outline: 3px solid var(--b2-accent-text); outline-offset: 2px; }
+.b2-grid3 button.b2-bestadd {
+  display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 1;
+  background: var(--b2-s2); color: var(--b2-accent-text); font: inherit; font-weight: 800; box-shadow: inset 0 0 0 2px var(--b2-s3);
+}
+.b2-picker { position: fixed; inset: 0; z-index: 75; overflow-y: auto; padding: 0 16px max(16px, env(safe-area-inset-bottom)); background: var(--b2-bg); }
+.b2-pickerbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; background: var(--b2-bg); }
+.b2-picker .b2-grid3 { max-width: 640px; margin: 0 auto; }

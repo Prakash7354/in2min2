@@ -12,7 +12,7 @@ import type { Session } from "@supabase/supabase-js";
 import { SKIES, eventType, paletteFor, skyFor, type Sky } from "@/lib/catalog";
 import type { Draft } from "@/lib/draft";
 import { preparePhoto } from "@/lib/photo-prep";
-import { PHOTO_MESSAGES, photoUrl, wallPath, perPhoneChoice } from "@/lib/photos";
+import { PHOTO_MESSAGES, photoUrl, wallPath, perPhoneChoice, bestChoice } from "@/lib/photos";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { lockScroll } from "@/lib/scroll-lock";
@@ -29,6 +29,7 @@ type Wall = {
   wallKey: string; isPrivate: boolean; photoLimit: number | null; perGuest: number; planPerGuest: number | null;
   settings: Record<string, unknown>; approveFirst: boolean; early: boolean;
   sky: string;   // "auto" or a sky key (0009)
+  best: string[] | null;   // the thank-you page's photos, if the host chose them
 };
 
 export type PhotosState = {
@@ -41,6 +42,7 @@ export type PhotosState = {
   setStatus: (ids: string[], status: HostPhoto["status"]) => Promise<boolean>;
   removeForGood: (ids: string[]) => Promise<boolean>;
   saveRules: (patch: { approve_first?: boolean; early?: boolean; sky?: string; per_guest?: number }) => Promise<boolean>;
+  saveBest: (ids: string[] | null) => Promise<boolean>;
   addOwn: (files: File[], name: string, progress: (done: number) => void) => Promise<{ added: number; problem: string | null }>;
   setFavourite: (id: string, on: boolean) => Promise<boolean>;
   // The event's photographers (0009); null until 0009 has run.
@@ -98,6 +100,7 @@ export function usePhotos(eventId: string | undefined, session: Session | null, 
         approveFirst: typeof pw.approve_first === "boolean" ? pw.approve_first : scale === "community" || sensitive,
         early: pw.early === true,
         sky: typeof pw.sky === "string" ? pw.sky : "auto",
+        best: bestChoice(settings.best),
       });
     }
   }, [eventId, session, scale, sensitive]);
@@ -132,6 +135,16 @@ export function usePhotos(eventId: string | undefined, session: Session | null, 
     if (!eventId || !wall) return false;
     const pw = { ...((wall.settings.photo_wall as Record<string, unknown> | undefined) ?? {}), ...patch };
     const r = await supabase().from("feature_toggles").update({ settings: { ...wall.settings, photo_wall: pw } }).eq("event_id", eventId);
+    await load();
+    return !r.error;
+  }, [eventId, wall, load]);
+
+  // The thank-you page's best photos; null goes back to choosing for them.
+  const saveBest = useCallback(async (ids: string[] | null) => {
+    if (!eventId || !wall) return false;
+    const settings = { ...wall.settings };
+    if (ids?.length) settings.best = ids; else delete settings.best;
+    const r = await supabase().from("feature_toggles").update({ settings }).eq("event_id", eventId);
     await load();
     return !r.error;
   }, [eventId, wall, load]);
@@ -199,7 +212,7 @@ export function usePhotos(eventId: string | undefined, session: Session | null, 
   const needsYou = list.filter((p) => p.status === "waiting" || asked(p)).length;
   return {
     rows: live ? rows : null, wall: live ? wall : null, error, notReady, needsYou: live ? needsYou : 0,
-    refresh: () => void load(), setStatus, removeForGood, saveRules, addOwn, setFavourite,
+    refresh: () => void load(), setStatus, removeForGood, saveRules, saveBest, addOwn, setFavourite,
     photographers: live ? photographers : null, addPhotographer, changePhotographer, removePhotographer,
   };
 }

@@ -3338,3 +3338,19 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border="woven_dhaka"] .ev-dateSide { letter-spacing: 0.04em; font-size: 0.74em; padding-inline: 0.5em; }
 .ev-root[data-border="woven_dhaka"] .ev-dateSide:first-child { padding-inline: 0 0.8em; }
 .ev-root[data-border="woven_dhaka"] .ev-dateSide:nth-child(3) { padding-inline: 0.8em 0; }
+
+/* ── The thank-you page: signature box and the best photos (10 Dec 2026) ── */
+.ev-sign {
+  display: grid; justify-items: center; gap: 6px; margin: 0 auto; padding: 22px 18px; max-width: 30rem; text-align: center;
+  border: 1px solid color-mix(in srgb, var(--ev-accent) 70%, transparent); border-radius: 16px;
+  box-shadow: inset 0 0 0 4px var(--ev-bg), inset 0 0 0 5px color-mix(in srgb, var(--ev-accent) 40%, transparent);
+}
+.ev-signName { font-family: var(--ev-display); color: var(--ev-main); font-size: 1.9em; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.ev-signBy { color: var(--ev-muted); font-size: 0.9em; }
+.ev-bestGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ev-root .ev-bestGrid .ev-photoCell { position: relative; aspect-ratio: 1; min-width: 0; }
+.ev-root .ev-bestGrid .ev-photoTile { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ev-root .ev-bestGrid .ev-photoTile img { width: 100%; height: 100%; object-fit: cover; }
+.ev-bestBlank { aspect-ratio: 1; border-radius: 10px; background: color-mix(in srgb, var(--ev-main) 14%, var(--ev-bg)); }
+@media (min-width: 640px) { .ev-bestGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
