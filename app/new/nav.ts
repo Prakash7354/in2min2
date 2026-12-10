@@ -12,7 +12,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export type Screen = "welcome" | "what" | "who" | "organiser" | "profit" | "when" | "where" | "parking" | "look" | "photo" | "ready" | "home";
 export type Panel = "words" | "details" | "people" | "plan" | "look" | "settings" | "publish" | "preview" | "replies" | "photos" | "announce" | "guests";
 export type SheetKey = "share" | "bell" | "account" | "signin" | "preview" | "events";
-export type Nav = { n: number; screen: Screen; panel: Panel | null; sheet: SheetKey | null };
+// `fix`: this screen was opened from Check and publish to fill something in,
+// so its button says "Save and continue" and goes back there.
+export type Nav = { n: number; screen: Screen; panel: Panel | null; sheet: SheetKey | null; fix?: boolean };
 type Place = Omit<Nav, "n">;
 
 const read = (): Nav | null => {
@@ -44,7 +46,7 @@ export function useNav(start: () => Place) {
 
   // Forward: a new history entry.
   const go = useCallback((patch: Partial<Place>) => {
-    const next = { ...ref.current, ...patch, n: ref.current.n + 1 };
+    const next = { ...ref.current, fix: false, ...patch, n: ref.current.n + 1 };
     window.history.pushState({ b2: next }, "");
     setNav(next);
   }, [setNav]);

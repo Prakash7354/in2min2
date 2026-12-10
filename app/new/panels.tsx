@@ -2,9 +2,11 @@
 
 // Each Home tile opens one panel: a full screen with Back at the top, a big
 // heading, the choices, and one button at the bottom. Every change is saved
-// as it's made, so "Save" just goes back.
+// as it's made. "Save" stays where you are and says "Saved" (owner, 10 Dec
+// 2026: it never moves you); the arrow at the top goes back. "Done" closes a
+// screen that is only for reading.
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { IconName } from "@/components/icons";
 import { useB2 } from "./context";
 import type { Panel } from "./nav";
@@ -64,36 +66,60 @@ export function PanelShell({ icon, title, line, children, footer, wide, peek, to
   return (
     <>
       <TopBar title={b.d.title || undefined} onBack={() => void b.back()} right={<span />} />
-      <main className="b2-screen" data-save={panel && IN_DRAFT.includes(panel) ? "" : undefined} data-wide={wide ? "" : undefined} data-tone={tone} style={tone ? toneStyle(tone) : undefined}>
+      <main className="b2-screen" data-save={panel && (IN_DRAFT.includes(panel) || panel === "photos") ? "" : undefined} data-wide={wide ? "" : undefined} data-tone={tone} style={tone ? toneStyle(tone) : undefined}>
         <PanelHead icon={icon} title={title} line={line} group={tone ? TONE_GROUP[tone] : undefined} />
         {children}
       </main>
       <BottomBar aside={peek ? <Peek /> : undefined}>
         {footer ?? (panel && IN_DRAFT.includes(panel) ? <SaveBar />
-          // "Save" where something was chosen or typed (owner, 10 Dec 2026); "Done" where there was only reading.
-          : <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void b.back()}>{panel === "photos" ? "Save" : "Done"}</button>)}
+          : panel === "photos" ? <SaveBar saved />
+          : <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void b.back()}>Done</button>)}
       </BottomBar>
     </>
   );
 }
 
 // Under every editing screen: changes are kept on this phone as they're typed,
-// but guests (and printing) only get them once the page is updated.
-function SaveBar() {
+// but guests (and printing) only get them once the page is updated. `saved`:
+// the screen's changes go live by themselves (photos), so there's no updating.
+function SaveBar({ saved = false }: { saved?: boolean }) {
   const b = useB2();
-  const changed = unpublishedChanges(b.d);
   const published = !!b.d.eventId;
+  const stale = !saved && published && unpublishedChanges(b.d);
+  // The button answers for a moment ("Saved ✓"), then goes back to its name.
+  const [said, setSaid] = useState<"Saved" | "Updated" | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  function answer(word: "Saved" | "Updated") {
+    setSaid(word);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setSaid(null), 2500);
+  }
+  // Sent here from Check and publish to fill something in: save and go back there.
+  const fixing = !!b.nav.fix && !stale;
+  async function press() {
+    if (fixing) { b.say("Saved."); void b.back(); return; }
+    if (!stale) { answer("Saved"); return; }
+    // Something missing: it's still saved here. Say what, and leave them where
+    // they are; "Add it now" underneath is theirs to tap.
+    if (missing.length) { b.say(`Saved on this phone. To update your page, add ${missing[0].text.toLowerCase()}.`); return; }
+    if (!b.d.checked) { b.say("Saved on this phone. To update your page, turn on “I've checked it” under Check and publish."); return; }
+    await b.publish();
+    answer("Updated");
+  }
+  const missing = stale ? missingForPublish(b.d) : [];
+  // "Updated" only if it really went: after a failure or a sign-in, the page is still stale.
+  const done = said && !stale && !b.pub.error ? `${said} ✓` : null;
   return (
     <div className="b2-savebar">
-      <p role="status">{!published ? "Saved on this phone. Guests see it once you publish."
-        : changed ? "Not on your page yet: guests and printing show the old one." : "Saved. This is on your page now."}</p>
-      {published && changed ? (
-        <button type="button" className="b2-btn b2-primary b2-block" disabled={b.pub.busy}
-          onClick={() => (missingForPublish(b.d).length || !b.d.checked ? b.open("publish") : void b.publish())}>
-          {b.pub.busy ? "Saving…" : "Save and update my page"}
-        </button>
-      ) : <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void b.back()}>Save</button>}
-      {b.pub.error && <p role="alert">{b.pub.error}</p>}
+      <p role="status">{saved ? "Photos and their rules save as you change them."
+        : !published ? "Saved on this phone. Guests see it once you publish."
+        : missing.length ? <>Saved here. Your page needs {missing[0].text.toLowerCase()} first. <button type="button" className="b2-link" onClick={() => b.goToMissing(missing[0].step)}>Add it now</button></>
+        : stale ? "Not on your page yet: guests and printing show the old one." : "Saved. This is on your page now."}</p>
+      <button type="button" className="b2-btn b2-primary b2-block" disabled={b.pub.busy} onClick={() => void press()}>
+        {b.pub.busy ? "Saving…" : done ?? (stale ? "Save and update my page" : fixing ? "Save and continue" : "Save")}
+      </button>
+      {b.pub.error && !saved && <p role="alert">{b.pub.error}</p>}
     </div>
   );
 }

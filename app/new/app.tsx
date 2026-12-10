@@ -329,8 +329,11 @@ export default function Builder2() {
   const goToMissing = useCallback((step?: number) => {
     setFlagMissing(true);
     const at = step ?? missingForPublish(latest.current)[0]?.step;
-    if (at !== undefined) open(MISSING_PANEL[at] ?? "publish");
-  }, [open]);
+    if (at === undefined) return;
+    const panel = MISSING_PANEL[at] ?? "publish";
+    if (nav.panel === "publish" && panel !== "publish") { homeY.current = window.scrollY; go({ panel, sheet: null, fix: true }); return; }
+    open(panel);
+  }, [open, go, nav.panel]);
 
   // ── Your events: switch between events, on any device ──
   const [mine, setMine] = useState<{ list: MyEvent[] | null; error: string | null }>({ list: null, error: null });

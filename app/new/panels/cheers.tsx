@@ -61,7 +61,7 @@ export function CheersSection({ eventId, checkByDefault }: { eventId: string; ch
 
   return (
     <Section icon="message" title="Live comments and cheers" line="Guests cheer and comment from their phones, like a live show. They float up on the photo page and the TV."
-      action={<button type="button" className="b2-chip b2-chip-sm" onClick={() => void load()}>Refresh</button>}>
+      action={<button type="button" className="b2-chip b2-chip-sm" onClick={() => void load().then(() => b.say("Comments are up to date."))}>Refresh</button>}>
       {error && <Note tone="warn">{error}</Note>}
       {settings && (
         <>

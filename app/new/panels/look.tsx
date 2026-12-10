@@ -322,8 +322,10 @@ function Borders() {
   const [all, setAll] = useState(false);
   const t = eventType(d.eventType);
   const suggested = t?.borders ?? ["none"];
-  const shown = all ? BORDERS : BORDERS.filter((b) => suggested.includes(b.key) || b.key === d.border)
+  const first = BORDERS.filter((b) => suggested.includes(b.key) || b.key === d.border)
     .sort((a, b) => suggested.indexOf(a.key) - suggested.indexOf(b.key));
+  // "Show all" adds the rest underneath, so you don't lose your place.
+  const shown = all ? [...first, ...BORDERS.filter((b) => !first.includes(b))] : first;
   const data = toViewData(d);
   return (
     <Section icon="frame" title="Border" line={all ? "Every border takes your colours." : `Suggested for ${t ? t.label.toLowerCase() : "your event"}. Each takes your colours.`}>

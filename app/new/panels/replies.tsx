@@ -153,7 +153,7 @@ export function RepliesPanel() {
               onClick={async () => b.say((await copyLink(copyText(title, rows, u))) === "copied" ? "List copied. Paste it for the caterer or venue." : "Couldn't copy here.")}>
               <Icon name="copy" className="" />Copy the list
             </button>
-            <button type="button" className="b2-chip b2-chip-sm" onClick={refresh}>Refresh</button>
+            <button type="button" className="b2-chip b2-chip-sm" onClick={() => { refresh(); b.say("Checked for new replies."); }}>Refresh</button>
           </div>
 
           {state.rows === null && !state.error && <p className="b2-small">Loading…</p>}

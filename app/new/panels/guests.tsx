@@ -233,9 +233,9 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <span className="b2-label">How many people</span>
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <button type="button" className="b2-round b2-round-sm" aria-label="One fewer" onClick={() => setSize((n) => Math.max(1, n - 1))}><Icon name="minus" className="" /></button>
+            <button type="button" className="b2-round b2-round-sm" aria-label="One fewer" disabled={size <= 1} onClick={() => setSize((n) => Math.max(1, n - 1))}><Icon name="minus" className="" /></button>
             <strong style={{ minWidth: 24, textAlign: "center", fontVariantNumeric: "tabular-nums" }}>{size}</strong>
-            <button type="button" className="b2-round b2-round-sm" aria-label="One more" onClick={() => setSize((n) => Math.min(500, n + 1))}><Icon name="plus" className="" /></button>
+            <button type="button" className="b2-round b2-round-sm" aria-label="One more" disabled={size >= 500} onClick={() => setSize((n) => Math.min(500, n + 1))}><Icon name="plus" className="" /></button>
           </span>
           <button type="submit" className="b2-btn b2-primary" disabled={busy || !name.trim()} style={{ marginLeft: "auto" }}><Icon name="plus" className="" />Add</button>
         </div>
