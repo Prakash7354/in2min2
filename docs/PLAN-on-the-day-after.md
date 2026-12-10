@@ -70,12 +70,14 @@ Checked in the code on 10 Dec. Not re-tested on a phone.
 - [x] Link preview words change: invitation, welcome, thank-you (10 Dec). **Still to check** on a real phone. The preview picture does not change.
 - [x] Ready messages with the same link (10 Dec): thank-you was already there; added "On the day: welcome and plan" (not for memorials).
 - [x] Photos per phone: 3, host chooses 1, 3, 5 or 10 (10 Dec). Database file run and pushed 10 Dec.
-- [ ] After page: 12 best photos, host's picks first, then most loved (S).
-- [ ] Signature box (S).
+- [x] After page: 12 best photos, host's picks first, then most loved (10 Dec).
+- [x] Signature box (10 Dec).
+- [x] After page comments: box open on the page, six emojis, same in the builder preview (10 Dec, live).
+- [ ] One **After the day** builder screen, like the On the day page: thank-you words, 12 photos, signature, comments (M). **Recommended** next.
 
 ### P2: richer pages and printing
-- [ ] 2–4 extra photo places with short captions: parents, grandparents, brothers and sisters, venue (M).
-- [ ] Print programme and menu, A4, with the photo QR on paper only (M). "Save as PDF" suits home and high-street printing. Trade printers may want bleed and print colours, which this will not give.
+- [ ] Short captions under the extra Welcome photos (S). The four photo places are built (10 Dec).
+- [x] Print programme and menu, with the photo QR on paper only (10 Dec; not tried on a real printer). "Save as PDF" suits home and high-street printing. Trade printers may want bleed and print colours, which this will not give.
 - [ ] Diet labels on dishes, with an "ask the host about allergies" note (M).
 - [ ] Host's one-page picture guide (S).
 
@@ -107,3 +109,4 @@ Checked in the code on 10 Dec. Not re-tested on a phone.
 - 10 Dec 2026: plan written. No code changed. Safety job checked: Worker secrets are set, backup saved at 02:07, 8 nightly copies.
 - 10 Dec 2026: Gifts, Guestbook and Reminders hidden; photos per phone set to 3. Database checks 448 + 86 passed; looked at Settings and Photos at phone width with a stand-in database; not on a real phone. Pushed after 0024 was run.
 - 10 Dec 2026: day page jump bar, welcome heading, preview words and day message built and pushed (ec69c05). Prakash then asked for three clearer pages and four real tabs; plan above, nothing built for it yet.
+- 10 Dec 2026, evening: After page comments and six emojis built and pushed (7911b0b) after 0025 was run and checked on the live database. Report against the morning's goal given; ticks brought up to date.
