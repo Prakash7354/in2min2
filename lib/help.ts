@@ -348,7 +348,7 @@ export const ARTICLES: Article[] = [
         "Tap **Done**.",
       ] },
       { p: "Guests see the running order in time order. For a wedding with several days, give each step its own date." },
-      { p: "On the invitation, guests reply first, then see the plan in short with **See the menu** folded away. On the day, the same link shows the full plan with notes and menus. You can keep adding to it: change the **Day plan**, then publish again." },
+      { p: "On the invitation, guests reply first, then see the plan in short with **See the menu** folded away. The invitation has a **See more** link to the page for the day, so guests can look at what you have published so far. On the day, the main link shows that page, with notes and menus. You can keep adding to it: change the **Day plan**, then publish again." },
       { tip: "Switch **Running order** and **Food menu** on or off in **Settings**." },
     ],
     related: ["date-time-place", "food-needs"],

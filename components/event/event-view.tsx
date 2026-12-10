@@ -36,7 +36,10 @@ const s = new Proxy({} as Record<string, string>, { get: (_, key) => `ev-${Strin
 // notice: the public page's live announcements (app/[type]/[slug]/live-notices.tsx), at the very top.
 // heading: the invitation's title is the page's main heading (h1) by default. A sample shown inside another page
 // (the website's phones) passes "h2", so that page keeps one h1 of its own.
-type Props = { data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode; heading?: "h1" | "h2" };
+// dayHref: the invitation's "See more" link to the day page. soon: that day
+// page, opened before the day (app/[type]/[slug]/day), so nothing is "On now"
+// and photos aren't open.
+type Props = { dayHref?: string; soon?: boolean; data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode; heading?: "h1" | "h2" };
 
 // The event's colours and fonts as CSS variables. Also used by the photos
 // page, the TV slideshow and the table cards, which wear the event's design.
@@ -53,7 +56,7 @@ export function eventVars(p: Palette, textStyleKey: string, wash?: string | null
   } as CSSProperties;
 }
 
-export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading }: Props) {
+export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false }: Props) {
   const p = data.palette;
   const bd = backdropOf(data.backdrop);
   const base = eventVars(p, data.textStyle, data.wash);
@@ -79,8 +82,8 @@ export default function EventView({ data, view, now, thumb = false, anchors = fa
         {!thumb && data.motion && !data.sensitive && <Effect kind={data.effect} />}
         {view !== "card" && notice}
         {view === "card" && <Card d={data} now={now} />}
-        {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} h={heading} />}
-        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} h={heading} />}
+        {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} h={heading} dayHref={dayHref} />}
+        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} h={heading} soon={soon} />}
         {view === "after" && <After d={data} a={anchors} photos={photos} thumb={thumb} h={heading} />}
       </div>
     </div>
@@ -564,7 +567,7 @@ function Countdown({ d, now }: { d: EventViewData; now: number }) {
   );
 }
 
-function Page({ d, now, a, reply, photos, h }: { d: EventViewData; now: number; a: boolean; reply?: ReactNode; photos?: ReactNode; h?: "h1" | "h2" }) {
+function Page({ d, now, a, reply, photos, h, dayHref }: { d: EventViewData; now: number; a: boolean; reply?: ReactNode; photos?: ReactNode; h?: "h1" | "h2"; dayHref?: string }) {
   const { main, second, secondLang } = words(d);
   const story = main.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim());
   return (
@@ -617,6 +620,11 @@ function Page({ d, now, a, reply, photos, h }: { d: EventViewData; now: number; 
       <People d={d} />
       {d.toggles.schedule && d.functions.length > 0 && <RunningOrder d={d} now={now} a={a} />}
       {d.toggles.schedule && d.functions.length === 0 && <ComingSoon>The plan for the day will be published here soon. Please keep this link and check back.</ComingSoon>}
+      {dayHref && (
+        <section className={`${s.section} ${s.sectionJoin}`}>
+          <p className={s.muted}>On the day, this same link shows the full plan{d.toggles.photo_wall ? " and photos" : ""}. <a className={s.seeMore} href={dayHref}>See more</a></p>
+        </section>
+      )}
       <WhenWhere d={d} a={a} />
 
       {d.toggles.photo_wall && photos && (
@@ -722,7 +730,7 @@ function WhenWhere({ d, a = false }: { d: EventViewData; a?: boolean }) {
 
 // What happens when. A meal shows its menu underneath. On the day, the item
 // on now and the one coming next are marked.
-function RunningOrder({ d, now, live = false, a = false }: { d: EventViewData; now: number; live?: boolean; a?: boolean }) {
+function RunningOrder({ d, now, live = false, soon = false, a = false }: { d: EventViewData; now: number; live?: boolean; soon?: boolean; a?: boolean }) {
   const ro = runningOrder(d.functions, d.date, now, d.timezone);
   const firstMenu = d.toggles.menu ? ro.items.findIndex((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : -1;
   const meals = d.toggles.menu ? ro.items.filter((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : [];
@@ -731,7 +739,7 @@ function RunningOrder({ d, now, live = false, a = false }: { d: EventViewData; n
       <Title icon="clock">{live || d.scale === "community" ? "Programme" : "Running order"}</Title>
       <ol className={s.timeline}>
         {ro.items.map((f, i) => {
-          const state = live ? (i === ro.current ? "now" : i === ro.next ? "next" : i < ro.current ? "done" : undefined) : undefined;
+          const state = live && !soon ? (i === ro.current ? "now" : i === ro.next ? "next" : i < ro.current ? "done" : undefined) : undefined;
           return (
             <li key={i} className={s.tItem} data-state={state} data-meal={f.meal ? "" : undefined}>
               <span className={s.tTime}>
@@ -762,7 +770,6 @@ function RunningOrder({ d, now, live = false, a = false }: { d: EventViewData; n
           ))}
         </details>
       )}
-      {!live && <p className={s.muted}>On the day, this same link shows the full plan{d.toggles.photo_wall ? " and photos" : ""}.</p>}
     </section>
   );
 }
@@ -794,14 +801,14 @@ function shortDate(date: string): string {
 // (with the menus), photos, then where it is. On the public page a bar at the
 // top jumps between them (app/[type]/[slug]/day-bar.tsx), so the hero keeps
 // only Directions there; previews show all three buttons.
-function Live({ d, now, a, photos, thumb, h }: { d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2" }) {
+function Live({ d, now, a, photos, thumb, h, soon }: { d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2"; soon: boolean }) {
   const { main, second, secondLang } = words(d);
   const story = main.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim());
   const order = d.toggles.schedule && d.functions.length > 0;
   const maps = d.toggles.map_directions && (d.venueName || d.venueAddress) ? directionsUrl(d) : null;
   return (
     <>
-      <div className={s.banner} id={a ? "welcome" : undefined}>{d.sensitive ? "Today" : "Happening today"}</div>
+      <div className={s.banner} id={a ? "welcome" : undefined}>{soon ? "The page for the day" : d.sensitive ? "Today" : "Happening today"}</div>
       <Hero d={d} h={h}>
         <p className={s.when}>{whenLine(d)}</p>
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
@@ -811,6 +818,7 @@ function Live({ d, now, a, photos, thumb, h }: { d: EventViewData; now: number; 
           {!a && order && <a className={`${s.btn} ${s.btnGhost}`}><Icon name="clock" className="" />What’s on</a>}
         </div>
       </Hero>
+      {soon && <ComingSoon>This page is still being prepared, so please check back. It goes live on the day.</ComingSoon>}
       <section className={`${s.section} ${s.story}`}>
         <h2 className={s.welcome}>
           {d.sensitive ? "Thank you for joining us" : <><small>Welcome to</small>{d.title.trim() || "our day"}</>}
@@ -835,7 +843,7 @@ function Live({ d, now, a, photos, thumb, h }: { d: EventViewData; now: number; 
           </p>
         </section>
       )}
-      {order && <RunningOrder d={d} now={now} live a={a} />}
+      {order && <RunningOrder d={d} now={now} live soon={soon} a={a} />}
       {d.toggles.schedule && !order && <ComingSoon>Today’s plan will appear here shortly. Please check back.</ComingSoon>}
       {d.toggles.photo_wall && photos && (
         <section className={s.section} id={a ? "photos" : undefined}>
@@ -843,7 +851,8 @@ function Live({ d, now, a, photos, thumb, h }: { d: EventViewData; now: number; 
           {photos}
         </section>
       )}
-      {d.toggles.photo_wall && !photos && (
+      {d.toggles.photo_wall && !photos && soon && <ComingSoon>Photos open here on the day.</ComingSoon>}
+      {d.toggles.photo_wall && !photos && !soon && (
         <section className={s.section}>
           <Title icon="camera">{d.sensitive ? "Photos and memories" : "Photos from today"}</Title>
           {thumb ? <Fan d={d} /> : <PreviewWheel d={d} />}

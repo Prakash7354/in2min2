@@ -22,6 +22,7 @@ Where the build differs today:
 Steps, in order:
 - [x] A. Menu (10 Dec): icon beside the Menu title. In the builder, one box per course, chosen from Starter, Main, Side, Dessert, Drinks, Other; suggested dishes shown inside their own course; picking a dish never adds a course. (Cause of the double "Starter" lines: each suggestion brings its own course and goes to the end of the list.)
 - [x] B. Invitation (10 Dec): Reply straight under the card; programme short; menu folded.
+- [x] B2. "See more" link on the invitation to a separate day page (`/day`), marked as still being prepared (10 Dec).
 - [ ] C. Day page (M, no database file): four tabs, small heading, Menu on its own tab, Live with photos, comments and TV.
 - [ ] D. Print or save as PDF: programme and menu, A4, photo QR on paper only (M).
 - [ ] E. 2-4 welcome photos: family, venue (M, may need a database file).

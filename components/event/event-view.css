@@ -968,6 +968,7 @@
 }
 .ev-menuFold summary::-webkit-details-marker { display: none; }
 .ev-menuFold summary svg { width: 1.3em; height: 1.3em; }
+.ev-seeMore { color: var(--ev-main); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
 .ev-menuFoldMeal { display: grid; gap: 0.4em; text-align: center; margin-top: 0.8em; }
 .ev-menuGroup {
   display: grid;
