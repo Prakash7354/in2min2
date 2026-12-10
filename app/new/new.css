@@ -1382,3 +1382,8 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-dash-warn { color: #ffb4a6 !important; font-weight: 700; }
 .b2-dash-share { justify-self: start; min-height: 44px; padding: 0 16px; border-radius: 14px; font-weight: 800; background: linear-gradient(145deg, #f3d98f, #d9a93f); color: #3a2a06; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; }
 .b2-dash-share svg { width: 18px; height: 18px; }
+
+/* One box for each course of a menu (day plan). */
+.b2-course { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 12px; min-width: 0; border: 1px solid var(--b2-edge); border-radius: 16px; }
+.b2-course select { font-weight: 800; }
+.b2-course .b2-dish { grid-template-columns: minmax(0, 1fr) auto; }

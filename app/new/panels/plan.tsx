@@ -10,8 +10,9 @@ import { Icon } from "@/components/icons";
 import type { Draft } from "@/lib/draft";
 import { EVENT_TYPES } from "@/lib/catalog";
 import { asksFood, formatTime, type MenuItem } from "@/lib/event-view";
-import { COURSES, DEFAULT_RUN, MEAL_WORDS, RUN_SUGGESTIONS, nextTime } from "@/lib/running-order";
+import { DEFAULT_RUN, MEAL_WORDS, RUN_SUGGESTIONS, nextTime } from "@/lib/running-order";
 import { useB2 } from "../context";
+import { MenuEditor } from "./menu-editor";
 import { DISHES, kindOf, planFor } from "../kinds";
 import { PanelShell } from "../panels";
 import { AddChips, AiHead, Field, Note, Section, Toggle } from "../ui";
@@ -94,7 +95,6 @@ function PlanItem({ f, d, open, onToggle, edit, remove }: {
 }) {
   const menu = f.menu ?? [];
   const setMenu = (next: MenuItem[]) => edit({ menu: next });
-  const dishes = DISHES[kindOf(d.eventType).dishes].filter(([, dish]) => !menu.some((m) => m.dish.trim().toLowerCase() === dish.toLowerCase()));
   const otherDay = f.date && d.date && f.date !== d.date;
   return (
     <div className="b2-subcard" data-open={open ? "" : undefined}>
@@ -127,34 +127,8 @@ function PlanItem({ f, d, open, onToggle, edit, remove }: {
           {f.meal && (
             <div className="b2-menu">
               {!d.toggles.menu && <Note tone="warn">The food menu is switched off in Settings, so guests won’t see it.</Note>}
-              <datalist id="b2-courses">{COURSES.map((c) => <option key={c} value={c} />)}</datalist>
-              {menu.map((m, j) => (
-                <div key={j} className="b2-dish">
-                  <input className="b2-input b2-input-sm" list="b2-courses" value={m.course} maxLength={40} aria-label={`Course for dish ${j + 1}`} placeholder="Course"
-                    onChange={(e) => setMenu(menu.map((x, i) => (i === j ? { ...x, course: e.target.value } : x)))} />
-                  <input className="b2-input b2-input-sm" value={m.dish} maxLength={160} aria-label={`Dish ${j + 1}`} placeholder="Dish, e.g. Dal bhat"
-                    onChange={(e) => setMenu(menu.map((x, i) => (i === j ? { ...x, dish: e.target.value } : x)))} />
-                  <button type="button" className="b2-round b2-round-sm" aria-label={`Remove dish ${j + 1}`} onClick={() => setMenu(menu.filter((_, i) => i !== j))}>
-                    <Icon name="close" className="" />
-                  </button>
-                </div>
-              ))}
-              {menu.length < 20 && (
-                <>
-                  <AddChips label="Popular dishes" items={dishes.slice(0, 8).map(([, dish]) => dish)}
-                    onAdd={(dish) => {
-                      const course = dishes.find(([, x]) => x === dish)?.[0] ?? "Main";
-                      // Fill an empty line first, otherwise add one.
-                      const empty = menu.findIndex((m) => !m.dish.trim());
-                      setMenu(empty >= 0 ? menu.map((m, i) => (i === empty ? { course, dish } : m)) : [...menu, { course, dish }]);
-                    }} />
-                  <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }}
-                    onClick={() => setMenu([...menu, { course: menu[menu.length - 1]?.course ?? "Main", dish: "" }])}>
-                    <Icon name="plus" className="" />Add a dish
-                  </button>
-                </>
-              )}
-              <p className="b2-small">Tip: mark dishes (V) vegetarian, (VG) vegan or (GF) gluten-free. Dishes under the same course are grouped.</p>
+              <MenuEditor menu={menu} onChange={setMenu} suggestions={DISHES[kindOf(d.eventType).dishes]} />
+              <p className="b2-small">Tip: mark dishes (V) vegetarian, (VG) vegan or (GF) gluten-free.</p>
             </div>
           )}
           <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }} onClick={remove}><Icon name="trash" className="" />Remove</button>

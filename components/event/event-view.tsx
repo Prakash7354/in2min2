@@ -12,6 +12,7 @@ import {
   daysUntil, directionsUrl, formatDate, formatTime, monogram, runningOrder,
   type EventStageView, type EventViewData, type MenuItem,
 } from "@/lib/event-view";
+import { courseGroups } from "@/lib/running-order";
 import { Icon, type IconName } from "@/components/icons";
 import { PreviewWheel } from "@/components/photos/preview-wheel";
 import { replyByLine } from "@/lib/reply-by";
@@ -574,35 +575,7 @@ function Page({ d, now, a, reply, photos, h }: { d: EventViewData; now: number; 
         <Countdown d={d} now={now} />
       </Hero>
 
-      {(story.length > 0 || main.card_invite_body) && (
-        <section className={`${s.section} ${s.story}`}>
-          {story.length ? story.map((para, i) => <p key={i}>{para}</p>) : <p>{main.card_invite_body}</p>}
-          {second?.landing_page_story?.trim() && (
-            <div className={s.storySecond} lang={secondLang}>
-              {second.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim()).map((para, i) => <p key={i}>{para}</p>)}
-            </div>
-          )}
-        </section>
-      )}
-
-      <People d={d} />
-      <WhenWhere d={d} a={a} />
-      {/* The host's special instructions come first, before the running order (owner, 24 Nov 2026). */}
-      {main.guest_note_box && (
-        <section className={`${s.section} ${s.sectionJoin}`}>
-          <p className={s.note}>
-            <span className={s.noteIcon} aria-hidden="true">i</span>
-            <span>
-              {main.guest_note_box}
-              <Second text={second?.guest_note_box} lang={secondLang} />
-            </span>
-          </p>
-        </section>
-      )}
-
-      {d.toggles.schedule && d.functions.length > 0 && <RunningOrder d={d} now={now} a={a} />}
-      {d.toggles.schedule && d.functions.length === 0 && <ComingSoon>The plan for the day will be published here soon. Please keep this link and check back.</ComingSoon>}
-
+      {/* Reply first: it is the invitation's main job (owner, 10 Dec 2026). */}
       {d.toggles.rsvp && (
         <section className={`${s.section} ${s.rsvp}`} id={a ? "reply" : undefined}>
           <Title icon="envelope">{d.sensitive ? "Will you attend?" : "Can you come?"}</Title>
@@ -616,6 +589,35 @@ function Page({ d, now, a, reply, photos, h }: { d: EventViewData; now: number; 
           )}
         </section>
       )}
+
+      {/* The host's special instructions come before the running order (owner, 24 Nov 2026). */}
+      {main.guest_note_box && (
+        <section className={`${s.section} ${s.sectionJoin}`}>
+          <p className={s.note}>
+            <span className={s.noteIcon} aria-hidden="true">i</span>
+            <span>
+              {main.guest_note_box}
+              <Second text={second?.guest_note_box} lang={secondLang} />
+            </span>
+          </p>
+        </section>
+      )}
+
+      {(story.length > 0 || main.card_invite_body) && (
+        <section className={`${s.section} ${s.story}`}>
+          {story.length ? story.map((para, i) => <p key={i}>{para}</p>) : <p>{main.card_invite_body}</p>}
+          {second?.landing_page_story?.trim() && (
+            <div className={s.storySecond} lang={secondLang}>
+              {second.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim()).map((para, i) => <p key={i}>{para}</p>)}
+            </div>
+          )}
+        </section>
+      )}
+
+      <People d={d} />
+      {d.toggles.schedule && d.functions.length > 0 && <RunningOrder d={d} now={now} a={a} />}
+      {d.toggles.schedule && d.functions.length === 0 && <ComingSoon>The plan for the day will be published here soon. Please keep this link and check back.</ComingSoon>}
+      <WhenWhere d={d} a={a} />
 
       {d.toggles.photo_wall && photos && (
         <section className={s.section} id={a ? "photos" : undefined}>
@@ -723,6 +725,7 @@ function WhenWhere({ d, a = false }: { d: EventViewData; a?: boolean }) {
 function RunningOrder({ d, now, live = false, a = false }: { d: EventViewData; now: number; live?: boolean; a?: boolean }) {
   const ro = runningOrder(d.functions, d.date, now, d.timezone);
   const firstMenu = d.toggles.menu ? ro.items.findIndex((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : -1;
+  const meals = d.toggles.menu ? ro.items.filter((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : [];
   return (
     <section className={s.section} id={a ? "running-order" : undefined}>
       <Title icon="clock">{live || d.scale === "community" ? "Programme" : "Running order"}</Title>
@@ -741,29 +744,36 @@ function RunningOrder({ d, now, live = false, a = false }: { d: EventViewData; n
                 {state === "next" && <span className={`${s.tTag} ${s.tTagNext}`}>Next</span>}
                 <span className={s.tTitle}>{f.title || "To follow"}</span>
                 {f.place && <span className={s.factSub}>{f.place}</span>}
-                {f.note && <span className={s.tNote}>{f.note}</span>}
-                {d.toggles.menu && f.meal && (f.menu?.length ?? 0) > 0 && <MenuCard items={f.menu ?? []} id={a && i === firstMenu ? "menu" : undefined} />}
+                {live && f.note && <span className={s.tNote}>{f.note}</span>}
+                {live && d.toggles.menu && f.meal && (f.menu?.length ?? 0) > 0 && <MenuCard items={f.menu ?? []} id={a && i === firstMenu ? "menu" : undefined} />}
               </span>
             </li>
           );
         })}
       </ol>
+      {!live && meals.length > 0 && (
+        <details className={s.menuFold} id={a ? "menu" : undefined}>
+          <summary><Icon name="bowlfood" className="" />See the menu</summary>
+          {meals.map((f, i) => (
+            <div key={i} className={s.menuFoldMeal}>
+              {meals.length > 1 && <span className={s.factMain}>{f.title}</span>}
+              <MenuCard items={f.menu ?? []} />
+            </div>
+          ))}
+        </details>
+      )}
+      {!live && <p className={s.muted}>On the day, this same link shows the full plan{d.toggles.photo_wall ? " and photos" : ""}.</p>}
     </section>
   );
 }
 
 // A menu card, like a printed one. Dishes under the same course are grouped.
 function MenuCard({ items, id }: { items: MenuItem[]; id?: string }) {
-  const groups: { course: string; dishes: string[] }[] = [];
-  for (const m of items) {
-    if (!m.dish.trim()) continue;
-    const last = groups[groups.length - 1];
-    if (last && last.course === m.course.trim()) last.dishes.push(m.dish.trim());
-    else groups.push({ course: m.course.trim(), dishes: [m.dish.trim()] });
-  }
+  const dishes = items.filter((m) => m.dish.trim());
+  const groups = courseGroups(dishes).map((g) => ({ course: g.course, dishes: g.at.map((i) => dishes[i].dish.trim()) }));
   return (
     <span className={s.menu} id={id}>
-      <span className={s.menuHead}>Menu</span>
+      <span className={s.menuHead}><Icon name="bowlfood" className="" />Menu</span>
       {groups.map((g, i) => (
         <span key={i} className={s.menuGroup}>
           {g.course && <span className={s.menuCourse}>{g.course}</span>}

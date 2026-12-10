@@ -26,7 +26,21 @@ export const RUN_SUGGESTIONS: Record<string, string[]> = {
 };
 export const DEFAULT_RUN = ["Guests arrive", "Welcome", "Lunch", "Dinner"];
 export const MEAL_WORDS = /\b(lunch|dinner|breakfast|brunch|meal|food|tea|buffet|bhoj|canap|supper|feast)/i;
-export const COURSES = ["Starter", "Main", "Side", "Dessert", "Drinks", "Snacks", "Sweets"];
+export const COURSES = ["Starter", "Main", "Side", "Dessert", "Drinks"];
+
+// A menu's dishes gathered by course, in meal order; the host's own courses
+// follow, in the order first typed. `at` holds each dish's place in the list.
+export function courseGroups(menu: { course: string }[]): { course: string; at: number[] }[] {
+  const groups: { course: string; at: number[] }[] = [];
+  menu.forEach((m, i) => {
+    const course = m.course.trim();
+    const g = groups.find((x) => x.course === course);
+    if (g) g.at.push(i);
+    else groups.push({ course, at: [i] });
+  });
+  const rank = (c: string) => (COURSES.includes(c) ? COURSES.indexOf(c) : COURSES.length);
+  return groups.sort((a, b) => rank(a.course) - rank(b.course));
+}
 
 // The next item's time: an hour after the latest one, or the start time.
 export function nextTime(d: Draft): string {

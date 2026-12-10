@@ -3,6 +3,32 @@
 Started 10 December 2026 from Prakash's notes. **Recommended** = not yet confirmed.
 Sizes: S = small, M = medium, L = large. Tick a box when it is built **and** checked.
 
+## Three pages, as Prakash described them (10 Dec, later)
+
+**This section comes first.** It replaces the earlier order of work. One link; the page changes with the date.
+
+| Page | Main job | What is on it | Print? |
+|---|---|---|---|
+| Invitation (before) | **Reply** | Card, then Reply straight away, host's note, programme in short, menu folded, where | No |
+| On the day | Enjoy the day | Small welcome heading, tabs **Welcome, Programme, Menu, Live**. No reply | Programme and menu |
+| After | Thank you | Thank-you words, 12 best photos, comments, signature box | No |
+
+Where the build differs today:
+- Reply sits **below** the whole programme and menu on the invitation.
+- The day page is one long page with a jump bar, not four tabs. It repeats the full invitation card and wording.
+- The menu is hidden inside the programme, under its meal.
+- No extra welcome photos, and nothing to print for the programme and menu.
+
+Steps, in order:
+- [x] A. Menu (10 Dec): icon beside the Menu title. In the builder, one box per course, chosen from Starter, Main, Side, Dessert, Drinks, Other; suggested dishes shown inside their own course; picking a dish never adds a course. (Cause of the double "Starter" lines: each suggestion brings its own course and goes to the end of the list.)
+- [x] B. Invitation (10 Dec): Reply straight under the card; programme short; menu folded.
+- [ ] C. Day page (M, no database file): four tabs, small heading, Menu on its own tab, Live with photos, comments and TV.
+- [ ] D. Print or save as PDF: programme and menu, A4, photo QR on paper only (M).
+- [ ] E. 2-4 welcome photos: family, venue (M, may need a database file).
+- [ ] F. **Reminder to give Prakash:** after page, 12 best photos and signature box.
+
+To start in a new chat: "Continue the in2min2 plan in docs/PLAN-on-the-day-after.md: build steps A and B (menu, then invitation page with Reply first)."
+
 ## 1. Your questions
 
 | Question | Answer |
@@ -82,3 +108,4 @@ Checked in the code on 10 Dec. Not re-tested on a phone.
 ## Progress log
 - 10 Dec 2026: plan written. No code changed. Safety job checked: Worker secrets are set, backup saved at 02:07, 8 nightly copies.
 - 10 Dec 2026: Gifts, Guestbook and Reminders hidden; photos per phone set to 3. Database checks 448 + 86 passed; looked at Settings and Photos at phone width with a stand-in database; not on a real phone. Pushed after 0024 was run.
+- 10 Dec 2026: day page jump bar, welcome heading, preview words and day message built and pushed (ec69c05). Prakash then asked for three clearer pages and four real tabs; plan above, nothing built for it yet.

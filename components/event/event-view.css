@@ -958,15 +958,17 @@
   margin-bottom: 0.2em;
   line-height: 1.1;
 }
-.ev-menuHead::before,
-.ev-menuHead::after {
-  content: "";
-  display: inline-block;
-  width: 0.34em; height: 0.34em;
-  background: var(--ev-accent);
-  transform: rotate(45deg) translateY(-0.12em);
-  margin-inline: 0.6em;
+.ev-menuHead { display: flex; align-items: center; justify-content: center; gap: 0.4em; }
+.ev-menuHead svg { width: 1.2em; height: 1.2em; flex: none; color: var(--ev-accent); }
+/* The invitation keeps the menu folded until it is asked for. */
+.ev-menuFold summary {
+  display: flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 48px; cursor: pointer; list-style: none; font-weight: 700; color: var(--ev-main);
+  border: 1.5px solid color-mix(in srgb, var(--ev-accent) 70%, transparent); border-radius: 999px;
 }
+.ev-menuFold summary::-webkit-details-marker { display: none; }
+.ev-menuFold summary svg { width: 1.3em; height: 1.3em; }
+.ev-menuFoldMeal { display: grid; gap: 0.4em; text-align: center; margin-top: 0.8em; }
 .ev-menuGroup {
   display: grid;
   justify-items: center;
