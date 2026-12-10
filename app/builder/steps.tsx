@@ -860,7 +860,7 @@ function PhotoShape({ kind }: { kind: PhotoStyle }) {
 // ───────────────────────────── 6. Switches ─────────────────────────────
 
 export function StepSwitches({ d, update }: StepProps) {
-  const list = TOGGLES.filter((t) => t.scales.includes(d.scale));
+  const list = TOGGLES.filter((t) => !t.hidden && t.scales.includes(d.scale));
   return (
     <div className="grid gap-3">
       <p className="text-[15px] text-muted">Only the switches for your kind of event. Change them any time, even after publishing.</p>

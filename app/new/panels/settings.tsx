@@ -27,7 +27,7 @@ export function SettingsPanel() {
   const [changeKind, setChangeKind] = useState(!d.eventType);
   const t = eventType(d.eventType);
   const art = TYPE_ART[d.eventType ?? ""];
-  const list = TOGGLES.filter((x) => x.scales.includes(d.scale));
+  const list = TOGGLES.filter((x) => !x.hidden && x.scales.includes(d.scale));
   return (
     <PanelShell peek icon="switches" title="Settings" line="Change any of these at any time, even after publishing.">
       <Section icon="sparkle" title="Kind of event">

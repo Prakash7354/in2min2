@@ -12,7 +12,7 @@
 import { FESTIVE_UNTIL, PLANS, formatPence, plan } from "@/lib/catalog";
 import type { StepIconKey } from "@/components/site/step-icon";
 
-export const HELP_UPDATED = "9 December 2026";
+export const HELP_UPDATED = "10 December 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -550,6 +550,7 @@ export const ARTICLES: Article[] = [
         "Switch on **Check each photo before it shows** if you want to approve first. Good for community events and memorials.",
         "Tap **Copy the photo link** or **Send the photo link on WhatsApp** to ask guests to add theirs.",
       ] },
+      { p: "Each phone can add **3 photos**, so there is room for everyone. To change it, open **Photos**, find **Rules**, and under **Photos from each phone** tap 1, 3, 5 or 10. You only see numbers your plan allows." },
       { p: "Every photo has a **Please remove this photo** button for guests in it. You see those under **Asked to be removed**." },
       { p: "You can hide a photo, remove it, or make it a favourite so it comes round the wheel more often." },
       { p: "Comments and cheers have their own section, with **Check words before they show**." },

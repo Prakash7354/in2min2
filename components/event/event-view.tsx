@@ -7,7 +7,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { isStationery, partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf } from "@/lib/catalog";
+import { isStationery, partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf, isBuilt } from "@/lib/catalog";
 import {
   daysUntil, directionsUrl, formatDate, formatTime, monogram, runningOrder,
   type EventStageView, type EventViewData, type MenuItem,
@@ -624,14 +624,15 @@ function Page({ d, now, a, reply, photos, h }: { d: EventViewData; now: number; 
         </section>
       )}
 
-      {(d.toggles.gift_registry || d.toggles.guestbook) && (
+      {/* Hidden until built (lib/catalog.ts, TOGGLES). */}
+      {((d.toggles.gift_registry && isBuilt("gift_registry")) || (d.toggles.guestbook && isBuilt("guestbook"))) && (
         <section className={s.section}>
           <div className={s.extras}>
-            {d.toggles.gift_registry && !d.sensitive && (
+            {d.toggles.gift_registry && isBuilt("gift_registry") && !d.sensitive && (
               <div className={s.extra}><span className={s.icon} aria-hidden="true"><GiftIcon /></span>
                 <span><span className={s.factMain}>Gifts</span><span className={s.factSub}>Details from the family will appear here.</span></span></div>
             )}
-            {d.toggles.guestbook && (
+            {d.toggles.guestbook && isBuilt("guestbook") && (
               <div className={s.extra}><span className={s.icon} aria-hidden="true"><PenIcon /></span>
                 <span>
                   <span className={s.factMain}>{d.sensitive ? "Book of condolence" : "Guestbook"}</span>
@@ -868,7 +869,7 @@ function After({ d, a, photos, thumb, h }: { d: EventViewData; a: boolean; photo
           <p className={s.muted}>Photos will be shared here soon. Please keep this link and check back.</p>
         </section>
       )}
-      {d.toggles.guestbook && (
+      {d.toggles.guestbook && isBuilt("guestbook") && (
         <section className={s.section}>
           <p className={s.muted}>{d.sensitive ? "Messages for the family" : "Messages from guests"} will appear here.</p>
         </section>

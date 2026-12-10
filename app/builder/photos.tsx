@@ -12,7 +12,7 @@ import type { Session } from "@supabase/supabase-js";
 import { SKIES, eventType, paletteFor, skyFor, type Sky } from "@/lib/catalog";
 import type { Draft } from "@/lib/draft";
 import { preparePhoto } from "@/lib/photo-prep";
-import { PHOTO_MESSAGES, photoUrl, wallPath } from "@/lib/photos";
+import { PHOTO_MESSAGES, photoUrl, wallPath, perPhoneChoice } from "@/lib/photos";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { lockScroll } from "@/lib/scroll-lock";
@@ -26,7 +26,7 @@ export type HostPhoto = {
 };
 export type Photographer = { id: string; name: string; business: string | null; link: string | null; upload_key: string; active: boolean };
 type Wall = {
-  wallKey: string; isPrivate: boolean; photoLimit: number | null; perGuest: number | null;
+  wallKey: string; isPrivate: boolean; photoLimit: number | null; perGuest: number; planPerGuest: number | null;
   settings: Record<string, unknown>; approveFirst: boolean; early: boolean;
   sky: string;   // "auto" or a sky key (0009)
 };
@@ -40,7 +40,7 @@ export type PhotosState = {
   refresh: () => void;
   setStatus: (ids: string[], status: HostPhoto["status"]) => Promise<boolean>;
   removeForGood: (ids: string[]) => Promise<boolean>;
-  saveRules: (patch: { approve_first?: boolean; early?: boolean; sky?: string }) => Promise<boolean>;
+  saveRules: (patch: { approve_first?: boolean; early?: boolean; sky?: string; per_guest?: number }) => Promise<boolean>;
   addOwn: (files: File[], name: string, progress: (done: number) => void) => Promise<{ added: number; problem: string | null }>;
   setFavourite: (id: string, on: boolean) => Promise<boolean>;
   // The event's photographers (0009); null until 0009 has run.
@@ -88,10 +88,11 @@ export function usePhotos(eventId: string | undefined, session: Session | null, 
     setRows(p.data as unknown as HostPhoto[]);
     const ev = e.data as { wall_key: string; is_private: boolean; plans: { photo_limit: number | null; photos_per_guest: number | null } | null } | null;
     const settings = ((f.data as { settings?: Record<string, unknown> } | null)?.settings ?? {}) as Record<string, unknown>;
-    const pw = (settings.photo_wall ?? {}) as { approve_first?: unknown; early?: unknown; sky?: unknown };
+    const pw = (settings.photo_wall ?? {}) as { approve_first?: unknown; early?: unknown; sky?: unknown; per_guest?: unknown };
+    const planPerGuest = ev?.plans?.photos_per_guest ?? null;
     if (ev) {
       setWall({
-        wallKey: ev.wall_key, isPrivate: ev.is_private, photoLimit: ev.plans?.photo_limit ?? null, perGuest: ev.plans?.photos_per_guest ?? null,
+        wallKey: ev.wall_key, isPrivate: ev.is_private, photoLimit: ev.plans?.photo_limit ?? null, perGuest: Math.min(perPhoneChoice(pw.per_guest), planPerGuest ?? Infinity), planPerGuest,
         settings,
         // Same default as photo_rules() in 0006: checked first for community events and memorials.
         approveFirst: typeof pw.approve_first === "boolean" ? pw.approve_first : scale === "community" || sensitive,
@@ -127,7 +128,7 @@ export function usePhotos(eventId: string | undefined, session: Session | null, 
     return !!body?.ok && (body.removed ?? 0) > 0;
   }, [session, load]);
 
-  const saveRules = useCallback(async (patch: { approve_first?: boolean; early?: boolean; sky?: string }) => {
+  const saveRules = useCallback(async (patch: { approve_first?: boolean; early?: boolean; sky?: string; per_guest?: number }) => {
     if (!eventId || !wall) return false;
     const pw = { ...((wall.settings.photo_wall as Record<string, unknown> | undefined) ?? {}), ...patch };
     const r = await supabase().from("feature_toggles").update({ settings: { ...wall.settings, photo_wall: pw } }).eq("event_id", eventId);
@@ -309,7 +310,7 @@ export function PhotosDialog({ d, eventId, state, onClose, say }: { d: Draft; ev
           {w && (
             <p className="-mt-2 text-[15px] text-muted">
               {w.photoLimit !== null ? `${rows.length} of ${w.photoLimit} photos on your plan` : `${rows.length} photos`}
-              {w.perGuest !== null ? `, up to ${w.perGuest} from each phone.` : "."}
+              , up to {w.perGuest} from each phone.
             </p>
           )}
 

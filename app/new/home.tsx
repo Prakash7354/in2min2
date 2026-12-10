@@ -35,7 +35,7 @@ export function Home() {
   const r = b.replies.rows ? totals(b.replies.rows) : null;
   const onWall = b.photos.rows?.filter((x) => x.status === "shown").length ?? null;
   const plan = [...d.functions].filter((f) => f.title.trim()).sort((a, c) => `${a.date || d.date}${a.time}`.localeCompare(`${c.date || d.date}${c.time}`));
-  const on = TOGGLES.filter((x) => x.scales.includes(d.scale) && d.toggles[x.key]).length;
+  const on = TOGGLES.filter((x) => !x.hidden && x.scales.includes(d.scale) && d.toggles[x.key]).length;
   const people = [d.stars.names, ...d.family.map((f) => f.names)].filter((x) => x.trim()).length;
   // One hand at a time: the words first, then Publish.
   const wordsSeen = !useHint("home-words");

@@ -8,13 +8,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import { SKIES, eventType, paletteFor, skyFor } from "@/lib/catalog";
-import { photoUrl, wallPath } from "@/lib/photos";
+import { PER_PHONE_CHOICES, photoUrl, wallPath } from "@/lib/photos";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { makeZip, type ZipFile } from "@/lib/zip";
 import { SKY_SWATCH, asked, type HostPhoto, type Photographer, type PhotosState } from "../../builder/photos";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
-import { Field, Note, Row, Section, Toggle } from "../ui";
+import { Chips, Field, Note, Row, Section, Toggle } from "../ui";
 import { CheersSection } from "./cheers";
 import { WheelTry } from "./wheel";
 
@@ -102,7 +102,7 @@ export function PhotosPanel() {
           <div key={k} className="b2-stat"><span className="b2-small">{k}</span><strong>{n}</strong></div>
         ))}
       </div>
-      {w && <p className="b2-small">{w.photoLimit !== null ? `${rows.length} of ${w.photoLimit} photos on your plan` : `${rows.length} photos`}{w.perGuest !== null ? `, up to ${w.perGuest} from each phone.` : "."}</p>}
+      {w && <p className="b2-small">{w.photoLimit !== null ? `${rows.length} of ${w.photoLimit} photos on your plan` : `${rows.length} photos`}, up to {w.perGuest} from each phone.</p>}
 
       <input ref={ownInput} type="file" accept="image/*" multiple hidden onChange={(e) => void addOwn(e.target.files)} />
       <button type="button" className="b2-btn b2-primary b2-block" disabled={!!own || wallOff || state.notReady} onClick={() => ownInput.current?.click()}>
@@ -146,6 +146,10 @@ export function PhotosPanel() {
 
       {w && (
         <Section icon="switches" title="Rules">
+          <p className="b2-small">Photos from each phone</p>
+          <Chips label="Photos from each phone" small value={String(w.perGuest)}
+            options={PER_PHONE_CHOICES.filter((n) => n <= (w.planPerGuest ?? Infinity)).map((n) => ({ key: String(n), label: String(n) }))}
+            onChange={async (k) => k && b.say((await state.saveRules({ per_guest: Number(k) })) ? `Each phone can add ${k} ${k === "1" ? "photo" : "photos"}.` : "Couldn't save. Please try again.")} />
           <Toggle label="Check each photo before it shows" line="New photos wait here for your OK. Best for community events and memorials." checked={w.approveFirst}
             onChange={async (v) => b.say((await state.saveRules({ approve_first: v })) ? (v ? "New photos will wait for your OK." : "New photos will show straight away.") : "Couldn't save. Please try again.")} />
           <Toggle label="Let guests add photos before the day" line="For photos through the years, or to try it out. Otherwise photos open at midnight on the day." checked={w.early}

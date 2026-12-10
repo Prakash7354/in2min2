@@ -669,13 +669,24 @@ ok("the right secret shows it", s1.ok === true && s1.status === "shown");
 ok("…once only", (await stored(a1.id, a1.secret)).reason === "no_upload");
 w = await wall();
 ok("the wall lists it with its size and the guest's name", w.photos.length === 1 && w.photos[0].id === a1.id && w.photos[0].w === 1600 && w.photos[0].by === "Sita");
-ok("…and tells this phone how many it has added", w.mine.added === 1 && w.mine.waiting === 0 && w.per_guest === 5);
+ok("…and tells this phone how many it has added", w.mine.added === 1 && w.mine.waiting === 0 && w.per_guest === 3);
 ok("the wall never gives out the event's photo key", !JSON.stringify(w).includes(pw.wall_key));
 ok("a bad phone id is refused", (await addPhoto("NOT valid!")).reason === "bad_photo");
 ok("a photo too big is refused", (await q(`select add_photo('birthday','photo-party',null,$1,null,9000,1200,350000) as r`, [DEV1]))[0].r.reason === "bad_photo");
+// 3 from each phone unless the host chooses otherwise (0024).
+const perPhone = async (v) => {
+  await as(A);
+  await q(`update feature_toggles set settings = jsonb_set(settings, '{photo_wall,per_guest}', $2::jsonb) where event_id = $1`, [pw.id, JSON.stringify(v)]);
+  await as(null);
+  return (await wall()).per_guest;
+};
+ok("the host can choose 1 from each phone", (await perPhone(1)) === 1 && (await addPhoto()).reason === "your_share");
+ok("…never more than the plan allows (10 chosen, 5 on Free)", (await perPhone(10)) === 5);
+ok("…and any other value means 3", (await perPhone(500)) === 3 && (await perPhone("10")) === 3 && (await perPhone(null)) === 3);
+await perPhone(5);
 for (let i = 0; i < 4; i++) { const a = await addPhoto(); await stored(a.id, a.secret); }
 const share = await addPhoto();
-ok("one phone can add its share (5 on Free), then no more", share.reason === "your_share" && share.per_guest === 5, JSON.stringify(share));
+ok("one phone can add its share (5 chosen), then no more", share.reason === "your_share" && share.per_guest === 5, JSON.stringify(share));
 ok("…while another phone still can", (await addPhoto(DEV2)).ok === true);
 await db.exec(`reset role; update event_photos set created_at = now() - interval '2 hours' where status = 'uploading'`);
 ok("a reservation never finished stops counting after an hour", (await wall("photo-party", null, DEV2)).mine.added === 0);

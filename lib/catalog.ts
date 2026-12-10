@@ -250,16 +250,18 @@ export const TOGGLE_DEFAULTS: Record<ToggleKey, boolean> = {
   menu: true, // 0003
 };
 
-export const TOGGLES: { key: ToggleKey; label: string; line: string; scales: Scale[]; later?: string }[] = [
+// hidden: not built yet, so hosts don't see the switch and guests see nothing
+// (owner, 10 Dec 2026). Delete the flag when the feature works.
+export const TOGGLES: { key: ToggleKey; label: string; line: string; scales: Scale[]; later?: string; hidden?: boolean }[] = [
   { key: "rsvp", label: "Replies (RSVP)", line: "Guests say yes, no or maybe, and how many are coming", scales: ["personal", "celebration", "community"] },
   { key: "countdown", label: "Countdown", line: "Shows how many days are left", scales: ["personal", "celebration", "community"] },
   { key: "schedule", label: "Running order", line: "What happens when on the day, in time order", scales: ["personal", "celebration", "community"] },
   { key: "menu", label: "Food menu", line: "What's being served, shown with its meal in the running order", scales: ["personal", "celebration", "community"] },
   { key: "map_directions", label: "Map and directions", line: "One tap opens directions on the guest's phone", scales: ["personal", "celebration", "community"] },
   { key: "photo_wall", label: "Photo wall", line: "Guests add photos on the day; a gallery afterwards", scales: ["personal", "celebration", "community"] },
-  { key: "auto_reminders", label: "Reminders", line: "A reminder to guests the day before", scales: ["personal", "celebration", "community"] },
-  { key: "gift_registry", label: "Gifts", line: "A gift list link, or a note about gifts", scales: ["personal", "celebration"] },
-  { key: "guestbook", label: "Guestbook", line: "Guests leave a message for you", scales: ["personal", "celebration"] },
+  { key: "auto_reminders", label: "Reminders", line: "A reminder to guests the day before", scales: ["personal", "celebration", "community"], hidden: true },
+  { key: "gift_registry", label: "Gifts", line: "A gift list link, or a note about gifts", scales: ["personal", "celebration"], hidden: true },
+  { key: "guestbook", label: "Guestbook", line: "Guests leave a message for you", scales: ["personal", "celebration"], hidden: true },
   { key: "tickets", label: "Tickets", line: "Entry tickets, paid or free, with QR passes", scales: ["community"], later: "February" },
   { key: "parking", label: "Car parking", line: "Sell parking passes online, cheaper than on the day", scales: ["community"], later: "February" },
   { key: "stalls", label: "Stalls", line: "Businesses and charities apply for a stall", scales: ["community"], later: "February" },
@@ -267,6 +269,10 @@ export const TOGGLES: { key: ToggleKey; label: string; line: string; scales: Sca
   { key: "team_entries", label: "Team entries", line: "Teams apply and pay; the draw and fixtures follow", scales: ["community"], later: "March" },
   { key: "live_scores", label: "Live scores", line: "Results and tables update as games finish", scales: ["community"], later: "March" },
 ];
+
+export function isBuilt(key: ToggleKey): boolean {
+  return !TOGGLES.find((t) => t.key === key)?.hidden;
+}
 
 export function togglesFor(typeKey: string | null): Record<ToggleKey, boolean> {
   return { ...TOGGLE_DEFAULTS, ...(eventType(typeKey)?.toggles ?? {}) };

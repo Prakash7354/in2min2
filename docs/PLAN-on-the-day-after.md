@@ -1,0 +1,84 @@
+# Plan and progress: before, on the day, after
+
+Started 10 December 2026 from Prakash's notes. **Recommended** = not yet confirmed.
+Sizes: S = small, M = medium, L = large. Tick a box when it is built **and** checked.
+
+## 1. Your questions
+
+| Question | Answer |
+|---|---|
+| Heart pink or red instead of gold? | Done on 10 Dec: rose-red (`#E0405E`). |
+| Same link, or a new one each time? | **Same link.** It shows the invitation, turns into "on the day" at midnight, then the thank-you page after the event ends. The host sends it again with a different message. |
+| Link preview with the host's title and photo? | Built: event title, date, place and the host's photo. Missing: the words do not change to "Welcome" or "Thank you". |
+| A smaller preview? | WhatsApp, Viber and SMS decide this. A small square picture may give a compact preview in some apps. Needs testing on a real phone. |
+| Does opening the link mean "checked in"? | **No.** A link or QR can be forwarded. Do not count it as attendance. See P3. |
+| Brand tag line | Keep **Create, Invite, Celebrate** (logo). |
+| Marketing line | **Recommended:** "Celebrate every milestone of your life with in2min2." The live line is "Celebrate every moment that matters". |
+
+## 2. What you asked for, against what is built
+
+Checked in the code on 10 Dec. Not re-tested on a phone.
+
+| Your section | Already built | Missing |
+|---|---|---|
+| Welcome | Main photo, title, photo shapes | "Welcome to [title]", 2–4 family and venue photos |
+| Programme | Suggested plan, quick-choice capsules, same data as the invitation, "On now" and "Next" | Its own tab |
+| Menu | Under each meal, popular dishes as capsules | Its own tab, diet labels |
+| Live | Photo wall, TV wheel and slideshow, hearts, comments, 8 reactions (including 🙏), QR table cards and poster | Host choice of photos per guest |
+| After: title and photo | Automatic | Nothing |
+| After: thank-you words | AI draft, editable | Nothing |
+| After: photos | Gallery (latest 9, then "See all"), host can add, hide, remove, favourite | Top 12 picked by host and loves |
+| After: signature | One line, such as "Hosted by" | Signature box: from, family, hosted by |
+| After: comments and reactions | Open to everyone with the link until the page closes | Nothing. No separate chat needed. |
+| Print / PDF | Table cards and poster | Programme and menu |
+
+## 3. Priorities
+
+### P0: fix before more features
+- [x] **Gifts and Guestbook boxes (S).** Hidden until built (10 Dec, not live yet).
+- [x] **Reminders switch (S).** Hidden until something sends them (10 Dec, not live yet).
+- [ ] **ICO registration (Prakash).** Pay the fee at ico.org.uk and send me the number.
+- [ ] **One full real test (Prakash and Claude, M).** Real phone, real TV, real photos: publish, open on the day, upload, TV, then after. This has never been done end to end.
+
+### P1: the day and after
+- [ ] Bar that jumps to Welcome, Programme, Menu, Photos (S–M). One page, not hidden tabs, so it stays simple on slow phones and prints well. Hide "Menu" if there is none.
+- [ ] "Welcome to [title]" heading on the day (S). Gentler words for memorials.
+- [ ] Link preview words change: invitation, welcome, thank-you (S). Check on a real phone.
+- [ ] Two ready messages with the same link: "Send today's link" and "Send thank-you" (S). First check what the ready-made messages already cover.
+- [x] Photos per phone: 3, host chooses 1, 3, 5 or 10 (10 Dec). **Waiting:** run `0024_photos_per_phone.sql`, then push.
+- [ ] After page: 12 best photos, host's picks first, then most loved (S).
+- [ ] Signature box (S).
+
+### P2: richer pages and printing
+- [ ] 2–4 extra photo places with short captions: parents, grandparents, brothers and sisters, venue (M).
+- [ ] Print programme and menu, A4, with the photo QR on paper only (M). "Save as PDF" suits home and high-street printing. Trade printers may want bleed and print colours, which this will not give.
+- [ ] Diet labels on dishes, with an "ask the host about allergies" note (M).
+- [ ] Host's one-page picture guide (S).
+
+### P3: later
+- [ ] Check-in (M–L). **Recommended:** a separate QR shown only at the door, where the guest taps their name and "I'm here". No location tracking. Good for a headcount, not for security.
+- [ ] Blog (M). The help library comes first and is built.
+- [ ] Developer blueprint (M).
+
+### Not recommended
+- A chat system: comments and reactions already do the job.
+- Keeping every phone exactly in step with the TV: each phone showing new photos within seconds is enough.
+- Counting link opens as attendance.
+
+## 4. Guides for three audiences
+
+| For | What | Where | State |
+|---|---|---|---|
+| Public and AI search | Help library, AI text files, later a blog | Website | Help built |
+| Host | One-page picture guide: invite, replies, the day, after | The host's "You" menu and Help (hosts cannot see `/admin`) | P2 |
+| Developer | How each feature works | `docs/BLUEPRINT.md` in the code, **not** in `/admin`: it stays private and is easier to keep up to date | P3 |
+
+## 5. Decisions for Prakash
+
+- [x] Photos per guest: starts at 3 (decided 10 Dec).
+- [ ] Marketing line: use "Celebrate every milestone of your life with in2min2"?
+- [x] Gifts and Guestbook: hide now, build later (decided 10 Dec).
+
+## Progress log
+- 10 Dec 2026: plan written. No code changed. Safety job checked: Worker secrets are set, backup saved at 02:07, 8 nightly copies.
+- 10 Dec 2026: Gifts, Guestbook and Reminders hidden; photos per phone set to 3. Database checks 448 + 86 passed; looked at Settings and Photos at phone width with a stand-in database; not on a real phone. Not pushed.

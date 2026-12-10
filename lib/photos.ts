@@ -88,6 +88,15 @@ export function loadWall(type: string, slug: string, token: string | null, devic
   });
 }
 
+// How many photos each phone can add (owner, 10 Dec 2026): 3 unless the host
+// chooses another, never more than the plan allows. The database applies the
+// same rule (per_phone() in 0024): change both together.
+export const PER_PHONE_CHOICES = [1, 3, 5, 10] as const;
+export const PER_PHONE_DEFAULT = 3;
+export function perPhoneChoice(setting: unknown): number {
+  return (PER_PHONE_CHOICES as readonly unknown[]).includes(setting) ? (setting as number) : PER_PHONE_DEFAULT;
+}
+
 // Love a photo, or take the love back (0008). One per phone per photo.
 export function lovePhoto(type: string, slug: string, token: string | null, id: string, device: string, love: boolean) {
   return publicRpc<{ ok: boolean; loves?: number; mine?: boolean; reason?: string }>("love_photo", {
