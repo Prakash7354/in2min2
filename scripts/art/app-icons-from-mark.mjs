@@ -31,8 +31,8 @@ function make(finalSize, scale, out) {
 }
 make(512, 0.84, "app/icon.png");
 make(180, 0.84, "app/apple-icon.png");
-make(512, 0.84, "public/pwa/icon-512.png");
-make(192, 0.84, "public/pwa/icon-192.png");
-make(180, 0.84, "public/pwa/apple-touch-180.png");
-make(512, 0.6, "public/pwa/icon-maskable-512.png");
+make(512, 0.84, "public/pwa/icon-512-rose.png");
+make(192, 0.84, "public/pwa/icon-192-rose.png");
+make(180, 0.84, "public/pwa/apple-touch-180-rose.png");
+make(512, 0.6, "public/pwa/icon-maskable-512-rose.png");
 make(512, 0.84, "public/brand/icon-512.png");

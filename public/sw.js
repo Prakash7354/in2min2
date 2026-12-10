@@ -3,8 +3,8 @@
 // browser's error. It never stores pages, replies or photos, so there is
 // nothing to go stale. Registered for /new only (lib/pwa.ts). If this file
 // changes, change CACHE too.
-const CACHE = "in2min2-shell-v4";
-const ICON = "/pwa/icon-192.png";
+const CACHE = "in2min2-shell-v5";
+const ICON = "/pwa/icon-192-rose.png";
 
 const OFFLINE = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">

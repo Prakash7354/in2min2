@@ -7,7 +7,7 @@ NAVYHEAD_P='M 818.427 636.389 C 870.506 628.118 919.43 663.628 927.707 715.706 C
 GOLD_P='M 1253.53 383.958 C 1287.56 387.199 1234.95 482.885 1228.53 499.578 C 1202.21 568.061 1164.63 659.176 1186.47 732.763 C 1193.22 755.529 1224.25 796.193 1248.58 805.415 C 1339.3 834.178 1432.09 741.36 1490.4 683.356 C 1503.18 670.637 1549.75 611.247 1565.13 617.961 C 1572.36 626.295 1561.78 650.773 1557.77 659.58 C 1528.63 723.635 1479.98 776.869 1428.73 823.874 C 1352.46 896.558 1266.92 920.531 1244.37 1040.09 C 1218.7 1054.57 1162.98 1072.91 1134.16 1084.28 C 1087.96 954.452 1081.88 836.363 1107.92 700.855 C 1117.66 650.171 1129.36 590.209 1151.7 543.655 C 1169.95 505.633 1215.54 399.133 1253.53 383.958 z'
 GOLDHEAD_P='M 1291.32 610.325 C 1337.2 606.664 1377.43 640.76 1381.33 686.626 C 1385.23 732.492 1351.35 772.896 1305.51 777.044 C 1259.32 781.224 1218.54 747.031 1214.61 700.819 C 1210.67 654.606 1245.08 614.013 1291.32 610.325 z'
 GOLDLEG_P="M1166,1110 L1322,1070 L1352,1280 L1250,1310Z"
-B=dict(navy="#0F2A52", teal="#14A9AC", dteal="#0B8387", gold="#E4A52C", cream="#F6F1E4", white="#FFFFFF")
+B=dict(navy="#0F2A52", teal="#14A9AC", dteal="#0B8387", gold="#E4A52C", cream="#F6F1E4", white="#FFFFFF", rose="#E0405E")
 
 def ring_full(wmax, floor, pw=3.2):
     C=(1040,930); a=725; ang=math.radians(-19.4)
@@ -90,7 +90,7 @@ def build(kind="seal", theme="light"):
         f'<g transform="translate(1035,1385) scale({hs})"><path d="{HEART}" fill="#000" stroke="#000" stroke-width="64" stroke-linejoin="round"/></g></mask>')
     # heart fused into the joint: the four lines run into it, its outline is the same weight
     hc=(1030,1318)
-    hfill=gold
+    hfill=gold if mono else B["rose"]
     houtline=navy
     heart_el=f'<g transform="translate({hc[0]},{hc[1]}) scale({hs})"><path d="{HEART}" fill="{hfill}" stroke="{houtline}" stroke-width="{outline*1.05/hs:.0f}" stroke-linejoin="round"/></g>'
     sparkles = (star(1090,447,64,gold)+star(498,803,56,gold)) if kind=="celebrate" else ""

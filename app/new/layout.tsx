@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   // manifest, so guests' pages never offer to install. Icons: public/pwa/.
   manifest: "/app.webmanifest",
   appleWebApp: { title: "in2min2", statusBarStyle: "default" },
-  icons: { apple: "/pwa/apple-touch-180.png" },
+  icons: { apple: "/pwa/apple-touch-180-rose.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#fbf7ee" };
