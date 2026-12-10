@@ -12,6 +12,7 @@ import type { Draft } from "@/lib/draft";
 import { toViewData } from "@/lib/draft";
 import { DAY_PHOTOS_MAX, dayText, formatDate, formatTime, monogram, type EventViewData } from "@/lib/event-view";
 import { MEDIA_BUCKET, mediaUrl } from "@/lib/media";
+import { CARDS, cardKeysOf, cardWords, type Card } from "@/lib/link-preview";
 
 function djb2(s: string): string {
   let h = 5381;
@@ -58,7 +59,8 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, font: (px: number)
   return { px: min, lines: [text.slice(0, 40)] };
 }
 
-export async function drawShareImage(v: EventViewData): Promise<Blob | null> {
+// With `card`, one message's own picture: a large label says what it is.
+export async function drawShareImage(v: EventViewData, card?: Card): Promise<Blob | null> {
   const W = 1200, H = 630;
   const canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
@@ -115,11 +117,17 @@ export async function drawShareImage(v: EventViewData): Promise<Blob | null> {
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
   let y = 112;
-  ctx.fillStyle = p.dark ? p.accent : p.main;
-  ctx.font = `700 26px ${body}`;
-  const kicker = (v.sensitive ? "In loving memory" : v.scale === "community" ? v.typeLabel : "You’re invited").toUpperCase();
-  ctx.fillText(kicker, X, y);
-  y += 26;
+  const words = card ? cardWords(card, v.sensitive, v.toggles.photo_wall) : null;
+  const kicker = (words ? words.label : v.sensitive ? "In loving memory" : v.scale === "community" ? v.typeLabel : "You’re invited").toUpperCase();
+  // A filled label, big enough to read in a small preview.
+  const label = fitText(ctx, kicker, (px) => `800 ${px}px ${body}`, MAXW - 48, 40, 22, 1);
+  ctx.fillStyle = p.main;
+  ctx.beginPath();
+  ctx.roundRect(X, y - 48, ctx.measureText(label.lines[0]).width + 48, 70, 14);
+  ctx.fill();
+  ctx.fillStyle = p.onMain;
+  ctx.fillText(label.lines[0], X + 24, y);
+  y += 40;
   const headline = (v.copy.card_headline || v.title || v.typeLabel).trim();
   const fit = fitText(ctx, headline, (px) => `700 ${px}px ${display}`, MAXW, 76, 40, 3);
   ctx.fillStyle = p.dark ? p.ink : p.main;
@@ -130,9 +138,10 @@ export async function drawShareImage(v: EventViewData): Promise<Blob | null> {
   y += 54;
   ctx.fillStyle = p.ink;
   ctx.font = `600 32px ${body}`;
-  const when = [v.date && formatDate(v.date), formatTime(v.startTime)].filter(Boolean).join(" · ");
+  // A thank-you or photos picture has no old date: it says what is inside.
+  const when = words?.line ?? [v.date && formatDate(v.date), formatTime(v.startTime)].filter(Boolean).join(" · ");
   if (when) { ctx.fillText(fitText(ctx, when, (px) => `600 ${px}px ${body}`, MAXW, 32, 22, 1).lines[0], X, y); y += 46; }
-  if (v.venueName) {
+  if (v.venueName && !words?.line) {
     ctx.fillStyle = p.muted;
     ctx.fillText(fitText(ctx, v.venueName, (px) => `500 ${px}px ${body}`, MAXW, 28, 20, 1).lines[0], X, y);
   }
@@ -169,6 +178,7 @@ export async function saveMedia(sb: SupabaseClient, d: Draft, eventId: string): 
   const shows = mediaFingerprint(d);
   const store = sb.storage.from(MEDIA_BUCKET);
   if (d.mediaHash === shows && d.shareKey && d.shareKey.startsWith(eventId)) {
+    await saveCards(sb, d, eventId, false);
     const hero = await saveShowcase(sb, d, eventId, d.coverKey ?? null);
     return { ok: true, coverKey: d.coverKey ?? null, shareKey: d.shareKey, mediaHash: shows, ...hero, ...(await saveDayPhotos(sb, d, eventId)) };
   }
@@ -200,8 +210,38 @@ export async function saveMedia(sb: SupabaseClient, d: Draft, eventId: string): 
   if (r.error) return { ok: false, message: `${r.error.code ?? ""} ${r.error.message}` };
   const gone = old.filter((k) => k !== coverKey && k !== shareKey && !(d.heroKeys ?? []).includes(k));
   if (gone.length) await store.remove(gone);
+  await saveCards(sb, d, eventId, true);
   const hero = await saveShowcase(sb, d, eventId, coverKey);
   return { ok: true, coverKey, shareKey, mediaHash: shows, ...hero, ...(await saveDayPhotos(sb, d, eventId)) };
+}
+
+// Each message's own picture (reminder, today, thank you, photos), their names
+// in feature_toggles.settings.cards, so no database change is needed. Drawn
+// again when the invitation's picture is, and for events published before they
+// existed. A problem here never stops publishing: the link then shows the
+// invitation's picture.
+async function saveCards(sb: SupabaseClient, d: Draft, eventId: string, redraw: boolean): Promise<void> {
+  const cur = await sb.from("feature_toggles").select("settings").eq("event_id", eventId).maybeSingle();
+  if (cur.error) return;
+  const settings = { ...((cur.data?.settings as Record<string, unknown> | null) ?? {}) };
+  const had = cardKeysOf(settings.cards);
+  if (!redraw && CARDS.every((c) => had[c])) return;
+
+  const store = sb.storage.from(MEDIA_BUCKET);
+  const keys: Partial<Record<Card, string>> = {};
+  const view = { ...toViewData(d), cover: d.cover };
+  for (const card of CARDS) {
+    const pic = await drawShareImage(view, card).catch(() => null);
+    if (!pic) continue;
+    const key = `${eventId}/share-${rand()}${rand()}.jpg`;
+    const up = await store.upload(key, pic, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
+    if (!up.error) keys[card] = key;
+  }
+  if (!Object.keys(keys).length) return;
+  settings.cards = { ...had, ...keys };
+  const r = await sb.from("feature_toggles").update({ settings }).eq("event_id", eventId);
+  const gone = r.error ? Object.values(keys) : CARDS.flatMap((c) => (keys[c] && had[c] ? [had[c]!] : []));
+  if (gone.length) await store.remove(gone);
 }
 
 // The up-to-four more photos at the top of the page, and how they change

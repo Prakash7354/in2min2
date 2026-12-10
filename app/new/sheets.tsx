@@ -351,6 +351,8 @@ function BellBody() {
                 <span className="b2-small">{now ? "Send it today" : past ? `Was for ${formatDate(when, false)}` : `Send on ${formatDate(when, false)}`}</span>
                 {m.key === "thanks" && !eventEnded(b.d, b.now) ? (
                   <span className="b2-small">Ready once the event is over, when your page becomes the thank-you page.</span>
+                ) : m.key !== "thanks" && eventEnded(b.d, b.now) ? (
+                  <span className="b2-small">The day has passed, so there is nothing to send.</span>
                 ) : (
                   <a className="b2-chip b2-chip-sm b2-wa" style={{ justifySelf: "start", marginTop: 4 }} href={whatsappUrl(messageFor(b.d, m, link ?? "").url, messageFor(b.d, m, link ?? "").text)} target="_blank" rel="noreferrer">
                     <AppIcon app="whatsapp" bare size={18} />Send on WhatsApp

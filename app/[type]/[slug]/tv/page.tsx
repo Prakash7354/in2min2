@@ -14,12 +14,15 @@ import { TvWheel } from "@/components/photos/tv-wheel";
 import { WallMessage } from "@/components/photos/wall-frame";
 import { paletteFor, skyFor, textStyle } from "@/lib/catalog";
 import { wallPath } from "@/lib/photos";
+import { tvPreview } from "@/lib/link-preview";
+import { linkMetadata } from "@/lib/link-metadata";
 import { getWall, keyParam, siteOrigin } from "@/lib/public-wall";
 
 export async function generateMetadata({ params, searchParams }: PageProps<"/[type]/[slug]/tv">): Promise<Metadata> {
   const { type, slug } = await params;
   const w = await getWall(type, slug, keyParam(await searchParams));
-  return { title: `${w?.event ? `${w.event.headline || w.event.title} · ` : ""}Photo slideshow · in2min2`, robots: { index: false, follow: false } };
+  if (!w?.event) return { title: "Photo slideshow · in2min2", robots: { index: false, follow: false } };
+  return linkMetadata(type, slug, tvPreview(w.event.title, w.event.sensitive));
 }
 
 export default async function TvPage({ params, searchParams }: PageProps<"/[type]/[slug]/tv">) {

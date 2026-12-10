@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { AppIcon } from "@/components/app-icons";
 import { replyByOfDraft } from "@/lib/draft";
+import { tagged } from "@/lib/link-preview";
 import { daysUntil, formatDate } from "@/lib/event-view";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { eventType } from "@/lib/catalog";
@@ -86,7 +87,12 @@ export function RepliesPanel() {
   // or not, so each guest can be thanked by name with the same photos page
   // they'd open anyway. Sent one at a time, from this one screen.
   const ended = eventEnded(d, now);
-  const thankYouLink = (r: Reply) => (link ? `${link}?g=${r.invite_token}` : null);
+  const thankYouLink = (r: Reply) => (link ? tagged(`${link}?g=${r.invite_token}`, "thanks") : null);
+  // A private page opens only from a guest's own link, so a message to
+  // everyone never carries the general one (owner, 10 Dec 2026).
+  const toAll = (text: string) => (d.isPrivate
+    ? whatsappUrl("", text.replace(/please tap the link and let us know:$/, "please open the link we sent you and let us know.").replace(/Tap your link to change your reply:$/, "Open the link we sent you to change your reply."))
+    : whatsappUrl(tagged(link ?? "", "reply"), text));
   const thankYouMessage = (r: Reply) => {
     const first = r.full_name.trim().split(/\s+/)[0] || r.full_name;
     const made = d.copy.post_event_thank_you.trim();
@@ -143,9 +149,9 @@ export function RepliesPanel() {
             </p>
           )}
           <div className="b2-chips">
-            {link && <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(link, reminder)} target="_blank" rel="noreferrer"><AppIcon app="whatsapp" bare size={18} />Send a reminder</a>}
-            {link && t.maybe > 0 && (
-              <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(link, maybeReminder)} target="_blank" rel="noreferrer">
+            {link && !ended && <a className="b2-chip b2-chip-sm b2-wa" href={toAll(reminder)} target="_blank" rel="noreferrer"><AppIcon app="whatsapp" bare size={18} />Send a reminder</a>}
+            {link && !ended && t.maybe > 0 && (
+              <a className="b2-chip b2-chip-sm b2-wa" href={toAll(maybeReminder)} target="_blank" rel="noreferrer">
                 <AppIcon app="whatsapp" bare size={18} />Chase the {t.maybe === 1 ? "Maybe" : `${t.maybe} Maybes`}
               </a>
             )}

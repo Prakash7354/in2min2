@@ -20,7 +20,7 @@ import {
   type CoverFit, type EffectKey, type HeroMotion, type Parking, type PhotoStyle, type PlanKey, type Scale, type Template, type TextStyle, type ToggleKey,
 } from "@/lib/catalog";
 import { replyByOf, shortDate } from "@/lib/reply-by";
-import { utcToZoned } from "@/lib/time";
+import { todayFor } from "@/lib/time";
 import { asksFood, parentsOf, creditFor, defaultCredit, type CreditChoice, type EventViewData, type InviteWay, type ViewFunction, type ViewPerson, type DayWelcome, type SignOff } from "@/lib/event-view";
 
 export type Draft = {
@@ -443,11 +443,6 @@ export function toViewData(d: Draft): EventViewData {
     rsvpBy: replyByOfDraft(d),
     parents: parentsOf(d.parents),
   };
-}
-
-// The date on the event's own clock right now.
-function todayFor(timezone: string): string {
-  return utcToZoned(new Date().toISOString(), timezone).date;
 }
 
 // " by Sat 12 Dec" to add to an invitation message, or "" when replies are off,

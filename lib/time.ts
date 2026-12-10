@@ -37,3 +37,8 @@ export function addDays(date: string, days: number): string {
   const [y, m, d] = date.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
 }
+
+// The date on the event's own clock right now.
+export function todayFor(timezone: string): string {
+  return utcToZoned(new Date().toISOString(), timezone).date;
+}

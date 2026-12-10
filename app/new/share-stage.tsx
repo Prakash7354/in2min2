@@ -9,6 +9,7 @@ import { AppIcon } from "@/components/app-icons";
 import { Icon, type IconName } from "@/components/icons";
 import { moments, type Moment } from "@/app/builder/share-links";
 import type { Draft } from "@/lib/draft";
+import { tagged } from "@/lib/link-preview";
 import { copyLink, shareLink, whatsappUrl } from "@/lib/share";
 import { useB2 } from "./context";
 import type { Panel } from "./nav";
@@ -20,7 +21,7 @@ export type StageKey = "reminder" | "today" | "thanks";
 // What to send for a later message: the words, and the link if one would open.
 export function messageFor(d: Draft, m: Moment, link: string): { text: string; url: string } {
   if (d.isPrivate) return { text: `${m.text.replace(/:$/, ".")} Please open the link we sent you.`, url: "" };
-  return { text: m.text, url: link + (m.hash ?? "") };
+  return { text: m.text, url: tagged(link + (m.hash ?? ""), m.key) };
 }
 
 const LOOK: Record<StageKey, { icon: IconName; title: string; when: string }> = {
@@ -36,6 +37,8 @@ export function StageShare({ k, go }: { k: StageKey; go?: (panel: Panel | "previ
   const m = moments(d).find((x) => x.key === k);
   const look = LOOK[k];
   const waiting = k === "thanks" && !eventEnded(d, b.now);
+  // "See you there!" has nothing to say once the day is over.
+  const gone = k !== "thanks" && eventEnded(d, b.now);
 
   async function share(url: string, text: string) {
     const r = await shareLink(url, d.title.trim() || "Our event", text);
@@ -48,13 +51,15 @@ export function StageShare({ k, go }: { k: StageKey; go?: (panel: Panel | "previ
   const msg = link && m ? messageFor(d, m, link) : null;
 
   return (
-    <div className="b2-msg" data-stage={k} data-locked={!msg || waiting ? "" : undefined}>
+    <div className="b2-msg" data-stage={k} data-locked={!msg || waiting || gone ? "" : undefined}>
       <p className="b2-msgtitle"><Icon name={look.icon} className="" /><strong>{look.title}</strong></p>
       <p className="b2-small">{look.when}</p>
       {!link ? (
         <p className="b2-small">Publish your page first; then you can send this from here.</p>
       ) : !m || !msg ? (
         <p className="b2-small">Add the date of your event first.</p>
+      ) : gone ? (
+        <p className="b2-small">The day has passed, so there is nothing to send here.</p>
       ) : waiting ? (
         <>
           <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>Ready to send once the day is over.</p>

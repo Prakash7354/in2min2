@@ -8,13 +8,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoWall } from "@/components/photos/photo-wall";
 import { WallFrame, WallMessage } from "@/components/photos/wall-frame";
+import { photosPreview } from "@/lib/link-preview";
+import { linkMetadata } from "@/lib/link-metadata";
 import { getWall, keyParam } from "@/lib/public-wall";
 
 export async function generateMetadata({ params, searchParams }: PageProps<"/[type]/[slug]/photos">): Promise<Metadata> {
   const { type, slug } = await params;
   const w = await getWall(type, slug, keyParam(await searchParams));
-  const title = w?.event ? `Photos · ${w.event.headline || w.event.title}` : "Photos";
-  return { title: `${title} · in2min2`, robots: { index: false, follow: false } };
+  if (!w?.event) return { title: "Photos · in2min2", robots: { index: false, follow: false } };
+  const words = photosPreview(w.event.title, w.event.sensitive, w.stage === "post");
+  return linkMetadata(type, slug, words);
 }
 
 export default async function PhotosPage({ params, searchParams }: PageProps<"/[type]/[slug]/photos">) {

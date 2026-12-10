@@ -12,6 +12,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { eventType } from "@/lib/catalog";
 import type { AnnouncementKind } from "@/lib/live";
 import { timeAgo } from "@/lib/live";
+import { tagged } from "@/lib/link-preview";
 import { whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { useB2 } from "../context";
@@ -124,7 +125,7 @@ export function AnnouncePanel() {
       {error && <Note tone="warn">{error}</Note>}
 
       {latest && link && (
-        <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(d.isPrivate ? "" : link, latest.body)} target="_blank" rel="noreferrer">
+        <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(d.isPrivate ? "" : tagged(link, "update"), latest.body)} target="_blank" rel="noreferrer">
           <AppIcon app="whatsapp" bare size={20} />Send the latest on WhatsApp
         </a>
       )}
@@ -138,7 +139,7 @@ export function AnnouncePanel() {
               <span style={{ overflowWrap: "anywhere" }}>{a.body}</span>
               <span className="b2-chips">
                 {link && (
-                  <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(d.isPrivate ? "" : link, a.body)} target="_blank" rel="noreferrer">
+                  <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(d.isPrivate ? "" : tagged(link, "update"), a.body)} target="_blank" rel="noreferrer">
                     <AppIcon app="whatsapp" bare size={18} />WhatsApp
                   </a>
                 )}

@@ -100,7 +100,13 @@ export function CheerBar({ type, slug, token, device, name, sensitive, rules, co
     });
   }
   async function share() {
-    const r = await shareLink(window.location.href, title, sensitive ? "Photos and memories:" : "Add your photos and comments here:");
+    // Never pass on a guest's own link (?g=): whoever got it could reply as them.
+    // A private event's photo key (?k=) stays, as the photos need it.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("g");
+    url.searchParams.delete("for");
+    url.hash = "photos";
+    const r = await shareLink(url.toString(), title, sensitive ? "Photos and memories:" : "Add your photos and comments here:");
     if (r === "copied") setNote({ tone: "ok", text: "Link copied. Paste it into WhatsApp or a text." });
   }
 

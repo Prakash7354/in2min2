@@ -10,6 +10,7 @@
 // straight to a part of the page), for the host to send when the time comes.
 
 import { replyByWords, type Draft } from "@/lib/draft";
+import { tagged } from "@/lib/link-preview";
 import { eventType } from "@/lib/catalog";
 import { formatDate, formatTime } from "@/lib/event-view";
 import { copyLink, shareLink, whatsappUrl } from "@/lib/share";
@@ -95,7 +96,7 @@ export function ShareLinks({ d, say, link }: { d: Draft; say: (m: string) => voi
       <p className="px-1 pt-1 text-sm font-bold uppercase tracking-wider text-muted">Ready-made messages</p>
       <ul className="grid gap-2">
         {moments(d).map((m) => {
-          const url = link + (m.hash ?? "");
+          const url = tagged(link + (m.hash ?? ""), m.key);
           return (
             <li key={m.key} className="grid gap-2 rounded-2xl border border-line bg-card p-3">
               <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">

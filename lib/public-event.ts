@@ -7,6 +7,7 @@ import { cache } from "react";
 import type { EventCopy } from "@/lib/ai/copy";
 import { backdropOf, eventType, heroMotionOf, musicOf, ORGANISER_TYPES, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, TOGGLE_DEFAULTS, type CoverFit, type EffectKey, type Parking, type PhotoStyle, type Scale, type Template, type TextStyle, type ToggleKey } from "@/lib/catalog";
 import { asksFood, parentsOf, creditChoice, creditFor, defaultCredit, type EventStageView, type EventViewData } from "@/lib/event-view";
+import { cardKeysOf, type Card } from "@/lib/link-preview";
 import { mediaUrl } from "@/lib/media";
 import { bestChoice } from "@/lib/photos";
 import { rpc } from "@/lib/supabase/rest";
@@ -34,7 +35,7 @@ type PublicEvent = {
     hero_keys?: string[]; hero_motion?: string;
   };
   people?: { role: "star" | "honour"; relation: string | null; names: string; names_local: string | null }[];
-  features?: Partial<Record<ToggleKey, boolean>> & { settings?: { photo_wall?: { early?: boolean }; day_link?: unknown; signature?: unknown; credit?: unknown; topline?: unknown; backdrop?: unknown; music?: unknown; envelope?: unknown; envelope_from?: unknown; envelope_to?: unknown; envelope_colour?: unknown; envelope_deco?: unknown; envelope_seal?: unknown; envelope_shape?: unknown; best?: unknown; wash?: unknown; search?: unknown; photo_ring?: unknown; food?: unknown; rsvp_by?: unknown; parents?: unknown; day?: unknown } };
+  features?: Partial<Record<ToggleKey, boolean>> & { settings?: { photo_wall?: { early?: boolean }; day_link?: unknown; signature?: unknown; credit?: unknown; topline?: unknown; backdrop?: unknown; music?: unknown; envelope?: unknown; envelope_from?: unknown; envelope_to?: unknown; envelope_colour?: unknown; envelope_deco?: unknown; envelope_seal?: unknown; envelope_shape?: unknown; best?: unknown; cards?: unknown; wash?: unknown; search?: unknown; photo_ring?: unknown; food?: unknown; rsvp_by?: unknown; parents?: unknown; day?: unknown } };
   sub_events?: {
     title: string; kind: string; starts_at: string; venue_name: string | null; description: string | null;
     menu?: { course?: string; dish?: string }[] | null;
@@ -48,7 +49,7 @@ export type PublicPage =
   | { kind: "ended"; title: string }
   | { kind: "event"; view: EventStageView; data: EventViewData; title: string; guestName: string | null;
       guestReply: { status: string; partySize: number } | null; shareImage: string | null; viaGuestLink: boolean; tvPath: string | null;
-      photosEarly: boolean; best: string[] | null };
+      photosEarly: boolean; best: string[] | null; cards: Partial<Record<Card, string>> };
 
 const copy = (c: Partial<EventCopy> | undefined): EventCopy => ({
   card_headline: c?.card_headline ?? "", card_invite_body: c?.card_invite_body ?? "", landing_page_story: c?.landing_page_story ?? "",
@@ -149,6 +150,7 @@ export const getPublicEvent = cache(async (type: string, slug: string, token?: s
     tvPath: token ? null : `/tv/${e.short_code}`,
     photosEarly: features.settings?.photo_wall?.early === true,
     best: bestChoice(features.settings?.best),
+    cards: Object.fromEntries(Object.entries(cardKeysOf(features.settings?.cards)).map(([k, key]) => [k, mediaUrl(key)!])),
   };
 });
 

@@ -10,7 +10,8 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { notFound } from "next/navigation";
 import EventView, { Signature } from "@/components/event/event-view";
 import { eventFontVariables } from "@/components/event/fonts";
-import { formatDate, formatTime, openedKey } from "@/lib/event-view";
+import { openedKey } from "@/lib/event-view";
+import { messageOf, pagePreview } from "@/lib/link-preview";
 import { SHARE_IMAGE } from "@/lib/site-share";
 import { getPublicEvent } from "@/lib/public-event";
 import { PhotoWall } from "@/components/photos/photo-wall";
@@ -27,34 +28,28 @@ const token = (sp: Record<string, string | string[] | undefined>) => (typeof sp.
 // phone when they published (or their main photo).
 export async function generateMetadata({ params, searchParams }: PageProps<"/[type]/[slug]">): Promise<Metadata> {
   const { type, slug } = await params;
-  const g = token(await searchParams);
+  const sp = await searchParams;
+  const g = token(sp);
   const page = await getPublicEvent(type, slug, g);
   const robots = { index: false, follow: false };
   if (page.kind !== "event") return { title: `${page.kind === "ended" ? page.title : "in2min2"} · in2min2`, robots };
   const d = page.data;
-  const when = [d.date && formatDate(d.date), formatTime(d.startTime)].filter(Boolean).join(", ");
-  const description = [when, d.venueName].filter(Boolean).join(" · ") || "An invitation made with in2min2";
-  const images = page.shareImage ? [{ url: page.shareImage, width: 1200, height: 630, alt: page.title }] : [SHARE_IMAGE]; // no photo yet: the in2min2 picture
+  // Each message the host sends has its own words and picture (owner, 10 Dec
+  // 2026): see lib/link-preview.ts. WhatsApp keeps the preview it made when
+  // the message was sent.
+  const words = pagePreview(d, page.view, page.title, messageOf(sp.for));
+  const picture = (words.card && page.cards[words.card]) || page.shareImage;
+  const images = picture ? [{ url: picture, width: 1200, height: 630, alt: words.title }] : [SHARE_IMAGE]; // no photo yet: the in2min2 picture
   // Never listed, unless the host of a public event chose "Show on Google"
   // (owner, 23 Nov 2026); a personal link (?g=) is never listed either.
   const listed = !!d.searchable && !g;
-  // The same link says something new on the day and afterwards (owner,
-  // 10 Dec 2026). WhatsApp keeps the preview it made when a message was sent.
-  const name = d.title.trim() || page.title;
-  const stageTitle = d.sensitive || (page.view !== "live" && page.view !== "after") ? page.title
-    : page.view === "live" ? `Welcome · ${name}` : `Thank you · ${name}`;
-  const stageWords = page.view === "live"
-    ? [[d.toggles.schedule && d.functions.length ? "Today’s plan" : "Today’s details", d.toggles.photo_wall && "photos"].filter(Boolean).join(" and "), d.venueName].filter(Boolean).join(" · ")
-    : page.view === "after"
-      ? [d.sensitive ? "Messages and memories" : "Thank you for being there", d.toggles.photo_wall && "See the photos"].filter(Boolean).join(". ")
-      : description;
   return {
-    title: `${stageTitle} · in2min2`,
-    description: stageWords,
+    title: `${words.title} · in2min2`,
+    description: words.description,
     robots: listed ? { index: true, follow: true } : robots,
     ...(listed ? { alternates: { canonical: `/${type}/${slug}` } } : {}),
-    openGraph: { type: "website", siteName: "in2min2", title: stageTitle, description: stageWords, images },
-    twitter: { card: images ? "summary_large_image" : "summary", title: stageTitle, description: stageWords, images: images?.map((i) => i.url) },
+    openGraph: { type: "website", siteName: "in2min2", title: words.title, description: words.description, images },
+    twitter: { card: "summary_large_image", title: words.title, description: words.description, images: images.map((i) => i.url) },
   };
 }
 
