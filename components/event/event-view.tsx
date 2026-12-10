@@ -722,9 +722,10 @@ function WhenWhere({ d, a = false }: { d: EventViewData; a?: boolean }) {
 // on now and the one coming next are marked.
 function RunningOrder({ d, now, live = false, a = false }: { d: EventViewData; now: number; live?: boolean; a?: boolean }) {
   const ro = runningOrder(d.functions, d.date, now, d.timezone);
+  const firstMenu = d.toggles.menu ? ro.items.findIndex((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : -1;
   return (
     <section className={s.section} id={a ? "running-order" : undefined}>
-      <Title icon="clock">{d.scale === "community" ? "Programme" : "Running order"}</Title>
+      <Title icon="clock">{live || d.scale === "community" ? "Programme" : "Running order"}</Title>
       <ol className={s.timeline}>
         {ro.items.map((f, i) => {
           const state = live ? (i === ro.current ? "now" : i === ro.next ? "next" : i < ro.current ? "done" : undefined) : undefined;
@@ -741,7 +742,7 @@ function RunningOrder({ d, now, live = false, a = false }: { d: EventViewData; n
                 <span className={s.tTitle}>{f.title || "To follow"}</span>
                 {f.place && <span className={s.factSub}>{f.place}</span>}
                 {f.note && <span className={s.tNote}>{f.note}</span>}
-                {d.toggles.menu && f.meal && (f.menu?.length ?? 0) > 0 && <MenuCard items={f.menu ?? []} />}
+                {d.toggles.menu && f.meal && (f.menu?.length ?? 0) > 0 && <MenuCard items={f.menu ?? []} id={a && i === firstMenu ? "menu" : undefined} />}
               </span>
             </li>
           );
@@ -752,7 +753,7 @@ function RunningOrder({ d, now, live = false, a = false }: { d: EventViewData; n
 }
 
 // A menu card, like a printed one. Dishes under the same course are grouped.
-function MenuCard({ items }: { items: MenuItem[] }) {
+function MenuCard({ items, id }: { items: MenuItem[]; id?: string }) {
   const groups: { course: string; dishes: string[] }[] = [];
   for (const m of items) {
     if (!m.dish.trim()) continue;
@@ -761,7 +762,7 @@ function MenuCard({ items }: { items: MenuItem[] }) {
     else groups.push({ course: m.course.trim(), dishes: [m.dish.trim()] });
   }
   return (
-    <span className={s.menu}>
+    <span className={s.menu} id={id}>
       <span className={s.menuHead}>Menu</span>
       {groups.map((g, i) => (
         <span key={i} className={s.menuGroup}>
@@ -779,10 +780,10 @@ function shortDate(date: string): string {
   return `${dow.slice(0, 3)} ${day} ${month.slice(0, 3)}`;
 }
 
-// On the day (owner, 20 Nov 2026: "the page didn't come up fully, just the
-// photos"): the whole page, in the order a guest needs it on the day. Quick
-// buttons first (photos, directions, what's on), then what's happening now,
-// the photos, the welcome, the people, where it is and the note.
+// On the day, in the order the owner set (10 Dec 2026): welcome, programme
+// (with the menus), photos, then where it is. On the public page a bar at the
+// top jumps between them (app/[type]/[slug]/day-bar.tsx), so the hero keeps
+// only Directions there; previews show all three buttons.
 function Live({ d, now, a, photos, thumb, h }: { d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2" }) {
   const { main, second, secondLang } = words(d);
   const story = main.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim());
@@ -790,16 +791,32 @@ function Live({ d, now, a, photos, thumb, h }: { d: EventViewData; now: number; 
   const maps = d.toggles.map_directions && (d.venueName || d.venueAddress) ? directionsUrl(d) : null;
   return (
     <>
-      <div className={s.banner}>{d.sensitive ? "Today" : "Happening today"}</div>
+      <div className={s.banner} id={a ? "welcome" : undefined}>{d.sensitive ? "Today" : "Happening today"}</div>
       <Hero d={d} h={h}>
         <p className={s.when}>{whenLine(d)}</p>
         {d.venueName && <p className={s.where}>{d.venueName}</p>}
         <div className={s.dayLinks}>
-          {d.toggles.photo_wall && <a className={`${s.btn} ${s.btnAccent}`} href={a ? "#photos" : undefined}><Icon name="camera" className="" />{d.sensitive ? "Photos" : "Photos and comments"}</a>}
+          {!a && d.toggles.photo_wall && <a className={`${s.btn} ${s.btnAccent}`}><Icon name="camera" className="" />{d.sensitive ? "Photos" : "Photos and comments"}</a>}
           {maps && <a className={`${s.btn} ${s.btnGhost}`} href={a ? maps : undefined} target="_blank" rel="noreferrer"><Icon name="pin" className="" />Directions</a>}
-          {order && <a className={`${s.btn} ${s.btnGhost}`} href={a ? "#running-order" : undefined}><Icon name="clock" className="" />What’s on</a>}
+          {!a && order && <a className={`${s.btn} ${s.btnGhost}`}><Icon name="clock" className="" />What’s on</a>}
         </div>
       </Hero>
+      <section className={`${s.section} ${s.story}`}>
+        <h2 className={s.welcome}>
+          {d.sensitive ? "Thank you for joining us" : <><small>Welcome to</small>{d.title.trim() || "our day"}</>}
+        </h2>
+        {(story.length > 0 || main.card_invite_body) && (
+          <>
+            {story.length ? story.map((para, i) => <p key={i}>{para}</p>) : <p>{main.card_invite_body}</p>}
+            {second?.landing_page_story?.trim() && (
+              <div className={s.storySecond} lang={secondLang}>
+                {second.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim()).map((para, i) => <p key={i}>{para}</p>)}
+              </div>
+            )}
+          </>
+        )}
+      </section>
+      <People d={d} />
       {main.guest_note_box && (
         <section className={s.section}>
           <p className={s.note}>
@@ -825,17 +842,6 @@ function Live({ d, now, a, photos, thumb, h }: { d: EventViewData; now: number; 
           <p className={s.muted}>Preview: guests’ photos turn on this wheel, with their comments. Drawn pictures stand in until then, and the button works on the day.</p>
         </section>
       )}
-      {(story.length > 0 || main.card_invite_body) && (
-        <section className={`${s.section} ${s.story}`}>
-          {story.length ? story.map((para, i) => <p key={i}>{para}</p>) : <p>{main.card_invite_body}</p>}
-          {second?.landing_page_story?.trim() && (
-            <div className={s.storySecond} lang={secondLang}>
-              {second.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim()).map((para, i) => <p key={i}>{para}</p>)}
-            </div>
-          )}
-        </section>
-      )}
-      <People d={d} />
       <WhenWhere d={d} a={a} />
       <Footer d={d} />
     </>

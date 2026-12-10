@@ -734,6 +734,28 @@
   letter-spacing: 0.06em;
   font-size: min(calc(var(--u) * 5), 26px);
 }
+/* On the day: "Welcome to …", and room for the jump bar above a section. */
+.ev-welcome {
+  font-family: var(--ev-display);
+  color: var(--ev-main);
+  font-size: min(calc(var(--u) * 7), 34px);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 0.5em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.ev-welcome small {
+  display: block;
+  font-family: var(--ev-body);
+  font-size: 0.45em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ev-muted);
+  margin-bottom: 0.4em;
+}
+#welcome, #running-order, #menu, #photos, #where { scroll-margin-top: 64px; }
 .ev-story p {
   margin: 0 0 0.8em;
 }

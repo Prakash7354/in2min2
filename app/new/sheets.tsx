@@ -147,6 +147,10 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
         locked: { why: "Add the place first.", label: "Add the place", run: () => void fromSheet("details") } });
   const reminder = find("reminder");
   if (reminder) steps.push({ key: "reminder", icon: "bell", label: reminder.label, when: `The day before${day("reminder") ? ` · ${day("reminder")}` : ""}`, what: "A friendly nudge, with the invitation link.", text: reminder.text, url: link });
+  // The day's own message, opening the page itself (families only).
+  const today = find("today");
+  if (today) steps.push({ key: "today", icon: "sun", label: "On the day: welcome and plan", when: `On the day${day("today") ? ` · ${day("today")}` : ""}`,
+    what: "The same link: your page now says welcome, with the plan for the day.", text: today.text, url: link });
   if (d.toggles.photo_wall) steps.push({ key: "photos", icon: "camera", label: sensitive ? "Photos and memories" : "On the day: photos and comments",
     when: `On the day${day("today") ? ` · ${day("today")}` : ""}`, what: "Opens the photo wall: guests add photos and cheer along, live.",
     text: sensitive ? `Photos and memories of ${title}. Please add yours here:` : `${title} is today! Add your photos and cheer along here:`, url: photosUrl });

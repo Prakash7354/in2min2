@@ -35,17 +35,17 @@ Checked in the code on 10 Dec. Not re-tested on a phone.
 ## 3. Priorities
 
 ### P0: fix before more features
-- [x] **Gifts and Guestbook boxes (S).** Hidden until built (10 Dec, not live yet).
-- [x] **Reminders switch (S).** Hidden until something sends them (10 Dec, not live yet).
+- [x] **Gifts and Guestbook boxes (S).** Hidden until built (10 Dec, live).
+- [x] **Reminders switch (S).** Hidden until something sends them (10 Dec, live).
 - [ ] **ICO registration (Prakash).** Pay the fee at ico.org.uk and send me the number.
 - [ ] **One full real test (Prakash and Claude, M).** Real phone, real TV, real photos: publish, open on the day, upload, TV, then after. This has never been done end to end.
 
 ### P1: the day and after
-- [ ] Bar that jumps to Welcome, Programme, Menu, Photos (S–M). One page, not hidden tabs, so it stays simple on slow phones and prints well. Hide "Menu" if there is none.
-- [ ] "Welcome to [title]" heading on the day (S). Gentler words for memorials.
-- [ ] Link preview words change: invitation, welcome, thank-you (S). Check on a real phone.
-- [ ] Two ready messages with the same link: "Send today's link" and "Send thank-you" (S). First check what the ready-made messages already cover.
-- [x] Photos per phone: 3, host chooses 1, 3, 5 or 10 (10 Dec). **Waiting:** run `0024_photos_per_phone.sql`, then push.
+- [x] Bar that jumps to Welcome, Programme, Menu, Photos (10 Dec). One page, not hidden tabs. A part you do not have has no button. The page is now in that order.
+- [x] "Welcome to [title]" heading on the day (10 Dec). Memorials: "Thank you for joining us".
+- [x] Link preview words change: invitation, welcome, thank-you (10 Dec). **Still to check** on a real phone. The preview picture does not change.
+- [x] Ready messages with the same link (10 Dec): thank-you was already there; added "On the day: welcome and plan" (not for memorials).
+- [x] Photos per phone: 3, host chooses 1, 3, 5 or 10 (10 Dec). Database file run and pushed 10 Dec.
 - [ ] After page: 12 best photos, host's picks first, then most loved (S).
 - [ ] Signature box (S).
 
@@ -81,4 +81,4 @@ Checked in the code on 10 Dec. Not re-tested on a phone.
 
 ## Progress log
 - 10 Dec 2026: plan written. No code changed. Safety job checked: Worker secrets are set, backup saved at 02:07, 8 nightly copies.
-- 10 Dec 2026: Gifts, Guestbook and Reminders hidden; photos per phone set to 3. Database checks 448 + 86 passed; looked at Settings and Photos at phone width with a stand-in database; not on a real phone. Not pushed.
+- 10 Dec 2026: Gifts, Guestbook and Reminders hidden; photos per phone set to 3. Database checks 448 + 86 passed; looked at Settings and Photos at phone width with a stand-in database; not on a real phone. Pushed after 0024 was run.

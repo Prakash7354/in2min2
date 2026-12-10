@@ -19,6 +19,7 @@ import { Rsvp } from "./rsvp";
 import { LiveNotices } from "./live-notices";
 import { ShareButton } from "./share-button";
 import { AddToCalendar } from "./add-to-calendar";
+import { DayBar } from "./day-bar";
 
 const token = (sp: Record<string, string | string[] | undefined>) => (typeof sp.g === "string" && /^[A-Za-z0-9]{16,64}$/.test(sp.g) ? sp.g : undefined);
 
@@ -38,13 +39,23 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[ty
   // Never listed, unless the host of a public event chose "Show on Google"
   // (owner, 23 Nov 2026); a personal link (?g=) is never listed either.
   const listed = !!d.searchable && !g;
+  // The same link says something new on the day and afterwards (owner,
+  // 10 Dec 2026). WhatsApp keeps the preview it made when a message was sent.
+  const name = d.title.trim() || page.title;
+  const stageTitle = d.sensitive || (page.view !== "live" && page.view !== "after") ? page.title
+    : page.view === "live" ? `Welcome · ${name}` : `Thank you · ${name}`;
+  const stageWords = page.view === "live"
+    ? [[d.toggles.schedule && d.functions.length ? "Today’s plan" : "Today’s details", d.toggles.photo_wall && "photos"].filter(Boolean).join(" and "), d.venueName].filter(Boolean).join(" · ")
+    : page.view === "after"
+      ? [d.sensitive ? "Messages and memories" : "Thank you for being there", d.toggles.photo_wall && "See the photos"].filter(Boolean).join(". ")
+      : description;
   return {
-    title: `${page.title} · in2min2`,
-    description,
+    title: `${stageTitle} · in2min2`,
+    description: stageWords,
     robots: listed ? { index: true, follow: true } : robots,
     ...(listed ? { alternates: { canonical: `/${type}/${slug}` } } : {}),
-    openGraph: { type: "website", siteName: "in2min2", title: page.title, description, images },
-    twitter: { card: images ? "summary_large_image" : "summary", title: page.title, description, images: images?.map((i) => i.url) },
+    openGraph: { type: "website", siteName: "in2min2", title: stageTitle, description: stageWords, images },
+    twitter: { card: images ? "summary_large_image" : "summary", title: stageTitle, description: stageWords, images: images?.map((i) => i.url) },
   };
 }
 
@@ -106,6 +117,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[t
       {(d.envelope || d.music) && (
         <Opening data={page.view === "after" ? { ...d, envelope: false } : d} title={page.title} to={page.viaGuestLink ? page.guestName : null} id={`${type}/${slug}`} />
       )}
+      {page.view === "live" && <DayBar d={d} photos={!!photos} />}
       <div className="mx-auto w-full max-w-2xl overflow-hidden sm:rounded-3xl sm:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]">
         <EventView data={page.data} view={page.view} now={serverNow()} anchors reply={reply} photos={photos}
           notice={<LiveNotices type={type} slug={slug} token={page.viaGuestLink ? g ?? null : null} />} />
