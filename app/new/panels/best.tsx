@@ -31,6 +31,7 @@ export function BestPhotos({ shown, eventId, state, say }: { shown: HostPhoto[];
   );
 
   return (
+    <div id="b2-best" style={{ scrollMarginTop: 70 }}>
     <Section icon="star" title={`Thank-you page: best ${BEST_MAX} photos`}
       line={chosen ? "Your own choice. Tap a photo to replace or remove it." : "Chosen for you: your favourites, then the most loved. Tap a photo to replace or remove it."}>
       <div className="b2-grid3">
@@ -71,5 +72,6 @@ export function BestPhotos({ shown, eventId, state, say }: { shown: HostPhoto[];
         </div>
       )}
     </Section>
+    </div>
   );
 }

@@ -1,0 +1,66 @@
+<!DOCTYPE html><meta charset="utf-8"><title>On the day builder, mock-up</title>
+<style>
+body{margin:0;padding:24px;background:#EDE6D8;font:14px/1.35 -apple-system,Helvetica,Arial,sans-serif;color:#1F1D2B}
+h1{margin:0 0 16px;font:700 22px Georgia,serif}
+.row{display:grid;grid-template-columns:repeat(4,320px);gap:20px;align-items:start}
+.cap{font-weight:800;margin:0 0 8px;font-size:15px}
+.ph{background:#FBF7EE;border:1px solid #DCCFA9;border-radius:30px;padding:14px;min-height:760px}
+.top{font:700 17px Georgia,serif;text-align:center;margin:4px 0 10px}
+.tabs{display:flex;gap:4px;margin-bottom:12px}
+.tabs b{flex:1;text-align:center;padding:9px 0;border-radius:999px;border:1px solid #CDBD8C;font-size:12px}
+.tabs b.on{background:#1F5A43;border-color:#1F5A43;color:#fff}
+.tabs b.live{background:#C81E2B;border-color:#C81E2B;color:#fff}
+.box{background:#fff;border-radius:16px;padding:11px;margin-bottom:10px;box-shadow:0 1px 4px #0001}
+.l{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7A5A12;margin-bottom:5px}
+.in{border:1px solid #DDD3BA;border-radius:10px;padding:8px 10px;margin-bottom:6px;background:#fff}
+.c{display:inline-block;border:1px solid #BFD0C6;background:#EEF4F0;border-radius:999px;padding:4px 10px;margin:0 4px 5px 0;font-size:12px;font-weight:700}
+.ph3{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pic{border:2px dashed #CDBD8C;border-radius:12px;height:68px;display:grid;place-items:center;color:#7A5A12;font-weight:800;font-size:12px;text-align:center}
+.pic.big{height:120px;grid-column:1/-1}
+.t{display:grid;grid-template-columns:62px 1fr 20px;gap:6px;align-items:center;margin-bottom:6px}
+.t .in{margin:0}
+.btn{background:linear-gradient(#E4C06A,#C9A044);border-radius:16px;text-align:center;font-weight:800;padding:12px;margin-top:6px}
+.qr{width:130px;height:130px;margin:6px auto;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0/16px 16px;border:8px solid #fff}
+.sw{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;font-weight:700}
+.sw i{width:34px;height:20px;border-radius:999px;background:#1F5A43}
+small{color:#6A6780}
+</style>
+<h1>One screen, "On the day page": four tabs, the same four your guests see</h1>
+<div class="row">
+<div><p class="cap">1. Welcome</p><div class="ph"><div class="top">On the day page</div>
+<div class="tabs"><b class="on">Welcome</b><b>Programme</b><b>Menu</b><b class="live">Live</b></div>
+<div class="box"><div class="l">Heading</div><div class="in">Welcome to Prakash’s 50th</div></div>
+<div class="box"><div class="l">Your welcome words</div><div class="in">So happy you are here. Please find a seat, enjoy the food and share your photos.</div><span class="c">Warm</span><span class="c">Formal</span><span class="c">Fun</span></div>
+<div class="box"><div class="l">Photos</div><div class="ph3"><div class="pic big">Main photo</div><div class="pic">+ Family</div><div class="pic">+ Family</div><div class="pic">+ Venue</div><div class="pic">+ Venue</div></div><small>Only on this page, not the invitation.</small></div>
+<div class="box"><div class="l">Note for the day</div><div class="in">Parking behind the hall. Toasts at 9pm.</div></div>
+<div class="btn">See this page</div></div></div>
+
+<div><p class="cap">2. Programme</p><div class="ph"><div class="top">On the day page</div>
+<div class="tabs"><b>Welcome</b><b class="on">Programme</b><b>Menu</b><b class="live">Live</b></div>
+<div class="box"><small>Filled in for a birthday. Change anything.</small></div>
+<div class="box">
+<div class="t"><div class="in">7:00</div><div class="in">Guests arrive</div>✕</div>
+<div class="t"><div class="in">8:00</div><div class="in">Food</div>✕</div>
+<div class="t"><div class="in">9:00</div><div class="in">Cake and toasts</div>✕</div>
+<div class="t"><div class="in">9:30</div><div class="in">Music and dancing</div>✕</div>
+<div class="t"><div class="in">11:30</div><div class="in">Party ends</div>✕</div></div>
+<div class="box"><div class="l">Tap to add</div><span class="c">+ Games</span><span class="c">+ Speeches</span><span class="c">+ Photos</span><span class="c">+ Raffle</span><span class="c">+ Your own</span></div>
+<div class="btn">See this page</div></div></div>
+
+<div><p class="cap">3. Menu</p><div class="ph"><div class="top">On the day page</div>
+<div class="tabs"><b>Welcome</b><b>Programme</b><b class="on">Menu</b><b class="live">Live</b></div>
+<div class="box"><div class="l">Which meal</div><span class="c">Dinner, 8pm</span><span class="c">+ Another meal</span></div>
+<div class="box"><div class="l">Starter</div><div class="in">Momo (V)</div><span class="c">+ Sekuwa</span><span class="c">+ Samosa</span><span class="c">+ Your own</span></div>
+<div class="box"><div class="l">Main</div><div class="in">Dal bhat (VG)</div><div class="in">Chicken curry</div><span class="c">+ Buffet</span><span class="c">+ Biryani</span><span class="c">+ Your own</span></div>
+<div class="box"><div class="l">Dessert</div><span class="c">+ Kheer</span><span class="c">+ Cake</span></div>
+<div class="box"><div class="l">Drinks</div><span class="c">+ Tea and coffee</span><span class="c">+ Soft drinks</span></div>
+<div class="btn">See this page</div></div></div>
+
+<div><p class="cap">4. Live</p><div class="ph"><div class="top">On the day page</div>
+<div class="tabs"><b>Welcome</b><b>Programme</b><b>Menu</b><b class="live">Live</b></div>
+<div class="box"><div class="l">Guests’ code and link</div><div class="qr"></div><span class="c">Copy link</span><span class="c">Send on WhatsApp</span></div>
+<div class="box"><div class="l">On a TV</div><div class="in">in2min2.com/tv, then X9K2B</div><span class="c">Open the TV wheel</span></div>
+<div class="box"><div class="l">Rules</div><div class="sw">Photos each guest <span>1 · <u>3</u> · 5 · 10</span></div><div class="sw">Comments <i></i></div><div class="sw">Check photos first <i></i></div><div class="sw">Open before the day <i></i></div></div>
+<div class="box"><div class="l">Paper for the tables</div><span class="c">Print the 4 pages</span><span class="c">Print table cards</span></div>
+<div class="btn">See this page</div></div></div>
+</div>

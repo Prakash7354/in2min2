@@ -1,0 +1,43 @@
+# Plan: building the "On the day" page
+
+10 December 2026. **Not built yet; waiting for your yes.** Picture: `docs/mockups/day-builder-1.png`.
+
+## The problem
+The guest's page has four tabs, but the builder has no matching place. Its rows only
+send the host to older screens (words, look, day plan, photos). The day page borrows the
+invitation's words and photos, so nothing is really *made* for the day.
+
+## The idea
+One link, three pages: **Invitation** (reply), **On the day** (enjoy), **After** (thank you).
+The builder gets one screen for the day page, with the **same four tabs** as the guest.
+What you type on a tab is what guests see on that tab. The preview follows the tab you are on.
+Each tab starts already filled from what you have entered, so you only change it.
+
+## What each tab holds
+
+| Tab | You build | Starts with |
+|---|---|---|
+| **Welcome** | Heading, your welcome words, main photo, up to 4 family or venue photos, a note for the day | "Welcome to [title]", ready-made words, your invitation photo |
+| **Programme** | Time and what, one line each; tap to add or remove | A suggested plan for your kind of event |
+| **Menu** | Meals, then Starter, Main, Side, Dessert, Drinks; tap a dish or type your own; (V) (VG) (GF) marks | Dish ideas for your kind of event |
+| **Live** | QR code and link, TV address, photos per guest, comments, checking, print | Already working; nothing to fill |
+
+Date and place come from **When and where**. A meal you add on **Menu** shows in the
+**Programme** at its time, so you never type it twice.
+
+## Where it lives
+Home › **The day** › **On the day page**. It replaces the **Day plan** tile.
+Welcome words and photos are then separate from the invitation's.
+
+## Build order (check each one before the next)
+1. The new screen with four tabs and a preview that follows; Programme and Menu built there.
+2. Welcome: its own words, note and photos.
+3. Live: code, link, TV and rules on the tab.
+4. The printed pages use the new Welcome content.
+
+No database file is needed. Not in this plan: AI writing the welcome words (later, if wanted),
+and the same style of screen for the After page.
+
+## Progress
+
+- **Step 1 built, 10 Dec 2026:** the On the day page with four coloured parts, the preview following the open part, Programme and Menu; the builder's home in three numbered stages (owner's request). Not pushed yet. Not tested on a real phone.

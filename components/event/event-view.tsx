@@ -42,7 +42,7 @@ const s = new Proxy({} as Record<string, string>, { get: (_, key) => `ev-${Strin
 // and photos aren't open.
 // builder: the builder's preview, where an empty tab says how to fill it.
 // tvHref: the day page's "Show on a TV" link (public events only).
-type Props = { printHref?: string; builder?: boolean; tvHref?: string; dayHref?: string; soon?: boolean; data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode; heading?: "h1" | "h2" };
+type Props = { dayTab?: DayTab["id"]; printHref?: string; builder?: boolean; tvHref?: string; dayHref?: string; soon?: boolean; data: EventViewData; view: EventStageView; now: number; thumb?: boolean; anchors?: boolean; reply?: ReactNode; photos?: ReactNode; notice?: ReactNode; heading?: "h1" | "h2" };
 
 // The event's colours and fonts as CSS variables. Also used by the photos
 // page, the TV slideshow and the table cards, which wear the event's design.
@@ -59,7 +59,7 @@ export function eventVars(p: Palette, textStyleKey: string, wash?: string | null
   } as CSSProperties;
 }
 
-export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false, builder = false, tvHref, printHref }: Props) {
+export default function EventView({ data, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false, builder = false, tvHref, printHref, dayTab }: Props) {
   const p = data.palette;
   const bd = backdropOf(data.backdrop);
   const base = eventVars(p, data.textStyle, data.wash);
@@ -86,7 +86,7 @@ export default function EventView({ data, view, now, thumb = false, anchors = fa
         {view !== "card" && notice}
         {view === "card" && <Card d={data} now={now} />}
         {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} h={heading} dayHref={dayHref} builder={builder} />}
-        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} h={heading} soon={soon} builder={builder} tvHref={tvHref} printHref={printHref} />}
+        {view === "live" && <Live d={data} now={now} a={anchors} photos={photos} thumb={thumb} h={heading} soon={soon} builder={builder} tvHref={tvHref} printHref={printHref} dayTab={dayTab} />}
         {view === "after" && <After d={data} a={anchors} photos={photos} thumb={thumb} h={heading} />}
       </div>
     </div>
@@ -802,7 +802,7 @@ export function shortDate(date: string): string {
 // (a small heading, not the whole invitation again), Programme, Menu and Live
 // (the photo wheel, loves and comments). No replies. Guests see only the tabs
 // with something in them; the builder's preview shows all, saying what to add.
-function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref }: { d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2"; soon: boolean; builder: boolean; tvHref?: string; printHref?: string }) {
+function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref, dayTab }: { dayTab?: DayTab["id"]; d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2"; soon: boolean; builder: boolean; tvHref?: string; printHref?: string }) {
   const { main, second, secondLang } = words(d);
   const story = main.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim());
   const H = h ?? "h1";
@@ -849,7 +849,7 @@ function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref }:
   const tabs: DayTab[] = [{ id: "welcome", label: "Welcome", panel: welcome }];
   if (d.toggles.schedule) tabs.push({ id: "programme", label: "Programme", panel: order
     ? <><RunningOrder d={d} now={now} live soon={soon} a={a} />{print}</>
-    : <ComingSoon>{builder ? "Add what happens when in Day plan." : "Today’s plan will appear here shortly. Please check back."}</ComingSoon> });
+    : <ComingSoon>{builder ? "Add what happens when under Programme." : "Today’s plan will appear here shortly. Please check back."}</ComingSoon> });
   if (d.toggles.schedule && d.toggles.menu && (meals.length > 0 || builder)) tabs.push({ id: "menu", label: "Menu", panel: meals.length ? (
     <section className={s.section} id={a ? "menu" : undefined}>
       {meals.map((f, i) => (
@@ -860,7 +860,7 @@ function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref }:
       ))}
       {print}
     </section>
-  ) : <ComingSoon>No dishes yet. In Day plan, open a meal and add them.</ComingSoon> });
+  ) : <ComingSoon>No dishes yet. Choose a meal under Menu.</ComingSoon> });
   if (d.toggles.photo_wall) tabs.push({ id: "live", label: "Live", panel: (
     <section className={s.section} id={a ? "photos" : undefined}>
       <Title icon="camera">{d.sensitive ? "Photos and memories" : "Photos from today"}</Title>
@@ -878,7 +878,7 @@ function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref }:
   return (
     <>
       <div className={s.banner} id={a ? "welcome" : undefined}>{soon ? "The page for the day" : d.sensitive ? "Today" : "Happening today"}</div>
-      <DayTabs tabs={tabs} links={a} />
+      <DayTabs tabs={tabs} links={a} show={dayTab} />
       <Footer d={d} />
     </>
   );

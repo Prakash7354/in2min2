@@ -11,6 +11,10 @@ import { AddChips } from "../ui";
 
 const MAX_DISHES = 20;
 const OTHER = "Other";
+// Diet marks, kept as part of the dish's name, e.g. "Momo (V)".
+const MARKS = ["V", "VG", "GF"];
+const marked = (dish: string, mark: string) => dish.includes(`(${mark})`);
+const toggleMark = (dish: string, mark: string) => (marked(dish, mark) ? dish.replace(`(${mark})`, "").replace(/\s+/g, " ").trim() : `${dish.trim()} (${mark})`);
 
 export function MenuEditor({ menu, onChange, suggestions }: {
   menu: MenuItem[]; onChange: (next: MenuItem[]) => void; suggestions: [string, string][];
@@ -38,12 +42,21 @@ export function MenuEditor({ menu, onChange, suggestions }: {
                 onChange={(e) => rename(g.at, e.target.value || OTHER)} />
             )}
             {g.at.map((i) => (
-              <div key={i} className="b2-dish">
-                <input className="b2-input b2-input-sm" value={menu[i].dish} maxLength={160} aria-label={`${g.course} dish`} placeholder="Dish, e.g. Dal bhat"
-                  onChange={(e) => onChange(menu.map((x, k) => (k === i ? { ...x, dish: e.target.value } : x)))} />
-                <button type="button" className="b2-round b2-round-sm" aria-label={`Remove ${menu[i].dish || "this dish"}`} onClick={() => onChange(menu.filter((_, k) => k !== i))}>
-                  <Icon name="close" className="" />
-                </button>
+              <div key={i} style={{ display: "grid", gap: 6 }}>
+                <div className="b2-dish">
+                  <input className="b2-input b2-input-sm" value={menu[i].dish} maxLength={160} aria-label={`${g.course} dish`} placeholder="Type a dish"
+                    onChange={(e) => onChange(menu.map((x, k) => (k === i ? { ...x, dish: e.target.value } : x)))} />
+                  <button type="button" className="b2-round b2-round-sm" aria-label={`Remove ${menu[i].dish || "this dish"}`} onClick={() => onChange(menu.filter((_, k) => k !== i))}>
+                    <Icon name="close" className="" />
+                  </button>
+                </div>
+                {menu[i].dish.trim() && (
+                  <div className="b2-marks" role="group" aria-label={`Marks for ${menu[i].dish}`}>
+                    {MARKS.map((m) => (
+                      <button key={m} type="button" aria-pressed={marked(menu[i].dish, m)} onClick={() => onChange(menu.map((x, k) => (k === i ? { ...x, dish: toggleMark(x.dish, m) } : x)))}>{m}</button>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
             {!full && ideas.length > 0 && (

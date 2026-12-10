@@ -1,156 +1,222 @@
 "use client";
 
-// The day plan (running order): a suggested plan for this kind of event in
-// one tap, timed from the start; quick-add chips; and a menu for each meal,
-// with popular dishes to tap. Guests see it in time order, with "On now" and
-// "Next" on the day.
+// The "On the day page" (owner, 10 Dec 2026, docs/PLAN-on-the-day-builder.md):
+// one screen with the same four parts guests get as tabs. Each opens in its own
+// colour, one at a time, and the preview shows that tab. Programme and Menu are
+// built here; Welcome and Live get their own content in steps 2 and 3.
 
-import { useState } from "react";
-import { Icon } from "@/components/icons";
+import { useState, type ReactNode } from "react";
+import { Icon, type IconName } from "@/components/icons";
 import type { Draft } from "@/lib/draft";
 import { EVENT_TYPES } from "@/lib/catalog";
 import { asksFood, formatTime, type MenuItem } from "@/lib/event-view";
 import { DEFAULT_RUN, MEAL_WORDS, RUN_SUGGESTIONS, nextTime } from "@/lib/running-order";
 import { useB2 } from "../context";
+import { DAY_PART_NAMES, setDayPart, useDayPart, type DayPart } from "../day-focus";
 import { MenuEditor } from "./menu-editor";
 import { DISHES, kindOf, planFor } from "../kinds";
 import { PanelShell } from "../panels";
 import { lookAtPhotos } from "./look";
 import { previewAt } from "./preview";
-import { AddChips, AiHead, Field, Note, Row, Section, Toggle } from "../ui";
+import { AddChips, Field, Note, Row, Toggle } from "../ui";
 
 type Item = Draft["functions"][number];
-const mealLine = (menu: MenuItem[]) => {
-  const n = menu.filter((m) => m.dish.trim()).length;
-  return n ? `Meal, ${n} ${n === 1 ? "dish" : "dishes"}` : "Meal: add the menu";
-};
 const MAX = 15;
+const MEALS = ["Dinner", "Lunch", "Snacks", "Breakfast"];
+const PARTS: DayPart[] = ["welcome", "programme", "menu", "live"];
+const emptyMenu = (): MenuItem[] => ["Starter", "Main", "Dessert", "Drinks"].map((course) => ({ course, dish: "" }));
+const dishes = (f: Item) => (f.meal ? (f.menu ?? []).filter((m) => m.dish.trim()).length : 0);
+const count = (n: number, one: string) => `${n} ${n === 1 ? one : `${one === "dish" ? "dishes" : `${one}s`}`}`;
 
 export function PlanPanel() {
   const { d, update, open } = useB2();
-  const community = d.scale === "community";
-  const [openId, setOpenId] = useState<string | null>(null);
-  const suggestions = RUN_SUGGESTIONS[d.eventType ?? ""] ?? DEFAULT_RUN;
-  const used = new Set(d.functions.map((f) => f.title.trim().toLowerCase()));
-  const full = d.functions.length >= MAX;
-  const suggested = planFor(d);
+  const shown = useDayPart();
+  const [closed, setClosed] = useState(false);
+  const at = closed ? null : shown;
+
   const edit = (id: string, patch: Partial<Item>) => update((x) => ({ ...x, functions: x.functions.map((f) => (f.id === id ? { ...f, ...patch } : f)) }));
-  const add = (title = "") => {
-    const id = `${Date.now().toString(36)}${d.functions.length}`;
-    update((x) => {
-      const meal = MEAL_WORDS.test(title);
-      return { ...x, functions: [...x.functions, { id, title, date: x.date, time: nextTime(x), place: "", note: "", meal, menu: meal ? [{ course: "Main", dish: "" }] : [] }] };
-    });
-    if (!title) setOpenId(id);
+  const remove = (id: string) => update((x) => ({ ...x, functions: x.functions.filter((f) => f.id !== id) }));
+  const add = (title: string, meal = MEAL_WORDS.test(title)) => update((x) => ({
+    ...x, functions: [...x.functions, { id: `${Date.now().toString(36)}${x.functions.length}`, title, date: x.date, time: nextTime(x), place: "", note: "", meal, menu: meal ? emptyMenu() : [] }],
+  }));
+
+  const go = (p: DayPart) => { setDayPart(p); setClosed(false); };
+  const see = () => { previewAt("live"); open("preview"); };
+
+  const things = d.functions.filter((f) => f.title.trim()).length;
+  const meals = d.functions.filter((f) => f.meal);
+  const dishCount = meals.reduce((n, f) => n + dishes(f), 0);
+  const photos = (d.cover ? 1 : 0) + (d.cover ? d.moreCovers?.length ?? 0 : 0);
+  const status: Record<DayPart, string> = {
+    welcome: photos ? count(photos, "photo") : "No photos yet",
+    programme: !d.toggles.schedule ? "Switched off" : things ? count(things, "thing") : "Nothing yet",
+    menu: !d.toggles.menu ? "Switched off" : dishCount ? count(dishCount, "dish") : "No dishes yet",
+    live: d.toggles.photo_wall ? "Photos on" : "Switched off",
   };
+
+  const part = (key: DayPart, icon: IconName, children: ReactNode) => {
+    const n = PARTS.indexOf(key);
+    const isOpen = at === key;
+    const next = PARTS[n + 1];
+    return (
+      <section className="b2-part" data-part={key} data-open={isOpen ? "" : undefined}>
+        <button type="button" className="b2-parthead" aria-expanded={isOpen}
+          onClick={(e) => {
+            if (isOpen) { setClosed(true); return; }
+            go(key);
+            // The part above closes, so bring this one's heading back into view.
+            const head = e.currentTarget;
+            window.setTimeout(() => head.scrollIntoView({ block: "start", behavior: "smooth" }), 30);
+          }}>
+          <span className="b2-partno" aria-hidden="true">{n + 1}</span>
+          <span className="b2-grow"><strong>{DAY_PART_NAMES[key]}</strong><small>{status[key]}</small></span>
+          <Icon name={icon} className="size-6" />
+          <span className="b2-partarrow" aria-hidden="true"><Icon name="next" className="size-5" /></span>
+        </button>
+        {isOpen && (
+          <div className="b2-partbody">
+            <p className="b2-here">You are on: <strong>On the day › {DAY_PART_NAMES[key]}</strong></p>
+            {children}
+            <div className="b2-partfoot">
+              <button type="button" className="b2-btn b2-secondary b2-seebtn" onClick={see}><Icon name="eye" className="" />See this page</button>
+              {next && <button type="button" className="b2-btn b2-primary" onClick={(e) => {
+                const section = e.currentTarget.closest(".b2-part")?.nextElementSibling;
+                go(next);
+                window.setTimeout(() => section?.scrollIntoView({ block: "start", behavior: "smooth" }), 30);
+              }}>Next: {DAY_PART_NAMES[next]}<Icon name="next" className="" /></button>}
+            </div>
+          </div>
+        )}
+      </section>
+    );
+  };
+
   return (
-    <PanelShell peek icon="clock" title={community ? "Programme" : "Day plan"}
-      line="What happens when, with a menu for each meal. Guests see it in time order; on the day it shows what's on now.">
-      {!d.toggles.schedule && (
-        <button type="button" className="b2-note b2-notebtn" data-tone="warn" onClick={() => open("settings")}>
-          <span>The {community ? "programme" : "running order"} is switched off, so guests won’t see it. Turn it on in Settings.</span><Icon name="next" className="size-5" />
-        </button>
-      )}
+    <PanelShell peek icon="clock" title="On the day page" line="The same four parts your guests get as tabs. Open one to build it.">
+      {part("welcome", "image", (
+        <>
+          {photos > 0 && (
+            <div className="b2-thumbs">
+              {[d.cover!, ...(d.moreCovers ?? [])].map((src, i) => (
+                // eslint-disable-next-line @next/next/no-img-element -- the host's own photos
+                <img key={i} className="b2-partpic" src={src} alt={i ? `Photo ${i + 1}` : "Main photo"} />
+              ))}
+            </div>
+          )}
+          <Row icon="image" label="Photos" line="Your main photo, and up to four of family or the venue." onClick={() => { lookAtPhotos(); open("look"); }} />
+          <Row icon="pen" label="Welcome words" line="For now, your invitation words." onClick={() => open("words")} />
+          <Row icon="calendar" label="Date and place" line={[d.date, d.venueName].filter(Boolean).length ? "From When and where." : "Add them in When and where."} onClick={() => open("details")} />
+          <p className="b2-small">Coming next: this page’s own words, photos and a note for the day.</p>
+        </>
+      ))}
 
-      {/* The four tabs guests get on the day, and where each is filled in. */}
-      <Section icon="eye" title="Your page on the day" line="Four tabs: Welcome, Programme, Menu and Live.">
-        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => { previewAt("live"); open("preview"); }}>
-          <Icon name="eye" className="" />See the page on the day
-        </button>
-        <Row icon="image" label="Welcome" line={`Your main photo, and up to four of family or the venue. ${d.moreCovers?.length ? `${d.moreCovers.length} added.` : "Tap to add them."}`} onClick={() => { lookAtPhotos(); open("look"); }} />
-        <Row icon="clock" label="Programme" line={d.functions.length ? "The steps below." : "Add the steps below."} onClick={() => document.getElementById("b2-steps")?.scrollIntoView({ behavior: "smooth" })} />
-        <Row icon="bowlfood" label="Menu" line={d.functions.some((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) ? "Dishes added. Tap a meal below to change them." : "Open a meal below and add dishes."} onClick={() => document.getElementById("b2-steps")?.scrollIntoView({ behavior: "smooth" })} />
-        <Row icon="camera" label="Live" line="Photos, loves and comments on the day." onClick={() => open("photos")} />
-        <Row icon="printer" label="Print programme and menu" line={d.publishedPath ? "On A4, as you last published it. Or save it as a PDF." : "Publish your page first, then print it from here."}
-          href={d.publishedPath ? `${d.publishedPath}/programme` : undefined} onClick={d.publishedPath ? undefined : () => open("publish")} />
-      </Section>
+      {part("programme", "clock", <Programme edit={edit} remove={remove} add={add} />)}
 
-      <span id="b2-steps" />
+      {part("menu", "bowlfood", <Menus edit={edit} add={add} />)}
 
-      {d.functions.length === 0 && (
-        <section className="b2-ai">
-          <AiHead title="Suggested schedule" line="Based on your event type and start time." />
-          <p className="b2-h3" style={{ fontWeight: 600, fontSize: 16 }}>{suggested.map((f) => `${formatTime(f.time).replace(":00", "")} ${f.title}`).join(" · ")}</p>
-          <button type="button" className="b2-btn b2-primary b2-block" onClick={() => update((x) => ({ ...x, functions: planFor(x) }))}>
-            Use this schedule
-          </button>
-          <p className="b2-caption">Timed from your start time{d.startTime ? ` (${formatTime(d.startTime)})` : ""}. Change any of it after.</p>
-        </section>
-      )}
-
-      {d.functions.length > 0 && (
-        <Section icon="list" title={`${d.functions.length} ${d.functions.length === 1 ? "thing" : "things"}`} line="Tap one to change its time, add a place or a menu.">
-          {d.functions.map((f) => (
-            <PlanItem key={f.id} f={f} d={d} open={openId === f.id} onToggle={() => setOpenId(openId === f.id ? null : f.id)}
-              edit={(patch) => edit(f.id, patch)} remove={() => update((x) => ({ ...x, functions: x.functions.filter((g) => g.id !== f.id) }))} />
-          ))}
-        </Section>
-      )}
-
-      {/* Food needs beside the meals (owner, 23 Nov 2026): on unless switched
-          off, e.g. for a bring-your-own event. The same switch as in Settings. */}
-      {d.toggles.rsvp && (
-        <Section icon="bowlfood" title="Food needs" line="When guests reply, they can tick vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free.">
-          <Toggle icon="bowlfood" label="Ask guests about food needs" line="Switch it off if you aren’t serving food, or it’s bring your own."
-            checked={asksFood(d.askFood, EVENT_TYPES.find((t) => t.key === d.eventType)?.sensitive ?? false)}
-            onChange={(v) => update((y) => ({ ...y, askFood: v }))} />
-        </Section>
-      )}
-
-      {!full && (
-        <Section icon="plus" title="Add">
-          <AddChips label="Quick add" items={suggestions.filter((t) => !used.has(t.toLowerCase()))} onAdd={(t) => add(t)} />
-          <button type="button" className="b2-btn b2-secondary" onClick={() => add()}><Icon name="plus" className="" />Something else</button>
-        </Section>
-      )}
+      {part("live", "camera", (
+        <>
+          <p className="b2-small">Guests add photos from their phones, love them and leave comments. Nothing to fill in.</p>
+          <Row icon="camera" label="Photos, rules, TV and table cards" line="How many photos each, checking, the TV address." onClick={() => open("photos")} />
+          <Row icon="printer" label="Print the day pages" line={d.publishedPath ? "Welcome, Programme, Menu and Live with its QR code, one page each." : "Publish your page first, then print from here."}
+            href={d.publishedPath ? `${d.publishedPath}/programme` : undefined} onClick={d.publishedPath ? undefined : () => open("publish")} />
+          <p className="b2-small">Coming next: the QR code and link right here.</p>
+        </>
+      ))}
     </PanelShell>
   );
 }
 
-function PlanItem({ f, d, open, onToggle, edit, remove }: {
-  f: Item; d: Draft; open: boolean; onToggle: () => void; edit: (patch: Partial<Item>) => void; remove: () => void;
-}) {
-  const menu = f.menu ?? [];
-  const setMenu = (next: MenuItem[]) => edit({ menu: next });
-  const otherDay = f.date && d.date && f.date !== d.date;
+function Programme({ edit, remove, add }: { edit: (id: string, patch: Partial<Item>) => void; remove: (id: string) => void; add: (title: string) => void }) {
+  const { d, update, open } = useB2();
+  const [more, setMore] = useState<string | null>(null);
+  const suggestions = RUN_SUGGESTIONS[d.eventType ?? ""] ?? DEFAULT_RUN;
+  const used = new Set(d.functions.map((f) => f.title.trim().toLowerCase()));
+  const full = d.functions.length >= MAX;
+  const suggested = planFor(d);
   return (
-    <div className="b2-subcard" data-open={open ? "" : undefined}>
-      <button type="button" className="b2-planrow" onClick={onToggle} aria-expanded={open}>
-        <span className="b2-plantime">{f.time ? formatTime(f.time).replace(":00", "") : "–"}</span>
-        <span className="b2-grow"><strong>{f.title || "Something new"}</strong>
-          {(f.meal || otherDay || f.place) && <small>{[f.meal && mealLine(menu), otherDay && "another day", f.place].filter(Boolean).join(" · ")}</small>}
-        </span>
-        <Icon name={open ? "close" : "pen"} className="size-5" />
-      </button>
-      {open && (
-        <div style={{ display: "grid", gap: 12 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 8.5rem) minmax(0, 1fr)", gap: 10 }}>
-            <Field label="Time"><input className="b2-input b2-input-sm" type="time" value={f.time} onChange={(e) => edit({ time: e.target.value })} /></Field>
-            <Field label="What">
-              <input className="b2-input b2-input-sm" list="b2-run" value={f.title} maxLength={80} placeholder="e.g. Welcome speech"
-                onChange={(e) => edit({ title: e.target.value })} />
-            </Field>
-          </div>
-          <datalist id="b2-run">{(RUN_SUGGESTIONS[d.eventType ?? ""] ?? DEFAULT_RUN).map((t) => <option key={t} value={t} />)}</datalist>
-          <Field label="Where, if somewhere else"><input className="b2-input b2-input-sm" value={f.place} maxLength={120} placeholder="e.g. Main hall" onChange={(e) => edit({ place: e.target.value })} /></Field>
-          {d.scale !== "personal" && (
-            <Field label="Date, if a different day"><input className="b2-input b2-input-sm" type="date" value={f.date} onChange={(e) => edit({ date: e.target.value })} /></Field>
-          )}
-          <Field label="A short note" aside={`${(f.note ?? "").length}/140`}>
-            <input className="b2-input b2-input-sm" value={f.note ?? ""} maxLength={140} placeholder="e.g. Tea and coffee in the foyer" onChange={(e) => edit({ note: e.target.value })} />
-          </Field>
-          <Toggle icon="bowlfood" label="It's a meal" line="Add what's on the menu" checked={!!f.meal}
-            onChange={(v) => edit({ meal: v, menu: v && !menu.length ? [{ course: "Main", dish: "" }] : menu })} />
-          {f.meal && (
-            <div className="b2-menu">
-              {!d.toggles.menu && <Note tone="warn">The food menu is switched off in Settings, so guests won’t see it.</Note>}
-              <MenuEditor menu={menu} onChange={setMenu} suggestions={DISHES[kindOf(d.eventType).dishes]} />
-              <p className="b2-small">Tip: mark dishes (V) vegetarian, (VG) vegan or (GF) gluten-free.</p>
-            </div>
-          )}
-          <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }} onClick={remove}><Icon name="trash" className="" />Remove</button>
+    <>
+      {!d.toggles.schedule && (
+        <button type="button" className="b2-note b2-notebtn" data-tone="warn" onClick={() => open("settings")}>
+          <span>The programme is switched off, so guests won’t see it. Turn it on in Settings.</span><Icon name="next" className="size-5" />
+        </button>
+      )}
+      {d.functions.length === 0 && (
+        <div className="b2-subcard" data-open="">
+          <p><strong>{suggested.map((f) => `${formatTime(f.time).replace(":00", "")} ${f.title}`).join(" · ")}</strong></p>
+          <button type="button" className="b2-btn b2-primary b2-block" onClick={() => update((x) => ({ ...x, functions: planFor(x) }))}>Use this plan</button>
+          <p className="b2-caption">Timed from your start time{d.startTime ? ` (${formatTime(d.startTime)})` : ""}. Change any of it after.</p>
         </div>
       )}
-    </div>
+      {d.functions.map((f) => (
+        <div key={f.id} className="b2-subcard">
+          <div className="b2-progrow">
+            <input className="b2-input b2-input-sm" type="time" aria-label="Time" value={f.time} onChange={(e) => edit(f.id, { time: e.target.value })} />
+            <input className="b2-input b2-input-sm" aria-label="What happens" value={f.title} maxLength={80} placeholder="What happens" onChange={(e) => edit(f.id, { title: e.target.value })} />
+            <button type="button" className="b2-round b2-round-sm" aria-label={`Remove ${f.title || "this line"}`} onClick={() => remove(f.id)}><Icon name="close" className="" /></button>
+          </div>
+          <button type="button" className="b2-morebtn" aria-expanded={more === f.id} onClick={() => setMore(more === f.id ? null : f.id)}>
+            {more === f.id ? "Less" : [f.place, f.note].filter(Boolean).join(" · ") || "+ Place or note"}
+          </button>
+          {more === f.id && (
+            <div style={{ display: "grid", gap: 10 }}>
+              <Field label="Where, if somewhere else"><input className="b2-input b2-input-sm" value={f.place} maxLength={120} placeholder="e.g. Main hall" onChange={(e) => edit(f.id, { place: e.target.value })} /></Field>
+              {d.scale !== "personal" && (
+                <Field label="Date, if a different day"><input className="b2-input b2-input-sm" type="date" value={f.date} onChange={(e) => edit(f.id, { date: e.target.value })} /></Field>
+              )}
+              <Field label="A short note" aside={`${(f.note ?? "").length}/140`}>
+                <input className="b2-input b2-input-sm" value={f.note ?? ""} maxLength={140} placeholder="e.g. Tea and coffee in the foyer" onChange={(e) => edit(f.id, { note: e.target.value })} />
+              </Field>
+            </div>
+          )}
+        </div>
+      ))}
+      {!full && (
+        <>
+          <AddChips label="Tap to add" items={suggestions.filter((t) => !used.has(t.toLowerCase()))} onAdd={add} />
+          <button type="button" className="b2-btn b2-secondary" onClick={() => add("")}><Icon name="plus" className="" />Your own line</button>
+        </>
+      )}
+    </>
+  );
+}
+
+function Menus({ edit, add }: { edit: (id: string, patch: Partial<Item>) => void; add: (title: string, meal: boolean) => void }) {
+  const { d, update, open } = useB2();
+  const meals = d.functions.filter((f) => f.meal);
+  const used = new Set(meals.map((f) => f.title.trim().toLowerCase()));
+  // A step already in the programme under that name gets the menu, not a second line.
+  const addMeal = (title: string) => {
+    const step = d.functions.find((f) => f.title.trim().toLowerCase() === title.toLowerCase());
+    if (step) edit(step.id, { meal: true, menu: step.menu?.length ? step.menu : emptyMenu() });
+    else add(title, true);
+  };
+  return (
+    <>
+      {!d.toggles.menu && (
+        <button type="button" className="b2-note b2-notebtn" data-tone="warn" onClick={() => open("settings")}>
+          <span>The food menu is switched off, so guests won’t see it. Turn it on in Settings.</span><Icon name="next" className="size-5" />
+        </button>
+      )}
+      {!meals.length && <Note>Choose a meal to start its menu. It also appears in your programme.</Note>}
+      {meals.map((f) => (
+        <div key={f.id} className="b2-subcard" data-open="">
+          <div className="b2-progrow">
+            <input className="b2-input b2-input-sm" type="time" aria-label="Time of the meal" value={f.time} onChange={(e) => edit(f.id, { time: e.target.value })} />
+            <input className="b2-input b2-input-sm" aria-label="Name of the meal" value={f.title} maxLength={80} placeholder="e.g. Dinner" onChange={(e) => edit(f.id, { title: e.target.value })} />
+            <button type="button" className="b2-round b2-round-sm" aria-label={`Remove the ${f.title || "meal"} menu`} onClick={() => edit(f.id, { meal: false, menu: [] })}><Icon name="close" className="" /></button>
+          </div>
+          <div className="b2-menu">
+            <MenuEditor menu={f.menu?.length ? f.menu : emptyMenu()} onChange={(menu) => edit(f.id, { menu })} suggestions={DISHES[kindOf(d.eventType).dishes]} />
+          </div>
+        </div>
+      ))}
+      {d.functions.length < MAX && <AddChips label={meals.length ? "Another meal" : "Which meal?"} items={MEALS.filter((m) => !used.has(m.toLowerCase()))} onAdd={addMeal} />}
+      {d.toggles.rsvp && (
+        <Toggle icon="bowlfood" label="Ask guests about food needs" line="On the invitation’s reply: vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free."
+          checked={asksFood(d.askFood, EVENT_TYPES.find((t) => t.key === d.eventType)?.sensitive ?? false)}
+          onChange={(v) => update((y) => ({ ...y, askFood: v }))} />
+      )}
+    </>
   );
 }

@@ -18,8 +18,9 @@ import { TYPE_ART } from "./kinds";
 import type { Panel } from "./nav";
 import { YourEventsChip } from "./events";
 import { InstallNudge } from "./install";
+import { previewAt } from "./panels/preview";
 import { TopButtons } from "./sheets";
-import { BottomBar, Brand, Hint, markHint, PANEL_HUE, PANEL_TONE, spring, TONE_GROUP, type Tone, toneStyle, useHint } from "./ui";
+import { BottomBar, Brand, Hint, markHint, spring, type Tone, toneStyle, useHint } from "./ui";
 
 export function Home() {
   const b = useB2();
@@ -85,51 +86,51 @@ export function Home() {
           </button>
         )}
 
+        {/* Three stages, in the order they happen (owner, 10 Dec 2026). */}
         <div className="b2-groups">
-          <Group tone="plum">
-            <Tile span icon="pen" label="Invitation words" delay={0.04} panel="words" hint={!live ? { id: "home-words", label: "Check your words" } : undefined}
+          <Stage no={1} tone="plum" title="Invitation" when="Before the day: invite and collect replies">
+            <Tile tone="plum" span icon="pen" label="Invitation words" delay={0.04} panel="words" hint={!live ? { id: "home-words", label: "Check your words" } : undefined}
               line={b.ai.busy === "all" ? "Generating text…" : d.wordsBy === "ai" ? "AI-generated. Tap to review and edit." : d.wordsBy === "host" ? "Written by you. Tap to edit." : "Default text. Generate better wording with AI."}>
               {d.wordsBy !== "ai" && d.wordsBy !== "host" && <span className="b2-tagline"><Icon name="sparkle" className="" />AI assistant</span>}
             </Tile>
-            <Tile icon="palette" label="Look" delay={0.08} panel="look">
+            <Tile tone="plum" icon="palette" label="Look" delay={0.06} panel="look">
               <span style={{ display: "flex", gap: 6 }} aria-hidden="true">
                 {[p.main, p.accent, p.soft].map((c, i) => <i key={i} className="b2-swatch" style={{ background: c }} />)}
               </span>
             </Tile>
-            <Tile icon="people" label={d.scale === "community" ? "Organiser" : "People"} delay={0.12} panel="people"
+            <Tile tone="plum" icon="people" label={d.scale === "community" ? "Organiser" : "People"} delay={0.08} panel="people"
               line={d.scale === "community" ? (d.organiserName || "Who's organising") : people ? `${people} ${people === 1 ? "name" : "names"} on the page` : "Names and family"} />
-          </Group>
-
-          <Group tone="teal">
-            <Tile icon="message" label="Reply dashboard" delay={0.1} panel="replies"
+            <Tile tone="plum" icon="calendar" label="When and where" delay={0.1} panel="details"
+              line={[when || "Add the date", d.venueName || "Add the place"].join(" · ")} />
+            <Tile tone="plum" icon="envelope" label="Who's invited" delay={0.12} panel="guests"
+              line={(d.inviteWay ?? (d.scale === "community" ? "open" : "personal")) === "personal" ? "Personal: each guest's name on their envelope"
+                : d.inviteWay === "shared" ? "One shared link for family and friends" : "An open invitation for anyone"} />
+            <Tile tone="plum" span icon="message" label="Reply dashboard" delay={0.14} panel="replies"
               big={r ? String(r.coming) : undefined} tag={b.replies.fresh ? `+${b.replies.fresh} new` : undefined}
               ring={r && r.replies > 0 ? <MiniDonut slices={answerSlices(r)} /> : undefined}
               line={!d.toggles.rsvp ? "Switched off" : r ? `coming · ${r.maybe} maybe` : live ? (b.session ? "Loading…" : "Sign in to see") : "Open once published"} />
-            <Tile icon="envelope" label="Who's invited" delay={0.14} panel="guests"
-              line={(d.inviteWay ?? (d.scale === "community" ? "open" : "personal")) === "personal" ? "Personal: each guest's name on their envelope"
-                : d.inviteWay === "shared" ? "One shared link for family and friends" : "An open invitation for anyone"} />
-            <Tile span icon="megaphone" label="Announce" delay={0.18} panel="announce"
-              line={live ? "Tell guests news: running late, car park full, a weather plan" : "Short updates for guests, once your page is published"} />
-          </Group>
+          </Stage>
 
-          <Group tone="pine">
-            <Tile icon="calendar" label="When and where" delay={0.2} panel="details"
-              line={[when || "Add the date", d.venueName || "Add the place"].join(" · ")} />
-            <Tile icon="clock" label={d.scale === "community" ? "Programme" : "Day plan"} delay={0.24} panel="plan"
-              big={plan.length ? String(plan.length) : undefined}
-              line={plan.length ? `first: ${plan[0].title}` : "Add what happens when"} />
-          </Group>
-
-          <Group tone="burgundy">
-            <Tile span icon="images" label="Photos" delay={0.28} panel="photos"
+          <Stage no={2} tone="pine" title="On the day" when="Welcome, programme, menu and live photos">
+            <Tile tone="pine" span icon="clock" label="On the day page" delay={0.18} panel="plan"
+              line={plan.length ? `${plan.length} in the programme · first: ${plan[0].title}` : "Build Welcome, Programme, Menu and Live"} />
+            <Tile tone="pine" icon="images" label="Photos" delay={0.2} panel="photos"
               big={onWall !== null ? String(onWall) : undefined} tag={b.photos.needsYou ? `${b.photos.needsYou} need you` : undefined}
               line={!d.toggles.photo_wall ? "Switched off" : onWall !== null ? "on the wall" : live ? (b.session ? "Loading…" : "Sign in to see") : "Try the photo wheel now"} />
-          </Group>
+            <Tile tone="pine" icon="megaphone" label="Announce" delay={0.22} panel="announce"
+              line={live ? "Tell guests news: running late, car park full" : "Short updates, once published"} />
+          </Stage>
 
-          <Group tone="slate">
-            <Tile span icon="switches" label="Settings" delay={0.32} panel="settings"
+          <Stage no={3} tone="burgundy" title="After the day" when="Thank you, with the best photos">
+            <Tile tone="burgundy" icon="pen" label="Thank-you words" delay={0.26} panel="words" onClick={() => scrollSoon('[data-word="post_event_thank_you"]')} line="What your page says afterwards" />
+            <Tile tone="burgundy" icon="star" label="Best 12 photos" delay={0.28} panel="photos" onClick={() => scrollSoon("#b2-best")} line="Chosen for you; change any" />
+            <Tile tone="burgundy" span icon="eye" label="See the thank-you page" delay={0.3} panel="preview" onClick={() => previewAt("after")} line="As guests will get it" />
+          </Stage>
+
+          <div className="b2-bento">
+            <Tile tone="slate" span icon="switches" label="Settings" delay={0.32} panel="settings"
               line={`${on} switched on · ${d.isPrivate ? "private" : "public"}`} />
-          </Group>
+          </div>
         </div>
       </main>
       <BottomBar>
@@ -143,25 +144,37 @@ export function Home() {
   );
 }
 
-// A group of tiles under a small heading in the group's colour (Your invitation, Your guests, The day…).
-function Group({ tone, children }: { tone: Tone; children: ReactNode }) {
+// Once the panel has opened, bring the part asked for into view.
+function scrollSoon(selector: string) {
+  window.setTimeout(() => document.querySelector(selector)?.scrollIntoView({ block: "start", behavior: "smooth" }), 450);
+}
+
+// One stage of the event: a numbered card in its own colour, with an arrow on
+// to the next, so the host always knows where they are.
+function Stage({ no, tone, title, when, children }: { no: 1 | 2 | 3; tone: Tone; title: string; when: string; children: ReactNode }) {
   return (
-    <section className="b2-group" style={toneStyle(tone)} aria-label={TONE_GROUP[tone]}>
-      <h2 className="b2-grp">{TONE_GROUP[tone]}</h2>
-      <div className="b2-bento">{children}</div>
-    </section>
+    <>
+      <section className="b2-flow" style={toneStyle(tone)} aria-label={`${no}. ${title}`}>
+        <header className="b2-flowhead">
+          <span className="b2-flowno" aria-hidden="true">{no}</span>
+          <span><h2>{title}</h2><p>{when}</p></span>
+        </header>
+        <div className="b2-bento">{children}</div>
+      </section>
+      {no < 3 && <span className="b2-flowarrow" aria-hidden="true">↓</span>}
+    </>
   );
 }
 
-function Tile({ icon, label, big, line, tag, span, panel, delay, children, hint, ring }: {
+function Tile({ icon, label, big, line, tag, span, panel, delay, children, hint, ring, tone, onClick }: {
   icon: IconName; label: string; big?: string; line?: string; tag?: string; span?: boolean;
-  panel: Panel; delay: number; children?: ReactNode; hint?: { id: string; label: string }; ring?: ReactNode;
+  panel: Panel; delay: number; children?: ReactNode; hint?: { id: string; label: string }; ring?: ReactNode; tone: Tone; onClick?: () => void;
 }) {
   const b = useB2();
-  const colour = PANEL_HUE[panel];
+  const colour = `var(--tone-${tone})`;
   return (
-    <motion.button type="button" className="b2-tile" data-span={span ? "2" : undefined} onClick={() => { if (hint) markHint(hint.id); b.open(panel); }}
-      style={toneStyle(PANEL_TONE[panel])}
+    <motion.button type="button" className="b2-tile" data-span={span ? "2" : undefined} onClick={() => { if (hint) markHint(hint.id); onClick?.(); b.open(panel); }}
+      style={toneStyle(tone)}
       initial={{ y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay }} whileTap={{ scale: 0.97 }}>
       {tag && <span className="b2-tag">{tag}</span>}
       {hint && <Hint id={hint.id} label={hint.label} style={{ right: 16, top: 12 }} />}

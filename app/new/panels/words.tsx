@@ -158,7 +158,7 @@ function WordBox({ k, d, second, secondCode }: { k: CopyKey; d: Draft; second?: 
     return long ? <textarea rows={k === "landing_page_story" ? 9 : k === "guest_note_box" ? 3 : 5} {...props} /> : <input {...props} />;
   };
   return (
-    <div className="b2-wordbox" data-busy={busy ? "" : undefined} data-by={by}>
+    <div className="b2-wordbox" data-word={k} data-busy={busy ? "" : undefined} data-by={by}>
       <p className="b2-label" style={{ margin: 0 }}>{f.label}</p>
       {box("copy", d.languages[0])}
       <p className="b2-byline">

@@ -96,10 +96,10 @@ export default function Guide() {
           </Step>
 
           <Step n={2} tag={t(2)} icon="pen" title="Change anything, any time"
-            line="Your event home has a tile for everything: the words, when and where, the day plan, the look, people. Tap one, change it, tap Done."
+            line="Your event home has a tile for everything: the words, when and where, the on the day page, the look, people. Tap one, change it, tap Done."
             try={{ href: "/new", label: "Open my event" }}>
             <div className="b2-guidetiles" aria-hidden="true">
-              {([["pen", "Invitation words", "#ffb627"], ["calendar", "When and where", "#22b8cf"], ["clock", "Day plan", "#45c486"], ["palette", "Look", "#a99dff"]] as [IconName, string, string][]).map(([i, l, c]) => (
+              {([["pen", "Invitation words", "#ffb627"], ["calendar", "When and where", "#22b8cf"], ["clock", "On the day page", "#45c486"], ["palette", "Look", "#a99dff"]] as [IconName, string, string][]).map(([i, l, c]) => (
                 <span key={l}><i style={{ background: c }}><Icon name={i} className="" /></i>{l}</span>
               ))}
             </div>

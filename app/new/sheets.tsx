@@ -23,6 +23,7 @@ import { totals } from "../builder/replies";
 import { MISSING_PANEL, useB2, type B2 } from "./context";
 import type { Panel } from "./nav";
 import { dateLine } from "./kinds";
+import { useDayPart } from "./day-focus";
 import { previewAt } from "./panels/preview";
 import { DRAFT } from "@/components/legal/legal-page";
 import { EventsBody } from "./events";
@@ -139,7 +140,7 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
   steps.push(hasOrder && order
     ? { key: "order", icon: "list", label: order.label, when: `The week before${day("order") ? ` · ${day("order")}` : ""}`, what: "Opens the page at the running order, with the menu.", text: order.text, url: link + (order.hash ?? "") }
     : { key: "order", icon: "list", label: community ? "The programme" : "The running order", when: "The week before", what: "What happens when, and the menu.",
-        locked: { why: "Add your day plan first.", label: community ? "Add the programme" : "Add the day plan", run: () => void fromSheet("plan") } });
+        locked: { why: "Add your programme first.", label: "Add the programme", run: () => void fromSheet("plan") } });
   const where = find("where");
   steps.push(where
     ? { key: "where", icon: "pin", label: where.label, when: `The day before${day("where") ? ` · ${day("where")}` : ""}`, what: "Opens the map, directions and parking.", text: where.text, url: link + (where.hash ?? "") }
@@ -265,6 +266,7 @@ function PreviewBody() {
   const b = useB2();
   const fromSheet = useFromSheet();
   const { d, now } = b;
+  const dayPart = useDayPart();
   // The whole page first, as guests get it after the envelope (owner, 23 Nov
   // 2026: the details matter as much as the card); the card alone is one tap.
   // From Day plan or Photos it opens on the day itself (owner, 10 Dec 2026: few steps).
@@ -275,7 +277,7 @@ function PreviewBody() {
     <div style={{ display: "grid", gap: 14 }}>
       <Chips label="Which to see" small value={view} onChange={(v) => v && setView(v)}
         options={[{ key: "page", label: "What guests see", icon: "layout" }, { key: "card", label: "Card only", icon: "envelope" }, { key: "live", label: "On the day", icon: "clock" }]} />
-      <div className="b2-previewframe"><EventView data={toViewData(d)} view={view} now={now} builder /></div>
+      <div className="b2-previewframe"><EventView data={toViewData(d)} view={view} dayTab={b.nav.panel === "plan" ? dayPart : undefined} now={now} builder /></div>
       <p className="b2-small">
         {!d.eventId ? "Only you can see this until you publish." : unpublishedChanges(d) ? "Your guests still see the last version you published, until you update it." : "This is what your guests see now."}
       </p>
@@ -318,8 +320,8 @@ export function updates(b: B2): Update[] {
     const noThanks = !d.copy.post_event_thank_you.trim();
     items.push({ tone: noPlan || noThanks ? "todo" : "info", icon: "clock",
       title: `Your event is ${soon === 0 ? "today" : soon === 1 ? "tomorrow" : `in ${soon} days`}`,
-      line: `Check your day plan${noPlan ? " (it's empty)" : ""} and your thank-you words${noThanks ? " (not written yet)" : ""}. Guests use the same link on the day and afterwards.`,
-      action: noPlan ? { label: "Day plan", panel: "plan" } : { label: "Thank-you words", panel: "words" } });
+      line: `Check your programme${noPlan ? " (it's empty)" : ""} and your thank-you words${noThanks ? " (not written yet)" : ""}. Guests use the same link on the day and afterwards.`,
+      action: noPlan ? { label: "Programme", panel: "plan" } : { label: "Thank-you words", panel: "words" } });
   }
   // How long it stays online, and where to close it sooner (0015).
   const until = b.replies.usage?.hosting_until;

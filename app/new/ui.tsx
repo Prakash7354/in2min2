@@ -24,19 +24,15 @@ export const spring = { type: "spring", stiffness: 420, damping: 38, mass: 0.9 }
 // brighter in the dark one), so one place changes them for both.
 export type Tone = "plum" | "teal" | "pine" | "burgundy" | "slate" | "gold";
 export const PANEL_TONE: Record<Panel, Tone> = {
-  words: "plum", look: "plum", people: "plum",
-  guests: "teal", replies: "teal", announce: "teal",
-  details: "pine", plan: "pine",
-  photos: "burgundy",
+  // The three stages: 1 the invitation, 2 on the day, 3 after (owner, 10 Dec 2026).
+  words: "plum", look: "plum", people: "plum", details: "plum", guests: "plum", replies: "plum",
+  plan: "pine", photos: "pine", announce: "pine",
   settings: "slate",
   publish: "gold", preview: "gold",
 };
 export const TONE_GROUP: Record<Tone, string> = {
-  plum: "Your invitation", teal: "Your guests", pine: "The day", burgundy: "Memories", slate: "Behind the scenes", gold: "Go live",
+  plum: "1 · Invitation", teal: "Your guests", pine: "2 · On the day", burgundy: "3 · After the day", slate: "Behind the scenes", gold: "Go live",
 };
-export const PANEL_HUE: Record<Panel, string> = Object.fromEntries(
-  (Object.keys(PANEL_TONE) as Panel[]).map((p) => [p, `var(--tone-${PANEL_TONE[p]})`]),
-) as Record<Panel, string>;
 // The style that gives an area's colour (and the right colour for words on it) to everything inside.
 export function toneStyle(tone: Tone): CSSProperties {
   return { "--b2-hue": `var(--tone-${tone})`, "--b2-on-hue": tone === "gold" ? "#1b1a2e" : "#fff", "--b2-eyebrow": tone === "gold" ? "#1b1a2e" : "#f7e8b8" } as CSSProperties;

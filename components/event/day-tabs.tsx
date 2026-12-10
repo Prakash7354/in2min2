@@ -11,13 +11,16 @@ export type DayTab = { id: "welcome" | "programme" | "menu" | "live"; label: str
 
 const HASH: Record<string, DayTab["id"]> = { welcome: "welcome", where: "welcome", "running-order": "programme", menu: "menu", photos: "live" };
 
-export function DayTabs({ tabs, links }: { tabs: DayTab[]; links: boolean }) {
-  const [at, setAt] = useState<DayTab["id"]>("welcome");
+// show: the builder's preview follows the part the host is building.
+export function DayTabs({ tabs, links, show: wanted }: { tabs: DayTab[]; links: boolean; show?: DayTab["id"] }) {
+  const [at, setAt] = useState<DayTab["id"]>(wanted ?? "welcome");
   // A part is drawn when first opened and then kept, so the photo wheel isn't
   // drawn while hidden, or started again each time.
-  const [seen, setSeen] = useState<DayTab["id"][]>(["welcome"]);
+  const [seen, setSeen] = useState<DayTab["id"][]>([wanted ?? "welcome"]);
   const top = useRef<HTMLDivElement>(null);
   const show = (id: DayTab["id"]) => { setAt(id); setSeen((x) => (x.includes(id) ? x : [...x, id])); };
+  const [asked, setAsked] = useState(wanted);
+  if (wanted !== asked) { setAsked(wanted); if (wanted) show(wanted); }
 
   useEffect(() => {
     if (!links) return;
