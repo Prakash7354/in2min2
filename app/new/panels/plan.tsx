@@ -9,14 +9,14 @@ import { useState, type ReactNode } from "react";
 import { Icon, type IconName } from "@/components/icons";
 import type { Draft } from "@/lib/draft";
 import { EVENT_TYPES } from "@/lib/catalog";
-import { asksFood, formatTime, type MenuItem } from "@/lib/event-view";
+import { asksFood, dayPhotos, formatTime, type MenuItem } from "@/lib/event-view";
 import { DEFAULT_RUN, MEAL_WORDS, RUN_SUGGESTIONS, nextTime } from "@/lib/running-order";
 import { useB2 } from "../context";
-import { DAY_PART_NAMES, setDayPart, useDayPart, type DayPart } from "../day-focus";
+import { DAY_PART_NAMES, setDayPart, setStage, useDayPart, type DayPart } from "../day-focus";
+import { Welcome } from "./welcome";
 import { MenuEditor } from "./menu-editor";
 import { DISHES, kindOf, planFor } from "../kinds";
 import { PanelShell } from "../panels";
-import { lookAtPhotos } from "./look";
 import { previewAt } from "./preview";
 import { AddChips, Field, Note, Row, Toggle } from "../ui";
 
@@ -40,15 +40,15 @@ export function PlanPanel() {
     ...x, functions: [...x.functions, { id: `${Date.now().toString(36)}${x.functions.length}`, title, date: x.date, time: nextTime(x), place: "", note: "", meal, menu: meal ? emptyMenu() : [] }],
   }));
 
-  const go = (p: DayPart) => { setDayPart(p); setClosed(false); };
+  const go = (p: DayPart) => { setDayPart(p); setStage("live"); setClosed(false); };
   const see = () => { previewAt("live"); open("preview"); };
 
   const things = d.functions.filter((f) => f.title.trim()).length;
   const meals = d.functions.filter((f) => f.meal);
   const dishCount = meals.reduce((n, f) => n + dishes(f), 0);
-  const photos = (d.cover ? 1 : 0) + (d.cover ? d.moreCovers?.length ?? 0 : 0);
+  const photos = dayPhotos(d).length;
   const status: Record<DayPart, string> = {
-    welcome: photos ? count(photos, "photo") : "No photos yet",
+    welcome: photos ? count(photos, "photo") : d.day?.words ? "Your words" : "Ready-made words",
     programme: !d.toggles.schedule ? "Switched off" : things ? count(things, "thing") : "Nothing yet",
     menu: !d.toggles.menu ? "Switched off" : dishCount ? count(dishCount, "dish") : "No dishes yet",
     live: d.toggles.photo_wall ? "Photos on" : "Switched off",
@@ -93,22 +93,7 @@ export function PlanPanel() {
 
   return (
     <PanelShell peek icon="clock" title="On the day page" line="The same four parts your guests get as tabs. Open one to build it.">
-      {part("welcome", "image", (
-        <>
-          {photos > 0 && (
-            <div className="b2-thumbs">
-              {[d.cover!, ...(d.moreCovers ?? [])].map((src, i) => (
-                // eslint-disable-next-line @next/next/no-img-element -- the host's own photos
-                <img key={i} className="b2-partpic" src={src} alt={i ? `Photo ${i + 1}` : "Main photo"} />
-              ))}
-            </div>
-          )}
-          <Row icon="image" label="Photos" line="Your main photo, and up to four of family or the venue." onClick={() => { lookAtPhotos(); open("look"); }} />
-          <Row icon="pen" label="Welcome words" line="For now, your invitation words." onClick={() => open("words")} />
-          <Row icon="calendar" label="Date and place" line={[d.date, d.venueName].filter(Boolean).length ? "From When and where." : "Add them in When and where."} onClick={() => open("details")} />
-          <p className="b2-small">Coming next: this page’s own words, photos and a note for the day.</p>
-        </>
-      ))}
+      {part("welcome", "image", <Welcome />)}
 
       {part("programme", "clock", <Programme edit={edit} remove={remove} add={add} />)}
 

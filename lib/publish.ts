@@ -4,6 +4,7 @@
 // Row Level Security and the column grants decide what is allowed, exactly as
 // the 149 database checks prove; nothing here can set a plan or a price.
 
+import { dayText } from "@/lib/event-view";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS } from "@/lib/ai/copy";
 import { language, musicOf, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
@@ -148,6 +149,12 @@ export async function publishDraft(sb: SupabaseClient, d: Draft): Promise<Publis
   if (envelopeShapeOf(d.envShape)) settings.envelope_shape = d.envShape; else delete settings.envelope_shape;
   if (envelopeDecoOf(d.envDeco)) settings.envelope_deco = d.envDeco; else delete settings.envelope_deco;
   { const pr = parentsOf(d.parents); if (pr.length) settings.parents = pr; else delete settings.parents; }
+  // The Welcome tab's words; its photo keys are written after upload (media-upload.ts).
+  {
+    const kept = (settings.day as { keys?: unknown } | undefined)?.keys;
+    const day = { ...dayText(d.day), ...(Array.isArray(kept) && kept.length ? { keys: kept } : {}) };
+    if (Object.keys(day).length) settings.day = day; else delete settings.day;
+  }
   if (d.searchable && !d.isPrivate) settings.search = true; else delete settings.search;
   // The reply-by date guests see (lib/reply-by.ts). A date that was worked out
   // is saved as "N days before" too, so the draft keeps following the event.

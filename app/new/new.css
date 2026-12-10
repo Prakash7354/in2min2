@@ -1102,11 +1102,9 @@ a.b2-row { color: var(--b2-text); }
   .b2[data-side] .b2-peek { display: none; }
   .b2[data-side] .b2-bento { grid-template-columns: 1fr 1fr; }
   .b2[data-side] .b2-side {
-    display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px;
+    display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 18px;
     position: sticky; top: 16px; height: calc(100dvh - 32px); padding-top: 8px;
   }
-  .b2-sidehead { display: grid; gap: 10px; }
-  .b2-sideviews { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .b2-sidephone {
     overflow-y: auto; border-radius: 34px; background: var(--b2-s1);
     box-shadow: 0 0 0 10px var(--b2-s2), 0 0 0 11px var(--b2-s3), var(--b2-shadow);
@@ -1426,7 +1424,6 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-here { margin: 0; font-size: 13px; color: var(--b2-text-2); }
 .b2-partfoot { display: flex; flex-wrap: wrap; gap: 10px; }
 .b2-partfoot > * { flex: 1 1 140px; }
-.b2-partpic { width: 76px; height: 76px; object-fit: cover; border-radius: 12px; }
 .b2-progrow { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) auto; gap: 8px; align-items: center; }
 .b2-progrow .b2-input { min-width: 0; padding-left: 10px; padding-right: 6px; }
 .b2-morebtn { justify-self: start; padding: 4px 0; border: 0; background: none; color: var(--b2-text-2); font: inherit; font-size: 14px; font-weight: 700; text-align: left; text-decoration: underline; cursor: pointer; }
@@ -1436,3 +1433,21 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 /* On a laptop the preview is beside the parts, so the button isn't needed. */
 #b2[data-side] .b2-seebtn { display: none; }
 
+/* ── Preview: the three stages on one line, same names and colours as Home ── */
+.b2-stagebar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.b2-stagebar button {
+  min-height: 40px; padding: 4px 6px; border-radius: 12px; white-space: nowrap; cursor: pointer;
+  border: 2px solid color-mix(in srgb, var(--b2-hue) 60%, transparent); background: color-mix(in srgb, var(--b2-hue) 10%, var(--b2-bg));
+  color: var(--b2-text); font: inherit; font-size: 13px; font-weight: 800;
+}
+.b2-stagebar button[aria-pressed="true"] { background: var(--b2-hue); border-color: var(--b2-hue); color: #fff; }
+.b2-peek .b2-peek-label { background: var(--b2-hue, rgba(20, 18, 34, 0.8)); color: #fff; white-space: nowrap; }
+.b2-daypic { position: relative; display: block; }
+.b2-daypic > button:first-child { display: block; padding: 0; border: 2px solid transparent; border-radius: 14px; background: none; cursor: pointer; }
+.b2-daypic > button:first-child:disabled { cursor: default; }
+.b2-daypic[data-main] > button:first-child { border-color: #c9a24e; }
+.b2-daypic img { display: block; width: 76px; height: 76px; object-fit: cover; border-radius: 12px; }
+.b2-daypic[data-borrowed] img { opacity: 0.75; }
+.b2-daypic-x { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #1b1a2e; color: #fff; cursor: pointer; }
+.b2-daypic-x svg { width: 14px; height: 14px; }
+.b2-peek-stage { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding-bottom: 18px; background: var(--b2-hue); color: #fff; font-family: var(--font-display); font-size: 34px; font-weight: 700; }

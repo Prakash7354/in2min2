@@ -19,6 +19,7 @@ import type { Panel } from "./nav";
 import { YourEventsChip } from "./events";
 import { InstallNudge } from "./install";
 import { previewAt } from "./panels/preview";
+import { setStage } from "./day-focus";
 import { TopButtons } from "./sheets";
 import { BottomBar, Brand, Hint, markHint, spring, type Tone, toneStyle, useHint } from "./ui";
 
@@ -72,7 +73,7 @@ export function Home() {
               </span>
             )}
           </div>
-          <button type="button" className="b2-stage b2-cardbtn" style={{ padding: 0 }} onClick={() => b.open("preview")} aria-label="See it as guests will, full-screen">
+          <button type="button" className="b2-stage b2-cardbtn" style={{ padding: 0 }} onClick={() => { setStage("page"); b.open("preview"); }} aria-label="See it as guests will, full-screen">
             <span className="b2-float" style={{ width: "100%" }}><EventView data={toViewData(d)} view="card" now={now} thumb /></span>
           </button>
         </motion.section>
@@ -173,7 +174,12 @@ function Tile({ icon, label, big, line, tag, span, panel, delay, children, hint,
   const b = useB2();
   const colour = `var(--tone-${tone})`;
   return (
-    <motion.button type="button" className="b2-tile" data-span={span ? "2" : undefined} onClick={() => { if (hint) markHint(hint.id); onClick?.(); b.open(panel); }}
+    <motion.button type="button" className="b2-tile" data-span={span ? "2" : undefined} onClick={() => {
+        if (hint) markHint(hint.id);
+        // The preview then shows the stage this tile belongs to.
+        if (tone !== "slate") setStage(tone === "pine" ? "live" : tone === "burgundy" ? "after" : "page");
+        onClick?.(); b.open(panel);
+      }}
       style={toneStyle(tone)}
       initial={{ y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay }} whileTap={{ scale: 0.97 }}>
       {tag && <span className="b2-tag">{tag}</span>}

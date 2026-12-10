@@ -13,7 +13,7 @@ import { eventFontVariables } from "@/components/event/fonts";
 import { WallMessage } from "@/components/photos/wall-frame";
 import { QrCode } from "@/components/qr-code";
 import { contrast } from "@/lib/catalog";
-import { formatDate, formatTime, runningOrder } from "@/lib/event-view";
+import { formatDate, formatTime, runningOrder, dayPhotos, DAY_WORDS, DAY_WORDS_MEMORIAL } from "@/lib/event-view";
 import { getPublicEvent } from "@/lib/public-event";
 import { siteOrigin } from "@/lib/public-wall";
 import { courseGroups } from "@/lib/running-order";
@@ -44,7 +44,9 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
   const tv = everyone.kind === "event" && everyone.tvPath ? everyone.tvPath : null;
   const when = [d.date && formatDate(d.date), formatTime(d.startTime)].filter(Boolean).join(", ");
   const title = d.title.trim() || page.title;
-  const story = (d.copy.landing_page_story?.trim() || d.copy.card_invite_body?.trim() || "").split(/\n\s*\n/).filter((x) => x.trim());
+  // The same Welcome content guests see on the day.
+  const story = (d.day?.words?.trim() || (d.sensitive ? DAY_WORDS_MEMORIAL : DAY_WORDS[0][1])).split(/\n+/).filter((x) => x.trim());
+  const photos = dayPhotos(d);
 
   // Paper is white, so the words are always dark: a dark design's gold and
   // cream can't be read there. The headings keep the design's deep colour.
@@ -67,19 +69,19 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
       </div>
       <div className="print-doc" style={style}>
         <section className="print-page print-welcome">
-          <p className="print-kick">{d.sensitive ? "Thank you for joining us" : "Welcome to"}</p>
-          <h1>{title}</h1>
+          {!d.day?.heading && <p className="print-kick">{d.sensitive ? "Thank you for joining us" : "Welcome to"}</p>}
+          <h1>{d.day?.heading || title}</h1>
           {(when || d.venueName) && <p>{[when, d.venueName].filter(Boolean).join(" · ")}</p>}
           {/* eslint-disable-next-line @next/next/no-img-element -- the host's own photos, already sized */}
-          {d.cover && <img className="print-photo" src={d.cover} alt="" />}
+          {photos[0] && <img className="print-photo" src={photos[0]} alt="" />}
           {story.map((x, i) => <p key={i} className="print-story">{x}</p>)}
-          {d.moreCovers.length > 0 && (
+          {photos.length > 1 && (
             <div className="print-family">
               {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
-              {d.moreCovers.map((src, i) => <img key={i} src={src} alt="" />)}
+              {photos.slice(1).map((src, i) => <img key={i} src={src} alt="" />)}
             </div>
           )}
-          {d.copy.guest_note_box?.trim() && <p className="print-note">{d.copy.guest_note_box}</p>}
+          {d.day?.note && <p className="print-note">{d.day.note}</p>}
         </section>
 
         {items && (

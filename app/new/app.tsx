@@ -29,6 +29,7 @@ import { applyLook, designOf, suggestedSlug, suggestedWords, titleFor } from "./
 import { useNav, type Nav, type Screen } from "./nav";
 import { PanelView } from "./panels";
 import { previewAt } from "./panels/preview";
+import { useStageFromPanel } from "./day-focus";
 import { QuickScreen, quickSteps } from "./quick";
 import { Sheets } from "./sheets";
 import { SidePreview } from "./side";
@@ -87,6 +88,7 @@ export default function Builder2() {
   const replies = useReplies(draft.eventId, session);
   const photos = usePhotos(draft.eventId, session, draft.scale, sensitive);
   const { nav, dir, go, back: navBack, replace } = useNav(() => startPlace(draft));
+  useStageFromPanel(nav.panel);
 
   const update = useCallback((fn: (d: Draft) => Draft) => setDraft((d) => derive(d, fn(d))), []);
 
@@ -277,13 +279,13 @@ export default function Builder2() {
       const next = {
         ...x, slug: x.slug || r.path.split("/")[2] || d.slug, eventId: r.eventId, publishedPath: r.path, shortPath: r.shortPath,
         offerClaimed: x.offerClaimed || !!r.offer?.ok, quickDone: true,
-        ...(m.ok ? { coverKey: m.coverKey, shareKey: m.shareKey, mediaHash: m.mediaHash, heroKeys: m.heroKeys, heroHash: m.heroHash } : {}),
+        ...(m.ok ? { coverKey: m.coverKey, shareKey: m.shareKey, mediaHash: m.mediaHash, heroKeys: m.heroKeys, heroHash: m.heroHash, dayKeys: m.dayKeys, dayHash: m.dayHash } : {}),
       };
       return { ...next, publishedHash: fingerprint(next) };
     });
     const photoNote = !m.ok
       ? `Your page is published, but the photo and the WhatsApp picture couldn't be saved yet. Press "Update my page" to try again. (Details for Claude Code: ${m.message})`
-      : m.heroNote ? `Your page is published, but the extra photos at the top couldn't be saved yet. Press "Update my page" to try again. (Details for Claude Code: ${m.heroNote})` : null;
+      : m.heroNote || m.dayNote ? `Your page is published, but some of the extra photos couldn't be saved yet. Press "Update my page" to try again. (Details for Claude Code: ${m.heroNote ?? m.dayNote})` : null;
     setPub({ busy: false, error: null, note: [r.offer?.message, photoNote].filter(Boolean).join(" ") || null, done: true, first: !d0.eventId });
     say(d0.eventId ? "Your page is updated." : "Published! Now share it.");
     // The first time: close this panel, land on the event Home, and open Share.

@@ -19,7 +19,8 @@ import { backdropOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, he
 import { fingerprint, newDraft, unpublishedChanges, type Draft } from "@/lib/draft";
 import { creditChoice, parentsOf } from "@/lib/event-view";
 import { mediaUrl } from "@/lib/media";
-import { heroFingerprint, mediaFingerprint } from "@/lib/media-upload";
+import { dayFingerprint, heroFingerprint, mediaFingerprint } from "@/lib/media-upload";
+import { dayKeysOf, dayText } from "@/lib/event-view";
 import { utcToZoned } from "@/lib/time";
 
 export type MyEvent = {
@@ -169,6 +170,7 @@ export async function loadEvent(sb: SupabaseClient, id: string): Promise<{ ok: t
     coverFit: (e.cover_fit as Draft["coverFit"]) ?? "fill",
     moreCovers: coverKey ? heroKeys.map((k) => mediaUrl(k)).filter((u): u is string => !!u) : [],
     heroMotion: heroMotionOf(e.hero_motion as string | undefined),
+    ...(settings.day ? { day: { ...dayText(settings.day), photos: dayKeysOf(settings.day).map((k) => mediaUrl(k)).filter((u): u is string => !!u) }, dayKeys: dayKeysOf(settings.day) } : {}),
     toggles: { ...base.toggles, ...Object.fromEntries((Object.keys(TOGGLE_DEFAULTS) as ToggleKey[]).filter((k) => typeof t[k] === "boolean").map((k) => [k, t[k]])) },
     slug,
     isPrivate: e.is_private === true,
@@ -205,7 +207,7 @@ export async function loadEvent(sb: SupabaseClient, id: string): Promise<{ ok: t
     heroKeys,
   };
   // Marked as matching what's live, so the Home says "Live" until something changes.
-  const ready = { ...d, mediaHash: mediaFingerprint(d), heroHash: heroFingerprint(d) };
+  const ready = { ...d, mediaHash: mediaFingerprint(d), heroHash: heroFingerprint(d), dayHash: dayFingerprint(d) };
   return { ok: true, draft: { ...ready, publishedHash: fingerprint(ready) } };
 }
 
@@ -252,7 +254,7 @@ export function shelve(draft: Draft): true | "no-photos" | false {
   const key = shelfKey(d);
   const rest = readShelf().filter((s) => s.key !== key).slice(0, 11);
   if (writeShelf([{ key, savedAt: Date.now(), draft: d }, ...rest])) return true;
-  const lighter: Draft = { ...d, cover: d.coverKey ? d.cover : null, moreCovers: d.coverKey ? d.moreCovers : [] };
+  const lighter: Draft = { ...d, cover: d.coverKey ? d.cover : null, moreCovers: d.coverKey ? d.moreCovers : [], ...(d.day && !d.dayKeys?.length ? { day: { ...d.day, photos: [] } } : {}) };
   return writeShelf([{ key, savedAt: Date.now(), draft: lighter }, ...rest]) ? "no-photos" : false;
 }
 

@@ -10,7 +10,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Draft } from "@/lib/draft";
 import { toViewData } from "@/lib/draft";
-import { formatDate, formatTime, monogram, type EventViewData } from "@/lib/event-view";
+import { DAY_PHOTOS_MAX, dayText, formatDate, formatTime, monogram, type EventViewData } from "@/lib/event-view";
 import { MEDIA_BUCKET, mediaUrl } from "@/lib/media";
 
 function djb2(s: string): string {
@@ -144,7 +144,7 @@ export async function drawShareImage(v: EventViewData): Promise<Blob | null> {
 }
 
 export type MediaResult =
-  | { ok: true; coverKey: string | null; shareKey: string | null; mediaHash: string; heroKeys: string[]; heroHash: string; heroNote: string | null }
+  | { ok: true; coverKey: string | null; shareKey: string | null; mediaHash: string; heroKeys: string[]; heroHash: string; heroNote: string | null; dayKeys: string[]; dayHash: string; dayNote: string | null }
   | { ok: false; message: string };
 
 // What the preview picture shows, and the showcase photos, as short
@@ -160,13 +160,17 @@ export function heroFingerprint(d: Draft): string {
   return djb2(JSON.stringify([more.map((u) => djb2(u)), d.heroMotion ?? "zoomin"]));
 }
 
+export function dayFingerprint(d: Draft): string {
+  return djb2(JSON.stringify((d.day?.photos ?? []).slice(0, DAY_PHOTOS_MAX).map((u) => djb2(u))));
+}
+
 export async function saveMedia(sb: SupabaseClient, d: Draft, eventId: string): Promise<MediaResult> {
   const coverHash = d.cover ? djb2(d.cover) : "none";
   const shows = mediaFingerprint(d);
   const store = sb.storage.from(MEDIA_BUCKET);
   if (d.mediaHash === shows && d.shareKey && d.shareKey.startsWith(eventId)) {
     const hero = await saveShowcase(sb, d, eventId, d.coverKey ?? null);
-    return { ok: true, coverKey: d.coverKey ?? null, shareKey: d.shareKey, mediaHash: shows, ...hero };
+    return { ok: true, coverKey: d.coverKey ?? null, shareKey: d.shareKey, mediaHash: shows, ...hero, ...(await saveDayPhotos(sb, d, eventId)) };
   }
 
   const old = [d.coverKey, d.shareKey].filter((k): k is string => !!k && k.startsWith(eventId));
@@ -197,7 +201,7 @@ export async function saveMedia(sb: SupabaseClient, d: Draft, eventId: string): 
   const gone = old.filter((k) => k !== coverKey && k !== shareKey && !(d.heroKeys ?? []).includes(k));
   if (gone.length) await store.remove(gone);
   const hero = await saveShowcase(sb, d, eventId, coverKey);
-  return { ok: true, coverKey, shareKey, mediaHash: shows, ...hero };
+  return { ok: true, coverKey, shareKey, mediaHash: shows, ...hero, ...(await saveDayPhotos(sb, d, eventId)) };
 }
 
 // The up-to-four more photos at the top of the page, and how they change
@@ -234,4 +238,42 @@ async function saveShowcase(sb: SupabaseClient, d: Draft, eventId: string, cover
   const gone = had.filter((k) => !keys.includes(k) && k !== coverKey);
   if (gone.length) await store.remove(gone);
   return { heroKeys: keys, heroHash, heroNote: null };
+}
+
+// The Welcome tab's own photos. Their keys sit in feature_toggles.settings.day
+// beside its words, so no database change is needed. A problem here never
+// stops publishing.
+async function saveDayPhotos(sb: SupabaseClient, d: Draft, eventId: string): Promise<{ dayKeys: string[]; dayHash: string; dayNote: string | null }> {
+  const photos = (d.day?.photos ?? []).slice(0, DAY_PHOTOS_MAX);
+  const dayHash = dayFingerprint(d);
+  const had = (d.dayKeys ?? []).filter((k) => k.startsWith(eventId));
+  if (d.dayHash === dayHash || (!photos.length && !had.length)) return { dayKeys: had, dayHash, dayNote: null };
+
+  const store = sb.storage.from(MEDIA_BUCKET);
+  const keys: string[] = [];
+  const failed = async (message: string) => {
+    const fresh = keys.filter((k) => !had.includes(k));
+    if (fresh.length) await store.remove(fresh);
+    return { dayKeys: had, dayHash: d.dayHash ?? "", dayNote: message };
+  };
+  for (const photo of photos) {
+    const hash = djb2(photo);
+    const same = had.find((k) => (k.includes(`/cover-${hash.slice(0, 6)}`) || photo === mediaUrl(k)) && !keys.includes(k));
+    if (same) { keys.push(same); continue; }
+    const blob = await (await fetch(photo)).blob();
+    const key = `${eventId}/cover-${hash.slice(0, 6)}${rand()}.jpg`;
+    const up = await store.upload(key, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
+    if (up.error) return failed(up.error.message);
+    keys.push(key);
+  }
+  const cur = await sb.from("feature_toggles").select("settings").eq("event_id", eventId).maybeSingle();
+  if (cur.error) return failed(cur.error.message);
+  const settings = { ...((cur.data?.settings as Record<string, unknown> | null) ?? {}) };
+  const day: Record<string, unknown> = { ...dayText(settings.day), ...(keys.length ? { keys } : {}) };
+  if (Object.keys(day).length) settings.day = day; else delete settings.day;
+  const r = await sb.from("feature_toggles").update({ settings }).eq("event_id", eventId);
+  if (r.error) return failed(r.error.message);
+  const gone = had.filter((k) => !keys.includes(k));
+  if (gone.length) await store.remove(gone);
+  return { dayKeys: keys, dayHash, dayNote: null };
 }

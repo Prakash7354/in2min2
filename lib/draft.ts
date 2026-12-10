@@ -21,7 +21,7 @@ import {
 } from "@/lib/catalog";
 import { replyByOf, shortDate } from "@/lib/reply-by";
 import { utcToZoned } from "@/lib/time";
-import { asksFood, parentsOf, creditFor, defaultCredit, type CreditChoice, type EventViewData, type InviteWay, type ViewFunction, type ViewPerson } from "@/lib/event-view";
+import { asksFood, parentsOf, creditFor, defaultCredit, type CreditChoice, type EventViewData, type InviteWay, type ViewFunction, type ViewPerson, type DayWelcome } from "@/lib/event-view";
 
 export type Draft = {
   v: 1;
@@ -63,6 +63,9 @@ export type Draft = {
   coverFit: CoverFit;
   moreCovers: string[];   // up to four more photos for the top of the page (0007), data: URLs
   heroMotion: HeroMotion; // how they change
+  day?: DayWelcome;       // the Welcome tab on the day; its photos are data: URLs until uploaded
+  dayKeys?: string[];     // those photos in storage
+  dayHash?: string;       // what they were made from
   toggles: Record<ToggleKey, boolean>;
   slug: string;
   isPrivate: boolean;
@@ -319,13 +322,14 @@ export function slugOk(slug: string): boolean {
 // say "you have changes that aren't live yet". The photo isn't sent yet
 // (photo storage comes later), so it's left out.
 const LOCAL_ONLY = ["step", "checked", "eventId", "publishedPath", "shortPath", "offerClaimed", "publishedHash", "cover", "offerCode",
-  "coverKey", "shareKey", "mediaHash", "moreCovers", "heroKeys", "heroHash", "quickAt", "quickDone", "wordsBy", "copyBy", "milestone", "inviteWay", "localId"] as const;
+  "coverKey", "shareKey", "mediaHash", "moreCovers", "dayKeys", "dayHash", "heroKeys", "heroHash", "quickAt", "quickDone", "wordsBy", "copyBy", "milestone", "inviteWay", "localId"] as const;
 export function fingerprint(d: Draft): string {
   const rest: Record<string, unknown> = { ...d };
   for (const k of LOCAL_ONLY) delete rest[k];
   // The showcase photos (0007) count as a change, by a cheap signature rather
   // than the whole pictures.
   if (d.moreCovers?.length) rest.photoSig = [d.cover, ...d.moreCovers].map((u) => (u ? `${u.length}${u.slice(-40)}` : "")).join("|");
+  if (d.day?.photos?.length) rest.day = { ...d.day, photos: d.day.photos.map((u) => `${u.length}${u.slice(-40)}`) };
   const s = JSON.stringify(rest);
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = (Math.imul(h, 33) ^ s.charCodeAt(i)) >>> 0;
@@ -414,6 +418,7 @@ export function toViewData(d: Draft): EventViewData {
     coverFit: d.coverFit,
     moreCovers: d.cover ? d.moreCovers ?? [] : [],
     heroMotion: heroMotionOf(d.heroMotion),
+    day: d.day,
     toggles: d.toggles,
     hideBranding: plan(d.plan).hideBranding,
     credit: creditFor(d.credit, defaultCredit({ scale: d.scale, sensitive: t?.sensitive ?? false, organiserName: d.organiserName, family: d.family })),

@@ -10,8 +10,7 @@ import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
 import { isStationery, partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf, isBuilt } from "@/lib/catalog";
 import {
   daysUntil, directionsUrl, formatDate, formatTime, monogram, runningOrder,
-  type EventStageView, type EventViewData, type MenuItem,
-} from "@/lib/event-view";
+  type EventStageView, type EventViewData, type MenuItem, dayPhotos, DAY_WORDS, DAY_WORDS_MEMORIAL } from "@/lib/event-view";
 import { courseGroups } from "@/lib/running-order";
 import { Icon, type IconName } from "@/components/icons";
 import { PreviewWheel } from "@/components/photos/preview-wheel";
@@ -803,8 +802,12 @@ export function shortDate(date: string): string {
 // (the photo wheel, loves and comments). No replies. Guests see only the tabs
 // with something in them; the builder's preview shows all, saying what to add.
 function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref, dayTab }: { dayTab?: DayTab["id"]; d: EventViewData; now: number; a: boolean; photos?: ReactNode; thumb: boolean; h?: "h1" | "h2"; soon: boolean; builder: boolean; tvHref?: string; printHref?: string }) {
-  const { main, second, secondLang } = words(d);
-  const story = main.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim());
+  const { secondLang } = words(d);
+  const photos5 = dayPhotos(d);
+  const own = !!d.day?.photos?.length;
+  const heading = d.day?.heading?.trim();
+  const hello = (d.day?.words?.trim() || (d.sensitive ? DAY_WORDS_MEMORIAL : DAY_WORDS[0][1])).split(/\n+/).filter((x) => x.trim());
+  const note = d.day?.note?.trim();
   const H = h ?? "h1";
   const order = d.toggles.schedule && d.functions.length > 0;
   const meals = d.toggles.menu && order ? d.functions.filter((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : [];
@@ -814,29 +817,29 @@ function Live({ d, now, a, photos, thumb, h, soon, builder, tvHref, printHref, d
       {soon && <ComingSoon>This page is still being prepared, so please check back. It goes live on the day.</ComingSoon>}
       <section className={`${s.section} ${s.story}`}>
         {/* The main photo alone here: the others have their own places below. */}
-        <div className={s.dayHead}><Photo d={{ ...d, moreCovers: [], photoStyle: d.photoStyle === "polaroid" || d.photoStyle === "scatter" ? "arch" : d.photoStyle }} /></div>
+        <div className={s.dayHead}><Photo d={{ ...d, cover: photos5[0] ?? null, coverFit: own ? "fill" : d.coverFit, moreCovers: [], photoStyle: d.photoStyle === "polaroid" || d.photoStyle === "scatter" ? "arch" : d.photoStyle }} /></div>
         <H className={s.welcome}>
-          {d.sensitive ? "Thank you for joining us" : <><small>Welcome to</small>{d.title.trim() || "our day"}</>}
+          {heading || (d.sensitive ? "Thank you for joining us" : <><small>Welcome to</small>{d.title.trim() || "our day"}</>)}
         </H>
-        {story.length ? story.map((para, i) => <p key={i}>{para}</p>) : main.card_invite_body && <p>{main.card_invite_body}</p>}
-        {second?.landing_page_story?.trim() && (
+        {hello.map((para, i) => <p key={i}>{para}</p>)}
+        {secondLang && d.day?.second?.trim() && (
           <div className={s.storySecond} lang={secondLang}>
-            {second.landing_page_story.split(/\n\s*\n/).filter((x) => x.trim()).map((para, i) => <p key={i}>{para}</p>)}
+            {d.day.second.split(/\n+/).filter((x) => x.trim()).map((para, i) => <p key={i}>{para}</p>)}
           </div>
         )}
-        {d.moreCovers.length > 0 ? (
-          <div className={s.family}>{d.moreCovers.slice(0, 4).map((src, i) => <Still key={i} src={src} />)}</div>
-        ) : builder && <p className={s.muted}>Family and venue photos go here. Add up to four in Look, under Photos.</p>}
+        {photos5.length > 1 ? (
+          <div className={s.family}>{photos5.slice(1).map((src, i) => <Still key={i} src={src} />)}</div>
+        ) : builder && <p className={s.muted}>Family and venue photos go here. Add up to four under Welcome.</p>}
       </section>
-      <People d={d} />
-      {main.guest_note_box && (
+      {note && (
         <section className={s.section}>
           <p className={s.note}>
             <span className={s.noteIcon} aria-hidden="true">i</span>
-            <span>{main.guest_note_box}<Second text={second?.guest_note_box} lang={secondLang} /></span>
+            <span>{note}</span>
           </p>
         </section>
       )}
+      <People d={d} />
       <WhenWhere d={d} a={a} />
     </>
   );

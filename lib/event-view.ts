@@ -112,6 +112,7 @@ export type EventViewData = {
   cover: string | null; // image URL (a data: URL while it's a draft)
   moreCovers: string[];  // up to four more photos for the top of the page (0007)
   heroMotion: HeroMotion; // how they change from one to the next
+  day?: DayWelcome;       // the Welcome tab on the day
   coverFit: CoverFit;   // fill the space, or show the whole picture (logos, posters)
   toggles: Record<ToggleKey, boolean>;
   hideBranding: boolean;
@@ -119,6 +120,41 @@ export type EventViewData = {
 };
 
 export type EventStageView = "card" | "page" | "live" | "after";
+
+// The Welcome tab on the day: its own words, note and photos, apart from the
+// invitation (owner, 10 Dec 2026). Left empty, ready-made words and the
+// invitation's photos are used. photos: the first is the main one, then up to four.
+export type DayWelcome = { heading?: string; words?: string; second?: string; note?: string; photos?: string[] };
+export const DAY_LIMITS = { heading: 60, words: 600, note: 200 } as const;
+export const DAY_PHOTOS_MAX = 5;
+export const DAY_WORDS: [string, string][] = [
+  ["Warm", "We are so happy you are here with us today. Make yourself at home, enjoy the day and share your photos with us."],
+  ["Formal", "Welcome, and thank you for joining us today. We are honoured to have you with us."],
+  ["Fun", "You made it! Grab a drink, say hello and take plenty of photos."],
+];
+export const DAY_WORDS_MEMORIAL = "Thank you for being with us today. Please share your memories and photos.";
+
+// The text parts only, trimmed and cut to length; empty ones left out.
+export function dayText(raw: unknown): Omit<DayWelcome, "photos"> {
+  const from = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const out: Omit<DayWelcome, "photos"> = {};
+  for (const [key, max] of [["heading", DAY_LIMITS.heading], ["words", DAY_LIMITS.words], ["second", DAY_LIMITS.words], ["note", DAY_LIMITS.note]] as const) {
+    const v = from[key];
+    if (typeof v === "string" && v.trim()) out[key] = v.trim().slice(0, max);
+  }
+  return out;
+}
+
+export function dayKeysOf(raw: unknown): string[] {
+  const keys = (raw as { keys?: unknown } | null | undefined)?.keys;
+  return Array.isArray(keys) ? keys.filter((k): k is string => typeof k === "string").slice(0, DAY_PHOTOS_MAX) : [];
+}
+
+// The Welcome tab's photos: its own, or the invitation's when it has none.
+export function dayPhotos(d: { day?: DayWelcome; cover: string | null; moreCovers?: string[] }): string[] {
+  const own = (d.day?.photos ?? []).filter(Boolean);
+  return (own.length ? own : d.cover ? [d.cover, ...(d.moreCovers ?? [])] : []).slice(0, DAY_PHOTOS_MAX);
+}
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

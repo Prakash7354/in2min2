@@ -41,3 +41,4 @@ and the same style of screen for the After page.
 ## Progress
 
 - **Step 1 built, 10 Dec 2026:** the On the day page with four coloured parts, the preview following the open part, Programme and Menu; the builder's home in three numbered stages (owner's request). Not pushed yet. Not tested on a real phone.
+- **Step 2 built, 10 Dec 2026:** Welcome's own heading, words, photos (main + 4) and note, saved with the event (no database file); the printed Welcome page uses them. The preview's three buttons now match the Home stages and follow what is being built. Not tested: publishing these to the real database, a real phone. Next: step 3, Live.
