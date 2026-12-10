@@ -60,7 +60,7 @@ export function eventVars(p: Palette, textStyleKey: string, wash?: string | null
 
 export default function EventView({ data: given, view, now, thumb = false, anchors = false, reply, photos, notice, heading, dayHref, soon = false, builder = false, tvHref, printHref, dayTab, wall }: Props) {
   // Everything sits in the middle: a page saved with the old side-by-side photo is drawn as the arch.
-  const data = given.photoStyle === "split" ? { ...given, photoStyle: centredShape(given.photoStyle) } : given;
+  const data = given.photoStyle === "split" ? { ...given, photoStyle: centredShape(given.photoStyle, given.border) } : given;
   const p = data.palette;
   const bd = backdropOf(data.backdrop);
   const base = eventVars(p, data.textStyle, data.wash);

@@ -769,7 +769,7 @@ export function StepLook({ d, update, now }: StepProps) {
       <Group icon="image" title="Photo style">
         <Choices<PhotoStyle>
           label="Photo style"
-          value={centredShape(d.photoStyle)}
+          value={centredShape(d.photoStyle, d.border)}
           columns="grid-cols-2"
           onChange={(k) => update(set("photoStyle", k))}
           options={PHOTO_CHOICES.map((p) => ({ key: p.key, label: p.name, line: p.line, visual: <PhotoShape kind={p.key} /> }))}
