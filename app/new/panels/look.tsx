@@ -19,6 +19,7 @@ import { EDGE_PHOTO_STYLES, toViewData } from "@/lib/draft";
 import { envelopeFrom, envelopeTo } from "@/lib/event-view";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "../context";
+import { PhotoSlots } from "../photo-slots";
 import { applyLook, currentLook, looksFor } from "../kinds";
 import { PanelShell } from "../panels";
 import { Chips, Note, Row, Section, Toggle } from "../ui";
@@ -102,7 +103,7 @@ function Photos() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const more = d.moreCovers ?? [];
-  const room = MAX_SHOWCASE - 1 - more.length;
+  const all = d.cover ? [d.cover, ...more] : [];
   async function pickMain(file: File | undefined) {
     if (!file) return;
     setBusy(true); setProblem(null);
@@ -116,8 +117,7 @@ function Photos() {
   }
   // Up to four more photos that take turns at the top (0007), a little smaller
   // than the main one so the draft fits in the phone's storage.
-  async function addMore(files: FileList | null) {
-    const list = Array.from(files ?? []).slice(0, room);
+  async function addMore(list: File[]) {
     if (!list.length) return;
     setBusy(true); setProblem(null);
     const urls: string[] = [];
@@ -136,6 +136,17 @@ function Photos() {
     } catch { setProblem("That photo couldn't be used. Try another."); }
     setBusy(false);
   }
+  // With no main photo yet, the first one uploaded becomes it.
+  async function upload(files: File[]) {
+    if (d.cover) return addMore(files);
+    await pickMain(files[0]);
+    await addMore(files.slice(1));
+  }
+  const removeAt = (i: number) => update((x) => {
+    if (i > 0) return { ...x, moreCovers: (x.moreCovers ?? []).filter((_, j) => j !== i - 1) };
+    const [next, ...rest] = x.moreCovers ?? [];
+    return { ...x, cover: next ?? null, moreCovers: rest };
+  });
   const makeMain = (i: number) => update((x) => {
     if (!x.cover) return x;
     const rest = [...(x.moreCovers ?? [])];
@@ -145,44 +156,14 @@ function Photos() {
   return (
     <>
       <Section icon="camera" title="Photos at the top" line="Your main photo, and up to four more of family or the venue: they take turns at the top, and on the day they also show under Welcome. Made smaller on your phone, with the hidden location removed.">
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <label className="b2-btn b2-secondary" style={{ cursor: "pointer" }}>
-            <Icon name="camera" className="" />{busy ? "Preparing…" : d.cover ? "Change main photo" : "Choose a photo"}
-            <input type="file" accept="image/*" hidden onChange={(e) => { void pickMain(e.target.files?.[0]); e.target.value = ""; }} />
-          </label>
-          {d.cover && (
-            <button type="button" className="b2-btn b2-quiet" onClick={() => update((x) => { const [next, ...rest] = x.moreCovers ?? []; return { ...x, cover: next ?? null, moreCovers: rest }; })}>
-              Remove
-            </button>
-          )}
-        </div>
+        <p className="b2-small">{d.cover ? "Tap a photo to see it big, replace it or remove it." : "Upload your main photo first."}</p>
+        <PhotoSlots busy={busy} max={MAX_SHOWCASE}
+          items={all.map((src, i) => ({ id: `${i}-${src.slice(-24)}`, src, badge: i === 0 ? "Main" : undefined }))}
+          onUpload={(f) => void upload(f)} onReplace={(i, f) => void (i === 0 ? pickMain(f) : swap(i - 1, f))} onRemove={removeAt}
+          actions={(i) => (i > 0 ? [{ label: "Make it the main one", run: () => makeMain(i - 1) }] : [])} />
         {problem && <Note tone="warn">{problem}</Note>}
         {d.cover && (
           <>
-            <p className="b2-label">More photos ({more.length} of {MAX_SHOWCASE - 1})</p>
-            <div className="b2-thumbs">
-              {more.map((src, i) => (
-                <div key={i} className="b2-thumbcell">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- a local data: URL */}
-                  <img src={src} alt={`Photo ${i + 2}`} />
-                  <span style={{ display: "flex", gap: 6 }}>
-                    <button type="button" className="b2-chip b2-chip-sm" onClick={() => makeMain(i)}>Main</button>
-                    <label className="b2-chip b2-chip-sm" style={{ cursor: "pointer" }}>
-                      Replace
-                      <input type="file" accept="image/*" hidden onChange={(e) => { void swap(i, e.target.files?.[0]); e.target.value = ""; }} />
-                    </label>
-                    <button type="button" className="b2-round b2-round-sm" aria-label={`Remove photo ${i + 2}`}
-                      onClick={() => update((x) => ({ ...x, moreCovers: (x.moreCovers ?? []).filter((_, j) => j !== i) }))}><Icon name="close" className="" /></button>
-                  </span>
-                </div>
-              ))}
-              {room > 0 && (
-                <label className="b2-thumbadd">
-                  <Icon name="plus" className="" /><span>Add photos</span>
-                  <input type="file" accept="image/*" multiple hidden onChange={(e) => { void addMore(e.target.files); e.target.value = ""; }} />
-                </label>
-              )}
-            </div>
             {more.length > 0 && (d.photoStyle === "polaroid" || d.photoStyle === "scatter") && <p className="b2-small">With this photo style, your first three photos show together, still.</p>}
             {more.length > 0 && d.photoStyle !== "polaroid" && d.photoStyle !== "scatter" && (
               <div className="b2-field">

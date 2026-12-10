@@ -43,7 +43,7 @@ export type PhotosState = {
   removeForGood: (ids: string[]) => Promise<boolean>;
   saveRules: (patch: { approve_first?: boolean; early?: boolean; sky?: string; per_guest?: number }) => Promise<boolean>;
   saveBest: (ids: string[] | null) => Promise<boolean>;
-  addOwn: (files: File[], name: string, progress: (done: number) => void) => Promise<{ added: number; problem: string | null }>;
+  addOwn: (files: File[], name: string, progress: (done: number) => void) => Promise<{ added: number; ids: string[]; problem: string | null }>;
   setFavourite: (id: string, on: boolean) => Promise<boolean>;
   // The event's photographers (0009); null until 0009 has run.
   photographers: Photographer[] | null;
@@ -152,8 +152,9 @@ export function usePhotos(eventId: string | undefined, session: Session | null, 
   // The host's own photos: made ready on this phone like a guest's, then sent
   // one at a time with the host's sign-in (add_host_photo(), 0007).
   const addOwn = useCallback(async (files: File[], name: string, progress: (done: number) => void) => {
-    if (!eventId || !session) return { added: 0, problem: PHOTO_MESSAGES.sign_in };
+    if (!eventId || !session) return { added: 0, ids: [], problem: PHOTO_MESSAGES.sign_in };
     let added = 0, problem: string | null = null;
+    const ids: string[] = [];
     for (const f of files) {
       let reason: string | null = null;
       try {
@@ -165,8 +166,8 @@ export function usePhotos(eventId: string | undefined, session: Session | null, 
           headers: { "Content-Type": "application/octet-stream", Authorization: `Bearer ${session.access_token}` },
           body: new Blob([p.thumb, p.photo], { type: "application/octet-stream" }),
         });
-        const body = (await res.json().catch(() => null)) as { ok?: boolean; reason?: string } | null;
-        if (body?.ok) added++; else reason = body?.reason ?? "server";
+        const body = (await res.json().catch(() => null)) as { ok?: boolean; reason?: string; id?: string } | null;
+        if (body?.ok) { added++; if (body.id) ids.push(body.id); } else reason = body?.reason ?? "server";
       } catch (e) {
         reason = e instanceof TypeError ? "network" : "unreadable";
       }
@@ -179,7 +180,7 @@ export function usePhotos(eventId: string | undefined, session: Session | null, 
       progress(added);
     }
     await load();
-    return { added, problem };
+    return { added, ids, problem };
   }, [eventId, session, load]);
 
   const setFavourite = useCallback(async (id: string, on: boolean) => {

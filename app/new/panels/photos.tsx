@@ -5,7 +5,7 @@
 // and the TV slideshow, TV wheel and printed table cards for the day.
 // The same data and rules as the classic builder (app/builder/photos.tsx).
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { SKIES, eventType, paletteFor, skyFor } from "@/lib/catalog";
 import { photoUrl, wallPath } from "@/lib/photos";
@@ -18,15 +18,13 @@ import { Field, Note, Row, Section } from "../ui";
 import { BestPhotos } from "./best";
 import { CheersSection } from "./cheers";
 import { PhotoRules, TvLinks } from "./live-part";
+import { WallPhotos } from "./wall-photos";
 import { WheelTry } from "./wheel";
 import { setStage, useStage } from "../day-focus";
 
 export function PhotosPanel() {
   const b = useB2();
   const { d, photos: state } = b;
-  const [picked, setPicked] = useState<HostPhoto | null>(null);
-  const [own, setOwn] = useState<{ total: number; done: number } | null>(null);
-  const ownInput = useRef<HTMLInputElement>(null);
   const { refresh } = state;
   const stage = useStage();
   const [best, setBest] = useState(() => stage === "after");
@@ -65,30 +63,11 @@ export function PhotosPanel() {
   const title = d.title.trim() || "Our event";
   const wallOff = !d.toggles.photo_wall;
   const autoSky = skyFor(paletteFor(d.palette, d.customColor));
-  const ownName = d.scale === "community" ? (d.organiserName.trim() || "The organisers") : eventType(d.eventType)?.sensitive ? "The family" : "The hosts";
-
-  async function act(ids: string[], status: HostPhoto["status"], done: string) {
-    setPicked(null);
-    b.say((await state.setStatus(ids, status)) ? done : "That didn't work. Please try again.");
-  }
-  async function removeIt(ids: string[]) {
-    setPicked(null);
-    b.say((await state.removeForGood(ids)) ? (ids.length === 1 ? "Photo removed for good." : `${ids.length} photos removed for good.`) : "Couldn't remove it. Only the owner and co-hosts can.");
-  }
-  async function addOwn(files: FileList | null) {
-    const list = Array.from(files ?? []).slice(0, 50);
-    if (!list.length) return;
-    setOwn({ total: list.length, done: 0 });
-    const r = await state.addOwn(list, ownName, (done) => setOwn({ total: list.length, done }));
-    setOwn(null);
-    if (ownInput.current) ownInput.current.value = "";
-    b.say([r.added ? `${r.added === 1 ? "Your photo is" : `${r.added} photos are`} on the wall.` : null, r.problem].filter(Boolean).join(" ") || "Nothing was added.");
-  }
 
   if (best) return (
     <PanelShell icon="star" tone="burgundy" title="Best 12 photos" line="The ones your thank-you page shows after the day.">
-      {shown.length ? <BestPhotos shown={shown} eventId={eventId} state={state} say={b.say} />
-        : <Note>No photos on the wall yet. The best 12 are picked from the wall once photos arrive.</Note>}
+      <BestPhotos shown={shown} eventId={eventId} state={state} say={b.say}
+        ownName={d.scale === "community" ? (d.organiserName.trim() || "The organisers") : eventType(d.eventType)?.sensitive ? "The family" : "The hosts"} />
       <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => { setStage("live"); setBest(false); }}>See all the photos</button>
     </PanelShell>
   );
@@ -103,28 +82,7 @@ export function PhotosPanel() {
         </button>
       )}
 
-      {askedRows.length > 0 && (
-        <Section icon="shield" title="Asked to be removed" line="A guest asked for these to come down, so they're hidden.">
-          {askedRows.map((p) => (
-            <PhotoRow key={p.id} p={p} eventId={eventId} note={p.removal_note ? `“${p.removal_note}”` : "No reason given."}>
-              <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={() => void removeIt([p.id])}>Remove for good</button>
-              <button type="button" className="b2-chip b2-chip-sm" onClick={() => void act([p.id], "shown", "Shown again. A later request won't hide it.")}>Show again</button>
-            </PhotoRow>
-          ))}
-        </Section>
-      )}
-
-      {waiting.length > 0 && (
-        <Section icon="clock" title="Waiting for your OK" line="Only you and your co-hosts see these until you show them."
-          action={waiting.length > 1 ? <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={() => void act(waiting.map((p) => p.id), "shown", `${waiting.length} photos are on the wall.`)}>Show all</button> : undefined}>
-          {waiting.map((p) => (
-            <PhotoRow key={p.id} p={p} eventId={eventId}>
-              <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={() => void act([p.id], "shown", "On the wall.")}>Show</button>
-              <button type="button" className="b2-chip b2-chip-sm" onClick={() => void act([p.id], "hidden", "Hidden.")}>Hide</button>
-            </PhotoRow>
-          ))}
-        </Section>
-      )}
+      <WallPhotos />
 
       <WheelTry real={shown} sky={w?.sky} tryOwn={false} />
       {w && !w.early && shown.length < 4 && <p className="b2-small" style={{ marginTop: -8 }}>Want guests to try it before the day too? Turn on <strong>Let guests add photos before the day</strong> under Rules.</p>}
@@ -136,22 +94,7 @@ export function PhotosPanel() {
       </div>
       {w && <p className="b2-small">{w.photoLimit !== null ? `${rows.length} of ${w.photoLimit} photos on your plan` : `${rows.length} photos`}, up to {w.perGuest} from each phone.</p>}
 
-      <input ref={ownInput} type="file" accept="image/*" multiple hidden onChange={(e) => void addOwn(e.target.files)} />
-      <button type="button" className="b2-btn b2-primary b2-block" disabled={!!own || wallOff || state.notReady} onClick={() => ownInput.current?.click()}>
-        <Icon name="camera" className="" />{own ? `Adding ${Math.min(own.done + 1, own.total)} of ${own.total}…` : "Add your own photos"}
-      </button>
-      <p className="b2-small" style={{ marginTop: -12 }}>They go straight on the wall as from “{ownName}”, and don’t use up any guest’s share.</p>
-
       <SaveAll photos={shown} eventId={eventId} name={slug || "event"} say={b.say} />
-
-      <Section icon="images" title="On the wall" line={shown.length ? "Tap one to make it a favourite (it comes round the wheel more often), hide it or remove it. ♥ shows guests' loves." : "No photos yet. Share the photo link, or put the table cards out."}>
-        <Grid photos={shown} eventId={eventId} onPick={setPicked} />
-      </Section>
-      {hidden.length > 0 && (
-        <Section icon="eye" title="Hidden" line="Guests can't see these. Tap one to show it again or remove it for good.">
-          <Grid photos={hidden} eventId={eventId} onPick={setPicked} />
-        </Section>
-      )}
 
       <PhotoRules />
 
@@ -180,29 +123,6 @@ export function PhotosPanel() {
       )}
 
       {state.photographers && <Photographers list={state.photographers} rows={rows} state={state} title={title} origin={origin} />}
-
-      {picked && (
-        <div className="b2-viewer" role="dialog" aria-modal="true" aria-label="Photo" onClick={() => setPicked(null)}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
-          <img src={photoUrl(eventId, picked.id, "p")} alt="" />
-          <div className="b2-viewerbar" onClick={(e) => e.stopPropagation()}>
-            <p className="b2-small" style={{ color: "#ddd" }}>{picked.added_by ? `Added by ${picked.added_by}` : "Added by a guest"}{picked.love_count ? ` · ♥ ${picked.love_count}` : ""}</p>
-            <div className="b2-chips">
-              {picked.status === "shown" && picked.favourite !== undefined && (
-                <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={async () => {
-                  const on = !picked.favourite;
-                  setPicked(null);
-                  b.say((await state.setFavourite(picked.id, on)) ? (on ? "A favourite: it comes round the wheel more often." : "No longer a favourite.") : "That didn't work. Please try again.");
-                }}>{picked.favourite ? "★ Favourite (undo)" : "☆ Make it a favourite"}</button>
-              )}
-              {picked.status !== "shown" && <button type="button" className="b2-chip b2-chip-sm" onClick={() => void act([picked.id], "shown", "On the wall.")}>Show it</button>}
-              {picked.status !== "hidden" && <button type="button" className="b2-chip b2-chip-sm" onClick={() => void act([picked.id], "hidden", "Hidden.")}>Hide it</button>}
-              <button type="button" className="b2-chip b2-chip-sm" onClick={() => void removeIt([picked.id])}>Remove for good</button>
-              <button type="button" className="b2-chip b2-chip-sm" onClick={() => setPicked(null)}>Close</button>
-            </div>
-          </div>
-        </div>
-      )}
     </PanelShell>
   );
 }
@@ -254,34 +174,6 @@ function SaveAll({ photos, eventId, name, say }: { photos: HostPhoto[]; eventId:
       </button>
       <p className="b2-small" style={{ marginTop: -12 }}>The photos on your wall, as a zip file. Keep them somewhere safe: they leave in2min2 30 days after your page closes.</p>
     </>
-  );
-}
-
-function PhotoRow({ p, eventId, note, children }: { p: HostPhoto; eventId: string; note?: string; children: ReactNode }) {
-  return (
-    <div className="b2-subcard" style={{ gridTemplateColumns: "80px 1fr", alignItems: "center" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- R2 thumbnail */}
-      <img src={photoUrl(eventId, p.id, "t")} alt="" className="b2-thumbimg" loading="lazy" />
-      <div style={{ display: "grid", gap: 8, minWidth: 0 }}>
-        <p style={{ margin: 0 }}><strong>{p.added_by || "A guest"}</strong>{note && <span className="b2-small" style={{ display: "block" }}>{note}</span>}</p>
-        <div className="b2-chips">{children}</div>
-      </div>
-    </div>
-  );
-}
-
-function Grid({ photos, eventId, onPick }: { photos: HostPhoto[]; eventId: string; onPick: (p: HostPhoto) => void }) {
-  if (!photos.length) return null;
-  return (
-    <div className="b2-grid3">
-      {photos.map((p) => (
-        <button key={p.id} type="button" onClick={() => onPick(p)} aria-label={`Photo${p.added_by ? ` by ${p.added_by}` : ""}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- R2 thumbnail */}
-          <img src={photoUrl(eventId, p.id, "t")} alt="" loading="lazy" />
-          {(p.favourite || !!p.love_count) && <span>{p.favourite ? "★ " : ""}{p.love_count ? `♥ ${p.love_count}` : ""}</span>}
-        </button>
-      ))}
-    </div>
   );
 }
 

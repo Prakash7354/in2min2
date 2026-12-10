@@ -10,10 +10,10 @@ import { unpublishedChanges } from "@/lib/draft";
 import { PER_PHONE_CHOICES, wallPath } from "@/lib/photos";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { eventType } from "@/lib/catalog";
-import { asked } from "../../builder/photos";
 import { useB2 } from "../context";
 import { Chips, Note, Row, Section, Toggle } from "../ui";
 import { CheersSection } from "./cheers";
+import { WallPhotos } from "./wall-photos";
 
 function useWallLinks() {
   const { d, photos } = useB2();
@@ -49,7 +49,7 @@ export function TvLinks() {
   const link = linkTo();
   const isPrivate = !!photos.wall?.isPrivate;
   // The short way onto a TV (29 Nov 2026): in2min2.com/tv, then the event's code. Not for private events yet.
-  const tvCode = d.shortPath?.split("/").pop() ?? null;
+  const tvCode = d.shortPath?.split("/").pop()?.toUpperCase() ?? null;
   const tvHost = origin.replace(/^https?:\/\//, "");
   const tvLine = tvCode && !isPrivate ? `On the TV, open its Internet or Browser app, type ${tvHost}/tv and then the code ${tvCode}` : null;
   const wine = "linear-gradient(135deg, var(--tone-burgundy), color-mix(in srgb, var(--tone-burgundy) 55%, #000))";
@@ -57,7 +57,7 @@ export function TvLinks() {
   return (
     <Section icon="tv" title="TV and table cards" line={`${tvLine ? "On a smart TV, use the short address below. " : ""}Or run the TV on a laptop plugged into the venue's TV, then press Full screen. The TV and phones only need internet, not the same wifi.${isPrivate ? " These links carry your event's photo key: share them only at the venue." : ""}`}>
       {tvLine && tvCode && (
-        <Row icon="tv" tone={wine} label="Short TV address" line={`${tvHost}/tv, then the code ${tvCode.toUpperCase()}. Tap to copy.`}
+        <Row icon="tv" tone={wine} label="Short TV address" line={`${tvHost}/tv, then the code ${tvCode}. Tap to copy.`}
           onClick={async () => b.say((await copyLink(`${tvLine}. Press Photo wheel.`)) === "copied" ? "Copied. You can send it to whoever runs the TV." : "Couldn't copy here.")} end={<span />} />
       )}
       <Row icon="tv" tone={wine} label="TV wheel" line="Photos turning in the sky" href={linkTo("tv", "wheel") ?? undefined} />
@@ -69,14 +69,11 @@ export function TvLinks() {
 
 export function LivePart() {
   const b = useB2();
-  const { d, session, photos, open } = b;
+  const { d, session, open } = b;
   const { linkTo } = useWallLinks();
   const link = linkTo();
   const title = d.title.trim() || "our event";
   const stale = unpublishedChanges(d);
-  const rows = photos.rows ?? [];
-  const waiting = rows.filter((p) => p.status === "waiting" || asked(p)).length;
-  const onWall = rows.filter((p) => p.status === "shown").length;
 
   if (!d.eventId) return (
     <>
@@ -98,11 +95,6 @@ export function LivePart() {
           <span>The photo wall is switched off. Turn it on in Settings.</span><Icon name="next" className="size-5" />
         </button>
       )}
-      {waiting > 0 && (
-        <button type="button" className="b2-note b2-notebtn" data-tone="warn" onClick={() => open("photos")}>
-          <span><strong>{waiting} {waiting === 1 ? "photo is" : "photos are"} waiting for your OK.</strong> Tap to see {waiting === 1 ? "it" : "them"}.</span><Icon name="next" className="size-5" />
-        </button>
-      )}
       {link && (
         <div className="b2-subcard">
           <p><strong>Guests scan this to add photos</strong></p>
@@ -113,13 +105,14 @@ export function LivePart() {
           </div>
         </div>
       )}
-      <Row icon="images" label="Add or manage photos" line={onWall ? `${onWall} on the wall.` : "No photos on the wall yet."} onClick={() => open("photos")} />
+      <WallPhotos />
       <TvLinks />
       <PhotoRules />
       <CheersSection eventId={d.eventId} checkByDefault={d.scale === "community" || !!eventType(d.eventType)?.sensitive} />
       <Row icon="printer" label="Print the day pages"
         line={stale ? "First tap Save and update my page below: printing uses your published page." : "Welcome, Programme, Menu and Live with its QR code, one page each."}
-        href={d.publishedPath && !stale ? `${d.publishedPath}/programme` : undefined} onClick={stale ? () => b.say("Tap Save and update my page first, then print.") : undefined} />
+        here href={d.publishedPath && !stale ? `${d.publishedPath}/programme?from=builder` : undefined}
+        onClick={stale ? () => b.say("Tap Save and update my page first, then print.") : undefined} />
     </>
   );
 }

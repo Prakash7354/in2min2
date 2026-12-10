@@ -355,8 +355,8 @@ export function Note({ tone = "info", children }: { tone?: "info" | "warn" | "ok
 }
 
 // A tappable row with an icon, a label and a line, leading somewhere.
-export function Row({ icon, label, line, onClick, href, tone, ink, end }: {
-  icon: IconName; label: ReactNode; line?: ReactNode; onClick?: () => void; href?: string; tone?: string; ink?: string; end?: ReactNode;
+export function Row({ icon, label, line, onClick, href, here, tone, ink, end }: {
+  icon: IconName; label: ReactNode; line?: ReactNode; onClick?: () => void; href?: string; here?: boolean; tone?: string; ink?: string; end?: ReactNode;
 }) {
   const inner = (
     <>
@@ -366,7 +366,7 @@ export function Row({ icon, label, line, onClick, href, tone, ink, end }: {
     </>
   );
   return href
-    ? <a className="b2-row" href={href} target="_blank" rel="noreferrer">{inner}</a>
+    ? <a className="b2-row" href={href} target={here ? undefined : "_blank"} rel="noreferrer">{inner}</a>
     : <button type="button" className="b2-row" onClick={onClick}>{inner}</button>;
 }
 

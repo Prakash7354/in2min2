@@ -251,7 +251,12 @@ h1, h2, h3 {
 @media print {
   .print-doc { max-width: none; }
   /* Each part sits in the middle of its sheet; a long one runs on. */
-  .print-page { min-height: 255mm; align-content: center; margin: 0; padding: 0; box-shadow: none; break-after: page; }
+  /* Heights follow the paper the printer picks (A4, A5, Letter), never a fixed length. */
+  .print-page { min-height: 92vh; align-content: center; margin: 0; padding: 0; box-shadow: none; break-after: page; }
+  .print-photo { width: min(120mm, 80vw); height: min(115mm, 42vh); margin: 3vh auto; }
+  .print-family img { height: min(40mm, 14vh); }
+  .print-liveQr { width: min(85mm, 56vw); margin: 4vh auto; }
+  .print-doc .print-tv { margin-top: 4vh; }
   /* The last part keeps the small "Made with" line with it. */
   .print-page:last-of-type { break-after: auto; }
 }

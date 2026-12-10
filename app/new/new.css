@@ -838,15 +838,6 @@ a.b2-row { color: var(--b2-text); }
 
 /* Look */
 .b2-mini { width: min(46%, 190px); }
-.b2-thumbs { display: flex; flex-wrap: wrap; gap: 10px; }
-.b2-thumbcell { display: grid; gap: 6px; width: 104px; }
-.b2-thumbcell img { width: 104px; height: 104px; object-fit: cover; border-radius: 16px; }
-.b2-thumbadd {
-  display: grid; place-items: center; align-content: center; gap: 6px; width: 104px; height: 104px; border-radius: 16px;
-  background: var(--b2-s2); color: var(--b2-accent-text); font-weight: 800; font-size: 14px; text-align: center; cursor: pointer;
-  box-shadow: inset 0 0 0 2px var(--b2-s3);
-}
-.b2-thumbadd svg { width: 26px; height: 26px; }
 .b2-palettes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .b2-palette {
   display: grid; gap: 8px; padding: 8px; border: 0; border-radius: 18px; background: var(--b2-s2); color: var(--b2-text);
@@ -891,14 +882,10 @@ a.b2-row { color: var(--b2-text); }
 .b2-fact .b2-chips { gap: 6px; }
 .b2-quote { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--b2-s1); overflow-wrap: anywhere; }
 .b2-chip[data-alert] { box-shadow: inset 0 0 0 2px var(--b2-accent); }
-.b2-thumbimg { width: 80px; height: 80px; object-fit: cover; border-radius: 14px; background: var(--b2-s3); }
 .b2-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .b2-grid3 button { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--b2-s3); cursor: pointer; }
 .b2-grid3 img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .b2-grid3 span { position: absolute; left: 6px; bottom: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 12px; font-weight: 800; }
-.b2-viewer { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; background: #000; }
-.b2-viewer img { flex: 1; min-height: 0; width: 100%; object-fit: contain; padding: 12px; }
-.b2-viewerbar { display: grid; gap: 10px; padding: 14px 16px max(16px, env(safe-area-inset-bottom)); }
 
 @media (min-width: 640px) {
   .b2-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1381,13 +1368,6 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 
 /* The thank-you page's best photos: the tapped tile, the add tile and the picker. */
 .b2-grid3 button[data-picked] { outline: 3px solid var(--b2-accent-text); outline-offset: 2px; }
-.b2-grid3 button.b2-bestadd {
-  display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 1;
-  background: var(--b2-s2); color: var(--b2-accent-text); font: inherit; font-weight: 800; box-shadow: inset 0 0 0 2px var(--b2-s3);
-}
-.b2-picker { position: fixed; inset: 0; z-index: 75; overflow-y: auto; padding: 0 16px max(16px, env(safe-area-inset-bottom)); background: var(--b2-bg); }
-.b2-pickerbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; background: var(--b2-bg); }
-.b2-picker .b2-grid3 { max-width: 640px; margin: 0 auto; }
 
 /* ── Home: three stages, each in its own colour (owner, 10 Dec 2026) ── */
 .b2-flow {
@@ -1442,10 +1422,17 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 }
 .b2-stagebar button[aria-pressed="true"] { background: var(--b2-hue); border-color: var(--b2-hue); color: #fff; }
 .b2-peek .b2-peek-label { background: var(--b2-hue, rgba(20, 18, 34, 0.8)); color: #fff; white-space: nowrap; }
-.b2-daypic { display: block; padding: 0; border: 3px solid transparent; border-radius: 15px; background: none; cursor: pointer; }
-.b2-daypic[data-main] { border-color: #c9a24e; }
-.b2-daypic[aria-pressed="true"] { border-color: var(--b2-text); }
-.b2-daypic img { display: block; width: 76px; height: 76px; object-fit: cover; border-radius: 12px; }
+.b2-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 8px; }
+.b2-slot { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--b2-s3); cursor: pointer; }
+.b2-slot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.b2-slot > span { position: absolute; left: 6px; bottom: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 12px; font-weight: 800; }
+.b2-slotadd { display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--b2-text); font-weight: 800; border: 2px dashed var(--b2-text-2); background: var(--b2-s2); }
+.b2-slotadd[data-off] { opacity: 0.5; }
+.b2-slotbig { scroll-margin: 150px 0 210px; grid-column: 1 / -1; display: grid; gap: 8px; padding: 8px; border: 2px solid var(--b2-text); border-radius: 14px; }
+.b2-slotimg { position: relative; padding: 0; border: 0; background: none; cursor: pointer; }
+.b2-slotimg img { display: block; width: 100%; max-height: 34vh; object-fit: contain; border-radius: 10px; }
+.b2-slotimg > span { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(0, 0, 0, 0.72); color: #fff; }
+.b2-slotimg svg { width: 16px; height: 16px; }
 .b2-qr { justify-self: center; width: 180px; height: 180px; border-radius: 14px; background: #fff; padding: 6px; }
 .b2-peek-stage { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding-bottom: 18px; background: var(--b2-hue); color: #fff; font-family: var(--font-display); font-size: 34px; font-weight: 700; }
 .b2-savebar { display: grid; gap: 8px; width: 100%; }

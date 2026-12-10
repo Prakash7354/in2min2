@@ -12,6 +12,7 @@ import { DAY_LIMITS, DAY_PHOTOS_MAX, DAY_WORDS, DAY_WORDS_MEMORIAL, dayPhotos, t
 import { EVENT_TYPES } from "@/lib/catalog";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "../context";
+import { PhotoSlots } from "../photo-slots";
 import { Field, Note } from "../ui";
 
 export function Welcome() {
@@ -28,8 +29,7 @@ export function Welcome() {
   const inviteNote = d.copy.guest_note_box.trim();
 
   // What you see is what you edit: changing a borrowed photo starts this page's own list.
-  const [picked, setPicked] = useState<number | null>(null);
-  const keep = (photos: string[]) => { setPicked(null); set({ photos }); };
+  const keep = (photos: string[]) => set({ photos });
 
   async function replace(i: number, file: File | undefined) {
     if (!file) return;
@@ -41,8 +41,8 @@ export function Welcome() {
     setBusy(false);
   }
 
-  async function add(files: FileList | null) {
-    const list = Array.from(files ?? []).slice(0, DAY_PHOTOS_MAX - shown.length);
+  async function add(files: File[]) {
+    const list = files.slice(0, DAY_PHOTOS_MAX - shown.length);
     if (!list.length) return;
     setBusy(true); setProblem(null);
     const urls: string[] = [];
@@ -88,34 +88,11 @@ export function Welcome() {
       <div className="b2-subcard">
         <p><strong>Photos</strong></p>
         <p className="b2-small">{shown.length === 0 ? "One big photo, and up to four of family or the venue."
-          : `Tap a photo to replace or remove it. The first is the big one.${own.length ? "" : " These are your invitation’s; changing one here leaves the invitation as it is."}`}</p>
-        {shown.length > 0 && (
-          <div className="b2-thumbs">
-            {shown.map((src, i) => (
-              <button key={`${i}-${src.slice(-24)}`} type="button" className="b2-daypic" data-main={i === 0 ? "" : undefined} aria-pressed={picked === i}
-                aria-label={`Photo ${i + 1}: replace or remove`} onClick={() => setPicked(picked === i ? null : i)}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- the host's own photos */}
-                <img src={src} alt="" />
-              </button>
-            ))}
-          </div>
-        )}
-        {picked !== null && shown[picked] && (
-          <div className="b2-chips" role="group" aria-label={`Photo ${picked + 1}`}>
-            <label className="b2-chip b2-chip-sm b2-chip-strong" style={{ cursor: "pointer" }}>
-              Replace
-              <input type="file" accept="image/*" hidden onChange={(e) => { void replace(picked, e.target.files?.[0]); e.target.value = ""; }} />
-            </label>
-            <button type="button" className="b2-chip b2-chip-sm" onClick={() => keep(shown.filter((_, j) => j !== picked))}>Remove</button>
-            {picked > 0 && <button type="button" className="b2-chip b2-chip-sm" onClick={() => keep([shown[picked], ...shown.filter((_, j) => j !== picked)])}>Make it the big one</button>}
-          </div>
-        )}
-        {shown.length < DAY_PHOTOS_MAX && (
-          <label className="b2-btn b2-secondary" style={{ cursor: "pointer" }}>
-            <Icon name="image" className="" />{busy ? "Adding…" : "Add photos"}
-            <input type="file" accept="image/*" multiple hidden disabled={busy} onChange={(e) => { void add(e.target.files); e.target.value = ""; }} />
-          </label>
-        )}
+          : `Tap a photo to see it big, replace it or remove it. The first is the big one.${own.length ? "" : " These are your invitation’s; changing one here leaves the invitation as it is."}`}</p>
+        <PhotoSlots busy={busy} max={DAY_PHOTOS_MAX}
+          items={shown.map((src, i) => ({ id: `${i}-${src.slice(-24)}`, src, badge: i === 0 ? "Big" : undefined }))}
+          onUpload={(f) => void add(f)} onReplace={(i, f) => void replace(i, f)} onRemove={(i) => keep(shown.filter((_, j) => j !== i))}
+          actions={(i) => (i > 0 ? [{ label: "Make it the big one", run: () => keep([shown[i], ...shown.filter((_, j) => j !== i)]) }] : [])} />
         {own.length > 0 && !!d.cover && <button type="button" className="b2-morebtn" onClick={() => keep([])}>Use the invitation’s photos again</button>}
         {problem && <Note tone="warn">{problem}</Note>}
       </div>
