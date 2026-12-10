@@ -267,14 +267,15 @@ function PreviewBody() {
   const { d, now } = b;
   // The whole page first, as guests get it after the envelope (owner, 23 Nov
   // 2026: the details matter as much as the card); the card alone is one tap.
-  const [view, setView] = useState<"card" | "page">("page");
+  // From Day plan or Photos it opens on the day itself (owner, 10 Dec 2026: few steps).
+  const [view, setView] = useState<"card" | "page" | "live">(b.nav.panel === "plan" || b.nav.panel === "photos" ? "live" : "page");
   const changes = CHANGES.filter((c) => c.panel !== b.nav.panel)
     .map((c) => (c.panel === "people" && d.scale === "community" ? { ...c, label: "Organiser" } : c));
   return (
     <div style={{ display: "grid", gap: 14 }}>
       <Chips label="Which to see" small value={view} onChange={(v) => v && setView(v)}
-        options={[{ key: "page", label: "What guests see", icon: "layout" }, { key: "card", label: "Card only", icon: "envelope" }]} />
-      <div className="b2-previewframe"><EventView data={toViewData(d)} view={view} now={now} /></div>
+        options={[{ key: "page", label: "What guests see", icon: "layout" }, { key: "card", label: "Card only", icon: "envelope" }, { key: "live", label: "On the day", icon: "clock" }]} />
+      <div className="b2-previewframe"><EventView data={toViewData(d)} view={view} now={now} builder /></div>
       <p className="b2-small">
         {!d.eventId ? "Only you can see this until you publish." : unpublishedChanges(d) ? "Your guests still see the last version you published, until you update it." : "This is what your guests see now."}
       </p>

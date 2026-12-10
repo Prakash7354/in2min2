@@ -119,6 +119,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[t
       <div className="mx-auto w-full max-w-2xl overflow-clip sm:rounded-3xl sm:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]">
         <EventView data={page.data} view={page.view} now={serverNow()} anchors reply={reply} photos={photos}
           tvHref={page.tvPath ?? undefined}
+          printHref={`/${type}/${slug}/programme${g ? `?g=${g}` : ""}`}
           dayHref={`/${type}/${slug}/day${g ? `?g=${g}` : ""}`}
           notice={<LiveNotices type={type} slug={slug} token={page.viaGuestLink ? g ?? null : null} />} />
       </div>

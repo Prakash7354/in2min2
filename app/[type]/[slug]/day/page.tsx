@@ -36,7 +36,8 @@ export default async function DayPage({ params, searchParams }: PageProps<"/[typ
   return (
     <main className={`${eventFontVariables} min-h-dvh sm:py-8`} style={{ background: p.gradient ? `linear-gradient(${p.soft}e6, ${p.soft}e6), ${p.gradient}` : p.soft }}>
       <div className="mx-auto w-full max-w-2xl overflow-clip sm:rounded-3xl sm:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]">
-        <EventView data={d} view="live" now={serverNow()} anchors soon photos={photos} />
+        <EventView data={d} view="live" now={serverNow()} anchors soon photos={photos}
+          printHref={`/${type}/${slug}/programme${g ? `?g=${g}` : ""}`} />
       </div>
       <p className="px-4 py-6 text-center">
         <Link href={main} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4" style={{ color: p.main }}>Back to the invitation</Link>

@@ -15,6 +15,7 @@ import { useB2 } from "../context";
 import { MenuEditor } from "./menu-editor";
 import { DISHES, kindOf, planFor } from "../kinds";
 import { PanelShell } from "../panels";
+import { previewAt } from "./preview";
 import { AddChips, AiHead, Field, Note, Row, Section, Toggle } from "../ui";
 
 type Item = Draft["functions"][number];
@@ -51,11 +52,16 @@ export function PlanPanel() {
       )}
 
       {/* The four tabs guests get on the day, and where each is filled in. */}
-      <Section icon="eye" title="Your page on the day" line="Four tabs: Welcome, Programme, Menu and Live. To look at them, choose On the day in the preview.">
+      <Section icon="eye" title="Your page on the day" line="Four tabs: Welcome, Programme, Menu and Live.">
+        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => { previewAt("live"); open("preview"); }}>
+          <Icon name="eye" className="" />See the page on the day
+        </button>
         <Row icon="pen" label="Welcome" line="Your photo, message and place. Tap for the words." onClick={() => open("words")} />
         <Row icon="clock" label="Programme" line={d.functions.length ? "The steps below." : "Add the steps below."} onClick={() => document.getElementById("b2-steps")?.scrollIntoView({ behavior: "smooth" })} />
         <Row icon="bowlfood" label="Menu" line={d.functions.some((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) ? "Dishes added. Tap a meal below to change them." : "Open a meal below and add dishes."} onClick={() => document.getElementById("b2-steps")?.scrollIntoView({ behavior: "smooth" })} />
         <Row icon="camera" label="Live" line="Photos, loves and comments on the day." onClick={() => open("photos")} />
+        <Row icon="printer" label="Print programme and menu" line={d.publishedPath ? "On A4, as you last published it. Or save it as a PDF." : "Publish your page first, then print it from here."}
+          href={d.publishedPath ? `${d.publishedPath}/programme` : undefined} onClick={d.publishedPath ? undefined : () => open("publish")} />
       </Section>
 
       <span id="b2-steps" />
