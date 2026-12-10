@@ -4,7 +4,7 @@
 // Row Level Security and the column grants decide what is allowed, exactly as
 // the 149 database checks prove; nothing here can set a plan or a price.
 
-import { dayText } from "@/lib/event-view";
+import { dayText, signOffOf } from "@/lib/event-view";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS } from "@/lib/ai/copy";
 import { language, musicOf, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
@@ -163,6 +163,8 @@ export async function publishDraft(sb: SupabaseClient, d: Draft): Promise<Publis
   const replyDays = replyBy && !(d.rsvpBy && d.rsvpDays === undefined) ? daysBetween(replyBy, d.date) : 0;
   if (replyDays > 0) settings.rsvp_days = replyDays; else delete settings.rsvp_days;
   if (d.askFood === undefined) delete settings.food; else settings.food = d.askFood;
+  if (d.dayLink) settings.day_link = true; else delete settings.day_link;
+  if (d.sign && Object.keys(d.sign).length) settings.signature = signOffOf(d.sign); else delete settings.signature;
   if (d.credit === undefined) delete settings.credit;
   else settings.credit = d.credit === null ? { hidden: true } : { label: d.credit.label.trim().slice(0, 30), name: d.credit.name.trim().slice(0, 80) };
   const t = await sb.from("feature_toggles").update({ ...toggles, settings }).eq("event_id", ev.id);

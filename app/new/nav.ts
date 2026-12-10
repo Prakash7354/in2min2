@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type Screen = "welcome" | "what" | "who" | "organiser" | "profit" | "when" | "where" | "parking" | "look" | "photo" | "ready" | "home";
-export type Panel = "words" | "details" | "people" | "plan" | "look" | "settings" | "publish" | "preview" | "replies" | "photos" | "announce" | "guests";
+export type Panel = "words" | "details" | "people" | "plan" | "look" | "settings" | "publish" | "preview" | "replies" | "photos" | "announce" | "guests" | "after";
 export type SheetKey = "share" | "bell" | "account" | "signin" | "preview" | "events";
 // `fix`: this screen was opened from Check and publish to fill something in,
 // so its button says "Save and continue" and goes back there.

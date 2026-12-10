@@ -38,23 +38,20 @@ export function moments(d: Draft): Moment[] {
       : community ? `${title}\n${whenWhere}\nEveryone is welcome. All the details:`
       : `You're invited: ${title}\n${whenWhere}\n${d.toggles.rsvp ? `All the details, and please reply${by} here:` : "All the details here:"}`,
   });
-  if (hasOrder) list.push({
-    key: "order", label: community ? "The programme" : "The running order", when: "The week before",
-    text: `${community ? "The programme" : "The running order"} for ${title}${hasMenu ? ", with the menu" : ""}:`, hash: "#running-order",
-    opens: `Opens the page at the ${community ? "programme" : "running order"}`,
+  // Three stage messages and one reminder (owner, 10 Dec 2026): the page is one
+  // link, so the programme, menu and photos need no messages of their own.
+  const place = !!(venue || d.venueAddress.trim());
+  if (date) list.push({
+    key: "reminder", label: "A reminder", when: "The day before", hash: place ? "#where" : undefined,
+    text: (sensitive ? `A reminder: ${title}\n${whenWhere}` : `Reminder: ${title} is on ${date}${time ? ` at ${time}` : ""}${venue ? `, ${venue}` : ""}. See you there!`)
+      + (place ? `\nDirections${d.parking !== "unknown" ? " and parking" : ""}:` : "\nAll the details:"),
   });
-  if (venue || d.venueAddress.trim()) list.push({
-    key: "where", label: "Directions and parking", when: "The day before",
-    text: `How to find ${venue || "the venue"}${d.parking !== "unknown" ? ", and where to park" : ""}:`, hash: "#where",
-    opens: "Opens the page at the map and directions",
-  });
-  if (!sensitive && date) list.push({
-    key: "reminder", label: "A reminder", when: "The day before",
-    text: `Reminder: ${title} is on ${date}${time ? ` at ${time}` : ""}. See you there!`,
-  });
-  if (!sensitive) list.push({
+  const onPage = [hasOrder ? "the programme" : "", hasMenu ? "the menu" : "", d.toggles.photo_wall ? "photos" : ""].filter(Boolean);
+  const parts = onPage.length > 1 ? `${onPage.slice(0, -1).join(", ")} and ${onPage[onPage.length - 1]}` : onPage[0] ?? "all the details";
+  list.push({
     key: "today", label: "On the day", when: "On the day",
-    text: `${title} is today!${hasOrder ? " What's on and when:" : " All the details:"}`,
+    text: sensitive ? `${title} is today. The details, and a place for your photos and memories:`
+      : `${title} is today! ${parts.charAt(0).toUpperCase()}${parts.slice(1)}, all here:`,
   });
   list.push({
     key: "thanks", label: "Thank you", when: "Afterwards",

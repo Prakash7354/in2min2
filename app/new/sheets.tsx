@@ -4,7 +4,6 @@
 // 2026): Share, the bell (what needs doing, and reminders of what to send
 // when), and the account (sign in and out, light or dark, a new event).
 // Each opens as a sheet from the bottom, over whatever screen is open.
-
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import EventView from "@/components/event/event-view";
@@ -13,7 +12,6 @@ import { QrCode } from "@/components/qr-code";
 import { eventType, plan, freePlanAt, onlineWords } from "@/lib/catalog";
 import { missingForPublish, toViewData, unpublishedChanges, type Draft } from "@/lib/draft";
 import { daysUntil, formatDate } from "@/lib/event-view";
-import { wallPath } from "@/lib/photos";
 import { copyLink, shareLink, whatsappUrl } from "@/lib/share";
 import { AppIcon } from "@/components/app-icons";
 import { ShareApps } from "./share-apps";
@@ -22,11 +20,10 @@ import { moments } from "../builder/share-links";
 import { totals } from "../builder/replies";
 import { MISSING_PANEL, useB2, type B2 } from "./context";
 import type { Panel } from "./nav";
-import { dateLine } from "./kinds";
 import { setStage, useDayPart, useStage } from "./day-focus";
 import { StageBar } from "./stage-bar";
+import { messageFor, StageShare } from "./share-stage";
 import { useWallPreview } from "./wall-preview";
-import { previewAt } from "./panels/preview";
 import { DRAFT } from "@/components/legal/legal-page";
 import { EventsBody } from "./events";
 import { InstallRow } from "./install";
@@ -116,15 +113,7 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
   const t = eventType(d.eventType);
   const sensitive = !!t?.sensitive;
   const community = d.scale === "community";
-  const list = moments(d);
-  const invite = list[0];
-  const dates = reminderDates(d);
-  const ended = eventEnded(d, b.now);
-  const w = b.photos.wall;
-  const [, type, slug] = (d.publishedPath ?? "").split("/");
-  const photosUrl = type && slug ? `${window.location.origin}${wallPath(type, slug, w?.isPrivate ? w.wallKey : null)}` : `${link}#photos`;
-  const hasOrder = d.toggles.schedule && d.functions.some((f) => f.title.trim());
-
+  const invite = moments(d)[0];
   async function share(url: string, text: string) {
     const r = await shareLink(url, title, text);
     if (r === "copied") say("Message and link copied. Paste them into WhatsApp or a text.");
@@ -133,39 +122,6 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
   async function copy(text: string, what: string) {
     say((await copyLink(text)) === "copied" ? `${what} copied.` : "Couldn't copy here. Press and hold the text to copy it.");
   }
-  const day = (k: string) => (dates[k] ? dateLine("", dates[k]) : "");
-  const find = (k: string) => list.find((m) => m.key === k);
-
-  type Step = { key: string; icon: IconName; label: string; when: string; what: string; text?: string; url?: string; locked?: { why: string; label: string; run: () => void } };
-  const steps: Step[] = [];
-  const order = find("order");
-  steps.push(hasOrder && order
-    ? { key: "order", icon: "list", label: order.label, when: `The week before${day("order") ? ` · ${day("order")}` : ""}`, what: "Opens the page at the running order, with the menu.", text: order.text, url: link + (order.hash ?? "") }
-    : { key: "order", icon: "list", label: community ? "The programme" : "The running order", when: "The week before", what: "What happens when, and the menu.",
-        locked: { why: "Add your programme first.", label: "Add the programme", run: () => void fromSheet("plan") } });
-  const where = find("where");
-  steps.push(where
-    ? { key: "where", icon: "pin", label: where.label, when: `The day before${day("where") ? ` · ${day("where")}` : ""}`, what: "Opens the map, directions and parking.", text: where.text, url: link + (where.hash ?? "") }
-    : { key: "where", icon: "pin", label: "Directions and parking", when: "The day before", what: "The map and where to park.",
-        locked: { why: "Add the place first.", label: "Add the place", run: () => void fromSheet("details") } });
-  const reminder = find("reminder");
-  if (reminder) steps.push({ key: "reminder", icon: "bell", label: reminder.label, when: `The day before${day("reminder") ? ` · ${day("reminder")}` : ""}`, what: "A friendly nudge, with the invitation link.", text: reminder.text, url: link });
-  // The day's own message, opening the page itself (families only).
-  const today = find("today");
-  if (today) steps.push({ key: "today", icon: "sun", label: "On the day: welcome and plan", when: `On the day${day("today") ? ` · ${day("today")}` : ""}`,
-    what: "The same link: your page now says welcome, with the plan for the day.", text: today.text, url: link });
-  if (d.toggles.photo_wall) steps.push({ key: "photos", icon: "camera", label: sensitive ? "Photos and memories" : "On the day: photos and comments",
-    when: `On the day${day("today") ? ` · ${day("today")}` : ""}`, what: "Opens the photo wall: guests add photos and cheer along, live.",
-    text: sensitive ? `Photos and memories of ${title}. Please add yours here:` : `${title} is today! Add your photos and cheer along here:`, url: photosUrl });
-  steps.push({ key: "news", icon: "megaphone", label: "News and updates", when: "Any time", what: "Updates show at the top of your page by themselves. Send an urgent one on WhatsApp too, because guests won't be looking at the page.",
-    locked: { why: "", label: "Open Announce", run: () => void fromSheet("announce") } });
-  const thanks = find("thanks");
-  steps.push(ended && thanks
-    ? { key: "thanks", icon: "heart", label: thanks.label, when: "Afterwards", what: "Opens your thank-you page, with everyone's photos.", text: thanks.text, url: link }
-    : { key: "thanks", icon: "heart", label: "Thank you", when: `Afterwards${day("thanks") ? ` · from ${day("thanks")}` : ""}`,
-        what: "Ready once the event is over: your page turns into the thank-you page, with the thank-you message and everyone's photos.",
-        locked: { why: "Not ready to send yet.", label: "Preview the thank-you page", run: () => { previewAt("after"); void fromSheet("preview"); } } });
-
   // Straight after the first publish (owner, 20 Nov 2026): you're live, on
   // which plan for how long, one step left, and enjoy the day.
   const pl = plan(freePlanAt(d.plan, d.scale, b.now, !!eventType(d.eventType)?.sensitive));
@@ -174,6 +130,7 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
     : pl.key === "festive" ? "Free in our festive launch: your page stays online until 90 days after the event."
     : pl.key === "memorial" ? "Memorial pages are always free: your page stays online until 90 days after the day, and you can close it sooner at any time."
     : `You're on the free ${pl.name} plan: your page is ${onlineWords(pl)}.`;
+  const later = (to: Panel | "preview-sheet") => void fromSheet(to === "preview-sheet" ? "preview" : to);
   return (
     <div style={{ display: "grid", gap: 16 }}>
       {b.pub.first && (
@@ -187,9 +144,16 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
         </section>
       )}
       <section className="b2-invite">
-        <p className="b2-kicker">Send this first</p>
+        <p className="b2-kicker">1 · Invitation · send this first</p>
         <h3 className="b2-h3">{community ? "Your event page" : sensitive ? "The details, for family and friends" : "Your invitation"}</h3>
         <p className="b2-small">{d.toggles.rsvp ? (sensitive ? "Guests open it and let the family know if they can come." : "Guests open the invitation and reply on it: yes, no or maybe.") : "Guests open it for all the details."}</p>
+        {d.isPrivate ? (
+          <>
+            <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>Your page is private: only each guest’s own link opens it.</p>
+            <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("guests")}><Icon name="user" className="" />Send personal invitations</button>
+          </>
+        ) : (
+          <>
         <p className="b2-msgtext">{invite.text}<br /><span>{bare(link)}</span></p>
         <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(link, invite.text)} target="_blank" rel="noreferrer"
           style={{ position: "relative" }} onClick={() => markHint("share-send")}>
@@ -213,33 +177,14 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
             </div>
           </div>
         )}
+          </>
+        )}
       </section>
-
-      <p className="b2-kicker" style={{ marginTop: 6 }}>Later, send these</p>
-      {steps.map((m) => (
-        <div key={m.key} className="b2-msg" data-locked={m.locked && m.key !== "news" ? "" : undefined}>
-          <p className="b2-msgtitle"><Icon name={m.icon} className="" /><strong>{m.label}</strong></p>
-          <p className="b2-when"><Icon name="calendar" className="" />{m.when}</p>
-          <p className="b2-small">{m.what}</p>
-          {m.locked ? (
-            <>
-              {m.locked.why && <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>{m.locked.why}</p>}
-              <div className="b2-chips">
-                <button type="button" className="b2-chip b2-chip-sm" onClick={m.locked.run}>{m.locked.label}</button>
-              </div>
-            </>
-          ) : m.text && m.url && (
-            <>
-              <p className="b2-msgtext">{m.text}</p>
-              <div className="b2-chips">
-                <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(m.url, m.text)} target="_blank" rel="noreferrer"><AppIcon app="whatsapp" bare size={18} />WhatsApp</a>
-                <button type="button" className="b2-chip b2-chip-sm" onClick={() => void share(m.url!, m.text!)}><Icon name="share" className="" />Share</button>
-                <button type="button" className="b2-chip b2-chip-sm" onClick={() => void copy(`${m.text}\n${m.url}`, "Message")}><Icon name="copy" className="" />Copy</button>
-              </div>
-            </>
-          )}
-        </div>
-      ))}
+      <StageShare k="reminder" go={later} />
+      <p className="b2-kicker" style={{ marginTop: 6 }}>2 · On the day</p>
+      <StageShare k="today" go={later} />
+      <p className="b2-kicker" style={{ marginTop: 6 }}>3 · After the day</p>
+      <StageShare k="thanks" go={later} />
     </div>
   );
 }
@@ -321,7 +266,7 @@ export function updates(b: B2): Update[] {
     items.push({ tone: noPlan || noThanks ? "todo" : "info", icon: "clock",
       title: `Your event is ${soon === 0 ? "today" : soon === 1 ? "tomorrow" : `in ${soon} days`}`,
       line: `Check your programme${noPlan ? " (it's empty)" : ""} and your thank-you words${noThanks ? " (not written yet)" : ""}. Guests use the same link on the day and afterwards.`,
-      action: noPlan ? { label: "Programme", panel: "plan" } : { label: "Thank-you words", panel: "words", stage: "after" } });
+      action: noPlan ? { label: "Programme", panel: "plan" } : { label: "Thank-you words", panel: "after", stage: "after" } });
   }
   // How long it stays online, and where to close it sooner (0015).
   const until = b.replies.usage?.hosting_until;
@@ -351,7 +296,7 @@ const ymd = (x: Date) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart
 function reminderDates(d: Draft): Record<string, string> {
   if (!d.date) return {};
   const day = (n: number) => { const x = new Date(`${d.date}T12:00:00`); x.setDate(x.getDate() + n); return ymd(x); };
-  return { order: day(-7), where: day(-1), reminder: day(-1), today: d.date, thanks: day(1) };
+  return { reminder: day(-1), today: d.date, thanks: day(1) };
 }
 
 // How many ready-made messages are due to be sent today (published events only).
@@ -396,18 +341,18 @@ function BellBody() {
       ) : (
         due.map((m) => {
           const when = dates[m.key];
-          const now = when === today || (m.key === "where" && dates.reminder === today);
+          const now = when === today;
           const past = when < today;
           return (
             <div key={m.key} className="b2-update" data-tone={now ? "todo" : "info"} style={{ opacity: past && !now ? 0.6 : 1 }}>
-              <span className="b2-ico b2-ico-soft" aria-hidden="true"><Icon name={m.key === "thanks" ? "heart" : m.key === "order" ? "list" : m.key === "where" ? "pin" : "bell"} className="" /></span>
+              <span className="b2-ico b2-ico-soft" aria-hidden="true"><Icon name={m.key === "thanks" ? "heart" : m.key === "today" ? "sun" : "bell"} className="" /></span>
               <div style={{ display: "grid", gap: 4, flex: 1, minWidth: 0 }}>
                 <strong>{m.label}</strong>
                 <span className="b2-small">{now ? "Send it today" : past ? `Was for ${formatDate(when, false)}` : `Send on ${formatDate(when, false)}`}</span>
                 {m.key === "thanks" && !eventEnded(b.d, b.now) ? (
                   <span className="b2-small">Ready once the event is over, when your page becomes the thank-you page.</span>
                 ) : (
-                  <a className="b2-chip b2-chip-sm b2-wa" style={{ justifySelf: "start", marginTop: 4 }} href={whatsappUrl(link + (m.hash ?? ""), m.text)} target="_blank" rel="noreferrer">
+                  <a className="b2-chip b2-chip-sm b2-wa" style={{ justifySelf: "start", marginTop: 4 }} href={whatsappUrl(messageFor(b.d, m, link ?? "").url, messageFor(b.d, m, link ?? "").text)} target="_blank" rel="noreferrer">
                     <AppIcon app="whatsapp" bare size={18} />Send on WhatsApp
                   </a>
                 )}

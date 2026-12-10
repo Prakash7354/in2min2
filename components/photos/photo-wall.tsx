@@ -9,7 +9,7 @@
 // Lives inside the event's own design (EventView's colours and fonts, the
 // .ev-… styles). The large view opens over the whole screen.
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { paletteFor, skyFor } from "@/lib/catalog";
 import { preparePhoto } from "@/lib/photo-prep";
@@ -35,7 +35,7 @@ const s = (k: string) => `ev-${k}`;
 // took over the whole page on the day).
 // best: given on the thank-you page only (null = choose for the host). It shows
 // 12 photos and the comments, with no wheel (owner, 10 Dec 2026).
-type Props = { type: string; slug: string; token: string | null; sensitive: boolean; live: boolean; motion?: boolean; notices?: boolean; compact?: boolean; best?: string[] | null };
+type Props = { type: string; slug: string; token: string | null; sensitive: boolean; live: boolean; motion?: boolean; notices?: boolean; compact?: boolean; best?: string[] | null; afterGrid?: ReactNode };
 type Sending = { total: number; done: number; waitingForSignal: number; message: string | null; tone: "info" | "error" };
 
 function ago(iso: string): string {
@@ -56,7 +56,7 @@ function savedName(type: string, slug: string): string {
   } catch { return ""; }
 }
 
-export function PhotoWall({ type, slug, token, sensitive, live, motion = true, notices = false, compact = false, best }: Props) {
+export function PhotoWall({ type, slug, token, sensitive, live, motion = true, notices = false, compact = false, best, afterGrid }: Props) {
   const after = best !== undefined;
   const wanted = (best ?? []).join(",");
   // Announcements and live comments (0011): every 10 seconds on the day.
@@ -253,9 +253,11 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
     else apply((p) => ({ ...p, mine: !on, loves: Math.max(0, (p.loves ?? 0) + (on ? -1 : 1)) }));
   }
 
-  if (wall === null) return <p className={s("muted")}>Loading photos…</p>;
-  if (wall === "error" || !wall.event || !wall.rules) return <p className={s("muted")}>Guests’ photos will appear here.</p>;
-  if (!wall.rules.on) return <p className={s("muted")}>The host has switched off photos for this event.</p>;
+  // The signature box (afterGrid) shows whatever the photos are doing.
+  const only = (text: string) => <><p className={s("muted")}>{text}</p>{afterGrid}</>;
+  if (wall === null) return only("Loading photos…");
+  if (wall === "error" || !wall.event || !wall.rules) return only("Guests’ photos will appear here.");
+  if (!wall.rules.on) return only("The host has switched off photos for this event.");
 
   const ev = wall.event;
   const r = wall.rules;
@@ -320,6 +322,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
               See all {Math.max(wall.shown ?? 0, visible.length)} photos
             </a>
           )}
+          {afterGrid}
           {/* Open on the page, not behind a button: it sits below the photos, so costs them no room. */}
           <CheerBar type={type} slug={slug} token={token} device={() => device.current} name={name} onName={setName} sensitive={sensitive}
             rules={lv.rules} count={words} title={ev.headline || ev.title} onSent={lv.mine} live={false} />

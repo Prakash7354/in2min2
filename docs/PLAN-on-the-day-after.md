@@ -73,7 +73,9 @@ Checked in the code on 10 Dec. Not re-tested on a phone.
 - [x] After page: 12 best photos, host's picks first, then most loved (10 Dec).
 - [x] Signature box (10 Dec).
 - [x] After page comments: box open on the page, six emojis, same in the builder preview (10 Dec, live).
-- [ ] One **After the day** builder screen, like the On the day page: thank-you words, 12 photos, signature, comments (M). **Recommended** next.
+- [x] One **After the day** builder screen, like the On the day page: thank-you words, 12 photos, signature, comments (10 Dec, no database file).
+- [x] Share screen: three stage messages and a day-before reminder, the same box at the end of each stage; private events never send the general link (10 Dec).
+- [x] Switch "Show a link to this page on the invitation", off to start (10 Dec).
 
 ### P2: richer pages and printing
 - [ ] Short captions under the extra Welcome photos (S). The four photo places are built (10 Dec).
@@ -110,3 +112,5 @@ Checked in the code on 10 Dec. Not re-tested on a phone.
 - 10 Dec 2026: Gifts, Guestbook and Reminders hidden; photos per phone set to 3. Database checks 448 + 86 passed; looked at Settings and Photos at phone width with a stand-in database; not on a real phone. Pushed after 0024 was run.
 - 10 Dec 2026: day page jump bar, welcome heading, preview words and day message built and pushed (ec69c05). Prakash then asked for three clearer pages and four real tabs; plan above, nothing built for it yet.
 - 10 Dec 2026, evening: After page comments and six emojis built and pushed (7911b0b) after 0025 was run and checked on the live database. Report against the morning's goal given; ticks brought up to date.
+
+- 10 Dec 2026, night: After the day builder screen, shorter Share screen and the invitation's day-page switch built; committed, not pushed. Checked in Chrome with stand-in data; not on a real phone, WhatsApp or the real database.

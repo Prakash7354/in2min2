@@ -2,7 +2,7 @@
 // what a guest may see; this turns it into the same EventViewData the
 // builder's preview uses, so guests see exactly what the host saw.
 
-import { dayKeysOf, dayText } from "@/lib/event-view";
+import { dayKeysOf, dayText, signOffOf } from "@/lib/event-view";
 import { cache } from "react";
 import type { EventCopy } from "@/lib/ai/copy";
 import { backdropOf, eventType, heroMotionOf, musicOf, ORGANISER_TYPES, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, TOGGLE_DEFAULTS, type CoverFit, type EffectKey, type Parking, type PhotoStyle, type Scale, type Template, type TextStyle, type ToggleKey } from "@/lib/catalog";
@@ -34,7 +34,7 @@ type PublicEvent = {
     hero_keys?: string[]; hero_motion?: string;
   };
   people?: { role: "star" | "honour"; relation: string | null; names: string; names_local: string | null }[];
-  features?: Partial<Record<ToggleKey, boolean>> & { settings?: { photo_wall?: { early?: boolean }; credit?: unknown; topline?: unknown; backdrop?: unknown; music?: unknown; envelope?: unknown; envelope_from?: unknown; envelope_to?: unknown; envelope_colour?: unknown; envelope_deco?: unknown; envelope_seal?: unknown; envelope_shape?: unknown; best?: unknown; wash?: unknown; search?: unknown; photo_ring?: unknown; food?: unknown; rsvp_by?: unknown; parents?: unknown; day?: unknown } };
+  features?: Partial<Record<ToggleKey, boolean>> & { settings?: { photo_wall?: { early?: boolean }; day_link?: unknown; signature?: unknown; credit?: unknown; topline?: unknown; backdrop?: unknown; music?: unknown; envelope?: unknown; envelope_from?: unknown; envelope_to?: unknown; envelope_colour?: unknown; envelope_deco?: unknown; envelope_seal?: unknown; envelope_shape?: unknown; best?: unknown; wash?: unknown; search?: unknown; photo_ring?: unknown; food?: unknown; rsvp_by?: unknown; parents?: unknown; day?: unknown } };
   sub_events?: {
     title: string; kind: string; starts_at: string; venue_name: string | null; description: string | null;
     menu?: { course?: string; dish?: string }[] | null;
@@ -112,6 +112,8 @@ export const getPublicEvent = cache(async (type: string, slug: string, token?: s
     cover: mediaUrl(e.cover_image_key),
     moreCovers: e.cover_image_key ? (e.hero_keys ?? []).map((k) => mediaUrl(k)).filter((u): u is string => !!u) : [],
     day: { ...dayText(features.settings?.day), photos: dayKeysOf(features.settings?.day).map((k) => mediaUrl(k)).filter((u): u is string => !!u) },
+    dayLink: features.settings?.day_link === true,
+    sign: signOffOf(features.settings?.signature),
     heroMotion: heroMotionOf(e.hero_motion),
     coverFit: e.cover_fit ?? "fill",
     toggles,

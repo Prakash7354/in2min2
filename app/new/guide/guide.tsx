@@ -119,7 +119,7 @@ export default function Guide() {
                 <span><strong>Sita is 50!</strong><small>in2min2.com</small></span>
               </div>
             </div>
-            <p className="b2-small">Later messages wait in Share with their dates: the running order the week before, a reminder the day before, the photo link on the day, and the thank-you afterwards.</p>
+            <p className="b2-small">Share has one message for each stage: the invitation, one for the day itself and the thank-you afterwards, with a reminder for the day before if you like.</p>
           </Step>
 
           <Step n={4} tag={t(4)} icon="envelope" title="Replies come to you"

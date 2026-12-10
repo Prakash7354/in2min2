@@ -31,7 +31,7 @@ export async function copyLink(text: string): Promise<ShareResult> {
 
 // WhatsApp on the host's own phone (or WhatsApp Web), with the message typed in.
 export function whatsappUrl(url: string, text: string): string {
-  return `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`;
+  return `https://wa.me/?text=${encodeURIComponent(url ? `${text}\n${url}` : text)}`;
 }
 
 // The other apps people share with (owner, 23 Nov 2026), each opening with the

@@ -10,6 +10,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { IconName } from "@/components/icons";
 import { useB2 } from "./context";
 import type { Panel } from "./nav";
+import { AfterPanel } from "./panels/after";
 import { AnnouncePanel } from "./panels/announce";
 import { DetailsPanel } from "./panels/details";
 import { GuestsPanel } from "./panels/guests";
@@ -40,11 +41,12 @@ export function PanelView({ panel }: { panel: Panel }) {
     case "photos": return <PhotosPanel />;
     case "announce": return <AnnouncePanel />;
     case "guests": return <GuestsPanel />;
+    case "after": return <AfterPanel />;
   }
 }
 
 // Screens whose changes are kept in the draft until the page is published.
-const IN_DRAFT: Panel[] = ["words", "details", "people", "plan", "look", "settings", "guests"];
+const IN_DRAFT: Panel[] = ["words", "details", "people", "plan", "look", "settings", "guests", "after"];
 
 // `peek`: the live little card beside Save, for panels that change what guests see.
 export function PanelShell({ icon, title, line, children, footer, wide, peek, tone: toneAsked }: {

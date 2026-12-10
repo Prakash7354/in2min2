@@ -155,7 +155,7 @@ export function WordsPanel() {
   );
 }
 
-function WordBox({ k, d, second, secondCode }: { k: CopyKey; d: Draft; second?: string; secondCode?: string }) {
+export function WordBox({ k, d, second, secondCode }: { k: CopyKey; d: Draft; second?: string; secondCode?: string }) {
   const b = useB2();
   const f = COPY_FIELDS[k];
   const long = k !== "card_headline";

@@ -17,7 +17,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
 import { backdropOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, heroMotionOf, musicOf, paletteFor, photoRingOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
 import { fingerprint, newDraft, unpublishedChanges, type Draft } from "@/lib/draft";
-import { creditChoice, parentsOf } from "@/lib/event-view";
+import { creditChoice, parentsOf, signOffOf } from "@/lib/event-view";
 import { mediaUrl } from "@/lib/media";
 import { dayFingerprint, heroFingerprint, mediaFingerprint } from "@/lib/media-upload";
 import { dayKeysOf, dayText } from "@/lib/event-view";
@@ -199,6 +199,8 @@ export async function loadEvent(sb: SupabaseClient, id: string): Promise<{ ok: t
       : { rsvpBy: typeof settings.rsvp_by === "string" ? settings.rsvp_by : "" }),
     photoRing: photoRingOf(settings.photo_ring) ?? "",
     ...(typeof settings.food === "boolean" ? { askFood: settings.food } : {}),
+    ...(settings.day_link === true ? { dayLink: true } : {}),
+    ...(settings.signature ? { sign: signOffOf(settings.signature) } : {}),
     eventId: id,
     publishedPath: `/${type}/${slug}`,
     shortPath: `/e/${str("short_code")}`,

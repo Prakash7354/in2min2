@@ -25,7 +25,7 @@ export const spring = { type: "spring", stiffness: 420, damping: 38, mass: 0.9 }
 export type Tone = "plum" | "teal" | "pine" | "burgundy" | "slate" | "gold";
 export const PANEL_TONE: Record<Panel, Tone> = {
   // The three stages: 1 the invitation, 2 on the day, 3 after (owner, 10 Dec 2026).
-  words: "plum", look: "plum", people: "plum", details: "plum", guests: "plum", replies: "plum",
+  words: "plum", after: "burgundy", look: "plum", people: "plum", details: "plum", guests: "plum", replies: "plum",
   plan: "pine", photos: "pine", announce: "pine",
   settings: "slate",
   publish: "gold", preview: "gold",
@@ -322,8 +322,8 @@ export function AddChips({ label, items, onAdd }: { label: string; items: string
   );
 }
 
-export function Toggle({ label, line, checked, onChange, icon, badge, missing, hint }: {
-  label: string; line?: ReactNode; checked: boolean; onChange: (v: boolean) => void; icon?: IconName; badge?: ReactNode; missing?: boolean; hint?: ReactNode;
+export function Toggle({ label, line, checked, onChange, icon, badge, missing, hint, disabled }: {
+  label: string; line?: ReactNode; checked: boolean; onChange: (v: boolean) => void; icon?: IconName; badge?: ReactNode; missing?: boolean; hint?: ReactNode; disabled?: boolean;
 }) {
   const id = useId();
   return (
@@ -334,7 +334,7 @@ export function Toggle({ label, line, checked, onChange, icon, badge, missing, h
         <label htmlFor={id} style={{ cursor: "pointer" }}><strong>{label}</strong>{badge}</label>
         {line && <small>{line}</small>}
       </span>
-      <button id={id} type="button" role="switch" aria-checked={checked} className="b2-switch" onClick={() => onChange(!checked)}>
+      <button id={id} type="button" role="switch" aria-checked={checked} className="b2-switch" disabled={disabled} onClick={() => onChange(!checked)}>
         <span aria-hidden="true" />
       </button>
     </div>

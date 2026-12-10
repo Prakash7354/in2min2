@@ -25,7 +25,8 @@ export default async function DayPage({ params, searchParams }: PageProps<"/[typ
   if (page.kind === "missing") notFound();
   const main = `/${type}/${slug}${g ? `?g=${g}` : ""}`;
   // Private, closed, or the day has come: the main link says what to say.
-  if (page.kind !== "event" || page.view !== "page") redirect(main);
+  // …or the host hasn't switched the link to this page on.
+  if (page.kind !== "event" || page.view !== "page" || !page.data.dayLink) redirect(main);
 
   const d = page.data;
   const p = d.palette;

@@ -23,6 +23,8 @@ import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
+import { StageShare } from "../share-stage";
+import { moments } from "@/app/builder/share-links";
 import { eventLink } from "../sheets";
 import { Note, Section } from "../ui";
 
@@ -81,6 +83,7 @@ export function GuestsPanel() {
       </Section>
 
       {way === "personal" ? <Personal name={guestName} onNameChange={setGuestName} /> : <ToLine way={way} />}
+      <StageShare k="reminder" />
 
       <button type="button" className="b2-btn b2-secondary" onClick={() => setSeeing(way === "personal" ? (guestName.trim() || "Maya & family") : null)}>
         <Icon name="eye" className="" />See the envelope
@@ -103,11 +106,7 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
   const current = d.envTo?.trim() || defaultTo(data);
   const own = !choices.includes(current);
   const link = eventLink(d);
-  const title = d.title.trim() || "our event";
-  const by = replyByWords(d);
-  const message = way === "open"
-    ? `You're all invited: ${title}${d.date ? `, ${formatDate(d.date)}` : ""}. Everything you need is here:`
-    : `You're invited: ${title}${d.date ? `, ${formatDate(d.date)}` : ""}. Please open the invitation and let us know if you can come${by}:`;
+  const message = moments(d)[0].text;   // the same words as on the Share screen
   return (
     <Section icon="envelope" title="To" line={way === "open" ? "Who the open invitation is for. Anyone with the link can open it." : "What the envelope says for everyone who opens the shared link."}>
       <div className="b2-chips" role="radiogroup" aria-label="To">
@@ -122,7 +121,7 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
         <input className="b2-input" value={(d.envTo ?? "").trimStart()} maxLength={60} aria-label="Your own To line" placeholder="e.g. All our friends at the gym"
           onChange={(e) => update((x) => ({ ...x, envTo: e.target.value || " " }))} />
       )}
-      {link ? (
+      {d.isPrivate ? null : link ? (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <a className="b2-btn b2-primary" href={whatsappUrl(link, message)} target="_blank" rel="noreferrer"><AppIcon app="whatsapp" bare size={20} />Send on WhatsApp</a>
           <button type="button" className="b2-btn b2-secondary" onClick={async () => { const r = await copyLink(link); say(r === "copied" ? "Link copied." : "Couldn't copy here."); }}>

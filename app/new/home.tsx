@@ -123,8 +123,7 @@ export function Home() {
           </Stage>
 
           <Stage no={3} tone="burgundy" title="After the day" when="Thank you, with the best photos">
-            <Tile tone="burgundy" icon="pen" label="Thank-you words" delay={0.26} panel="words" onClick={() => scrollSoon('[data-word="post_event_thank_you"]')} line="What your page says afterwards" />
-            <Tile tone="burgundy" icon="star" label="Best 12 photos" delay={0.28} panel="photos" onClick={() => scrollSoon("#b2-best")} line="Chosen for you; change any" />
+            <Tile tone="burgundy" span icon="heart" label="After the day page" delay={0.26} panel="after" line="Thank-you words, best 12 photos, signature and comments" />
             <Tile tone="burgundy" span icon="eye" label="See the thank-you page" delay={0.3} panel="preview" onClick={() => previewAt("after")} line="As guests will get it" />
           </Stage>
 
@@ -145,10 +144,6 @@ export function Home() {
   );
 }
 
-// Once the panel has opened, bring the part asked for into view.
-function scrollSoon(selector: string) {
-  window.setTimeout(() => document.querySelector(selector)?.scrollIntoView({ block: "start", behavior: "smooth" }), 450);
-}
 
 // One stage of the event: a numbered card in its own colour, with an arrow on
 // to the next, so the host always knows where they are.

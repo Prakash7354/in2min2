@@ -742,6 +742,7 @@ select.b2-input { padding-right: 40px; background-image: linear-gradient(45deg, 
 .b2-switch[aria-checked="true"] { background: var(--b2-accent); }
 .b2[data-theme="light"] .b2-switch[aria-checked="true"] { background: var(--b2-violet); }   /* on = the area's own colour */
 .b2-switch[aria-checked="true"] span { transform: translateX(22px); }
+.b2-switch:disabled { opacity: 0.4; cursor: default; }
 a.b2-row { color: var(--b2-text); }
 .b2-pill {
   display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--b2-s3);
@@ -1386,6 +1387,10 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-part[data-part="programme"] { --part: #1c5f8a; }
 .b2-part[data-part="menu"] { --part: #a8451c; }
 .b2-part[data-part="live"] { --part: #c81e2b; }
+/* The After the day page's four parts. */
+.b2-part[data-part="photos"] { --part: #1c5f8a; }
+.b2-part[data-part="comments"] { --part: #8b2a3d; }
+.b2-part[data-part="sign"] { --part: #a8451c; }
 .b2-parthead {
   display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; border-radius: 20px;
   background: none; color: var(--b2-text); font: inherit; text-align: left; cursor: pointer;

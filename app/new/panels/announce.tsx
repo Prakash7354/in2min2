@@ -124,7 +124,7 @@ export function AnnouncePanel() {
       {error && <Note tone="warn">{error}</Note>}
 
       {latest && link && (
-        <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(link, latest.body)} target="_blank" rel="noreferrer">
+        <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(d.isPrivate ? "" : link, latest.body)} target="_blank" rel="noreferrer">
           <AppIcon app="whatsapp" bare size={20} />Send the latest on WhatsApp
         </a>
       )}
@@ -138,7 +138,7 @@ export function AnnouncePanel() {
               <span style={{ overflowWrap: "anywhere" }}>{a.body}</span>
               <span className="b2-chips">
                 {link && (
-                  <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(link, a.body)} target="_blank" rel="noreferrer">
+                  <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(d.isPrivate ? "" : link, a.body)} target="_blank" rel="noreferrer">
                     <AppIcon app="whatsapp" bare size={18} />WhatsApp
                   </a>
                 )}

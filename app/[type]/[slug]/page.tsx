@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 import { notFound } from "next/navigation";
-import EventView from "@/components/event/event-view";
+import EventView, { Signature } from "@/components/event/event-view";
 import { eventFontVariables } from "@/components/event/fonts";
 import { formatDate, formatTime, openedKey } from "@/lib/event-view";
 import { SHARE_IMAGE } from "@/lib/site-share";
@@ -99,7 +99,8 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[t
   ) : undefined;
   const photos = d.toggles.photo_wall && (page.view !== "page" || page.photosEarly) ? (
     <PhotoWall type={type} slug={slug} token={page.viaGuestLink ? g ?? null : null} sensitive={d.sensitive} live={page.view === "live"} motion={d.motion} compact
-      best={page.view === "after" ? page.best : undefined} />
+      best={page.view === "after" ? page.best : undefined}
+      afterGrid={page.view === "after" ? <Signature d={page.data} /> : undefined} />
   ) : undefined;
   // "Show on Google" (owner, 23 Nov 2026): the event's facts for Google's search and events listings.
   const schema = d.searchable && !g ? eventJsonLd(d, `https://in2min2.com/${type}/${slug}`, page.title) : null;

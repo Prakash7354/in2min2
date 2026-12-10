@@ -16,6 +16,7 @@ import { DAY_PART_NAMES, setDayPart, setStage, useDayPart, type DayPart } from "
 import { Welcome } from "./welcome";
 import { LivePart } from "./live-part";
 import { MenuEditor } from "./menu-editor";
+import { StageShare } from "../share-stage";
 import { DISHES, kindOf, planFor } from "../kinds";
 import { PanelShell } from "../panels";
 import { previewAt } from "./preview";
@@ -54,6 +55,10 @@ export function PlanPanel() {
     menu: !d.toggles.menu ? "Switched off" : dishCount ? count(dishCount, "dish") : "No dishes yet",
     live: d.toggles.photo_wall ? "Photos on" : "Switched off",
   };
+
+  // The invitation's link to this page: off until the host switches it on, and
+  // only once there is something here to see (owner, 10 Dec 2026).
+  const built = things > 0 || dishCount > 0 || !!d.day?.words?.trim() || !!d.day?.note?.trim() || !!d.day?.photos?.length;
 
   const part = (key: DayPart, icon: IconName, children: ReactNode) => {
     const n = PARTS.indexOf(key);
@@ -94,13 +99,18 @@ export function PlanPanel() {
 
   return (
     <PanelShell peek icon="clock" title="On the day page" line="The same four parts your guests get as tabs. Open one to build it.">
+      <Toggle icon="share" label="Show a link to this page on the invitation"
+        line={!built && !d.dayLink ? "Build something below first: a programme, a menu, or your welcome."
+          : d.dayLink ? "Guests tap it under the programme. The menu shows on this page only." : "Off: the invitation shows the programme and menu itself."}
+        checked={!!d.dayLink} disabled={!built && !d.dayLink} onChange={(v) => update((x) => ({ ...x, dayLink: v }))} />
+
       {part("welcome", "image", <Welcome />)}
 
       {part("programme", "clock", <Programme edit={edit} remove={remove} add={add} />)}
 
       {part("menu", "bowlfood", <Menus edit={edit} add={add} />)}
 
-      {part("live", "camera", <LivePart />)}
+      {part("live", "camera", <><LivePart /><StageShare k="today" /></>)}
     </PanelShell>
   );
 }

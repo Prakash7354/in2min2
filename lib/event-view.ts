@@ -57,7 +57,35 @@ export function creditFor(choice: CreditChoice, made: Credit | null): Credit | n
   return made;
 }
 
+// The thank-you page's signature box. Left out: filled from People and the
+// "Hosted by" line; "" hides that part. In feature_toggles.settings.signature.
+export type SignOff = { top?: string; from?: string; family?: string; host?: string };
+export const SIGN_LIMITS = { top: 40, from: 80, family: 300, host: 80 } as const;
+export function signOffOf(raw: unknown): SignOff {
+  const o = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const out: SignOff = {};
+  for (const k of ["top", "from", "family", "host"] as const) if (typeof o[k] === "string") out[k] = (o[k] as string).slice(0, SIGN_LIMITS[k]);
+  return out;
+}
+export const SIGN_TOPS = ["With love and thanks", "With our blessings", "Thank you from us all"];
+export const SIGN_TOPS_MEMORIAL = ["With our thanks", "With gratitude from the family"];
+
+// What the box says: the host's own words where given, otherwise made for them.
+export function signParts(d: Pick<EventViewData, "sign" | "family" | "stars" | "credit" | "sensitive">): { top: string; from: string; family: string[]; host: { label: string; name: string } | null } {
+  const sign = d.sign ?? {};
+  const fam = d.family.filter((f) => f.names.trim());
+  const auto = (!d.sensitive && d.stars?.names.trim()) || d.credit?.name || "";
+  return {
+    top: sign.top?.trim() || (d.sensitive ? SIGN_TOPS_MEMORIAL[0] : SIGN_TOPS[0]),
+    from: sign.from !== undefined ? sign.from.trim() : auto,
+    family: sign.family !== undefined ? sign.family.split("\n").map((x) => x.trim()).filter(Boolean) : fam.map((f) => (f.relation ? `${f.relation}: ${f.names}` : f.names)),
+    host: sign.host !== undefined ? (sign.host.trim() ? { label: "Hosted by", name: sign.host.trim() } : null) : d.credit && d.credit.name !== auto ? d.credit : null,
+  };
+}
+
 export type EventViewData = {
+  dayLink?: boolean;     // the invitation links to the On the day page (settings.day_link)
+  sign?: SignOff;
   typeKey: string;
   typeLabel: string;
   scale: Scale;

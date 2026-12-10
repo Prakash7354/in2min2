@@ -21,6 +21,18 @@ export function useDayPart(): DayPart {
 }
 export const DAY_PART_NAMES: Record<DayPart, string> = { welcome: "Welcome", programme: "Programme", menu: "Menu", live: "Live" };
 
+// The same for the "After the day page": the preview scrolls to the open part.
+export type AfterPart = "words" | "photos" | "sign" | "comments";
+let afterPart: AfterPart = "words";
+export function setAfterPart(next: AfterPart) {
+  if (next === afterPart) return;
+  afterPart = next;
+  listeners.forEach((f) => f());
+}
+export function useAfterPart(): AfterPart {
+  return useSyncExternalStore((f) => { listeners.add(f); return () => { listeners.delete(f); }; }, () => afterPart, () => "words");
+}
+
 // The stage being built (1 Invitation, 2 On the day, 3 After), under the same
 // names as the three cards on Home, so every preview shows what's being worked
 // on (owner, 10 Dec 2026).
@@ -44,6 +56,7 @@ export function useStage(): Stage {
 export function useStageFromPanel(panel: string | null) {
   useEffect(() => {
     if (panel === "plan" || panel === "announce") setStage("live");
+    else if (panel === "after") setStage("after");
     else if (panel === "look" || panel === "people" || panel === "details" || panel === "guests" || panel === "replies") setStage("page");
   }, [panel]);
 }

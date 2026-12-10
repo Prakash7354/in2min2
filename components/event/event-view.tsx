@@ -9,7 +9,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
 import { centredShape, isStationery, partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf, isBuilt } from "@/lib/catalog";
 import {
-  daysUntil, directionsUrl, formatDate, formatTime, monogram, runningOrder,
+  daysUntil, directionsUrl, formatDate, formatTime, monogram, runningOrder, signParts,
   type EventStageView, type EventViewData, type MenuItem, dayPhotos, DAY_WORDS, DAY_WORDS_MEMORIAL } from "@/lib/event-view";
 import { courseGroups } from "@/lib/running-order";
 import { Icon, type IconName } from "@/components/icons";
@@ -604,11 +604,12 @@ function Page({ d, now, a, reply, photos, h, dayHref, builder }: { builder: bool
       )}
 
       <People d={d} />
-      {d.toggles.schedule && d.functions.length > 0 && <RunningOrder d={d} now={now} a={a} />}
+      {d.toggles.schedule && d.functions.length > 0 && <RunningOrder d={d} now={now} a={a} noMenu={!!d.dayLink} />}
       {d.toggles.schedule && d.functions.length === 0 && <ComingSoon>The plan for the day will be published here soon. Please keep this link and check back.</ComingSoon>}
-      {(dayHref || builder) && (
+      {/* Only when the host switches it on (owner, 10 Dec 2026); the menu then lives on that page alone. */}
+      {d.dayLink && (dayHref || builder) && (
         <section className={`${s.section} ${s.sectionJoin}`}>
-          <p className={s.muted}>On the day, this same link shows the full plan{d.toggles.photo_wall ? " and photos" : ""}. {dayHref ? <a className={s.seeMore} href={dayHref}>See more</a> : <span className={s.seeMore}>See more</span>}</p>
+          <p className={s.muted}>{dayHref ? <a className={s.seeMore} href={dayHref}>{dayLinkWords(d)}</a> : <span className={s.seeMore}>{dayLinkWords(d)}</span>}</p>
         </section>
       )}
       <WhenWhere d={d} a={a} />
@@ -716,7 +717,13 @@ function WhenWhere({ d, a = false }: { d: EventViewData; a?: boolean }) {
 
 // What happens when. A meal shows its menu underneath. On the day, the item
 // on now and the one coming next are marked.
-function RunningOrder({ d, now, live = false, soon = false, a = false }: { d: EventViewData; now: number; live?: boolean; soon?: boolean; a?: boolean }) {
+function dayLinkWords(d: EventViewData): string {
+  const plan = d.toggles.schedule && d.functions.length > 0;
+  const menu = plan && d.toggles.menu && d.functions.some((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim()));
+  return menu ? "See the full programme and menu" : plan ? "See the full programme" : "See the page for the day";
+}
+
+function RunningOrder({ d, now, live = false, soon = false, a = false, noMenu = false }: { d: EventViewData; now: number; live?: boolean; soon?: boolean; a?: boolean; noMenu?: boolean }) {
   const ro = runningOrder(d.functions, d.date, now, d.timezone);
   const meals = d.toggles.menu ? ro.items.filter((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : [];
   return (
@@ -743,7 +750,7 @@ function RunningOrder({ d, now, live = false, soon = false, a = false }: { d: Ev
           );
         })}
       </ol>
-      {!live && meals.length > 0 && (
+      {!live && !noMenu && meals.length > 0 && (
         <details className={s.menuFold} id={a ? "menu" : undefined}>
           <summary><Icon name="bowlfood" className="" />See the menu</summary>
           {meals.map((f, i) => (
@@ -885,11 +892,11 @@ function After({ d, a, photos, thumb, h, builder, wall }: { d: EventViewData; a:
         </p>
         <p className={s.where}>{[d.date && formatDate(d.date), d.venueName].filter(Boolean).join(" · ")}</p>
       </Hero>
-      <Signature d={d} />
-      {d.toggles.photo_wall && (
-        <section className={s.section} id={a ? "photos" : undefined}>
+      {/* Words, photos, signature, comments: the order the host builds them in. */}
+      {d.toggles.photo_wall ? (
+        <section className={s.section} id={a ? "photos" : undefined} data-after="photos">
           <Title icon="images">{heading}</Title>
-          {photos ?? (thumb ? <Fan d={d} /> : (
+          {photos ?? (thumb ? <><Fan d={d} /><Signature d={d} /></> : (
             <>
               <div className={s.bestGrid} aria-hidden="true">
                 {wall?.best.length ? wall.best.map((p, i) => (
@@ -901,11 +908,12 @@ function After({ d, a, photos, thumb, h, builder, wall }: { d: EventViewData; a:
                 )) : Array.from({ length: 12 }, (_, i) => <span key={i} className={s.bestBlank}>{builder && <span>♡</span>}</span>)}
               </div>
               <p className={s.muted}>The 12 best photos from the day go here: the most loved, or the ones you choose. Guests tap ♡ to love one.</p>
-              {builder && <CheerPreview sensitive={d.sensitive} />}
+              <Signature d={d} />
+              {builder && <div data-after="comments"><CheerPreview sensitive={d.sensitive} /></div>}
             </>
           ))}
         </section>
-      )}
+      ) : <section className={s.section}><Signature d={d} /></section>}
       {d.toggles.guestbook && isBuilt("guestbook") && (
         <section className={s.section}>
           <p className={s.muted}>{d.sensitive ? "Messages for the family" : "Messages from guests"} will appear here.</p>
@@ -917,22 +925,21 @@ function After({ d, a, photos, thumb, h, builder, wall }: { d: EventViewData; a:
   );
 }
 
-// "With love and thanks": the names, the family, and who hosted it. A memorial
-// is signed by the family, never with the name of the person remembered.
-function Signature({ d }: { d: EventViewData }) {
-  const fam = d.family.filter((f) => f.names.trim());
-  const name = (!d.sensitive && d.stars?.names.trim()) || d.credit?.name || "";
-  const credit = d.credit && d.credit.name !== name ? d.credit : null;
-  if (!name && !fam.length) return null;
+// "With love and thanks": the names, the family, and who hosted it, or the
+// host's own words (After the day page). A memorial is signed by the family,
+// never with the name of the person remembered.
+export function Signature({ d }: { d: EventViewData }) {
+  const { top, from, family, host } = signParts(d);
+  if (!from && !family.length && !host) return null;
   return (
-    <section className={s.section}>
+    <div data-after="sign">
       <div className={s.sign}>
-        <span className={s.relation}>{d.sensitive ? "With our thanks" : "With love and thanks"}</span>
-        {name && <strong className={s.signName}>{name}</strong>}
-        {fam.map((f, i) => <span key={i} className={s.names}>{f.relation ? `${f.relation}: ` : ""}{f.names}</span>)}
-        {credit && <span className={s.signBy}>{credit.label} {credit.name}</span>}
+        <span className={s.relation}>{top}</span>
+        {from && <strong className={s.signName}>{from}</strong>}
+        {family.map((f, i) => <span key={i} className={s.names}>{f}</span>)}
+        {host && <span className={s.signBy}>{host.label} {host.name}</span>}
       </div>
-    </section>
+    </div>
   );
 }
 // Shown where a part of the page isn't ready yet, so guests know to come back to the same link.
