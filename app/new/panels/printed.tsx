@@ -4,7 +4,7 @@
 // is already typed. The host picks one here and prints; no words are typed twice.
 
 import { unpublishedChanges } from "@/lib/draft";
-import { looksForBorder, printStyle, PRINT_INKS, type PaperChoice } from "@/lib/programme";
+import { looksForBorder, printStyle, PRINT_INKS, PRINT_LETTERS, type PaperChoice } from "@/lib/programme";
 import { useB2 } from "../context";
 import { Chips, Row, Section, Toggle } from "../ui";
 
@@ -24,11 +24,13 @@ export function PrintedProgramme() {
         <Chips label="Colour" small value={style.ink} options={PRINT_INKS.map((i) => ({ key: i.key, label: i.label }))}
           onChange={(k) => k && set({ ink: k })} />
       )}
-      <Toggle icon="image" label="Add your photos" line="Off keeps it simple and saves ink." checked={!!d.paper?.photos} onChange={(v) => set({ photos: v })} />
+      <Chips label="Lettering" small value={style.lettering} options={PRINT_LETTERS.map((l) => ({ key: l.key, label: l.label }))}
+        onChange={(k) => k && set({ lettering: k })} />
+      <Toggle icon="image" label="Add one photo" line="In an oval frame on the back page. Off saves ink." checked={!!d.paper?.photos} onChange={(v) => set({ photos: v })} />
       <p className="b2-small">Names, date, place and parents come from your Invitation. Welcome words, programme and menu come from the parts above.</p>
       {d.eventId ? (
         <Row icon="printer" label="See and print"
-          line={stale ? "First tap Save and update my page below: printing uses your published page." : "A front page, then Welcome, Programme, Menu and Live."}
+          line={stale ? "First tap Save and update my page below: printing uses your published page." : "Four pages: front, programme, menu and back. One sheet of A4, folded."}
           here href={d.publishedPath && !stale ? `${d.publishedPath}/programme?from=builder` : undefined}
           onClick={stale ? () => say("Tap Save and update my page first, then print.") : undefined} />
       ) : <p className="b2-caption">Publish your page to print it.</p>}

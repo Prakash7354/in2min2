@@ -13,16 +13,34 @@
   display: flex; flex-direction: column; justify-content: center;
   background: #fffefb; box-shadow: 0 10px 40px -16px rgba(0, 0, 0, 0.35);
 }
-.pp-rail { position: absolute; inset: 3.4cqi; border: 0.45cqi solid var(--pp-line); pointer-events: none; }
-.pp-rail::after { content: ""; position: absolute; inset: 1cqi; border: 0.18cqi solid var(--pp-line); }
-.pp-in { position: relative; display: flex; flex-direction: column; align-items: center; padding: 9cqi 10cqi; overflow-wrap: break-word; }
+/* The frame sits 10 mm in from the edge of an A5 page, inside what a home printer can reach. */
+.pp-rail { position: absolute; inset: 6.7cqi; border: 0.4cqi solid var(--pp-line); pointer-events: none; }
+.pp-rail::after { content: ""; position: absolute; inset: 1.1cqi; border: 0.17cqi solid var(--pp-line); }
+/* Matching flowers: one line round the outside (owner, 11 Dec 2026). */
+.pp-rail-one { border-width: 0.3cqi; }
+.pp-rail-one::after { content: none; }
+.pp-in { position: relative; display: flex; flex-direction: column; align-items: center; padding: 11cqi 12cqi; overflow-wrap: break-word; }
 
-.pp-art { position: absolute; left: 0; width: 100%; height: auto; pointer-events: none; }
-.pp-artTop { top: 0; }
-.pp-artBottom { bottom: 0; }
+.pp-flowers { position: absolute; inset: 6.7cqi; overflow: hidden; pointer-events: none; }
+.pp-flowers img { position: absolute; left: 0; width: 100%; height: auto; }
+.pp-flowers .pp-artTop { top: 0; }
+.pp-flowers .pp-artBottom { bottom: 0; }
 /* Flowers leave less room, so the front is set a size smaller. */
-.pp-sheet[data-art] .pp-in { padding-inline: 16cqi; zoom: 0.86; }
-.pp-sheet[data-art] .pp-in > .pp-kick { font-size: 2.8cqi; letter-spacing: 0.1em; }
+.pp-sheet[data-art] .pp-in { padding-inline: 16cqi; zoom: 0.8; }
+.pp-sheet[data-art] .pp-in > .pp-kick { font-size: 2.9cqi; letter-spacing: 0.1em; }
+/* Crimson dahlia's heads sit in two opposite corners, so they are set smaller. */
+.pp-sheet[data-art="crimson-dahlia"] .pp-artTop { width: 80%; }
+.pp-sheet[data-art="crimson-dahlia"] .pp-artBottom { left: auto; right: 0; width: 74%; }
+.pp-sheet[data-art="crimson-dahlia"] .pp-in { padding: 12cqi 14cqi 6cqi 22cqi; }
+/* Long names or parents' lines need the room: the flowers move out to the edges. */
+.pp-sheet[data-busy][data-art] .pp-artTop { transform: translateY(-4cqi); }
+.pp-sheet[data-busy][data-art] .pp-artBottom { transform: translateY(4cqi); }
+.pp-sheet[data-busy][data-art] .pp-in { zoom: 0.72; }
+.pp-sheet[data-busy][data-art="blue-garden"] .pp-artTop { transform: translateY(-7cqi); }
+.pp-sheet[data-busy][data-art="crimson-dahlia"] .pp-artTop { width: 70%; }
+.pp-sheet[data-busy][data-art="crimson-dahlia"] .pp-artBottom { width: 66%; }
+
+.pp-kick { font-size: 2.8cqi; letter-spacing: 0.1em; }
 /* Crimson dahlia's heads sit in two opposite corners, so they are set smaller. */
 .pp-sheet[data-art="crimson-dahlia"] .pp-artTop { width: 74%; }
 .pp-sheet[data-art="crimson-dahlia"] .pp-artBottom { left: auto; right: 0; width: 68%; }
@@ -35,7 +53,6 @@
 .pp-sheet[data-busy][data-art="crimson-dahlia"] .pp-artTop { width: 68%; }
 .pp-sheet[data-busy][data-art="crimson-dahlia"] .pp-artBottom { width: 63%; }
 
-.pp-mono { margin: 0 0 3cqi; font: 400 13cqi/1 var(--pp-script); color: var(--pp-line); }
 .pp-kick { margin: 0; font-size: 3.1cqi; line-height: 1.8; letter-spacing: 0.2em; text-transform: uppercase; }
 .pp-doc h1 { margin: 2cqi 0 0; font: inherit; display: flex; flex-direction: column; align-items: center; }
 .pp-person { display: flex; flex-direction: column; align-items: center; }
@@ -64,30 +81,82 @@ h1[data-long="very"] .pp-name { font-size: 10cqi; }
 .pp-photos img { width: 100%; height: 38cqi; object-fit: cover; }
 .pp-photos[data-n="1"] img { height: 50cqi; }
 .pp-doc ol { list-style: none; margin: 0; padding: 0; }
-.pp-doc li { padding: 1.9cqi 0; break-inside: avoid; }
+.pp-doc li { break-inside: avoid; display: flex; flex-direction: column; align-items: center; }
 .pp-doc li strong { display: block; font-size: 3.4cqi; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pp-main); }
 .pp-doc li small { display: block; font-size: 3.5cqi; font-style: italic; }
-.pp-meal + .pp-meal { margin-top: 7cqi; }
-.pp-course { break-inside: avoid; }
-.pp-course p { margin: 0; font-size: 4.1cqi; line-height: 1.45; }
+.pp-meal { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.pp-meal + .pp-meal { margin-top: 4cqi; }
+.pp-course { break-inside: avoid; display: flex; flex-direction: column; align-items: center; }
+.pp-course p { margin: 0; font-size: 4.1cqi; line-height: 1.4; }
+.pp-doc h3 { margin: 0 0 0.6cqi; }
+
+/* Line, diamond, line. */
+.pp-div { display: flex; align-items: center; justify-content: center; gap: 1.6cqi; margin: 2cqi 0; color: var(--pp-line); }
+.pp-div i { width: 5cqi; border-top: 0.22cqi solid; }
+.pp-div b { width: 1.2cqi; height: 1.2cqi; background: currentColor; transform: rotate(45deg); }
+.pp-div[data-end] { margin: 3.4cqi 0 0; }
+.pp-div[data-end] i { width: 15cqi; }
+.pp-div[data-end] b { width: 1.9cqi; height: 1.9cqi; }
+
 /* A long day or a big menu is set closer, to stay on its one page. */
 .pp-sheet[data-many] h2 { font-size: 9.5cqi; margin-bottom: 2.5cqi; }
-.pp-sheet[data-many] li { padding: 0.9cqi 0; }
+.pp-sheet[data-many] .pp-div { margin: 1.1cqi 0; }
+.pp-sheet[data-many] .pp-div[data-end] { margin-top: 2cqi; }
 .pp-sheet[data-many] li strong { font-size: 3cqi; }
 .pp-sheet[data-many] li small { font-size: 3.1cqi; }
-.pp-sheet[data-many] h3 { margin-top: 2.2cqi; }
-.pp-sheet[data-many] .pp-course p { font-size: 3.6cqi; line-height: 1.35; }
-.pp-qr { display: block; width: 46cqi; margin: 3cqi auto 4cqi; }
+.pp-sheet[data-many] .pp-course p { font-size: 3.6cqi; line-height: 1.3; }
+.pp-sheet[data-many="lots"] h2 { font-size: 8cqi; margin-bottom: 1.6cqi; }
+.pp-sheet[data-many="lots"] .pp-div { margin: 0.5cqi 0; }
+.pp-sheet[data-many="lots"] .pp-div b { width: 0.9cqi; height: 0.9cqi; }
+.pp-sheet[data-many="lots"] .pp-div[data-end] { margin-top: 1.4cqi; }
+.pp-sheet[data-many="lots"] li strong { font-size: 2.7cqi; line-height: 1.35; }
+.pp-sheet[data-many="lots"] li small { font-size: 2.8cqi; line-height: 1.25; }
+.pp-sheet[data-many="lots"] h3 { font-size: 2.5cqi; margin: 0; }
+.pp-sheet[data-many="lots"] .pp-course p { font-size: 3.2cqi; line-height: 1.22; }
+
+/* One photo, in the oval gold frame the invitations use. */
+.pp-oval { display: block; width: 40cqi; margin-bottom: 4cqi; padding: 1.2cqi; border: 0.2cqi solid var(--pp-line); border-radius: 50%; }
+.pp-oval img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 0.9cqi solid var(--pp-line); border-radius: 50%; }
+
+.pp-share { display: flex; align-items: center; gap: 4cqi; margin-top: 4cqi; text-align: left; font-size: 3.3cqi; line-height: 1.35; }
+.pp-share p { margin: 0; max-width: 42cqi; }
+.pp-share b { display: block; font-size: 2.9cqi; letter-spacing: 0.14em; text-transform: uppercase; }
+.pp-share span { display: block; font-style: italic; }
+.pp-qr { display: block; width: 19cqi; }
+.pp-share[data-alone] { flex-direction: column; text-align: center; }
+.pp-share[data-alone] p { max-width: none; }
+.pp-share[data-alone] .pp-qr { width: 36cqi; }
 .pp-doc a { color: var(--pp-main); font-weight: 700; text-decoration: underline; }
 .pp-made { margin: 0; font-size: 8pt; opacity: 0.6; }
+
+/* Classic: no calligraphy anywhere. */
+.pp-doc[data-letters="classic"] .pp-name { font: 600 10.5cqi/1.2 var(--pp-body); letter-spacing: 0.15em; text-transform: uppercase; }
+.pp-doc[data-letters="classic"] h1[data-long="yes"] .pp-name { font-size: 8cqi; }
+.pp-doc[data-letters="classic"] h1[data-long="very"] .pp-name { font-size: 6.4cqi; letter-spacing: 0.1em; }
+.pp-amp { font: italic 400 9cqi/1 var(--pp-body); color: var(--pp-line); margin: 1cqi 0; }
+.pp-doc[data-letters="classic"] h2 { font: 600 5.2cqi/1.35 var(--pp-body); letter-spacing: 0.2em; text-transform: uppercase; }
+.pp-doc[data-letters="classic"] .pp-sheet[data-many] h2 { font-size: 4.6cqi; }
+
+/* The folded card on screen: the two sides of the A4 sheet. */
+.pp-doc[data-folded] { max-width: 297mm; }
+.pp-side { display: flex; margin-bottom: 20px; box-shadow: 0 10px 40px -16px rgba(0, 0, 0, 0.35); }
+.pp-side .pp-sheet { width: 50%; margin: 0; box-shadow: none; }
+.pp-side .pp-sheet + .pp-sheet { border-left: 1px dashed #c4bdb0; }
+.pp-sidename { margin: 0 0 6px; font: 700 13px/1.3 system-ui, sans-serif; text-align: left; }
 
 .pp-pick { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: #fff; border: 1.5px solid #d9d9e3; font-weight: 700; color: #1f1d2b; }
 .pp-pick[aria-current] { border-color: #1f1d2b; background: #1f1d2b; color: #fff; }
 .pp-pick i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #fff; }
 
 @media print {
-  /* One sheet to a page, as large as the paper allows; the printer picks the size. */
-  .pp-doc { max-width: none; }
-  .pp-sheet { width: min(100%, calc(95vh * 148 / 210)); margin: 0 auto; box-shadow: none; background: #fff; break-after: page; }
+  .pp-doc, .pp-doc[data-folded] { max-width: none; }
+  /* One page to a sheet, as large as the paper allows. */
+  .pp-sheet { width: min(100vw, calc(99vh * 148 / 210)); margin: 0 auto; box-shadow: none; background: #fff; break-after: page; }
   .pp-sheet:last-of-type { break-after: auto; }
+  /* The folded card: two pages side by side on each side of the sheet. */
+  .pp-side { justify-content: center; align-items: center; height: 99vh; margin: 0; box-shadow: none; overflow: hidden; }
+  .pp-side .pp-sheet { width: min(50vw, calc(99vh * 148 / 210)); margin: 0; break-after: auto; }
+  .pp-side .pp-sheet + .pp-sheet { border-left: 0; }
+  .pp-sidewrap { break-after: page; }
+  .pp-sidewrap:last-of-type { break-after: auto; }
 }

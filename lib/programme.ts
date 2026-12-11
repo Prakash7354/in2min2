@@ -1,5 +1,6 @@
 // The printed programme (owner, 11 Dec 2026; mock-ups docs/mockups/programme-1
-// to 3): one layout, three templates, filled from what the host already typed.
+// to 5): a card of four pages, three templates, two kinds of lettering, filled
+// from what the host already typed.
 // The choice is kept in feature_toggles.settings.paper.
 
 import type { EventViewData } from "@/lib/event-view";
@@ -18,7 +19,14 @@ export const PRINT_INKS = [
 ] as const;
 export type PrintInk = (typeof PRINT_INKS)[number]["key"];
 
-export type PaperChoice = { look?: PrintLook; ink?: PrintInk; photos?: boolean };
+export const PRINT_LETTERS = [
+  { key: "script", label: "Calligraphy" },
+  { key: "classic", label: "Classic" },
+] as const;
+export type PrintLetters = (typeof PRINT_LETTERS)[number]["key"];
+
+// photos: one photo in an oval frame on the back, or none.
+export type PaperChoice = { look?: PrintLook; ink?: PrintInk; lettering?: PrintLetters; photos?: boolean };
 
 // Invitation designs whose flowers can go on paper: the picture's file name in
 // public/art/frames and the colour of the names.
@@ -33,6 +41,7 @@ export function paperOf(raw: unknown): PaperChoice {
   const out: PaperChoice = {};
   if (PRINT_LOOKS.some((l) => l.key === o.look)) out.look = o.look as PrintLook;
   if (PRINT_INKS.some((i) => i.key === o.ink)) out.ink = o.ink as PrintInk;
+  if (PRINT_LETTERS.some((l) => l.key === o.lettering)) out.lettering = o.lettering as PrintLetters;
   if (o.photos === true) out.photos = true;
   return out;
 }
@@ -51,6 +60,7 @@ export function printStyle(choice: PaperChoice | undefined, border: string) {
   return {
     look,
     ink: ink.key,
+    lettering: (choice?.lettering === "classic" ? "classic" : "script") as PrintLetters,
     art: look === "flowers" ? flowers?.art : undefined,
     main: look === "black" ? black : look === "flowers" ? flowers.colour : ink.colour,
     line: look === "black" ? black : gold,
@@ -60,20 +70,16 @@ export function printStyle(choice: PaperChoice | undefined, border: string) {
 const COUPLES = ["wedding", "engagement", "anniversary"];
 const OF: Record<string, string> = { wedding: "wedding", engagement: "engagement", anniversary: "anniversary", birthday: "birthday", pasni: "Pasni", bratabandha: "Bratabandha" };
 
-// The front: the small line, one or two names, and the monogram for a couple.
-export function frontOf(d: Pick<EventViewData, "typeKey" | "sensitive" | "stars" | "title">): { kick: string; names: string[]; mono: string[] } {
+// The front: the small line, and one name or a couple's two.
+export function frontOf(d: Pick<EventViewData, "typeKey" | "sensitive" | "stars" | "title">): { kick: string; names: string[] } {
   const star = d.stars?.names.trim() ?? "";
-  if (d.sensitive) return { kick: d.stars?.relation.trim() || "In loving memory of", names: [star || d.title.trim()], mono: [] };
+  if (d.sensitive) return { kick: d.stars?.relation.trim() || "In loving memory of", names: [star || d.title.trim()] };
   const what = OF[d.typeKey];
-  if (!what || !star) return { kick: "Welcome to", names: [d.title.trim()], mono: [] };
+  if (!what || !star) return { kick: "Welcome to", names: [d.title.trim()] };
   // "Sita's 21st birthday" and "25th anniversary" keep their number.
   const milestone = d.typeKey === "birthday" || d.typeKey === "anniversary" ? /\b\d{1,3}(?:st|nd|rd|th)\b/i.exec(d.title)?.[0] : undefined;
   const two = COUPLES.includes(d.typeKey) ? star.split(/\s*(?:&|\+|\band\b)\s*/i).filter(Boolean) : [];
-  const names = two.length === 2 ? two : [star];
-  // Initials only in letters the script font has.
-  const initials = names.map((n) => Array.from(n)[0].toUpperCase());
-  const mono = names.length === 2 && initials.every((c) => /\p{Script=Latin}/u.test(c)) ? initials : [];
-  return { kick: `Welcome to the ${milestone ? `${milestone} ` : ""}${what} of`, names, mono };
+  return { kick: `Welcome to the ${milestone ? `${milestone} ` : ""}${what} of`, names: two.length === 2 ? two : [star] };
 }
 
 export const programmeHeading = (d: Pick<EventViewData, "typeKey" | "sensitive">) =>
