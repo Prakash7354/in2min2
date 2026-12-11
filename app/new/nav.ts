@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export type Screen = "welcome" | "what" | "who" | "organiser" | "profit" | "when" | "where" | "parking" | "look" | "photo" | "ready" | "home";
 export type Panel = "words" | "details" | "people" | "plan" | "look" | "settings" | "publish" | "preview" | "replies" | "photos" | "announce" | "guests" | "after";
-export type SheetKey = "share" | "bell" | "account" | "signin" | "preview" | "events";
+export type SheetKey = "share" | "bell" | "account" | "signin" | "preview" | "events" | "card";
 // `fix`: this screen was opened from Check and publish to fill something in,
 // so its button says "Save and continue" and goes back there.
 export type Nav = { n: number; screen: Screen; panel: Panel | null; sheet: SheetKey | null; fix?: boolean };

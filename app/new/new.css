@@ -210,7 +210,7 @@
 .b2-round svg { width: 22px; height: 22px; }
 
 /* ── Surfaces: a shade lighter than the page, defined by --b2-edge not a hairline ── */
-.b2-card {
+.b2-pcard {
   position: relative;
   border-radius: 26px;
   background: var(--b2-s1);
@@ -1444,3 +1444,14 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-savebar p { margin: 0; padding: 4px 8px; border-radius: 10px; background: var(--b2-bg); color: var(--b2-text-2); font-size: 12.5px; font-weight: 700; line-height: 1.3; text-align: center; }
 .b2-screen[data-save] { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
 .b2-round:disabled { opacity: 0.4; cursor: default; }
+
+/* The printed card's preview: a page between two arrows. */
+.b2-printcard { display: grid; gap: 10px; justify-items: center; }
+.b2-cardrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; }
+.b2-cardpage { width: 100%; max-width: 250px; justify-self: center; margin: 0; cursor: zoom-in; }
+.b2-printcard[data-big] .b2-cardpage { max-width: min(100%, 44vh); cursor: default; }
+.b2-cardpage .pp-sheet { margin: 0; }
+.b2-cardnext svg { transform: scaleX(-1); }
+.b2-cardtabs { justify-content: center; }
+.b2-cardtabs .b2-chip[aria-pressed="true"] { background: var(--b2-accent-fill); border-color: transparent; color: var(--b2-on-accent, #1c1a1a); }
+.b2-printcard .b2-caption { text-align: center; }

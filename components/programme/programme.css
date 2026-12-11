@@ -171,3 +171,7 @@ h1[data-long="very"] .pp-name { font-size: 10cqi; }
   .pp-sidewrap { break-after: page; }
   .pp-sidewrap:last-of-type { break-after: auto; }
 }
+
+/* In the builder, before the page has its own address. */
+.pp-qr-later { display: grid; place-items: center; aspect-ratio: 1; border: 0.3cqi dashed var(--pp-line); font-size: 3cqi; font-style: italic; text-align: center; }
+.pp-share[data-alone] .pp-qr-later { width: 36cqi; }

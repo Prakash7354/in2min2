@@ -26,6 +26,7 @@ import { messageFor, StageShare } from "./share-stage";
 import { useWallPreview } from "./wall-preview";
 import { DRAFT } from "@/components/legal/legal-page";
 import { EventsBody } from "./events";
+import { ProgrammePreview } from "./programme-preview";
 import { InstallRow } from "./install";
 import { Hint, markHint, RoundButton, Sheet, Toggle, useTheme } from "./ui";
 import { CAPTCHA_FAILED, useCaptcha } from "@/components/captcha";
@@ -46,6 +47,7 @@ export function Sheets({ signInWhy, onSignedIn }: { signInWhy: string; onSignedI
       <Sheet open={s === "signin"} title="Sign in" onClose={close}><SignInBody why={signInWhy} onDone={onSignedIn} /></Sheet>
       <Sheet open={s === "preview"} title="Preview" onClose={close}><PreviewBody /></Sheet>
       <Sheet open={s === "events"} title="Your events" onClose={close}><EventsBody /></Sheet>
+      <Sheet open={s === "card"} title="Your printed card" onClose={close}><ProgrammePreview big /></Sheet>
     </>
   );
 }
