@@ -635,8 +635,8 @@ export const PARENT_LABELS = ["Daughter of", "Son of", "Granddaughter of", "Gran
 export type Design = { id: string; kind: string; name: string; look: Look };
 const D = (id: string, kind: string, look: Look, name = look.name): Design => ({ id, kind, name, look });
 const FIRST_DESIGNS: Design[] = [
-  D("wedding-heirloom", "wedding", HEIRLOOM),
   D("wedding-blush-rose", "wedding", BLUSH_ROSE),
+  D("wedding-heirloom", "wedding", HEIRLOOM),
   D("wedding-crimson-dahlia", "wedding", CRIMSON_DAHLIA),
   D("wedding-blue-garden", "wedding", BLUE_GARDEN),
   D("wedding-emerald", "wedding", EMERALD),

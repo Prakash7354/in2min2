@@ -31,7 +31,7 @@
 .s-p3body::after { /* side buttons */
   content: ""; position: absolute; top: 22%; left: -11px; width: 3px; height: 12%; border-radius: 2px; background: linear-gradient(#7b808c, #2a2d34); }
 .s-p3screen { position: relative; overflow: hidden; border-radius: 31px; background: var(--g-paper, #fbf7ee); }
-.s-p3top { position: relative; height: 30px; }
+.s-p3top { position: relative; z-index: 4; height: 30px; }  /* the camera stays above the envelope */
 .s-p3top i { position: absolute; top: 7px; left: 50%; width: 30%; height: 18px; transform: translateX(-50%); border-radius: 999px; background: #050507; }
 /* a little taller than the shelf's cards: filling the screen makes the card wider, and without the extra height the words run into the flowers */
 .s-p3screen .s-gframe { aspect-ratio: 9 / 21.2; border-radius: 0; box-shadow: none; }
@@ -49,7 +49,7 @@
 
 /* narrow screens: the words are underneath, so it faces down a little and sways both ways, the same for either hand */
 @media (max-width: 799px) {
-  .s-stage2 .s-stagecard { width: min(86%, 300px); margin-bottom: 14px; }
+  .s-stage2 .s-stagecard { width: min(70%, 228px); margin-bottom: 4px; }
   .s-p3body { transform: rotateY(calc(var(--mx) * 18deg)) rotateX(calc(-4deg - var(--my) * 10deg)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 34px 56px -22px rgba(0, 0, 0, 0.75); }
   .s-p3float { animation-name: s-p3sway; animation-duration: 9s; }
 }
@@ -57,6 +57,9 @@
 
 /* a memorial stays quiet: no twinkling, no shine */
 .s-stage2[data-calm] .s-p3lights, .s-stage2[data-calm] .s-p3glare { display: none; }
+
+/* the phone holds still while its envelope opens, which is kinder to cheaper handsets */
+.s-p3screen:has(.op[data-phase="opening"]) .s-p3glare, .s-p3float:has(.op[data-phase="opening"]) { animation-play-state: paused; }
 
 .s-stage2[data-still]::before, .s-stage2[data-still] .s-p3lights i, .s-stage2[data-still] .s-p3float, .s-stage2[data-still] .s-p3glare { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {

@@ -204,7 +204,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
 
   const envelope = showEnvelope ? (
     <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-seal={tie ?? undefined} data-shape={portrait ? "portrait" : undefined} data-scene={scene ? "" : undefined} data-metal={env.metal && !(data.sensitive && !data.envColour) ? "" : undefined} data-embedded={embedded ? "" : undefined} style={vars}
-      role="dialog" aria-modal="true" aria-label="Your invitation">
+      role={embedded ? undefined : "dialog"} aria-modal={embedded ? undefined : true} aria-label={embedded ? undefined : "Your invitation"}>
       <div className="op-sky" aria-hidden="true" data-deco={deco} data-pat={own ? env.pattern : "a"}>
         {!data.sensitive && <span className="op-glints" />}
         {deco && <span className="op-frame"><i /><i /><i /><i /><b /><b /><em /><em /></span>}

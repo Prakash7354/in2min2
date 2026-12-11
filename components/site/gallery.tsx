@@ -15,8 +15,10 @@ import Link from "next/link";
 import { designLine, designTag } from "@/lib/design-lines";
 import AppLink from "@/components/site/app-link";
 import { StageLights, StagePhone } from "@/components/site/stage-phone";
+import { useStageEnvelope } from "@/components/site/stage-envelope";
+import type { EventViewData } from "@/lib/event-view";
 
-export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; tone: { glow: string; deep: string; accent: string; paper: string }; node: ReactNode };
+export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; tone: { glow: string; deep: string; accent: string; paper: string }; node: ReactNode; data: EventViewData };
 
 const PREFIX = "invitations-";
 
@@ -55,6 +57,18 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
     .sort((a, b) => FAMILIES.find((f) => f.id === family)!.kinds.indexOf(a.type) - FAMILIES.find((f) => f.id === family)!.kinds.indexOf(b.type));
   const stage = shelf.find((i) => i.id === pickedId) ?? shelf[0];
 
+  // A tap on the shelf brings the stage back into view if it has been scrolled past (on phones it always has).
+  const pick = (id: string) => {
+    setPickedId(id);
+    window.requestAnimationFrame(() => {
+      const el = document.querySelector<HTMLElement>(".s-stage2");
+      if (!el) return;
+      const { top } = el.getBoundingClientRect();
+      if (top >= 0 && top < window.innerHeight * 0.4) return;
+      el.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  };
+
   return (
     <div className="s-showcase">
       <div className="s-galpills" role="group" aria-label="Kinds of invitation">
@@ -64,35 +78,43 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
         ))}
       </div>
 
-      {stage && (
-        <div className="s-stage2" key={stage.id} style={toneVars(stage.tone)} data-calm={stage.type === "memorial" || undefined}>
-          <StageLights />
-          <div className="s-stagecard">
-            <StagePhone><div className="s-gframe s-gframe-big">{stage.node}</div></StagePhone>
-          </div>
-          <div className="s-stagetext">
-            {stage.name !== stage.pill && <p className="s-kicker">{stage.pill}</p>}
-            <h3>{stage.name.includes(" · ") ? stage.name.split(" · ")[1] : stage.name}</h3>
-            {designLine(stage.id) && <p className="s-stageline">{designLine(stage.id)!.map((w) => <span key={w}>{w}</span>)}</p>}
-            <p>{stage.line}</p>
-            <div className="s-gbtns">
-              <AppLink href={`/new?design=${stage.id}`} className="s-btn s-btn-go">Try it free</AppLink>
-              <Link href={`/${stage.type}`} className="s-gmore">See the whole page →</Link>
-            </div>
-            <p className="s-stagenote">Free until you publish. Nothing is sent until you press Publish.</p>
-          </div>
-        </div>
-      )}
+      {stage && <Stage key={stage.id} item={stage} />}
 
       <div className="s-shelf" role="group" aria-label="More designs">
         {shelf.map((i) => (
           <button key={i.id} type="button" className="s-shelfitem" aria-pressed={i.id === stage?.id}
-            onClick={() => setPickedId(i.id)} aria-label={[i.name, designTag(i.id)].filter(Boolean).join(", ")}>
+            onClick={() => pick(i.id)} aria-label={[i.name, designTag(i.id)].filter(Boolean).join(", ")}>
             <span className="s-shelftile" style={toneVars(i.tone)}><span className="s-gframe s-gframe-small" aria-hidden="true">{i.node}</span></span>
             {designTag(i.id) && <span className="s-ribbon" data-tag={designTag(i.id)}><b>{designTag(i.id)}</b></span>}
             <span className="s-shelfname" style={toneVars(i.tone)}>{i.name.includes(" · ") ? i.name.split(" · ")[1] : i.name}</span>
           </button>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function Stage({ item }: { item: GalleryItem }) {
+  const { spot, envelope, replay } = useStageEnvelope(item.id, item.data);
+  return (
+    <div className="s-stage2" style={toneVars(item.tone)} data-calm={item.type === "memorial" || undefined}>
+      <StageLights />
+      <div className="s-stagecard">
+        <div ref={spot}>
+          <StagePhone><div className="s-gframe s-gframe-big">{item.node}</div>{envelope}</StagePhone>
+        </div>
+        {replay}
+      </div>
+      <div className="s-stagetext">
+        {item.name !== item.pill && <p className="s-kicker">{item.pill}</p>}
+        <h3>{item.name.includes(" · ") ? item.name.split(" · ")[1] : item.name}</h3>
+        {designLine(item.id) && <p className="s-stageline">{designLine(item.id)!.map((w) => <span key={w}>{w}</span>)}</p>}
+        <p>{item.line}</p>
+        <div className="s-gbtns">
+          <AppLink href={`/new?design=${item.id}`} className="s-btn s-btn-go">Try it free</AppLink>
+          <Link href={`/${item.type}`} className="s-gmore">See the whole page →</Link>
+        </div>
+        <p className="s-stagenote">Free until you publish. Nothing is sent until you press Publish.</p>
       </div>
     </div>
   );

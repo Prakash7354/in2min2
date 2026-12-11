@@ -207,7 +207,7 @@ export default function Home() {
               const k = kindPage(dsg.kind);
               const data = designSample(dsg.id) ?? kindSample(dsg.kind);
               const line = GALLERY.find(([t]) => t === dsg.kind)?.[1] ?? "";
-              return k ? [{ id: dsg.id, type: dsg.kind, name: dsg.id.endsWith("-own") ? k.name : `${k.name} · ${dsg.name}`, pill: k.name, line, tone: designTone(data), node: <EventView data={data} view="card" now={now} thumb /> }] : [];
+              return k ? [{ id: dsg.id, type: dsg.kind, name: dsg.id.endsWith("-own") ? k.name : `${k.name} · ${dsg.name}`, pill: k.name, line, tone: designTone(data), data, node: <EventView data={data} view="card" now={now} thumb /> }] : [];
             }).sort((a, b) => GALLERY.findIndex(([t]) => t === a.type) - GALLERY.findIndex(([t]) => t === b.type))} />
           </div>
         </section>
