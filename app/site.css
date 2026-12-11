@@ -945,3 +945,18 @@
   .s-pp-back { display: none; }
   .s-pp-points { grid-template-columns: 1fr; gap: 14px; }
 }
+
+/* Top bar on a phone (11 Dec 2026): "Start free" stays on one line and centred (it was squeezed into two,
+   left-aligned, beside the logo); the logo and gaps give it the room. */
+.s-headbtns .s-btn { white-space: nowrap; text-align: center; line-height: 1.1; flex: none; }
+@media (max-width: 480px) {
+  .s-headrow { gap: 10px; }
+  .s-logo img { height: 50px; }
+  .s-headbtns { gap: 8px; }
+  .s-headbtns .s-btn-sm { padding: 0 16px; }
+}
+@media (max-width: 360px) {
+  .s-logo img { height: 42px; }
+  .s-headbtns .s-btn-sm { padding: 0 12px; font-size: 15px; }
+  .s-menubtn { width: 42px; height: 42px; }
+}
