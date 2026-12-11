@@ -17,6 +17,7 @@ import { getPublicEvent } from "@/lib/public-event";
 import { siteOrigin } from "@/lib/public-wall";
 import { PrintButton } from "../print/print-button";
 import { BackButton } from "./back-button";
+import { SafariNote } from "@/components/programme/safari-note";
 
 export const metadata: Metadata = { title: "Programme and menu · in2min2", robots: { index: false, follow: false } };
 
@@ -68,9 +69,9 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
   const sides = folded && inside.length === 2 ? [{ name: "Outside: back, then front", pages: [back, front] }, { name: "Inside", pages: inside }] : null;
 
   return (
-    <main className={`${eventFontVariables} min-h-dvh bg-wash px-3 py-6 print:bg-white print:p-0`}>
+    <main className={`${eventFontVariables} min-h-dvh bg-wash px-3 py-6 print:min-h-0 print:bg-white print:p-0`}>
       {/* No margin from the printer: every page keeps its own 10 mm inside the edge. */}
-      <style>{`@page { size: ${sides ? "A4 landscape" : "auto"}; margin: 0; }`}</style>
+      <style>{`@page { size: ${sides ? "A4 landscape" : "A4"}; margin: 0; }`}</style>
       <div className="pp-page">
         <div className="no-print pp-panel">
           <BackButton id={`${type}/${slug}`} href={main} builder={sp.from === "builder"} />
@@ -83,6 +84,7 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
           <p className="pp-how">
             {sides ? <>One A4 sheet, both sides, landscape, <b>flip on short edge</b>. Then fold it in half.</> : "One page on each sheet."}
           </p>
+          {sides && <SafariNote />}
           <p className="pp-fine">{PRINT_DISCLAIMER}</p>
           {sp.from === "builder" && <p className="pp-fine">Choices here are for this printing only. To keep them, choose on the On the day page.</p>}
         </div>
