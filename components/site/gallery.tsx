@@ -12,9 +12,11 @@
 
 import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
+import { designLine } from "@/lib/design-lines";
 import AppLink from "@/components/site/app-link";
+import { StageLights, StagePhone } from "@/components/site/stage-phone";
 
-export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; tone: { glow: string; deep: string; accent: string }; node: ReactNode };
+export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; tone: { glow: string; deep: string; accent: string; paper: string }; node: ReactNode };
 
 const PREFIX = "invitations-";
 
@@ -25,7 +27,7 @@ export const FAMILIES: { id: string; name: string; kinds: string[] }[] = [
   { id: "culture", name: "Family & cultural", kinds: ["pasni", "bratabandha", "ceremony", "lhosar", "mela"] },
   { id: "community", name: "Seasons & community", kinds: ["christmas", "community", "charity", "corporate", "sport", "memorial"] },
 ];
-const toneVars = (t: GalleryItem["tone"]) => ({ "--g-glow": t.glow, "--g-deep": t.deep, "--g-accent": t.accent }) as CSSProperties;
+const toneVars = (t: GalleryItem["tone"]) => ({ "--g-glow": t.glow, "--g-deep": t.deep, "--g-accent": t.accent, "--g-paper": t.paper }) as CSSProperties;
 const familyOf = (type: string) => FAMILIES.find((f) => f.kinds.includes(type))?.id ?? FAMILIES[0]!.id;
 
 export function Gallery({ items }: { items: GalleryItem[] }) {
@@ -63,11 +65,15 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
       </div>
 
       {stage && (
-        <div className="s-stage2" key={stage.id} style={toneVars(stage.tone)}>
-          <div className="s-stagecard"><div className="s-gframe s-gframe-big">{stage.node}</div></div>
+        <div className="s-stage2" key={stage.id} style={toneVars(stage.tone)} data-calm={stage.type === "memorial" || undefined}>
+          <StageLights />
+          <div className="s-stagecard">
+            <StagePhone><div className="s-gframe s-gframe-big">{stage.node}</div></StagePhone>
+          </div>
           <div className="s-stagetext">
-            <p className="s-kicker">{stage.pill}</p>
+            {stage.name !== stage.pill && <p className="s-kicker">{stage.pill}</p>}
             <h3>{stage.name.includes(" · ") ? stage.name.split(" · ")[1] : stage.name}</h3>
+            {designLine(stage.id) && <p className="s-stageline">{designLine(stage.id)!.map((w) => <span key={w}>{w}</span>)}</p>}
             <p>{stage.line}</p>
             <div className="s-gbtns">
               <AppLink href={`/new?design=${stage.id}`} className="s-btn s-btn-go">Try it free</AppLink>

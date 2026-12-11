@@ -170,9 +170,9 @@ const mix = (hex: string, to: number, f: number) => {
   const c = [n >> 16, (n >> 8) & 255, n & 255].map((x) => Math.round(x + (to - x) * f));
   return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 };
-export function designTone(data: EventViewData): { glow: string; deep: string; accent: string } {
+export function designTone(data: EventViewData): { glow: string; deep: string; accent: string; paper: string } {
   const pal = data.palette;
-  return { glow: mix(pal.dark ? pal.bg : pal.main, 0, 0.4), deep: mix(pal.dark ? pal.bg : pal.main, 0, 0.78), accent: pal.accent };
+  return { glow: mix(pal.dark ? pal.bg : pal.main, 0, 0.4), deep: mix(pal.dark ? pal.bg : pal.main, 0, 0.78), accent: pal.accent, paper: pal.bg };
 }
 
 export function kindDraft(kind: string): Draft {

@@ -114,11 +114,16 @@
 .s-stagetext { display: grid; gap: 10px; align-content: center; text-align: center; max-width: 460px; }
 .s-stagetext h3 { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); line-height: 1.12; color: #fff; }
 .s-stagetext > p { margin: 0; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
+/* three small spaced words under the big name, like the logo's own line */
+.s-stagetext > .s-stageline { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; margin: 0 0 6px; padding-bottom: 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(90deg, transparent, var(--g-accent), transparent) center bottom / 100% 1px no-repeat; }
+.s-stageline span { white-space: nowrap; }
+.s-stageline span + span::before { content: "·"; margin-right: 10px; color: var(--g-accent); }
 .s-stagetext .s-kicker { margin: 0; color: var(--g-accent); }
 .s-stagetext .s-gmore { color: #fff; text-decoration: underline; text-decoration-color: var(--g-accent); text-underline-offset: 4px; }
 .s-stagetext .s-gbtns { justify-items: center; margin-top: 8px; }
 .s-stagenote { font-size: 14px !important; color: rgba(255, 255, 255, 0.62) !important; }
-@media (min-width: 800px) { .s-stagetext { text-align: left; } .s-stagetext .s-gbtns { justify-items: start; } }
+@media (min-width: 800px) { .s-stagetext > .s-stageline { justify-content: flex-start; background-image: linear-gradient(90deg, var(--g-accent), transparent); } .s-stagetext { text-align: left; } .s-stagetext .s-gbtns { justify-items: start; } }
 .s-shelf { display: flex; gap: 14px; overflow-x: auto; padding: 6px 4px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; justify-content: flex-start; }
 @media (min-width: 900px) { .s-shelf { justify-content: center; flex-wrap: wrap; overflow: visible; } }
 .s-shelfitem { flex: none; width: 104px; display: grid; gap: 0; padding: 0; border: 0; border-radius: 16px; background: transparent; font: inherit; text-align: center; cursor: pointer; scroll-snap-align: start; transition: transform 0.15s; }
