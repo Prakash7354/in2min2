@@ -1455,3 +1455,7 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-cardtabs { justify-content: center; }
 .b2-cardtabs .b2-chip[aria-pressed="true"] { background: var(--b2-accent-fill); border-color: transparent; color: var(--b2-on-accent, #1c1a1a); }
 .b2-printcard .b2-caption { text-align: center; }
+/* The folded sheet needs the width: two pages side by side, both sides. */
+.b2-cardpage[data-sheet], .b2-printcard[data-big] .b2-cardpage[data-sheet] { max-width: 100%; }
+.b2-cardpage[data-sheet] .pp-side { margin-bottom: 8px; }
+.b2-cardpage[data-sheet] .pp-sidename { color: var(--b2-text-2); font-family: inherit; text-align: center; }

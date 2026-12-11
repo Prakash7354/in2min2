@@ -8,7 +8,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { eventFontVariables } from "@/components/event/fonts";
 import { WallMessage } from "@/components/photos/wall-frame";
 import { PRINT_DISCLAIMER, programmePages, ProgrammeSheet, type Sheet } from "@/components/programme/card";
@@ -54,6 +54,12 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
     </Link>
   );
 
+  const row = (label: string, choices: ReactNode[]) => (
+    <div className="pp-row">
+      <span className="pp-label">{label}</span>
+      <div className="pp-seg" role="group" aria-label={label}>{choices}</div>
+    </div>
+  );
   const { front, left, right, back } = programmePages(d, title, style, { live, tv, links: true });
   const inside = [left, right].filter((x): x is Sheet => !!x);
   const sheet = (x: Sheet) => <ProgrammeSheet key={x.key} s={x} style={style} />;
@@ -65,45 +71,33 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
     <main className={`${eventFontVariables} min-h-dvh bg-wash px-3 py-6 print:bg-white print:p-0`}>
       {/* No margin from the printer: every page keeps its own 10 mm inside the edge. */}
       <style>{`@page { size: ${sides ? "A4 landscape" : "auto"}; margin: 0; }`}</style>
-      <div className="no-print mx-auto mb-6 grid max-w-md gap-3">
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Style">
-          {looksForBorder(d.border).map((l) => pick(l.label, style.look === l.key, { look: l.key }))}
-        </div>
-        {style.look === "gold" && (
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Colour">
-            {PRINT_INKS.map((i) => pick(i.label, style.ink === i.key, { ink: i.key }, i.colour))}
-          </div>
-        )}
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Lettering">
-          {PRINT_LETTERS.map((l) => pick(l.label, style.lettering === l.key, { lettering: l.key }))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Paper">
-          {pick("Folded card", folded, { layout: "folded" })}
-          {pick("Separate pages", !folded, { layout: "pages" })}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <PrintButton />
+      <div className="pp-page">
+        <div className="no-print pp-panel">
           <BackButton id={`${type}/${slug}`} href={main} builder={sp.from === "builder"} />
+          <h1 className="pp-title">Print your programme</h1>
+          {row("Style", looksForBorder(d.border).map((l) => pick(l.label, style.look === l.key, { look: l.key })))}
+          {style.look === "gold" && row("Colour", PRINT_INKS.map((i) => pick(i.label, style.ink === i.key, { ink: i.key }, i.colour)))}
+          {row("Lettering", PRINT_LETTERS.map((l) => pick(l.label, style.lettering === l.key, { lettering: l.key })))}
+          {row("Paper", [pick("Folded card", folded, { layout: "folded" }), pick("Separate pages", !folded, { layout: "pages" })])}
+          <PrintButton className="w-full justify-center min-h-13" />
+          <p className="pp-how">
+            {sides ? <>One A4 sheet, both sides, landscape, <b>flip on short edge</b>. Then fold it in half.</> : "One page on each sheet."}
+          </p>
+          <p className="pp-fine">{PRINT_DISCLAIMER}</p>
+          {sp.from === "builder" && <p className="pp-fine">Choices here are for this printing only. To keep them, choose on the On the day page.</p>}
         </div>
-        <p className="text-[15px] text-muted">
-          {sides
-            ? "Print on both sides of one A4 sheet, landscape, and choose “flip on short edge”. Then fold it in half."
-            : "One page to a sheet."}
-        </p>
-        <p className="text-[15px] text-muted">{PRINT_DISCLAIMER}</p>
-        {sp.from === "builder" && <p className="text-[15px] text-muted">A choice made here is for this printing. To keep it for guests too, choose it on the On the day page.</p>}
-      </div>
 
-      <div className="pp-doc" data-folded={sides ? "" : undefined} data-letters={style.lettering} style={{ "--pp-main": style.main, "--pp-line": style.line } as CSSProperties}>
-        {sides
-          ? sides.map((side) => (
-              <div key={side.name} className="pp-sidewrap">
-                <p className="no-print pp-sidename">{side.name}</p>
-                <div className="pp-side">{side.pages.map(sheet)}</div>
-              </div>
-            ))
-          : [front, ...inside, back].map(sheet)}
-        {!d.hideBranding && <p className="no-print pp-made">Made with in2min2</p>}
+        <div className="pp-doc" data-folded={sides ? "" : undefined} data-letters={style.lettering} style={{ "--pp-main": style.main, "--pp-line": style.line } as CSSProperties}>
+          {sides
+            ? sides.map((side) => (
+                <div key={side.name} className="pp-sidewrap">
+                  <p className="no-print pp-sidename">{side.name}</p>
+                  <div className="pp-side">{side.pages.map(sheet)}</div>
+                </div>
+              ))
+            : [front, ...inside, back].map(sheet)}
+          {!d.hideBranding && <p className="no-print pp-made">Made with in2min2</p>}
+        </div>
       </div>
     </main>
   );

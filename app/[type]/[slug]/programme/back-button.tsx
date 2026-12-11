@@ -14,8 +14,8 @@ export function BackButton({ id, href, builder }: { id: string; href: string; bu
     router.push(builder ? "/new" : href);
   }
   return (
-    <button type="button" onClick={back} className="inline-flex min-h-11 items-center rounded-full bg-card px-5 font-bold ring-1 ring-line">
-      {builder ? "Back to the builder" : "Back"}
+    <button type="button" onClick={back} className="pp-back">
+      ‹ {builder ? "Back to the builder" : "Back"}
     </button>
   );
 }
