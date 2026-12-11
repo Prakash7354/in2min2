@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: PageProps<"/help/[slug]">): P
   const a = articleOf((await params).slug);
   if (!a) return {};
   return {
-    title: `${a.title} · in2min2 help`,
+    // Google cuts titles at about 60 characters, so long ones drop the ending.
+    title: a.title.length > 44 ? a.title : `${a.title} · in2min2 help`,
     description: a.summary,
     alternates: { canonical: `/help/${a.slug}` },
     openGraph: { type: "article", siteName: "in2min2", locale: "en_GB", url: `/help/${a.slug}`, title: a.title, description: a.summary, images: [SHARE_IMAGE] },

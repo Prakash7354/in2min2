@@ -35,6 +35,7 @@ import { EmailMessage } from "cloudflare:email";
 import app from "../.open-next/worker.js";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../lib/supabase/config.ts";
 import { indexNow } from "./indexnow.js";
+import { oneAddress } from "./one-address.js";
 import { compose, composeWelcome, dueNotices } from "./notices.js";
 import { tidy, tidyLine } from "./tidy.js";
 
@@ -46,6 +47,8 @@ const FROM = "alerts@in2min2.com";
 // Browsers must ask for a page afresh each time (11 Dec 2026). Next marks built pages "reuse for up to 30 days
 // while checking", and a reused page asks for files that the last update removed, so it crashes.
 async function freshPages(request, env, ctx) {
+  const to = oneAddress(request.url, request.headers.get("cf-visitor"));
+  if (to) return Response.redirect(to, 308);
   const res = await app.fetch(request, env, ctx);
   const page = /text\/(html|x-component)/.test(res.headers.get("content-type") ?? "");
   if (!page || !res.headers.get("cache-control")?.includes("s-maxage")) return res;
