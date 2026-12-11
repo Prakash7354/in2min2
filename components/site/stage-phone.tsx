@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import "./stage-phone.css";
+import { PhoneChrome } from "@/components/site/phone-chrome";
 
 // where each light sits (% across, % down), its size and when it twinkles; `dot` is a plain point
 const LIGHTS: { x: number; y: number; size: number; delay: number; dot?: boolean }[] = [
@@ -24,7 +25,7 @@ export function StageLights() {
   );
 }
 
-export function StagePhone({ children }: { children: ReactNode }) {
+export function StagePhone({ children, bg }: { children: ReactNode; bg: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -80,6 +81,7 @@ export function StagePhone({ children }: { children: ReactNode }) {
             <div className="s-p3top" aria-hidden="true"><i /></div>
             {children}
             <span className="s-p3glare" aria-hidden="true" />
+            <PhoneChrome bg={bg} battery={82} />
           </div>
         </div>
       </div>

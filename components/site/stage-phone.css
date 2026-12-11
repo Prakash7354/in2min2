@@ -31,6 +31,14 @@
 .s-p3body::after { /* side buttons */
   content: ""; position: absolute; top: 22%; left: -11px; width: 3px; height: 12%; border-radius: 2px; background: linear-gradient(#7b808c, #2a2d34); }
 .s-p3screen { position: relative; overflow: hidden; border-radius: 31px; background: var(--g-paper, #fbf7ee); }
+/* the clock, signal, Wi-Fi and battery, level with the camera; white over a dark table scene */
+.s-p3screen .s-chrome { inset: 0; border-radius: 31px; }
+.s-p3screen .s-chrome-time, .s-p3screen .s-chrome-right { top: 16px; transform: translateY(-50%); font-size: 11px; line-height: 1; }
+.s-p3screen .s-chrome-time { left: 18px; }
+.s-p3screen .s-chrome-right { right: 14px; gap: 3px; height: 11px; }
+.s-p3screen .s-chrome-right svg { height: 9px; }
+.s-p3screen:has(.op[data-scene], .ev-root[data-border="stadium_lights"]) .s-chrome { color: #fff !important; }
+.s-p3screen:has(.op[data-scene]) .s-homebar { background: #fff !important; }
 .s-p3top { position: relative; z-index: 4; height: 30px; }  /* the camera stays above the envelope */
 .s-p3top i { position: absolute; top: 7px; left: 50%; width: 30%; height: 18px; transform: translateX(-50%); border-radius: 999px; background: #050507; }
 /* a little taller than the shelf's cards: filling the screen makes the card wider, and without the extra height the words run into the flowers */

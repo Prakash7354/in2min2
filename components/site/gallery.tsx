@@ -101,7 +101,7 @@ function Stage({ item }: { item: GalleryItem }) {
       <StageLights />
       <div className="s-stagecard">
         <div ref={spot}>
-          <StagePhone><div className="s-gframe s-gframe-big">{item.node}</div>{envelope}</StagePhone>
+          <StagePhone bg={item.tone.paper}><div className="s-gframe s-gframe-big">{item.node}</div>{envelope}</StagePhone>
         </div>
         {replay}
       </div>
