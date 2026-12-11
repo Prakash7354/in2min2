@@ -42,6 +42,8 @@ export const SERVICES: Service[] = [
     login: "search.google.com/search-console", url: "https://search.google.com/search-console", cost: "Free", state: "live" },
   { name: "Bing Webmaster Tools", does: "The same for Bing. Proved by a tag in the site's code (never remove it).",
     login: "bing.com/webmasters", url: "https://www.bing.com/webmasters", cost: "Free", state: "live" },
+  { name: "IndexNow", does: "The hourly check tells Bing, and other search engines that share it, which public pages are new, changed or removed (worker/indexnow.js).",
+    login: "No account. Bing Webmaster Tools › IndexNow shows what arrived.", url: "https://www.bing.com/webmasters", cost: "Free", state: "check" },
   { name: "Recraft", does: "Makes the artwork for borders and website pictures.",
     login: "recraft.ai", url: "https://www.recraft.ai", cost: "Paid plan needed for commercial rights (free-plan images belong to Recraft).", state: "waiting",
     note: "Waiting for Recraft to confirm the licence for API units and credit packs." },

@@ -22,6 +22,7 @@
 //     your photos". NOTICE_EMAILS in wrangler.jsonc: "test" (the default) sends
 //     them to the owner only, "on" to the hosts, "off" sends nothing. Needs the
 //     secrets SUPABASE_SECRET_KEY and RESEND_API_KEY.
+//   - tells Bing (IndexNow, worker/indexnow.js) which public pages are new, changed or gone.
 //   - a short welcome email to each new account, within the hour (same NOTICE_EMAILS switch).
 //   - on Mondays, a short "all well" email, so the owner knows alerts work.
 //
@@ -33,6 +34,7 @@
 import { EmailMessage } from "cloudflare:email";
 import app from "../.open-next/worker.js";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../lib/supabase/config.ts";
+import { indexNow } from "./indexnow.js";
 import { compose, composeWelcome, dueNotices } from "./notices.js";
 import { tidy, tidyLine } from "./tidy.js";
 
@@ -56,12 +58,12 @@ const worker = {
   fetch: freshPages,
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(hourly(env, new Date(event.scheduledTime)));
+    ctx.waitUntil(hourly(env, new Date(event.scheduledTime), ctx));
   },
 };
 export default worker;
 
-async function hourly(env, at) {
+async function hourly(env, at, ctx) {
   const lines = [];
   const state = await readState(env);
 
@@ -125,6 +127,19 @@ async function hourly(env, at) {
     if (r.failed && state.welcomeAlertDay !== day) { lines.push(r.failed); state.welcomeAlertDay = day; }
   }
 
+  // 2e. Tell search engines about new, changed or removed public pages (worker/indexnow.js).
+  // Nothing is sent unless the sitemap differs from what was last accepted.
+  try {
+    const res = await app.fetch(new Request("https://in2min2.com/sitemap.xml"), env, ctx);
+    if (!res.ok) throw new Error(`the sitemap said ${res.status}`);
+    const r = await indexNow(await res.text(), state.indexPages ?? {});
+    state.indexPages = r.pages;
+    if (r.sent) state.lastIndexNow = { at: at.toISOString(), sent: r.sent };
+  } catch (e) {
+    state.lastIndexNowError = { at: at.toISOString(), why: String(e?.message ?? e).slice(0, 200) };
+    if (state.indexAlertDay !== day) { lines.push(`Telling Bing about new pages (IndexNow) FAILED: ${e?.message ?? e}`); state.indexAlertDay = day; }
+  }
+
   // 3. Errors noted since the last run.
   const errors = await listErrors(env);
   if (errors.length) {
@@ -161,6 +176,7 @@ async function hourly(env, at) {
       : enquiryCount ? `in2min2: ${enquiryCount} new enquir${enquiryCount === 1 ? "y" : "ies"}`
       : tidyNote ? "in2min2: photo clean-up"
       : lines.some((l) => l.startsWith("Host emails") || l.startsWith("Welcome emails")) ? "in2min2: emails problem"
+      : lines.some((l) => l.startsWith("Telling Bing")) ? "in2min2: search engines not told"
       : weekly ? "in2min2: weekly check" : "in2min2: backup problem";
     const sent = await email(env, subject, `${lines.join("\n\n")}\n\nSent by the in2min2 Worker's hourly check. Give this email to Claude Code if anything needs fixing.\n`);
     state.lastEmail = { at: at.toISOString(), subject, sent: sent === true, ...(sent === true ? {} : { why: sent || "not set up" }) };
