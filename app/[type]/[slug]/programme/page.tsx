@@ -25,7 +25,18 @@ import "./programme.css";
 
 export const metadata: Metadata = { title: "Programme and menu · in2min2", robots: { index: false, follow: false } };
 
-type Sheet = { key: string; body: ReactNode; front?: boolean; many?: "yes" | "lots"; busy?: boolean };
+type Many = "yes" | "lots" | "full" | undefined;
+type Sheet = { key: string; body: ReactNode; front?: boolean; many?: Many; busy?: boolean; foot?: boolean; fit?: number };
+
+// Heights in hundredths of a page's width. A page leaves ROOM for its words
+// above the foot ornament. A list gets the airiest spacing that fits; one longer
+// than all of them is drawn a little smaller, so nothing is ever cut off.
+const ROOM = 108;
+const wraps = (text: string, perLine: number) => Math.max(1, Math.ceil(text.length / perLine));
+function spacing(heights: [number, number, number, number]): { many: Many; fit?: number } {
+  const at = heights.findIndex((h) => h <= ROOM);
+  return at >= 0 ? { many: ([undefined, "yes", "lots", "full"] as const)[at] } : { many: "full", fit: Math.floor((ROOM / heights[3]) * 100) / 100 };
+}
 
 export default async function ProgrammePage({ params, searchParams }: PageProps<"/[type]/[slug]/programme">) {
   const { type, slug } = await params;
@@ -117,54 +128,61 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
     </div>
   );
 
+  // The fewer the entries, the more air between them.
+  const entries = (items?.items ?? []).map((f) => ({
+    title: [f.time && formatTime(f.time), f.title || "To follow"].filter(Boolean).join(" · "),
+    extras: [items?.multiDay && f.date ? shortDate(f.date) : "", f.place, f.note ?? ""].filter((x): x is string => !!x),
+  }));
+  const tall = (heading: number, line: number, extra: number, gap: number, perLine: number, joined = false) =>
+    entries.reduce((h, e) => h + wraps(e.title, perLine) * line + (joined ? [e.extras.join(" · ")].filter(Boolean) : e.extras).reduce((n, x) => n + wraps(x, perLine + (joined ? 30 : 14)) * extra, 0), heading) + Math.max(0, entries.length - 1) * gap;
+  const day2 = spacing([tall(17, 4.6, 4.6, 7.4, 28), tall(15, 4.3, 4.4, 5.8, 31), tall(12, 3.8, 3.7, 3.4, 34), tall(11, 3.8, 3.5, 2, 34, true)]);
   const programme: Sheet | null = items && {
-    key: "programme", many: items.items.length > 11 ? "lots" : items.items.length > 7 ? "yes" : undefined,
+    key: "programme", foot: true, ...day2,
     body: (
       <>
         <h2>{programmeHeading(d)}</h2>
         <ol>
-          {items.items.map((f, i) => (
+          {entries.map((e, i) => (
             <li key={i}>
-              <strong>{[f.time && formatTime(f.time), f.title || "To follow"].filter(Boolean).join(" · ")}</strong>
-              {items.multiDay && f.date && <small>{shortDate(f.date)}</small>}
-              {f.place && <small>{f.place}</small>}
-              {f.note && <small>{f.note}</small>}
-              {i < items.items.length - 1 && <Divider />}
+              {i > 0 && <Divider />}
+              <strong>{e.title}</strong>
+              {(day2.many === "full" ? [e.extras.join(" · ")].filter(Boolean) : e.extras).map((x) => <small key={x}>{x}</small>)}
             </li>
           ))}
         </ol>
-        <Divider end />
       </>
     ),
   };
 
-  const lines = meals.reduce((n, f) => n + (f.menu ?? []).filter((m) => m.dish.trim()).length, 0);
+  const courses = meals.map((f) => {
+    const dishes = (f.menu ?? []).filter((m) => m.dish.trim());
+    return { f, dishes, groups: courseGroups(dishes) };
+  });
+  const dishLines = courses.reduce((n, m) => n + m.dishes.reduce((h, x) => h + wraps(x.dish.trim(), 38), 0), 0);
+  const groups = courses.reduce((n, m) => n + m.groups.length, 0);
+  const list = (heading: number, course: number, dish: number, gap: number) => courses.length * heading + groups * course + dishLines * dish + (groups - courses.length) * gap;
   const menu: Sheet | null = meals.length === 0 ? null : {
-    key: "menu", many: lines > 11 ? "lots" : lines > 8 ? "yes" : undefined,
+    key: "menu", foot: true, ...spacing([list(22, 5.5, 6, 8.4), list(15, 4.6, 4.9, 6.4), list(12, 3.5, 4.1, 3.6), list(11, 3.2, 3.9, 2.4)]),
     body: (
       <>
-        {meals.map((f, i) => {
-          const dishes = (f.menu ?? []).filter((m) => m.dish.trim());
-          return (
-            <div key={i} className="pp-meal">
-              <h2>{meals.length > 1 ? `${f.title || "Meal"} menu` : "Menu"}</h2>
-              {courseGroups(dishes).map((c, n) => (
-                <div key={c.course} className="pp-course">
-                  {n > 0 && <Divider />}
-                  {c.course && <h3>{c.course}</h3>}
-                  {c.at.map((k) => <p key={k}>{dishes[k].dish.trim()}</p>)}
-                </div>
-              ))}
-              <Divider end />
-            </div>
-          );
-        })}
+        {courses.map(({ f, dishes, groups }, i) => (
+          <div key={i} className="pp-meal">
+            <h2>{meals.length > 1 ? `${f.title || "Meal"} menu` : "Menu"}</h2>
+            {groups.map((c, n) => (
+              <div key={c.course} className="pp-course">
+                {n > 0 && <Divider />}
+                {c.course && <h3>{c.course}</h3>}
+                {c.at.map((k) => <p key={k}>{dishes[k].dish.trim()}</p>)}
+              </div>
+            ))}
+          </div>
+        ))}
       </>
     ),
   };
 
   // Inside: the programme and the menu. A missing one makes room for the welcome words.
-  const welcomeSheet: Sheet = { key: "welcome", body: <>{welcome("Welcome")}<Divider end /></> };
+  const welcomeSheet: Sheet = { key: "welcome", foot: true, body: welcome("Welcome") };
   const left = programme ?? welcomeSheet;
   const right = menu ?? (left === welcomeSheet ? null : welcomeSheet);
   const welcomeInside = left === welcomeSheet || right === welcomeSheet;
@@ -180,7 +198,7 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
         )}
         {welcomeInside ? <h2>{d.sensitive ? "With thanks" : "With love"}</h2> : welcome(d.sensitive ? "Thank you" : "Welcome")}
         {signed && <p className="pp-time">{signed}</p>}
-        <Divider end />
+        <Divider />
         {share(!photo && welcomeInside)}
       </>
     ),
@@ -191,7 +209,7 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
   const sheet = (s: Sheet) => {
     const art = s.front ? style.art : undefined;
     return (
-      <section key={s.key} className="pp-sheet" data-page={s.key} data-many={s.many} data-art={art} data-busy={s.busy ? "" : undefined}>
+      <section key={s.key} className="pp-sheet" data-page={s.key} data-many={s.many} data-art={art} data-busy={s.busy ? "" : undefined} data-foot={s.foot ? "" : undefined}>
         {style.look === "flowers" ? <span className="pp-rail pp-rail-one" aria-hidden="true" /> : <span className="pp-rail" aria-hidden="true" />}
         {art && (
           <span className="pp-flowers" aria-hidden="true">
@@ -201,7 +219,8 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
             <img className="pp-artBottom" src={`/art/frames/${art}-bottom.webp`} alt="" />
           </span>
         )}
-        <div className="pp-in">{s.body}</div>
+        <div className="pp-in" style={s.fit ? { zoom: s.fit } : undefined}>{s.body}</div>
+        {s.foot && <Foot />}
       </section>
     );
   };
@@ -256,9 +275,23 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
   );
 }
 
-// The small ornament between things, and a longer one that closes a page.
-function Divider({ end }: { end?: boolean }) {
-  return <span className="pp-div" data-end={end ? "" : undefined} aria-hidden="true"><i /><b /><i /></span>;
+// The small ornament between one entry or course and the next.
+function Divider() {
+  return <span className="pp-div" aria-hidden="true"><i /><b /><i /></span>;
+}
+
+// The end of a page, not of a section: two curls, fixed at the foot.
+function Foot() {
+  const curl = "M92 14 C 74 14, 62 4, 44 5 C 31 6, 27 19, 38 20 C 47 21, 50 12, 42 12 M92 14 C 70 17, 40 22, 6 14";
+  return (
+    <svg className="pp-foot" viewBox="0 0 200 28" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+        <path d={curl} />
+        <path d={curl} transform="translate(200 0) scale(-1 1)" />
+      </g>
+      <circle cx="100" cy="14" r="3.2" fill="currentColor" />
+    </svg>
+  );
 }
 
 // "and" with a fine tapered flourish either side (the owner's choice, 11 Dec 2026).

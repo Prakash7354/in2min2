@@ -70,7 +70,7 @@ h1[data-long="very"] .pp-name { font-size: 10cqi; }
 .pp-venue span { display: block; }
 .pp-host { margin: 4cqi 0 0; font-size: 3.4cqi; font-style: italic; }
 
-.pp-doc h2 { margin: 0 0 4.5cqi; font: 400 11.5cqi/1.15 var(--pp-script); color: var(--pp-main); break-after: avoid; }
+.pp-doc h2 { margin: 0 0 5.5cqi; font: 400 11.5cqi/1.15 var(--pp-script); color: var(--pp-main); break-after: avoid; }
 .pp-doc h3 { margin: 4cqi 0 0.8cqi; font-size: 2.9cqi; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pp-line); break-after: avoid; }
 .pp-doc p { overflow-wrap: break-word; }
 .pp-story { margin: 0 0 2.4cqi; font-size: 4.1cqi; line-height: 1.45; }
@@ -91,28 +91,39 @@ h1[data-long="very"] .pp-name { font-size: 10cqi; }
 .pp-doc h3 { margin: 0 0 0.6cqi; }
 
 /* Line, diamond, line. */
-.pp-div { display: flex; align-items: center; justify-content: center; gap: 1.6cqi; margin: 2cqi 0; color: var(--pp-line); }
+.pp-div { display: flex; align-items: center; justify-content: center; gap: 1.6cqi; margin: 3.2cqi 0; color: var(--pp-line); }
 .pp-div i { width: 5cqi; border-top: 0.22cqi solid; }
 .pp-div b { width: 1.2cqi; height: 1.2cqi; background: currentColor; transform: rotate(45deg); }
-.pp-div[data-end] { margin: 3.4cqi 0 0; }
-.pp-div[data-end] i { width: 15cqi; }
-.pp-div[data-end] b { width: 1.9cqi; height: 1.9cqi; }
+
+/* The foot of a page stands on its own; the words stay centred above it. */
+.pp-foot { position: absolute; bottom: 9.4cqi; left: 50%; width: 34cqi; transform: translateX(-50%); color: var(--pp-line); }
+.pp-sheet[data-foot] .pp-in { padding-block: 17cqi; }
+.pp-doc h2 + .pp-story { margin-top: 0; }
 
 /* A long day or a big menu is set closer, to stay on its one page. */
-.pp-sheet[data-many] h2 { font-size: 9.5cqi; margin-bottom: 2.5cqi; }
-.pp-sheet[data-many] .pp-div { margin: 1.1cqi 0; }
-.pp-sheet[data-many] .pp-div[data-end] { margin-top: 2cqi; }
-.pp-sheet[data-many] li strong { font-size: 3cqi; }
-.pp-sheet[data-many] li small { font-size: 3.1cqi; }
-.pp-sheet[data-many] .pp-course p { font-size: 3.6cqi; line-height: 1.3; }
-.pp-sheet[data-many="lots"] h2 { font-size: 8cqi; margin-bottom: 1.6cqi; }
-.pp-sheet[data-many="lots"] .pp-div { margin: 0.5cqi 0; }
+.pp-sheet[data-many] h2 { font-size: 9.5cqi; margin-bottom: 3cqi; }
+.pp-sheet[data-many] .pp-div { margin: 2.5cqi 0; }
+.pp-sheet[data-many] li strong { font-size: 3.1cqi; }
+.pp-sheet[data-many] li small { font-size: 3.2cqi; }
+.pp-sheet[data-many] .pp-course p { font-size: 3.7cqi; line-height: 1.3; }
+.pp-sheet[data-many="lots"] h2 { font-size: 8cqi; margin-bottom: 2cqi; }
+.pp-sheet[data-many="lots"] .pp-div { margin: 1.1cqi 0; }
 .pp-sheet[data-many="lots"] .pp-div b { width: 0.9cqi; height: 0.9cqi; }
-.pp-sheet[data-many="lots"] .pp-div[data-end] { margin-top: 1.4cqi; }
-.pp-sheet[data-many="lots"] li strong { font-size: 2.7cqi; line-height: 1.35; }
-.pp-sheet[data-many="lots"] li small { font-size: 2.8cqi; line-height: 1.25; }
+.pp-sheet[data-many="lots"] li strong { font-size: 2.8cqi; line-height: 1.35; }
+.pp-sheet[data-many="lots"] li small { font-size: 2.9cqi; line-height: 1.25; }
 .pp-sheet[data-many="lots"] h3 { font-size: 2.5cqi; margin: 0; }
-.pp-sheet[data-many="lots"] .pp-course p { font-size: 3.2cqi; line-height: 1.22; }
+.pp-sheet[data-many="lots"] .pp-course p { font-size: 3.3cqi; line-height: 1.24; }
+
+/* The fullest days: place and note share a line and only the diamond parts the entries. */
+.pp-sheet[data-many="full"] h2 { font-size: 8cqi; margin-bottom: 1.4cqi; }
+.pp-sheet[data-many="full"] .pp-div { margin: 0.4cqi 0; }
+.pp-sheet[data-many="full"] .pp-div i { display: none; }
+.pp-sheet[data-many="full"] .pp-div b { width: 0.9cqi; height: 0.9cqi; }
+.pp-sheet[data-many="full"] li strong { font-size: 2.9cqi; line-height: 1.3; letter-spacing: 0.08em; }
+.pp-sheet[data-many="full"] li small { font-size: 2.9cqi; line-height: 1.2; }
+.pp-sheet[data-many="full"] h3 { font-size: 2.5cqi; margin: 0; }
+.pp-sheet[data-many="full"] .pp-course p { font-size: 3.3cqi; line-height: 1.2; }
+.pp-doc[data-letters="classic"] .pp-sheet[data-many="full"] h2 { font-size: 4.2cqi; }
 
 /* One photo, in the oval gold frame the invitations use. */
 .pp-oval { display: block; width: 40cqi; margin-bottom: 4cqi; padding: 1.2cqi; border: 0.2cqi solid var(--pp-line); border-radius: 50%; }
