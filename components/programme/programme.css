@@ -176,20 +176,17 @@ h1[data-long="very"] .pp-name { font-size: 10cqi; }
 
 @media print {
   .pp-doc, .pp-doc[data-folded] { max-width: none; }
-  /* Sizes are in millimetres, never vw or vh: Safari reads those against the screen, not the paper, which
-     shrank the card and pushed it down the sheet (owner's Safari preview, 11 Dec 2026). The card is also
-     kept inside what a home inkjet can reach (about 3 mm at the top and 13 mm at the foot of A4, which pushed
-     a full-page card onto a second sheet): 190 mm tall at most (134 mm wide), centred on the paper, so every edge has air and the same card also fits a
-     sheet turned sideways: Safari does not tell the page which way the paper is turned. */
-  .pp-sheet { width: 134mm; max-width: 100%; margin: 0 auto; box-shadow: none; background: #fff; break-after: page; break-inside: avoid; }
+  /* One page to a sheet, as large as the paper allows. */
+  .pp-sheet { width: min(100vw, calc(99vh * 148 / 210)); margin: 0 auto; box-shadow: none; background: #fff; break-after: page; }
   .pp-sheet:last-of-type { break-after: auto; }
-  /* The folded card: two pages side by side on each side of an A4 landscape sheet. */
-  .pp-side { justify-content: center; align-items: center; width: 268mm; height: 190mm; margin: 0 auto; box-shadow: none; overflow: hidden; break-inside: avoid; }
-  .pp-side .pp-sheet { width: 134mm; flex: none; margin: 0; break-after: auto; }
+  /* The folded card: two pages side by side on each side of the sheet. */
+  .pp-side { justify-content: center; align-items: center; height: 99vh; margin: 0; box-shadow: none; overflow: hidden; }
+  .pp-side .pp-sheet { width: min(50vw, calc(99vh * 148 / 210)); margin: 0; break-after: auto; }
   .pp-side .pp-sheet + .pp-sheet { border-left: 0; }
   .pp-sidewrap { break-after: page; }
   .pp-sidewrap:last-of-type { break-after: auto; }
 }
+
 /* In the builder, before the page has its own address. */
 .pp-qr-later { display: grid; place-items: center; aspect-ratio: 1; border: 0.3cqi dashed var(--pp-line); font-size: 3cqi; font-style: italic; text-align: center; }
 .pp-share[data-alone] .pp-qr-later { width: 36cqi; }
