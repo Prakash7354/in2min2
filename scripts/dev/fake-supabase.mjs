@@ -35,7 +35,9 @@ const pages = {
   "wedding/meenu-jose": { stage: process.env.STAGE || "pre", event: base({ type: "wedding", slug: "meenu-jose", title: "Meenu & Jose", card_headline: "Meenu & Jose are getting married",
       card_invite_body: "With joy in our hearts, we invite you to celebrate our wedding.", venue_name: "The Grand Hall", scale: "celebration", theme: "classic",
       palette: "sindoor", text_style: "calligraphy", border: "golden_roses",
-      ...(process.env.PHOTOS ? { cover_image_key: photoKey(0), hero_keys: [photoKey(1), photoKey(2), photoKey(3)] } : {}) }),
+      ...(process.env.PHOTOS ? { cover_image_key: photoKey(0), hero_keys: [photoKey(1), photoKey(2), photoKey(3)] } : {}),
+      // BORDER=blush_rose: try another design (the printed programme's matching flowers).
+      ...(process.env.BORDER ? { border: process.env.BORDER } : {}) }),
     people: [{ role: "star", relation: "The couple", names: "Meenu & Jose", names_local: null }],
     // A day plan with a menu, for the on-the-day page (STAGE=live).
     sub_events: [{ title: "Ceremony", kind: "other", starts_at: "2026-12-12T18:00:00Z", venue_name: null, description: null },

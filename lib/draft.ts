@@ -21,6 +21,7 @@ import {
 } from "@/lib/catalog";
 import { replyByOf, shortDate } from "@/lib/reply-by";
 import { todayFor } from "@/lib/time";
+import type { PaperChoice } from "@/lib/programme";
 import { asksFood, parentsOf, creditFor, defaultCredit, type CreditChoice, type EventViewData, type InviteWay, type ViewFunction, type ViewPerson, type DayWelcome, type SignOff } from "@/lib/event-view";
 
 export type Draft = {
@@ -64,6 +65,7 @@ export type Draft = {
   moreCovers: string[];   // up to four more photos for the top of the page (0007), data: URLs
   heroMotion: HeroMotion; // how they change
   day?: DayWelcome;       // the Welcome tab on the day; its photos are data: URLs until uploaded
+  paper?: PaperChoice;    // the printed programme's template (settings.paper)
   dayLink?: boolean;      // the invitation links to the On the day page (settings.day_link; off unless chosen)
   sign?: SignOff;         // the thank-you page's signature box (settings.signature)
   dayKeys?: string[];     // those photos in storage
@@ -421,6 +423,7 @@ export function toViewData(d: Draft): EventViewData {
     moreCovers: d.cover ? d.moreCovers ?? [] : [],
     heroMotion: heroMotionOf(d.heroMotion),
     day: d.day,
+    paper: d.paper,
     dayLink: !!d.dayLink,
     sign: d.sign,
     toggles: d.toggles,

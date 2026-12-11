@@ -1,0 +1,93 @@
+/* The printed programme: every sheet has the shape of A4 and A5, and everything
+   on it is sized from its width, so any paper size looks the same. */
+.pp-doc {
+  --pp-ink: #1c1a1a;
+  --pp-body: var(--f-cormorant), var(--f-noto-serif-deva), var(--f-noto-serif-guru), var(--f-noto-serif-gujr), var(--f-noto-serif-beng), var(--f-noto-serif-taml), Georgia, serif;
+  --pp-script: var(--f-alex), var(--f-noto-serif-deva), var(--f-noto-serif-guru), var(--f-noto-serif-gujr), var(--f-noto-serif-beng), var(--f-noto-serif-taml), cursive;
+  max-width: 148mm; margin: 0 auto;
+  color: var(--pp-ink); font-family: var(--pp-body); font-weight: 500; font-variant-numeric: lining-nums; text-align: center;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.pp-sheet {
+  position: relative; container-type: inline-size; aspect-ratio: 148 / 210; margin-bottom: 20px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  background: #fffefb; box-shadow: 0 10px 40px -16px rgba(0, 0, 0, 0.35);
+}
+.pp-rail { position: absolute; inset: 3.4cqi; border: 0.45cqi solid var(--pp-line); pointer-events: none; }
+.pp-rail::after { content: ""; position: absolute; inset: 1cqi; border: 0.18cqi solid var(--pp-line); }
+.pp-in { position: relative; display: flex; flex-direction: column; align-items: center; padding: 9cqi 10cqi; overflow-wrap: break-word; }
+
+.pp-art { position: absolute; left: 0; width: 100%; height: auto; pointer-events: none; }
+.pp-artTop { top: 0; }
+.pp-artBottom { bottom: 0; }
+/* Flowers leave less room, so the front is set a size smaller. */
+.pp-sheet[data-art] .pp-in { padding-inline: 16cqi; zoom: 0.86; }
+.pp-sheet[data-art] .pp-in > .pp-kick { font-size: 2.8cqi; letter-spacing: 0.1em; }
+/* Crimson dahlia's heads sit in two opposite corners, so they are set smaller. */
+.pp-sheet[data-art="crimson-dahlia"] .pp-artTop { width: 74%; }
+.pp-sheet[data-art="crimson-dahlia"] .pp-artBottom { left: auto; right: 0; width: 68%; }
+.pp-sheet[data-art="crimson-dahlia"] .pp-in { padding: 11cqi 14cqi 7cqi 20cqi; }
+/* Long names or parents' lines need the room: the flowers move out to the edges. */
+.pp-sheet[data-busy][data-art] .pp-artTop { transform: translateY(-3cqi); }
+.pp-sheet[data-busy][data-art] .pp-artBottom { transform: translateY(3cqi); }
+.pp-sheet[data-busy][data-art] .pp-in { zoom: 0.84; }
+.pp-sheet[data-busy][data-art="blue-garden"] .pp-artTop { transform: translateY(-6cqi); }
+.pp-sheet[data-busy][data-art="crimson-dahlia"] .pp-artTop { width: 68%; }
+.pp-sheet[data-busy][data-art="crimson-dahlia"] .pp-artBottom { width: 63%; }
+
+.pp-mono { margin: 0 0 3cqi; font: 400 13cqi/1 var(--pp-script); color: var(--pp-line); }
+.pp-kick { margin: 0; font-size: 3.1cqi; line-height: 1.8; letter-spacing: 0.2em; text-transform: uppercase; }
+.pp-doc h1 { margin: 2cqi 0 0; font: inherit; display: flex; flex-direction: column; align-items: center; }
+.pp-person { display: flex; flex-direction: column; align-items: center; }
+.pp-name { font: 400 15.5cqi/1.15 var(--pp-script); color: var(--pp-main); }
+h1[data-long="yes"] .pp-name { font-size: 12.5cqi; }
+h1[data-long="very"] .pp-name { font-size: 10cqi; }
+.pp-doc h1 small { display: block; font-size: 3.4cqi; font-style: italic; line-height: 1.4; }
+.pp-and { position: relative; display: grid; place-items: center; width: 70cqi; height: 12cqi; color: var(--pp-line); }
+.pp-and svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pp-and span { position: relative; font: 400 9cqi/1 var(--pp-script); }
+.pp-date { display: flex; align-items: center; gap: 3.4cqi; margin: 4.5cqi 0 0; font-size: 3.3cqi; letter-spacing: 0.2em; text-transform: uppercase; }
+.pp-date b { padding: 0 3.4cqi; border-inline: 0.25cqi solid var(--pp-line); font-weight: 600; font-size: 7.6cqi; line-height: 1.1; letter-spacing: 0; color: var(--pp-main); }
+.pp-time { margin: 1.5cqi 0 0; font-size: 3.4cqi; font-style: italic; }
+.pp-venue { margin-top: 3cqi; }
+.pp-venue span { display: block; }
+.pp-host { margin: 4cqi 0 0; font-size: 3.4cqi; font-style: italic; }
+
+.pp-doc h2 { margin: 0 0 4.5cqi; font: 400 11.5cqi/1.15 var(--pp-script); color: var(--pp-main); break-after: avoid; }
+.pp-doc h3 { margin: 4cqi 0 0.8cqi; font-size: 2.9cqi; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pp-line); break-after: avoid; }
+.pp-doc p { overflow-wrap: break-word; }
+.pp-story { margin: 0 0 2.4cqi; font-size: 4.1cqi; line-height: 1.45; }
+.pp-note { margin: 3cqi 0 0; font-size: 3.6cqi; font-style: italic; }
+.pp-photos { display: grid; gap: 2cqi; width: 100%; margin: 3cqi 0; }
+.pp-photos[data-n="2"] { grid-template-columns: 1fr 1fr; }
+.pp-photos[data-n="3"] { grid-template-columns: 1fr 1fr 1fr; }
+.pp-photos img { width: 100%; height: 38cqi; object-fit: cover; }
+.pp-photos[data-n="1"] img { height: 50cqi; }
+.pp-doc ol { list-style: none; margin: 0; padding: 0; }
+.pp-doc li { padding: 1.9cqi 0; break-inside: avoid; }
+.pp-doc li strong { display: block; font-size: 3.4cqi; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pp-main); }
+.pp-doc li small { display: block; font-size: 3.5cqi; font-style: italic; }
+.pp-meal + .pp-meal { margin-top: 7cqi; }
+.pp-course { break-inside: avoid; }
+.pp-course p { margin: 0; font-size: 4.1cqi; line-height: 1.45; }
+/* A long day or a big menu is set closer, to stay on its one page. */
+.pp-sheet[data-many] h2 { font-size: 9.5cqi; margin-bottom: 2.5cqi; }
+.pp-sheet[data-many] li { padding: 0.9cqi 0; }
+.pp-sheet[data-many] li strong { font-size: 3cqi; }
+.pp-sheet[data-many] li small { font-size: 3.1cqi; }
+.pp-sheet[data-many] h3 { margin-top: 2.2cqi; }
+.pp-sheet[data-many] .pp-course p { font-size: 3.6cqi; line-height: 1.35; }
+.pp-qr { display: block; width: 46cqi; margin: 3cqi auto 4cqi; }
+.pp-doc a { color: var(--pp-main); font-weight: 700; text-decoration: underline; }
+.pp-made { margin: 0; font-size: 8pt; opacity: 0.6; }
+
+.pp-pick { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: #fff; border: 1.5px solid #d9d9e3; font-weight: 700; color: #1f1d2b; }
+.pp-pick[aria-current] { border-color: #1f1d2b; background: #1f1d2b; color: #fff; }
+.pp-pick i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #fff; }
+
+@media print {
+  /* One sheet to a page, as large as the paper allows; the printer picks the size. */
+  .pp-doc { max-width: none; }
+  .pp-sheet { width: min(100%, calc(95vh * 148 / 210)); margin: 0 auto; box-shadow: none; background: #fff; break-after: page; }
+  .pp-sheet:last-of-type { break-after: auto; }
+}

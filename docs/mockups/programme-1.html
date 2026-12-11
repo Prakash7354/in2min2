@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<title>Printed programme: mock-up 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #cfc9bf; font-family: "Cormorant Garamond", serif; color: #161616; width: 1900px; font-variant-numeric: lining-nums; padding: 30px 40px; }
+  h0 { display: block; }
+  .row { display: grid; grid-template-columns: repeat(4, 420px); gap: 46px; margin-bottom: 38px; }
+  .tag { font: 600 17px system-ui, sans-serif; color: #2b2a28; margin-bottom: 10px; }
+  /* A5 sheet */
+  .page { width: 420px; height: 596px; background: #fdfcf9; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 18px; }
+  .in { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 24px; }
+  .line .in { border: 2px solid #161616; outline: 0.8px solid #161616; outline-offset: -7px; }
+  .caps { text-transform: uppercase; letter-spacing: .2em; }
+  .small { font-size: 13px; line-height: 1.5; }
+  .kick { font-size: 13px; line-height: 1.8; margin-bottom: 4px; }
+  .script { font-family: "Pinyon Script", cursive; font-weight: 400; line-height: 1; }
+  .mono { font-size: 56px; margin-bottom: 14px; }
+  .name { font-size: 62px; margin: 6px 0 0; }
+  .and { font-size: 34px; margin: 2px 0 -2px; }
+  .cname { font-size: 38px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.15; margin-top: 8px; }
+  .par { font-size: 13.5px; line-height: 1.35; font-style: italic; margin: 4px 0 2px; color: #3a3a3a; }
+  .rule { width: 44px; height: 1px; background: #161616; margin: 16px auto; }
+  .date { display: flex; align-items: center; gap: 14px; margin: 20px 0 12px; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; }
+  .date b { font-weight: 500; font-size: 32px; letter-spacing: 0; border-inline: 1px solid #161616; padding: 0 14px; line-height: 1.1; }
+  .head { font-size: 42px; margin-bottom: 18px; }
+  .chead { font-size: 22px; letter-spacing: .24em; text-transform: uppercase; }
+  .item { margin: 9px 0; }
+  .item .t { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .item .d { font-size: 13.5px; font-style: italic; color: #3a3a3a; }
+  .sign { margin-top: 18px; }
+</style>
+<body></body>
+<script>
+const part = (cls, html) => html ? `<div class="${cls}">${html}</div>` : "";
+const date = d => `<div class="date"><span>${d[0]}</span><b>${d[1]}</b><span>${d[2]}</span></div>`;
+
+function front(e, style) {
+  const s = style === "script";
+  const name = n => s ? `<div class="script name" ${n.length > 8 ? 'style="font-size:50px"' : ""}>${n}</div>` : `<div class="cname">${n}</div>`;
+  const par = p => p ? part("par", p) : "";
+  return (e.mono ? `<div class="script mono">${e.mono}</div>` : "")
+    + part("caps kick", e.kick)
+    + name(e.names[0]) + par(e.parents?.[0])
+    + (e.names[1] ? `<div class="script and">and</div>` + name(e.names[1]) + par(e.parents?.[1]) : "")
+    + part("caps kick", e.under)
+    + date(e.date)
+    + part("caps small", e.venue)
+    + part("par sign", e.host);
+}
+
+function programme(e, style) {
+  return (style === "script" ? `<div class="script head">${e.heading}</div>` : `<div class="chead">${e.heading}</div><div class="rule"></div>`)
+    + e.items.map(([t, d]) => `<div class="item"><div class="t">${t}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`).join("");
+}
+
+const events = [
+  { label: "Wedding, double line", line: true, mono: "E&thinsp;J",
+    kick: "Welcome to the wedding of", names: ["Emma", "James"],
+    parents: ["Daughter of Helen and David Carter", "Son of Grace and Peter Hall"],
+    date: ["June", "12", "2027"], venue: "The Orchard House<br>Bath",
+    heading: "Order of the Day",
+    items: [["2:00 · Guests arrive", "Drinks in the garden"], ["2:30 · Ceremony", "The Walled Garden"], ["3:30 · Photographs", ""], ["5:00 · Wedding breakfast", "The Long Barn"], ["7:30 · First dance", ""], ["11:00 · Carriages", ""]] },
+  { label: "Birthday, no border", line: false, mono: "",
+    kick: "Welcome to the 21st birthday of", names: ["Sita"],
+    parents: ["Daughter of Maya and Ram Gurung"],
+    date: ["Mar", "20", "2027"], venue: "Riverside Community Hall<br>Reading", host: "Hosted by Maya and Ram",
+    heading: "Programme",
+    items: [["4:00 · Guests arrive", ""], ["4:30 · Games", ""], ["5:30 · Food", "Buffet in the main hall"], ["6:30 · Cake", ""], ["7:00 · Music and dancing", ""], ["9:00 · Close", ""]] },
+  { label: "Memorial, double line", line: true, mono: "",
+    kick: "In loving memory of", names: ["Thomas Reed"], under: "1948 &nbsp;–&nbsp; 2027",
+    date: ["May", "4", "2027"], venue: "St Mary’s Church<br>Salisbury", host: "With love from his family",
+    heading: "Order of Service",
+    items: [["11:00 · Gathering", ""], ["Opening words", "Reverend Alice Moor"], ["Reading", "Read by Claire Reed"], ["Memories", "Shared by family and friends"], ["Prayers", ""], ["12:30 · Refreshments", "The Church Hall"]] },
+];
+
+document.body.innerHTML = events.map(e => {
+  const one = (what, style, html) => `<div><div class="tag">${e.label.split(",")[0]} · ${what} · ${style === "script" ? "Script names" : "Capital names"}${e.label.includes(",") ? "," + e.label.split(",")[1] : ""}</div>
+    <div class="page ${e.line ? "line" : ""}"><div class="in">${html}</div></div></div>`;
+  return `<div class="row">${["script", "caps"].map(s => one("front", s, front(e, s))).join("")}${["script", "caps"].map(s => one("inside", s, programme(e, s))).join("")}</div>`;
+}).join("");
+</script>
+</html>

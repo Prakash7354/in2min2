@@ -21,6 +21,7 @@ import { creditChoice, parentsOf, signOffOf } from "@/lib/event-view";
 import { mediaUrl } from "@/lib/media";
 import { dayFingerprint, heroFingerprint, mediaFingerprint } from "@/lib/media-upload";
 import { dayKeysOf, dayText } from "@/lib/event-view";
+import { paperOf } from "@/lib/programme";
 import { utcToZoned } from "@/lib/time";
 
 export type MyEvent = {
@@ -170,6 +171,7 @@ export async function loadEvent(sb: SupabaseClient, id: string): Promise<{ ok: t
     coverFit: (e.cover_fit as Draft["coverFit"]) ?? "fill",
     moreCovers: coverKey ? heroKeys.map((k) => mediaUrl(k)).filter((u): u is string => !!u) : [],
     heroMotion: heroMotionOf(e.hero_motion as string | undefined),
+    ...(settings.paper ? { paper: paperOf(settings.paper) } : {}),
     ...(settings.day ? { day: { ...dayText(settings.day), photos: dayKeysOf(settings.day).map((k) => mediaUrl(k)).filter((u): u is string => !!u) }, dayKeys: dayKeysOf(settings.day) } : {}),
     toggles: { ...base.toggles, ...Object.fromEntries((Object.keys(TOGGLE_DEFAULTS) as ToggleKey[]).filter((k) => typeof t[k] === "boolean").map((k) => [k, t[k]])) },
     slug,

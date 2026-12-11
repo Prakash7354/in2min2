@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-GB"><meta charset="utf-8"><title>Printed programme: lettering</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Alex+Brush&family=Imperial+Script&family=MonteCarlo&family=Luxurious+Script&family=Italianno&family=Mea+Culpa&family=Mrs+Saint+Delafield&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:opsz,wght@6..96,400&family=Marcellus&family=Cinzel&family=Italiana&family=Playfair+Display&family=EB+Garamond&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#cfc9bf;color:#161616;width:1840px;padding:30px 40px;font-family:"Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+h2{font:600 24px system-ui,sans-serif;margin:8px 0 16px}
+.row{display:grid;grid-template-columns:repeat(4,415px);gap:33px;margin-bottom:30px}
+.tag{font:600 17px system-ui,sans-serif;margin-bottom:8px}
+.p{height:340px;background:#fdfcf9;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:visible}
+.kick{font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.date{font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-top:22px}
+.n{line-height:1.05;font-size:66px}
+.a{font-size:40px;line-height:1}
+.c{font-size:36px;letter-spacing:.16em;text-transform:uppercase;line-height:1.2}
+.sw{position:relative;width:100%;height:76px;display:flex;align-items:center;justify-content:center}
+.sw svg{position:absolute;inset:0;width:100%;height:100%}
+.lines{display:flex;align-items:center;gap:20px;font-family:"Pinyon Script";font-size:38px;margin:6px 0}
+.lines i{display:block;width:60px;height:1px;background:#161616}
+</style><body></body>
+<script>
+const card=(tag,html)=>`<div><div class="tag">${tag}</div><div class="p">${html}</div></div>`;
+const kick='<div class="kick">Welcome to the wedding of</div>', date='<div class="date">September 17, 2027</div>';
+const scripts=[["1 · Pinyon (mock-up 1)","Pinyon Script",66],["2 · Great Vibes (closest to your sample)","Great Vibes",66],["3 · Alex Brush","Alex Brush",68],["4 · Imperial Script","Imperial Script",70],["5 · MonteCarlo","MonteCarlo",66],["6 · Luxurious Script","Luxurious Script",68],["7 · Italianno","Italianno",80],["8 · Mea Culpa (most flourishes)","Mea Culpa",60]];
+const A=scripts.map(([t,f,s])=>card(t,`${kick}<div style="font-family:'${f}'"><div class="n" style="font-size:${s}px">Aveline</div><div class="a">and</div><div class="n" style="font-size:${s}px">Marcus</div></div>${date}`)).join("");
+const mid=m=>`${kick}<div class="c">Camilla</div>${m}<div class="c">Oliver</div>${date}`;
+const swash=`<div class="sw"><svg viewBox="0 0 415 76" fill="none" stroke="#161616" stroke-linecap="round"><path stroke-width="1" d="M50 52 C 90 62, 140 58, 178 44"/><path stroke-width="1" d="M236 40 C 268 20, 318 18, 322 34 C 325 47, 296 50, 292 40 C 288 29, 330 24, 372 36"/></svg><span style="font-family:'Great Vibes';font-size:52px;position:relative">and</span></div>`;
+const B=[
+ card("A · Small and quiet",mid(`<div class="a" style="font-family:'Pinyon Script';margin:4px 0">and</div>`)),
+ card("B · Long flourish (your Camilla sample)",mid(swash)),
+ card("C · A line each side",mid(`<div class="lines"><i></i><span>and</span><i></i></div>`)),
+ card("D · Large “&” behind the names",`${kick}<div class="c" style="position:relative;z-index:1">Camilla</div><div style="font:italic 110px/0.65 'Cormorant Garamond';color:#bdb7ac;margin:6px 0 2px">&amp;</div><div class="c">Oliver</div>${date}`),
+].join("");
+const plain=[["P1 · Cormorant (mock-up 1)","Cormorant Garamond",36],["P2 · Bodoni, fashion magazine","Bodoni Moda",33],["P3 · Marcellus, soft Roman","Marcellus",34],["P4 · Cinzel, carved stone","Cinzel",33],["P5 · Italiana, thin and airy","Italiana",40],["P6 · Playfair, bold and classic","Playfair Display",33],["P7 · EB Garamond, old book","EB Garamond",35],["P8 · Tenor Sans, modern","Tenor Sans",32]];
+const C=plain.map(([t,f,s])=>card(t,`<div class="kick" style="font-family:'${f}'">Welcome to the wedding of</div><div class="c" style="font-family:'${f}';font-size:${s}px">Camilla</div><div class="a" style="font-family:'Pinyon Script';margin:4px 0">and</div><div class="c" style="font-family:'${f}';font-size:${s}px">Oliver</div><div class="date" style="font-family:'${f}'">September 17, 2027</div>`)).join("");
+document.body.innerHTML=`<h2>Script names</h2><div class="row">${A}</div><h2>The “and”</h2><div class="row">${B}</div><h2>Plain but posh</h2><div class="row">${C}</div>`;
+</script></html>

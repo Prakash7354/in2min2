@@ -1,12 +1,11 @@
 "use client";
 
 // The Live part of the day page (owner, 10 Dec 2026): the QR code and link
-// guests use, the TV, the photo rules and printing, all in one place. The rules
+// guests use, the TV and the photo rules, all in one place. The rules
 // and TV links are the same ones the Photos screen shows.
 
 import { QrCode } from "@/components/qr-code";
 import { Icon } from "@/components/icons";
-import { unpublishedChanges } from "@/lib/draft";
 import { PER_PHONE_CHOICES, wallPath } from "@/lib/photos";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { eventType } from "@/lib/catalog";
@@ -73,7 +72,6 @@ export function LivePart() {
   const { linkTo } = useWallLinks();
   const link = linkTo();
   const title = d.title.trim() || "our event";
-  const stale = unpublishedChanges(d);
 
   if (!d.eventId) return (
     <>
@@ -109,10 +107,6 @@ export function LivePart() {
       <TvLinks />
       <PhotoRules />
       <CheersSection eventId={d.eventId} checkByDefault={d.scale === "community" || !!eventType(d.eventType)?.sensitive} />
-      <Row icon="printer" label="Print the day pages"
-        line={stale ? "First tap Save and update my page below: printing uses your published page." : "Welcome, Programme, Menu and Live with its QR code, one page each."}
-        here href={d.publishedPath && !stale ? `${d.publishedPath}/programme?from=builder` : undefined}
-        onClick={stale ? () => b.say("Tap Save and update my page first, then print.") : undefined} />
     </>
   );
 }

@@ -15,6 +15,7 @@ import { useB2 } from "../context";
 import { DAY_PART_NAMES, setDayPart, setStage, useDayPart, type DayPart } from "../day-focus";
 import { Welcome } from "./welcome";
 import { LivePart } from "./live-part";
+import { PrintedProgramme } from "./printed";
 import { MenuEditor } from "./menu-editor";
 import { StageShare } from "../share-stage";
 import { DISHES, kindOf, planFor } from "../kinds";
@@ -111,6 +112,8 @@ export function PlanPanel() {
       {part("menu", "bowlfood", <Menus edit={edit} add={add} />)}
 
       {part("live", "camera", <><LivePart /><StageShare k="today" /></>)}
+
+      <PrintedProgramme />
     </PanelShell>
   );
 }

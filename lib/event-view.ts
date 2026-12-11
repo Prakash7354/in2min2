@@ -2,6 +2,7 @@
 // draft; the public page (phase 2) will make it from public_event(). Both use
 // components/event/event-view.tsx, so the preview is exactly what guests see.
 
+import type { PaperChoice } from "@/lib/programme";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { CoverFit, EffectKey, HeroMotion, Palette, Parking, PhotoStyle, Scale, Template, TextStyle, ToggleKey } from "@/lib/catalog";
 
@@ -141,6 +142,7 @@ export type EventViewData = {
   moreCovers: string[];  // up to four more photos for the top of the page (0007)
   heroMotion: HeroMotion; // how they change from one to the next
   day?: DayWelcome;       // the Welcome tab on the day
+  paper?: PaperChoice;    // the printed programme's template (lib/programme.ts)
   coverFit: CoverFit;   // fill the space, or show the whole picture (logos, posters)
   toggles: Record<ToggleKey, boolean>;
   hideBranding: boolean;

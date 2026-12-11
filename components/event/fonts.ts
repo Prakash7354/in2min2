@@ -8,7 +8,7 @@
 // and, in phase 2, the public event page).
 
 import {
-  Allura, Amita, Baloo_2, Baloo_Bhai_2, Baloo_Da_2, Baloo_Paaji_2, Baloo_Thambi_2, Bebas_Neue, Caveat, Cinzel,
+  Alex_Brush, Allura, Amita, Baloo_2, Baloo_Bhai_2, Baloo_Da_2, Baloo_Paaji_2, Baloo_Thambi_2, Bebas_Neue, Caveat, Cinzel,
   Cormorant_Garamond, Fraunces, Great_Vibes, Hind_Siliguri, Inter, Kalam, Lora, Mukta_Mahee, Mukta_Malar,
   Mukta_Vaani, Noto_Sans_Bengali, Noto_Sans_Devanagari, Noto_Sans_Gujarati, Noto_Sans_Gurmukhi, Noto_Sans_Tamil,
   Noto_Serif_Bengali, Noto_Serif_Devanagari, Noto_Serif_Gujarati, Noto_Serif_Gurmukhi, Noto_Serif_Tamil,
@@ -23,6 +23,7 @@ const playfair = Playfair_Display({ display: "swap", preload: false, subsets: ["
 const cormorant = Cormorant_Garamond({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--f-cormorant" });
 const greatVibes = Great_Vibes({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-great-vibes" });
 const styleScript = Style_Script({ display: "swap", preload: false, subsets: ["latin"], weight: "400", variable: "--f-style-script" });
+const alexBrush = Alex_Brush({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-alex" });
 const allura = Allura({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-allura" });
 const parisienne = Parisienne({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-parisienne" });
 const pinyon = Pinyon_Script({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], weight: "400", variable: "--f-pinyon" });
@@ -69,7 +70,7 @@ const balooBeng = Baloo_Da_2({ display: "swap", preload: false, subsets: ["benga
 const balooTaml = Baloo_Thambi_2({ display: "swap", preload: false, subsets: ["tamil"], variable: "--f-baloo-taml" });
 
 export const eventFontVariables = [
-  inter, playfair, cormorant, greatVibes, styleScript, pinyon, allura, parisienne, bebas, cinzel, fraunces, lora, caveat,
+  inter, playfair, cormorant, greatVibes, styleScript, pinyon, alexBrush, allura, parisienne, bebas, cinzel, fraunces, lora, caveat,
   rozha, amita, kalam, baloo,
   nsDeva, nsGuru, nsGujr, nsBeng, nsTaml,
   nfDeva, nfGuru, nfGujr, nfBeng, nfTaml,

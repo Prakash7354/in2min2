@@ -11,7 +11,7 @@ import { KIND_PAGES } from "@/lib/kind-pages";
 const SITE = "https://in2min2.com";
 // When each group of pages last really changed (9 Dec 2026), for search engines' "lastmod". Be honest: change a date only when
 // that group's words change. The help and legal dates are the ones shown on those pages.
-const SITE_UPDATED = "9 December 2026";
+const SITE_UPDATED = "11 December 2026";
 const day = (s: string) => new Date(`${s} 12:00 UTC`);
 
 export default function sitemap(): MetadataRoute.Sitemap {

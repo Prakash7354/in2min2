@@ -5,6 +5,7 @@
 // the 149 database checks prove; nothing here can set a plan or a price.
 
 import { dayText, signOffOf } from "@/lib/event-view";
+import { paperOf } from "@/lib/programme";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS } from "@/lib/ai/copy";
 import { language, musicOf, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
@@ -155,6 +156,7 @@ export async function publishDraft(sb: SupabaseClient, d: Draft): Promise<Publis
     const day = { ...dayText(d.day), ...(Array.isArray(kept) && kept.length ? { keys: kept } : {}) };
     if (Object.keys(day).length) settings.day = day; else delete settings.day;
   }
+  { const paper = paperOf(d.paper); if (Object.keys(paper).length) settings.paper = paper; else delete settings.paper; }
   if (d.searchable && !d.isPrivate) settings.search = true; else delete settings.search;
   // The reply-by date guests see (lib/reply-by.ts). A date that was worked out
   // is saved as "N days before" too, so the draft keeps following the event.
