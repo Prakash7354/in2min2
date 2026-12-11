@@ -84,7 +84,7 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
           <p className="pp-how">
             {sides ? <>One A4 sheet, both sides, landscape, <b>flip on short edge</b>. Then fold it in half.</> : "One page on each sheet."}
           </p>
-          {sides && <SafariNote />}
+          <SafariNote folded={!!sides} />
           <p className="pp-fine">{PRINT_DISCLAIMER}</p>
           {sp.from === "builder" && <p className="pp-fine">Choices here are for this printing only. To keep them, choose on the On the day page.</p>}
         </div>

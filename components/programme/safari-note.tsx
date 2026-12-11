@@ -12,8 +12,10 @@ const isSafari = () => {
 };
 const never = () => () => {};
 
-export function SafariNote() {
+export function SafariNote({ folded }: { folded: boolean }) {
   const safari = useSyncExternalStore(never, isSafari, () => false);
   if (!safari) return null;
-  return <p className="pp-how"><b>In Safari:</b> in the print window, choose <b>Landscape</b> before you print.</p>;
+  return folded
+    ? <p className="pp-how"><b>In Safari:</b> in the print window, choose <b>Landscape</b> before you print.</p>
+    : <p className="pp-how"><b>In Safari:</b> in the print window, choose <b>Portrait</b> before you print.</p>;
 }
