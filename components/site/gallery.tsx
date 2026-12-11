@@ -12,6 +12,7 @@
 
 import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
+import AppLink from "@/components/site/app-link";
 
 export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; tone: { glow: string; deep: string; accent: string }; node: ReactNode };
 
@@ -69,7 +70,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
             <h3>{stage.name.includes(" · ") ? stage.name.split(" · ")[1] : stage.name}</h3>
             <p>{stage.line}</p>
             <div className="s-gbtns">
-              <Link href={`/new?design=${stage.id}`} className="s-btn s-btn-go">Try it free</Link>
+              <AppLink href={`/new?design=${stage.id}`} className="s-btn s-btn-go">Try it free</AppLink>
               <Link href={`/${stage.type}`} className="s-gmore">See the whole page →</Link>
             </div>
             <p className="s-stagenote">Free until you publish. Nothing is sent until you press Publish.</p>

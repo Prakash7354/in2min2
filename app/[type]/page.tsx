@@ -23,6 +23,7 @@ import { KIND_PAGES, kindPage } from "@/lib/kind-pages";
 import { QUESTIONS, SITE } from "@/lib/site-facts";
 import { pageCard, pageFull } from "@/lib/site-samples";
 import { SHARE_IMAGE } from "@/lib/site-share";
+import AppLink from "@/components/site/app-link";
 import "../site.css";
 
 export const dynamicParams = false;
@@ -88,7 +89,7 @@ export default async function KindPage({ params }: PageProps<"/[type]">) {
               <h1 className="s-h1 s-h1-kind">{k.h1}</h1>
               <p className="s-lead">{k.intro}</p>
               <div className="s-btnrow">
-                <Link href={`/new?type=${k.type}`} className="s-btn s-btn-go">Start free</Link>
+                <AppLink href={`/new?type=${k.type}`} className="s-btn s-btn-go">Start free</AppLink>
                 <GuestDemoButton data={full} title={title} className="s-btn s-btn-line">
                   <span className="s-play" aria-hidden="true">▶</span>See it as a guest
                 </GuestDemoButton>
@@ -157,7 +158,7 @@ export default async function KindPage({ params }: PageProps<"/[type]">) {
           <div className="s-wrap s-center-text">
             <h2 className="s-h2">Ready when you are</h2>
             <p className="s-lead">Your first invitation takes about two minutes. It’s free.</p>
-            <Link href={`/new?type=${k.type}`} className="s-btn s-btn-go s-btn-big">Start free</Link>
+            <AppLink href={`/new?type=${k.type}`} className="s-btn s-btn-go s-btn-big">Start free</AppLink>
             {related.length > 0 && (
               <nav className="s-related" aria-label="Also made for">
                 <span>Also made for:</span>

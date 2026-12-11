@@ -6,6 +6,7 @@ import Link from "next/link";
 import { LegalLinks } from "@/components/legal/legal-page";
 import { KIND_PAGES } from "@/lib/kind-pages";
 import { SocialLinks } from "@/components/site/social";
+import AppLink from "@/components/site/app-link";
 
 export function SiteFooter() {
   return (
@@ -19,7 +20,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Make an event">
           <p className="s-foothead">Make an event</p>
-          <Link href="/new">Start free</Link>
+          <AppLink href="/new">Start free</AppLink>
           <Link href="/#how">How it works</Link>
           <Link href="/#prices">Prices</Link>
           <Link href="/#questions">Questions</Link>

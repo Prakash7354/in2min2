@@ -5,12 +5,12 @@
 // from the link. Closing it stops the music.
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import EventView from "@/components/event/event-view";
 import { stopMusic } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import type { EventViewData } from "@/lib/event-view";
 import { lockScroll } from "@/lib/scroll-lock";
+import AppLink from "@/components/site/app-link";
 
 export function GuestDemoButton({ data, title, className, label, children }: { data: EventViewData; title: string; className?: string; label?: string; children: React.ReactNode }) {
   const [step, setStep] = useState<"closed" | "envelope" | "page">("closed");
@@ -32,7 +32,7 @@ export function GuestDemoButton({ data, title, className, label, children }: { d
           {step === "page" && (
             <div className="s-demo-bar">
               <button type="button" className="s-btn s-btn-ghost-light" onClick={close}>Close</button>
-              <Link className="s-btn s-btn-go" href="/new" onClick={() => stopMusic()}>Make mine</Link>
+              <AppLink className="s-btn s-btn-go" href="/new" onClick={() => stopMusic()}>Make mine</AppLink>
             </div>
           )}
           {step === "envelope" && (

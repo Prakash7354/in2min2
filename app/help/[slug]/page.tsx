@@ -11,6 +11,7 @@ import { HelpBody } from "@/components/site/help-body";
 import { ARTICLES, HELP_EMAIL, HELP_UPDATED, articleOf, bodyOf, groupOf, plainText } from "@/lib/help";
 import { SITE } from "@/lib/site-facts";
 import { SHARE_IMAGE } from "@/lib/site-share";
+import AppLink from "@/components/site/app-link";
 import "../../site.css";
 
 export const dynamicParams = false;
@@ -76,7 +77,7 @@ export default async function HelpArticle({ params }: PageProps<"/help/[slug]">)
                 <ul>{related.map((r) => <li key={r.slug}><Link href={`/help/${r.slug}`}>{r.title}</Link></li>)}</ul>
               </nav>
             )}
-            <p className="s-btnrow"><Link href="/new" className="s-btn s-btn-go">Start free</Link><Link href="/help" className="s-btn s-btn-line">All help</Link></p>
+            <p className="s-btnrow"><AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink><Link href="/help" className="s-btn s-btn-line">All help</Link></p>
           </div>
         </section>
       </main>

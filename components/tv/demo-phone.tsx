@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { deviceId } from "@/lib/photos";
 import { DEMO_MESSAGES, DEMO_PICS, DEMO_START, sendDemoPick } from "@/lib/tv-demo";
+import AppLink from "@/components/site/app-link";
 
 // The pictures the TV isn't already showing come first, so a tap always brings something new.
 const ORDER = [...DEMO_PICS.slice(DEMO_START.length), ...DEMO_START];
@@ -54,7 +55,7 @@ export function DemoPhone() {
           ))}
         </div>
         <div className="grid gap-3 text-center">
-          <Link href="/new" className="rounded-2xl bg-brand px-5 py-3 font-bold text-white">Make your own event page</Link>
+          <AppLink href="/new" className="rounded-2xl bg-brand px-5 py-3 font-bold text-white">Make your own event page</AppLink>
           <Link href="/" className="text-sm font-semibold text-brand underline underline-offset-4">Back to in2min2.com</Link>
         </div>
       </div>

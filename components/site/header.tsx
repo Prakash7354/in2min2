@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { KIND_PAGES } from "@/lib/kind-pages";
+import AppLink from "@/components/site/app-link";
 
 // The gallery on the home page; a kind opens it on that kind (components/site/gallery.tsx reads the hash).
 const galleryAt = (type?: string) => (type ? `/#invitations-${type}` : "/#invitations");
@@ -66,8 +67,8 @@ export function SiteHeader() {
           {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
         <div className="s-headbtns">
-          <Link href="/new" className="s-signin">Sign in</Link>
-          <Link href="/new" className="s-btn s-btn-go s-btn-sm">Start free</Link>
+          <AppLink href="/new" className="s-signin">Sign in</AppLink>
+          <AppLink href="/new" className="s-btn s-btn-go s-btn-sm">Start free</AppLink>
           <button type="button" className="s-menubtn" aria-expanded={open} aria-controls="s-menu" aria-label={open ? "Close the menu" : "Open the menu"}
             onClick={() => setOpen(!open)}>
             <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
@@ -80,7 +81,7 @@ export function SiteHeader() {
           {KIND_PAGES.map((k) => <a key={k.type} href={galleryAt(k.type)} onClick={() => setOpen(false)}>{k.name}</a>)}
         </div>
         {LINKS.map((l) => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
-        <Link href="/new" onClick={() => setOpen(false)}>Sign in</Link>
+        <AppLink href="/new" onClick={() => setOpen(false)}>Sign in</AppLink>
       </nav>
     </header>
   );

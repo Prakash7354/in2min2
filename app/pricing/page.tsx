@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { SAME_AGAIN_PERCENT, WELCOME_BACK_PERCENT, PLANS, formatPence, plan } from "@/lib/catalog";
 import { pricingJsonLd } from "@/lib/site-facts";
+import AppLink from "@/components/site/app-link";
 import "../site.css";
 
 export const metadata: Metadata = legalMetadata("Prices and fair fees", "in2min2’s prices, launch offers, and the rules for reduced fees.", "/pricing");
@@ -62,7 +63,7 @@ export default function Fees() {
               <span className="s-offer-tag">Festive offer</span>
               <p className="s-offer-h">Completely free until 31 January 2027</p>
               <p>Every family event, for up to 300 people and 300 photos, online for 90 days after the day. No card needed.</p>
-              <Link href="/new" className="s-btn s-btn-go">Start free</Link>
+              <AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink>
             </div>
             <h3 className="s-h3">From 1 February 2027</h3>
             <PlanCards now={now} />

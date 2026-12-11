@@ -5,6 +5,7 @@
 // not from browser add-ons, and at most three from one visit.
 
 import { useEffect } from "react";
+import { sendReport } from "@/lib/page-crash";
 
 export default function ErrorReporter() {
   useEffect(() => {
@@ -12,10 +13,7 @@ export default function ErrorReporter() {
     const ours = (s: string | undefined) => !!s && s.includes(`${location.origin}/_next/`);
     const send = (message: string) => {
       if (++sent > 3) return;
-      const body = JSON.stringify({ where: location.pathname, message: message.slice(0, 600) });
-      if (!navigator.sendBeacon?.("/api/report-error", new Blob([body], { type: "application/json" }))) {
-        void fetch("/api/report-error", { method: "POST", body, keepalive: true }).catch(() => {});
-      }
+      sendReport(message);
     };
     const onError = (e: ErrorEvent) => {
       if (ours(e.filename) || ours((e.error as Error | undefined)?.stack)) send(`${e.message}${e.error?.stack ? ` | ${String(e.error.stack).split("\n").slice(1, 3).join(" ")}` : ""}`);

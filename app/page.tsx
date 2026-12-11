@@ -22,6 +22,7 @@ import { bigDaySample, designSample, designTone, heroSample, heroShows, heroWedd
 import { QUESTIONS, siteJsonLd, META_DESCRIPTION } from "@/lib/site-facts";
 import { SHARE_DESCRIPTION, SHARE_IMAGE, SHARE_TITLE } from "@/lib/site-share";
 import { PhoneChrome } from "@/components/site/phone-chrome";
+import AppLink from "@/components/site/app-link";
 import "./site.css";
 
 // in2min2.com: the website (owner, 21 Nov 2026). What in2min2 does, shown
@@ -107,7 +108,7 @@ export default function Home() {
             <h1 className="s-h1">Create. Invite. <span>Celebrate.</span></h1>
             <p className="s-lead"><strong>Your event online in two minutes.</strong> One link on WhatsApp, Viber or Facebook. Replies, photos and messages all come back to one place.</p>
             <div className="s-btnrow">
-              <Link href="/new" className="s-btn s-btn-go">Start free</Link>
+              <AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink>
               <GuestDemoButton data={hero} title={hero.copy.card_headline || hero.title} className="s-btn s-btn-ghost-light">
                 <span className="s-play" aria-hidden="true">▶</span>See what your guests get
               </GuestDemoButton>
@@ -185,7 +186,7 @@ export default function Home() {
                 ))}
               </ol>
             </div>
-            <div className="s-center"><Link href="/new" className="s-btn s-btn-go">Try it now, it’s free</Link></div>
+            <div className="s-center"><AppLink href="/new" className="s-btn s-btn-go">Try it now, it’s free</AppLink></div>
           </div>
         </section>
 
@@ -325,7 +326,7 @@ export default function Home() {
               <span className="s-offer-tag">Festive offer</span>
               <p className="s-offer-h">Completely free until 31 January 2027</p>
               <p>Every family event, for up to 300 people and 300 photos, online for 90 days after the day. No card needed.</p>
-              <Link href="/new" className="s-btn s-btn-go">Start free</Link>
+              <AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink>
             </div>
             <h3 className="s-h3">From 1 February 2027</h3>
             <PlanCards now={now} />
@@ -397,7 +398,7 @@ export default function Home() {
           <div className="s-wrap s-center-text">
             <h2 className="s-h2">Ready when you are</h2>
             <p className="s-lead">Your first invitation takes about two minutes. It’s free.</p>
-            <Link href="/new" className="s-btn s-btn-go s-btn-big">Start free</Link>
+            <AppLink href="/new" className="s-btn s-btn-go s-btn-big">Start free</AppLink>
           </div>
         </section>
       </main>

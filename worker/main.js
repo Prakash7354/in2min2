@@ -41,8 +41,19 @@ export { BucketCachePurge, DOQueueHandler, DOShardedTagCache } from "../.open-ne
 const KEEP_DAYS = 30;
 const FROM = "alerts@in2min2.com";
 
+// Browsers must ask for a page afresh each time (11 Dec 2026). Next marks built pages "reuse for up to 30 days
+// while checking", and a reused page asks for files that the last update removed, so it crashes.
+async function freshPages(request, env, ctx) {
+  const res = await app.fetch(request, env, ctx);
+  const page = /text\/(html|x-component)/.test(res.headers.get("content-type") ?? "");
+  if (!page || !res.headers.get("cache-control")?.includes("s-maxage")) return res;
+  const out = new Response(res.body, res);
+  out.headers.set("cache-control", "private, no-cache, max-age=0, must-revalidate");
+  return out;
+}
+
 const worker = {
-  fetch: app.fetch,
+  fetch: freshPages,
 
   async scheduled(event, env, ctx) {
     ctx.waitUntil(hourly(env, new Date(event.scheduledTime)));
