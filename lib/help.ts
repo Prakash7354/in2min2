@@ -92,6 +92,7 @@ export const ARTICLES: Article[] = [
       ] },
       { tip: "You do not need an account to start or to preview. You sign in when you publish or use the AI writer." },
       { p: "Your draft is saved on your phone as you go. You can leave and come back." },
+      { p: "Already started one, then tapped **Try it free** or **Start free** on another? You are asked: start a new one, or **Carry on with yours**. Your first one stays in **Your events**." },
     ],
     related: ["sign-in", "write-with-ai", "publish-your-invitation", "preview-as-guest"],
   },

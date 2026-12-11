@@ -25,13 +25,14 @@ import { useReplies } from "../builder/replies";
 import { aiWrite } from "./ai";
 import { B2Context, MISSING_PANEL, type AiState, type B2, type PubState } from "./context";
 import { Home } from "./home";
-import { applyLook, designOf, suggestedSlug, suggestedWords, titleFor } from "./kinds";
+import { applyLook, designOf, suggestedSlug, suggestedWords, titleFor, type Look } from "./kinds";
 import { useNav, type Nav, type Screen } from "./nav";
 import { PanelView } from "./panels";
 import { previewAt } from "./panels/preview";
 import { useStageFromPanel } from "./day-focus";
 import { QuickScreen, quickSteps } from "./quick";
 import { Sheets } from "./sheets";
+import { DesignChoice } from "./design-choice";
 import { SidePreview } from "./side";
 import { hintDone, spring, useToast } from "./ui";
 import { WELCOMED } from "./welcome";
@@ -44,16 +45,30 @@ const slide = {
   exit: (d: number) => ({ x: d * -32, opacity: 0, transition: { duration: 0.14, ease: "easeIn" as const } }),
 };
 
-// A link like /new?type=christmas (the home page's festive designs) starts a
-// new event of that kind; an event already being built is kept.
-function firstDraft(): Draft {
-  const d = loadDraft();
+// A link from the website: /new?design=wedding-blush-rose (a gallery card: that kind of event, wearing that
+// card's look) or /new?type=christmas (that kind of event).
+type Asked = { kind: string; look?: Look };
+function askedFor(): Asked | null {
   const q = new URLSearchParams(window.location.search);
-  // /new?design=wedding-blush-rose (a gallery card on the website): that kind of event, wearing that card's look.
   const design = designOf(q.get("design"));
-  if (!d.eventType && design && eventType(design.kind)) return { ...applyLook(applyType(d, design.kind), design.look), backdrop: undefined, quickAt: "who" };
-  const asked = q.get("type");
-  return !d.eventType && asked && eventType(asked) ? { ...applyType(d, asked), quickAt: "who" } : d;
+  if (design) return { kind: design.kind, look: design.look };
+  const type = q.get("type");
+  return type && eventType(type) ? { kind: type } : null;
+}
+
+function started(d: Draft, a: Asked): Draft {
+  const next = a.look ? { ...applyLook(applyType(d, a.kind), a.look), backdrop: undefined } : applyType(d, a.kind);
+  return { ...next, quickAt: "who" };
+}
+
+// What the builder opens with. An event with something in it is never replaced here: the host is asked (`choice`).
+function firstOpen(): { draft: Draft; choice: Asked | null } {
+  const d = loadDraft();
+  const asked = askedFor();
+  if (!asked) return { draft: d, choice: null };
+  if (!d.eventType) return { draft: started(d, asked), choice: null };
+  const empty = !d.eventId && !worthKeeping(d) && !d.cover;
+  return empty ? { draft: started(newDraft(), asked), choice: null } : { draft: d, choice: asked };
 }
 
 function startPlace(d: Draft): Omit<Nav, "n"> {
@@ -79,7 +94,17 @@ function derive(prev: Draft, next: Draft): Draft {
 }
 
 export default function Builder2() {
-  const [draft, setDraft] = useState<Draft>(firstDraft);
+  const [first] = useState(firstOpen);
+  const [draft, setDraft] = useState<Draft>(first.draft);
+  const [choice, setChoice] = useState(first.choice);
+  // The website's ?design= or ?type= is used once: a reload mustn't start or ask again.
+  useEffect(() => {
+    const u = new URL(window.location.href);
+    if (!u.searchParams.has("design") && !u.searchParams.has("type")) return;
+    u.searchParams.delete("design");
+    u.searchParams.delete("type");
+    window.history.replaceState(window.history.state, "", u.pathname + u.search);
+  }, []);
   const [now] = useState(() => Date.now());
   const [saved, setSaved] = useState(true);
   const [toast, say] = useToast();
@@ -439,6 +464,14 @@ export default function Builder2() {
     replace({ screen: hintDone(WELCOMED) ? "what" : "welcome", panel: null, sheet: null });
   }, [keepCurrent, show, replace]);
 
+  const startChosen = () => {
+    if (!choice || !keepCurrent()) return;
+    setShelf(readShelf());
+    clearDraft();
+    show(started(newDraft(), choice));
+    setChoice(null);
+  };
+
   const ctx = useMemo<B2>(() => ({
     d: draft, update, now, saved, session, say, nav, go, back, open, openSheet, askSignIn,
     ai, writeAll, writeOne, writeDay, pub, publish, replies, photos, startAgain,
@@ -457,6 +490,9 @@ export default function Builder2() {
               </motion.div>
             </AnimatePresence>
             <Sheets signInWhy={signIn.why} onSignedIn={() => void signedIn()} />
+            <DesignChoice open={!!choice} onNew={startChosen} onKeep={() => setChoice(null)}
+              current={draft.title.trim() || eventType(draft.eventType)?.label || "your invitation"}
+              fresh={choice?.look ? "Start a new one with this design" : `Start a new one: ${eventType(choice?.kind ?? null)?.label ?? ""}`} />
             {toast}
           </div>
           {side && <SidePreview />}
