@@ -69,3 +69,6 @@
 /* Blue garden's flowers stand higher at the foot: a smaller arch lifts its words clear of them */
 .s-p3screen .ev-root[data-border="blue_garden"] .ev-cardInner { padding-top: 36cqw; padding-bottom: 27cqw; }
 .s-p3screen .ev-root[data-border="blue_garden"] .ev-ring { zoom: 0.74; }
+/* …and the same on the shelf's small card, which is a little shorter */
+.s-shelftile .ev-root[data-border="blue_garden"] .ev-cardInner { padding-top: 34cqw; padding-bottom: 30cqw; }
+.s-shelftile .ev-root[data-border="blue_garden"] .ev-ring { zoom: 0.66; }

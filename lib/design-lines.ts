@@ -33,3 +33,25 @@ const LINES: Record<string, [string, string, string]> = {
 };
 
 export const designLine = (id: string): readonly string[] | null => LINES[id] ?? null;
+
+// The little ribbon on a design's plate in the shelf (owner, 11 Dec 2026). Only on some, so it
+// stands out. Never "Popular" or "Best seller" until there are figures to show it. Take "New"
+// off after a few weeks.
+export type DesignTag = "New" | "Our pick" | "Traditional";
+
+const TAGS: Record<string, DesignTag> = {
+  "wedding-heirloom": "Traditional",
+  "wedding-blush-rose": "Our pick",
+  "birthday-blooms": "Our pick",
+  "birthday-peonies": "New",
+  "birthday-lanterns": "New",
+  "pasni-marigold": "Traditional",
+  "bratabandha-own": "Traditional",
+  "ceremony-own": "Traditional",
+  "lhosar-himalayan": "Traditional",
+  "christmas-own": "Our pick",
+  "community-own": "New",
+  "charity-own": "New",
+};
+
+export const designTag = (id: string): DesignTag | null => TAGS[id] ?? null;

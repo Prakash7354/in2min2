@@ -12,7 +12,7 @@
 
 import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { designLine } from "@/lib/design-lines";
+import { designLine, designTag } from "@/lib/design-lines";
 import AppLink from "@/components/site/app-link";
 import { StageLights, StagePhone } from "@/components/site/stage-phone";
 
@@ -87,8 +87,9 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
       <div className="s-shelf" role="group" aria-label="More designs">
         {shelf.map((i) => (
           <button key={i.id} type="button" className="s-shelfitem" aria-pressed={i.id === stage?.id}
-            onClick={() => setPickedId(i.id)} aria-label={i.name}>
+            onClick={() => setPickedId(i.id)} aria-label={[i.name, designTag(i.id)].filter(Boolean).join(", ")}>
             <span className="s-shelftile" style={toneVars(i.tone)}><span className="s-gframe s-gframe-small" aria-hidden="true">{i.node}</span></span>
+            {designTag(i.id) && <span className="s-ribbon" data-tag={designTag(i.id)}><b>{designTag(i.id)}</b></span>}
             <span className="s-shelfname" style={toneVars(i.tone)}>{i.name.includes(" · ") ? i.name.split(" · ")[1] : i.name}</span>
           </button>
         ))}
