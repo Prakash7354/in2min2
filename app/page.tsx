@@ -8,6 +8,7 @@ import { PlanCards } from "@/components/site/plan-cards";
 import { SiteHeader } from "@/components/site/header";
 import { ShareStrip } from "@/components/site/share-strip";
 import { AutoPlayPhone } from "@/components/site/autoplay-phone";
+import { PrintedSection } from "@/components/site/printed-section";
 import { TrustBand } from "@/components/site/trust";
 import { PAY_ORDER, PayCard, StripeLogo } from "@/components/pay-icons";
 import { TryTv } from "@/components/site/try-tv";
@@ -261,6 +262,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* ── On paper (11 Dec 2026): the printed programme ── */}
+        <PrintedSection />
 
         {/* ── On the day ── */}
         <section className="s-section s-night" id="try-tv">

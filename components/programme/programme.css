@@ -190,3 +190,11 @@ h1[data-long="very"] .pp-name { font-size: 10cqi; }
 /* In the builder, before the page has its own address. */
 .pp-qr-later { display: grid; place-items: center; aspect-ratio: 1; border: 0.3cqi dashed var(--pp-line); font-size: 3cqi; font-style: italic; text-align: center; }
 .pp-share[data-alone] .pp-qr-later { width: 36cqi; }
+
+/* "Welcome" on its own line, then the rest of the words shorter under it (owner, 11 Dec 2026). */
+.pp-kick.pp-welcome { display: flex; flex-direction: column; align-items: center; line-height: 1.5; }
+.pp-hello { font: 400 8.6cqi/1.1 var(--pp-script); letter-spacing: 0; text-transform: none; color: var(--pp-main); }
+.pp-hello-rest { margin-top: 0.4cqi; }
+.pp-welcome[data-to] { font: 400 8.6cqi/1.1 var(--pp-script); letter-spacing: 0; text-transform: none; color: var(--pp-main); }
+.pp-doc[data-letters="classic"] .pp-hello { font: 500 4.6cqi/1.3 var(--pp-body); letter-spacing: 0.34em; text-transform: uppercase; }
+.pp-doc[data-letters="classic"] .pp-welcome[data-to] { font: 500 4.6cqi/1.3 var(--pp-body); letter-spacing: 0.34em; text-transform: uppercase; }

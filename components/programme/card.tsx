@@ -24,7 +24,7 @@ export type Sheet = { key: string; body: ReactNode; front?: boolean; many?: Many
 // Heights in hundredths of a page's width. A page leaves ROOM for its words
 // above the foot ornament. A list gets the airiest spacing that fits; one longer
 // than all of them is drawn a little smaller, so nothing is ever cut off.
-const ROOM = 108;
+const ROOM = 100;
 const wraps = (text: string, perLine: number) => Math.max(1, Math.ceil(text.length / perLine));
 function spacing(heights: [number, number, number, number]): { many: Many; fit?: number } {
   const at = heights.findIndex((h) => h <= ROOM);
@@ -48,7 +48,7 @@ export function programmePages(d: EventViewData, title: string, style: Style, co
     key: "front", front: true, busy: parents.length > 0 || longest > 9,
     body: (
       <>
-        <p className="pp-kick">{front.kick}</p>
+        <Kick text={front.kick} />
         <h1 data-long={longest > 14 ? "very" : longest > 9 ? "yes" : undefined}>
           {front.names.map((n, i) => (
             <span key={i} className="pp-person">
@@ -188,6 +188,21 @@ export function ProgrammeSheet({ s, style }: { s: Sheet; style: Style }) {
       <div className="pp-in" style={s.fit ? { zoom: s.fit } : undefined}>{s.body}</div>
       {s.foot && <Foot />}
     </section>
+  );
+}
+
+// The line above the names. "Welcome to the wedding of" is two lines: the word
+// "Welcome" on its own at the top (it is the warm part, and a long first line
+// ran into the flowers), then the rest, shorter, under it (owner, 11 Dec 2026).
+function Kick({ text }: { text: string }) {
+  const rest = /^Welcome\s+(.+)$/i.exec(text)?.[1];
+  if (!rest) return <p className="pp-kick">{text}</p>;
+  if (/^to$/i.test(rest)) return <p className="pp-kick pp-welcome" data-to="">Welcome to</p>;
+  return (
+    <p className="pp-kick pp-welcome">
+      <span className="pp-hello">Welcome</span>
+      <span className="pp-hello-rest">{rest}</span>
+    </p>
   );
 }
 
