@@ -3,16 +3,23 @@
 // The printed programme (owner, 11 Dec 2026): three templates filled from what
 // is already typed. The host picks one here and prints; no words are typed twice.
 
-import { unpublishedChanges } from "@/lib/draft";
+import { missingForPublish, unpublishedChanges } from "@/lib/draft";
 import { looksForBorder, printStyle, PRINT_INKS, PRINT_LETTERS, type PaperChoice } from "@/lib/programme";
 import { useB2 } from "../context";
 import { Chips, Row, Section, Toggle } from "../ui";
 
 export function PrintedProgramme() {
-  const { d, update, say } = useB2();
+  const { d, update, say, goToMissing, open } = useB2();
   const style = printStyle(d.paper, d.border);
   const looks = looksForBorder(d.border);
   const stale = unpublishedChanges(d);
+  // Print uses the published page. If it can't be updated yet, say why and take them there.
+  const missing = stale ? missingForPublish(d)[0] : undefined;
+  const held = !stale ? null : missing
+    ? { line: `Your page needs ${missing.text.toLowerCase()} first. Tap here to add it.`, go: () => goToMissing(missing.step) }
+    : !d.checked
+      ? { line: "First turn on “I've checked it” under Check and publish. Tap here.", go: () => open("publish") }
+      : { line: "First tap Save and update my page below: printing uses your published page.", go: () => say("Tap Save and update my page first, then print.") };
   const set = (patch: PaperChoice) => update((x) => ({ ...x, paper: { ...x.paper, ...patch } }));
 
   return (
@@ -30,9 +37,9 @@ export function PrintedProgramme() {
       <p className="b2-small">Names, date, place and parents come from your Invitation. Welcome words, programme and menu come from the parts above.</p>
       {d.eventId ? (
         <Row icon="printer" label="See and print"
-          line={stale ? "First tap Save and update my page below: printing uses your published page." : "Four pages: front, programme, menu and back. One sheet of A4, folded."}
+          line={held?.line ?? "Four pages: front, programme, menu and back. One sheet of A4, folded."}
           here href={d.publishedPath && !stale ? `${d.publishedPath}/programme?from=builder` : undefined}
-          onClick={stale ? () => say("Tap Save and update my page first, then print.") : undefined} />
+          onClick={held?.go} />
       ) : <p className="b2-caption">Publish your page to print it.</p>}
     </Section>
   );
