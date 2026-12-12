@@ -42,7 +42,7 @@ const pages = {
     // A day plan with a menu, for the on-the-day page (STAGE=live).
     sub_events: [{ title: "Ceremony", kind: "other", starts_at: "2026-12-12T18:00:00Z", venue_name: null, description: null },
       { title: "Dinner", kind: "meal", starts_at: "2026-12-12T19:30:00Z", venue_name: null, description: null, menu: [{ course: "Main", dish: "Dal bhat" }, { course: "Main", dish: "Chicken curry" }, { course: "Sweet", dish: "Kheer" }] }],
-    features: { rsvp: true, photo_wall: true, settings: { music: "wedding_vows", envelope: true, photo_wall: { early: true }, ...(process.env.SEARCHABLE ? { search: true } : {}) } } },
+    features: { rsvp: true, photo_wall: true, settings: { music: "wedding_vows", envelope: true, photo_wall: { early: true }, ...(process.env.SEARCHABLE ? { search: true } : {}), ...(process.env.PAPER_PHOTOS ? { paper: { photos: true } } : {}) } } },
   "birthday/sita-50": { stage: "pre", event: base({ type: "birthday", slug: "sita-50", title: "Sita’s 50th birthday", card_headline: "Sita’s 50th birthday",
       card_invite_body: "Join us for food, music and dancing.", venue_name: "Riverside Community Hall", scale: "personal", theme: "modern",
       palette: "rani_gold", text_style: "classic", border: "none", photo_style: "polaroid" }),
@@ -144,6 +144,17 @@ http.createServer((req, res) => {
     res.setHeader("Access-Control-Expose-Headers", "*");
     if (req.method === "OPTIONS") { res.end(); return; }
     const u = new URL(req.url, "http://x");
+    // A GET for an event's own cover photo (lib/media.ts's mediaUrl): a
+    // drawn stand-in scene, so a photo-dependent feature (the printed
+    // programme's back-page oval, lib/pdf/photo.ts) can be looked at here
+    // without real Supabase Storage.
+    if (u.pathname.startsWith("/storage/v1/object/public/event-media/") && req.method === "GET") {
+      res.statusCode = 200;
+      res.setHeader("Content-Type", "image/svg+xml");
+      res.setHeader("Cache-Control", "no-store");
+      res.end('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><rect width="800" height="1000" fill="#C97A63"/><circle cx="400" cy="380" r="150" fill="#8A5A3C"/><path d="M150 1000 Q400 410 650 1000Z" fill="#2B1E38" opacity=".85"/></svg>');
+      return;
+    }
     const send = (v, status = 200) => { res.statusCode = status; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(v)); };
     const args = (() => { try { return JSON.parse(body || "{}"); } catch { return {}; } })();
     const eq = (k) => u.searchParams.get(k)?.replace(/^eq\./, "");
