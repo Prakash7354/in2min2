@@ -5,10 +5,10 @@
 
 import { useState } from "react";
 import type { EventViewData } from "@/lib/event-view";
-import type { PrintStyle, ProgrammeCode } from "@/lib/pdf/programme-pdf";
+import type { ProgrammeCode } from "@/lib/pdf/programme-pdf";
 
-export function ExportPdfButton({ data, title, style, code, name, className = "" }: {
-  data: EventViewData; title: string; style: PrintStyle; code: ProgrammeCode; name: string; className?: string;
+export function ExportPdfButton({ data, title, code, name, className = "" }: {
+  data: EventViewData; title: string; code: ProgrammeCode; name: string; className?: string;
 }) {
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
 
@@ -16,7 +16,7 @@ export function ExportPdfButton({ data, title, style, code, name, className = ""
     setState("busy");
     try {
       const { buildProgrammePdf } = await import("@/lib/pdf/programme-pdf");
-      const bytes = await buildProgrammePdf(data, title, style, code);
+      const bytes = await buildProgrammePdf(data, title, code);
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       const file = new File([blob], `${name}-programme.pdf`, { type: "application/pdf" });
       if (navigator.canShare?.({ files: [file] })) {
