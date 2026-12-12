@@ -479,7 +479,7 @@
 .op[data-shape="portrait"] .op-tap { gap: 26px; }
 .op-penv { --w: min(70vw, 330px, 50dvh); aspect-ratio: 5 / 7; }
 .op-pstage { position: absolute; inset: 0; display: block; perspective: 1300px; }
-.op-pslot, .op-pcard, .op-pbody, .op-pto, .op-pwords, .op-psprig { position: absolute; display: block; }
+.op-pslot, .op-pcard, .op-pbody, .op-pfrom, .op-pto, .op-pwords, .op-psprig { position: absolute; display: block; }
 
 /* the card: the event's real invitation, a little narrower than the envelope */
 .op-pslot { left: 9%; right: 9%; top: 3%; bottom: 0; z-index: 2; clip-path: inset(-400% -30% 2% -30%); } /* hidden below the envelope's bottom edge, free above it */
@@ -498,6 +498,17 @@
   box-shadow:
     inset 0 2px 1px rgb(255 255 255 / 0.22), inset 0 -3px 5px rgb(0 0 0 / 0.25),
     1px 1px 0 color-mix(in srgb, var(--op-env) 60%, black), 2px 3px 0 color-mix(in srgb, var(--op-env) 45%, black);
+}
+/* From, above For (owner, 12 Dec 2026): a single line, shorter and quieter than the guest's
+   name below it — a return address, not the headline. Below the ribbon's hanging tails
+   (they reach to about two-thirds down), so it's never fought over with the fabric. */
+.op-pfrom {
+  left: 8%; right: 8%; top: 67%; z-index: 4; display: grid; justify-items: center; gap: 2px; text-align: center; color: var(--op-env-ink);
+}
+.op-pfrom small { font: 700 2.3cqw/1 var(--f-cormorant), var(--ev-body); letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.75; text-shadow: 0 1px 1px rgb(0 0 0 / 0.25); }
+.op-pfrom > span {
+  font: 500 3.6cqw/1.2 var(--f-cormorant), var(--ev-body); max-width: 100%; padding: 0 0.3em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 1px rgb(0 0 0 / 0.3);
 }
 .op-pto {
   left: 10%; right: 10%; top: 66%; z-index: 4; display: grid; justify-items: center; gap: 2px; text-align: center; color: var(--op-env-ink);
@@ -591,7 +602,7 @@
   animation: op-psweep 6s ease-in-out 1.2s infinite;
 }
 @keyframes op-psweep { 0% { left: -60%; } 45%, 100% { left: 130%; } }
-.op[data-shape="portrait"] .op-pto { top: 70%; }
+.op[data-shape="portrait"] .op-pto { top: 76%; }
 
 /* opening: 2.6 s in all (owner, 6 Dec 2026: no long wait); gold sparks burst as the seal breaks away, the card is rising by 0.8 s and keeps coming toward you as the page appears */
 .op[data-shape="portrait"][data-phase="opening"] .op-env { animation: op-pdrop 1.3s cubic-bezier(0.3, 0.6, 0.2, 1) 0.8s forwards; } /* sinks as the card rises, so the card stays on screen */
@@ -603,7 +614,7 @@
 .op[data-shape="portrait"][data-phase="opening"] .op-psheen { animation: op-fade 0.3s ease-out 0.3s forwards; }
 .op[data-shape="portrait"][data-phase="opening"] .op-flap { animation: op-flap 0.6s cubic-bezier(0.5, 0, 0.3, 1) 0.45s forwards; }
 .op[data-shape="portrait"][data-phase="opening"] .op-pslot { animation: op-prise 1.5s cubic-bezier(0.25, 0.5, 0.35, 1) 0.8s forwards; }
-.op[data-shape="portrait"][data-phase="opening"] .op-pto { animation: op-fade 0.3s ease-out 0.7s forwards; }
+.op[data-shape="portrait"][data-phase="opening"] .op-pto, .op[data-shape="portrait"][data-phase="opening"] .op-pfrom { animation: op-fade 0.3s ease-out 0.7s forwards; }
 .op[data-shape="portrait"][data-phase="opening"] { animation: op-out 0.5s ease-in 2.1s forwards; }
 .op-sparks, .op-glow, .op-petals, .op-confetti { position: absolute; left: 50%; top: 52%; width: 0; height: 0; z-index: 8; display: block; pointer-events: none; }
 .op-glow { z-index: 6; }
@@ -683,6 +694,7 @@
   .op-psheen::after { animation: none; display: none; }
   .op[data-shape="portrait"][data-phase="opening"] .op-pseal, .op[data-shape="portrait"][data-phase="opening"] .op-psprig,
   .op[data-shape="portrait"][data-phase="opening"] .op-pslot, .op[data-shape="portrait"][data-phase="opening"] .op-pto,
+  .op[data-shape="portrait"][data-phase="opening"] .op-pfrom,
   .op[data-shape="portrait"][data-phase="opening"] .op-ptail, .op[data-shape="portrait"][data-phase="opening"] .op-pband,
   .op[data-shape="portrait"][data-phase="opening"] .op-pgild, .op[data-shape="portrait"][data-phase="opening"] .op-psheen,
   .op[data-shape="portrait"][data-phase="opening"] .op-env { animation: none; }

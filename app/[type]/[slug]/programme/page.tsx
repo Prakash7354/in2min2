@@ -18,6 +18,7 @@ import { siteOrigin } from "@/lib/public-wall";
 import { PrintButton } from "../print/print-button";
 import { BackButton } from "./back-button";
 import { SafariNote } from "@/components/programme/safari-note";
+import { ExportPdfButton } from "@/components/programme/export-pdf-button";
 
 export const metadata: Metadata = { title: "Programme and menu · in2min2", robots: { index: false, follow: false } };
 
@@ -85,6 +86,8 @@ export default async function ProgrammePage({ params, searchParams }: PageProps<
             {sides ? <>One A4 sheet, both sides, landscape, <b>flip on short edge</b>. Then fold it in half.</> : "One page on each sheet."}
           </p>
           <SafariNote />
+          <ExportPdfButton data={d} title={title} style={style} code={{ live, tv }} name={slug} className="w-full" />
+          <p className="pp-fine">New: a PDF made on this device, one page per part — not yet laid out like the card above. Save it, or share it straight from your phone.</p>
           <p className="pp-fine">{PRINT_DISCLAIMER}</p>
           {sp.from === "builder" && <p className="pp-fine">Choices here are for this printing only. To keep them, choose on the On the day page.</p>}
         </div>

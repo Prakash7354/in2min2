@@ -222,6 +222,9 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
             {/* The real invitation card, tucked in the pocket until it rises out */}
             <span className="op-pslot"><span className="op-pcard"><EventView data={{ ...data, motion: false }} view="card" now={now} /></span></span>
             <span className="op-pbody" />
+            {/* Names on the front, like the old envelope (owner, 12 Dec 2026): From above For,
+                so both the sender and the guest show before it's even opened. */}
+            {fromLine && <span className="op-pfrom"><small>From</small><span>{fromLine}</span></span>}
             <span className="op-pto" data-long={Array.from(toLine).length > 24 ? "" : undefined}><small>For</small><span>{toLine}</span></span>
             <span className="op-flap op-pflap">
               <span className="op-flap-out op-pflap-out">
