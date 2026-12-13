@@ -1,5 +1,6 @@
 // The home page's printed programme section (owner, 11 Dec 2026; mock-up
-// docs/mockups/home-programme-1-*.png). The cards are the real printed card
+// docs/mockups/home-programme-1-*.png; laid on a linen table as folded cards,
+// 13 Dec 2026, docs/mockups/paper-linen-*.png). The cards are the real printed card
 // (components/programme/card.tsx) filled with a sample wedding, so they never
 // drift from what a host really gets. Made at build time, no scripts.
 
@@ -52,13 +53,21 @@ export function PrintedSection() {
         <h2 className="s-h2">A printed programme, ready for your tables</h2>
         <p className="s-lead">Your day plan and menu become a four-page card. Print it at home or take it to a print shop.</p>
 
-        <div className="s-pp" role="img" aria-label="A printed programme card: the front with the names and date, the programme and menu inside, and the back with a code for photos">
-          <div className="s-pp-sheet s-pp-front">{doc(<ProgrammeSheet s={front} style={style} />)}</div>
-          <div className="s-pp-sheet s-pp-spread">
-            {doc(<ProgrammeSheet s={left} style={style} />)}
-            {right && doc(<ProgrammeSheet s={right} style={style} />)}
+        <div className="s-pp" role="img" aria-label="A printed programme card on a linen table: the folded front with the names and date, the back with a code for photos, and the card open with the programme and menu inside">
+          <div className="s-pp-col">
+            <div className="s-pp-closed">
+              <div className="s-pp-card s-pp-front">{doc(<ProgrammeSheet s={front} style={style} />)}</div>
+              <div className="s-pp-card s-pp-back">{doc(<ProgrammeSheet s={back} style={style} />)}</div>
+            </div>
+            <p className="s-pp-label">Front and back</p>
           </div>
-          <div className="s-pp-sheet s-pp-back">{doc(<ProgrammeSheet s={back} style={style} />)}</div>
+          <div className="s-pp-col">
+            <div className="s-pp-spread">
+              <div className="s-pp-leaf">{doc(<ProgrammeSheet s={left} style={style} />)}</div>
+              {right && <div className="s-pp-leaf">{doc(<ProgrammeSheet s={right} style={style} />)}</div>}
+            </div>
+            <p className="s-pp-label">Inside: programme and menu</p>
+          </div>
         </div>
         <p className="s-pp-cap">Folds from one sheet of A4.</p>
 

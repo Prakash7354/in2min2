@@ -965,24 +965,31 @@
 .s-legal ol { list-style: decimal; }
 
 /* ── Printed programme section (11 Dec 2026): the real card, three groups of pages ── */
-.s-pp { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 40px 0 8px; }
-.s-pp-sheet { background: #fffdf9; box-shadow: 0 26px 46px -24px rgba(15, 42, 79, 0.5), 0 0 0 1px rgba(15, 42, 79, 0.07); }
+/* Folded cards lying on a linen table (13 Dec 2026). Still, no animation. */
+.s-pp { display: grid; grid-template-columns: 1fr 1.14fr; gap: 44px; align-items: center; margin: 40px 0 8px; padding: 56px 44px 34px; border-radius: 22px; background: url(/site/paper-linen.jpg) top center / 1360px auto repeat; box-shadow: inset 0 0 90px rgba(70, 52, 30, 0.18); }
+.s-pp-col { display: flex; flex-direction: column; }
+.s-pp-closed { display: grid; grid-template-columns: repeat(100, 1fr); align-items: start; }
+.s-pp-card { position: relative; isolation: isolate; grid-row: 1; background: #fffdf9; box-shadow: 0 1px 1px rgba(50, 35, 15, 0.28), 2px 3px 6px rgba(50, 35, 15, 0.2), 14px 22px 34px -10px rgba(50, 35, 15, 0.42); }
+/* the folded sheet's other leaf, peeking out underneath */
+.s-pp-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #f1ece2; transform: translate(4px, 2px) rotate(0.5deg); box-shadow: 1px 1px 3px rgba(50, 35, 15, 0.25); }
+.s-pp-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, rgba(60, 40, 15, 0.1), transparent 5%, transparent 60%, rgba(60, 40, 15, 0.06)); }
+.s-pp-front { grid-column: 1 / 53; z-index: 2; transform: rotate(-4deg); }
+.s-pp-back { grid-column: 49 / 101; margin-top: 16%; transform: rotate(4deg); }
 .s-pp .s-pp-doc { max-width: none; margin: 0; width: 100%; }
-.s-pp .pp-sheet { margin: 0; box-shadow: none; }
-.s-pp-front { width: 25%; transform: rotate(-4deg); }
-.s-pp-spread { width: 48%; display: grid; grid-template-columns: 1fr 1fr; position: relative; }
-.s-pp-spread::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 18px); width: 36px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(60, 40, 20, 0.13) 50%, transparent); }
-.s-pp-back { width: 21%; transform: rotate(4deg); }
+.s-pp .pp-sheet { margin: 0; box-shadow: none; background: transparent; }
+.s-pp-spread { display: grid; grid-template-columns: 1fr 1fr; transform: rotate(0.6deg); filter: drop-shadow(0 2px 3px rgba(50, 35, 15, 0.22)) drop-shadow(12px 22px 22px rgba(50, 35, 15, 0.32)); }
+.s-pp-leaf { position: relative; background: #fffdf9; }
+.s-pp-leaf::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.s-pp-leaf:first-child::after { background: linear-gradient(90deg, rgba(60, 40, 15, 0.05), transparent 12%, transparent 80%, rgba(60, 40, 15, 0.07) 93%, rgba(60, 40, 15, 0.2)); }
+.s-pp-leaf:last-child::after { background: linear-gradient(90deg, rgba(60, 40, 15, 0.16), rgba(255, 255, 255, 0.5) 5%, transparent 20%, transparent 90%, rgba(60, 40, 15, 0.06)); }
+.s-pp-label { align-self: center; margin: 24px 0 0; padding: 5px 16px; border-radius: 20px; background: rgba(255, 253, 249, 0.92); color: #0f2a4f; font-size: 14px; font-weight: 600; box-shadow: 0 2px 6px rgba(50, 35, 15, 0.2); }
 .s-pp-cap { margin: 14px 0 0; text-align: center; font-size: 15px; color: var(--s-muted); }
 .s-pp-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
 .s-pp-points .s-ticks { margin: 0; }
 .s-pp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 30px; }
 .s-pp-foot .s-small { margin: 0; color: var(--s-muted); }
 @media (max-width: 760px) {
-  .s-pp { flex-wrap: wrap; gap: 26px; margin-top: 30px; }
-  .s-pp-front { width: 72%; transform: rotate(-3deg); }
-  .s-pp-spread { width: 100%; }
-  .s-pp-back { display: none; }
+  .s-pp { grid-template-columns: 1fr; gap: 34px; margin-top: 30px; padding: 30px 14px 20px; background-size: 1100px auto; }
   .s-pp-points { grid-template-columns: 1fr; gap: 14px; }
 }
 

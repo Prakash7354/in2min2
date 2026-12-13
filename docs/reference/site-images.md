@@ -129,3 +129,7 @@ website keeps the owner's own photos (`jeena-s`, `lhosar-s`) for those two kinds
 `public/site/see-before-send-photo.jpg`: a phone held in two hands, from the owner's paid Canva Pro account (source `images/photos/phone-with-calendar.png`, not in git). Our message screen is drawn over the phone's screen and saved into the picture, cropped to 600 × 628.
 
 Canva's Content License Agreement (read 13 Dec 2026, section 5A): Pro pictures on a website not published with Canva are limited to 480,000 pixels each, and may not be used or offered as a standalone item. So never commit or serve the bare photo, and keep the saved picture under 480,000 pixels.
+
+## paper-linen.jpg (13 Dec 2026)
+
+The linen table under the printed programme on the home page. Cut from the plain top strip of the owner's picture `images/reference-images/a4-folded.png`, which he made with Gemini Pro (paid), then mirrored into a taller tile.
