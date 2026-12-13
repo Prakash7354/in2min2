@@ -85,7 +85,7 @@ export function AnnouncePanel() {
     return (
       <PanelShell icon="megaphone" title="Announce" line="Short updates for your guests, at the top of your page and on the TV.">
         <Note>Publish your page first. Then you can tell guests news on the day: running late, car park full, a weather plan.</Note>
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}>Check and publish</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}><Icon name="check" className="" />Check and publish</button>
       </PanelShell>
     );
   }
@@ -93,7 +93,7 @@ export function AnnouncePanel() {
     return (
       <PanelShell icon="megaphone" title="Announce">
         <Note>Sign in to post updates for your guests.</Note>
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to post updates for your guests.")}>Sign in</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to post updates for your guests.")}><Icon name="lock" className="" />Sign in</button>
       </PanelShell>
     );
   }
@@ -115,13 +115,13 @@ export function AnnouncePanel() {
         <textarea className="b2-input b2-textarea" rows={3} value={text} maxLength={MAX} aria-label="Your update"
           placeholder="e.g. The car park is full. Please park at the school on Station Road."
           onChange={(e) => setText(e.target.value)} />
-        <p className="b2-small" style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
+        <p className="b2-small b2-tip" style={{ display: "flex", justifyContent: "space-between", gap: 10 }}><Icon name="eye" className="" />
           <span>Guests see it straight away. Up to 10 a day.</span><span style={{ fontVariantNumeric: "tabular-nums" }}>{text.length}/{MAX}</span>
         </p>
         <div className="b2-field">
           <span className="b2-label">What kind?</span>
           <Chips label="What kind of update" small value={kind} options={KINDS} onChange={(k) => k && setKind(k)} />
-          {kind === "urgent" && <span className="b2-small">Shown in red, so nobody misses it.</span>}
+          {kind === "urgent" && <span className="b2-small b2-tip"><Icon name="bell" className="" />Shown in red, so nobody misses it.</span>}
         </div>
       </Section>
       {error && <Note tone="warn">{error}</Note>}

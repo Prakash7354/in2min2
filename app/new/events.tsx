@@ -164,7 +164,7 @@ export function EventsBody() {
                     <span className="b2-eventacts">
                       <button type="button" className="b2-chip b2-chip-sm" disabled={working} onClick={close}>Keep it</button>
                       <button type="button" className={`b2-chip b2-chip-sm ${ask.kind === "delete" ? "b2-chip-danger-solid" : "b2-chip-strong"}`}
-                        disabled={working || (ask.kind === "delete" && !sure)} onClick={() => void run(it)}>
+                        disabled={working || (ask.kind === "delete" && !sure)} onClick={() => void run(it)}><Icon name={ask.kind === "cancel" ? "close" : "trash"} className="" />
                         {working ? "One moment…" : ask.kind === "cancel" ? "Yes, cancel it" : "Delete for good"}
                       </button>
                     </span>
@@ -175,12 +175,12 @@ export function EventsBody() {
           })}
         </ul>
       )}
-      {signedIn && b.mine.list !== null && items.length === 0 && <p className="b2-small">No events yet. Your first one will show here once you start it.</p>}
+      {signedIn && b.mine.list !== null && items.length === 0 && <p className="b2-small b2-tip"><Icon name="plus" className="" />No events yet. Your first one will show here once you start it.</p>}
 
       <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => void b.back().then(b.startAgain)}>
         <Icon name="plus" className="" />Start a new event
       </button>
-      <p className="b2-small">Events you’ve published are kept in your account, so they open on any phone or computer once you sign in. One you haven’t published stays on the phone you made it on.</p>
+      <p className="b2-small b2-tip"><Icon name="phone" className="" />Events you’ve published are kept in your account, so they open on any phone or computer once you sign in. One you haven’t published stays on the phone you made it on.</p>
     </div>
   );
 }
@@ -193,7 +193,7 @@ export function YourEventsRow() {
   if (!b.session) {
     return (
       <button type="button" className="b2-link" style={{ justifySelf: "start" }}
-        onClick={() => b.askSignIn("Sign in to see all your events, on any phone or computer.", () => b.openSheet("events"))}>
+        onClick={() => b.askSignIn("Sign in to see all your events, on any phone or computer.", () => b.openSheet("events"))}><Icon name="lock" className="" />
         Made one already? Sign in to open it
       </button>
     );

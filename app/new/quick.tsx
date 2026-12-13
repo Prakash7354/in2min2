@@ -94,7 +94,7 @@ function WhatScreen() {
   return (
     <section className="b2-screen">
       <h1 className="b2-h1">What are you celebrating?</h1>
-      <p className="b2-lead">Tap one. Everything else is set up for you. <Link className="b2-link" href="/new/guide">See how it works</Link></p>
+      <p className="b2-lead b2-tip"><Icon name="info" className="" />Tap one. Everything else is set up for you. <Link className="b2-link" href="/new/guide">See how it works</Link></p>
       {!d.eventType && <YourEventsRow />}
       <div className="b2-choices">
         {keys.map((k, i) => {
@@ -117,7 +117,7 @@ function WhatScreen() {
       </div>
       {!more && <button type="button" className="b2-btn b2-secondary" onClick={() => setMore(true)}><Icon name="plus" className="" />More kinds of event</button>}
       {t && (
-        <BottomBar><button type="button" className="b2-btn b2-primary b2-block" onClick={() => next("what")}>Next: {t.label}</button></BottomBar>
+        <BottomBar><button type="button" className="b2-btn b2-primary b2-block" onClick={() => next("what")}>Next: {t.label}<Icon name="next" className="" /></button></BottomBar>
       )}
     </section>
   );
@@ -156,7 +156,7 @@ function WhoScreen() {
               options={k.titleChips.map((c) => ({ key: c, label: c }))}
               onChange={(c) => c && update((x) => ({ ...x, title: c }))} />
           )}
-          <p className="b2-small">Tap one and add to it, or type your own. You can change it any time.</p>
+          <p className="b2-small b2-tip"><Icon name="pen" className="" />Tap one and add to it, or type your own. You can change it any time.</p>
         </>
       ) : k.couple ? (
         <div style={{ display: "grid", gap: 12 }}>
@@ -191,8 +191,8 @@ function WhoScreen() {
 
       {!k.titleFirst && filled && <TitleLine />}
       <BottomBar aside={<Peek />}>
-        <button type="submit" form={form} className="b2-btn b2-primary b2-block" disabled={!filled}>Next</button>
-        <button type="button" className="b2-btn b2-quiet" onClick={() => next("who")}>Skip for now</button>
+        <button type="submit" form={form} className="b2-btn b2-primary b2-block" disabled={!filled}>Next<Icon name="next" className="" /></button>
+        <button type="button" className="b2-btn b2-quiet" onClick={() => next("who")}>Skip for now<Icon name="next" className="" /></button>
       </BottomBar>
       {t?.soonNote && <p className="b2-note">{t.soonNote}</p>}
     </form>
@@ -218,10 +218,10 @@ function OrganiserScreen() {
           options={ORGANISER_TYPES.map((o) => ({ key: o.key, label: ORGANISER_SHORT[o.key] ?? o.label, icon: ORGANISER_ICON[o.key] }))}
           onChange={(c) => update((x) => ({ ...x, organiserType: c ?? "" }))} />
       </div>
-      <p className="b2-small">Shown on the page, so people know who they’re dealing with. Needed before a public event goes live.</p>
+      <p className="b2-small b2-tip"><Icon name="shield" className="" />Shown on the page, so people know who they’re dealing with. Needed before a public event goes live.</p>
       <BottomBar aside={<Peek />}>
-        <button type="submit" form={form} className="b2-btn b2-primary b2-block" disabled={!d.organiserName.trim() || !d.organiserType}>Next</button>
-        <button type="button" className="b2-btn b2-quiet" onClick={() => next("organiser")}>Skip for now</button>
+        <button type="submit" form={form} className="b2-btn b2-primary b2-block" disabled={!d.organiserName.trim() || !d.organiserType}>Next<Icon name="next" className="" /></button>
+        <button type="button" className="b2-btn b2-quiet" onClick={() => next("organiser")}>Skip for now<Icon name="next" className="" /></button>
       </BottomBar>
     </form>
   );
@@ -234,7 +234,7 @@ function ProfitScreen() {
   return (
     <section className="b2-screen">
       <h1 className="b2-h1">Is anyone making a profit?</h1>
-      <p className="b2-lead">An honest answer keeps things fair. It’s shown on the page.</p>
+      <p className="b2-lead b2-tip"><Icon name="shield" className="" />An honest answer keeps things fair. It’s shown on the page.</p>
       <div style={{ display: "grid", gap: 12 }}>
         {([[false, "No", "Money raised goes to the cause, or just covers the costs", "heart"], [true, "Yes", "A business or a person keeps any profit", "briefcase"]] as const).map(([v, label, line, icon]) => (
           <button key={label} type="button" className="b2-choice b2-choice-row" aria-pressed={d.forProfit === v} onClick={() => answer(v)}>
@@ -245,7 +245,7 @@ function ProfitScreen() {
           </button>
         ))}
       </div>
-      <BottomBar aside={<Peek />}><button type="button" className="b2-btn b2-quiet" onClick={() => next("profit")}>Skip for now</button></BottomBar>
+      <BottomBar aside={<Peek />}><button type="button" className="b2-btn b2-quiet" onClick={() => next("profit")}>Skip for now<Icon name="next" className="" /></button></BottomBar>
     </section>
   );
 }
@@ -282,8 +282,8 @@ function WhenScreen() {
         </div>
       )}
       <BottomBar aside={<Peek />}>
-        <button type="button" className="b2-btn b2-primary b2-block" disabled={!d.date} onClick={() => next("when")}>Next</button>
-        <button type="button" className="b2-btn b2-quiet" onClick={() => next("when")}>Not sure yet</button>
+        <button type="button" className="b2-btn b2-primary b2-block" disabled={!d.date} onClick={() => next("when")}>Next<Icon name="next" className="" /></button>
+        <button type="button" className="b2-btn b2-quiet" onClick={() => next("when")}>Not sure yet<Icon name="next" className="" /></button>
       </BottomBar>
     </section>
   );
@@ -312,10 +312,10 @@ function WhereScreen() {
         <input className="b2-input b2-input-sm" value={d.venueAddress} maxLength={300} enterKeyHint="done" autoComplete="street-address"
           placeholder="Street and postcode" onChange={(e) => update((x) => ({ ...x, venueAddress: e.target.value }))} />
       </label>
-      <p className="b2-small">Guests get a Directions button that opens their own maps app.</p>
+      <p className="b2-small b2-tip"><Icon name="pin" className="" />Guests get a Directions button that opens their own maps app.</p>
       <BottomBar aside={<Peek />}>
-        <button type="submit" form={form} className="b2-btn b2-primary b2-block" disabled={!d.venueName.trim()}>Next</button>
-        <button type="button" className="b2-btn b2-quiet" onClick={() => next("where")}>Not decided yet</button>
+        <button type="submit" form={form} className="b2-btn b2-primary b2-block" disabled={!d.venueName.trim()}>Next<Icon name="next" className="" /></button>
+        <button type="button" className="b2-btn b2-quiet" onClick={() => next("where")}>Not decided yet<Icon name="next" className="" /></button>
       </BottomBar>
     </form>
   );
@@ -329,7 +329,7 @@ function ParkingScreen() {
   return (
     <section className="b2-screen">
       <h1 className="b2-h1">Is there parking?</h1>
-      <p className="b2-lead">Guests see it with the directions. Add a note later, like “40 spaces behind the hall”.</p>
+      <p className="b2-lead b2-tip"><Icon name="pin" className="" />Guests see it with the directions. Add a note later, like “40 spaces behind the hall”.</p>
       <div className="b2-choices">
         {PARKING_OPTIONS.map((o) => (
           <button key={o.key} type="button" className="b2-choice" aria-pressed={d.parking === o.key} onClick={() => answer(o.key)}>
@@ -340,7 +340,7 @@ function ParkingScreen() {
           </button>
         ))}
       </div>
-      <BottomBar aside={<Peek />}><button type="button" className="b2-btn b2-quiet" onClick={() => next("parking")}>Skip for now</button></BottomBar>
+      <BottomBar aside={<Peek />}><button type="button" className="b2-btn b2-quiet" onClick={() => next("parking")}>Skip for now<Icon name="next" className="" /></button></BottomBar>
     </section>
   );
 }
@@ -365,7 +365,7 @@ function LookScreen() {
   return (
     <section className="b2-screen">
       <h1 className="b2-h1">Pick a look</h1>
-      <p className="b2-lead">Swipe to see more. Colours, border and letters come together; fine-tune them later.</p>
+      <p className="b2-lead b2-tip"><Icon name="palette" className="" />Swipe to see more. Colours, border and letters come together; fine-tune them later.</p>
       <div style={{ position: "relative" }}>
       {looks.length > 1 && <Hint id="look-swipe" kind="swipe" label="Swipe for more" style={{ left: "50%", top: "24%", translate: "-50% 0" }} />}
       <div className="b2-deck" ref={deck} onScroll={onScroll}>
@@ -380,7 +380,7 @@ function LookScreen() {
       </div>
       <div className="b2-dots" aria-hidden="true">{looks.map((l, i) => <i key={l.key} data-on={i === active ? "" : undefined} />)}</div>
       <BottomBar>
-        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => use(active)}>Use “{looks[active]?.name}”</button>
+        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => use(active)}><Icon name="check" className="" />Use “{looks[active]?.name}”</button>
       </BottomBar>
     </section>
   );
@@ -407,7 +407,7 @@ function PhotoScreen() {
   return (
     <section className="b2-screen">
       <h1 className="b2-h1">Add a photo</h1>
-      <p className="b2-lead">{t?.sensitive ? "A favourite photo of them." : d.scale === "community" ? "A poster, a logo or last year’s best photo." : "The star of the day, or the place."} Its hidden location is removed.</p>
+      <p className="b2-lead b2-tip"><Icon name="image" className="" />{t?.sensitive ? "A favourite photo of them." : d.scale === "community" ? "A poster, a logo or last year’s best photo." : "The star of the day, or the place."} Its hidden location is removed.</p>
       {d.cover ? (
         <div className="b2-stage">
           <div className="b2-float" style={{ animation: "none" }}><EventView data={toViewData(previewDraft(d))} view="card" now={now} thumb /></div>
@@ -423,14 +423,14 @@ function PhotoScreen() {
       <BottomBar aside={d.cover ? undefined : <Peek />}>
         {d.cover ? (
           <>
-            <button type="button" className="b2-btn b2-primary b2-block" onClick={() => next("photo")}>Looks good</button>
+            <button type="button" className="b2-btn b2-primary b2-block" onClick={() => next("photo")}><Icon name="check" className="" />Looks good</button>
             <label className="b2-btn b2-quiet" style={{ cursor: "pointer" }}>
               Change photo
               <input type="file" accept="image/*" hidden onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
             </label>
           </>
         ) : (
-          <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => next("photo")}>Skip for now</button>
+          <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => next("photo")}>Skip for now<Icon name="next" className="" /></button>
         )}
       </BottomBar>
     </section>
@@ -488,7 +488,7 @@ function ReadyScreen() {
         <button type="button" className="b2-btn b2-primary b2-block" onClick={() => open("publish")}>
           <Icon name="share" className="" />Publish and share
         </button>
-        <button type="button" className="b2-btn b2-quiet" onClick={() => go({ screen: "home" })}>Go to your event home</button>
+        <button type="button" className="b2-btn b2-quiet" onClick={() => go({ screen: "home" })}>Go to your event home<Icon name="next" className="" /></button>
       </BottomBar>
     </section>
   );

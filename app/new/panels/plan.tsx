@@ -135,7 +135,7 @@ function Programme({ edit, remove, add }: { edit: (id: string, patch: Partial<It
       {d.functions.length === 0 && (
         <div className="b2-subcard" data-open="">
           <p><strong>{suggested.map((f) => `${formatTime(f.time).replace(":00", "")} ${f.title}`).join(" · ")}</strong></p>
-          <button type="button" className="b2-btn b2-primary b2-block" onClick={() => update((x) => ({ ...x, functions: planFor(x) }))}>Use this plan</button>
+          <button type="button" className="b2-btn b2-primary b2-block" onClick={() => update((x) => ({ ...x, functions: planFor(x) }))}><Icon name="check" className="" />Use this plan</button>
           <p className="b2-caption">Timed from your start time{d.startTime ? ` (${formatTime(d.startTime)})` : ""}. Change any of it after.</p>
         </div>
       )}

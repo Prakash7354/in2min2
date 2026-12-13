@@ -13,6 +13,7 @@
 //   comments arrive, or a band along the bottom that moves right to left.
 // - Notices: the hosts' announcements, newest first, at the top of a page.
 
+import { Icon } from "@/components/icons";
 import { useEffect, useRef, useState } from "react";
 import {
   CHEER_EMOJI, CHEER_MESSAGES, CHEER_ORDER, GENTLE_ORDER, cheerPhrases, postCheer, timeAgo,
@@ -133,7 +134,7 @@ export function CheerBar({ type, slug, token, device, name, sensitive, rules, co
           <form className={s("cheerForm")} onSubmit={(e) => { e.preventDefault(); if (text.trim()) void send(null, text); }}>
             <input className={s("input")} value={text} maxLength={140} placeholder={sensitive ? "Share a few words…" : "Say something nice…"}
               aria-label="Your comment" enterKeyHint="send" onChange={(e) => setText(e.target.value)} onFocus={() => setWriting(true)} />
-            <button type="submit" className={`${s("btn")} ${s("btnAccent")}`} disabled={busy || !text.trim()}>Send</button>
+            <button type="submit" className={`${s("btn")} ${s("btnAccent")}`} disabled={busy || !text.trim()}><Icon name="message" />Send</button>
           </form>
           {writing ? (
             <>

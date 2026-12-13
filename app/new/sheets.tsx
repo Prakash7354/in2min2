@@ -98,8 +98,8 @@ function ShareBody() {
   // Not published yet (owner, 13 Dec 2026): everything they will send, with sample links.
   return (
     <div style={{ display: "grid", gap: 16 }}>
-      <p className="b2-lead">This is what you will send. Publish your page and the real links appear here.</p>
-      <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("publish")}>Check and publish</button>
+      <p className="b2-lead b2-tip"><Icon name="eye" className="" />This is what you will send. Publish your page and the real links appear here.</p>
+      <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("publish")}><Icon name="check" className="" />Check and publish</button>
       <section className="b2-invite">
         <p className="b2-kicker">1 · Invitation · send this first</p>
         <ExampleSend message="invite" />
@@ -159,12 +159,12 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
       <section className="b2-invite">
         <p className="b2-kicker">1 · Invitation · send this first</p>
         <h3 className="b2-h3">{community ? "Your event page" : sensitive ? "The details, for family and friends" : "Your invitation"}</h3>
-        <p className="b2-small">{d.toggles.rsvp ? (sensitive ? "Guests open it and let the family know if they can come." : "Guests open the invitation and reply on it: yes, no or maybe.") : "Guests open it for all the details."}</p>
+        <p className="b2-small b2-tip"><Icon name="people" className="" />{d.toggles.rsvp ? (sensitive ? "Guests open it and let the family know if they can come." : "Guests open the invitation and reply on it: yes, no or maybe.") : "Guests open it for all the details."}</p>
         {d.isPrivate ? (
           <>
             <ReadyLine ready="Ready to send: each guest gets their own link" />
             <EnvelopePeek stage="page" />
-            <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>Your page is private: only each guest’s own link opens it.</p>
+            <p className="b2-small b2-tip" style={{ color: "var(--b2-text)", fontWeight: 700 }}><Icon name="lock" className="" />Your page is private: only each guest’s own link opens it.</p>
             <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("guests")}><Icon name="user" className="" />Send personal invitations</button>
           </>
         ) : (
@@ -187,7 +187,7 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
           <div className="b2-qr">
             <span><QrCode text={short ?? link} className="block w-full" label="QR code for your invitation" /></span>
             <div style={{ display: "grid", gap: 6, minWidth: 0 }}>
-              <p className="b2-small">For printed cards and posters: point a phone’s camera at it.</p>
+              <p className="b2-small b2-tip"><Icon name="qr" className="" />For printed cards and posters: point a phone’s camera at it.</p>
               <button type="button" className="b2-linkcopy" onClick={() => void copy(link, "Link")}><span>{bare(link)}</span><Icon name="copy" className="" /></button>
               {short && <button type="button" className="b2-linkcopy" onClick={() => void copy(short, "Short link")}><span>{bare(short)}</span><Icon name="copy" className="" /></button>}
             </div>
@@ -239,7 +239,7 @@ function PreviewBody() {
     <div style={{ display: "grid", gap: 14 }}>
       <StageBar />
       <div className="b2-previewframe"><EventView data={toViewData(d)} view={view} dayTab={dayPart} now={now} wall={wall} builder /></div>
-      <p className="b2-small">
+      <p className="b2-small b2-tip"><Icon name="eye" className="" />
         {!d.eventId ? "Only you can see this until you publish." : unpublishedChanges(d) ? "Your guests still see the last version you published, until you update it." : "This is what your guests see now."}
       </p>
       <div className="b2-sheetfoot">
@@ -251,7 +251,7 @@ function PreviewBody() {
             </button>
           ))}
         </div>
-        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void b.back()}>Carry on</button>
+        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void b.back()}>Carry on<Icon name="next" className="" /></button>
       </div>
     </div>
   );
@@ -344,7 +344,7 @@ function BellBody() {
               <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" style={{ justifySelf: "start", marginTop: 4 }}
                 onClick={() => { const a = it.action; if (a?.stage) setStage(a.stage); if (a?.panel) void fromSheet(a.panel); else { void b.back().then(() => a?.run?.()); } }}>
                 {it.action.label}
-              </button>
+              <Icon name="next" className="" /></button>
             )}
           </div>
         </div>
@@ -352,9 +352,9 @@ function BellBody() {
 
       <p className="b2-kicker" style={{ marginTop: 8 }}>Reminders</p>
       {!link ? (
-        <p className="b2-small">Once your page is live, this reminds you what to send your guests, and when: the running order the week before, a reminder the day before, and a thank-you afterwards.</p>
+        <p className="b2-small b2-tip"><Icon name="bell" className="" />Once your page is live, this reminds you what to send your guests, and when: the running order the week before, a reminder the day before, and a thank-you afterwards.</p>
       ) : !b.d.date ? (
-        <p className="b2-small">Add the date of your event, and reminders of what to send appear here.</p>
+        <p className="b2-small b2-tip"><Icon name="calendar" className="" />Add the date of your event, and reminders of what to send appear here.</p>
       ) : (
         due.map((m) => {
           const when = dates[m.key];
@@ -368,9 +368,9 @@ function BellBody() {
                 <strong>{m.label}</strong>
                 <span className="b2-small">{now ? "Send it today" : past ? `Was for ${formatDate(when, false)}` : `Send on ${formatDate(when, false)}`}</span>
                 {m.key === "thanks" && !eventEnded(b.d, b.now) ? (
-                  <span className="b2-small">Ready once the event is over, when your page becomes the thank-you page.</span>
+                  <span className="b2-small b2-tip"><Icon name="clock" className="" />Ready once the event is over, when your page becomes the thank-you page.</span>
                 ) : m.key !== "thanks" && eventEnded(b.d, b.now) ? (
-                  <span className="b2-small">The day has passed, so there is nothing to send.</span>
+                  <span className="b2-small b2-tip"><Icon name="info" className="" />The day has passed, so there is nothing to send.</span>
                 ) : (
                   <button type="button" className="b2-chip b2-chip-sm b2-wa" style={{ justifySelf: "start", marginTop: 4 }} aria-expanded={sending === m.key}
                     onClick={() => setSending(sending === m.key ? null : m.key)}>
@@ -418,7 +418,7 @@ function AccountBody() {
           ) : (
             <>
               <strong>Not signed in</strong>
-              <span className="b2-small">Your event is kept on this phone until you sign in.</span>
+              <span className="b2-small b2-tip"><Icon name="phone" className="" />Your event is kept on this phone until you sign in.</span>
               <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" style={{ justifySelf: "start", marginTop: 4 }}
                 onClick={() => void b.back().then(() => b.askSignIn("Sign in to keep your event safe in your account, and to publish."))}>
                 <Icon name="lock" className="" />Sign in
@@ -505,7 +505,7 @@ function SignInBody({ why, onDone }: { why: string; onDone: () => void }) {
   }
   return (
     <div style={{ display: "grid", gap: 14 }}>
-      <p className="b2-lead">{why || "Free, with no password: we email you a 6-digit code."}</p>
+      <p className="b2-lead b2-tip"><Icon name="envelope" className="" />{why || "Free, with no password: we email you a 6-digit code."}</p>
       <ol className="b2-steps" aria-label="Two steps">
         <li data-on={stage === "email" ? "" : undefined}><span>{stage === "email" ? "1" : "✓"}</span>Your email</li>
         <li data-on={stage === "code" ? "" : undefined}><span>2</span>The code we email you</li>
@@ -514,16 +514,16 @@ function SignInBody({ why, onDone }: { why: string; onDone: () => void }) {
         <form style={{ display: "grid", gap: 12 }} onSubmit={(e) => { e.preventDefault(); void sendCode(); }}>
           <input className="b2-input" type="email" inputMode="email" autoComplete="email" aria-label="Your email" value={email}
             onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" />
-          <button type="submit" className="b2-btn b2-primary b2-block" disabled={busy || !email.trim()}>{busy ? "Sending…" : "Email me a code"}</button>
+          <button type="submit" className="b2-btn b2-primary b2-block" disabled={busy || !email.trim()}><Icon name="envelope" className="" />{busy ? "Sending…" : "Email me a code"}</button>
         </form>
       ) : (
         <form style={{ display: "grid", gap: 12 }} onSubmit={(e) => { e.preventDefault(); void checkCode(); }}>
-          <p className="b2-small">Sent to <strong style={{ color: "var(--b2-text)" }}>{email}</strong> from codes@in2min2.com. It can take a minute. Not there? Check <strong style={{ color: "var(--b2-text)" }}>Junk</strong> or <strong style={{ color: "var(--b2-text)" }}>Promotions</strong>, and mark it “Not junk”.</p>
+          <p className="b2-small b2-tip"><Icon name="envelope" className="" />Sent to <strong style={{ color: "var(--b2-text)" }}>{email}</strong> from codes@in2min2.com. It can take a minute. Not there? Check <strong style={{ color: "var(--b2-text)" }}>Junk</strong> or <strong style={{ color: "var(--b2-text)" }}>Promotions</strong>, and mark it “Not junk”.</p>
           <input className="b2-input b2-code" inputMode="numeric" autoComplete="one-time-code" maxLength={8} aria-label="The 6-digit code"
             value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} placeholder="123456" />
-          <button type="submit" className="b2-btn b2-primary b2-block" disabled={busy || code.length < 6}>{busy ? "Checking…" : "Sign in"}</button>
+          <button type="submit" className="b2-btn b2-primary b2-block" disabled={busy || code.length < 6}><Icon name="check" className="" />{busy ? "Checking…" : "Sign in"}</button>
           <ResendCode onSend={sendCode} busy={busy} />
-          <button type="button" className="b2-btn b2-quiet" onClick={() => { setStage("email"); setCode(""); setError(null); }}>Use another email</button>
+          <button type="button" className="b2-btn b2-quiet" onClick={() => { setStage("email"); setCode(""); setError(null); }}><Icon name="back" className="" />Use another email</button>
         </form>
       )}
       <div ref={captchaBox} />
@@ -544,7 +544,7 @@ function ResendCode({ onSend, busy }: { onSend: () => Promise<void>; busy: boole
     return () => window.clearTimeout(t);
   }, [wait]);
   return (
-    <button type="button" className="b2-btn b2-quiet" disabled={busy || wait > 0} onClick={() => { setWait(60); void onSend(); }}>
+    <button type="button" className="b2-btn b2-quiet" disabled={busy || wait > 0} onClick={() => { setWait(60); void onSend(); }}><Icon name="envelope" className="" />
       {wait > 0 ? `Send the code again in ${wait}s` : "Send the code again"}
     </button>
   );

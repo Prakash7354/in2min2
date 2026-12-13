@@ -5,6 +5,7 @@
 // (lib/photo-prep.ts: 1600 px, location removed), kept safely until it has
 // sent (lib/photo-queue.ts), and credited to them on the wall.
 
+import { Icon } from "@/components/icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { preparePhoto } from "@/lib/photo-prep";
 import { queueDelete, queueList, queuePut, sendPhoto } from "@/lib/photo-queue";
@@ -100,7 +101,7 @@ export function PhotographerUpload({ pgKey, name, limit, used, mine, wallHref }:
       <div>
         <button type="button" className={`${s("btn")} ${s("btnAccent")} ${s("btnBig")}`} disabled={left === 0}
           onClick={() => input.current?.click()}>
-          {busy ? `Sending ${Math.min(progress!.done + 1, progress!.total)} of ${progress!.total}…` : "Choose photos"}
+          <Icon name="camera" />{busy ? `Sending ${Math.min(progress!.done + 1, progress!.total)} of ${progress!.total}…` : "Choose photos"}
         </button>
       </div>
       {busy && progress && progress.total > 0 && (

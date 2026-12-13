@@ -5,6 +5,7 @@
 // is their own list, until "Choose for me again". Saved straight to the live
 // page, no need to publish.
 
+import { Icon } from "@/components/icons";
 import { useState } from "react";
 import { BEST_MAX, bestPhotos, photoUrl } from "@/lib/photos";
 import type { HostPhoto, PhotosState } from "../../builder/photos";
@@ -62,7 +63,7 @@ export function BestPhotos({ shown, eventId, state, say, ownName = "The hosts" }
           <button type="button" className="b2-chip b2-chip-sm" style={{ justifySelf: "start" }} onClick={() => setPicking(null)}>Cancel</button>
         </>
       )}
-      {chosen && <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }} onClick={() => void save(null, "Chosen for you again.")}>Choose for me again</button>}
+      {chosen && <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }} onClick={() => void save(null, "Chosen for you again.")}><Icon name="sparkle" className="" />Choose for me again</button>}
     </Section>
     </div>
   );

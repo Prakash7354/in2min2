@@ -67,13 +67,13 @@ export function InstallRow() {
           <ol style={{ margin: 0, paddingLeft: 22, display: "grid", gap: 8, listStyle: "decimal" }}>
             {steps(inst.platform).map((s, i) => <li key={i}><Bold text={s} /></li>)}
           </ol>
-          <p className="b2-small">To take it off later, press and hold the icon, then choose <strong style={{ color: "var(--b2-text)" }}>Remove</strong>. Your events stay safe in your account.</p>
+          <p className="b2-small b2-tip"><Icon name="phone" className="" />To take it off later, press and hold the icon, then choose <strong style={{ color: "var(--b2-text)" }}>Remove</strong>. Your events stay safe in your account.</p>
         </div>
       )}
       {desktop && (
         <div className="b2-note" style={{ display: "flex", gap: 14, alignItems: "center" }}>
           <QrCode text={OPEN_ADDRESS} label="Scan with your phone to open in2min2" className="size-28 shrink-0 rounded-lg" />
-          <p className="b2-small" style={{ flex: 1 }}>
+          <p className="b2-small b2-tip" style={{ flex: 1 }}><Icon name="qr" className="" />
             <strong style={{ color: "var(--b2-text)" }}>Use your phone too?</strong> Scan this to open in2min2 there. Sign in with the same email and all your events are waiting.
           </p>
         </div>

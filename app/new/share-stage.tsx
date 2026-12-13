@@ -40,7 +40,7 @@ export function ExampleSend({ message }: { message: keyof typeof OPENS }) {
     <>
       <ReadyLine publish />
       {text ? <SendPreview message={message} text={text} url={d.isPrivate ? "" : exampleLink(d)} /> : <EnvelopePeek stage={OPENS[message]} />}
-      <p className="b2-small"><strong style={{ color: "var(--b2-text)" }}>{d.isPrivate ? "Your page is private: each guest gets their own link." : "This is an example link."}</strong> {d.isPrivate ? "Send them once you publish." : "Your real one appears when you publish."}</p>
+      <p className="b2-small b2-tip"><Icon name="lock" className="" /><strong style={{ color: "var(--b2-text)" }}>{d.isPrivate ? "Your page is private: each guest gets their own link." : "This is an example link."}</strong> {d.isPrivate ? "Send them once you publish." : "Your real one appears when you publish."}</p>
       <button type="button" className="b2-btn b2-primary b2-block b2-wa" disabled><AppIcon app="whatsapp" bare size={22} />Send on WhatsApp</button>
     </>
   );
@@ -86,7 +86,7 @@ export function StageShare({ k }: { k: StageKey }) {
       ) : (
         <>
           <SendPreview message={k} text={msg.text} url={msg.url} />
-          {d.isPrivate && <p className="b2-small">Your page is private, so no general link is added: each guest uses their own.</p>}
+          {d.isPrivate && <p className="b2-small b2-tip"><Icon name="lock" className="" />Your page is private, so no general link is added: each guest uses their own.</p>}
           <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(msg.url, msg.text)} target="_blank" rel="noreferrer">
             <AppIcon app="whatsapp" bare size={22} />Send on WhatsApp
           </a>

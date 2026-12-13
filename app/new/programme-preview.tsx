@@ -66,8 +66,8 @@ export function ProgrammePreview({ big = false }: { big?: boolean }) {
         {sides && <button type="button" className="b2-chip b2-chip-sm" aria-pressed={folded} onClick={() => show(pages.length)}>Folded</button>}
       </div>
       {big
-        ? <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void goBack()}>Close</button>
-        : <button type="button" className="b2-link" onClick={() => openSheet("card")}>See it bigger</button>}
+        ? <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void goBack()}><Icon name="close" className="" />Close</button>
+        : <button type="button" className="b2-link" onClick={() => openSheet("card")}><Icon name="eye" className="" />See it bigger</button>}
       <p className="b2-caption">Preview only. {PRINT_DISCLAIMER}</p>
     </div>
   );

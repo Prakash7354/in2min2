@@ -87,7 +87,7 @@ export function CheersSection({ eventId, checkByDefault }: { eventId: string; ch
           <span className="b2-label">Waiting for your OK</span>
           {waiting.map((r) => (
             <CheerRow key={r.id} r={r} now={now}>
-              <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={() => void setStatus(r.id, "shown", "Shown.")}>Show</button>
+              <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={() => void setStatus(r.id, "shown", "Shown.")}><Icon name="eye" className="" />Show</button>
               <button type="button" className="b2-chip b2-chip-sm" onClick={() => void setStatus(r.id, "hidden", "Hidden.")}>Hide</button>
             </CheerRow>
           ))}
@@ -101,7 +101,7 @@ export function CheersSection({ eventId, checkByDefault }: { eventId: string; ch
         </CheerRow>
       ))}
       {others.length > 8 && (
-        <button type="button" className="b2-link" style={{ justifySelf: "start" }} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${others.length}`}</button>
+        <button type="button" className="b2-link" style={{ justifySelf: "start" }} onClick={() => setAll(!all)}><Icon name="list" className="" />{all ? "Show fewer" : `Show all ${others.length}`}</button>
       )}
     </Section>
   );

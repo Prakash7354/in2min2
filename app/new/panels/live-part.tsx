@@ -76,14 +76,14 @@ export function LivePart() {
   if (!d.eventId) return (
     <>
       <Note>Publish your page and your QR code, link and TV address appear here.</Note>
-      <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => open("publish")}>Check and publish</button>
+      <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => open("publish")}><Icon name="check" className="" />Check and publish</button>
       <Row icon="camera" label="Try the photo wheel" line="With a few of your own photos, only on this phone." onClick={() => open("photos")} />
     </>
   );
   if (!session) return (
     <>
       <Note>Sign in to get your QR code, TV address and photo rules.</Note>
-      <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to see your guests' photos.")}>Sign in</button>
+      <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to see your guests' photos.")}><Icon name="lock" className="" />Sign in</button>
     </>
   );
   return (

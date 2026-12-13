@@ -6,6 +6,7 @@
 // 2026: it never moves you); the arrow at the top goes back. "Done" closes a
 // screen that is only for reading.
 
+import { Icon } from "@/components/icons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { IconName } from "@/components/icons";
 import { useB2 } from "./context";
@@ -75,7 +76,7 @@ export function PanelShell({ icon, title, line, children, footer, wide, peek, to
       <BottomBar aside={peek ? <Peek /> : undefined}>
         {footer ?? (panel && IN_DRAFT.includes(panel) ? <SaveBar />
           : panel === "photos" ? <SaveBar saved />
-          : <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void b.back()}>Done</button>)}
+          : <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void b.back()}><Icon name="check" className="" />Done</button>)}
       </BottomBar>
     </>
   );
@@ -114,11 +115,11 @@ function SaveBar({ saved = false }: { saved?: boolean }) {
   const done = said && !stale && !b.pub.error ? `${said} ✓` : null;
   return (
     <div className="b2-savebar">
-      <p role="status">{saved ? "Photos and their rules save as you change them."
+      <p role="status"><Icon name={!saved && (stale || !published) ? "info" : "check"} className="" />{saved ? "Photos and their rules save as you change them."
         : !published ? "Saved on this phone. Guests see it once you publish."
-        : missing.length ? <>Saved here. Your page needs {missing[0].text.toLowerCase()} first. <button type="button" className="b2-link" onClick={() => b.goToMissing(missing[0].step)}>Add it now</button></>
+        : missing.length ? <>Saved here. Your page needs {missing[0].text.toLowerCase()} first. <button type="button" className="b2-link" onClick={() => b.goToMissing(missing[0].step)}><Icon name="plus" className="" />Add it now</button></>
         : stale ? "Not on your page yet: guests and printing show the old one." : "Saved. This is on your page now."}</p>
-      <button type="button" className="b2-btn b2-primary b2-block" disabled={b.pub.busy} onClick={() => void press()}>
+      <button type="button" className="b2-btn b2-primary b2-block" disabled={b.pub.busy} onClick={() => void press()}><Icon name="check" className="" />
         {b.pub.busy ? "Saving…" : done ?? (stale ? "Save and update my page" : fixing ? "Save and continue" : "Save")}
       </button>
       {b.pub.error && !saved && <p role="alert">{b.pub.error}</p>}

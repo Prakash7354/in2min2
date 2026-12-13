@@ -5,6 +5,7 @@
 // the envelope that opens when it is tapped. The picture is drawn here by the
 // same code that draws it at publishing, and the words are the live page's own.
 
+import { Icon } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { eventType } from "@/lib/catalog";
 import { toViewData, type Draft } from "@/lib/draft";
@@ -63,7 +64,7 @@ function Bubble({ draft, words, text, url, noPicture }: { draft: Draft; words: P
         <p className="b2-bubbletext">{text}{shown && <><br /><span>{shown}</span></>}</p>
       </div>
       {words && (
-        <p className="b2-small">{noPicture ? "Your event is private, so this link goes without a picture." : "In WhatsApp, wait for the picture to appear, then press Send."}</p>
+        <p className="b2-small b2-tip"><Icon name="info" className="" />{noPicture ? "Your event is private, so this link goes without a picture." : "In WhatsApp, wait for the picture to appear, then press Send."}</p>
       )}
     </>
   );

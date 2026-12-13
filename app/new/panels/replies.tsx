@@ -53,7 +53,7 @@ export function RepliesPanel() {
     return (
       <PanelShell icon="message" title="Reply dashboard" line="Guests say yes, no or maybe on your page, and how many are coming.">
         <Note>Once your page is published, every reply appears here, with its message, and on the bell.</Note>
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}>Check and publish</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}><Icon name="check" className="" />Check and publish</button>
       </PanelShell>
     );
   }
@@ -61,7 +61,7 @@ export function RepliesPanel() {
     return (
       <PanelShell icon="message" title="Reply dashboard">
         <Note>Sign in to see who has replied.</Note>
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to see your guests' replies.")}>Sign in</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to see your guests' replies.")}><Icon name="lock" className="" />Sign in</button>
       </PanelShell>
     );
   }
@@ -144,7 +144,7 @@ export function RepliesPanel() {
             <Note>Your event is over. Tap any reply below for a <b>Send a thank-you</b> button: each guest gets their own link, with their name and your thank-you words{d.toggles.photo_wall ? ", and the photos" : ""}, in one tap on WhatsApp.</Note>
           )}
           {t.maybe > 0 && (
-            <p className="b2-small">
+            <p className="b2-small b2-tip"><Icon name="clock" className="" />
               {replyBy ? `Guests are asked to reply by ${formatDate(replyBy, false)}, so anyone who said Maybe is asked for a firm answer by then.`
                 : <>No reply-by date set — add one in <button type="button" className="b2-link" onClick={() => b.open("details")}>When and where</button> so Maybes get a deadline too.</>}
             </p>

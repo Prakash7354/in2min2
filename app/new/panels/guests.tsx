@@ -86,7 +86,7 @@ export function GuestsPanel() {
       {way === "personal" ? <Personal name={guestName} onNameChange={setGuestName} /> : <ToLine way={way} />}
       <StageShare k="reminder" />
 
-      {d.eventId && unpublishedChanges(d) && <p className="b2-small">Changes to From and To reach guests when you tap <strong>Update my page</strong> on Home.</p>}
+      {d.eventId && unpublishedChanges(d) && <p className="b2-small b2-tip"><Icon name="info" className="" />Changes to From and To reach guests when you tap <strong>Update my page</strong> on Home.</p>}
     </PanelShell>
   );
 }
@@ -144,7 +144,7 @@ function PersonalPreview({ name }: { name: string }) {
   const shown = link ? d : exampleDraft(d, "page").draft;
   return (
     <>
-      <p className="b2-small">Each guest gets their own name and link. Shown here for <strong>{name}</strong>.</p>
+      <p className="b2-small b2-tip"><Icon name="user" className="" />Each guest gets their own name and link. Shown here for <strong>{name}</strong>.</p>
       <SendPreview message="invite" text={personalMessage(shown, name)} url={`${link ?? exampleLink(d)}?g=their-own-code`} to={name} />
     </>
   );
@@ -181,7 +181,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
       <Section icon="user" title="Personal invitations">
         <PersonalPreview name={name.trim() || "Maya & family"} />
         <Note>Publish your page first. Then add your guests here, and send each one their own link.</Note>
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}>Check and publish</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}><Icon name="check" className="" />Check and publish</button>
       </Section>
     );
   }
@@ -190,7 +190,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
       <Section icon="user" title="Personal invitations">
         <PersonalPreview name={name.trim() || "Maya & family"} />
         <Note>Sign in to add your guests.</Note>
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to add your guests and send their links.")}>Sign in</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to add your guests and send their links.")}><Icon name="lock" className="" />Sign in</button>
       </Section>
     );
   }
@@ -260,10 +260,10 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
           <textarea className="b2-input" rows={5} value={many} aria-label="Several guests, one per line" placeholder={"One guest per line, with how many people:\nMaya & family, 4\nUncle Hari, 2\nSunita"}
             onChange={(e) => setMany(e.target.value)} />
           <div style={{ display: "flex", gap: 10 }}>
-            <button type="button" className="b2-btn b2-primary" disabled={busy || !parse(many).length} onClick={() => void add(parse(many))}>
+            <button type="button" className="b2-btn b2-primary" disabled={busy || !parse(many).length} onClick={() => void add(parse(many))}><Icon name="plus" className="" />
               Add {parse(many).length || ""} {parse(many).length === 1 ? "guest" : "guests"}
             </button>
-            <button type="button" className="b2-btn b2-quiet" onClick={() => setMany(null)}>Cancel</button>
+            <button type="button" className="b2-btn b2-quiet" onClick={() => setMany(null)}><Icon name="close" className="" />Cancel</button>
           </div>
         </div>
       )}
@@ -303,10 +303,10 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
           </ul>
         </>
       )}
-      {rows && rows.length === 0 && <p className="b2-small">No guests yet. Add the first one above.</p>}
+      {rows && rows.length === 0 && <p className="b2-small b2-tip"><Icon name="plus" className="" />No guests yet. Add the first one above.</p>}
       {d.isPrivate
         ? <Note>Your page is private: only these personal links open it.</Note>
-        : <p className="b2-small">You can still share one link with everyone else too: choose Shared above.</p>}
+        : <p className="b2-small b2-tip"><Icon name="people" className="" />You can still share one link with everyone else too: choose Shared above.</p>}
     </Section>
   );
 }

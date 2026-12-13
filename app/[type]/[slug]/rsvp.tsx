@@ -9,6 +9,7 @@
 // The guest's private token is kept on their phone, so coming back shows
 // their reply and "Change my reply" changes it rather than adding another.
 
+import { Icon } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { FOOD_NEEDS, foodLabel, foodNeedsOf, type FoodNeed } from "@/lib/catalog";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
@@ -137,7 +138,7 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
         {askFood && saved.status !== "declined" && !!saved.food?.length && <p>Food needs: {saved.food.map(foodLabel).join(", ")}.</p>}
         <div>
           <button type="button" className={`${s("btn")} ${s("btnGhost")} ${s("btnSmall")}`} onClick={() => { setStatus(saved.status === "waitlist" ? "attending" : saved.status as Status); setMode("details"); }}>
-            Change my reply
+            <Icon name="pen" />Change my reply
           </button>
         </div>
       </div>
@@ -149,9 +150,9 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
     return (
       <div className={s("rsvpChoose")}>
         <div className={s("rsvpRow")}>
-          <button type="button" className={s("btn")} onClick={() => choose("attending")}>{yes}</button>
-          {!sensitive && <button type="button" className={`${s("btn")} ${s("btnGhost")}`} onClick={() => choose("maybe")}>Maybe</button>}
-          <button type="button" className={`${s("btn")} ${s("btnGhost")}`} onClick={() => choose("declined")}>{no}</button>
+          <button type="button" className={s("btn")} onClick={() => choose("attending")}><Icon name="check" />{yes}</button>
+          {!sensitive && <button type="button" className={`${s("btn")} ${s("btnGhost")}`} onClick={() => choose("maybe")}><Icon name="help" />Maybe</button>}
+          <button type="button" className={`${s("btn")} ${s("btnGhost")}`} onClick={() => choose("declined")}><Icon name="close" />{no}</button>
         </div>
       </div>
     );
@@ -163,7 +164,7 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
         {([["attending", yes], ...(sensitive ? [] : [["maybe", "Maybe"]]), ["declined", no]] as [Status, string][]).map(([k, label]) => (
           <button key={k} type="button" role="radio" aria-checked={status === k} onClick={() => setStatus(k)}
             className={`${s("btn")} ${status === k ? "" : s("btnGhost")}`}>
-            {label}
+            <Icon name={k === "attending" ? "check" : k === "maybe" ? "help" : "close"} />{label}
           </button>
         ))}
       </div>
@@ -215,8 +216,8 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
       </label>
       {error && <p className={s("replyError")} role="alert">{error}</p>}
       <div className={s("btnRow")}>
-        <button type="submit" className={`${s("btn")} ${s("btnAccent")} ${s("btnBig")}`} disabled={busy}>{busy ? "Sending…" : "Send my reply"}</button>
-        <button type="button" className={`${s("btn")} ${s("btnGhost")} ${s("btnSmall")}`} onClick={() => setMode(saved ? "done" : "choose")}>Back</button>
+        <button type="submit" className={`${s("btn")} ${s("btnAccent")} ${s("btnBig")}`} disabled={busy}><Icon name="envelope" />{busy ? "Sending…" : "Send my reply"}</button>
+        <button type="button" className={`${s("btn")} ${s("btnGhost")} ${s("btnSmall")}`} onClick={() => setMode(saved ? "done" : "choose")}><Icon name="back" />Back</button>
       </div>
     </form>
   );

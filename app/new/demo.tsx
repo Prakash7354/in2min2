@@ -49,8 +49,8 @@ export function GuestDemo({ data, title, to, now, onClose, action, stage = "page
         <>
           <button type="button" className="b2-round b2-demo-x" onClick={close} aria-label="Close"><Icon name="close" className="" /></button>
           <div className="b2-demo-bar">
-            <button type="button" className="b2-btn b2-secondary" onClick={close}>Close</button>
-            {action && <button type="button" className="b2-btn b2-primary" onClick={() => { stopMusic(); action.run(); }}>{action.label}</button>}
+            <button type="button" className="b2-btn b2-secondary" onClick={close}><Icon name="close" className="" />Close</button>
+            {action && <button type="button" className="b2-btn b2-primary" onClick={() => { stopMusic(); action.run(); }}>{action.label}<Icon name="next" className="" /></button>}
           </div>
         </>
       )}

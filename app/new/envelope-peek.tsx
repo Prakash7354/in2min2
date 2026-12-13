@@ -4,6 +4,7 @@
 // envelope that link arrives in. Tapping it opens exactly what the guest gets,
 // envelope first, so the host sends with confidence.
 
+import { Icon } from "@/components/icons";
 import { useState } from "react";
 import { EnvelopeThumb } from "@/components/event/opening";
 import { toViewData, unpublishedChanges } from "@/lib/draft";
@@ -33,12 +34,12 @@ export function EnvelopePeek({ stage, to = null }: { stage: EnvelopeStage; to?: 
         </span>
       </button>
       {!data.envelope && (
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => { update((x) => ({ ...x, envelope: true })); setSwitched(true); say("Envelope switched on."); }}>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => { update((x) => ({ ...x, envelope: true })); setSwitched(true); say("Envelope switched on."); }}><Icon name="envelope" className="" />
           Switch envelope on
         </button>
       )}
       {data.envelope && switched && unpublishedChanges(d) && (
-        <button type="button" className="b2-btn b2-secondary b2-block" disabled={pub.busy} onClick={() => void publish()}>{pub.busy ? "Updating…" : "Update my page"}</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" disabled={pub.busy} onClick={() => void publish()}><Icon name="check" className="" />{pub.busy ? "Updating…" : "Update my page"}</button>
       )}
       {open && (
         <GuestDemo data={data} title={data.title || title} to={to} now={now} stage={stage} wall={stage === "page" ? undefined : wall}

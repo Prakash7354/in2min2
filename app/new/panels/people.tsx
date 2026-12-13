@@ -125,7 +125,7 @@ function ParentsSection() {
         </div>
       ))}
       <datalist id="b2-parent-labels">{PARENT_LABELS.map((r) => <option key={r} value={r} />)}</datalist>
-      {on && <p className="b2-small">Each line gets an “&” after it, except the last. Leave a side empty to hide it.</p>}
+      {on && <p className="b2-small b2-tip"><Icon name="info" className="" />Each line gets an “&” after it, except the last. Leave a side empty to hide it.</p>}
     </Section>
   );
 }
@@ -186,9 +186,9 @@ function CreditSection() {
         <input className="b2-input b2-input-sm" value={name} maxLength={80} aria-label="Who" placeholder={d.scale === "community" ? "e.g. Riverside Community Association" : "e.g. The Gurung family"}
           onChange={(e) => update((x) => ({ ...x, credit: { label, name: e.target.value } }))} />
       )}
-      <p className="b2-small">
+      <p className="b2-small b2-tip"><Icon name="eye" className="" />
         {shown ? <>Guests see: <strong style={{ color: "var(--b2-text)" }}>{shown.label} {shown.name}</strong></> : "Nothing shows on the left."}
-        {d.credit !== undefined && made && <> · <button type="button" className="b2-link" onClick={() => update((x) => ({ ...x, credit: undefined }))}>Use “{made.label} {made.name}”</button></>}
+        {d.credit !== undefined && made && <> · <button type="button" className="b2-link" onClick={() => update((x) => ({ ...x, credit: undefined }))}><Icon name="check" className="" />Use “{made.label} {made.name}”</button></>}
       </p>
     </Section>
   );

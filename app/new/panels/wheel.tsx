@@ -79,16 +79,16 @@ export function WheelTry({ real, sky, tryOwn }: { real?: HostPhoto[]; sky?: stri
           </div>
         </div>
       </div>
-      {!own && <p className="b2-small">{mine.length ? `Drawn pictures fill in until there are ${ENOUGH} photos.` : "Drawn pictures for now. Swipe it to spin it."}</p>}
+      {!own && <p className="b2-small b2-tip"><Icon name="image" className="" />{mine.length ? `Drawn pictures fill in until there are ${ENOUGH} photos.` : "Drawn pictures for now. Swipe it to spin it."}</p>}
       {tryOwn && (
         <>
           <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => void add(e.target.files)} />
           <button type="button" className="b2-btn b2-primary b2-block" disabled={busy} onClick={() => input.current?.click()}>
             <Icon name="camera" className="" />{busy ? "Getting them ready…" : tried.length ? "Try more photos" : "Try it with your photos"}
           </button>
-          <p className="b2-small" style={{ marginTop: -4 }}>
+          <p className="b2-small b2-tip" style={{ marginTop: -4 }}><Icon name="eye" className="" />
             Just to try: they stay on this phone, nobody else sees them, and they go when you close this.
-            {tried.length > 0 && <> <button type="button" className="b2-link" onClick={() => { setTried([]); setArrivals((a) => ({ ids: [], n: a.n + 1 })); }}>Clear them now</button></>}
+            {tried.length > 0 && <> <button type="button" className="b2-link" onClick={() => { setTried([]); setArrivals((a) => ({ ids: [], n: a.n + 1 })); }}><Icon name="trash" className="" />Clear them now</button></>}
           </p>
         </>
       )}

@@ -87,7 +87,7 @@ export function Welcome() {
 
       <div className="b2-subcard">
         <p><strong>Photos</strong></p>
-        <p className="b2-small">{shown.length === 0 ? "One big photo, and up to four of family or the venue."
+        <p className="b2-small b2-tip"><Icon name="image" className="" />{shown.length === 0 ? "One big photo, and up to four of family or the venue."
           : `Tap a photo to see it big, replace it or remove it. The first is the big one.${own.length ? "" : " These are your invitation’s; changing one here leaves the invitation as it is."}`}</p>
         <PhotoSlots busy={busy} max={DAY_PHOTOS_MAX}
           items={shown.map((src, i) => ({ id: `${i}-${src.slice(-24)}`, src, badge: i === 0 ? "Big" : undefined }))}

@@ -27,7 +27,7 @@ function Line({ text, button, busy, error, onClick }: { text: string; button: st
   return (
     <div className="b2-ready" data-state="todo" role="status">
       <strong>{text}</strong>
-      <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" disabled={busy} onClick={onClick}>{button}</button>
+      <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" disabled={busy} onClick={onClick}>{button}<Icon name="next" className="" /></button>
       {error && <span role="alert">{error}</span>}
     </div>
   );

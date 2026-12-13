@@ -351,7 +351,7 @@ export function Needed({ show }: { show: boolean }) {
 }
 
 export function Note({ tone = "info", children }: { tone?: "info" | "warn" | "ok"; children: ReactNode }) {
-  return <p className="b2-note" data-tone={tone} role={tone === "warn" ? "alert" : undefined}>{children}</p>;
+  return <p className="b2-note b2-tip" data-tone={tone} role={tone === "warn" ? "alert" : undefined}><Icon name={tone === "warn" ? "alert" : tone === "ok" ? "check" : "info"} className="" />{children}</p>;
 }
 
 // A tappable row with an icon, a label and a line, leading somewhere.

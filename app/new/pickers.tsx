@@ -90,7 +90,7 @@ export function TitleLine() {
           <input className="b2-input b2-input-sm" value={d.title} maxLength={120} autoFocus aria-label="The event's name" enterKeyHint="done"
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setEdit(false); } }}
             onChange={(e) => update((x) => ({ ...x, title: e.target.value }))} />
-          <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={() => setEdit(false)}>Save</button>
+          <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={() => setEdit(false)}><Icon name="check" className="" />Save</button>
         </div>
       ) : (
         <div style={{ display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between" }}>
@@ -99,7 +99,7 @@ export function TitleLine() {
         </div>
       )}
       {own && (
-        <button type="button" className="b2-link" style={{ justifySelf: "start" }} onClick={() => update((x) => ({ ...x, title: titleFor(x) }))}>
+        <button type="button" className="b2-link" style={{ justifySelf: "start" }} onClick={() => update((x) => ({ ...x, title: titleFor(x) }))}><Icon name="sparkle" className="" />
           Use “{auto}” instead
         </button>
       )}

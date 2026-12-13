@@ -41,7 +41,7 @@ export function SettingsPanel() {
           <>
             <Chips label="Kind of event" small value={d.eventType} options={EVENT_TYPES.map((et) => ({ key: et.key, label: et.label, icon: TYPE_ART[et.key]?.icon }))}
               onChange={(k) => { if (k) { update((x) => applyType(x, k)); setChangeKind(false); } }} />
-            <p className="b2-small">Changing it sets suggested colours and switches for that kind. Names, dates and words stay.</p>
+            <p className="b2-small b2-tip"><Icon name="info" className="" />Changing it sets suggested colours and switches for that kind. Names, dates and words stay.</p>
           </>
         )}
         {d.eventId && changeKind && <Note tone="warn">Your page is already published. Changing the kind changes its web address when you update it.</Note>}

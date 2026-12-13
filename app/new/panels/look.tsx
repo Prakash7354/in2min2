@@ -91,7 +91,7 @@ function Looks() {
         ))}
       </div>
       <div className="b2-dots" aria-hidden="true">{looks.map((l, i) => <i key={l.key} data-on={i === active ? "" : undefined} />)}</div>
-      <button type="button" className="b2-btn b2-secondary b2-block" disabled={looks[active]?.key === on} onClick={() => use(active)}>
+      <button type="button" className="b2-btn b2-secondary b2-block" disabled={looks[active]?.key === on} onClick={() => use(active)}><Icon name="check" className="" />
         {looks[active]?.key === on ? "In use" : `Use “${looks[active]?.name}”`}
       </button>
     </>
@@ -156,7 +156,7 @@ function Photos() {
   return (
     <>
       <Section icon="camera" title="Photos at the top" line="Your main photo, and up to four more of family or the venue: they take turns at the top, and on the day they also show under Welcome. Made smaller on your phone, with the hidden location removed.">
-        <p className="b2-small">{d.cover ? "Tap a photo to see it big, replace it or remove it." : "Upload your main photo first."}</p>
+        <p className="b2-small b2-tip"><Icon name="image" className="" />{d.cover ? "Tap a photo to see it big, replace it or remove it." : "Upload your main photo first."}</p>
         <PhotoSlots busy={busy} max={MAX_SHOWCASE}
           items={all.map((src, i) => ({ id: `${i}-${src.slice(-24)}`, src, badge: i === 0 ? "Main" : undefined }))}
           onUpload={(f) => void upload(f)} onReplace={(i, f) => void (i === 0 ? pickMain(f) : swap(i - 1, f))} onRemove={removeAt}
@@ -164,7 +164,7 @@ function Photos() {
         {problem && <Note tone="warn">{problem}</Note>}
         {d.cover && (
           <>
-            {more.length > 0 && (d.photoStyle === "polaroid" || d.photoStyle === "scatter") && <p className="b2-small">With this photo style, your first three photos show together, still.</p>}
+            {more.length > 0 && (d.photoStyle === "polaroid" || d.photoStyle === "scatter") && <p className="b2-small b2-tip"><Icon name="images" className="" />With this photo style, your first three photos show together, still.</p>}
             {more.length > 0 && d.photoStyle !== "polaroid" && d.photoStyle !== "scatter" && (
               <div className="b2-field">
                 <span className="b2-label">How they change</span>
@@ -248,7 +248,7 @@ function Colours() {
         <input type="color" value={d.customColor} aria-label="Your own colour" className="b2-colour"
           onChange={(e) => update((x) => ({ ...x, customColor: e.target.value, palette: "custom" }))} onClick={() => update((x) => ({ ...x, palette: "custom" }))} />
       </label>
-      <button type="button" className="b2-btn b2-quiet" onClick={() => setAll((v) => !v)}>{all ? "Show only the suggestions" : `Show all ${PALETTES.length} colour sets`}</button>
+      <button type="button" className="b2-btn b2-quiet" onClick={() => setAll((v) => !v)}><Icon name="palette" className="" />{all ? "Show only the suggestions" : `Show all ${PALETTES.length} colour sets`}</button>
     </Section>
   );
 }
@@ -341,7 +341,7 @@ function Borders() {
           </button>
         ))}
       </div>
-      <button type="button" className="b2-btn b2-quiet" onClick={() => setAll((v) => !v)}>{all ? "Show only the suggestions" : `Show all ${BORDERS.length} borders`}</button>
+      <button type="button" className="b2-btn b2-quiet" onClick={() => setAll((v) => !v)}><Icon name="frame" className="" />{all ? "Show only the suggestions" : `Show all ${BORDERS.length} borders`}</button>
     </Section>
   );
 }
@@ -442,7 +442,7 @@ function Music() {
                   onClick={() => update((x) => ({ ...x, envShape: o.key }))}>{o.label}</button>
               ))}
             </div>
-            <p className="b2-small">{ENVELOPE_SHAPES.find((o) => o.key === (envelopeShapeOf(d.envShape) ?? ""))?.line}.</p>
+            <p className="b2-small b2-tip"><Icon name="envelope" className="" />{ENVELOPE_SHAPES.find((o) => o.key === (envelopeShapeOf(d.envShape) ?? ""))?.line}.</p>
           </div>
         )}
         {/* How it's closed (Heirloom stage 2, 30 Nov 2026); the portrait envelope always has its wax seal and sprig. */}
@@ -455,7 +455,7 @@ function Music() {
                   onClick={() => update((x) => ({ ...x, envSeal: o.key || undefined }))}>{o.label}</button>
               ))}
             </div>
-            <p className="b2-small">{ENVELOPE_SEALS.find((o) => o.key === (envelopeSealOf(d.envSeal) ?? ""))?.line}. Tap “See the envelope” to watch it open.</p>
+            <p className="b2-small b2-tip"><Icon name="envelope" className="" />{ENVELOPE_SEALS.find((o) => o.key === (envelopeSealOf(d.envSeal) ?? ""))?.line}. Tap “See the envelope” to watch it open.</p>
           </div>
         )}
         {d.envelope && (
@@ -488,7 +488,7 @@ function Music() {
           </button>
           {tracks.map((t) => <TrackRow key={t.key} track={t} on={d.music === t.key} suggested={t.kinds.includes(d.eventType ?? "")} onChoose={() => choose(t.key)} />)}
         </div>
-        <p className="b2-small">Free-to-use music from Pixabay. More tunes are coming; you can&apos;t add your own song yet, because songs need a licence to be played to guests.</p>
+        <p className="b2-small b2-tip"><Icon name="music" className="" />Free-to-use music from Pixabay. More tunes are coming; you can&apos;t add your own song yet, because songs need a licence to be played to guests.</p>
       </Section>
     </>
   );

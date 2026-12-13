@@ -68,7 +68,7 @@ export function WordsPanel() {
         <AiHead title="AI writing assistant" line={after ? "Writes your thank-you message from your event details." : "Writes your invitation words from your event details."} />
         <div className="b2-field">
           <span className="b2-label">Language</span>
-          <span className="b2-small">English only, your language only, or both together.</span>
+          <span className="b2-small b2-tip"><Icon name="globe" className="" />English only, your language only, or both together.</span>
           <Chips label="Language" small value={mode}
             options={[{ key: "en", label: "English only", icon: "type" }, { key: "other", label: "Your language only", icon: "globe" }, { key: "mix", label: "English + your language", icon: "globe" }]}
             onChange={(m) => m && setMode(m as "en" | "other" | "mix")} />
@@ -97,7 +97,7 @@ export function WordsPanel() {
           )}
         </div>
         {[main, second].some((l) => l && !l.ready) && (
-          <p className="b2-small">Beta language: the AI writes it well, but please ask a native speaker to review it before you publish.</p>
+          <p className="b2-small b2-tip"><Icon name="globe" className="" />Beta language: the AI writes it well, but please ask a native speaker to review it before you publish.</p>
         )}
         {after ? (
           <button type="button" className="b2-btn b2-primary b2-block" disabled={!!ai.busy} onClick={() => void b.writeOne("post_event_thank_you", "again")}>
@@ -111,7 +111,7 @@ export function WordsPanel() {
             {busyAll ? "Generating…" : !b.session ? "Sign in to generate text" : d.wordsBy === "ai" ? "Regenerate all text" : "Generate text"}
           </button>
         )}
-        <p className="b2-small">{b.session ? "Free · up to 20 generations a day · about 10 seconds." : "Signing in is free and takes about a minute."}</p>
+        <p className="b2-small b2-tip"><Icon name="sparkle" className="" />{b.session ? "Free · up to 20 generations a day · about 10 seconds." : "Signing in is free and takes about a minute."}</p>
         {ai.error && ai.at !== undefined && ai.at !== "all" ? null : ai.error && <Note tone="warn">{ai.error}</Note>}
         {!after && ai.done && !ai.error && !busyAll && <Note tone="ok">Done. Review each text box below and edit anything you like.</Note>}
         {!after && ai.trimmed && <Note>Some boxes were over the length limit, so they were shortened to fit. Please review them below.</Note>}
@@ -129,7 +129,7 @@ export function WordsPanel() {
                 update((x) => ({ ...x, wordsBy: "suggested", copyBy: undefined, translation: { ...EMPTY_COPY } }));
                 setConfirmReset(false);
                 b.say("Default text restored.");
-              }}>Yes, restore</button>
+              }}><Icon name="check" className="" />Yes, restore</button>
               <button type="button" className="b2-chip b2-chip-sm" onClick={() => setConfirmReset(false)}>Keep my text</button>
             </span>
           </div>

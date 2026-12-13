@@ -46,7 +46,7 @@ export function PublishPanel() {
         {pub.busy ? (live ? "Updating…" : "Publishing…") : live ? (changed ? "Update my page" : "Up to date") : b.session ? "Publish" : "Sign in and publish"}
         {ready && !live && <Hint id="publish-go" label="All set: publish!" style={{ right: 18, bottom: 6 }} />}
       </button>
-      {!ready && !pub.busy && <p className="b2-small" style={{ textAlign: "center" }}>{missing.length ? "Fill in what's still needed, then turn on “I've checked it”." : "Turn on “I've checked it” above to publish."}</p>}
+      {!ready && !pub.busy && <p className="b2-small b2-tip" style={{ textAlign: "center" }}><Icon name="check" className="" />{missing.length ? "Fill in what's still needed, then turn on “I've checked it”." : "Turn on “I've checked it” above to publish."}</p>}
     </>
   );
 
@@ -96,11 +96,11 @@ export function PublishPanel() {
 
       <Section icon="tag" title="Price">
         {community ? (
-          <p className="b2-small">Free to set up. Online ticket sales are coming soon (February 2027); then 4% + 30p on each online order, and nothing on cash or free events.</p>
+          <p className="b2-small b2-tip"><Icon name="coins" className="" />Free to set up. Online ticket sales are coming soon (February 2027); then 4% + 30p on each online order, and nothing on cash or free events.</p>
         ) : (
           <>
             <p className="b2-h3">{formatPence(0)} to publish</p>
-            <p className="b2-small">{p.key === "festive"
+            <p className="b2-small b2-tip"><Icon name="coins" className="" />{p.key === "festive"
               ? "Free during our festive launch (until 31 January): your page stays online 90 days after the event, for up to 300 people and 300 photos."
               : p.key === "memorial" ? "Memorial pages are always free: online until 90 days after the day, for up to 300 people and 300 photos."
               : `Paying for a plan opens in February. Until then a published page is on the free plan: ${onlineWords(p)}, up to ${p.guestLimit ?? 100} people.`}</p>

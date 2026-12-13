@@ -3,6 +3,7 @@
 // The photos on the wall, changed where they are (owner, 10 Dec 2026): used by
 // the Photos screen and the Live part of the On the day page.
 
+import { Icon } from "@/components/icons";
 import { useState } from "react";
 import { eventType } from "@/lib/catalog";
 import { photoUrl } from "@/lib/photos";
@@ -55,7 +56,7 @@ export function WallPhotos() {
 
   return (
     <Section icon="images" title="Your photos" line={rows.length ? "Tap a photo to see it big, replace it or remove it. ♥ shows guests' loves." : "No photos yet. Upload your own, or share the photo link."}
-      action={waiting.length > 1 ? <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={() => void act(waiting.map((p) => p.id), "shown", `${waiting.length} photos are on the wall.`)}>Show all</button> : undefined}>
+      action={waiting.length > 1 ? <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={() => void act(waiting.map((p) => p.id), "shown", `${waiting.length} photos are on the wall.`)}><Icon name="eye" className="" />Show all</button> : undefined}>
       <PhotoSlots busy={busy} disabled={!d.toggles.photo_wall || state.notReady} max={state.wall?.photoLimit ?? null}
         items={rows.map((p) => ({
           id: p.id, src: photoUrl(eventId, p.id, "t"), big: photoUrl(eventId, p.id, "p"),

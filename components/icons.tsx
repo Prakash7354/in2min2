@@ -69,6 +69,10 @@ const PATHS = {
   music: <><path d="M9 17.5V6l10-2v11.5" /><circle cx="6.5" cy="17.5" r="2.5" /><circle cx="16.5" cy="15.5" r="2.5" /></>,
   play: <path d="M8 5.5v13l10.5-6.5z" />,
   stop: <rect x="6.5" y="6.5" width="11" height="11" rx="2" />,
+  // Beside instructions and warnings, for readers of English as a second language (13 Dec 2026)
+  info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.5M12 7.6v.1" /></>,
+  alert: <><path d="M12 4l9 15.5H3z" /><path d="M12 10v4.5M12 17v.1" /></>,
+  help: <><circle cx="12" cy="12" r="8.5" /><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9M12 16.8v.1" /></>,
   // Premium/Heirloom marker (3 Dec 2026)
   crown: <><path d="M4 18.5h16l-1.3-7.3-3.7 3-3-5.4-3 5.4-3.7-3z" /><path d="M4 18.5v1.7h16v-1.7" /></>,
 } satisfies Record<string, ReactNode>;

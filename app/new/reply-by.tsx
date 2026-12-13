@@ -7,6 +7,7 @@
 // natural place, right under the date) and in Settings. lib/reply-by.ts holds
 // the rules; nothing is stored beyond the draft's rsvpBy / rsvpDays.
 
+import { Icon } from "@/components/icons";
 import { addDays, utcToZoned } from "@/lib/time";
 import { REPLY_BY_CHOICES, daysBetween, replyByIsAuto, replyByOf } from "@/lib/reply-by";
 import { eventType } from "@/lib/catalog";
@@ -24,7 +25,7 @@ export function ReplyBy() {
   const src = { date: d.date, rsvpBy: d.rsvpBy, rsvpDays: d.rsvpDays, sensitive };
   const by = replyByOf(src, today);
 
-  if (!d.date) return <p className="b2-small">Choose the day of your event first, and then you can set a reply-by date.</p>;
+  if (!d.date) return <p className="b2-small b2-tip"><Icon name="calendar" className="" />Choose the day of your event first, and then you can set a reply-by date.</p>;
 
   // Only the choices that still leave time (the date is today or later).
   const choices = REPLY_BY_CHOICES.filter((c) => addDays(d.date, -c.days) >= today);
@@ -54,12 +55,12 @@ export function ReplyBy() {
         <input className="b2-input b2-input-sm" type="date" aria-label="Reply by date" min={today} max={d.date} value={by ?? ""}
           onChange={(e) => update((x) => ({ ...x, rsvpBy: e.target.value || "", rsvpDays: undefined }))} />
       )}
-      {by && by < today && <p className="b2-small">That date has passed. Guests still see it, with a note asking them to check with you before they reply. Choose a later date if you still want replies.</p>}
+      {by && by < today && <p className="b2-small b2-tip"><Icon name="alert" className="" />That date has passed. Guests still see it, with a note asking them to check with you before they reply. Choose a later date if you still want replies.</p>}
       {by && by >= today && (
-        <p className="b2-small">Guests see: <strong style={{ color: "var(--b2-text)" }}>Please {sensitive ? "let the family know" : "reply"} by {formatDate(by, false)}</strong>, on the invitation card and beside the reply buttons. Anyone who says Maybe is asked for a firm answer by then.</p>
+        <p className="b2-small b2-tip"><Icon name="eye" className="" />Guests see: <strong style={{ color: "var(--b2-text)" }}>Please {sensitive ? "let the family know" : "reply"} by {formatDate(by, false)}</strong>, on the invitation card and beside the reply buttons. Anyone who says Maybe is asked for a firm answer by then.</p>
       )}
-      {!by && !lateNote && <p className="b2-small">Guests are not given a date. Choose one so replies come in on time.</p>}
-      {lateNote && <p className="b2-small">Your event is very soon, so no reply-by date is set. You can still choose one.</p>}
+      {!by && !lateNote && <p className="b2-small b2-tip"><Icon name="calendar" className="" />Guests are not given a date. Choose one so replies come in on time.</p>}
+      {lateNote && <p className="b2-small b2-tip"><Icon name="clock" className="" />Your event is very soon, so no reply-by date is set. You can still choose one.</p>}
     </div>
   );
 }

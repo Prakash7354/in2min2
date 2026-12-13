@@ -34,12 +34,12 @@ export function PhotoSlots({ items, max, busy, disabled, onUpload, onReplace, on
             <div className="b2-chips">
               {onReplace && (
                 <label className="b2-chip b2-chip-sm b2-chip-strong" style={{ cursor: "pointer" }}>
-                  Replace
+                  <Icon name="image" className="" />Replace
                   <input type="file" accept="image/*" hidden disabled={off} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) done(() => onReplace(i, f)); }} />
                 </label>
               )}
-              {onRemove && <button type="button" className="b2-chip b2-chip-sm" disabled={off} onClick={() => done(() => onRemove(i))}>{removeLabel}</button>}
-              {actions?.(i).map((a) => <button key={a.label} type="button" className={`b2-chip b2-chip-sm${a.strong ? " b2-chip-strong" : ""}`} disabled={off} onClick={() => done(a.run)}>{a.label}</button>)}
+              {onRemove && <button type="button" className="b2-chip b2-chip-sm" disabled={off} onClick={() => done(() => onRemove(i))}><Icon name="trash" className="" />{removeLabel}</button>}
+              {actions?.(i).map((a) => <button key={a.label} type="button" className={`b2-chip b2-chip-sm${a.strong ? " b2-chip-strong" : ""}`} disabled={off} onClick={() => done(a.run)}><Icon name={/^show/i.test(a.label) ? "eye" : /hide/i.test(a.label) ? "close" : /swap/i.test(a.label) ? "images" : "star"} className="" />{a.label}</button>)}
             </div>
           </div>
         ) : (

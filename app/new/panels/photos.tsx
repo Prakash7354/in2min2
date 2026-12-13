@@ -36,7 +36,7 @@ export function PhotosPanel() {
       <PanelShell icon="images" title="Photos" line="Guests add photos from their phones, with no app, and they turn on this wheel: on your page, and on a TV at the venue.">
         <WheelTry tryOwn />
         <Note>Once your page is published, guests can add theirs. They open at midnight on the day, or before, if you like.</Note>
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}>Check and publish</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}><Icon name="check" className="" />Check and publish</button>
       </PanelShell>
     );
   }
@@ -44,7 +44,7 @@ export function PhotosPanel() {
     return (
       <PanelShell icon="images" title="Photos">
         <Note>Sign in to see your guests’ photos.</Note>
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to see your guests' photos.")}>Sign in</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to see your guests' photos.")}><Icon name="lock" className="" />Sign in</button>
       </PanelShell>
     );
   }
@@ -69,7 +69,7 @@ export function PhotosPanel() {
     <PanelShell icon="star" tone="burgundy" title="Best 12 photos" line="The ones your thank-you page shows after the day.">
       <BestPhotos shown={shown} eventId={eventId} state={state} say={b.say}
         ownName={d.scale === "community" ? (d.organiserName.trim() || "The organisers") : eventType(d.eventType)?.sensitive ? "The family" : "The hosts"} />
-      <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => { setStage("live"); setBest(false); }}>See all the photos</button>
+      <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => { setStage("live"); setBest(false); }}><Icon name="images" className="" />See all the photos</button>
     </PanelShell>
   );
 
@@ -86,14 +86,14 @@ export function PhotosPanel() {
       <WallPhotos />
 
       <WheelTry real={shown} sky={w?.sky} tryOwn={false} />
-      {w && !w.early && shown.length < 4 && <p className="b2-small" style={{ marginTop: -8 }}>Want guests to try it before the day too? Turn on <strong>Let guests add photos before the day</strong> under Rules.</p>}
+      {w && !w.early && shown.length < 4 && <p className="b2-small b2-tip" style={{ marginTop: -8 }}><Icon name="camera" className="" />Want guests to try it before the day too? Turn on <strong>Let guests add photos before the day</strong> under Rules.</p>}
 
       <div className="b2-stats" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
         {([["On the wall", shown.length], ["Waiting", waiting.length], ["Hidden", hidden.length + askedRows.length]] as const).map(([k, n]) => (
           <div key={k} className="b2-stat"><span className="b2-small">{k}</span><strong>{n}</strong></div>
         ))}
       </div>
-      {w && <p className="b2-small">{w.photoLimit !== null ? `${rows.length} of ${w.photoLimit} photos on your plan` : `${rows.length} photos`}, up to {w.perGuest} from each phone.</p>}
+      {w && <p className="b2-small b2-tip"><Icon name="images" className="" />{w.photoLimit !== null ? `${rows.length} of ${w.photoLimit} photos on your plan` : `${rows.length} photos`}, up to {w.perGuest} from each phone.</p>}
 
       <SaveAll photos={shown} eventId={eventId} name={slug || "event"} say={b.say} />
 
@@ -173,7 +173,7 @@ function SaveAll({ photos, eventId, name, say }: { photos: HostPhoto[]; eventId:
       <button type="button" className="b2-btn b2-secondary b2-block" disabled={!!at} onClick={() => void run()}>
         <Icon name="image" className="" />{at ? `Saving ${at.done} of ${at.total}…` : `Save all photos (${photos.length})`}
       </button>
-      <p className="b2-small" style={{ marginTop: -12 }}>The photos on your wall, as a zip file. Keep them somewhere safe: they leave in2min2 30 days after your page closes.</p>
+      <p className="b2-small b2-tip" style={{ marginTop: -12 }}><Icon name="shield" className="" />The photos on your wall, as a zip file. Keep them somewhere safe: they leave in2min2 30 days after your page closes.</p>
     </>
   );
 }
@@ -229,7 +229,7 @@ function Photographers({ list, rows, state, title, origin }: { list: Photographe
           <Field label="Business name (if any)"><input className="b2-input b2-input-sm" placeholder="e.g. Ram Studio" value={form.business} maxLength={80} onChange={(e) => setForm({ ...form, business: e.target.value })} /></Field>
           <Field label="Website, @instagram or phone" hint="For their “Book them” card."><input className="b2-input b2-input-sm" value={form.link} maxLength={200} onChange={(e) => setForm({ ...form, link: e.target.value })} /></Field>
           <div className="b2-chips">
-            <button type="button" className="b2-chip b2-chip-strong" disabled={busy} onClick={() => void add()}>{busy ? "Adding…" : "Add photographer"}</button>
+            <button type="button" className="b2-chip b2-chip-strong" disabled={busy} onClick={() => void add()}><Icon name="plus" className="" />{busy ? "Adding…" : "Add photographer"}</button>
             <button type="button" className="b2-chip" onClick={() => setAdding(false)}>Cancel</button>
           </div>
         </div>

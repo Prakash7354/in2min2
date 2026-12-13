@@ -62,7 +62,7 @@ export function Welcome() {
         </ol>
       </section>
       <BottomBar>
-        <button type="button" className="b2-btn b2-primary b2-block" onClick={start}>Let’s start</button>
+        <button type="button" className="b2-btn b2-primary b2-block" onClick={start}>Let’s start<Icon name="next" className="" /></button>
         <Link className="b2-btn b2-quiet" href="/new/guide">More about how it works</Link>
       </BottomBar>
       {watching && (

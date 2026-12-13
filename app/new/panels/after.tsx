@@ -96,7 +96,7 @@ function Words() {
       <button type="button" className="b2-btn b2-secondary b2-block" disabled={!!ai.busy} onClick={() => void b.writeOne("post_event_thank_you", "again")}>
         <Icon name="sparkle" className="" />{ai.busy === "post_event_thank_you" ? "Writing…" : !b.session ? "Sign in to write with AI" : "Write the thank-you"}
       </button>
-      {(second && !second.ready) || !main.ready ? <p className="b2-small">Beta language: please ask a native speaker to check it.</p> : null}
+      {(second && !second.ready) || !main.ready ? <p className="b2-small b2-tip"><Icon name="globe" className="" />Beta language: please ask a native speaker to check it.</p> : null}
       <WordBox k="post_event_thank_you" d={d} second={second?.name} secondCode={second?.code} />
     </>
   );
@@ -119,7 +119,7 @@ function Photos() {
     return (
       <>
         <Note>Sign in to see your guests’ photos.</Note>
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to see your guests' photos.")}>Sign in</button>
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to see your guests' photos.")}><Icon name="lock" className="" />Sign in</button>
       </>
     );
   }
@@ -163,8 +163,8 @@ function Sign() {
       <Field label="Hosted by (optional)">
         <input className="b2-input b2-input-sm" value={d.sign?.host ?? auto.host?.name ?? ""} maxLength={SIGN_LIMITS.host} placeholder="e.g. The Thapa family" onChange={(e) => set({ host: e.target.value })} />
       </Field>
-      <p className="b2-small">Filled in from People. A change here changes the thank-you page only.</p>
-      {!!d.sign && <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }} onClick={() => update((x) => ({ ...x, sign: undefined }))}>Fill from People again</button>}
+      <p className="b2-small b2-tip"><Icon name="people" className="" />Filled in from People. A change here changes the thank-you page only.</p>
+      {!!d.sign && <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }} onClick={() => update((x) => ({ ...x, sign: undefined }))}><Icon name="people" className="" />Fill from People again</button>}
     </>
   );
 }

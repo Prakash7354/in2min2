@@ -3,6 +3,7 @@
 // When, where and how many: quick choices for the usual dates, times,
 // places, parking and numbers for this kind of event, and a box for anything else.
 
+import { Icon } from "@/components/icons";
 import { useState } from "react";
 import type { IconName } from "@/components/icons";
 import { charCount } from "@/lib/ai/copy";
@@ -54,7 +55,7 @@ export function DetailsPanel() {
           )}
           <input className="b2-input b2-input-sm" type="time" aria-label="End time" value={d.endTime} onChange={(e) => update((x) => ({ ...x, endTime: e.target.value }))} />
         </div>
-        {d.date && <p className="b2-small">Guests see: <strong style={{ color: "var(--b2-text)" }}>{formatDate(d.date)}{d.startTime ? `, ${formatTime(d.startTime)}` : ""}{d.endTime ? ` to ${formatTime(d.endTime)}` : ""}</strong></p>}
+        {d.date && <p className="b2-small b2-tip"><Icon name="eye" className="" />Guests see: <strong style={{ color: "var(--b2-text)" }}>{formatDate(d.date)}{d.startTime ? `, ${formatTime(d.startTime)}` : ""}{d.endTime ? ` to ${formatTime(d.endTime)}` : ""}</strong></p>}
       </Section>
 
       {d.toggles.rsvp && (

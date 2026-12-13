@@ -6,6 +6,7 @@
 // Facebook (not for a private event: only personal links open those), and
 // the phone's own share menu for anything else.
 
+import { Icon } from "@/components/icons";
 import { useState } from "react";
 import { AppIcon, APPS, type AppKey } from "@/components/app-icons";
 import { emailUrl, facebookUrl, messengerUrl, smsUrl, viberUrl } from "@/lib/share";
@@ -34,7 +35,7 @@ export function ShareApps({ url, text, subject, isPrivate, onMore }: { url: stri
         <span>More</span>
       </button>
     </div>
-    {linkOnly.length > 0 && <p className="b2-small">{linkOnly.join(" and ")} {linkOnly.length > 1 ? "send" : "sends"} the link only, not your message.</p>}
+    {linkOnly.length > 0 && <p className="b2-small b2-tip"><Icon name="info" className="" />{linkOnly.join(" and ")} {linkOnly.length > 1 ? "send" : "sends"} the link only, not your message.</p>}
     </>
   );
 }
