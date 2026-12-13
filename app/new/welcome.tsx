@@ -14,7 +14,7 @@ import { useB2 } from "./context";
 import { GuestDemo, sampleWedding } from "./demo";
 import { YourEventsRow } from "./events";
 import { AccountButton } from "./sheets";
-import { BottomBar, Brand, HAND, Hint, markHint, ThemeButton } from "./ui";
+import { BottomBar, Brand, HAND, HeartEnvelope, Hint, markHint, ThemeButton } from "./ui";
 
 export const WELCOMED = "welcome";
 
@@ -42,7 +42,7 @@ export function Welcome() {
         <YourEventsRow />
 
         <button type="button" className="b2-watch" onClick={() => { markHint("welcome-watch"); setWatching(true); }}>
-          <span className="b2-watch-env" aria-hidden="true"><span>M</span></span>
+          <HeartEnvelope />
           <span>
             <strong>See what your guests get</strong>
             <small>An envelope with their name on it, then your invitation, with music</small>

@@ -24,7 +24,7 @@ import { AccountButton } from "./sheets";
 import { GuestDemo } from "./demo";
 import { YourEventsRow } from "./events";
 import { ReplyBy } from "./reply-by";
-import { AiHead, BottomBar, Chips, Hint, markHint, Pop, TopBar, spring } from "./ui";
+import { AiHead, BottomBar, Chips, HeartEnvelope, Hint, markHint, Pop, TopBar, spring } from "./ui";
 import { Welcome } from "./welcome";
 
 export function quickSteps(d: Draft): Screen[] {
@@ -459,7 +459,7 @@ function ReadyScreen() {
       {!sensitive && <Pop />}
 
       <button type="button" className="b2-watch" onClick={() => { markHint("ready-watch"); setWatching(true); }}>
-        <span className="b2-watch-env" aria-hidden="true"><span>{(d.stars.names || d.title || "♥").trim().slice(0, 1).toUpperCase()}</span></span>
+        <HeartEnvelope />
         <span>
           <strong>See what your guests get</strong>
           <small>{d.envelope ? `The envelope${d.music ? " and music" : ""}, then your page, as a guest sees it` : "Your page, as a guest sees it from the link"}</small>
