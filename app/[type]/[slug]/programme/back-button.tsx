@@ -10,7 +10,7 @@ export function BackButton({ id, href, builder }: { id: string; href: string; bu
   const router = useRouter();
   function back() {
     if (window.history.length > 1) { window.history.back(); return; }
-    try { sessionStorage.setItem(openedKey(id), "1"); } catch { /* fine */ }
+    try { for (const stage of ["", ":live", ":after"]) sessionStorage.setItem(openedKey(id + stage), "1"); } catch { /* fine */ }
     router.push(builder ? "/new" : href);
   }
   return (

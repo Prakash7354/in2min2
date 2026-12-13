@@ -22,7 +22,9 @@ import { MISSING_PANEL, useB2, type B2 } from "./context";
 import type { Panel } from "./nav";
 import { setStage, useDayPart, useStage } from "./day-focus";
 import { StageBar } from "./stage-bar";
-import { messageFor, StageShare } from "./share-stage";
+import { ExampleSend, messageFor, StageShare } from "./share-stage";
+import { EnvelopePeek, exampleLink } from "./envelope-peek";
+import { exampleDraft } from "./kinds";
 import { useWallPreview } from "./wall-preview";
 import { DRAFT } from "@/components/legal/legal-page";
 import { EventsBody } from "./events";
@@ -90,15 +92,24 @@ function ShareBody() {
   const b = useB2();
   const fromSheet = useFromSheet();
   const link = eventLink(b.d);
-  if (!link) {
-    return (
-      <div style={{ display: "grid", gap: 14 }}>
-        <p className="b2-lead">Publish your page first. Then share one link, by WhatsApp, a message or a QR code.</p>
-        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("publish")}>Check and publish</button>
-      </div>
-    );
-  }
-  return <ShareLinks d={b.d} link={link} say={b.say} />;
+  if (link) return <ShareLinks d={b.d} link={link} say={b.say} />;
+  // Not published yet (owner, 13 Dec 2026): everything they will send, with sample links.
+  return (
+    <div style={{ display: "grid", gap: 16 }}>
+      <p className="b2-lead">This is what you will send. Publish your page and the real links appear here.</p>
+      <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("publish")}>Check and publish</button>
+      <section className="b2-invite">
+        <p className="b2-kicker">1 · Invitation · send this first</p>
+        <EnvelopePeek stage="page" />
+        <ExampleSend text={moments(exampleDraft(b.d, "page").draft)[0].text} link={exampleLink(b.d)} isPrivate={b.d.isPrivate} />
+      </section>
+      <StageShare k="reminder" />
+      <p className="b2-kicker" style={{ marginTop: 6 }}>2 · On the day</p>
+      <StageShare k="today" />
+      <p className="b2-kicker" style={{ marginTop: 6 }}>3 · After the day</p>
+      <StageShare k="thanks" />
+    </div>
+  );
 }
 
 // The invitation is the main link, at the top (owner, 16 Nov 2026: "the
@@ -132,7 +143,6 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
     : pl.key === "festive" ? "Free in our festive launch: your page stays online until 90 days after the event."
     : pl.key === "memorial" ? "Memorial pages are always free: your page stays online until 90 days after the day, and you can close it sooner at any time."
     : `You're on the free ${pl.name} plan: your page is ${onlineWords(pl)}.`;
-  const later = (to: Panel | "preview-sheet") => void fromSheet(to === "preview-sheet" ? "preview" : to);
   return (
     <div style={{ display: "grid", gap: 16 }}>
       {b.pub.first && (
@@ -149,6 +159,7 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
         <p className="b2-kicker">1 · Invitation · send this first</p>
         <h3 className="b2-h3">{community ? "Your event page" : sensitive ? "The details, for family and friends" : "Your invitation"}</h3>
         <p className="b2-small">{d.toggles.rsvp ? (sensitive ? "Guests open it and let the family know if they can come." : "Guests open the invitation and reply on it: yes, no or maybe.") : "Guests open it for all the details."}</p>
+        <EnvelopePeek stage="page" />
         {d.isPrivate ? (
           <>
             <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>Your page is private: only each guest’s own link opens it.</p>
@@ -182,11 +193,11 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
           </>
         )}
       </section>
-      <StageShare k="reminder" go={later} />
+      <StageShare k="reminder" />
       <p className="b2-kicker" style={{ marginTop: 6 }}>2 · On the day</p>
-      <StageShare k="today" go={later} />
+      <StageShare k="today" />
       <p className="b2-kicker" style={{ marginTop: 6 }}>3 · After the day</p>
-      <StageShare k="thanks" go={later} />
+      <StageShare k="thanks" />
     </div>
   );
 }

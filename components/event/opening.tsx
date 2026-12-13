@@ -2,8 +2,9 @@
 
 // The envelope guests tap to open the invitation (owner, 19 Nov 2026).
 //
-// First they see its FRONT, like real post: who it's from (top left, like a
-// return address), a stamp and postmark with the date, and who it's to: the
+// First they see its FRONT, like real post (both shapes, 13 Dec 2026): who
+// it's from (top left, like a return address), a stamp and postmark with the
+// date, what it is ("Wedding invitation", "… · With thanks"), and who it's to: the
 // guest's own name from their personal link, or the host's line for a shared
 // or open invitation ("Our family and friends", "Teams, stalls and sponsors").
 // The event's title sits above it, so it's plain who and what it's about.
@@ -22,7 +23,7 @@ import { createPortal } from "react-dom";
 import { Icon, type IconName } from "@/components/icons";
 import { TapHand } from "@/components/tap-hand";
 import { backdropImage, backdropOf, envelopeSceneOf, type EnvelopeEffect, envelopeColourOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, washCss, washOf } from "@/lib/catalog";
-import { envelopeFrom, envelopeTo, formatDate, openedKey, type EventViewData } from "@/lib/event-view";
+import { envelopeFrom, envelopeLabel, envelopeTo, formatDate, openedKey, type EnvelopeStage, type EventViewData } from "@/lib/event-view";
 import EventView, { eventVars } from "./event-view";
 import { eventFontVariables } from "./fonts";
 import { useMusic } from "./music";
@@ -70,6 +71,7 @@ type Props = {
   autoOpen?: number;
   onDone?: () => void;
   fx?: EnvelopeEffect[];     // the studio: try other effects than the scene's own
+  stage?: EnvelopeStage;     // which of the three it is: invitation, on the day, thank you
 };
 
 // What bursts out of the seal as it breaks away (catalog ENVELOPE_EFFECTS). All of it is worked out
@@ -126,12 +128,84 @@ function Burst({ fx, colours }: { fx: EnvelopeEffect[]; colours?: { petals?: str
   );
 }
 
-export function Opening({ data, title, to, id, preview, embedded = false, autoOpen, onDone, fx: fxChoice }: Props) {
+// The envelope's colours: a rich colour with gold writing, a gold seal and a gold
+// lining (catalog ENVELOPE_COLOURS; Royal red unless the host chose another),
+// whatever the page's colours (owner, 23 Nov 2026). Memorials keep their own
+// calm colours unless the family picks one.
+function envelopeColours(data: EventViewData) {
+  const p = data.palette;
+  const env = envelopeColourOf(data.envColour);
+  const calm = data.sensitive && !data.envColour;
+  return {
+    env,
+    metal: !!env.metal && !calm,
+    vars: {
+      "--op-env": calm ? p.main : env.paper,
+      "--op-env-ink": calm ? p.onMain : env.ink,
+      "--op-wax": calm ? (p.dark ? p.bg : p.accent) : env.wax,
+      "--op-wax-text": calm ? (p.dark ? p.main : p.onAccent) : env.waxText,
+    },
+  };
+}
+
+const isPortrait = (data: EventViewData) => !data.sensitive && envelopeShapeOf(data.envShape) === "portrait";
+
+// The front, as it arrives.
+function Front({ data, title, guest, stage }: { data: EventViewData; title: string; guest: string | null; stage: EnvelopeStage }) {
+  const toLine = envelopeTo(data, guest);
+  const fromLine = envelopeFrom(data);
+  const seal = initials(data, title);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.date);
+  const postmark = m ? [`${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}`, m[1]] : null;
+  // Whose it is, unless the From line has already said so.
+  const names = data.stars?.names.trim() || title;
+  const named = names.toLowerCase() !== fromLine.toLowerCase();
+  return (
+    <span className="op-front" data-named={named ? "" : undefined}>
+      {fromLine && <span className="op-from"><small>From</small><span>{fromLine}</span></span>}
+      {/* The stamp: the initials (owner, 23 Nov 2026: "S&V in the middle"), or a picture for a memorial. */}
+      <span className="op-stamp"><span className="op-stamp-art">
+        {data.sensitive || seal === "♥" ? <Icon name={STAMP[data.typeKey] ?? "heart"} className="" /> : <span className="op-stamp-ini" data-one={seal.length === 1 ? "" : undefined}>{seal.replace(/\s+/g, "")}</span>}
+      </span></span>
+      <span className="op-corner op-corner-l" />
+      <span className="op-corner op-corner-r" />
+      {postmark && <span className="op-postmark"><span>{postmark[0]}</span><span>{postmark[1]}</span></span>}
+      <span className="op-waves" />
+      <span className="op-label">
+        <span className="op-label-kind" data-long={envelopeLabel(data, stage).length > 22 ? "" : undefined}>{envelopeLabel(data, stage)}</span>
+        {named && <span className="op-label-names">{names}</span>}
+      </span>
+      <span className="op-address" data-long={Array.from(toLine).length > 24 ? "" : undefined}>
+        <small>To</small>
+        <span>{toLine}</span>
+      </span>
+    </span>
+  );
+}
+
+// A small picture of the closed envelope, exactly as it arrives, for the builder's Share screens.
+export function EnvelopeThumb({ data, title, stage = "page", to = null }: { data: EventViewData; title: string; stage?: EnvelopeStage; to?: string | null }) {
+  const portrait = isPortrait(data);
+  const { vars, metal } = envelopeColours(data);
+  const full = portrait ? 300 : 340;          // drawn at about a phone's size, then shrunk
+  const width = portrait ? 78 : 112;
+  const ratio = portrait ? 5 / 7 : 1.42;
+  return (
+    <span className={`op op-thumb ${eventFontVariables}`} aria-hidden="true" data-shape={portrait ? "portrait" : undefined} data-metal={metal ? "" : undefined}
+      style={{ ...eventVars(data.palette, data.textStyle, data.wash), ...vars, width, height: width / ratio } as CSSProperties}>
+      <span style={{ display: "block", width: full, transform: `scale(${width / full})`, transformOrigin: "0 0" }}>
+        <span className={`op-env${portrait ? " op-penv" : ""}`}><Front data={data} title={title} guest={to} stage={stage} /></span>
+      </span>
+    </span>
+  );
+}
+
+export function Opening({ data, title, to, id, preview, embedded = false, autoOpen, onDone, fx: fxChoice, stage = "page" }: Props) {
   const already = useSyncExternalStore(noop, () => !preview && !embedded && seen(id), () => false);
   // How it's closed: the gold wax seal, or a ribbon or bow that untie (Heirloom stage 2). Not for memorials.
   // Its shape: the tall portrait envelope (flagship designs, 6 Dec 2026) always has the wax
   // seal with a sprig, and the real card rises out of it. Not for memorials.
-  const portrait = !data.sensitive && envelopeShapeOf(data.envShape) === "portrait";
+  const portrait = isPortrait(data);
   const scene = portrait ? envelopeSceneOf(data.border, data.typeKey) : undefined;
   const fx: EnvelopeEffect[] = fxChoice ?? scene?.fx ?? ["sparkle"];
   const tie = data.sensitive || portrait ? null : envelopeSealOf(data.envSeal);
@@ -159,7 +233,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
       if (!preview) { try { sessionStorage.setItem(openedKey(id), "1"); } catch { /* fine */ } }
       setPhase(preview ? "closed" : "gone");
       preview?.();
-    }, quick ? 450 : portrait ? 2600 : tie ? 3300 : 2800);
+    }, quick ? 450 : portrait ? 3250 : tie ? 3300 : 2800);
   }
 
   // The website's phone opens by itself (embedded).
@@ -173,7 +247,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
 
   const p = data.palette;
   const bd = backdropOf(data.backdrop);
-  const env = envelopeColourOf(data.envColour);
+  const { env, metal, vars: colours } = envelopeColours(data);
   const decoChoice = envelopeDecoOf(data.envDeco);
   // Painted backgrounds that already have a frame or a trellis keep it; plain glows get ours.
   const ownArt = !!bd && (!!bd.frame || bd.group === "traditional" || bd.group === "yours" && !!bd.file && /frame/.test(bd.key));
@@ -186,51 +260,52 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
     "--op-sky": own ? `radial-gradient(ellipse 85% 55% at 50% 48%, color-mix(in srgb, ${env.sky} 72%, white), ${env.sky} 62%, color-mix(in srgb, ${env.sky} 84%, black))` : bd ? backdropImage(bd) : washCss(p, washOf(data.wash)) ?? (p.gradient ? `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}d9, ${p.bg}f2), ${p.gradient}` : `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}, ${p.bg})`),
     ...(scene ? { "--op-scene": `url(${scene.file})` } : {}),
     "--op-text": scene ? (scene.dark ? "#FFFFFF" : "#2A1A12") : own ? (env.dark ? "#FFFFFF" : "#2A1A12") : bd ? (bd.dark ? "#FFFFFF" : p.ink) : p.ink,
-    // The envelope: a rich colour with gold writing, a gold seal and a gold
-    // lining (catalog ENVELOPE_COLOURS; Royal red unless the host chose
-    // another), whatever the page's colours (owner, 23 Nov 2026). Memorials
-    // keep their own calm colours unless the family picks one.
-    "--op-env": data.sensitive && !data.envColour ? p.main : env.paper,
-    "--op-env-ink": data.sensitive && !data.envColour ? p.onMain : env.ink,
-    "--op-wax": data.sensitive && !data.envColour ? (p.dark ? p.bg : p.accent) : env.wax,
-    "--op-wax-text": data.sensitive && !data.envColour ? (p.dark ? p.main : p.onAccent) : env.waxText,
+    ...colours,
   } as CSSProperties;
   const guest = to?.trim() || null;
-  const toLine = envelopeTo(data, guest);
   const fromLine = envelopeFrom(data);
   const seal = initials(data, title);
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.date);
-  const postmark = m ? [`${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}`, m[1]] : null;
+  const kicker = stage === "live" ? "Order of the day" : stage === "after" ? "With thanks" : null;
+  const what = envelopeLabel(data, stage);
+  // Afterwards "… are getting married" would read oddly, so the later two say just the names.
+  const heading = kicker ? data.stars?.names.trim() || title : title;
 
   const envelope = showEnvelope ? (
-    <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-seal={tie ?? undefined} data-shape={portrait ? "portrait" : undefined} data-scene={scene ? "" : undefined} data-metal={env.metal && !(data.sensitive && !data.envColour) ? "" : undefined} data-embedded={embedded ? "" : undefined} style={vars}
-      role={embedded ? undefined : "dialog"} aria-modal={embedded ? undefined : true} aria-label={embedded ? undefined : "Your invitation"}>
+    <div className={`op ${eventFontVariables}`} data-op={preview ? "preview" : id} data-phase={phase} data-seal={tie ?? undefined} data-shape={portrait ? "portrait" : undefined} data-scene={scene ? "" : undefined} data-metal={metal ? "" : undefined} data-embedded={embedded ? "" : undefined} style={vars}
+      role={embedded ? undefined : "dialog"} aria-modal={embedded ? undefined : true} aria-label={embedded ? undefined : what}>
       <div className="op-sky" aria-hidden="true" data-deco={deco} data-pat={own ? env.pattern : "a"}>
         {!data.sensitive && <span className="op-glints" />}
         {deco && <span className="op-frame"><i /><i /><i /><i /><b /><b /><em /><em /></span>}
       </div>
       {/* The whole screen is the button: a tap anywhere opens it. */}
       <button ref={button} type="button" className="op-tap" onClick={open}
-        aria-label={`Open the invitation${guest ? ` for ${guest}` : ""}${fromLine ? ` from ${fromLine}` : ""}${data.music ? ", with music" : ""}`}>
+        aria-label={`Open the ${what.toLowerCase()}${guest ? ` for ${guest}` : ""}${fromLine ? ` from ${fromLine}` : ""}${data.music ? ", with music" : ""}`}>
         <span className="op-head" aria-hidden="true">
-          <span className="op-kicker">{data.sensitive ? "Please open" : "You’re invited"}</span>
-          <span className="op-title" data-long={Array.from(title).length > 34 ? "" : undefined}>{title}</span>
+          <span className="op-kicker">{kicker ?? (data.sensitive ? "Please open" : "You’re invited")}</span>
+          <span className="op-title" data-long={Array.from(heading).length > 34 ? "" : undefined}>{heading}</span>
         </span>
         {portrait ? (
         <span className="op-env op-penv" aria-hidden="true">
+          {/* The front is seen first; it turns over to the flap and seal. */}
+          <Front data={data} title={title} guest={guest} stage={stage} />
           <span className="op-pstage">
-            {/* The real invitation card, tucked in the pocket until it rises out */}
-            <span className="op-pslot"><span className="op-pcard"><EventView data={{ ...data, motion: false }} view="card" now={now} /></span></span>
+            {/* The card, tucked in the pocket until it rises out: the real invitation, or a plain one for the later two */}
+            <span className="op-pslot"><span className="op-pcard">
+              {kicker ? (
+                <span className="op-pplain">
+                  <span className="op-card-kicker">{kicker}</span>
+                  <span className="op-card-title">{heading}</span>
+                  {m && <span className="op-card-date">{formatDate(data.date)}</span>}
+                </span>
+              ) : <EventView data={{ ...data, motion: false }} view="card" now={now} />}
+            </span></span>
             <span className="op-pbody" />
-            {/* Names on the front, like the old envelope (owner, 12 Dec 2026): From above For,
-                so both the sender and the guest show before it's even opened. */}
-            {fromLine && <span className="op-pfrom"><small>From</small><span>{fromLine}</span></span>}
-            <span className="op-pto" data-long={Array.from(toLine).length > 24 ? "" : undefined}><small>For</small><span>{toLine}</span></span>
             <span className="op-flap op-pflap">
               <span className="op-flap-out op-pflap-out">
                 <span className="op-pwords">
-                  <span className="op-ptitle" data-long={Array.from(title).length > 26 ? "" : undefined}>{title}</span>
-                  {postmark && <span className="op-pdate">{formatDate(data.date)}</span>}
+                  <span className="op-ptitle" data-long={Array.from(heading).length > 26 ? "" : undefined}>{heading}</span>
+                  {m && <span className="op-pdate">{formatDate(data.date)}</span>}
                 </span>
               </span>
               <span className="op-flap-in" />
@@ -256,8 +331,8 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
           <span className="op-backside">
             <span className="op-back" />
             <span className="op-card">
-              <span className="op-card-kicker">{data.sensitive ? "Please join us" : "You’re invited"}</span>
-              <span className="op-card-title">{title}</span>
+              <span className="op-card-kicker">{kicker ?? (data.sensitive ? "Please join us" : "You’re invited")}</span>
+              <span className="op-card-title">{heading}</span>
               {data.date && <span className="op-card-date">{formatDate(data.date)}</span>}
             </span>
             <span className="op-pocket op-pocket-l" />
@@ -278,21 +353,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
             )}
           </span>
           {/* The front: what's seen first */}
-          <span className="op-front">
-            {fromLine && <span className="op-from"><small>From</small><span>{fromLine}</span></span>}
-            {/* The stamp: the initials (owner, 23 Nov 2026: "S&V in the middle"), or a picture for a memorial. */}
-            <span className="op-stamp"><span className="op-stamp-art">
-              {data.sensitive || seal === "♥" ? <Icon name={STAMP[data.typeKey] ?? "heart"} className="" /> : <span className="op-stamp-ini" data-one={seal.length === 1 ? "" : undefined}>{seal.replace(/\s+/g, "")}</span>}
-            </span></span>
-            <span className="op-corner op-corner-l" />
-            <span className="op-corner op-corner-r" />
-            {postmark && <span className="op-postmark"><span>{postmark[0]}</span><span>{postmark[1]}</span></span>}
-            <span className="op-waves" />
-            <span className="op-address" data-long={Array.from(toLine).length > 24 ? "" : undefined}>
-              <small>To</small>
-              <span>{toLine}</span>
-            </span>
-          </span>
+          <Front data={data} title={title} guest={guest} stage={stage} />
           <span className="op-hand">
             <span className="op-ripple" />
             <TapHand />

@@ -512,8 +512,8 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
 
 // The top of the page. A "hero" photo runs edge to edge ABOVE the border, so
 // the border frames the words and never sits under the picture.
-function Hero({ d, children, h = "h1" }: { d: EventViewData; children?: ReactNode; h?: "h1" | "h2" }) {
-  const kicker = d.sensitive ? "In loving memory" : isStationery(d.border) && d.scale !== "community" ? "You’re invited" : d.typeLabel;
+function Hero({ d, children, h = "h1", over }: { d: EventViewData; children?: ReactNode; h?: "h1" | "h2"; over?: string }) {
+  const kicker = over ? over : d.sensitive ? "In loving memory" : isStationery(d.border) && d.scale !== "community" ? "You’re invited" : d.typeLabel;
   const top = d.photoStyle === "hero" || d.photoStyle === "fade" || d.photoStyle === "curve";
   if (!d.cover && isStationery(d.border)) {
     return (
@@ -885,7 +885,7 @@ function After({ d, a, photos, thumb, h, builder, wall }: { d: EventViewData; a:
   const heading = d.sensitive ? "Photos and memories" : "Our best moments";
   return (
     <>
-      <Hero d={d} h={h}>
+      <Hero d={d} h={h} over="With thanks">
         <p className={s.body}>
           {main.post_event_thank_you}
           <Second text={second?.post_event_thank_you} lang={secondLang} />

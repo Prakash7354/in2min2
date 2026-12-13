@@ -375,6 +375,30 @@ export function previewDraft(d: Draft): Draft {
   return x;
 }
 
+// What a stage will look like before the host has written it (owner, 13 Dec
+// 2026: show "what they have so far, or an example", for confidence). Preview
+// only: nothing here is saved or published. `sample` says something was made up.
+export function exampleDraft(d: Draft, stage: "page" | "live" | "after"): { draft: Draft; sample: boolean } {
+  let x = previewDraft(d);
+  let sample = x !== d;
+  if (stage === "live" && x.toggles.schedule && !x.functions.some((f) => f.title.trim())) {
+    const dishes = DISHES[kindOf(x.eventType).dishes];
+    const menu = ["Starter", "Main", "Dessert", "Drinks"].flatMap((course) => dishes.filter(([c]) => c === course).slice(0, 1).map(([, dish]) => ({ course, dish })));
+    let served = false;
+    x = { ...x, functions: planFor(x).map((f) => {
+      if (!f.meal || served) return f;
+      served = true;
+      return { ...f, menu };
+    }) };
+    sample = true;
+  }
+  if (stage === "after" && !x.copy.post_event_thank_you.trim()) {
+    x = { ...x, copy: { ...x.copy, post_event_thank_you: suggestedWords(x).post_event_thank_you } };
+    sample = true;
+  }
+  return { draft: x, sample };
+}
+
 export function titleFor(d: Draft): string {
   const names = d.stars.names.trim();
   if (!names) return d.title;

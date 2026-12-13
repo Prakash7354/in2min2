@@ -310,6 +310,22 @@ export function envelopeFrom(d: Pick<EventViewData, "envFrom" | "credit" | "star
   return d.envFrom.trim() || d.credit?.name.trim() || d.stars?.names.trim() || d.organiser?.name.trim() || "";
 }
 
+// One envelope for all three stages; only the line on its front changes,
+// by kind of event and stage (owner, 13 Dec 2026).
+export type EnvelopeStage = "page" | "live" | "after";
+const KIND_WORDS: Record<string, string> = {
+  birthday: "Birthday", pasni: "Pasni", party: "Party", ceremony: "Ceremony", wedding: "Wedding", engagement: "Engagement",
+  anniversary: "Anniversary", bratabandha: "Bratabandha", reunion: "Reunion", mela: "Mela", sport: "Tournament",
+  charity: "Charity", community: "Community", christmas: "Christmas", "new-year": "New Year’s Eve", lhosar: "Lhosar",
+};
+export function envelopeLabel(d: Pick<EventViewData, "typeKey" | "sensitive">, stage: EnvelopeStage = "page"): string {
+  const part = stage === "live" ? "Order of the day" : stage === "after" ? "With thanks" : null;
+  if (d.sensitive) return part ?? "In loving memory";
+  const kind = KIND_WORDS[d.typeKey];
+  if (!part) return kind ? `${kind} invitation` : "Invitation";
+  return kind ? `${kind} · ${part}` : part;
+}
+
 // Three ways to invite (owner, 19 Nov 2026), and what the envelope says:
 // personal links carry each guest's own name; one shared link and an open
 // invitation say the host's "To" line.

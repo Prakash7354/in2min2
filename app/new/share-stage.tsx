@@ -9,11 +9,12 @@ import { AppIcon } from "@/components/app-icons";
 import { Icon, type IconName } from "@/components/icons";
 import { moments, type Moment } from "@/app/builder/share-links";
 import type { Draft } from "@/lib/draft";
+import type { EnvelopeStage } from "@/lib/event-view";
 import { tagged } from "@/lib/link-preview";
 import { copyLink, shareLink, whatsappUrl } from "@/lib/share";
 import { useB2 } from "./context";
-import type { Panel } from "./nav";
-import { previewAt } from "./panels/preview";
+import { EnvelopePeek, exampleLink } from "./envelope-peek";
+import { exampleDraft } from "./kinds";
 import { eventEnded, eventLink } from "./sheets";
 
 export type StageKey = "reminder" | "today" | "thanks";
@@ -30,7 +31,25 @@ const LOOK: Record<StageKey, { icon: IconName; title: string; when: string }> = 
   thanks: { icon: "heart", title: "Thank you", when: "Afterwards: your page is now the thank-you page." },
 };
 
-export function StageShare({ k, go }: { k: StageKey; go?: (panel: Panel | "preview-sheet") => void }) {
+const PEEK: Record<StageKey, EnvelopeStage> = { reminder: "page", today: "live", thanks: "after" };
+
+// Before publishing: the message and a sample address, so it's plain what will be sent.
+export function ExampleSend({ text, link, isPrivate }: { text: string; link: string; isPrivate: boolean }) {
+  return (
+    <>
+      {text && <p className="b2-msgtext">{text}{!isPrivate && <><br /><span>{link}</span></>}</p>}
+      <p className="b2-small"><strong style={{ color: "var(--b2-text)" }}>{isPrivate ? "Your page is private: each guest gets their own link." : "This is an example link."}</strong> {isPrivate ? "Send them once you publish." : "Your real one appears when you publish."}</p>
+      <button type="button" className="b2-btn b2-primary b2-block b2-wa" disabled><AppIcon app="whatsapp" bare size={22} />Send on WhatsApp</button>
+    </>
+  );
+}
+
+// The words and the link that will be sent.
+function Message({ text, url }: { text: string; url: string }) {
+  return <p className="b2-msgtext">{text}{url && <><br /><span>{url.replace(/^https?:\/\//, "").replace(/\?for=\w+/, "")}</span></>}</p>;
+}
+
+export function StageShare({ k }: { k: StageKey }) {
   const b = useB2();
   const { d, say } = b;
   const link = eventLink(d);
@@ -54,22 +73,21 @@ export function StageShare({ k, go }: { k: StageKey; go?: (panel: Panel | "previ
     <div className="b2-msg" data-stage={k} data-locked={!msg || waiting || gone ? "" : undefined}>
       <p className="b2-msgtitle"><Icon name={look.icon} className="" /><strong>{look.title}</strong></p>
       <p className="b2-small">{look.when}</p>
+      <EnvelopePeek stage={PEEK[k]} />
       {!link ? (
-        <p className="b2-small">Publish your page first; then you can send this from here.</p>
+        <ExampleSend text={moments(exampleDraft(d, "page").draft).find((x) => x.key === k)?.text ?? ""} link={exampleLink(d)} isPrivate={d.isPrivate} />
       ) : !m || !msg ? (
         <p className="b2-small">Add the date of your event first.</p>
       ) : gone ? (
         <p className="b2-small">The day has passed, so there is nothing to send here.</p>
       ) : waiting ? (
         <>
+          <Message text={msg.text} url={msg.url} />
           <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>Ready to send once the day is over.</p>
-          <div className="b2-chips">
-            <button type="button" className="b2-chip b2-chip-sm" onClick={() => { previewAt("after"); if (go) go("preview-sheet"); else b.open("preview"); }}>Preview the thank-you page</button>
-          </div>
         </>
       ) : (
         <>
-          <p className="b2-msgtext">{msg.text}</p>
+          <Message text={msg.text} url={msg.url} />
           {d.isPrivate && <p className="b2-small">Your page is private, so no general link is added: each guest uses their own.</p>}
           <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(msg.url, msg.text)} target="_blank" rel="noreferrer">
             <AppIcon app="whatsapp" bare size={22} />Send on WhatsApp

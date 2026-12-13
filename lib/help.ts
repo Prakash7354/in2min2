@@ -12,7 +12,7 @@
 import { FESTIVE_UNTIL, PLANS, formatPence, plan } from "@/lib/catalog";
 import type { StepIconKey } from "@/components/site/step-icon";
 
-export const HELP_UPDATED = "11 December 2026";
+export const HELP_UPDATED = "13 December 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -284,7 +284,8 @@ export const ARTICLES: Article[] = [
         "Under **Shape**, choose **Landscape** (like real post, with a stamp) or **Portrait** (tall, to fit a phone, with your real card rising out of it).",
         "Under **Round the envelope**, choose a pattern, or keep it plain.",
       ] },
-      { p: "The envelope has your names on the stamp. With a personal link, the guest’s own name is on the envelope." },
+      { p: "The envelope arrives front first, like real post: your names, a stamp with your initials, what it is (such as **Wedding invitation**) and who it is for. With a personal link, the guest’s own name is on it. A tap turns it over and opens it." },
+      { p: "One envelope serves all three stages. On the day it says **Order of the day** and afterwards **With thanks**, with the kind of event in front, such as **Wedding · With thanks**." },
       { p: "Christmas invitations start with the portrait envelope on a Christmas table. You can change it at any time." },
       { p: "A portrait envelope sits on a scene that goes with the design: a candlelit table for Christmas, a wine-red velvet table with roses for the **Blush rose** border, a candlelit walnut table with dahlias for the **Crimson dahlia** border, a midnight-blue velvet table with hydrangeas for the **Blue garden** border, and a plum velvet table with sunflowers and gold stars for the **Birthday blooms** border. When a guest taps, the seal breaks with a burst of tiny gold and white sparks. With Blush rose, Crimson dahlia and Blue garden there is also a soft glow and falling petals; Birthday blooms throws confetti. The scene and the sparks come with the design, so you can’t change them yet." },
       { p: "To change who it is **From** and **To**, tap **Who’s invited**." },
@@ -435,6 +436,7 @@ export const ARTICLES: Article[] = [
         "The message is ready to send. Choose your group or person and send.",
       ] },
       { p: "**Copy link** puts the link on your phone so you can paste it anywhere." },
+      { p: "Beside each message is a small picture of the envelope it arrives in. **Tap it** to see exactly what your guests get: the envelope, then the page. Before you publish you see an example link, and anything you have not written yet is filled with a sample so you can see how it will look." },
       { p: "Share has one ready-made message for each stage: **1 · Invitation** (with an optional reminder for the day before), **2 · On the day** and **3 · After the day**. The same boxes are at the end of each stage’s screen. For a private event, only each guest’s own link opens the page, so Share points you to the personal invitations." },
       { p: "It is the **same link** every time. On the day, your page has four tabs: **Welcome**, **Programme**, **Menu** and **Live** (Menu only when you have added dishes). **Live** is where the photos, loves and comments are. After any change, tap **Save and update my page** at the bottom: until then guests and printing see the old page. **Welcome** has its own heading, words (you can **Write with AI**), note and photos, apart from the invitation: open the **On the day page**, tap **Welcome** and fill what you like. Leave a box empty and a ready-made line (or your invitation’s photos) is used. For your own photos, tap a photo to **Replace** or **Remove** it or **Make it the big one**, or tap **Add photos**: five in all. Changing them here leaves the invitation’s photos as they are. The three buttons above the preview, **1 · Invitation**, **2 · On the day** and **3 · After**, match the three stages on Home. The builder’s **On the day page** has the same four parts: open one to build it, and the preview beside it (or **See this page** on a phone) shows that tab. In **Menu**, choose a meal, type its dishes and mark them **V**, **VG** or **GF**. **Live** has the code guests scan, the photo link, the TV address and the photo rules. To put the day on paper, see [Print or save your programme](/help/print-programme). After the event it becomes the thank-you page." },
       { p: "The **thank-you page** has your photo and thank-you words, then the **12 best photos**, your signature and the comments. To build it, tap **After the day page** on Home, under **3 · After the day**. Its four parts are **Thank-you words**, **Best 12 photos** (chosen for you: your favourites, then the most loved; tap a photo to **Replace** or **Remove** it), **Signature** (filled in from **People**; a change here changes the thank-you page only) and **Comments**. The last part ends with **Send on WhatsApp**, which unlocks once the day is over." },

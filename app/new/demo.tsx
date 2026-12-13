@@ -6,20 +6,23 @@
 // link. The welcome plays a sample wedding; the Ready screen plays the
 // host's own event. Closing it stops the music.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { createPortal } from "react-dom";
 import EventView from "@/components/event/event-view";
 import { stopMusic } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon } from "@/components/icons";
 import { applyType, newDraft, type Draft } from "@/lib/draft";
-import type { EventViewData } from "@/lib/event-view";
+import type { EnvelopeStage, EventViewData } from "@/lib/event-view";
 import { suggestedWords } from "./kinds";
 import { lockScroll } from "@/lib/scroll-lock";
 
-export function GuestDemo({ data, title, to, now, onClose, action }: {
+export function GuestDemo({ data, title, to, now, onClose, action, stage = "page", wall, note }: {
   data: EventViewData; title: string; to?: string | null; now: number; onClose: () => void;
   action?: { label: string; run: () => void };
+  stage?: EnvelopeStage;               // the invitation, on the day, or the thank-you
+  wall?: ComponentProps<typeof EventView>["wall"];
+  note?: string;                       // shown over the page, e.g. that some words are examples
 }) {
   // Without the envelope, guests go straight to the page.
   const [opened, setOpened] = useState(!data.envelope);
@@ -38,7 +41,10 @@ export function GuestDemo({ data, title, to, now, onClose, action }: {
   if (!root) return null;
   return createPortal(
     <div className="b2-demo" role="dialog" aria-modal="true" aria-label="What your guests get">
-      <div className="b2-demo-page"><EventView data={data} view="page" now={now} /></div>
+      <div className="b2-demo-page">
+        {note && <p className="b2-demo-note">{note}</p>}
+        <EventView data={data} view={stage} now={now} wall={wall} builder />
+      </div>
       {opened && (
         <>
           <button type="button" className="b2-round b2-demo-x" onClick={close} aria-label="Close"><Icon name="close" className="" /></button>
@@ -48,7 +54,7 @@ export function GuestDemo({ data, title, to, now, onClose, action }: {
           </div>
         </>
       )}
-      {!opened && <Opening data={{ ...data, envelope: true }} title={title} to={to} id="demo" preview={() => setOpened(true)} />}
+      {!opened && <Opening data={{ ...data, envelope: true }} title={title} to={to} id="demo" stage={stage} preview={() => setOpened(true)} />}
     </div>,
     root,
   );
