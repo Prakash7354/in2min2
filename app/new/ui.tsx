@@ -403,8 +403,8 @@ export function PanelHead({ icon, title, line, group }: { icon: IconName; title:
 export function HeartEnvelope() {
   return (
     <span className="b2-watch-env" aria-hidden="true">
-      <svg viewBox="-180 -165 360 290">
-        <path d="M0,95 C-40,60 -150,5 -150,-55 C-150,-105 -115,-135 -72,-135 C-40,-135 -12,-118 0,-90 C12,-118 40,-135 72,-135 C115,-135 150,-105 150,-55 C150,5 40,60 0,95Z" fill="#E0405E" stroke="#0F2A52" strokeWidth="30" strokeLinejoin="round" />
+      <svg viewBox="-150 -135 300 230">
+        <path d="M0,95 C-40,60 -150,5 -150,-55 C-150,-105 -115,-135 -72,-135 C-40,-135 -12,-118 0,-90 C12,-118 40,-135 72,-135 C115,-135 150,-105 150,-55 C150,5 40,60 0,95Z" fill="currentColor" />
       </svg>
     </span>
   );

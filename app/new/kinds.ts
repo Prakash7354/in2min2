@@ -516,14 +516,83 @@ export const DISHES: Record<Kind["dishes"], [string, string][]> = {
 // warm; the AI writes richer ones (in two languages if wanted) once the host
 // signs in. Date, time and place are left out: the page shows them anyway.
 
+// The words when no names have been typed yet, so they never read "Wedding invite you".
+const UNNAMED: Record<string, [string, string]> = {
+  party: ["Party", "our party"], ceremony: ["Family ceremony", "our family ceremony"], christmas: ["Christmas party", "our Christmas party"],
+  reunion: ["Reunion", "our reunion"], corporate: ["Our event", "our event"], sport: ["Sports tournament", "the tournament"],
+  charity: ["Charity event", "our charity event"], community: ["Community event", "our community event"], mela: ["Mela", "our Mela"],
+  lhosar: ["Lhosar celebration", "Lhosar"],
+};
+function namelessWords(type: string | null | undefined, m: string): EventCopy | null {
+  const nth = m ? `${m} ` : "";
+  switch (type) {
+    case "wedding": return {
+      card_headline: "Our wedding",
+      card_invite_body: "Together with our families, we invite you to celebrate our wedding. Your love and blessings would mean the world to us.",
+      landing_page_story: "We are getting married, and we would love you to be part of our special day.\n\nPlease join us for the ceremony and the celebrations afterwards, and let us know if you can come.",
+      guest_note_box: "Please let us know if you can come, so we can plan the seating and the food.",
+      post_event_thank_you: "Thank you for celebrating with us! Your love and blessings made the day unforgettable.",
+    };
+    case "engagement": return {
+      card_headline: "Our engagement",
+      card_invite_body: "We are engaged! Please join us to celebrate this happy news together.",
+      landing_page_story: "We’re delighted to share that we are engaged.\n\nPlease join us to celebrate, and to share your blessings for the years ahead.",
+      guest_note_box: "Please let us know if you can come.",
+      post_event_thank_you: "Thank you for celebrating our engagement with us!",
+    };
+    case "anniversary": return {
+      card_headline: "Our anniversary",
+      card_invite_body: `Please join us to celebrate our ${nth}wedding anniversary. Years of love deserve a celebration!`,
+      landing_page_story: `We are celebrating our ${nth}wedding anniversary, and we’d love you to celebrate with us.\n\nCome and share the memories, the food and a toast to many more happy years.`,
+      guest_note_box: "Please let us know if you can come.",
+      post_event_thank_you: "Thank you for celebrating our anniversary with us!",
+    };
+    case "birthday": return {
+      card_headline: "Birthday party",
+      card_invite_body: `Come and celebrate a special ${nth}birthday with us. There’ll be food, fun and cake, and we’d love you to be there.`,
+      landing_page_story: `We’re celebrating a special ${nth}birthday, and it wouldn’t be the same without you.\n\nCome hungry and ready for fun. Please let us know if you can make it, so we can plan the food.`,
+      guest_note_box: "Please let us know if you can come, so we can plan the food.",
+      post_event_thank_you: "Thank you for coming to the birthday party! It meant so much to have you there.",
+    };
+    case "pasni": return {
+      card_headline: "Our little one’s Pasni",
+      card_invite_body: "With joy and blessings, we invite you to our little one’s Pasni, the rice-feeding ceremony. Please join us and share your blessings.",
+      landing_page_story: "Our family warmly invites you to our little one’s Pasni, as we celebrate the first taste of rice.\n\nPlease come and share your blessings, then stay for lunch with us.",
+      guest_note_box: "Please let us know if you can come, so we can plan the lunch.",
+      post_event_thank_you: "Thank you for coming to our little one’s Pasni and for your blessings. It meant so much to our family.",
+    };
+    case "bratabandha": return {
+      card_headline: "Our son’s Bratabandha",
+      card_invite_body: "We warmly invite you to our son’s Bratabandha, the sacred thread ceremony. Your presence and blessings would mean a great deal to our family.",
+      landing_page_story: "Our family is proud to invite you to our son’s Bratabandha.\n\nPlease join us for the ceremony and for lunch afterwards, and share your blessings.",
+      guest_note_box: "Please let us know if you can come, so we can plan the lunch.",
+      post_event_thank_you: "Thank you for joining us for our son’s Bratabandha and for your blessings.",
+    };
+    case "memorial": return {
+      card_headline: "In loving memory",
+      card_invite_body: "With love and gratitude, we invite family and friends to join us to remember someone very dear to us.",
+      landing_page_story: "We are gathering to remember someone very dear to us, and to give thanks for a life that meant so much to so many.\n\nFamily and friends are welcome to join us, to share memories and to support one another.",
+      guest_note_box: "",
+      post_event_thank_you: "Thank you for being with us, and for your kind words and support.",
+    };
+    default: return null;
+  }
+}
+
 export function suggestedWords(d: Draft): EventCopy {
-  const t = eventType(d.eventType);
   const names = d.stars.names.trim();
-  const title = d.title.trim() || names || t?.label || "our event";
+  // Nothing typed yet: sentences say "our party", never "join us for Party".
+  const [heading, ours] = UNNAMED[d.eventType ?? ""] ?? (d.scale === "community" ? ["Community day", "our community day"] : ["Our event", "our event"]);
+  const typed = d.title.trim() || names;
+  const title = typed || heading;
+  const it = typed || ours;
+  const It = it.charAt(0).toUpperCase() + it.slice(1);
   const who = names || title;
   const m = d.milestone ?? "";
   const year = d.date ? Number(d.date.slice(0, 4)) + (d.date.slice(5, 7) === "12" ? 1 : 0) : new Date().getFullYear() + 1;
   const c: EventCopy = (() => {
+    const unnamed = names ? null : namelessWords(d.eventType, m);
+    if (unnamed) return unnamed;
     switch (d.eventType) {
       case "birthday": return {
         card_headline: m ? `${who} is ${m.replace(/\D/g, "")}!` : `${who}’s birthday!`,
@@ -548,10 +617,10 @@ export function suggestedWords(d: Draft): EventCopy {
       };
       case "ceremony": return {
         card_headline: title,
-        card_invite_body: `You’re warmly invited to join us for ${title}. Please come and share the blessings with our family.`,
-        landing_page_story: `We would be honoured to have you with us for ${title}.\n\nPlease join us for the ceremony and stay for food afterwards.`,
+        card_invite_body: `You’re warmly invited to join us for ${it}. Please come and share the blessings with our family.`,
+        landing_page_story: `We would be honoured to have you with us for ${it}.\n\nPlease join us for the ceremony and stay for food afterwards.`,
         guest_note_box: "Please let us know if you can come, so we can plan the food.",
-        post_event_thank_you: `Thank you for joining us for ${title} and for your blessings.`,
+        post_event_thank_you: `Thank you for joining us for ${it} and for your blessings.`,
       };
       case "wedding": return {
         card_headline: who,
@@ -583,8 +652,8 @@ export function suggestedWords(d: Draft): EventCopy {
       };
       case "christmas": return {
         card_headline: title,
-        card_invite_body: `Join us for ${title}! Good food, good company and plenty of festive cheer.`,
-        landing_page_story: `Christmas is better together, so we’d love you to join us for ${title}.\n\nCome for the food and stay for the fun. Please let us know if you can make it.`,
+        card_invite_body: `Join us for ${it}! Good food, good company and plenty of festive cheer.`,
+        landing_page_story: `Christmas is better together, so we’d love you to join us for ${it}.\n\nCome for the food and stay for the fun. Please let us know if you can make it.`,
         guest_note_box: "Please let us know if you can come, so we can plan the food.",
         post_event_thank_you: `Thank you for celebrating Christmas with us! Wishing you a very happy New Year.`,
       };
@@ -597,51 +666,51 @@ export function suggestedWords(d: Draft): EventCopy {
       };
       case "reunion": return {
         card_headline: title,
-        card_invite_body: `It’s time to get together again! Join us for ${title}: old friends, good food and plenty of stories.`,
-        landing_page_story: `We’re bringing everyone together again for ${title}.\n\nCome and catch up with old friends, share the memories and make some new ones. Please let us know if you can come.`,
+        card_invite_body: `It’s time to get together again! Join us for ${it}: old friends, good food and plenty of stories.`,
+        landing_page_story: `We’re bringing everyone together again for ${it}.\n\nCome and catch up with old friends, share the memories and make some new ones. Please let us know if you can come.`,
         guest_note_box: "Please let us know if you can come, so we can plan the food.",
-        post_event_thank_you: `Thank you for coming to ${title}! It was wonderful to see everyone together again.`,
+        post_event_thank_you: `Thank you for coming to ${it}! It was wonderful to see everyone together again.`,
       };
       case "corporate": return {
         card_headline: title,
-        card_invite_body: `You are warmly invited to ${title}. An evening to celebrate our achievements, thank our people and look ahead together.`,
-        landing_page_story: `We would be delighted if you could join us for ${title}.\n\nIt is a chance to come together, celebrate the year and recognise the people who made it. Please let us know if you can attend, and tell us about any food needs.`,
+        card_invite_body: `You are warmly invited to ${it}. An evening to celebrate our achievements, thank our people and look ahead together.`,
+        landing_page_story: `We would be delighted if you could join us for ${it}.\n\nIt is a chance to come together, celebrate the year and recognise the people who made it. Please let us know if you can attend, and tell us about any food needs.`,
         guest_note_box: "Please let us know if you can attend, and any food needs.",
-        post_event_thank_you: `Thank you for joining us for ${title}. It was a pleasure to celebrate with you.`,
+        post_event_thank_you: `Thank you for joining us for ${it}. It was a pleasure to celebrate with you.`,
       };
       case "sport": return {
         card_headline: title,
-        card_invite_body: `${title} is coming! Teams, fans and families are all welcome. Come and cheer them on.`,
-        landing_page_story: `${title} brings teams and supporters together for a day of great sport.\n\nCome and cheer on the teams, and enjoy the food and the atmosphere. Everyone is welcome.`,
+        card_invite_body: `${It} is coming! Teams, fans and families are all welcome. Come and cheer them on.`,
+        landing_page_story: `${It} brings teams and supporters together for a day of great sport.\n\nCome and cheer on the teams, and enjoy the food and the atmosphere. Everyone is welcome.`,
         guest_note_box: "",
-        post_event_thank_you: `Thank you to every team, supporter and helper who made ${title} such a great day!`,
+        post_event_thank_you: `Thank you to every team, supporter and helper who made ${it} such a great day!`,
       };
       case "charity": return {
         card_headline: title,
-        card_invite_body: `Join us for ${title} and help us raise money for a good cause. Everyone is welcome.`,
-        landing_page_story: `${title} is our chance to come together and make a difference.\n\nEveryone who joins in helps. Bring your friends and family, and help us make it a success.`,
+        card_invite_body: `Join us for ${it} and help us raise money for a good cause. Everyone is welcome.`,
+        landing_page_story: `${It} is our chance to come together and make a difference.\n\nEveryone who joins in helps. Bring your friends and family, and help us make it a success.`,
         guest_note_box: "",
-        post_event_thank_you: `Thank you to everyone who joined ${title}. Together we made a real difference.`,
+        post_event_thank_you: `Thank you to everyone who joined ${it}. Together we made a real difference.`,
       };
       case "lhosar": return {
         card_headline: title,
-        card_invite_body: `Join us to celebrate ${title} with prayers, blessings, cultural dances and food. Everyone is welcome.`,
-        landing_page_story: `${title} brings our community together to welcome the new year.\n\nJoin us for prayers and blessings, cultural programmes, dances and food. Everyone is welcome.`,
+        card_invite_body: `Join us to celebrate ${it} with prayers, blessings, cultural dances and food. Everyone is welcome.`,
+        landing_page_story: `${It} brings our community together to welcome the new year.\n\nJoin us for prayers and blessings, cultural programmes, dances and food. Everyone is welcome.`,
         guest_note_box: "",
         post_event_thank_you: "Thank you for celebrating Lhosar with us! Wishing you and your family a happy and healthy new year.",
       };
       default: return d.scale === "community" ? {
         card_headline: title,
-        card_invite_body: `Everyone is welcome at ${title}! Music, food, culture and fun for all the family.`,
-        landing_page_story: `${title} brings our community together for a day to remember.\n\nEveryone is welcome, so bring your family and friends.`,
+        card_invite_body: `Everyone is welcome at ${it}! Music, food, culture and fun for all the family.`,
+        landing_page_story: `${It} brings people together for a day to remember.\n\nEveryone is welcome, so bring your family and friends.`,
         guest_note_box: "",
-        post_event_thank_you: `Thank you to everyone who came to ${title} and made it so special!`,
+        post_event_thank_you: `Thank you to everyone who came to ${it} and made it so special!`,
       } : {
         card_headline: title,
-        card_invite_body: `You’re invited! Come and join us for ${title}: good food, good company and plenty of fun.`,
-        landing_page_story: `We’re having ${title}, and it wouldn’t be the same without you.\n\nCome along, and please let us know if you can make it.`,
+        card_invite_body: `You’re invited! Come and join us for ${it}: good food, good company and plenty of fun.`,
+        landing_page_story: `We’re having ${it}, and it wouldn’t be the same without you.\n\nCome along, and please let us know if you can make it.`,
         guest_note_box: "Please let us know if you can come.",
-        post_event_thank_you: `Thank you for coming to ${title}! It was lovely to have you with us.`,
+        post_event_thank_you: `Thank you for coming to ${it}! It was lovely to have you with us.`,
       };
     }
   })();
