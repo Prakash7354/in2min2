@@ -23,8 +23,8 @@ import type { Panel } from "./nav";
 import { setStage, useDayPart, useStage } from "./day-focus";
 import { StageBar } from "./stage-bar";
 import { ExampleSend, messageFor, StageShare } from "./share-stage";
-import { EnvelopePeek, exampleLink } from "./envelope-peek";
-import { exampleDraft } from "./kinds";
+import { EnvelopePeek } from "./envelope-peek";
+import { SendPreview } from "./send-preview";
 import { useWallPreview } from "./wall-preview";
 import { DRAFT } from "@/components/legal/legal-page";
 import { EventsBody } from "./events";
@@ -100,8 +100,7 @@ function ShareBody() {
       <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("publish")}>Check and publish</button>
       <section className="b2-invite">
         <p className="b2-kicker">1 · Invitation · send this first</p>
-        <EnvelopePeek stage="page" />
-        <ExampleSend text={moments(exampleDraft(b.d, "page").draft)[0].text} link={exampleLink(b.d)} isPrivate={b.d.isPrivate} />
+        <ExampleSend message="invite" />
       </section>
       <StageShare k="reminder" />
       <p className="b2-kicker" style={{ marginTop: 6 }}>2 · On the day</p>
@@ -159,15 +158,15 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
         <p className="b2-kicker">1 · Invitation · send this first</p>
         <h3 className="b2-h3">{community ? "Your event page" : sensitive ? "The details, for family and friends" : "Your invitation"}</h3>
         <p className="b2-small">{d.toggles.rsvp ? (sensitive ? "Guests open it and let the family know if they can come." : "Guests open the invitation and reply on it: yes, no or maybe.") : "Guests open it for all the details."}</p>
-        <EnvelopePeek stage="page" />
         {d.isPrivate ? (
           <>
+            <EnvelopePeek stage="page" />
             <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>Your page is private: only each guest’s own link opens it.</p>
             <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("guests")}><Icon name="user" className="" />Send personal invitations</button>
           </>
         ) : (
           <>
-        <p className="b2-msgtext">{invite.text}<br /><span>{bare(link)}</span></p>
+        <SendPreview message="invite" text={invite.text} url={link} />
         <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(link, invite.text)} target="_blank" rel="noreferrer"
           style={{ position: "relative" }} onClick={() => markHint("share-send")}>
           <AppIcon app="whatsapp" bare size={22} />Send on WhatsApp

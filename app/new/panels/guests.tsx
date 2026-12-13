@@ -16,14 +16,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { AppIcon } from "@/components/app-icons";
-import { Opening } from "@/components/event/opening";
-import { replyByWords, toViewData, unpublishedChanges } from "@/lib/draft";
+import { replyByWords, toViewData, unpublishedChanges, type Draft } from "@/lib/draft";
 import { defaultTo, envelopeFrom, formatDate, TO_LINES, type InviteWay } from "@/lib/event-view";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
 import { StageShare } from "../share-stage";
+import { SendPreview } from "../send-preview";
+import { exampleLink } from "../envelope-peek";
+import { exampleDraft } from "../kinds";
 import { moments } from "@/app/builder/share-links";
 import { eventLink } from "../sheets";
 import { Note, Section } from "../ui";
@@ -43,11 +45,9 @@ export function GuestsPanel() {
   const { d, update } = b;
   const data = toViewData(d);
   const way: InviteWay = d.inviteWay ?? (d.scale === "community" ? "open" : "personal");
-  const [seeing, setSeeing] = useState<string | null | false>(false);
   const [guestName, setGuestName] = useState("");
   const fromAuto = envelopeFrom({ ...data, envFrom: "" });
   const fromChoices = [...new Set([data.credit?.name, d.stars.names, ...d.family.map((f) => f.names), d.organiserName].map((s) => s?.trim()).filter((s): s is string => !!s))].slice(0, 4);
-  const title = data.copy.card_headline || data.title || "Your event";
 
   return (
     <PanelShell icon="envelope" title="Who's invited" line="Choose how you're inviting. Your envelope says who it's from and who it's to, like real post." peek>
@@ -85,14 +85,7 @@ export function GuestsPanel() {
       {way === "personal" ? <Personal name={guestName} onNameChange={setGuestName} /> : <ToLine way={way} />}
       <StageShare k="reminder" />
 
-      <button type="button" className="b2-btn b2-secondary" onClick={() => setSeeing(way === "personal" ? (guestName.trim() || "Maya & family") : null)}>
-        <Icon name="eye" className="" />See the envelope
-      </button>
-      {!d.envelope && <Note>The envelope is switched off, so guests go straight to the invitation. Switch it on in Look › Envelope.</Note>}
       {d.eventId && unpublishedChanges(d) && <p className="b2-small">Changes to From and To reach guests when you tap <strong>Update my page</strong> on Home.</p>}
-      {seeing !== false && (
-        <Opening data={{ ...data, envelope: true }} title={title} to={seeing} id="preview" preview={() => setSeeing(false)} />
-      )}
     </PanelShell>
   );
 }
@@ -106,7 +99,7 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
   const current = d.envTo?.trim() || defaultTo(data);
   const own = !choices.includes(current);
   const link = eventLink(d);
-  const message = moments(d)[0].text;   // the same words as on the Share screen
+  const message = moments(link ? d : exampleDraft(d, "page").draft)[0].text;   // the same words as on the Share screen
   return (
     <Section icon="envelope" title="To" line={way === "open" ? "Who the open invitation is for. Anyone with the link can open it." : "What the envelope says for everyone who opens the shared link."}>
       <div className="b2-chips" role="radiogroup" aria-label="To">
@@ -121,6 +114,7 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
         <input className="b2-input" value={(d.envTo ?? "").trimStart()} maxLength={60} aria-label="Your own To line" placeholder="e.g. All our friends at the gym"
           onChange={(e) => update((x) => ({ ...x, envTo: e.target.value || " " }))} />
       )}
+      {!d.isPrivate && <SendPreview message="invite" text={message} url={link ?? exampleLink(d)} />}
       {d.isPrivate ? null : link ? (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <a className="b2-btn b2-primary" href={whatsappUrl(link, message)} target="_blank" rel="noreferrer"><AppIcon app="whatsapp" bare size={20} />Send on WhatsApp</a>
@@ -134,6 +128,23 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
       )}
       {d.isPrivate && <Note tone="warn">Your page is private, so a shared link won&apos;t open it. Choose Personal, or make the page public in Settings.</Note>}
     </Section>
+  );
+}
+
+// The words each guest gets with their own link.
+const personalMessage = (d: Draft, name: string) =>
+  `Dear ${name},\nYou're invited: ${d.title.trim() || "our event"}${d.date ? `, ${formatDate(d.date)}` : ""}. This is your own invitation, with your name on it. Please tap to open it and let us know if you can come${replyByWords(d)}:`;
+
+// One preview for them all: the name typed, else the first guest's, else an example.
+function PersonalPreview({ name }: { name: string }) {
+  const { d } = useB2();
+  const link = eventLink(d);
+  const shown = link ? d : exampleDraft(d, "page").draft;
+  return (
+    <>
+      <p className="b2-small">Each guest gets their own name and link. Shown here for <strong>{name}</strong>.</p>
+      <SendPreview message="invite" text={personalMessage(shown, name)} url={`${link ?? exampleLink(d)}?g=their-own-code`} to={name} />
+    </>
   );
 }
 
@@ -166,6 +177,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
   if (!d.eventId) {
     return (
       <Section icon="user" title="Personal invitations">
+        <PersonalPreview name={name.trim() || "Maya & family"} />
         <Note>Publish your page first. Then add your guests here, and send each one their own link.</Note>
         <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}>Check and publish</button>
       </Section>
@@ -174,6 +186,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
   if (!b.session) {
     return (
       <Section icon="user" title="Personal invitations">
+        <PersonalPreview name={name.trim() || "Maya & family"} />
         <Note>Sign in to add your guests.</Note>
         <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to add your guests and send their links.")}>Sign in</button>
       </Section>
@@ -205,8 +218,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
 
   const base = `${window.location.origin}${d.shortPath ?? d.publishedPath ?? ""}`;
   const linkFor = (g: Guest) => `${base}?g=${g.invite_token}`;
-  const title = d.title.trim() || "our event";
-  const message = (g: Guest) => `Dear ${g.full_name},\nYou're invited: ${title}${d.date ? `, ${formatDate(d.date)}` : ""}. This is your own invitation, with your name on it. Please tap to open it and let us know if you can come${replyByWords(d)}:`;
+  const message = (g: Guest) => personalMessage(d, g.full_name);
   async function sent(g: Guest) {
     if (g.invited_at) return;
     await supabase().from("guest_crm").update({ invited_at: new Date().toISOString() }).eq("id", g.id);
@@ -254,6 +266,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
         </div>
       )}
       {problem && <Note tone="warn">{problem}</Note>}
+      <PersonalPreview name={name.trim() || rows?.[0]?.full_name || "Maya & family"} />
       {rows && rows.length > 0 && (
         <>
           <p className="b2-small">

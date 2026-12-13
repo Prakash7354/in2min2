@@ -13,7 +13,7 @@ import { GuestDemo } from "./demo";
 import { exampleDraft, suggestedSlug } from "./kinds";
 import { useWallPreview } from "./wall-preview";
 
-export function EnvelopePeek({ stage }: { stage: EnvelopeStage }) {
+export function EnvelopePeek({ stage, to = null }: { stage: EnvelopeStage; to?: string | null }) {
   const { d, now } = useB2();
   const wall = useWallPreview();
   const [open, setOpen] = useState(false);
@@ -23,16 +23,16 @@ export function EnvelopePeek({ stage }: { stage: EnvelopeStage }) {
   const what = envelopeLabel(data, stage);
   return (
     <>
-      <button type="button" className="b2-peek" onClick={() => setOpen(true)} aria-label={`See the ${what.toLowerCase()} as your guests get it`}>
-        <span className="b2-peekpic" data-off={data.envelope ? undefined : ""}><EnvelopeThumb data={data} title={data.title || title} stage={stage} /></span>
-        <span className="b2-peekwords">
+      <button type="button" className="b2-envpeek" onClick={() => setOpen(true)} aria-label={`See the ${what.toLowerCase()} as your guests get it`}>
+        <span className="b2-envpeek-pic" data-off={data.envelope ? undefined : ""}><EnvelopeThumb data={data} title={data.title || title} stage={stage} to={to} /></span>
+        <span className="b2-envpeek-words">
           <strong>{what}</strong>
           <span>{data.envelope ? "Tap to open it, as your guests will" : "Envelope off: guests go straight to the page. Switch it on in Look"}</span>
           {sample && <em>Some of it is an example for now</em>}
         </span>
       </button>
       {open && (
-        <GuestDemo data={data} title={data.title || title} to={null} now={now} stage={stage} wall={stage === "page" ? undefined : wall}
+        <GuestDemo data={data} title={data.title || title} to={to} now={now} stage={stage} wall={stage === "page" ? undefined : wall}
           note={sample ? "Example: the parts you haven’t written yet are filled with samples. Your guests see only your own." : undefined}
           onClose={() => setOpen(false)} />
       )}
