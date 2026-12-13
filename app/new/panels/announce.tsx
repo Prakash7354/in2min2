@@ -6,14 +6,13 @@
 // one tap sends it on WhatsApp too. Quick choices fill the box; the host
 // finishes the sentence. Up to 10 a day.
 
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { AppIcon } from "@/components/app-icons";
 import { Icon, type IconName } from "@/components/icons";
 import { eventType } from "@/lib/catalog";
 import type { AnnouncementKind } from "@/lib/live";
 import { timeAgo } from "@/lib/live";
 import { tagged } from "@/lib/link-preview";
-import { whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { useB2 } from "../context";
 import { SendBox } from "../send-box";
@@ -48,6 +47,7 @@ export function AnnouncePanel() {
   const [kind, setKind] = useState<AnnouncementKind>("info");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sending, setSending] = useState<string | null>(null);   // the older update whose preview is open
   const [now] = useState(() => Date.now());
   const link = eventLink(d);
 
@@ -136,21 +136,28 @@ export function AnnouncePanel() {
 
       <Section icon="list" title="Posted" line={rows?.length ? "Newest first. Guests see the newest in full; earlier ones fold away." : "Nothing yet."}>
         {rows?.map((a) => (
-          <div key={a.id} className="b2-update" data-tone={a.kind === "urgent" ? "todo" : "info"}>
+          <Fragment key={a.id}>
+          <div className="b2-update" data-tone={a.kind === "urgent" ? "todo" : "info"}>
             <span className="b2-ico b2-ico-soft" aria-hidden="true"><Icon name="megaphone" className="" /></span>
             <div style={{ display: "grid", gap: 6, flex: 1, minWidth: 0 }}>
               <span className="b2-small">{KINDS.find((k) => k.key === a.kind)?.label} · {timeAgo(a.created_at, now)}</span>
               <span style={{ overflowWrap: "anywhere" }}>{a.body}</span>
               <span className="b2-chips">
                 {link && (
-                  <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(d.isPrivate ? "" : tagged(link, "update"), a.body)} target="_blank" rel="noreferrer">
+                  <button type="button" className="b2-chip b2-chip-sm b2-wa" aria-expanded={sending === a.id} onClick={() => setSending(sending === a.id ? null : a.id)}>
                     <AppIcon app="whatsapp" bare size={18} />WhatsApp
-                  </a>
+                  </button>
                 )}
                 <button type="button" className="b2-chip b2-chip-sm" onClick={() => void remove(a.id)}><Icon name="trash" className="" />Remove</button>
               </span>
             </div>
           </div>
+          {link && sending === a.id && (
+            <SendBox url={d.isPrivate ? "" : tagged(link, "update")} text={a.body}>
+              <SendPreview message="update" text={a.body} url={d.isPrivate ? "" : tagged(link, "update")} />
+            </SendBox>
+          )}
+          </Fragment>
         ))}
       </Section>
     </PanelShell>

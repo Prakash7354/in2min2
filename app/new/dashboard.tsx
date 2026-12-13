@@ -7,6 +7,7 @@
 // below it the replies, grouped by answer in thin rows, each with its time on
 // the right of the message. On a laptop the panel sits beside the list.
 
+import { greetingName } from "@/lib/greeting";
 import { useState } from "react";
 import { Icon, type IconName } from "@/components/icons";
 import { FoodIcon, foodColour } from "@/components/food-icons";
@@ -197,7 +198,7 @@ export function ReplyGroups({ items, ago, twice, ended, link, thankYouLink, than
                   const needs = foodOf(r);
                   const note = r.rsvp_note?.trim();
                   const isOpen = open === r.id;
-                  const first = r.full_name.trim().split(/\s+/)[0] || r.full_name;
+                  const first = greetingName(r.full_name);
                   const when = ago(r.rsvp_at ?? r.created_at);
                   const meta = (
                     <>

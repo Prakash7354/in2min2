@@ -99,6 +99,8 @@ const minePeople = { [mine[0].id]: [{ role: "star", relation: "The couple", name
 const mineSubs = { [mine[0].id]: [{ title: "Ceremony", kind: "other", starts_at: "2027-05-15T10:00:00Z", venue_name: null, description: null, details: {}, sort_order: 0 },
   { title: "Lunch", kind: "meal", starts_at: "2027-05-15T12:30:00Z", venue_name: null, description: null, details: { menu: [{ course: "Main", dish: "Dal bhat" }] }, sort_order: 1 }] };
 const mineToggles = { [mine[0].id]: { rsvp: true, photo_wall: true, settings: { envelope: true, music: "wedding_vows", envelope_from: "Meenu & Jose", ...(process.env.REPLY_BY ? { rsvp_by: process.env.REPLY_BY } : {}) } } };
+// PRIVATE=1 makes Meenu & Jose private, with a photo key.
+if (process.env.PRIVATE) Object.assign(mine[0], { is_private: true, wall_key: "0123456789abcdef0123456789abcdef" });
 // REPLY_BY=YYYY-MM-DD gives every account event that reply-by date.
 if (process.env.REPLY_BY) for (const m of mine) mineToggles[m.id] ??= { rsvp: true, settings: { rsvp_by: process.env.REPLY_BY } };
 

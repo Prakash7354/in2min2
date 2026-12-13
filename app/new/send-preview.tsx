@@ -40,8 +40,9 @@ function usePicture(d: Draft, card: Card | undefined, on: boolean): string | nul
   return url;
 }
 
-function Bubble({ draft, words, text, url }: { draft: Draft; words: Preview | null; text: string; url: string }) {
-  const picture = usePicture(draft, words?.card ?? undefined, !!words);
+// noPicture: what WhatsApp will get has the title and line only.
+function Bubble({ draft, words, text, url, noPicture }: { draft: Draft; words: Preview | null; text: string; url: string; noPicture?: boolean }) {
+  const picture = usePicture(draft, words?.card ?? undefined, !!words && !noPicture);
   const shown = url.replace(/^https?:\/\//, "").replace(/\?for=\w+/, "");
   return (
     <>
@@ -51,7 +52,7 @@ function Bubble({ draft, words, text, url }: { draft: Draft; words: Preview | nu
           <div className="b2-bubblecard">
             {/* Drawn on this phone, so there is nothing for next/image to do. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {picture ? <img src={picture} alt="The picture that travels with your link" /> : <span className="b2-bubblewait" />}
+            {noPicture ? null : picture ? <img src={picture} alt="The picture that travels with your link" /> : <span className="b2-bubblewait" />}
             <div>
               <strong>{words.title}</strong>
               <span>{words.description}</span>
@@ -61,6 +62,9 @@ function Bubble({ draft, words, text, url }: { draft: Draft; words: Preview | nu
         )}
         <p className="b2-bubbletext">{text}{shown && <><br /><span>{shown}</span></>}</p>
       </div>
+      {words && (
+        <p className="b2-small">{noPicture ? "Your event is private, so this link goes without a picture." : "In WhatsApp, wait for the picture to appear, then press Send."}</p>
+      )}
     </>
   );
 }
@@ -80,7 +84,7 @@ export function SendPreview({ message, text, url, to }: { message: SendKey; text
   return (
     <>
       <Bubble draft={draft} words={words} text={text} url={url} />
-      <p className="b2-seelabel">What opens when they tap the link</p>
+      <p className="b2-seelabel">What opens when they tap {url ? "the link" : "their own link"}</p>
       <EnvelopePeek stage={stage} to={to} />
     </>
   );
@@ -90,5 +94,6 @@ export function SendPreview({ message, text, url, to }: { message: SendKey; text
 export function PhotoSendPreview({ text, url }: { text: string; url: string }) {
   const { d, now } = useB2();
   const words = photosPreview(d.title.trim() || "Our event", !!eventType(d.eventType)?.sensitive, eventEnded(d, now));
-  return <Bubble draft={d} words={words} text={text} url={url} />;
+  // A private event's photo link carries its key (?k=); its preview has no picture (lib/link-metadata.ts).
+  return <Bubble draft={d} words={words} text={text} url={url} noPicture={/[?&]k=/.test(url)} />;
 }

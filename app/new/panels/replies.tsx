@@ -18,6 +18,7 @@ import { daysUntil, formatDate } from "@/lib/event-view";
 import { copyLink } from "@/lib/share";
 import { eventType } from "@/lib/catalog";
 import { caterMessage, copyText, filterCounts, foodTotals, matchesFilter, replyNo, totals, type Reply, type ReplyFilter } from "../../builder/replies";
+import { greetingName } from "@/lib/greeting";
 import { useB2 } from "../context";
 import { SendBox } from "../send-box";
 import { SendPreview } from "../send-preview";
@@ -98,13 +99,17 @@ export function RepliesPanel() {
   const chase = sending === "maybe" ? maybeReminder : reminder;
   const chaseWords = d.isPrivate ? privately(chase) : chase;
   const chaseUrl = d.isPrivate ? "" : tagged(link ?? "", "reply");
+  const kindSensitive = !!eventType(d.eventType)?.sensitive;
   const thankYouMessage = (r: Reply) => {
-    const first = r.full_name.trim().split(/\s+/)[0] || r.full_name;
     const made = d.copy.post_event_thank_you.trim();
-    return `Dear ${first},\n${made || `Thank you for being part of ${title}.`} A memory to keep, with everyone's photos:`;
+    // Only promise photos when they are on, and keep a memorial's words quiet.
+    const photos = d.toggles.photo_wall;
+    const thanks = made || (kindSensitive ? "Thank you for being with us." : `Thank you for being part of ${title}.`);
+    const next = kindSensitive ? (photos ? "Photos and memories are here:" : "The family's message is here:")
+      : photos ? "A memory to keep, with everyone's photos:" : "A message from us:";
+    return `Dear ${greetingName(r.full_name)},\n${thanks} ${next}`;
   };
 
-  const kindSensitive = !!eventType(d.eventType)?.sensitive;
   const byLeft = replyBy ? daysUntil(replyBy, d.timezone, now) : null;
   // Shown until the event itself has passed; not for memorials.
   const replyByInfo = replyBy && byLeft !== null && !kindSensitive && (days === null || days >= 0) ? { by: replyBy, daysLeft: byLeft, toReply: notYet, replies: rows.length } : null;
@@ -136,7 +141,7 @@ export function RepliesPanel() {
         </div>
         <div className="b2-dashcol">
           {ended && rows.length > 0 && (
-            <Note>Your event is over. Tap any reply below for a <b>Send a thank-you</b> button: each guest gets their own link, with their name, your thank-you words and everyone&apos;s photos, in one tap on WhatsApp.</Note>
+            <Note>Your event is over. Tap any reply below for a <b>Send a thank-you</b> button: each guest gets their own link, with their name and your thank-you words{d.toggles.photo_wall ? ", and the photos" : ""}, in one tap on WhatsApp.</Note>
           )}
           {t.maybe > 0 && (
             <p className="b2-small">

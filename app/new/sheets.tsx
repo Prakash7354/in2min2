@@ -4,7 +4,7 @@
 // 2026): Share, the bell (what needs doing, and reminders of what to send
 // when), and the account (sign in and out, light or dark, a new event).
 // Each opens as a sheet from the bottom, over whatever screen is open.
-import { useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import EventView from "@/components/event/event-view";
 import { Icon, type IconName } from "@/components/icons";
@@ -16,13 +16,14 @@ import { copyLink, shareLink, whatsappUrl } from "@/lib/share";
 import { AppIcon } from "@/components/app-icons";
 import { ShareApps } from "./share-apps";
 import { supabase } from "@/lib/supabase/client";
-import { moments } from "../builder/share-links";
+import { moments, type Moment } from "../builder/share-links";
 import { totals } from "../builder/replies";
 import { MISSING_PANEL, useB2, type B2 } from "./context";
 import type { Panel } from "./nav";
 import { setStage, useDayPart, useStage } from "./day-focus";
 import { StageBar } from "./stage-bar";
-import { ExampleSend, messageFor, StageShare } from "./share-stage";
+import { ExampleSend, messageFor, StageShare, type StageKey } from "./share-stage";
+import { SendBox } from "./send-box";
 import { EnvelopePeek } from "./envelope-peek";
 import { ReadyLine } from "./ready-line";
 import { SendPreview } from "./send-preview";
@@ -330,6 +331,7 @@ function BellBody() {
   const dates = reminderDates(b.d);
   const today = ymd(new Date(b.now));
   const due = link ? moments(b.d).filter((m) => m.key !== "invite" && dates[m.key]) : [];
+  const [sending, setSending] = useState<string | null>(null);   // the reminder whose preview is open
   return (
     <div style={{ display: "grid", gap: 12 }}>
       {list.map((it) => (
@@ -359,7 +361,8 @@ function BellBody() {
           const now = when === today;
           const past = when < today;
           return (
-            <div key={m.key} className="b2-update" data-tone={now ? "todo" : "info"} style={{ opacity: past && !now ? 0.6 : 1 }}>
+            <Fragment key={m.key}>
+            <div className="b2-update" data-tone={now ? "todo" : "info"} style={{ opacity: past && !now ? 0.6 : 1 }}>
               <span className="b2-ico b2-ico-soft" aria-hidden="true"><Icon name={m.key === "thanks" ? "heart" : m.key === "today" ? "sun" : "bell"} className="" /></span>
               <div style={{ display: "grid", gap: 4, flex: 1, minWidth: 0 }}>
                 <strong>{m.label}</strong>
@@ -369,16 +372,30 @@ function BellBody() {
                 ) : m.key !== "thanks" && eventEnded(b.d, b.now) ? (
                   <span className="b2-small">The day has passed, so there is nothing to send.</span>
                 ) : (
-                  <a className="b2-chip b2-chip-sm b2-wa" style={{ justifySelf: "start", marginTop: 4 }} href={whatsappUrl(messageFor(b.d, m, link ?? "").url, messageFor(b.d, m, link ?? "").text)} target="_blank" rel="noreferrer">
+                  <button type="button" className="b2-chip b2-chip-sm b2-wa" style={{ justifySelf: "start", marginTop: 4 }} aria-expanded={sending === m.key}
+                    onClick={() => setSending(sending === m.key ? null : m.key)}>
                     <AppIcon app="whatsapp" bare size={18} />Send on WhatsApp
-                  </a>
+                  </button>
                 )}
               </div>
             </div>
+            {sending === m.key && <BellSend m={m} link={link ?? ""} />}
+            </Fragment>
           );
         })
       )}
     </div>
+  );
+}
+
+// A bell reminder shows what will go before it goes, like every other send.
+function BellSend({ m, link }: { m: Moment; link: string }) {
+  const { d } = useB2();
+  const msg = messageFor(d, m, link);
+  return (
+    <SendBox url={msg.url} text={msg.text}>
+      <SendPreview message={m.key as StageKey} text={msg.text} url={msg.url} />
+    </SendBox>
   );
 }
 

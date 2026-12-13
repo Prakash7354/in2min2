@@ -19,7 +19,9 @@ export function ShareApps({ url, text, subject, isPrivate, onMore }: { url: stri
     ["email", emailUrl(url, text, subject)],
     ...(isPrivate ? [] : [["facebook", facebookUrl(url)] as [AppKey, string]]),
   ];
+  const linkOnly = links.flatMap(([app]) => (app === "facebook" || app === "messenger" ? [APPS[app].label] : []));
   return (
+    <>
     <div className="b2-apps" role="group" aria-label="Or send it with">
       {links.map(([app, href]) => (
         <a key={app} className="b2-app" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
@@ -32,5 +34,7 @@ export function ShareApps({ url, text, subject, isPrivate, onMore }: { url: stri
         <span>More</span>
       </button>
     </div>
+    {linkOnly.length > 0 && <p className="b2-small">{linkOnly.join(" and ")} {linkOnly.length > 1 ? "send" : "sends"} the link only, not your message.</p>}
+    </>
   );
 }
