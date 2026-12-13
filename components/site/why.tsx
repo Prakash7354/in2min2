@@ -6,7 +6,10 @@
 // memorial page, which keeps its own gentle words).
 
 import { Icon, type IconName } from "@/components/icons";
+import { SeeBeforeSend } from "@/components/site/see-before-send";
 import { ShareStrip } from "@/components/site/share-strip";
+import { pagePreview } from "@/lib/link-preview";
+import { designSample } from "@/lib/site-samples";
 
 const WHY: [IconName, string, string][] = [
   ["people", "Made for every culture", "Weddings with mehndi and sangeet, Pasni, naming ceremonies, Lhosar and regimental days come with the right questions, day plans, dishes and designs. Diwali, Eid or Lunar New Year? Name your party your way."],
@@ -19,6 +22,11 @@ const WHY: [IconName, string, string][] = [
   ["tag", "A fair, simple price", "Free to start. Need more people, photos or time? One price for the whole event, from £9. No adverts."],
 ];
 
+// The sample behind "See it before you send". Its dates are fixed, to match the
+// saved message picture.
+const SAMPLE = { ...designSample("birthday-peonies")!, date: "2027-01-09", rsvpBy: "2026-12-26" };
+const MESSAGE = pagePreview(SAMPLE, "page", SAMPLE.title, undefined, "2026-12-13");
+
 export function WhySection({ tint = false }: { tint?: boolean }) {
   return (
     <section id="why" className={`s-section${tint ? " s-tint" : ""}`}>
@@ -27,20 +35,18 @@ export function WhySection({ tint = false }: { tint?: boolean }) {
         <h2 className="s-h2">Why not just a WhatsApp message?</h2>
         <p className="s-lead">Keep using the apps you love. Send your in2min2 link on WhatsApp, Viber, Messenger or Facebook, by text or email, or print its QR code on a card. Then in2min2 does what a chat can’t:</p>
         <ShareStrip />
+        <div className="s-see">
+          <div className="s-seewords">
+            <span aria-hidden="true"><Icon name="eye" className="" /></span>
+            <h3>See it before you send</h3>
+            <p>Check how your message looks and open the envelope, just as your guests will.</p>
+          </div>
+          <SeeBeforeSend data={SAMPLE} title={MESSAGE.title} line={MESSAGE.description} now={Date.parse("2026-12-13")} />
+        </div>
         <ul className="s-whygrid">
           {WHY.map(([icon, title, line]) => (
             <li key={title}><span aria-hidden="true"><Icon name={icon} className="" /></span><b>{title}</b><span>{line}</span></li>
           ))}
-          <li className="s-whysee">
-            <span aria-hidden="true"><Icon name="eye" className="" /></span><b>See it before you send</b>
-            <span>Check how your message looks and open the envelope, just as your guests will.</span>
-            {/* A small picture of the builder's preview: the message, then the envelope. */}
-            <span className="s-seemock" aria-hidden="true">
-              <span className="s-seebubble"><i /><em>You’re invited</em>Please tap to open:</span>
-              <Icon name="next" className="" />
-              <span className="s-seeenv"><Icon name="heart" className="" /></span>
-            </span>
-          </li>
         </ul>
       </div>
     </section>
