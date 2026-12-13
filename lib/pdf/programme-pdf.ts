@@ -32,7 +32,7 @@ import { PDFDocument, rgb, degrees, pushGraphicsState, popGraphicsState, moveTo,
 import { embedPdfFonts, fontKeyForTextStyle, pickFont, type PdfFonts } from "./pdf-fonts";
 import { loadBorderArt } from "./border-art";
 import { loadCoverPhoto } from "./photo";
-import { formatDate, formatTime, runningOrder, dayPhotos, type EventViewData } from "@/lib/event-view";
+import { formatDate, formatTime, runningOrder, dayPhotos, DAY_WORDS, DAY_WORDS_MEMORIAL, type EventViewData } from "@/lib/event-view";
 import { frontOf, programmeHeading } from "@/lib/programme";
 import { courseGroups } from "@/lib/running-order";
 import { venueLines } from "@/lib/venue-lines";
@@ -152,14 +152,14 @@ function drawOvalPhoto(page: PDFPage, img: Awaited<ReturnType<PDFDocument["embed
 // wrapped and sized for the density tier in use), or a divider ornament in
 // place of lines. keepWithNext stops a heading (a course or meal title)
 // being left alone at the foot of a page with nothing under it.
-type Line = { text: string; size: number; font: PDFFont; color: RGB; lineH: number; indent?: number };
+type Line = { text: string; size: number; font: PDFFont; color: RGB; lineH: number };
 type Block = { lines: Line[]; gap: number; divider?: boolean; bare?: boolean; keepWithNext?: boolean };
-const blockHeight = (b: Block) => (b.divider ? 12 : b.lines.reduce((h, l) => h + l.lineH, 0)) + b.gap;
+const blockHeight = (b: Block) => (b.divider ? 14 : b.lines.reduce((h, l) => h + l.lineH, 0)) + b.gap;
 
 function drawBlock(page: PDFPage, b: Block, accent: RGB, y: number): number {
-  if (b.divider) { drawDivider(page, y - 6, accent, !!b.bare); return y - blockHeight(b); }
+  if (b.divider) { drawDivider(page, y + b.gap, accent, !!b.bare); return y - blockHeight(b); }
   let yy = y;
-  for (const l of b.lines) { page.drawText(l.text, { x: MARGIN + (l.indent ?? 0), y: yy, size: l.size, font: l.font, color: l.color }); yy -= l.lineH; }
+  for (const l of b.lines) { centred(page, l.text, l.font, l.size, yy, l.color); yy -= l.lineH; }
   return yy - b.gap;
 }
 
@@ -228,9 +228,17 @@ export async function buildProgrammePdf(d: EventViewData, title: string, code: P
   centred(page1, front.kick.toUpperCase(), fonts.cinzel, 11, y, accent);
   y -= 46;
   const names = front.names.join("  &  ");
-  const nameSize = names.length > 22 ? 28 : 36;
+  const nameWidth = nameFont(names).widthOfTextAtSize(names, 1);
+  const nameSize = Math.min(names.length > 22 ? 28 : 36, contentW / nameWidth);
   centred(page1, names, nameFont(names), nameSize, y, ink);
-  y -= nameSize + 28;
+  y -= nameSize;
+  for (const [i, side] of (d.parents ?? []).entries()) {
+    // Two names take one side of parents each, so the name says whose they are.
+    const whose = front.names.length === 2 ? `${front.names[i]}: ` : "";
+    const text = `${whose}${side.label} ${side.names.split("\n").join(" and ")}`.trim();
+    for (const line of wrapText(bodyFont(text), text, 10.5, contentW)) { centred(page1, line, bodyFont(line), 10.5, y, mutedInk); y -= 15; }
+  }
+  y -= 28;
   if (d.date) {
     const [dow, day, month, yr] = formatDate(d.date).split(" ");
     centred(page1, `${dow} ${day} ${month} ${yr}`.replace(",", ""), fonts.lora, 13, y, ink);
@@ -240,7 +248,7 @@ export async function buildProgrammePdf(d: EventViewData, title: string, code: P
   const venue = venueLines(d.venueName, d.venueAddress);
   if (venue.length) {
     y -= 10;
-    for (const line of venue) { centred(page1, line, bodyFont(line), 11, y, mutedInk); y -= 16; }
+    for (const line of venue.flatMap((v) => wrapText(bodyFont(v), v, 11, contentW - 60))) { centred(page1, line, bodyFont(line), 11, y, mutedInk); y -= 16; }
   }
   if (!embedded) footer(page1, fonts, "in2min2.com", mutedInk);
 
@@ -305,7 +313,7 @@ export async function buildProgrammePdf(d: EventViewData, title: string, code: P
         g.at.forEach((k) => {
           const dish = dishes[k].dish.trim();
           const lines = wrapText(bodyFont(dish), dish, den.dish, contentW - 10);
-          blocks.push({ lines: lines.map((line) => ({ text: line, size: den.dish, font: bodyFont(line), color: ink, lineH: den.dishLineH, indent: 10 })), gap: den.dishGap });
+          blocks.push({ lines: lines.map((line) => ({ text: line, size: den.dish, font: bodyFont(line), color: ink, lineH: den.dishLineH })), gap: den.dishGap });
         });
       });
       // A little extra air before the next meal, added to its last block's own
@@ -343,25 +351,26 @@ export async function buildProgrammePdf(d: EventViewData, title: string, code: P
   const qrCeiling = code.live ? qy + qrSize + 28 : backInset.bottom;
   let by = PAGE_H - backInset.top;
   if (cover) {
-    const headingRoom = 86; // the heading and its own gap below
+    const headingRoom = 98; // the heading and its own gap below
     const avail = by - qrCeiling - headingRoom;
     if (avail >= 100) {
       const ry = Math.min(97.5, avail / 2);
       const rx = ry * 0.8; // the card's own oval: 4:5, width:height
       const cy = by - ry - 2;
       drawOvalPhoto(page4, cover, PAGE_W / 2, cy, rx, ry, accent);
-      by = cy - ry - 26;
+      by = cy - ry - 38;
     } // too little room even at the smallest size: leave the photo out rather than crowd the words
   }
-  const backHeading = d.sensitive ? "Thank you" : "Welcome";
+  const backHeading = d.day?.heading || (d.sensitive ? "Thank you" : "Welcome");
   centred(page4, backHeading, headFont(backHeading), 20, by, accent);
   by -= 50;
-  const story = (d.day?.words?.trim() || "").split(/\n+/).filter((x) => x.trim());
+  const story = (d.day?.words?.trim() || (d.sensitive ? DAY_WORDS_MEMORIAL : DAY_WORDS[0][1])).split(/\n+/).filter((x) => x.trim());
   for (const para of story) {
     const lines = wrapText(bodyFont(para), para, 12, PAGE_W - MARGIN * 2);
-    for (const line of lines) { page4.drawText(line, { x: MARGIN, y: by, size: 12, font: bodyFont(line), color: ink }); by -= 18; }
+    for (const line of lines) { centred(page4, line, bodyFont(line), 12, by, ink); by -= 18; }
     by -= 8;
   }
+  if (d.day?.note) for (const line of wrapText(bodyFont(d.day.note), d.day.note, 10.5, contentW)) { centred(page4, line, bodyFont(line), 10.5, by, mutedInk); by -= 15; }
   if (d.credit?.name) { by -= 10; centred(page4, d.credit.name, bodyFont(d.credit.name), 13, by, ink); by -= 18; }
 
   if (code.live) {

@@ -19,9 +19,18 @@ export function ExportPdfButton({ data, title, code, name, className = "" }: {
       const bytes = await buildProgrammePdf(data, title, code);
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       const file = new File([blob], `${name}-programme.pdf`, { type: "application/pdf" });
+      // Sharing can be refused (some browsers, once building has taken a few
+      // seconds) or closed by the person. Neither means the PDF failed.
+      let shared = false;
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: `${name} programme` });
-      } else {
+        try {
+          await navigator.share({ files: [file], title: `${name} programme` });
+          shared = true;
+        } catch (err) {
+          if ((err as Error).name === "AbortError") { setState("idle"); return; }
+        }
+      }
+      if (!shared) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url; a.download = file.name; a.click();

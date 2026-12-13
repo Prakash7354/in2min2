@@ -44,7 +44,7 @@ const pages = {
     // A day plan with a menu, for the on-the-day page (STAGE=live).
     sub_events: [{ title: "Ceremony", kind: "other", starts_at: "2026-12-12T18:00:00Z", venue_name: null, description: null },
       { title: "Dinner", kind: "meal", starts_at: "2026-12-12T19:30:00Z", venue_name: null, description: null, menu: [{ course: "Main", dish: "Dal bhat" }, { course: "Main", dish: "Chicken curry" }, { course: "Sweet", dish: "Kheer" }] }],
-    features: { rsvp: true, photo_wall: true, settings: { music: "wedding_vows", envelope: true, photo_wall: { early: true }, ...(process.env.SEARCHABLE ? { search: true } : {}), ...(process.env.PAPER_PHOTOS ? { paper: { photos: true } } : {}) } } },
+    features: { rsvp: true, photo_wall: true, settings: { music: "wedding_vows", envelope: true, photo_wall: { early: true }, ...(process.env.PARENTS ? { parents: JSON.parse(process.env.PARENTS) } : {}), ...(process.env.SEARCHABLE ? { search: true } : {}), ...(process.env.PAPER_PHOTOS ? { paper: { photos: true } } : {}) } } },
   "birthday/sita-50": { stage: "pre", event: base({ type: "birthday", slug: "sita-50", title: "Sita’s 50th birthday", card_headline: "Sita’s 50th birthday",
       card_invite_body: "Join us for food, music and dancing.", venue_name: "Riverside Community Hall", scale: "personal", theme: "modern",
       palette: "rani_gold", text_style: "classic", border: "none", photo_style: "polaroid" }),
