@@ -14,6 +14,7 @@ import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } 
 import Link from "next/link";
 import { designLine, designTag } from "@/lib/design-lines";
 import AppLink from "@/components/site/app-link";
+import { useSeason } from "@/components/site/use-season";
 import { StageLights, StagePhone } from "@/components/site/stage-phone";
 import { useStageEnvelope } from "@/components/site/stage-envelope";
 import type { EventViewData } from "@/lib/event-view";
@@ -32,13 +33,18 @@ export const FAMILIES: { id: string; name: string; kinds: string[] }[] = [
 const toneVars = (t: GalleryItem["tone"]) => ({ "--g-glow": t.glow, "--g-deep": t.deep, "--g-accent": t.accent, "--g-paper": t.paper }) as CSSProperties;
 const familyOf = (type: string) => FAMILIES.find((f) => f.kinds.includes(type))?.id ?? FAMILIES[0]!.id;
 
-export function Gallery({ items }: { items: GalleryItem[] }) {
-  const [family, setFamily] = useState(FAMILIES[0]!.id);
+export function Gallery({ items, madeAt }: { items: GalleryItem[]; madeAt: number }) {
+  // Until the visitor picks a tab, Christmas time opens on the Christmas card.
+  const season = useSeason(madeAt);
+  const [chosen, setFamily] = useState<string | null>(null);
+  const family = chosen ?? (season === "christmas" ? familyOf("christmas") : FAMILIES[0]!.id);
   const [pickedId, setPickedId] = useState<string | null>(null);
+  // ...and its tab goes first, so a phone shows which one is chosen.
+  const tabs = season === "christmas" ? [...FAMILIES].sort((a, b) => Number(b.kinds.includes("christmas")) - Number(a.kinds.includes("christmas"))) : FAMILIES;
 
   const fromHash = useCallback((scroll: boolean) => {
     const h = window.location.hash.replace("#", "");
-    if (h === "invitations" || h === "events") { setFamily(FAMILIES[0]!.id); setPickedId(null); if (scroll) document.getElementById("invitations")?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (h === "invitations" || h === "events") { setFamily(null); setPickedId(null); if (scroll) document.getElementById("invitations")?.scrollIntoView({ behavior: "smooth" }); return; }
     if (!h.startsWith(PREFIX)) return;
     const t = h.slice(PREFIX.length);
     const first = items.find((i) => i.type === t);
@@ -72,7 +78,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
   return (
     <div className="s-showcase">
       <div className="s-galpills" role="group" aria-label="Kinds of invitation">
-        {FAMILIES.map((f) => (
+        {tabs.map((f) => (
           <button key={f.id} type="button" aria-pressed={family === f.id}
             onClick={() => { setFamily(f.id); setPickedId(null); history.replaceState(null, "", "#invitations"); }}>{f.name}</button>
         ))}

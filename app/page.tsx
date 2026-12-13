@@ -6,6 +6,7 @@ import { HeroDevices } from "@/components/site/hero-devices";
 import { SiteFooter } from "@/components/site/footer";
 import { PlanCards } from "@/components/site/plan-cards";
 import { SiteHeader } from "@/components/site/header";
+import { SeasonStrip } from "@/components/site/season-strip";
 import { ShareStrip } from "@/components/site/share-strip";
 import { AutoPlayPhone } from "@/components/site/autoplay-phone";
 import { PrintedSection } from "@/components/site/printed-section";
@@ -98,6 +99,7 @@ export default function Home() {
       <link rel="preload" as="image" href="/art/frames/bubbly-blooms-top.webp" fetchPriority="high" />
       <link rel="preload" as="image" href="/art/frames/bubbly-blooms-bottom.webp" fetchPriority="high" />
       <SiteHeader />
+      <SeasonStrip madeAt={now} />
 
       <main>
         {/* ── Hero (remade 9 Dec 2026, docs/PLAN-home-hero.md): short words on the left, and on the
@@ -204,7 +206,7 @@ export default function Home() {
               <li><b>Fun to open</b><span>An envelope, a seal and music, then your page.</span></li>
               <li><b>Easy for everyone</b><span>One link on WhatsApp. Guests reply in one tap, and you see every answer.</span></li>
             </ul>
-            <Gallery items={designsFor(GALLERY.map(([t]) => t)).flatMap((dsg) => {
+            <Gallery madeAt={now} items={designsFor(GALLERY.map(([t]) => t)).flatMap((dsg) => {
               const k = kindPage(dsg.kind);
               const data = designSample(dsg.id) ?? kindSample(dsg.kind);
               const line = GALLERY.find(([t]) => t === dsg.kind)?.[1] ?? "";
