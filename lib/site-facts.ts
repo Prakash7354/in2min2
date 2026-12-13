@@ -15,7 +15,7 @@ const CONTACT = "hello@in2min2.com";
 // The short line for search results, sharing and the top of the page (owner, 23 Nov 2026).
 export const TAGLINE = "in2min2 makes organising your event simple: a beautiful invitation in two minutes, replies counted for you, and everyone’s photos on one link. Free to start.";
 // What search results show under the home page's title (owner, 10 Dec 2026).
-export const META_DESCRIPTION = "Celebrate every moment that matters. Online invitations with RSVP and photos for birthdays, weddings, Pasni and more. Free to start, ready in 2 minutes.";
+export const META_DESCRIPTION = "Make a beautiful invitation on your phone in 2 minutes. No design skills needed: tap, preview and send. Replies and photos in one place. Free to start.";
 export const WHAT_IT_IS = "in2min2 makes organising your event simple, quick and affordable. "
   + "Make a beautiful invitation on your phone in about two minutes and share one link on WhatsApp, Viber or anywhere. "
   + "Guests reply in a tap, find the plan and directions, and share their photos, and you see every reply counted in one place.";
@@ -34,6 +34,7 @@ export const QUESTIONS = [
   { q: "Can guests tell me about food needs?", a: "Yes. When they reply, guests can tick vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free. You see the totals for the caterer and can copy the numbered list. You can switch the question off." },
   { q: "How is it different from a WhatsApp group or a paper card?", a: "A paper card can’t collect replies, and in a WhatsApp group the replies get lost in the chat. With in2min2 each guest replies on the page, and you see who is coming, how many people and their messages in one numbered list. The same link then shows the day plan, directions and everyone’s photos." },
   { q: "Can I still use WhatsApp, Viber or text messages?", a: "Yes, that’s how most people share it. Send your link in a WhatsApp, Viber or text message, or in a group chat, and guests tap it to open the invitation. in2min2 even gives you ready-made messages for each step, from the invitation to the reminder and the thank-you. For a personal touch, send each guest their own link." },
+  { q: "Can I see what guests will get before I send it?", a: "Yes. Each ready-made message shows roughly how it will look in WhatsApp, and you can open the envelope and page first." },
   { q: "Can I change things after I’ve sent the link?", a: "Yes, any time. Change the time, the place or the words and press Update. The link stays the same." },
   { q: "How long does my page stay online, and can I close it sooner?", a: "Your page is live from the moment you publish. Until 31 January 2027 it stays online until 90 days after your event, free. From 1 February the Free plan keeps it for 14 days from publishing, and a paid plan keeps it until 90 days, 6 months or 12 months after the event. You can close it at any time, without asking: open your event, tap Settings, then Close the page now. You can open it again within 30 days." },
   { q: "Who can see my event?", a: "Only people you send the link to. For a private event, each guest gets their own link with their name on the envelope. For a public event, such as a mela or a tournament, you can also choose Show on Google, so people can find it by searching. Guests’ photos are never shown on Google." },

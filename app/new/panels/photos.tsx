@@ -14,7 +14,7 @@ import { makeZip, type ZipFile } from "@/lib/zip";
 import { SKY_SWATCH, asked, type HostPhoto, type Photographer, type PhotosState } from "../../builder/photos";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
-import { Field, Note, Row, Section } from "../ui";
+import { Field, Note, Section } from "../ui";
 import { BestPhotos } from "./best";
 import { CheersSection } from "./cheers";
 import { PhotoRules, TvLinks } from "./live-part";
@@ -105,7 +105,6 @@ export function PhotosPanel() {
       {photosLink && (
         <Section icon="message" title="Share the photo link">
           <PhotoSend url={photosLink} />
-          <Row icon="copy" label="Copy the photo link" onClick={async () => b.say((await copyLink(photosLink)) === "copied" ? "Photo link copied." : "Couldn't copy here.")} end={<span />} />
         </Section>
       )}
 
@@ -195,6 +194,7 @@ function Photographers({ list, rows, state, title, origin }: { list: Photographe
     setAdding(false);
     b.say("Added. Now send them their link.");
   }
+  const [copied, setCopied] = useState<string | null>(null);   // whose link was just copied, to offer a look at their page
   return (
     <Section icon="camera" title="Your photographer" line="A private link: they add photos with no account, each with their name. Guests see a “Book them” card.">
       {list.map((g) => {
@@ -210,8 +210,8 @@ function Photographers({ list, rows, state, title, origin }: { list: Photographe
                   <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(link, `Here's your link to add your photos of ${title}. No account needed:`)} target="_blank" rel="noreferrer">
                     <Icon name="message" className="" />Send their link
                   </a>
-                  <button type="button" className="b2-chip b2-chip-sm" onClick={async () => b.say((await copyLink(link)) === "copied" ? "Photographer link copied." : "Couldn't copy here.")}>
-                    <Icon name="copy" className="" />Copy link
+                  <button type="button" className="b2-chip b2-chip-sm" onClick={async () => { const ok = (await copyLink(link)) === "copied"; if (ok) setCopied(g.id); b.say(ok ? "Photographer link copied." : "Couldn't copy here."); }}>
+                    <Icon name={copied === g.id ? "check" : "copy"} className="" />{copied === g.id ? "Link copied ✓" : "Copy link"}
                   </button>
                 </>
               )}
@@ -220,6 +220,11 @@ function Photographers({ list, rows, state, title, origin }: { list: Photographe
               </button>
               <button type="button" className="b2-chip b2-chip-sm" onClick={async () => b.say((await state.removePhotographer(g.id)) ? "Removed. Their photos stay, without their name." : "That didn't work.")}>Remove</button>
             </div>
+            {copied === g.id && g.active && (
+              <a className="b2-chip b2-chip-sm" style={{ justifySelf: "start" }} href={link} target="_blank" rel="noreferrer">
+                <Icon name="eye" className="" />See the page they will get
+              </a>
+            )}
           </div>
         );
       })}

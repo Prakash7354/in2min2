@@ -31,6 +31,16 @@ export function WhySection({ tint = false }: { tint?: boolean }) {
           {WHY.map(([icon, title, line]) => (
             <li key={title}><span aria-hidden="true"><Icon name={icon} className="" /></span><b>{title}</b><span>{line}</span></li>
           ))}
+          <li className="s-whysee">
+            <span aria-hidden="true"><Icon name="eye" className="" /></span><b>See it before you send</b>
+            <span>Check how your message looks and open the envelope, just as your guests will.</span>
+            {/* A small picture of the builder's preview: the message, then the envelope. */}
+            <span className="s-seemock" aria-hidden="true">
+              <span className="s-seebubble"><i /><em>You’re invited</em>Please tap to open:</span>
+              <Icon name="next" className="" />
+              <span className="s-seeenv"><Icon name="heart" className="" /></span>
+            </span>
+          </li>
         </ul>
       </div>
     </section>

@@ -97,9 +97,6 @@ export function LivePart() {
         <div className="b2-subcard">
           <p><strong>Guests scan this to add photos</strong></p>
           <QrCode text={link} label="QR code for your photo page" className="b2-qr" />
-          <div className="b2-chips">
-            <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={async () => b.say((await copyLink(link)) === "copied" ? "Photo link copied." : "Couldn't copy here.")}><Icon name="copy" className="" />Copy link</button>
-          </div>
           <PhotoSend url={link} />
         </div>
       )}

@@ -33,7 +33,7 @@ import "./site.css";
 // for readers whose first language may not be English. Mobile first.
 
 export const metadata: Metadata = {
-  title: "in2min2 · Your event online in two minutes",
+  title: "in2min2 · Easy online invitations with RSVP and photos",
   description: META_DESCRIPTION,
   alternates: { canonical: "/" },
   // What WhatsApp, Viber and Facebook show (lib/site-share.ts).

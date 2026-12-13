@@ -590,7 +590,7 @@ export const ARTICLES: Article[] = [
       { steps: [
         "Tap **Photos** on Home to see what has been added.",
         "Switch on **Check each photo before it shows** if you want to approve first: new photos then wait for you, and the bell shows how many. With it off they go on the wall straight away. Good for community events and memorials.",
-        "To ask guests to add theirs, tap **Copy the photo link**, or **Send the photo link** to see how the message will look and then **Send on WhatsApp**.",
+        "To ask guests to add theirs, tap **Send the photo link** or **Copy the photo link**. Either way you see how the message will look, and you can then **Send on WhatsApp**.",
       ] },
       { p: "Each phone can add **3 photos**, so there is room for everyone. To change it, open **Photos**, find **Photo rules**, and under **Photos from each phone** tap 1, 3, 5 or 10. You only see numbers your plan allows." },
       { p: "Every photo has a **Please remove this photo** button for guests in it. Those come first under **Your photos**, marked **Remove?**, and are hidden until you decide." },
