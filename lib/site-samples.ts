@@ -51,13 +51,12 @@ export function heroWedding(): EventViewData {
 // the top's wedding): ivory and gold with golden roses, a wide photo, and
 // Hindi under the English, as the site is for every culture.
 export function wordsSample(): EventViewData {
-  return toViewData(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Vikram Sharma\nMrs Anita Sharma" }, { label: "Son of", names: "Mr David Okafor\nMrs Grace Okafor" }],
-    title: "Priya & Arjun", stars: { relation: "The couple", names: "Priya & Arjun" }, venueName: "The Manor House", startTime: "12:00",
+  return toViewData(draftOf("wedding", { title: "Priya & Arjun", stars: { relation: "The couple", names: "Priya & Arjun" }, venueName: "The Manor House", startTime: "12:00",
     cover: "/site/show-bride-s.jpg", photoStyle: "arch", palette: "heirloom_ivory", textStyle: "gold_foil", border: "watercolour_frame", envColour: "ivory",
     languages: ["en", "hi"],
-    copy: { card_headline: "Priya & Arjun are getting married", card_invite_body: "With love and joy, we invite you to celebrate our wedding with us.",
+    copy: { card_headline: "Priya & Arjun", card_invite_body: "You are warmly invited.",
       landing_page_story: "", guest_note_box: "", post_event_thank_you: "" },
-    translation: { card_headline: "प्रिया और अर्जुन का शुभ विवाह", card_invite_body: "हमारे शुभ विवाह में आप सादर आमंत्रित हैं।",
+    translation: { card_headline: "प्रिया और अर्जुन का शुभ विवाह", card_invite_body: "आप सादर आमंत्रित हैं।",
       landing_page_story: "", guest_note_box: "", post_event_thank_you: "" },
   }, 6));
 }

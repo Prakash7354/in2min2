@@ -123,3 +123,9 @@ website keeps the owner's own photos (`jeena-s`, `lhosar-s`) for those two kinds
 | `pa-girl-cake-s` | https://www.pexels.com/photo/a-young-girl-touching-a-birthday-cake-7331834/ | baby girl reaching for a cake |
 | `pa-family-balloons-s` | https://www.pexels.com/photo/smiling-parents-with-baby-during-birthday-party-12934446/ | parents with baby, balloons |
 
+
+## See it before you send (13 Dec 2026)
+
+`public/site/see-before-send-photo.jpg`: a phone held in two hands, from the owner's paid Canva Pro account (source `images/photos/phone-with-calendar.png`, not in git). Our message screen is drawn over the phone's screen and saved into the picture, cropped to 600 × 628.
+
+Canva's Content License Agreement (read 13 Dec 2026, section 5A): Pro pictures on a website not published with Canva are limited to 480,000 pixels each, and may not be used or offered as a standalone item. So never commit or serve the bare photo, and keep the saved picture under 480,000 pixels.
