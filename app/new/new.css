@@ -1027,7 +1027,7 @@ a.b2-row { color: var(--b2-text); }
   box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.6); position: relative; overflow: hidden;
 }
 .b2-watch-env::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60%; background: #efe2c8; clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.b2-watch-env svg { position: absolute; z-index: 1; left: 50%; top: 19px; translate: -50% 0; width: 14px; height: auto; color: #c4808f; }
+.b2-watch-env svg { position: absolute; z-index: 1; left: 50%; top: 19px; translate: -50% 0; width: 14px; height: auto; color: #d9566f; }
 .b2-watch-play { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); }
 .b2-watch-play svg { width: 22px; height: 22px; }
 .b2-watch .b2-hint { right: 14px; top: -16px; }
