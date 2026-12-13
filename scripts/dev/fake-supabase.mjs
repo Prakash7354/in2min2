@@ -103,6 +103,7 @@ const mineToggles = { [mine[0].id]: { rsvp: true, photo_wall: true, settings: { 
 if (process.env.REPLY_BY) for (const m of mine) mineToggles[m.id] ??= { rsvp: true, settings: { rsvp_by: process.env.REPLY_BY } };
 
 const guests = [];
+const posted = [];
 // SEED_REPLIES=1: replies already in (oldest first) and two personal invitations
 // not answered, for the Replies panel. SEED_REPLIES=many: fourteen replies with full
 // names (the dashboard, 9 Dec 2026). VENUE_CAP=120: the venue's safe capacity.
@@ -227,6 +228,12 @@ http.createServer((req, res) => {
       if (!id) return send(mine);
       const e = mine.find((x) => x.id === id);
       return e ? send(one ? e : [e]) : send({ code: "PGRST116", message: "no rows" }, 406);
+    }
+    // Announcements (0011), kept in memory.
+    if (u.pathname === "/rest/v1/event_announcements") {
+      if (req.method === "GET") return send(posted);
+      if (req.method === "POST") posted.unshift({ id: randomUUID(), kind: args.kind, body: args.body, created_at: new Date().toISOString() });
+      res.statusCode = 204; res.end(); return;
     }
     if (u.pathname === "/rest/v1/event_people" && req.method === "GET") return send(minePeople[eq("event_id")] ?? []);
     if (u.pathname === "/rest/v1/sub_events" && req.method === "GET") return send(mineSubs[eq("event_id")] ?? []);

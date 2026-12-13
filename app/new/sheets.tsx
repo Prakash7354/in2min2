@@ -24,6 +24,7 @@ import { setStage, useDayPart, useStage } from "./day-focus";
 import { StageBar } from "./stage-bar";
 import { ExampleSend, messageFor, StageShare } from "./share-stage";
 import { EnvelopePeek } from "./envelope-peek";
+import { ReadyLine } from "./ready-line";
 import { SendPreview } from "./send-preview";
 import { useWallPreview } from "./wall-preview";
 import { DRAFT } from "@/components/legal/legal-page";
@@ -160,12 +161,14 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
         <p className="b2-small">{d.toggles.rsvp ? (sensitive ? "Guests open it and let the family know if they can come." : "Guests open the invitation and reply on it: yes, no or maybe.") : "Guests open it for all the details."}</p>
         {d.isPrivate ? (
           <>
+            <ReadyLine ready="Ready to send: each guest gets their own link" />
             <EnvelopePeek stage="page" />
             <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>Your page is private: only each guest’s own link opens it.</p>
             <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("guests")}><Icon name="user" className="" />Send personal invitations</button>
           </>
         ) : (
           <>
+        <ReadyLine />
         <SendPreview message="invite" text={invite.text} url={link} />
         <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(link, invite.text)} target="_blank" rel="noreferrer"
           style={{ position: "relative" }} onClick={() => markHint("share-send")}>

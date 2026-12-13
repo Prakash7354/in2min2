@@ -23,6 +23,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
 import { StageShare } from "../share-stage";
+import { ReadyLine } from "../ready-line";
 import { SendPreview } from "../send-preview";
 import { exampleLink } from "../envelope-peek";
 import { exampleDraft } from "../kinds";
@@ -114,6 +115,7 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
         <input className="b2-input" value={(d.envTo ?? "").trimStart()} maxLength={60} aria-label="Your own To line" placeholder="e.g. All our friends at the gym"
           onChange={(e) => update((x) => ({ ...x, envTo: e.target.value || " " }))} />
       )}
+      <ReadyLine publish={!link} />
       {!d.isPrivate && <SendPreview message="invite" text={message} url={link ?? exampleLink(d)} />}
       {d.isPrivate ? null : link ? (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>

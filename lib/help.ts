@@ -536,7 +536,7 @@ export const ARTICLES: Article[] = [
         "Below it the replies are grouped as **Coming**, **Maybe**, **Can’t come** and **Waiting list**. Tap a group’s heading to fold it. A guest who can’t come but has sent a gift shows a pink **Gift sent** tag, a striped slice on the ring, and a **Gift sent** filter. No. 1 is the first reply in.",
         "Tap **Share with caterer** under **Plan for about** to copy a short message with the numbers and food needs, ready to paste to your caterer. Or tap **Copy the list** for every name, then paste it in a message or document.",
       ] },
-      { p: "Tap **Send a reminder** to nudge guests who haven’t replied, and **Refresh** to see new replies." },
+      { p: "Tap **Send a reminder** to nudge guests who haven’t replied: you see how the message will look, then tap **Send on WhatsApp**. Tap **Refresh** to see new replies." },
       { p: "Tap a reply to open it. To remove it, tap **Remove this reply**, then **Yes, remove**." },
       { p: "**After your event**, tap a reply to see its **Send a thank-you** button: it opens WhatsApp with your thank-you words and that guest’s own link, which now shows the photos too. There’s one button per guest, so you send them one at a time, in whatever order you like, all from this one screen." },
     ],
@@ -589,7 +589,7 @@ export const ARTICLES: Article[] = [
       { steps: [
         "Tap **Photos** on Home to see what has been added.",
         "Switch on **Check each photo before it shows** if you want to approve first: new photos then wait for you, and the bell shows how many. With it off they go on the wall straight away. Good for community events and memorials.",
-        "Tap **Copy the photo link** or **Send the photo link on WhatsApp** to ask guests to add theirs.",
+        "To ask guests to add theirs, tap **Copy the photo link**, or **Send the photo link** to see how the message will look and then **Send on WhatsApp**.",
       ] },
       { p: "Each phone can add **3 photos**, so there is room for everyone. To change it, open **Photos**, find **Photo rules**, and under **Photos from each phone** tap 1, 3, 5 or 10. You only see numbers your plan allows." },
       { p: "Every photo has a **Please remove this photo** button for guests in it. Those come first under **Your photos**, marked **Remove?**, and are hidden until you decide." },

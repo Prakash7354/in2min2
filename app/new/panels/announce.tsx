@@ -16,6 +16,8 @@ import { tagged } from "@/lib/link-preview";
 import { whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { useB2 } from "../context";
+import { SendBox } from "../send-box";
+import { SendPreview } from "../send-preview";
 import { PanelShell } from "../panels";
 import { eventLink } from "../sheets";
 import { Chips, Note, Section } from "../ui";
@@ -125,9 +127,11 @@ export function AnnouncePanel() {
       {error && <Note tone="warn">{error}</Note>}
 
       {latest && link && (
-        <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(d.isPrivate ? "" : tagged(link, "update"), latest.body)} target="_blank" rel="noreferrer">
-          <AppIcon app="whatsapp" bare size={20} />Send the latest on WhatsApp
-        </a>
+        <Section icon="message" title="Send the latest on WhatsApp" line="This is the newest update you posted.">
+          <SendBox url={d.isPrivate ? "" : tagged(link, "update")} text={latest.body}>
+            <SendPreview message="update" text={latest.body} url={d.isPrivate ? "" : tagged(link, "update")} />
+          </SendBox>
+        </Section>
       )}
 
       <Section icon="list" title="Posted" line={rows?.length ? "Newest first. Guests see the newest in full; earlier ones fold away." : "Nothing yet."}>

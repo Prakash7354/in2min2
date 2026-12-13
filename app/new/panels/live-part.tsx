@@ -7,11 +7,12 @@
 import { QrCode } from "@/components/qr-code";
 import { Icon } from "@/components/icons";
 import { PER_PHONE_CHOICES, wallPath } from "@/lib/photos";
-import { copyLink, whatsappUrl } from "@/lib/share";
+import { copyLink } from "@/lib/share";
 import { eventType } from "@/lib/catalog";
 import { useB2 } from "../context";
 import { Chips, Note, Row, Section, Toggle } from "../ui";
 import { CheersSection } from "./cheers";
+import { PhotoSend } from "../photo-send";
 import { WallPhotos } from "./wall-photos";
 
 function useWallLinks() {
@@ -71,7 +72,6 @@ export function LivePart() {
   const { d, session, open } = b;
   const { linkTo } = useWallLinks();
   const link = linkTo();
-  const title = d.title.trim() || "our event";
 
   if (!d.eventId) return (
     <>
@@ -99,8 +99,8 @@ export function LivePart() {
           <QrCode text={link} label="QR code for your photo page" className="b2-qr" />
           <div className="b2-chips">
             <button type="button" className="b2-chip b2-chip-sm b2-chip-strong" onClick={async () => b.say((await copyLink(link)) === "copied" ? "Photo link copied." : "Couldn't copy here.")}><Icon name="copy" className="" />Copy link</button>
-            <a className="b2-chip b2-chip-sm" href={whatsappUrl(link, `Add your photos from ${title} here. No app needed:`)} target="_blank" rel="noreferrer">WhatsApp</a>
           </div>
+          <PhotoSend url={link} />
         </div>
       )}
       <WallPhotos />

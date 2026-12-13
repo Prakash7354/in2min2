@@ -14,7 +14,8 @@ import { copyLink, shareLink, whatsappUrl } from "@/lib/share";
 import { useB2 } from "./context";
 import { EnvelopePeek, exampleLink } from "./envelope-peek";
 import { exampleDraft } from "./kinds";
-import { OPENS, SendPreview, type SendKey } from "./send-preview";
+import { ReadyLine } from "./ready-line";
+import { OPENS, SendPreview } from "./send-preview";
 import { eventEnded, eventLink } from "./sheets";
 
 export type StageKey = "reminder" | "today" | "thanks";
@@ -32,11 +33,12 @@ const LOOK: Record<StageKey, { icon: IconName; title: string; when: string }> = 
 };
 
 // Before publishing: the message and a sample address, so it's plain what will be sent.
-export function ExampleSend({ message }: { message: SendKey }) {
+export function ExampleSend({ message }: { message: keyof typeof OPENS }) {
   const { d } = useB2();
   const text = moments(exampleDraft(d, "page").draft).find((x) => x.key === message)?.text ?? "";
   return (
     <>
+      <ReadyLine publish />
       {text ? <SendPreview message={message} text={text} url={d.isPrivate ? "" : exampleLink(d)} /> : <EnvelopePeek stage={OPENS[message]} />}
       <p className="b2-small"><strong style={{ color: "var(--b2-text)" }}>{d.isPrivate ? "Your page is private: each guest gets their own link." : "This is an example link."}</strong> {d.isPrivate ? "Send them once you publish." : "Your real one appears when you publish."}</p>
       <button type="button" className="b2-btn b2-primary b2-block b2-wa" disabled><AppIcon app="whatsapp" bare size={22} />Send on WhatsApp</button>
@@ -68,23 +70,19 @@ export function StageShare({ k }: { k: StageKey }) {
     <div className="b2-msg" data-stage={k} data-locked={!msg || waiting || gone ? "" : undefined}>
       <p className="b2-msgtitle"><Icon name={look.icon} className="" /><strong>{look.title}</strong></p>
       <p className="b2-small">{look.when}</p>
+      {link && <ReadyLine date={!m} later={gone ? "The day has passed: nothing to send here" : waiting ? "Ready to send once the day is over" : undefined} />}
       {!link ? (
         <ExampleSend message={k} />
       ) : !m || !msg ? (
         <>
           <EnvelopePeek stage={OPENS[k]} />
-          <p className="b2-small">Add the date of your event first.</p>
         </>
       ) : gone ? (
         <>
           <EnvelopePeek stage={OPENS[k]} />
-          <p className="b2-small">The day has passed, so there is nothing to send here.</p>
         </>
       ) : waiting ? (
-        <>
-          <SendPreview message={k} text={msg.text} url={msg.url} />
-          <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>Ready to send once the day is over.</p>
-        </>
+        <SendPreview message={k} text={msg.text} url={msg.url} />
       ) : (
         <>
           <SendPreview message={k} text={msg.text} url={msg.url} />

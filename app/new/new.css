@@ -1469,7 +1469,6 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 }
 .b2-envpeek:focus-visible { outline: 3px solid var(--b2-violet); outline-offset: 2px; }
 .b2-envpeek-pic { display: block; flex: none; }
-.b2-envpeek-pic[data-off] { opacity: 0.4; filter: grayscale(0.6); }
 .b2-envpeek-words { display: grid; gap: 2px; min-width: 0; }
 .b2-envpeek-words strong { font-size: 16px; }
 .b2-envpeek-words span { font-size: 14px; color: var(--b2-text-2); }
@@ -1487,3 +1486,12 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-bubbletext { margin: 0; padding: 8px 8px 6px; font-size: 15px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
 .b2-bubbletext span { color: #0261bd; }
 .b2-demo-note { margin: 0; padding: 10px 56px 10px 16px; background: #fff4d6; color: #3a2a05; font-size: 14px; font-weight: 700; text-align: center; }
+
+/* Can this be sent? (ready-line.tsx) */
+.b2-ready { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 15px; color: var(--b2-text); }
+.b2-ready svg { width: 20px; height: 20px; flex: none; }
+.b2-ready[data-state="yes"] { background: color-mix(in srgb, #1faa59 16%, transparent); }
+.b2-ready[data-state="yes"] svg { color: #137a3f; }
+.b2-ready[data-state="todo"] { background: color-mix(in srgb, #e0a100 20%, transparent); }
+.b2-ready[data-state="todo"] strong { flex: 1 1 180px; }
+.b2-ready[data-state="later"] { background: var(--b2-s3); }

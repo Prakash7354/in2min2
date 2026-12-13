@@ -18,6 +18,7 @@ import { Field, Note, Row, Section } from "../ui";
 import { BestPhotos } from "./best";
 import { CheersSection } from "./cheers";
 import { PhotoRules, TvLinks } from "./live-part";
+import { PhotoSend } from "../photo-send";
 import { WallPhotos } from "./wall-photos";
 import { WheelTry } from "./wheel";
 import { setStage, useStage } from "../day-focus";
@@ -103,7 +104,7 @@ export function PhotosPanel() {
       <TvLinks />
       {photosLink && (
         <Section icon="message" title="Share the photo link">
-          <Row icon="message" tone="#1faa59" label="Send the photo link on WhatsApp" href={whatsappUrl(photosLink, `Add your photos from ${title} here. No app needed:`)} />
+          <PhotoSend url={photosLink} />
           <Row icon="copy" label="Copy the photo link" onClick={async () => b.say((await copyLink(photosLink)) === "copied" ? "Photo link copied." : "Couldn't copy here.")} end={<span />} />
         </Section>
       )}

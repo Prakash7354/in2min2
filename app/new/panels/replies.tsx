@@ -15,10 +15,12 @@ import { AppIcon } from "@/components/app-icons";
 import { replyByOfDraft } from "@/lib/draft";
 import { tagged } from "@/lib/link-preview";
 import { daysUntil, formatDate } from "@/lib/event-view";
-import { copyLink, whatsappUrl } from "@/lib/share";
+import { copyLink } from "@/lib/share";
 import { eventType } from "@/lib/catalog";
 import { caterMessage, copyText, filterCounts, foodTotals, matchesFilter, replyNo, totals, type Reply, type ReplyFilter } from "../../builder/replies";
 import { useB2 } from "../context";
+import { SendBox } from "../send-box";
+import { SendPreview } from "../send-preview";
 import { PanelShell } from "../panels";
 import { eventEnded, eventLink } from "../sheets";
 import { Note } from "../ui";
@@ -40,6 +42,7 @@ export function RepliesPanel() {
   const b = useB2();
   const { d, replies: state } = b;
   const [filter, setFilter] = useState<ReplyFilter>("all");
+  const [sending, setSending] = useState<"all" | "maybe" | null>(null);   // which reminder is open
   const [now] = useState(() => Date.now());
   const { markSeen, refresh } = state;
   useEffect(() => { markSeen(); refresh(); }, [markSeen]); // eslint-disable-line react-hooks/exhaustive-deps -- once, on opening
@@ -90,9 +93,11 @@ export function RepliesPanel() {
   const thankYouLink = (r: Reply) => (link ? tagged(`${link}?g=${r.invite_token}`, "thanks") : null);
   // A private page opens only from a guest's own link, so a message to
   // everyone never carries the general one (owner, 10 Dec 2026).
-  const toAll = (text: string) => (d.isPrivate
-    ? whatsappUrl("", text.replace(/please tap the link and let us know:$/, "please open the link we sent you and let us know.").replace(/Tap your link to change your reply:$/, "Open the link we sent you to change your reply."))
-    : whatsappUrl(tagged(link ?? "", "reply"), text));
+  const privately = (text: string) => text.replace(/please tap the link and let us know:$/, "please open the link we sent you and let us know.").replace(/Tap your link to change your reply:$/, "Open the link we sent you to change your reply.");
+  // What the open reminder box will send (the same words the chip promises).
+  const chase = sending === "maybe" ? maybeReminder : reminder;
+  const chaseWords = d.isPrivate ? privately(chase) : chase;
+  const chaseUrl = d.isPrivate ? "" : tagged(link ?? "", "reply");
   const thankYouMessage = (r: Reply) => {
     const first = r.full_name.trim().split(/\s+/)[0] || r.full_name;
     const made = d.copy.post_event_thank_you.trim();
@@ -149,11 +154,15 @@ export function RepliesPanel() {
             </p>
           )}
           <div className="b2-chips">
-            {link && !ended && <a className="b2-chip b2-chip-sm b2-wa" href={toAll(reminder)} target="_blank" rel="noreferrer"><AppIcon app="whatsapp" bare size={18} />Send a reminder</a>}
+            {link && !ended && (
+              <button type="button" className="b2-chip b2-chip-sm b2-wa" aria-expanded={sending === "all"} onClick={() => setSending(sending === "all" ? null : "all")}>
+                <AppIcon app="whatsapp" bare size={18} />Send a reminder
+              </button>
+            )}
             {link && !ended && t.maybe > 0 && (
-              <a className="b2-chip b2-chip-sm b2-wa" href={toAll(maybeReminder)} target="_blank" rel="noreferrer">
+              <button type="button" className="b2-chip b2-chip-sm b2-wa" aria-expanded={sending === "maybe"} onClick={() => setSending(sending === "maybe" ? null : "maybe")}>
                 <AppIcon app="whatsapp" bare size={18} />Chase the {t.maybe === 1 ? "Maybe" : `${t.maybe} Maybes`}
-              </a>
+              </button>
             )}
             <button type="button" className="b2-chip b2-chip-sm" disabled={!rows.length}
               onClick={async () => b.say((await copyLink(copyText(title, rows, u))) === "copied" ? "List copied. Paste it for the caterer or venue." : "Couldn't copy here.")}>
@@ -161,6 +170,12 @@ export function RepliesPanel() {
             </button>
             <button type="button" className="b2-chip b2-chip-sm" onClick={() => { refresh(); b.say("Checked for new replies."); }}>Refresh</button>
           </div>
+
+          {link && !ended && sending && (sending === "all" || t.maybe > 0) && (
+            <SendBox url={chaseUrl} text={chaseWords}>
+              <SendPreview message="reply" text={chaseWords} url={chaseUrl} />
+            </SendBox>
+          )}
 
           {state.rows === null && !state.error && <p className="b2-small">Loading…</p>}
           {state.rows !== null && rows.length === 0 && <Note>No replies yet. Share your link, and each reply appears here and on the bell.</Note>}

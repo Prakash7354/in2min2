@@ -6,20 +6,23 @@
 // same code that draws it at publishing, and the words are the live page's own.
 
 import { useEffect, useState } from "react";
-import { toViewData, unpublishedChanges, type Draft } from "@/lib/draft";
+import { eventType } from "@/lib/catalog";
+import { toViewData, type Draft } from "@/lib/draft";
 import type { EnvelopeStage, EventStageView } from "@/lib/event-view";
-import { pagePreview, type Card } from "@/lib/link-preview";
+import { pagePreview, photosPreview, type Card, type Preview } from "@/lib/link-preview";
 import { drawShareImage } from "@/lib/media-upload";
+import { todayFor } from "@/lib/time";
 import { useB2 } from "./context";
 import { EnvelopePeek } from "./envelope-peek";
 import { exampleDraft } from "./kinds";
-import { eventLink } from "./sheets";
+import { eventEnded, eventLink } from "./sheets";
 
-export type SendKey = "invite" | "reminder" | "today" | "thanks";
+export type SendKey = "invite" | "reminder" | "today" | "thanks" | "reply" | "update";
 
 // The envelope each message opens, and the page's stage when it is sent.
-export const OPENS: Record<SendKey, EnvelopeStage> = { invite: "page", reminder: "page", today: "live", thanks: "after" };
-const SENT_WHEN: Record<SendKey, EventStageView> = { invite: "page", reminder: "page", today: "live", thanks: "after" };
+type Planned = Exclude<SendKey, "reply" | "update">;
+export const OPENS: Record<Planned, EnvelopeStage> = { invite: "page", reminder: "page", today: "live", thanks: "after" };
+const SENT_WHEN: Record<Planned, EventStageView> = { invite: "page", reminder: "page", today: "live", thanks: "after" };
 
 // The link's picture, redrawn a moment after the event changes.
 function usePicture(d: Draft, card: Card | undefined, on: boolean): string | null {
@@ -37,13 +40,8 @@ function usePicture(d: Draft, card: Card | undefined, on: boolean): string | nul
   return url;
 }
 
-// url "" means no link is added (a private page's later messages): words only.
-export function SendPreview({ message, text, url, to }: { message: SendKey; text: string; url: string; to?: string }) {
-  const { d } = useB2();
-  const draft = eventLink(d) ? d : exampleDraft(d, OPENS[message]).draft;
-  const view = toViewData(draft);
-  const words = url ? pagePreview(view, SENT_WHEN[message], view.copy.card_headline || view.title, message === "invite" ? undefined : message) : null;
-  const picture = usePicture(draft, words?.card ?? undefined, !!url);
+function Bubble({ draft, words, text, url }: { draft: Draft; words: Preview | null; text: string; url: string }) {
+  const picture = usePicture(draft, words?.card ?? undefined, !!words);
   const shown = url.replace(/^https?:\/\//, "").replace(/\?for=\w+/, "");
   return (
     <>
@@ -63,11 +61,34 @@ export function SendPreview({ message, text, url, to }: { message: SendKey; text
         )}
         <p className="b2-bubbletext">{text}{shown && <><br /><span>{shown}</span></>}</p>
       </div>
-      {message === "invite" && unpublishedChanges(d) && (
-        <p className="b2-small" style={{ color: "var(--b2-text)", fontWeight: 700 }}>You have changes that are not on your page yet. Tap Update my page first, so guests get what you see here.</p>
-      )}
-      <p className="b2-seelabel">What opens when they tap the link</p>
-      <EnvelopePeek stage={OPENS[message]} to={to} />
     </>
   );
+}
+
+// url "" means no link is added (a private page's later messages): words only.
+export function SendPreview({ message, text, url, to }: { message: SendKey; text: string; url: string; to?: string }) {
+  const { d, now } = useB2();
+  // A reply reminder or an announcement goes whenever the host likes, so it
+  // shows the page as it is today.
+  const today = todayFor(d.timezone);
+  const stageNow: EnvelopeStage = eventEnded(d, now) ? "after" : d.date === today ? "live" : "page";
+  const anyTime = message === "reply" || message === "update";
+  const stage = anyTime ? stageNow : OPENS[message];
+  const draft = eventLink(d) ? d : exampleDraft(d, stage).draft;
+  const view = toViewData(draft);
+  const words = url ? pagePreview(view, anyTime ? stageNow : SENT_WHEN[message], view.copy.card_headline || view.title, message === "invite" ? undefined : message) : null;
+  return (
+    <>
+      <Bubble draft={draft} words={words} text={text} url={url} />
+      <p className="b2-seelabel">What opens when they tap the link</p>
+      <EnvelopePeek stage={stage} to={to} />
+    </>
+  );
+}
+
+// The photo link opens the photos page, which has no envelope.
+export function PhotoSendPreview({ text, url }: { text: string; url: string }) {
+  const { d, now } = useB2();
+  const words = photosPreview(d.title.trim() || "Our event", !!eventType(d.eventType)?.sensitive, eventEnded(d, now));
+  return <Bubble draft={d} words={words} text={text} url={url} />;
 }

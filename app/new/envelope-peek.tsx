@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import { EnvelopeThumb } from "@/components/event/opening";
-import { toViewData } from "@/lib/draft";
+import { toViewData, unpublishedChanges } from "@/lib/draft";
 import { envelopeLabel, type EnvelopeStage } from "@/lib/event-view";
 import { useB2 } from "./context";
 import { GuestDemo } from "./demo";
@@ -14,9 +14,10 @@ import { exampleDraft, suggestedSlug } from "./kinds";
 import { useWallPreview } from "./wall-preview";
 
 export function EnvelopePeek({ stage, to = null }: { stage: EnvelopeStage; to?: string | null }) {
-  const { d, now } = useB2();
+  const { d, now, update, publish, pub, say } = useB2();
   const wall = useWallPreview();
   const [open, setOpen] = useState(false);
+  const [switched, setSwitched] = useState(false);   // switched on from here, so offer the update here too
   const { draft, sample } = exampleDraft(d, stage);
   const data = toViewData(draft);
   const title = data.copy.card_headline || data.title || "Your event";
@@ -24,13 +25,21 @@ export function EnvelopePeek({ stage, to = null }: { stage: EnvelopeStage; to?: 
   return (
     <>
       <button type="button" className="b2-envpeek" onClick={() => setOpen(true)} aria-label={`See the ${what.toLowerCase()} as your guests get it`}>
-        <span className="b2-envpeek-pic" data-off={data.envelope ? undefined : ""}><EnvelopeThumb data={data} title={data.title || title} stage={stage} to={to} /></span>
+        <span className="b2-envpeek-pic"><EnvelopeThumb data={data} title={data.title || title} stage={stage} to={to} /></span>
         <span className="b2-envpeek-words">
           <strong>{what}</strong>
-          <span>{data.envelope ? "Tap to open it, as your guests will" : "Envelope off: guests go straight to the page. Switch it on in Look"}</span>
+          <span>{data.envelope ? "Tap to open it, as your guests will" : "Envelope off: guests go straight to the page"}</span>
           {sample && <em>Some of it is an example for now</em>}
         </span>
       </button>
+      {!data.envelope && (
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => { update((x) => ({ ...x, envelope: true })); setSwitched(true); say("Envelope switched on."); }}>
+          Switch envelope on
+        </button>
+      )}
+      {data.envelope && switched && unpublishedChanges(d) && (
+        <button type="button" className="b2-btn b2-secondary b2-block" disabled={pub.busy} onClick={() => void publish()}>{pub.busy ? "Updating…" : "Update my page"}</button>
+      )}
       {open && (
         <GuestDemo data={data} title={data.title || title} to={to} now={now} stage={stage} wall={stage === "page" ? undefined : wall}
           note={sample ? "Example: the parts you haven’t written yet are filled with samples. Your guests see only your own." : undefined}
