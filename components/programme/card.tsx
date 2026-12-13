@@ -19,7 +19,7 @@ export type ShareCode = { live: string | null; tv: string | null; pending?: bool
 export const PRINT_DISCLAIMER = "Colours, sharpness and margins can differ between printers and paper, so print one test copy first. in2min2 does not print the cards and can’t be responsible for the printed result.";
 
 type Many = "yes" | "lots" | "full" | undefined;
-export type Sheet = { key: string; body: ReactNode; front?: boolean; many?: Many; busy?: boolean; foot?: boolean; fit?: number };
+export type Sheet = { key: string; body: ReactNode; front?: boolean; many?: Many; busy?: boolean; longVenue?: boolean; foot?: boolean; fit?: number };
 
 // Heights in hundredths of a page's width. A page leaves ROOM for its words
 // above the foot ornament. A list gets the airiest spacing that fits; one longer
@@ -39,13 +39,15 @@ export function programmePages(d: EventViewData, title: string, style: Style, co
   const [dow, day, month, year] = d.date ? formatDate(d.date).split(" ") : [];
   const parents = d.parents ?? [];
   const longest = Math.max(...front.names.map((n) => n.length));
+  // A long venue runs to several lines, so the front makes room for it.
+  const longVenue = venue.join(" ").length > 55 || (venue[0]?.length ?? 0) > 32;
   const story = (d.day?.words?.trim() || (d.sensitive ? DAY_WORDS_MEMORIAL : DAY_WORDS[0][1])).split(/\n+/).filter((x) => x.trim());
   const photo = d.paper?.photos ? dayPhotos(d)[0] : undefined;
   const signed = front.names.length === 2 ? front.names.join(" & ") : d.credit?.name;
 
   // ── The four pages ──
   const frontSheet: Sheet = {
-    key: "front", front: true, busy: parents.length > 0 || longest > 9,
+    key: "front", front: true, longVenue, busy: parents.length > 0 || longest > 9 || longVenue,
     body: (
       <>
         <Kick text={front.kick} />
@@ -64,7 +66,7 @@ export function programmePages(d: EventViewData, title: string, style: Style, co
             <p className="pp-time">{dow.replace(",", "")}{d.startTime ? ` at ${formatTime(d.startTime)}` : ""}</p>
           </>
         )}
-        {venue.length > 0 && <p className="pp-kick pp-venue">{venue.map((v) => <span key={v}>{v}</span>)}</p>}
+        {venue.length > 0 && <p className="pp-kick pp-venue" data-long={longVenue ? "" : undefined}>{(longVenue && venue.length > 2 ? [venue[0], venue.slice(1).join(" · ")] : venue).map((v) => <span key={v}>{v}</span>)}</p>}
         {!parents.length && d.credit && !style.art && <p className="pp-host">{d.credit.label} {d.credit.name}</p>}
       </>
     ),
@@ -175,7 +177,7 @@ export function programmePages(d: EventViewData, title: string, style: Style, co
 export function ProgrammeSheet({ s, style }: { s: Sheet; style: Style }) {
   const art = s.front ? style.art : undefined;
   return (
-    <section className="pp-sheet" data-page={s.key} data-many={s.many} data-art={art} data-busy={s.busy ? "" : undefined} data-foot={s.foot ? "" : undefined}>
+    <section className="pp-sheet" data-page={s.key} data-many={s.many} data-art={art} data-busy={s.busy ? "" : undefined} data-long-venue={s.longVenue ? "" : undefined} data-foot={s.foot ? "" : undefined}>
       {style.look === "flowers" ? <span className="pp-rail pp-rail-one" aria-hidden="true" /> : <span className="pp-rail" aria-hidden="true" />}
       {art && (
         <span className="pp-flowers" aria-hidden="true">

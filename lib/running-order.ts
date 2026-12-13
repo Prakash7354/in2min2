@@ -42,12 +42,14 @@ export function courseGroups(menu: { course: string }[]): { course: string; at: 
   return groups.sort((a, b) => rank(a.course) - rank(b.course));
 }
 
-// The next item's time: an hour after the latest one, or the start time.
+// The next item's time: an hour after the latest one, or the start time. Past
+// midnight it is left blank, not piled up at 11:59 pm (13 Dec 2026).
 export function nextTime(d: Draft): string {
   const times = d.functions.map((f) => f.time).filter(Boolean).sort();
   const last = times[times.length - 1] ?? d.startTime;
   if (!last) return "";
   const [h, m] = last.split(":").map(Number);
-  const t = Math.min(h * 60 + m + (times.length ? 60 : 0), 23 * 60 + 59);
+  const t = h * 60 + m + (times.length ? 60 : 0);
+  if (t >= 24 * 60) return "";
   return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }

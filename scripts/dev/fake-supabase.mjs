@@ -37,7 +37,9 @@ const pages = {
       palette: "sindoor", text_style: "calligraphy", border: "golden_roses",
       ...(process.env.PHOTOS ? { cover_image_key: photoKey(0), hero_keys: [photoKey(1), photoKey(2), photoKey(3)] } : {}),
       // BORDER=blush_rose: try another design (the printed programme's matching flowers).
-      ...(process.env.BORDER ? { border: process.env.BORDER } : {}) }),
+      ...(process.env.BORDER ? { border: process.env.BORDER } : {}),
+      // VENUE="..." and ADDRESS="...": try a long venue name.
+      ...(process.env.VENUE ? { venue_name: process.env.VENUE } : {}), ...(process.env.ADDRESS ? { venue_address: process.env.ADDRESS } : {}) }),
     people: [{ role: "star", relation: "The couple", names: "Meenu & Jose", names_local: null }],
     // A day plan with a menu, for the on-the-day page (STAGE=live).
     sub_events: [{ title: "Ceremony", kind: "other", starts_at: "2026-12-12T18:00:00Z", venue_name: null, description: null },
