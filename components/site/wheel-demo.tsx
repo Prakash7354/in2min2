@@ -34,7 +34,7 @@ const CHEERS: Cheer[] = [
 
 // tv: the TV's own layout (size "tv") filling a 16:9 box, for the "Try it on a TV" picture
 // (components/site/try-tv.tsx). The box is sized by its parent; no comments or floating hearts.
-// hero: the website's top picture: seen straight on (`level`), one steady mix of photos, and turning only while `motion` is true (in view).
+// hero: the website's top picture: the same TV wheel, with one steady mix of photos, turning only while `motion` is true (in view).
 export function WheelDemo({ vars, tv = false, hero = false, motion = true }: { vars: React.CSSProperties; tv?: boolean; hero?: boolean; motion?: boolean }) {
   // A few cheers float up every few seconds, as guests send them.
   const [round, setRound] = useState(0);
@@ -90,11 +90,11 @@ function HeroWheel({ vars, motion }: { vars: React.CSSProperties; motion: boolea
   }, []);
   // left to right: the back-left, left, front, right and back-right cards, each smaller and dimmer farther round
   const spots = [
-    { id: photos[3]?.id, x: 8, h: 44, o: 0.5 },
-    { id: photos[1]?.id, x: 27, h: 58, o: 0.8 },
-    { id: photos[2]?.id, x: 73, h: 58, o: 0.8 },
-    { id: photos[4]?.id, x: 92, h: 44, o: 0.5 },
-    { id: photos[0]?.id, x: 50, h: 76, o: 1 },
+    { id: photos[3]?.id, x: 9, h: 40, o: 0.5 },
+    { id: photos[1]?.id, x: 24, h: 47, o: 0.8 },
+    { id: photos[2]?.id, x: 76, h: 47, o: 0.8 },
+    { id: photos[4]?.id, x: 91, h: 40, o: 0.5 },
+    { id: photos[0]?.id, x: 50, h: 58, o: 1 },
   ];
   return (
     <div className="ev-frame s-tvframe">
@@ -106,7 +106,7 @@ function HeroWheel({ vars, motion }: { vars: React.CSSProperties; motion: boolea
         ))}
       </div>
       <div ref={box} className="ev-root ev-tv s-tvlive" data-live={live ? "" : undefined} style={vars} data-motion="on" data-cheers="off">
-        <PhotoWheel size="tv" level eventId="site" photos={photos} stars={[]} arrivals={{ ids: [], n: 0 }} motion={motion} celebrate={false}
+        <PhotoWheel size="tv" eventId="site" photos={photos} stars={[]} arrivals={{ ids: [], n: 0 }} motion={motion} celebrate={false}
           sky="night" srcOf={(p) => `/site/${p.id}.jpg`} />
       </div>
     </div>

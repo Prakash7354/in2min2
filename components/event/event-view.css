@@ -1912,7 +1912,7 @@ button.ev-btn { cursor: pointer; }
 .ev-wheelWrap[data-size="tv"] .ev-wheel { height: auto; }
 /* In the middle of the space left by the comments (owner, 16 Nov 2026: the
    wheel sat too high, and the photos were spread too wide). */
-.ev-wheelWrap[data-size="tv"] .ev-wheelCard { --cw: var(--tvcw, min(15vw, 30vh)); --top: calc(47% - var(--cw) * 0.667); }
+.ev-wheelWrap[data-size="tv"] .ev-wheelCard { --cw: var(--tvcw, min(15vw, 30vh)); --top: calc(var(--mid, 47%) - var(--cw) * 0.667); }
 .ev-wheelWrap[data-size="tv"] .ev-wheelCaption { padding-bottom: 4vh; font-size: 1.3em; }
 @media (prefers-reduced-motion: reduce) {
   .ev-burst { display: none; }

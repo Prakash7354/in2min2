@@ -19,12 +19,10 @@
 // - Phones set to reduce motion, and hosts who switch movement off, get a
 //   still wheel that can still be swiped.
 // - size "tv": the same wheel filling a TV (the TV wheel, /tv?style=wheel); the
-//   cards grow with the screen and the ring spreads across its width.
-// - level (website hero, owner's choice "A", 9 Dec 2026): seen straight on, not
-//   from above. Every card keeps facing the viewer as it travels round (no
-//   turning, no rising, so nothing curves); cards farther round are smaller and
-//   dimmer and slide behind the front ones, and the back half is never seen.
-//   The cards are taller because nothing is tilted. Used on the TV size only.
+//   cards grow with the screen and the ring spreads across its width. With the
+//   whole of a wide screen, the side cards turn only part of the way, so they
+//   read as photos, not thin strips (owner, 14 Dec 2026). The website's two TV
+//   pictures use it too.
 // Moves by writing styles straight to the cards each frame (no React
 // re-render), so it stays smooth on older phones.
 
@@ -37,6 +35,7 @@ const STEP = (Math.PI * 2) / SLOTS;
 const SECONDS_PER_PHOTO = 3.6;
 const SLIDE = 0.2;                          // the fastest a card slides to a new place, in radians a second
 const MIN_GAP = 0.2;                        // the least gap between two cards, as a share of an average card's width
+const TV_TURN = 0.55;                       // how much of the ring's angle a card turns on a wide TV (1 = fully)
 const s = (k: string) => `ev-${k}`;
 
 type Props = {
@@ -51,12 +50,11 @@ type Props = {
   size?: "page" | "tv";
   sky?: Sky;                                  // the sky behind it (0009)
   srcOf?: (p: WallPhoto) => string;           // where each picture comes from (the style page uses samples)
-  level?: boolean;                            // seen straight on, cards always facing us (the website's hero)
 };
 
 const fill = (list: WallPhoto[]) => Array.from({ length: SLOTS }, (_, i) => list[i % list.length]?.id ?? "");
 
-export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, motion, celebrate, size = "page", sky = "night", srcOf, level = false }: Props) {
+export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, motion, celebrate, size = "page", sky = "night", srcOf }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
   const shades = useRef<(HTMLSpanElement | null)[]>([]);
@@ -104,7 +102,7 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
   // comments), and the ring is always about twice a card's width, so there's
   // the same clear sky between photos as on a phone, and they never touch
   // (owner, 16 Nov 2026). The depth follows the ring, so it looks the same.
-  const sized = useRef({ w: 0, h: 0, R: 0 });
+  const sized = useRef({ w: 0, h: 0, R: 0, wide: false });
   const ring = useCallback(() => {
     const el = stage.current;
     const W = el?.clientWidth ?? 360;
@@ -116,14 +114,17 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
       // width. Upright screen: as wide as the width allows, neighbours peeking in
       // at the edges (owner, 29 Nov 2026: the cards sat small in the middle).
       const upright = W < H;
-      // Level: nothing is tilted, so the cards use the screen's height and the ring is a little wider.
-      const cw = Math.max(80, level ? Math.min(W * 0.27, H * 0.5) : upright ? Math.min(W * 0.37, H * 0.3) : Math.min(W * 0.25, H * 0.44));
-      z.w = W; z.h = H; z.R = cw * (level ? 1.7 : upright ? 1.9 : 2);
+      // wide: the wheel has the whole of a wide screen. Upright screens, and the
+      // narrower space left by a comments column, keep the fully turning ring.
+      const wide = !upright && !el.closest('[data-cheers="right"]');
+      const cw = Math.max(80, upright ? Math.min(W * 0.37, H * 0.3) : wide ? Math.min(W * 0.22, H * 0.48) : Math.min(W * 0.25, H * 0.44));
+      z.w = W; z.h = H; z.wide = wide; z.R = cw * (upright ? 1.9 : wide ? 2.35 : 2);
       el.style.setProperty("--tvcw", `${cw.toFixed(0)}px`);
-      el.style.perspective = level ? "none" : `${(z.R * 5.6).toFixed(0)}px`;
+      el.style.setProperty("--mid", wide ? "46%" : "47%");
+      el.style.perspective = `${(z.R * 5.6).toFixed(0)}px`;
     }
     return z.R || Math.min(W * 0.32, 900);
-  }, [tv, level]);
+  }, [tv]);
 
   // Where each card sits round the ring. Cards are different widths (a wide
   // landscape photo, a narrow portrait one), so equal angles left big gaps next
@@ -220,16 +221,11 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
         gm.off[i] += Math.max(-most, Math.min(most, (gm.to[i] - gm.off[i]) * glide));
         const th = g.angle + gm.off[i];
         const c = Math.cos(th);
-        if (level) {
-          // Straight on: slide along, shrink with distance, front a touch lower; never turn.
-          const pop = Math.pow(Math.max(0, c), 12) * 0.06;
-          const depth = 0.62 + 0.38 * (1 + c) / 2;
-          el.style.transform = `translate3d(${(Math.sin(th) * R).toFixed(1)}px,${(c * R * 0.03).toFixed(1)}px,0) scale(${(depth + pop).toFixed(3)})`;
-        } else {
-          const pop = Math.pow(Math.max(0, c), 12) * 0.16;   // swells as it reaches the middle
-          const rise = (1 - c) * R * 0.14;                    // the ring is seen from a little above, like an orbit
-          el.style.transform = `translate3d(${(Math.sin(th) * R).toFixed(1)}px,${(-rise).toFixed(1)}px,${((c - 1) * R).toFixed(1)}px) rotateY(${((th * 180) / Math.PI).toFixed(2)}deg) scale(${(1 + pop).toFixed(3)})`;
-        }
+        const wide = tv && sized.current.wide;
+        const pop = Math.pow(Math.max(0, c), 12) * (wide ? 0.14 : 0.16);   // swells as it reaches the middle
+        const rise = (1 - c) * R * (wide ? 0.11 : 0.14);                    // the ring is seen from a little above, like an orbit
+        const face = wide ? Math.atan2(Math.sin(th), c) * TV_TURN : th;
+        el.style.transform = `translate3d(${(Math.sin(th) * R).toFixed(1)}px,${(-rise).toFixed(1)}px,${((c - 1) * R).toFixed(1)}px) rotateY(${((face * 180) / Math.PI).toFixed(2)}deg) scale(${(1 + pop).toFixed(3)})`;
         el.style.zIndex = String(Math.round((c + 1) * 100));
         el.style.opacity = c < -0.3 ? "0" : Math.min(1, (c + 0.3) * 2.2).toFixed(2);
         const shade = shades.current[i];
@@ -243,7 +239,7 @@ export function PhotoWheel({ eventId, photos, stars, arrivals, onOpen, onLove, m
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [motion, tv, ring, level]);
+  }, [motion, tv, ring]);
 
   // Swipe to spin; a tap opens the photo.
   const down = (e: PointerEvent) => {
