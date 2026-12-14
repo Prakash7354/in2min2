@@ -8,8 +8,10 @@ import { createContext, useContext } from "react";
 import type { Session } from "@supabase/supabase-js";
 import type { Adjustment, AiKey, CopyKey } from "@/lib/ai/copy";
 import type { Draft } from "@/lib/draft";
+import type { AccountList } from "@/lib/guest-list";
 import type { MyEvent, Shelved } from "@/lib/my-events";
 import type { PhotosState } from "../builder/photos";
+import type { ListSave } from "./use-list";
 import type { RepliesState } from "../builder/replies";
 import type { Nav, Panel, SheetKey } from "./nav";
 
@@ -42,7 +44,7 @@ export type B2 = {
   startAgain: () => void;
   // Your events: the account's (null until signed in and loaded), the ones
   // kept only on this phone, which one is opening, and opening one.
-  mine: { list: MyEvent[] | null; error: string | null; shelf: Shelved[]; opening: string | null; refresh: () => Promise<void> };
+  mine: { list: MyEvent[] | null; error: string | null; lists: AccountList[]; shelf: Shelved[]; opening: string | null; refresh: () => Promise<void> };
   openEvent: (key: string, fromAccount: boolean, to?: "after") => Promise<void>;
   cancelEvent: (key: string) => Promise<boolean>;
   deleteEvent: (key: string, fromAccount: boolean) => Promise<boolean>;
@@ -51,6 +53,12 @@ export type B2 = {
   // and opens where the first missing thing is.
   flagMissing: boolean;
   goToMissing: (step?: number) => void;
+  // The guest list: saving it to the account, and how many invitations it has
+  // just become (shown on Who's invited).
+  listSave: ListSave;
+  listMoved: number;
+  moveMyList: () => Promise<void>;
+  openList: (id: string) => Promise<void>;
 };
 
 export const B2Context = createContext<B2 | null>(null);

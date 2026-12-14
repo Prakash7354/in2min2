@@ -91,7 +91,8 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[t
   const stage = page.view === "live" || page.view === "after" ? page.view : "page";
   const envId = stage === "page" ? `${type}/${slug}` : `${type}/${slug}:${stage}`;
   const reply = page.view === "page" && d.toggles.rsvp ? (
-    <Rsvp type={type} slug={slug} token={page.viaGuestLink ? g ?? null : null} guestName={page.guestName} guestReply={page.guestReply}
+    <Rsvp type={type} slug={slug} token={page.viaGuestLink ? g ?? null : null} guestName={page.groupName ? null : page.guestName} guestReply={page.guestReply}
+      group={page.groupName}
       sensitive={d.sensitive} hostName={d.stars?.names.trim() || (d.sensitive ? "the family" : d.scale === "community" ? "the organisers" : "the hosts")}
       askFood={!!d.askFood} rsvpBy={d.rsvpBy ?? null} />
   ) : undefined;

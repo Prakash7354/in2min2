@@ -111,6 +111,9 @@ if (process.env.PRIVATE) Object.assign(mine[0], { is_private: true, wall_key: "0
 if (process.env.REPLY_BY) for (const m of mine) mineToggles[m.id] ??= { rsvp: true, settings: { rsvp_by: process.env.REPLY_BY } };
 
 const guests = [];
+// The guest list (0029), in memory. EMPTY=1: a brand-new account with no events.
+const lists = [], entries = [];
+if (process.env.EMPTY) mine.splice(0);
 const posted = [];
 // SEED_REPLIES=1: replies already in (oldest first) and two personal invitations
 // not answered, for the Replies panel. SEED_REPLIES=many: fourteen replies with full
@@ -201,7 +204,8 @@ http.createServer((req, res) => {
       const e = pages[`${args.p_type}/${args.p_slug}`];
       const g = args.p_token ? guests.find((x) => x.invite_token === args.p_token) : null;
       if (process.env.PRIVATE && args.p_slug === "meenu-jose" && !g) return send({ stage: e.stage, private: true });
-      return send(e ? { ...e, guest: g ? { name: g.full_name, rsvp_status: g.rsvp_status, party_size: g.party_size } : null } : null);
+      const link = !!g?.guest_metadata?.group_link;
+      return send(e ? { ...e, guest: g ? (link ? { name: g.team_name, group: true, rsvp_status: "invited", party_size: 1 } : { name: g.full_name, rsvp_status: g.rsvp_status, party_size: g.party_size }) : null } : null);
     }
     // Replies (submit_rsvp, 0004 + food needs 0014), kept in guests.
     if (u.pathname === "/rest/v1/rpc/submit_rsvp") {
@@ -209,7 +213,9 @@ http.createServer((req, res) => {
       const FOOD = ["vegetarian", "vegan", "halal", "gluten_free", "nut_allergy", "dairy_free"];
       if ("food" in r && !Array.isArray(r.food)) return send({ ok: false, reason: "bad_reply" });
       let g = args.p_token ? guests.find((x) => x.invite_token === args.p_token) : null;
-      if (!g) { g = { id: randomUUID(), invite_token: randomBytes(16).toString("hex"), created_at: new Date().toISOString(), source: "rsvp_form", guest_metadata: {} }; guests.push(g); }
+      const group = g?.guest_metadata?.group_link ? g : guests.find((x) => x.invite_token === r.via && x.guest_metadata?.group_link);
+      if (g?.guest_metadata?.group_link) g = null;
+      if (!g) { g = { id: randomUUID(), invite_token: randomBytes(16).toString("hex"), created_at: new Date().toISOString(), source: "rsvp_form", team_name: group?.team_name ?? null, guest_metadata: group ? { group_id: group.id } : {} }; guests.push(g); }
       Object.assign(g, { full_name: r.name, party_size: r.party_size ?? 1, rsvp_status: r.status, rsvp_at: new Date().toISOString(), rsvp_note: r.note || null });
       if (Array.isArray(r.food)) g.guest_metadata = { ...(g.guest_metadata ?? {}), food: FOOD.filter((k) => r.food.includes(k)) };
       // 0022: only a "can't come" reply carries a gift note
@@ -283,6 +289,27 @@ http.createServer((req, res) => {
       const gone = i >= 0 ? mine.splice(i, 1) : [];
       return send(gone.map((x) => ({ id: x.id })), 200);
     }
+    if (u.pathname === "/rest/v1/rpc/use_guest_list") {
+      const mineNow = entries.filter((x) => x.list_id === args.p_list).sort((a, b) => a.position - b.position);
+      mineNow.forEach((x, i) => guests.push({ id: randomUUID(), invite_token: randomBytes(16).toString("hex"), invited_at: null, created_at: new Date(Date.now() + i).toISOString(),
+        source: "host", rsvp_status: "invited", full_name: x.name, party_size: x.party_size, team_name: x.group_name,
+        guest_metadata: { ...(x.group_name ? { group_link: true } : {}), ...(x.note ? { note: x.note } : {}) } }));
+      for (const [all, keep] of [[entries, (x) => x.list_id !== args.p_list], [lists, (x) => x.id !== args.p_list]]) all.splice(0, all.length, ...all.filter(keep));
+      return send(mineNow.length);
+    }
+    if (u.pathname === "/rest/v1/guest_lists" || u.pathname === "/rest/v1/guest_list_entries") {
+      const all = u.pathname.endsWith("entries") ? entries : lists;
+      const inList = (k) => u.searchParams.get(k)?.match(/^in\.\((.*)\)$/)?.[1].split(",").map((s) => s.replace(/"/g, ""));
+      const match = (x) => ["id", "list_id", "event_id"].every((k) => {
+        const v = u.searchParams.get(k);
+        return !v || (v === "is.null" ? !x[k] : inList(k) ? inList(k).includes(x[k]) : x[k] === eq(k));
+      });
+      if (req.method === "GET") return send(all.filter(match).slice(Number(u.searchParams.get("offset") ?? 0)));
+      if (req.method === "POST") for (const row of [].concat(args)) { const old = all.find((x) => x.id === row.id); if (old) Object.assign(old, row); else all.push({ event_id: null, ...row }); }
+      if (req.method === "PATCH") all.filter(match).forEach((x) => Object.assign(x, args));
+      if (req.method === "DELETE") all.splice(0, all.length, ...all.filter((x) => !match(x)));
+      res.statusCode = req.method === "POST" ? 201 : 204; res.end(); return;
+    }
     if (u.pathname.startsWith("/rest/v1/") && ["POST", "PATCH", "DELETE"].includes(req.method) && u.pathname !== "/rest/v1/guest_crm") {
       res.statusCode = req.method === "POST" ? 201 : 204; res.end(); return;
     }
@@ -292,9 +319,11 @@ http.createServer((req, res) => {
     if (u.pathname === "/rest/v1/guest_crm") {
       const id = eq("id");
       if (req.method === "GET") {
-        const src = eq("source"), desc = u.searchParams.get("order") === "created_at.desc";
-        const list = guests.filter((g) => !src || g.source === src).sort((a, b) => (a.created_at < b.created_at ? -1 : 1));
-        return send(desc ? list.reverse() : list);
+        const src = eq("source"), desc = (u.searchParams.get("order") ?? "").startsWith("created_at.desc");
+        const grouped = u.searchParams.get("team_name") === "not.is.null", from = Number(u.searchParams.get("offset") ?? 0);
+        const list = guests.filter((g) => (!src || g.source === src) && (!grouped || g.team_name)).sort((a, b) => (a.created_at < b.created_at ? -1 : 1));
+        if (grouped) return send(list.map((g) => ({ party_size: g.party_size, rsvp_status: g.rsvp_status, group_id: g.guest_metadata?.group_id ?? null })));
+        return send((desc ? list.reverse() : list).slice(from));
       }
       if (req.method === "POST") {
         for (const g of [].concat(args)) guests.push({ id: randomUUID(), invite_token: randomBytes(16).toString("hex"), invited_at: null, created_at: new Date().toISOString(), ...g });

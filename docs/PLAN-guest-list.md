@@ -1,6 +1,6 @@
 # Guest list, from the start of planning
 
-**Stage 1 agreed with the owner, 14 December 2026. Not built yet.** Picture: `docs/mockups/guest-list-1.png`. The earlier notes are further down; where they differ, this part wins.
+**Stage 1 agreed and built 14 December 2026. 0029 not yet run on the live project.** Picture: `docs/mockups/guest-list-1.png`. The earlier notes are further down; where they differ, this part wins.
 
 ## Stage 1: what we build
 Owner's rule: **everything works without a guest list; a host who has one starts from it.**
@@ -24,7 +24,7 @@ Owner's rule: **everything works without a guest list; a host who has one starts
 - So replies above 20 are **not** needed (this replaces the earlier idea). One family can still reply for up to 20.
 - A group is never counted in "still to reply".
 - Private events: anyone the group link is passed to can open the page. Say so beside the link.
-- **Envelope:** the owner chose the leader's name only, "Hari Thapa". **To confirm from the picture:** everyone in the WhatsApp group would then see "To Hari Thapa". Recommended: his name in the message, the group's name on the envelope.
+- **Envelope (owner, 14 December): the group's name** (B in the picture). Each family's reply is marked, for example "Prakash Gurung from Reading Samaj"; personal and shared replies are not.
 
 ## When they publish
 - Personal: the list **moves** into Who's invited. Nothing is sent until the host sends it.

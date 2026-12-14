@@ -28,7 +28,7 @@ export const spring = { type: "spring", stiffness: 420, damping: 38, mass: 0.9 }
 // The groups' names, colours and the heading band are in panel-head.tsx.
 export const PANEL_TONE: Record<Panel, Tone> = {
   // The three stages: 1 the invitation, 2 on the day, 3 after (owner, 10 Dec 2026).
-  words: "plum", after: "burgundy", look: "plum", people: "plum", details: "plum", guests: "plum", replies: "plum",
+  words: "plum", after: "burgundy", look: "plum", people: "plum", details: "plum", guests: "plum", replies: "plum", list: "plum",
   plan: "pine", photos: "pine", announce: "pine",
   settings: "slate",
   publish: "gold", preview: "gold",

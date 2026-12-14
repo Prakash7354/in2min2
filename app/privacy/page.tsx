@@ -59,6 +59,12 @@ export default function Privacy() {
           ["Legal reason", "Contract."],
           ["How long", "Until your page closes, plus 30 days."],
         ] },
+        { what: "Your guest list", lines: [
+          ["What", "Names (and group names) you type before inviting, how many people, and any note you write. Keep notes free of health or religious details."],
+          ["Why", "To make your invitations from it. We never contact your guests or use their names for our own marketing."],
+          ["Legal reason", "We hold it for you (section 4)."],
+          ["How long", "Once used, as your event’s details. A list never used is deleted 12 months after you last changed it. Only you see it."],
+        ] },
         { what: "What you give the AI writer", lines: [
           ["Why", "When you press “Write it for me”, your event’s facts go to Google’s Gemini service, which writes suggested words."],
           ["Legal reason", "Contract."],

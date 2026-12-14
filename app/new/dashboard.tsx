@@ -19,7 +19,7 @@ import { CountdownRing } from "@/components/countdown-ring";
 import { venueLines } from "@/lib/venue-lines";
 import { whatsappUrl } from "@/lib/share";
 import { foodLabel } from "@/lib/catalog";
-import { filterCounts, foodOf, hasGift, isAllergy, planning, type Reply, type ReplyFilter } from "@/lib/replies";
+import { filterCounts, foodOf, hasGift, isAllergy, planning, replyName, type Reply, type ReplyFilter } from "@/lib/replies";
 import { TYPE_ART } from "./kinds";
 import { AnswerDonut, HBars, Meter, Spark } from "./charts";
 import type { Slice } from "./charts";
@@ -263,14 +263,14 @@ export function ReplyGroups({ items, ago, twice, ended, link, thankYouLink, than
                       <button type="button" className="b2-rrow-main" data-note={note ? "" : undefined} aria-expanded={isOpen}
                         onClick={() => { setOpen(isOpen ? null : r.id); setConfirm(null); }}>
                         <span className="b2-num" aria-label={`Reply ${no}`}>{no}</span>
-                        <span className="b2-rrow-name">{r.full_name}</span>
+                        <span className="b2-rrow-name">{replyName(r)}</span>
                         <span className="b2-rrow-meta">{meta}{!note && <span className="b2-rrow-ago">{when}</span>}</span>
                         {note && <span className="b2-rrow-note">&ldquo;{note}&rdquo;</span>}
                         {note && <span className="b2-rrow-ago">{when}</span>}
                       </button>
                       {isOpen && (
                         <div className="b2-rrow-more">
-                          {twice.has(r.full_name.trim().toLowerCase()) && <p className="b2-small" style={{ margin: 0 }}>Same name as another reply.</p>}
+                          {twice.has(replyName(r).trim().toLowerCase()) && <p className="b2-small" style={{ margin: 0 }}>Same name as another reply.</p>}
                           <div className="b2-chips">
                             {ended && link && (
                               <a className="b2-chip b2-chip-sm b2-wa" href={whatsappUrl(thankYouLink(r) ?? link, thankYouMessage(r))} target="_blank" rel="noreferrer">

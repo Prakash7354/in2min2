@@ -7,7 +7,7 @@ import type { IconName } from "@/components/icons";
 type Spot = {
   label: string;
   icon: IconName;
-  panel?: "words" | "details" | "people" | "plan" | "look" | "settings" | "publish" | "preview" | "replies" | "photos" | "announce" | "guests";
+  panel?: "words" | "details" | "people" | "plan" | "look" | "settings" | "publish" | "preview" | "replies" | "photos" | "announce" | "guests" | "list";
   sheet?: "share" | "events";
   tab?: "photos" | "envelope";   // a part of Look
   part?: "programme";            // a part of the On the day page
@@ -16,6 +16,7 @@ type Spot = {
 
 export const DO_SPOTS = {
   words: { label: "Invitation words", icon: "pen", panel: "words" },
+  list: { label: "Guest list", icon: "list", panel: "list" },
   people: { label: "Who it’s for", icon: "people", panel: "people" },
   details: { label: "When and where", icon: "calendar", panel: "details" },
   look: { label: "Look", icon: "palette", panel: "look" },

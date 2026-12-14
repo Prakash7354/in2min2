@@ -10,6 +10,7 @@ import EventView from "@/components/event/event-view";
 import { Icon, type IconName } from "@/components/icons";
 import { eventType, paletteFor, TOGGLES } from "@/lib/catalog";
 import { missingForPublish, toViewData, unpublishedChanges } from "@/lib/draft";
+import { listCount, listPeople } from "@/lib/guest-list";
 import { daysUntil, formatDate, formatTime } from "@/lib/event-view";
 import { totals } from "../builder/replies";
 import { ANSWER_COLOURS, answerSlices, MiniDonut } from "./charts";
@@ -81,6 +82,7 @@ export function Home() {
         </motion.section>
 
         {repliesOnTop && <ReplyCard totals={r} />}
+        {!live && listCount(d.guestList) > 0 && <ListCard />}
 
         {b.pub.note && <p className="b2-note">{b.pub.note}</p>}
         <InstallNudge />
@@ -113,6 +115,11 @@ export function Home() {
             {!repliesOnTop && <Tile tone="plum" span icon="message" label="Reply dashboard" delay={0.14} panel="replies"
               line={!d.toggles.rsvp ? "Switched off" : "Open once published"} />}
           </Stage>
+          {!live && !listCount(d.guestList) && (
+            <button type="button" className="b2-link" style={{ justifySelf: "center" }} onClick={() => b.open("list")}>
+              <Icon name="list" className="" />Have a guest list? Add it
+            </button>
+          )}
 
           <Stage no={2} tone="pine" title="On the day" when="Welcome, programme, menu and live photos">
             <Tile tone="pine" span icon="clock" label="On the day page" delay={0.18} panel="plan"
@@ -146,6 +153,30 @@ export function Home() {
   );
 }
 
+
+// The host's own list, before publishing: shown only if they have one.
+function ListCard() {
+  const b = useB2();
+  const list = b.d.guestList;
+  const entries = listCount(list);
+  return (
+    <motion.button type="button" className="b2-tile b2-replycard" style={toneStyle("plum")} onClick={() => b.open("list")}
+      initial={{ y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring} whileTap={{ scale: 0.97 }}>
+      <span className="b2-replyhead">
+        <span className="b2-ico" style={{ background: "linear-gradient(135deg, var(--tone-plum), color-mix(in srgb, var(--tone-plum) 55%, #000))" }} aria-hidden="true"><Icon name="list" className="" /></span>
+        <strong>Guest list</strong>
+        <span className="b2-tilego" aria-hidden="true"><Icon name="next" className="" /></span>
+      </span>
+      <span className="b2-gtotals">
+        <span><b>{entries}</b><small>{entries === 1 ? "entry" : "entries"}</small></span>
+        <span><b>{listPeople(list)}</b><small>people</small></span>
+      </span>
+      <span className="b2-small b2-tip"><Icon name={b.listSave.state === "saved" ? "check" : "info"} className="" />
+        {b.listSave.state === "saved" ? "Saved to your account" : b.listSave.state === "saving" ? "Saving…" : "Only on this phone so far"}
+      </span>
+    </motion.button>
+  );
+}
 
 // The replies at a glance, on top of Home once the page is live. A tap opens the Reply dashboard.
 function ReplyCard({ totals: r }: { totals: ReturnType<typeof totals> | null }) {

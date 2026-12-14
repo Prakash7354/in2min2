@@ -565,6 +565,36 @@ export const ARTICLES: Article[] = [
 
   // ───────────── Replies and guests ─────────────
   {
+    slug: "guest-list", group: "guests", title: "Make your guest list first, and group links",
+    summary: "Add names before anything is ready. A community group gets one link, and each family replies for itself.",
+    also: "guest list paste names families community samaj group link leader whatsapp group invite many people",
+    doNow: "list",
+    next: { do: "Publish and send", to: "publish-your-invitation", icon: "share" },
+    body: [
+      { p: "A guest list is **optional**. Everything works without one. If you have your names on paper, add them first and start from there." },
+      { steps: [
+        "Tap **Start with my guest list** on the first screen. Later, it is under **Who’s invited**, or on Home before you publish.",
+        "Type a name and how many people, then tap **Add**. Or tap **Paste several** and paste one name per line, such as “Maya & family, 4”.",
+        "Tap **Add a note** to write something only you can see.",
+        "Tap the pencil beside a name to change or remove it.",
+        "Sign in to keep the list safe and open it on another phone or a laptop. Signed out, it stays on that phone only.",
+      ] },
+      { h: "A group, such as a community association" },
+      { p: "Tap **Group**, then type **who will share it** (your contact), the **name of the group** and **about how many people**. You send your contact one link, and they post it in the group’s chat." },
+      { list: [
+        "Every family replies for itself on that one link.",
+        "The envelope is addressed to the group’s name.",
+        "Each reply is labelled for you, such as “Prakash Gurung from Reading Samaj”.",
+        "A group is never counted as “still to reply”.",
+      ] },
+      { warn: "If your event is private, anyone the group link is passed to can open the page." },
+      { h: "When you publish" },
+      { p: "With **Personal** invitations your list moves into **Who’s invited**. Nothing is sent until you send it. With a **Shared** or **Open** link the list waits; if you choose Personal later, tap **Use my list**." },
+      { p: "A list you never use is deleted 12 months after you last changed it." },
+    ],
+    related: ["how-guests-reply", "see-replies", "private-or-google"],
+  },
+  {
     slug: "how-guests-reply", group: "guests", title: "How guests reply (Yes, No, Maybe)",
     summary: "Guests tap Yes, Maybe or No, say how many are coming, and may leave a message.",
     also: "rsvp response answer reply by deadline date",

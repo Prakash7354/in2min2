@@ -9,9 +9,16 @@ export type Reply = {
   id: string; full_name: string; party_size: number; rsvp_status: "invited" | "attending" | "maybe" | "declined" | "waitlist";
   rsvp_at: string | null; rsvp_note: string | null; created_at: string;
   guest_metadata?: { food?: unknown; gift?: unknown } | null;   // food needs (0014) and the gift note (0022) from the reply form
+  team_name?: string | null;   // the group, on a reply that came through a group link (0029)
+  source?: string;
   invite_token: string;   // this guest's own link (every reply gets one, 0001); used to send them a personal thank-you afterwards (owner, 30 Nov 2026)
 };
 export type Usage = { people: number; attending: number; guest_limit: number | null; level: string; venue_capacity: number | null; capacity_left: number | null; hosting_until?: string | null };
+
+// A group link's own row is never "still to reply"; a reply through it is
+// shown as "Prakash Gurung from Reading Samaj" (owner, 14 Dec 2026).
+export const isGroupLink = (r: Reply) => (r.guest_metadata as { group_link?: unknown } | null | undefined)?.group_link === true;
+export const replyName = (r: Reply) => (r.source === "rsvp_form" && r.team_name ? `${r.full_name} from ${r.team_name}` : r.full_name);
 
 export function totals(rows: Reply[]) {
   const sum = (st: Reply["rsvp_status"]) => rows.filter((r) => r.rsvp_status === st).reduce((n, r) => n + r.party_size, 0);
@@ -57,7 +64,7 @@ export function filterCounts(rows: Reply[]): Record<"all" | "attending" | "maybe
 const LIST_LABEL: Record<Reply["rsvp_status"], string> = { attending: "Coming", maybe: "Maybe", declined: "Can't come", waitlist: "Waiting list", invited: "Not replied" };
 export function listLine(r: Reply): string {
   const food = foodOf(r);
-  return `${r.full_name} · ${LIST_LABEL[r.rsvp_status]}${r.rsvp_status === "declined" ? (hasGift(r) ? " · gift sent" : "") : ` · ${r.party_size}`}`
+  return `${replyName(r)} · ${LIST_LABEL[r.rsvp_status]}${r.rsvp_status === "declined" ? (hasGift(r) ? " · gift sent" : "") : ` · ${r.party_size}`}`
     + `${food.length ? ` · ${food.map(foodLabel).join(", ")}` : ""}${r.rsvp_note ? ` · "${r.rsvp_note}"` : ""}`;
 }
 export function foodSummary(rows: Reply[]): string {

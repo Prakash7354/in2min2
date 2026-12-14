@@ -41,7 +41,7 @@ type PublicEvent = {
     title: string; kind: string; starts_at: string; venue_name: string | null; description: string | null;
     menu?: { course?: string; dish?: string }[] | null;
   }[];
-  guest?: { name: string; rsvp_status: string; party_size: number } | null;
+  guest?: { name: string; rsvp_status: string; party_size: number; group?: boolean } | null;
 };
 
 export type PublicPage =
@@ -49,6 +49,7 @@ export type PublicPage =
   | { kind: "private" }
   | { kind: "ended"; title: string }
   | { kind: "event"; view: EventStageView; data: EventViewData; title: string; guestName: string | null;
+      groupName: string | null;   // opened with a group link (0029): the envelope is to the group, the reply is each family's own
       guestReply: { status: string; partySize: number } | null; shareImage: string | null; viaGuestLink: boolean; tvPath: string | null;
       photosEarly: boolean; best: string[] | null; cards: Partial<Record<Card, string>> };
 
@@ -145,7 +146,8 @@ export const getPublicEvent = cache(async (type: string, slug: string, token?: s
   const view: EventStageView = p.stage === "live" ? "live" : p.stage === "post" ? "after" : "page";
   return {
     kind: "event", view, data, title: e.card_headline || e.title, guestName: p.guest?.name ?? null,
-    guestReply: p.guest ? { status: p.guest.rsvp_status, partySize: p.guest.party_size } : null,
+    groupName: p.guest?.group ? p.guest.name : null,
+    guestReply: p.guest && !p.guest.group ? { status: p.guest.rsvp_status, partySize: p.guest.party_size } : null,
     shareImage: mediaUrl(e.share_image_key) ?? mediaUrl(e.cover_image_key), viaGuestLink: !!token && !!p.guest,
     // Only without a personal link: a private event can't be opened without one,
     // and its TV needs the host's own link.

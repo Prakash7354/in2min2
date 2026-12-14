@@ -16,7 +16,7 @@ import { tagged } from "@/lib/link-preview";
 import { daysUntil, formatDate } from "@/lib/event-view";
 import { copyLink } from "@/lib/share";
 import { eventType } from "@/lib/catalog";
-import { caterMessage, copyText, filterCounts, foodTotals, matchesFilter, replyNo, totals, type Reply, type ReplyFilter } from "../../builder/replies";
+import { caterMessage, copyText, filterCounts, foodTotals, matchesFilter, replyName, replyNo, totals, type Reply, type ReplyFilter } from "../../builder/replies";
 import { greetingName } from "@/lib/greeting";
 import { useB2 } from "../context";
 import { SendBox } from "../send-box";
@@ -69,7 +69,7 @@ export function RepliesPanel() {
   const rows = (state.rows ?? []).filter((r) => r.rsvp_status !== "invited");
   const notYet = (state.rows ?? []).length - rows.length;   // personal invitations not answered
   const t = totals(rows);
-  const names = rows.map((r) => r.full_name.trim().toLowerCase());
+  const names = rows.map((r) => replyName(r).trim().toLowerCase());
   const twice = new Set(names.filter((n, i) => names.indexOf(n) !== i));
   const title = d.title.trim() || "Our event";
   const u = state.usage;
@@ -78,7 +78,7 @@ export function RepliesPanel() {
   // A filter that no longer shows anything (the last reply removed) goes back to all.
   const active: ReplyFilter = filter === "all" || (filter.startsWith("need:") ? food.some((f) => `need:${f.key}` === filter) : counts[filter as keyof typeof counts] > 0) ? filter : "all";
   const wanted = rows.length >= SEARCH_FROM ? find.trim().toLowerCase() : "";
-  const shown = rows.map((r, i) => ({ r, no: replyNo(rows, i) })).filter(({ r }) => matchesFilter(r, active) && (!wanted || r.full_name.toLowerCase().includes(wanted)));
+  const shown = rows.map((r, i) => ({ r, no: replyNo(rows, i) })).filter(({ r }) => matchesFilter(r, active) && (!wanted || replyName(r).toLowerCase().includes(wanted)));
   const days = d.date ? daysUntil(d.date, d.timezone, now) : null;
   const replyBy = replyByOfDraft(d);
   const left = u && u.venue_capacity !== null ? Math.max(0, u.capacity_left ?? 0) : null;

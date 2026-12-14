@@ -7,6 +7,8 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
+import { deleteList, listCount, listWords } from "@/lib/guest-list";
+import { supabase } from "@/lib/supabase/client";
 import { eventType } from "@/lib/catalog";
 import { formatDate, formatTime } from "@/lib/event-view";
 import { sortEvents, shelfKey, type MyEvent } from "@/lib/my-events";
@@ -34,7 +36,7 @@ export function useEventItems(): { items: Item[]; current: string } {
   const current = shelfKey(d) || "current";
   const onPhone = new Map(mine.shelf.map((s) => [s.key, s.draft]));
   const fromDraft = (x: Draft, key: string): Item => ({
-    key, fromAccount: !!x.eventId, title: x.title || eventType(x.eventType)?.label || "Your event", type: x.eventType,
+    key, fromAccount: !!x.eventId, title: x.title || eventType(x.eventType)?.label || (listCount(x.guestList) ? "My guest list" : "Your event"), type: x.eventType,
     date: x.date, time: x.startTime, colour: null, cover: x.cover && !x.cover.startsWith("data:") ? x.cover : null,
     tag: x.eventId ? (unpublishedChanges(x) ? "Live · changes not live yet" : "Live") : "Not live · only on this phone",
     tone: x.eventId ? (unpublishedChanges(x) ? "draft" : "live") : "local", owner: true,
@@ -58,7 +60,7 @@ export function useEventItems(): { items: Item[]; current: string } {
     ...mine.shelf.filter((s) => !s.draft.eventId || !(mine.list ?? []).some((e) => e.id === s.key)).map((s) => fromDraft(s.draft, s.key)),
   ];
   // The one open now, if it isn't in the account yet.
-  if (d.eventType && !items.some((i) => i.key === current)) items.unshift(fromDraft(d, current));
+  if ((d.eventType || listCount(d.guestList)) && !items.some((i) => i.key === current)) items.unshift(fromDraft(d, current));
   return { items: sortEvents(items, today), current };
 }
 
@@ -71,6 +73,16 @@ export function EventsBody() {
   const [sure, setSure] = useState(false);
   const [working, setWorking] = useState(false);
   const close = () => { setAsk(null); setSure(false); };
+  const [dropList, setDropList] = useState("");
+  // Lists in the account with no event yet, unless already shown above as work on this phone.
+  const held = new Set([b.d.guestList?.id, ...b.mine.shelf.map((s) => s.draft.guestList?.id)]);
+  const lists = b.mine.lists.filter((l) => !held.has(l.id));
+  async function removeList(id: string) {
+    const ok = await deleteList(supabase(), id);
+    setDropList("");
+    b.say(ok ? "Guest list deleted." : "It couldn't be deleted. Please try again.");
+    await b.mine.refresh();
+  }
   const run = async (it: Item) => {
     setWorking(true);
     const ok = ask?.kind === "cancel" ? await b.cancelEvent(it.key) : await b.deleteEvent(it.key, it.fromAccount);
@@ -178,7 +190,30 @@ export function EventsBody() {
           })}
         </ul>
       )}
-      {signedIn && b.mine.list !== null && items.length === 0 && <p className="b2-small b2-tip"><Icon name="plus" className="" />No events yet. Your first one will show here once you start it.</p>}
+      {lists.length > 0 && (
+        <ul className="b2-events" aria-label="Guest lists">
+          {lists.map((l) => (
+            <li key={l.id} className="b2-eventitem">
+              <button type="button" className="b2-row b2-eventrow" disabled={!!b.mine.opening} onClick={() => void b.back().then(() => b.openList(l.id))}>
+                <span className="b2-eventpic" style={{ background: "var(--b2-s3)" }} aria-hidden="true"><Icon name="list" className="" /></span>
+                <span className="b2-grow"><strong>{l.title || "My guest list"}</strong><small>Guest list · {listWords(l.entries, l.people)}</small></span>
+                <Icon name="next" className="size-5" />
+              </button>
+              <div className="b2-eventacts">
+                {dropList === l.id ? (
+                  <>
+                    <button type="button" className="b2-chip b2-chip-sm" onClick={() => setDropList("")}>Keep it</button>
+                    <button type="button" className="b2-chip b2-chip-sm b2-chip-danger-solid" onClick={() => void removeList(l.id)}><Icon name="trash" className="" />Delete {l.entries} names for good</button>
+                  </>
+                ) : (
+                  <button type="button" className="b2-chip b2-chip-sm b2-chip-danger" onClick={() => setDropList(l.id)}><Icon name="trash" className="" />Delete</button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {signedIn && b.mine.list !== null && items.length === 0 && lists.length === 0 && <p className="b2-small b2-tip"><Icon name="plus" className="" />No events yet. Your first one will show here once you start it.</p>}
 
       <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => void b.back().then(b.startAgain)}>
         <Icon name="plus" className="" />Start a new event
@@ -201,11 +236,11 @@ export function YourEventsRow() {
       </button>
     );
   }
-  if (!items.length) return null;
+  if (!items.length && !b.mine.lists.length) return null;
   return (
     <button type="button" className="b2-row" onClick={() => b.openSheet("events")}>
       <span className="b2-ico" style={{ background: "linear-gradient(135deg, #34476f, #14213d)", color: "#fff" }} aria-hidden="true"><Icon name="list" className="" /></span>
-      <span className="b2-grow"><strong>Your events · {items.length}</strong><small>Carry on with one you’ve made</small></span>
+      <span className="b2-grow"><strong>Your events{items.length ? ` · ${items.length}` : ""}</strong><small>Carry on with one you’ve made</small></span>
       <Icon name="next" className="size-5" />
     </button>
   );

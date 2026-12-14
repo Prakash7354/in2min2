@@ -14,6 +14,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { eventType, ORGANISER_TYPES, PARKING_OPTIONS } from "@/lib/catalog";
 import { applyType, toViewData, type Draft } from "@/lib/draft";
 import { formatDate, formatTime } from "@/lib/event-view";
+import { listCount, listPeople, listWords } from "@/lib/guest-list";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "./context";
 import { applyLook, currentLook, dateChips, dateLine, FIRST_TYPES, kindOf, looksFor, MEMORIAL_KINDS, MORE_TYPES, previewDraft, TYPE_ART } from "./kinds";
@@ -82,7 +83,8 @@ export function QuickScreen({ screen }: { screen: Screen }) {
 
 // ── What are you celebrating? ──
 function WhatScreen() {
-  const { d, update, next } = useQuick();
+  const { d, update, next, open } = useQuick();
+  const listed = listCount(d.guestList);
   const [more, setMore] = useState(() => !!d.eventType && !FIRST_TYPES.includes(d.eventType));
   const keys = more ? [...FIRST_TYPES, ...MORE_TYPES] : FIRST_TYPES;
   const t = eventType(d.eventType);
@@ -116,6 +118,14 @@ function WhatScreen() {
         })}
       </div>
       {!more && <button type="button" className="b2-btn b2-secondary" onClick={() => setMore(true)}><Icon name="plus" className="" />More kinds of event</button>}
+      <button type="button" className="b2-row" onClick={() => open("list")}>
+        <span className="b2-ico" style={{ background: "linear-gradient(135deg, var(--tone-plum), color-mix(in srgb, var(--tone-plum) 55%, #000))", color: "#fff" }} aria-hidden="true"><Icon name="list" className="" /></span>
+        <span className="b2-grow">
+          <strong>{listed ? "My guest list" : "Start with my guest list"}</strong>
+          <small>{listed ? `${listWords(listed, listPeople(d.guestList))}. Now tap what you're celebrating.` : "Have a list? Add the names first, then make the invitation."}</small>
+        </span>
+        <Icon name="next" className="size-5" />
+      </button>
       {t && (
         <BottomBar><button type="button" className="b2-btn b2-primary b2-block" onClick={() => next("what")}>Next: {t.label}<Icon name="next" className="" /></button></BottomBar>
       )}

@@ -15,6 +15,7 @@ import { COPY_KEYS, type Adjustment, type CopyKey } from "@/lib/ai/copy";
 import { eventType } from "@/lib/catalog";
 import { boxBy, applyType, clearDraft, fingerprint, loadDraft, markBoxes, missingForPublish, newDraft, saveDraft, unpublishedChanges, type Draft } from "@/lib/draft";
 import { saveMedia } from "@/lib/media-upload";
+import { keepListWithEvent, listPeople, listsInAccount, newList, pullList, moveListToEvent, type AccountList } from "@/lib/guest-list";
 import { cancelEventRow, deleteEventRow, listMyEvents, loadEvent, readShelf, shelfKey, shelve, takeFromShelf, worthKeeping, type MyEvent, type Shelved } from "@/lib/my-events";
 import { publishDraft } from "@/lib/publish";
 import { isStandalone } from "@/lib/pwa";
@@ -33,6 +34,7 @@ import { setDayPart, useStageFromPanel } from "./day-focus";
 import { lookAt } from "./panels/look";
 import { asDoKey, doSpot, type DoKey } from "@/lib/do-now";
 import { QuickScreen, quickSteps } from "./quick";
+import { useGuestListSave } from "./use-list";
 import { Sheets } from "./sheets";
 import { DesignChoice } from "./design-choice";
 import { SidePreview } from "./side";
@@ -95,6 +97,13 @@ function derive(prev: Draft, next: Draft): Draft {
   if (d.wordsBy === "suggested") {
     const w = suggestedWords(d);
     if (COPY_KEYS.some((k) => w[k] !== d.copy[k])) d = { ...d, copy: w };
+  }
+  // The number of guests follows the list, unless the host typed their own.
+  // Not when the list goes altogether (moved into Who's invited): the number stays.
+  if (d.guestList && d.guestList.entries !== prev.guestList?.entries) {
+    const before = listPeople(prev.guestList);
+    const now = listPeople(d.guestList);
+    if (d.expectedGuests === null || (before > 0 && d.expectedGuests === before)) d = { ...d, expectedGuests: now || null };
   }
   return d;
 }
@@ -175,7 +184,7 @@ export default function Builder2() {
   // Coming back to the Home tiles puts the page where it was.
   const homeY = useRef(0);
   const open = useCallback((panel: NonNullable<Nav["panel"]>) => {
-    if (!latest.current.eventType && panel !== "settings") return;
+    if (!latest.current.eventType && panel !== "settings" && panel !== "list") return;
     homeY.current = window.scrollY;
     go({ panel, sheet: null });
   }, [go]);
@@ -314,6 +323,31 @@ export default function Builder2() {
     return () => window.clearTimeout(t);
   }, [session, nav.screen, writeAll]);
 
+  // ── The guest list (lib/guest-list.ts) ──
+  const listSave = useGuestListSave(draft, update, session);
+  const saveList = listSave.save;
+  const refreshReplies = replies.refresh;
+  const [listMoved, setListMoved] = useState(0);
+  // Into Who's invited: everything saved first, then moved in one go.
+  const moveList = useCallback(async (eventId: string): Promise<string | null> => {
+    if (!latest.current.guestList) return null;
+    if (!(await saveList())) return "Your guest list couldn't be saved to your account yet. It is still on this phone.";
+    const l = latest.current.guestList;
+    if (!l) return null;
+    const r = await moveListToEvent(supabase(), l, eventId);
+    if (!r.ok) return `Your guest list couldn't be added to Who's invited yet. It is still saved. (Details for Claude Code: ${r.message})`;
+    update((x) => ({ ...x, guestList: undefined }));
+    setListMoved(r.added);
+    refreshReplies();
+    return null;
+  }, [saveList, update, refreshReplies]);
+  const moveMyList = useCallback(async () => {
+    const eventId = latest.current.eventId;
+    if (!eventId) return;
+    const problem = await moveList(eventId);
+    say(problem ?? "Your list is now in Who's invited. Nothing is sent until you send it.");
+  }, [moveList, say]);
+
   // ── Publishing ──
   const [pub, setPub] = useState<PubState>({ busy: false, error: null, note: null, done: false });
   const publishRef = useRef<() => Promise<void>>(async () => {});
@@ -343,10 +377,19 @@ export default function Builder2() {
       };
       return { ...next, publishedHash: fingerprint(next) };
     });
+    // The guest list: personal invitations from it on the first publish;
+    // with a shared or open link it waits, and can be used later.
+    let listNote: string | null = null;
+    const list = latest.current.guestList;
+    if (list?.entries.length) {
+      const way = d.inviteWay ?? (d.scale === "community" ? "open" : "personal");
+      if (way === "personal" && !d0.eventId) listNote = await moveList(r.eventId);
+      else if (await saveList()) await keepListWithEvent(supabase(), list.id, r.eventId);
+    }
     const photoNote = !m.ok
       ? `Your page is published, but the photo and the WhatsApp picture couldn't be saved yet. Press "Update my page" to try again. (Details for Claude Code: ${m.message})`
       : m.heroNote || m.dayNote ? `Your page is published, but some of the extra photos couldn't be saved yet. Press "Update my page" to try again. (Details for Claude Code: ${m.heroNote ?? m.dayNote})` : null;
-    setPub({ busy: false, error: null, note: [r.offer?.message, photoNote].filter(Boolean).join(" ") || null, done: true, first: !d0.eventId });
+    setPub({ busy: false, error: null, note: [r.offer?.message, photoNote, listNote].filter(Boolean).join(" ") || null, done: true, first: !d0.eventId });
     say(d0.eventId ? "Your page is updated." : "Published! Now share it.");
     // The first time: close this panel, land on the event Home, and open Share.
     if (!d0.eventId) {
@@ -354,7 +397,7 @@ export default function Builder2() {
       replace({ screen: "home", panel: null, sheet: null });
       go({ sheet: "share" });
     }
-  }, [askSignIn, update, say, back, go, replace]);
+  }, [askSignIn, update, say, back, go, replace, moveList, saveList]);
   useEffect(() => { publishRef.current = publish; }, [publish]);
 
   // ── Something missing before publishing: show where, in red ──
@@ -372,10 +415,12 @@ export default function Builder2() {
   const [mine, setMine] = useState<{ list: MyEvent[] | null; error: string | null }>({ list: null, error: null });
   const [shelf, setShelf] = useState<Shelved[]>(() => readShelf());
   const [opening, setOpening] = useState<string | null>(null);
+  const [lists, setLists] = useState<AccountList[]>([]);
   const userId = session?.user.id ?? null;
   const refreshMine = useCallback(async () => {
     setShelf(readShelf());
-    if (!userId) { setMine({ list: null, error: null }); return; }
+    if (!userId) { setMine({ list: null, error: null }); setLists([]); return; }
+    setLists(await listsInAccount(supabase()));
     const r = await listMyEvents(supabase(), userId);
     setMine(r.ok ? { list: r.events, error: null } : { list: null, error: r.message });
   }, [userId]);
@@ -434,6 +479,22 @@ export default function Builder2() {
     if (to) { previewAt("after"); window.setTimeout(() => go({ panel: "preview" }), 0); }
   }, [back, go, keepCurrent, say, show]);
 
+  // A guest list with no event yet: from this phone, or from the account.
+  const openList = useCallback(async (id: string) => {
+    const show_ = () => window.setTimeout(() => go({ panel: "list", sheet: null }), 120);
+    if (latest.current.guestList?.id === id) { go({ panel: "list", sheet: null }); return; }
+    const kept = readShelf().find((x) => x.draft.guestList?.id === id);
+    if (kept) { await openEvent(kept.key, false); show_(); return; }
+    const found = (await listsInAccount(supabase())).find((x) => x.id === id);
+    const r = await pullList(supabase(), id);
+    if (!r.ok || !r.entries) { say("That guest list couldn't be opened. Check your signal and try again."); return; }
+    if (!keepCurrent()) return;
+    const base = { ...newDraft(), title: found?.title ?? "", guestList: { ...newList(), id, entries: r.entries, inAccount: true }, expectedGuests: r.entries.reduce((n, e) => n + e.size, 0) };
+    setShelf(readShelf());
+    show(found?.eventType && eventType(found.eventType) ? { ...applyType(base, found.eventType), title: base.title, quickAt: "who" } : base);
+    show_();
+  }, [go, openEvent, say, keepCurrent, show]);
+
   // The website's Sign in: ask for sign-in, then go to the host's event, or to
   // Your events when there is more than one (or work on this phone to keep).
   // True when that one event is the one now open.
@@ -443,14 +504,20 @@ export default function Builder2() {
     say("Opening your events…");
     const r = await listMyEvents(supabase(), data.session.user.id);
     if (!r.ok) { go({ sheet: "events" }); return false; }
-    if (!r.events.length) { say("No published events in this account yet."); return false; }
+    if (!r.events.length) {
+      // Only a guest list so far: open that.
+      const [list] = await listsInAccount(supabase());
+      if (list) await openList(list.id);
+      else say("No published events in this account yet.");
+      return false;
+    }
     const cur = latest.current;
     const only = r.events.length === 1 ? r.events[0] : null;
     if (only && shelfKey(cur) === only.id) return true;
     if (only && !worthKeeping(cur) && !readShelf().length) { await openEvent(only.id, true); return true; }
     go({ sheet: "events" });
     return false;
-  }, [say, go, openEvent]);
+  }, [say, go, openEvent, openList]);
 
   // A help article's "Do it now": open that screen over the host's event. With
   // no event on this phone, find it in their account; a new visitor is told to
@@ -468,7 +535,8 @@ export default function Builder2() {
     };
     const later = () => window.setTimeout(openSpot, 120);   // after the event is on screen
     const makeFirst = `First make your invitation. Then you’ll find ${spot.label} from Home.`;
-    if (startPlace(latest.current).screen === "home") { later(); return; }
+    // The guest list needs no event: it can be the very first thing.
+    if (spot.panel === "list" || startPlace(latest.current).screen === "home") { later(); return; }
     void supabase().auth.getSession().then(async ({ data }) => {
       // Half-way through the questions: finish them first.
       if (latest.current.eventType) { say(makeFirst); return; }
@@ -536,9 +604,11 @@ export default function Builder2() {
   const ctx = useMemo<B2>(() => ({
     d: draft, update, now, saved, session, say, nav, go, back, open, openSheet, askSignIn,
     ai, writeAll, writeOne, writeDay, pub, publish, replies, photos, startAgain,
-    mine: { ...mine, shelf, opening, refresh: refreshMine }, openEvent, cancelEvent, deleteEvent, flagMissing, goToMissing,
+    mine: { ...mine, lists, shelf, opening, refresh: refreshMine }, openEvent, cancelEvent, deleteEvent, flagMissing, goToMissing,
+    listSave, listMoved, moveMyList, openList,
   }), [draft, update, now, saved, session, say, nav, go, back, open, openSheet, askSignIn, ai, writeAll, writeOne, writeDay, pub, publish, replies, photos, startAgain,
-    mine, shelf, opening, refreshMine, openEvent, cancelEvent, deleteEvent, flagMissing, goToMissing]);
+    mine, lists, shelf, opening, refreshMine, openEvent, cancelEvent, deleteEvent, flagMissing, goToMissing,
+    listSave, listMoved, moveMyList, openList]);
 
   return (
     <B2Context.Provider value={ctx}>

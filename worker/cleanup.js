@@ -79,7 +79,7 @@ const date = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric"
 
 // The owner's email. No names: kinds, dates and counts only.
 export function cleanupLine(r) {
-  const nothing = !r.due && !r.enquiries && !r.media.files;
+  const nothing = !r.due && !r.enquiries && !r.media.files && !r.lists;
   if (nothing) return r.apply ? null : "Data clean-up is in practice mode and working: nothing is due for deletion yet.";
   const parts = [];
   if (r.due) {
@@ -87,6 +87,7 @@ export function cleanupLine(r) {
     parts.push(`${s(r.due, "event")} closed more than 30 days ago:\n${list}${r.due > r.events.length ? `\n- and ${r.due - r.events.length} more, on later nights` : ""}`);
   }
   if (r.enquiries) parts.push(`${s(r.enquiries, "contact message")} older than 12 months.`);
+  if (r.lists) parts.push(`${s(r.lists, "guest list")} not used or changed for 12 months.`);
   if (r.media.files) parts.push(`${s(r.media.files, "main or preview photo")} left by deleted events.`);
   const head = r.apply ? "Data clean-up: these have been deleted for good." : "Data clean-up, practice run (nothing deleted). These would go:";
   const foot = r.apply ? "Guests' photos from those events are cleared the next night." : "When this looks right, tell Claude Code to switch deletion on.";

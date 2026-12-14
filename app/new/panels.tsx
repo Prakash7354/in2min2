@@ -15,6 +15,7 @@ import { AfterPanel } from "./panels/after";
 import { AnnouncePanel } from "./panels/announce";
 import { DetailsPanel } from "./panels/details";
 import { GuestsPanel } from "./panels/guests";
+import { ListPanel } from "./panels/list";
 import { LookPanel } from "./panels/look";
 import { PeoplePanel } from "./panels/people";
 import { PhotosPanel } from "./panels/photos";
@@ -43,6 +44,7 @@ export function PanelView({ panel }: { panel: Panel }) {
     case "announce": return <AnnouncePanel />;
     case "guests": return <GuestsPanel />;
     case "after": return <AfterPanel />;
+    case "list": return <ListPanel />;
   }
 }
 

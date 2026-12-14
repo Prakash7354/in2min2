@@ -42,9 +42,10 @@ function rsvpByLine(rsvpBy: string): { text: string; due: boolean } {
   return { text: when, due: days < 0 };
 }
 
-export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, hostName, askFood = false, rsvpBy = null }: {
+export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, hostName, askFood = false, rsvpBy = null, group = null }: {
   type: string; slug: string; token: string | null; guestName: string | null;
   guestReply: { status: string; partySize: number } | null; sensitive: boolean; hostName: string; askFood?: boolean; rsvpBy?: string | null;
+  group?: string | null;   // opened with a group link (0029): each family replies for itself
 }) {
   const key = `in2min2.reply.${type}/${slug}`;
   const [saved, setSaved] = useState<Saved | null>(null);
@@ -96,7 +97,8 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
           p_type: type, p_slug: slug, p_token: saved?.token ?? token ?? null,
           p_reply: { name: name.trim(), status, party_size: status === "declined" ? 1 : size, note: note.trim(),
             ...(askFood && status !== "declined" && food !== null ? { food } : {}),
-            ...(!sensitive && status === "declined" ? { gift } : {}) },
+            ...(!sensitive && status === "declined" ? { gift } : {}),
+            ...(group && token ? { via: token } : {}) },
         }),
       });
       const body = await res.json().catch(() => null) as { ok?: boolean; reason?: string; status?: Saved["status"]; token?: string; name?: string; party_size?: number; message?: string; code?: string } | null;
@@ -168,6 +170,7 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
           </button>
         ))}
       </div>
+      {group && <p className={s("replyNudge")}>For {group}: each family replies for itself. Please put your own name.</p>}
       <label className={s("field")}>
         <span className={s("label")}>Your name</span>
         <input className={s("input")} value={name} maxLength={80} autoComplete="name" onChange={(e) => setName(e.target.value)}

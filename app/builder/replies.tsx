@@ -15,7 +15,7 @@ import { formatDate } from "@/lib/event-view";
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { lockScroll } from "@/lib/scroll-lock";
-import { copyText, foodOf, foodTotals, replyNo, totals, type Reply, type Usage } from "@/lib/replies";
+import { copyText, foodOf, foodTotals, isGroupLink, replyName, replyNo, totals, type Reply, type Usage } from "@/lib/replies";
 
 export * from "@/lib/replies";
 
@@ -50,16 +50,23 @@ export function useReplies(eventId: string | undefined, session: Session | null)
   const load = useCallback(async () => {
     if (!eventId || !session) return;
     const sb = supabase();
-    const [r, u] = await Promise.all([
-      sb.from("guest_crm").select("id, full_name, party_size, rsvp_status, rsvp_at, rsvp_note, created_at, guest_metadata, invite_token")
-        .eq("event_id", eventId).order("created_at", { ascending: false }).limit(1000),
-      sb.rpc("event_usage", { p_event: eventId }),
-    ]);
+    // A thousand at a time: the most the database hands over in one go.
+    const all = async () => {
+      const rows: Reply[] = [];
+      for (let from = 0; ; from += 1000) {
+        const r = await sb.from("guest_crm").select("id, full_name, party_size, rsvp_status, rsvp_at, rsvp_note, created_at, guest_metadata, invite_token, team_name, source")
+          .eq("event_id", eventId).order("created_at", { ascending: false }).order("id").range(from, from + 999);
+        if (r.error) return { data: null, error: r.error };
+        rows.push(...(r.data as Reply[]));
+        if (r.data.length < 1000 || from >= 9000) return { data: rows.filter((x) => !isGroupLink(x)), error: null };
+      }
+    };
+    const [r, u] = await Promise.all([all(), sb.rpc("event_usage", { p_event: eventId })]);
     if (current.current !== eventId) return;   // the host has moved to another event meanwhile
     setData((old) => {
       const kept = old?.id === eventId ? old : { id: eventId, rows: null, usage: null, error: null };
       if (r.error) return { ...kept, error: `Couldn't load replies. (Details for Claude Code: ${r.error.code ?? ""} ${r.error.message})` };
-      return { id: eventId, rows: r.data as Reply[], usage: u.error ? kept.usage : (u.data as Usage), error: null };
+      return { id: eventId, rows: r.data, usage: u.error ? kept.usage : (u.data as Usage), error: null };
     });
   }, [eventId, session]);
 
@@ -122,7 +129,7 @@ export function RepliesDialog({ d, state, link, onClose, say }: { d: Draft; stat
 
   const rows = (state.rows ?? []).filter((r) => r.rsvp_status !== "invited");
   const t = totals(rows);
-  const names = rows.map((r) => r.full_name.trim().toLowerCase());
+  const names = rows.map((r) => replyName(r).trim().toLowerCase());
   const twice = new Set(names.filter((n, i) => names.indexOf(n) !== i));
   const title = d.title.trim() || "Our event";
   const u = state.usage;
@@ -185,7 +192,7 @@ export function RepliesDialog({ d, state, link, onClose, say }: { d: Draft; stat
             {rows.map((r, i) => (
               <li key={r.id} className="grid gap-1.5 rounded-2xl border border-line p-3">
                 <p className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold"><span className="mr-1.5 text-muted tabular-nums">{replyNo(rows, i)}.</span>{r.full_name}</span>
+                  <span className="font-semibold"><span className="mr-1.5 text-muted tabular-nums">{replyNo(rows, i)}.</span>{replyName(r)}</span>
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${TONE[r.rsvp_status]}`}>
                     {LABEL[r.rsvp_status]}{r.rsvp_status !== "declined" ? ` · ${r.party_size}` : ""}
                   </span>
@@ -193,7 +200,7 @@ export function RepliesDialog({ d, state, link, onClose, say }: { d: Draft; stat
                 {foodOf(r).length > 0 && <p className="text-sm text-muted">{foodOf(r).map(foodLabel).join(" · ")}</p>}
                 {r.rsvp_note && <p className="text-[15px] leading-snug">&ldquo;{r.rsvp_note}&rdquo;</p>}
                 <p className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
-                  <span>{ago(r.rsvp_at ?? r.created_at)}{twice.has(r.full_name.trim().toLowerCase()) ? " · Same name as another reply" : ""}</span>
+                  <span>{ago(r.rsvp_at ?? r.created_at)}{twice.has(replyName(r).trim().toLowerCase()) ? " · Same name as another reply" : ""}</span>
                   {confirm === r.id ? (
                     <span className="flex gap-2">
                       <button type="button" className="font-bold text-brand underline"

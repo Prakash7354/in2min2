@@ -13,6 +13,7 @@
 // live) are put on a shelf in localStorage when the host opens another event,
 // so switching never loses work.
 
+import { listForEvent } from "@/lib/guest-list";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
 import { backdropOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, heroMotionOf, musicOf, paletteFor, photoRingOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
@@ -218,6 +219,9 @@ export async function loadEvent(sb: SupabaseClient, id: string): Promise<{ ok: t
     shareKey: (e.share_image_key as string | null) ?? null,
     heroKeys,
   };
+  // A guest list still waiting (shared or open link), for "Use my list".
+  const waiting = await listForEvent(sb, id);
+  if (waiting) d.guestList = waiting;
   // Marked as matching what's live, so the Home says "Live" until something changes.
   const ready = { ...d, mediaHash: mediaFingerprint(d), heroHash: heroFingerprint(d), dayHash: dayFingerprint(d) };
   return { ok: true, draft: { ...ready, publishedHash: fingerprint(ready) } };
@@ -231,6 +235,7 @@ export type Shelved = { key: string; savedAt: number; draft: Draft };
 // Worth keeping when the host switches away: not yet published, with something
 // in it; or published, with changes not yet live.
 export function worthKeeping(d: Draft): boolean {
+  if (!d.eventId && d.guestList?.entries.length) return true;
   if (!d.eventType) return false;
   if (d.eventId) return unpublishedChanges(d);
   return !!(d.title.trim() || d.stars.names.trim() || d.date || d.venueName.trim());

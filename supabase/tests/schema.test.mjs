@@ -1285,6 +1285,93 @@ ok("events not due are still there", (await count("events", d29)) + (await count
 ok("only the old contact message went", (await q(`select string_agg(name, ',' order by name) as n from enquiries where name in ('old', 'answered lately', 'new')`))[0].n === "answered lately,new");
 }
 
+{ // its own names
+console.log("Guest list and group links (0029):");
+const D = "dddddddd-0000-0000-0000-000000000004";
+await db.exec(`reset role; insert into auth.users values ('${D}') on conflict do nothing; select set_config('request.jwt.claim.sub', '${A}', false)`);
+const [party] = await q(`insert into events (owner_id, event_type, slug, title, starts_at, status) values ('${A}', 'birthday', 'list-party', 'List party', now() + interval '10 days', 'published') returning id`);
+await db.exec(`update events set plan = 'half_year' where id = '${party.id}';
+  insert into event_hosts (event_id, user_id, role) values ('${party.id}', '${C}', 'co_host'), ('${party.id}', '${D}', 'helper')`);
+const L = "99999999-0000-4000-8000-000000000001", E1 = "99999999-0000-4000-8000-0000000000e1", E2 = "99999999-0000-4000-8000-0000000000e2";
+await as(A);
+await q(`insert into guest_lists (id, event_type, title) values ('${L}', 'birthday', 'Maya is 50')`);
+await q(`insert into guest_list_entries (id, list_id, name, party_size, note, position) values ('${E1}', '${L}', 'Maya & family', 4, 'brings cake', 0)`);
+await q(`insert into guest_list_entries (id, list_id, name, party_size, group_name, position) values ('${E2}', '${L}', 'Hari Thapa', 45, 'Reading Samaj', 1)`);
+await q(`insert into guest_list_entries (id, list_id, name) values ('${E1}', '${L}', 'Maya & family') on conflict (id) do update set name = excluded.name`);
+ok("the owner of a list reads it back; saving twice makes no second entry", (await q(`select count(*)::int as n from guest_list_entries where list_id = '${L}'`))[0].n === 2);
+await expectError("a made-up owner is refused", `insert into guest_lists (owner_id) values ('${B}')`, /row-level security/);
+
+await as(B);
+ok("another host sees no lists or names", (await q(`select id from guest_lists`)).length === 0 && (await q(`select id from guest_list_entries`)).length === 0);
+await expectError("another host can't add to the list", `insert into guest_list_entries (id, list_id, name) values (gen_random_uuid(), '${L}', 'x')`, /row-level security/);
+await expectError("another host can't tie a list to someone's event", `insert into guest_lists (event_id) values ('${party.id}')`, /row-level security/);
+await expectError("another host can't move it into an event", `select use_guest_list('${L}', '${party.id}')`, /not your event/);
+await q(`update guest_list_entries set name = 'hacked'`);
+await q(`delete from guest_lists`);
+await as(C);
+ok("a co-host doesn't see the list itself", (await q(`select id from guest_lists`)).length === 0);
+ok("a co-host can't move someone else's list", (await q(`select use_guest_list('${L}', '${party.id}') as n`))[0].n === 0);
+await as(D);
+ok("a helper doesn't see it", (await q(`select id from guest_list_entries`)).length === 0);
+await expectError("a helper can't move a list into the event", `select use_guest_list('${L}', '${party.id}')`, /not your event/);
+await as(null);
+await expectError("the public can't read lists", `select * from guest_lists`, /permission denied/);
+await expectError("…or entries", `select * from guest_list_entries`, /permission denied/);
+await expectError("…or move one", `select use_guest_list('${L}', '${party.id}')`, /permission denied/);
+
+await as(A);
+ok("the names survived all that", (await q(`select string_agg(name, ',' order by position) as n from guest_list_entries`))[0].n === "Maya & family,Hari Thapa");
+ok("the owner moves the list into Who's invited", (await q(`select use_guest_list('${L}', '${party.id}') as n`))[0].n === 2);
+ok("…and the list is gone", (await q(`select count(*)::int as n from guest_lists`))[0].n === 0 && (await q(`select count(*)::int as n from guest_list_entries`))[0].n === 0);
+ok("a second tap moves nothing", (await q(`select use_guest_list('${L}', '${party.id}') as n`))[0].n === 0);
+const moved = await q(`select full_name, party_size, team_name, rsvp_status, source, guest_metadata, invite_token from guest_crm where event_id = '${party.id}' order by created_at`);
+ok("in the list's order, not yet replied", moved.length === 2 && moved[0].full_name === "Maya & family" && moved.every((m) => m.rsvp_status === "invited" && m.source === "host"));
+ok("the note goes with its guest; only the group is a group link", moved[0].guest_metadata.note === "brings cake" && !moved[0].guest_metadata.group_link && moved[1].guest_metadata.group_link === true && moved[1].team_name === "Reading Samaj");
+await as(C);
+ok("a co-host sees the names once they're invitations", (await q(`select id from guest_crm where event_id = '${party.id}'`)).length === 2);
+
+const group = moved[1].invite_token;
+const send = async (token, reply) => (await q(`select submit_rsvp('birthday', 'list-party', $1, $2::jsonb) as r`, [token, JSON.stringify(reply)]))[0].r;
+const page = async (token) => (await q(`select public_event('birthday', 'list-party', $1) as p`, [token]))[0].p;
+await as(null);
+let g = (await page(group)).guest;
+ok("the group link greets the group, not its contact", g.name === "Reading Samaj" && g.group === true && g.rsvp_status === "invited" && !JSON.stringify(g).includes("Hari"));
+const one = await send(group, { name: "Prakash Gurung", status: "attending", party_size: 3, via: group });
+const two = await send(group, { name: "Sita Rai", status: "maybe", party_size: 2, via: group });
+ok("two families on one link are two replies", one.ok && two.ok && one.token !== two.token && one.token !== group);
+const again = await send(one.token, { name: "Prakash Gurung", status: "declined", via: group });
+ok("a family coming back changes only its own reply", again.ok && again.token === one.token);
+await db.exec(`reset role`);
+const rows = await q(`select full_name, rsvp_status, team_name, source, guest_metadata from guest_crm where event_id = '${party.id}' order by created_at`);
+ok("each reply is labelled with the group", rows.length === 4 && rows.slice(2).every((r) => r.team_name === "Reading Samaj" && r.source === "rsvp_form" && r.guest_metadata.group_id && !r.guest_metadata.group_link), JSON.stringify(rows));
+ok("the group's own row never changes", rows[1].full_name === "Hari Thapa" && rows[1].rsvp_status === "invited");
+ok("contact and others' replies", rows[2].rsvp_status === "declined" && rows[3].rsvp_status === "maybe");
+await as(null);
+const shared = await send(null, { name: "Shared Guest", status: "attending" });
+await send(shared.token, { name: "Shared Guest", status: "attending" });
+await db.exec(`reset role`);
+ok("a shared-link reply has no label", (await q(`select team_name from guest_crm where invite_token = '${shared.token}'`))[0].team_name === null);
+await db.exec(`update events set is_private = true where id = '${party.id}'`);
+await as(null);
+ok("a private page opens with the group link", (await page(group)).guest?.group === true);
+ok("…and takes a new family's reply", (await send(group, { name: "Kamala", status: "attending", via: group })).ok === true);
+ok("…even if the phone holds a token that no longer exists", (await send("0".repeat(32), { name: "Ram", status: "attending", via: group })).ok === true);
+ok("…but not without any link", (await send(null, { name: "Nobody", status: "attending" })).reason === "private");
+
+await db.exec(`reset role; select set_config('request.jwt.claim.sub', '${A}', false)`);
+await db.exec(`insert into guest_lists (id, owner_id) values ('99999999-0000-4000-8000-000000000002', '${A}'), ('99999999-0000-4000-8000-000000000003', '${A}');
+  alter table guest_lists disable trigger guest_lists_touch;
+  update guest_lists set updated_at = now() - interval '13 months' where id = '99999999-0000-4000-8000-000000000002';
+  alter table guest_lists enable trigger guest_lists_touch;
+  insert into guest_list_entries (id, list_id, name) values (gen_random_uuid(), '99999999-0000-4000-8000-000000000002', 'Old name')`);
+let r = (await q(`select data_cleanup(false, 100) as r`))[0].r;
+ok("a practice run counts a list unused for 12 months and keeps it", r.lists === 1 && r.lists_deleted === 0 && (await q(`select count(*)::int as n from guest_lists`))[0].n === 2);
+r = (await q(`select data_cleanup(true, 100) as r`))[0].r;
+ok("then it goes, with its names; a fresh list stays", r.lists_deleted === 1 && (await q(`select string_agg(id::text, ',') as n from guest_lists`))[0].n.endsWith("003") && (await q(`select count(*)::int as n from guest_list_entries`))[0].n === 0);
+await db.exec(`insert into guest_list_entries (id, list_id, name) select gen_random_uuid(), '99999999-0000-4000-8000-000000000003', 'n' || g from generate_series(1, 2000) g`);
+await expectError("2,000 entries is the most", `insert into guest_list_entries (id, list_id, name) values (gen_random_uuid(), '99999999-0000-4000-8000-000000000003', 'one more')`, /guest list is full/);
+}
+
 // For practising a restore without real data: BACKUP_SAMPLE=/path/file.json npm run test:db
 if (process.env.BACKUP_SAMPLE) fs.writeFileSync(process.env.BACKUP_SAMPLE, JSON.stringify(snap));
 
