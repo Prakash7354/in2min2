@@ -73,7 +73,11 @@
 		"TIDY_PHOTOS": "orphans",
 		// Emails to hosts (worker/notices.js; switched on 3 Dec 2026): "test" sends them to the owner only,
 		// "on" sends to the hosts, "off" sends nothing.
-		"NOTICE_EMAILS": "on"
+		"NOTICE_EMAILS": "on",
+		// Automatic deletion (worker/cleanup.js): events 30 days after their page
+		// closes, old contact messages, photos of deleted events. "dry" tells the
+		// owner and deletes nothing, "on" deletes, "off" does nothing.
+		"DELETE_DATA": "dry"
 	},
 	"observability": {
 		"enabled": true

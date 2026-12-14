@@ -103,6 +103,8 @@ const mineSubs = { [mine[0].id]: [{ title: "Ceremony", kind: "other", starts_at:
 const mineToggles = { [mine[0].id]: { rsvp: true, photo_wall: true, settings: { envelope: true, music: "wedding_vows", envelope_from: "Meenu & Jose", ...(process.env.REPLY_BY ? { rsvp_by: process.env.REPLY_BY } : {}) } } };
 // ONE_EVENT=1: the account has only Meenu & Jose.
 if (process.env.ONE_EVENT) mine.splice(1);
+// CLOSED=1: the birthday was closed two days ago (Your events shows when it goes).
+if (process.env.CLOSED && mine[2]) mine[2].closed_at = new Date(Date.now() - 2 * 86_400_000).toISOString();
 // PRIVATE=1 makes Meenu & Jose private, with a photo key.
 if (process.env.PRIVATE) Object.assign(mine[0], { is_private: true, wall_key: "0123456789abcdef0123456789abcdef" });
 // REPLY_BY=YYYY-MM-DD gives every account event that reply-by date.

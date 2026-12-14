@@ -768,7 +768,7 @@ export const ARTICLES: Article[] = [
     next: { do: "Check how long your page is online", to: "how-long-online", icon: "hourglass" },
     body: [
       { p: "Photos stay while your page is online. Your plan sets how long that is: see [How long does my page stay online?](/help/how-long-online)." },
-      { p: "When your page closes, guests’ photos and details are deleted 30 days later. They cannot be brought back after that." },
+      { p: "30 days after your page closes, your whole event is deleted: the page, the guest list, replies and photos. They cannot be brought back after that." },
       { p: "We email you when your page goes live, and again shortly before it ends, with the date and a reminder to save what you want." },
       { h: "Saving all the photos" },
       { steps: ["Open your event and tap **Photos**.", "Tap **Save all photos**.", "Wait for the count to finish. A zip file arrives in your Downloads."] },
@@ -940,7 +940,7 @@ export const ARTICLES: Article[] = [
       { p: "Guests who open the link then see **This page is now closed**." },
       { h: "Open it again" },
       { p: "Tap **Open it again**. You can do this **within 30 days of closing, and only while your plan’s time has not run out**. After that it cannot be reopened." },
-      { warn: "Once a page has closed for good, guests’ details and photos are deleted and cannot be brought back." },
+      { warn: "30 days after a page closes, the whole event is deleted and cannot be brought back. **Your events** shows the date." },
     ],
     related: ["photos-kept", "plans-and-prices", "delete-event-account"],
   },
@@ -971,7 +971,7 @@ export const ARTICLES: Article[] = [
     body: [
       { p: "You can delete your event, or your whole account, at any time." },
       { h: "How" },
-      { p: "**One event:** open **Your events**, tap **Delete** under the event, tick the box and tap **Delete for good**. Only the person who made the event can do this. Its guest list, replies and comments go at once, and its photo files within a few days. If the event is only off, tap **Cancel event** instead: the page closes and you keep the record." },
+      { p: "**One event:** open **Your events**, tap **Delete** under the event, tick the box and tap **Delete for good**. Only the person who made the event can do this. Its guest list, replies and comments go at once, and its photo files within a few days. If the event is only off, tap **Cancel event** instead: the page closes, and you have 30 days to copy your replies and save your photos before it is deleted." },
       { p: `**Your whole account:** write to ${MAIL} from the email address you sign in with. We confirm by email when it is done.` },
       { h: "What is deleted" },
       { list: [
@@ -1000,7 +1000,7 @@ export const ARTICLES: Article[] = [
       { list: [
         "Only people you send the link to can open your page, unless you switch on **Show on Google**.",
         "Guests’ details and photos are visible to you, and your co-hosts. Never to other hosts.",
-        "Guests’ details and photos are deleted 30 days after your page closes.",
+        "Your whole event is deleted 30 days after your page closes, or after you cancel it.",
         "Payment records are kept for tax. Backups clear within 30 days.",
         "We use what you add only to run your event, and never in our own advertising unless you say yes.",
       ] },

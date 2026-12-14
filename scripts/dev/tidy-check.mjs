@@ -11,7 +11,7 @@ add(1, 3, 40 * D);   // deleted event, old files        -> orphan
 add(2, 2, 3_600_000); // deleted event, upload an hour ago -> left alone
 add(3, 4, 99 * D);   // live event                       -> left alone
 add(4, 5, 99 * D);   // closed 45 days ago               -> expired
-add(5, 2, 99 * D);   // closed 45 days ago, keep for next year -> left alone
+add(5, 2, 99 * D);   // still open                      -> left alone
 add(6, 1, 99 * D);   // closed 10 days ago               -> inside the 30 days
 files.set("notes/readme.txt", { size: 5, uploaded: iso(NOW - 99 * D) });   // not an event folder
 const bucket = {
@@ -22,11 +22,11 @@ const bucket = {
   },
   async delete(keys) { for (const k of [].concat(keys)) files.delete(k); },
 };
-const ev = (n, o) => [id(n), { hosting_until: iso(NOW + 30 * D), closed_at: null, keep_for_next_year: false, ...o }];
+const ev = (n, o) => [id(n), { hosting_until: iso(NOW + 30 * D), closed_at: null, ...o }];
 const events = new Map([
   ev(3, {}),
   ev(4, { closed_at: iso(NOW - 45 * D) }),
-  ev(5, { closed_at: iso(NOW - 45 * D), keep_for_next_year: true }),
+  ev(5, {}),
   ev(6, { closed_at: iso(NOW - 10 * D) }),
 ]);
 

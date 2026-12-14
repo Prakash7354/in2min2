@@ -19,6 +19,7 @@ import { backdropOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, he
 import { fingerprint, newDraft, unpublishedChanges, type Draft } from "@/lib/draft";
 import { creditChoice, parentsOf, signOffOf } from "@/lib/event-view";
 import { mediaUrl } from "@/lib/media";
+import { deletionAt } from "@/lib/retention";
 import { dayFingerprint, heroFingerprint, mediaFingerprint } from "@/lib/media-upload";
 import { dayKeysOf, dayText } from "@/lib/event-view";
 import { paperOf } from "@/lib/programme";
@@ -36,24 +37,31 @@ export type MyEvent = {
   owner: boolean;        // false: a co-host or helper
   yes: number;           // people who said they're coming (party sizes added up)
   path: string;          // "/birthday/sitas-50th-birthday"
+  deletesOn: string | null; // "2027-03-05", once the page has closed
 };
 
-const LIST = "id, owner_id, event_type, slug, title, starts_at, timezone, status, palette, primary_color, cover_image_key";
+const LIST = "id, owner_id, event_type, slug, title, starts_at, timezone, status, palette, primary_color, cover_image_key, hosting_until, closed_at";
 
 export async function listMyEvents(sb: SupabaseClient, userId: string): Promise<{ ok: true; events: MyEvent[] } | { ok: false; message: string }> {
   const r = await sb.from("events").select(LIST).order("starts_at", { ascending: true }).limit(200);
   if (r.error) return { ok: false, message: `${r.error.code ?? ""} ${r.error.message}`.trim() };
-  type Row = { id: string; owner_id: string; event_type: string; slug: string; title: string; starts_at: string; timezone: string; status: MyEvent["status"]; palette: string; primary_color: string; cover_image_key: string | null };
+  type Row = { id: string; owner_id: string; event_type: string; slug: string; title: string; starts_at: string; timezone: string; status: MyEvent["status"]; palette: string; primary_color: string; cover_image_key: string | null; hosting_until: string | null; closed_at: string | null };
   // Head count of "attending" replies per event. Hosts may read their own guest_crm rows (RLS).
   const yes = new Map<string, number>();
   const g = await sb.from("guest_crm").select("event_id, party_size").eq("rsvp_status", "attending").limit(5000);
   if (!g.error) for (const x of g.data as { event_id: string; party_size: number }[]) yes.set(x.event_id, (yes.get(x.event_id) ?? 0) + (x.party_size || 1));
+  // Asked for on its own, so the list still loads before 0027 has been run.
+  const cancelled = new Map<string, string | null>();
+  const c = await sb.from("events").select("id, cancelled_at").eq("status", "cancelled");
+  if (!c.error) for (const x of c.data as { id: string; cancelled_at: string | null }[]) cancelled.set(x.id, x.cancelled_at);
   const events = (r.data as Row[]).map((e) => {
     const at = utcToZoned(e.starts_at, e.timezone);
+    const gone = deletionAt({ ...e, cancelled_at: cancelled.get(e.id) });
     return {
       id: e.id, type: e.event_type, title: e.title, date: at.date, time: at.time, status: e.status,
       colour: paletteFor(e.palette, e.primary_color).main, cover: mediaUrl(e.cover_image_key), owner: e.owner_id === userId, yes: yes.get(e.id) ?? 0,
       path: `/${e.event_type}/${e.slug}`,
+      deletesOn: gone === null ? null : utcToZoned(new Date(gone).toISOString(), e.timezone).date,
     };
   });
   return { ok: true, events };

@@ -23,6 +23,7 @@ type Item = {
   key: string; fromAccount: boolean; title: string; type: string | null; date: string; time: string;
   colour: string | null; cover: string | null; tag: string; tone: "live" | "draft" | "past" | "local"; owner: boolean;
   phase: "live" | "off" | "past" | "cancelled" | "local"; guests: number;
+  deletesOn?: string | null;
 };
 
 const peopleWords = (n: number) => (n === 1 ? "1 person said yes" : `${n} people said yes`);
@@ -48,7 +49,7 @@ export function useEventItems(): { items: Item[]; current: string } {
     const changed = !!local && phase === "live" && unpublishedChanges(local);
     return {
       key: e.id, fromAccount: true, title: local?.title || e.title, type: local?.eventType ?? e.type, date: local?.date ?? e.date, time: local?.startTime ?? e.time,
-      colour: e.colour, cover: local?.cover && !local.cover.startsWith("data:") ? local.cover : e.cover, owner: e.owner,
+      colour: e.colour, cover: local?.cover && !local.cover.startsWith("data:") ? local.cover : e.cover, owner: e.owner, deletesOn: e.deletesOn,
       tag: changed ? "Live · changes not live yet" : tag, tone: changed ? "draft" : tone, phase, guests: e.yes,
     };
   };
@@ -64,6 +65,7 @@ export function useEventItems(): { items: Item[]; current: string } {
 export function EventsBody() {
   const b = useB2();
   const { items, current } = useEventItems();
+  const today = todayIso();
   const signedIn = !!b.session;
   const [ask, setAsk] = useState<{ key: string; kind: "cancel" | "delete" } | null>(null);
   const [sure, setSure] = useState(false);
@@ -108,6 +110,7 @@ export function EventsBody() {
                   <span className="b2-grow">
                     <strong>{it.title}</strong>
                     <small>{[it.date ? formatDate(it.date, false) : "Date to be set", it.time && formatTime(it.time)].filter(Boolean).join(" · ")}</small>
+                    {it.deletesOn && <small className="b2-tip"><Icon name="trash" className="" />{it.deletesOn > today ? `Will be deleted on ${formatDate(it.deletesOn, false)}` : "Will be deleted soon"}</small>}
                     <span className="b2-eventtags">
                       <span className="b2-eventtag" data-tone={it.tone}>{busy ? "Opening…" : it.tag}</span>
                       {open && <span className="b2-eventtag" data-tone="open">Open now</span>}
@@ -145,7 +148,7 @@ export function EventsBody() {
                     {ask.kind === "cancel" ? (
                       <>
                         <strong>Cancel “{it.title}”?</strong>
-                        <span>Guests who open the link will see that the page has closed. You keep the event and its replies here, marked Cancelled.</span>
+                        <span>Guests who open the link will see that the page has closed. It stays here, marked Cancelled, for 30 days. Then it is deleted for good, with its replies and photos.</span>
                       </>
                     ) : (
                       <>

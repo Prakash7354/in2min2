@@ -23,7 +23,7 @@ export function dueNotices(events, nowMs) {
     const ends = Date.parse(e.hosting_until);
     if (!(ends > nowMs)) continue;
     if (!e.live_email_at) { out.push({ event: e, kind: "live" }); continue; }
-    if (e.end_email_at || e.keep_for_next_year) continue;
+    if (e.end_email_at) continue;
     const total = e.published_at ? ends - Date.parse(e.published_at) : Infinity;
     const lead = total > 28 * DAY ? 14 * DAY : 3 * DAY;
     if (ends - nowMs <= lead) out.push({ event: e, kind: "end" });
@@ -69,7 +69,7 @@ It stays online until ${day(ends, tz)}. After that, guests can no longer open it
 Before then, please save anything you want to keep:
 ${save}
 
-We keep the files for ${GRACE_DAYS} more days after your page ends, then delete them for good (${gone}).
+We keep your replies and photos for ${GRACE_DAYS} more days after your page ends. On ${gone} we delete your event for good: the page, the guest list and the photos.
 
 You can change your page, or close it early, at any time: ${SITE}/new
 
@@ -87,7 +87,7 @@ Your page "${title}" ends in about ${left} day${left === 1 ? "" : "s"}, on ${day
 Please save anything you want to keep now:
 ${save}
 
-We keep the files for ${GRACE_DAYS} more days after your page ends. On ${gone} they are deleted for good, and we can't get them back.
+We keep your replies and photos for ${GRACE_DAYS} more days after your page ends. On ${gone} we delete your event for good: the page, the guest list and the photos. We can't get them back.
 
 Open your event: ${SITE}/new
 

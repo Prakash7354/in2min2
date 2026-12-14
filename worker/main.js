@@ -37,6 +37,7 @@ import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../lib/supabase/config.t
 import { indexNow } from "./indexnow.js";
 import { oneAddress } from "./one-address.js";
 import { compose, composeWelcome, dueNotices } from "./notices.js";
+import { cleanupLine, cleanupMode, dataCleanup } from "./cleanup.js";
 import { tidy, tidyLine } from "./tidy.js";
 
 export { BucketCachePurge, DOQueueHandler, DOShardedTagCache } from "../.open-next/worker.js";
@@ -117,6 +118,24 @@ async function hourly(env, at, ctx) {
     }
   }
 
+  // 2b2. Automatic deletion (worker/cleanup.js), once a day from 04:00 UTC.
+  let cleanupNote = null;
+  const deleting = cleanupMode(env.DELETE_DATA);
+  if (at.getUTCHours() >= 4 && state.cleanupDay !== day && deleting !== "off") {
+    const r = await cleanup(env, at, deleting === "on", state.backupDay === day).catch((e) => ({ failed: `Data clean-up FAILED: ${e?.message ?? e}` }));
+    if (r.failed) {
+      if (state.cleanupAlertDay !== day) { lines.push(r.failed); state.cleanupAlertDay = day; cleanupNote = r.failed; }
+    } else {
+      state.cleanupDay = day;
+      const summary = { apply: r.apply, due: r.due, deleted: r.deleted, ids: r.events.map((e) => e.id), enquiries: r.enquiries, media: r.media };
+      state.lastCleanup = { at: at.toISOString(), ...summary };
+      // Say it only when it changed since the last email.
+      const line = cleanupLine(r), sig = JSON.stringify(summary);
+      if (line && sig !== state.cleanupSig) { lines.push(line); cleanupNote = line; }
+      state.cleanupSig = sig;
+    }
+  }
+
   // 2c. Emails to hosts, once a day in the morning (UTC). Failures are emailed once a day.
   if (at.getUTCHours() >= 8 && state.noticeDay !== day) {
     const r = await sendNotices(env, at, state).catch((e) => ({ failed: `Host emails FAILED: ${e?.message ?? e}` }));
@@ -177,6 +196,7 @@ async function hourly(env, at, ctx) {
     const subject = errors.length ? `in2min2: ${errors.length} error${errors.length === 1 ? "" : "s"}` : !dbOk ? "in2min2: database not answering"
       : lines.some((l) => l.includes("answering again")) ? "in2min2: database answering again"
       : enquiryCount ? `in2min2: ${enquiryCount} new enquir${enquiryCount === 1 ? "y" : "ies"}`
+      : cleanupNote ? "in2min2: data clean-up"
       : tidyNote ? "in2min2: photo clean-up"
       : lines.some((l) => l.startsWith("Host emails") || l.startsWith("Welcome emails")) ? "in2min2: emails problem"
       : lines.some((l) => l.startsWith("Telling Bing")) ? "in2min2: search engines not told"
@@ -239,7 +259,7 @@ async function tidyPhotos(env, at) {
   const headers = { apikey: key, ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}) };
   const events = new Map();
   for (let from = 0; ; from += 1000) {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/events?select=id,hosting_until,closed_at,keep_for_next_year&order=id&limit=1000&offset=${from}`, { headers });
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/events?select=id,hosting_until,closed_at&order=id&limit=1000&offset=${from}`, { headers });
     // Never guess which events exist: if the list can't be read, delete nothing.
     if (!r.ok) return { failed: `Photo clean-up FAILED: the database said ${r.status} when listing events.` };
     const rows = await r.json();
@@ -249,6 +269,15 @@ async function tidyPhotos(env, at) {
   const mode = env.TIDY_PHOTOS === "all" ? "all" : env.TIDY_PHOTOS === "orphans" ? "orphans" : "dry";
   const result = await tidy(env.PHOTOS, events, at.getTime(), mode);
   return { line: tidyLine(result), summary: { mode, orphans: result.orphans, expired: result.expired } };
+}
+
+// Deleting for real only on a day whose backup worked, so it can be undone by hand.
+async function cleanup(env, at, apply, backedUp) {
+  const key = env.SUPABASE_SECRET_KEY;
+  if (!key) return { failed: "Data clean-up skipped: the Worker secret SUPABASE_SECRET_KEY isn't set yet. FAILED" };
+  if (apply && !backedUp) return { failed: "Data clean-up skipped: today's backup hasn't worked, so nothing was deleted. It tries again in an hour." };
+  const headers = { apikey: key, ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}) };
+  return dataCleanup({ url: SUPABASE_URL, headers, apply, nowMs: at.getTime() });
 }
 
 // Resend, from hello@in2min2.com. Replies go to the same address (the owner's inbox).
@@ -270,7 +299,7 @@ async function sendNotices(env, at, state) {
   if (!key || !env.RESEND_API_KEY) return { failed: "Host emails skipped: the Worker secret SUPABASE_SECRET_KEY or RESEND_API_KEY isn't set. FAILED" };
   if (mode === "test" && !env.ALERT_EMAIL) return { failed: "Host emails (test) skipped: ALERT_EMAIL isn't set. FAILED" };
   const headers = { apikey: key, "content-type": "application/json", ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}) };
-  const cols = "id,owner_id,title,short_code,is_private,timezone,published_at,hosting_until,closed_at,status,is_demo,keep_for_next_year,live_email_at,end_email_at";
+  const cols = "id,owner_id,title,short_code,is_private,timezone,published_at,hosting_until,closed_at,status,is_demo,live_email_at,end_email_at";
   const r = await fetch(`${SUPABASE_URL}/rest/v1/events?select=${cols}&status=eq.published&is_demo=eq.false&closed_at=is.null&hosting_until=gt.${encodeURIComponent(at.toISOString())}&or=(live_email_at.is.null,end_email_at.is.null)&order=hosting_until&limit=200`, { headers });
   if (!r.ok) return { failed: `Host emails FAILED: the database said ${r.status} when listing events.${r.status === 400 ? " Has supabase/migrations/0021_host_notices.sql been run?" : ""}` };
   const due = dueNotices(await r.json(), at.getTime()).slice(0, 30);   // a day's cap, well inside Resend's free limit

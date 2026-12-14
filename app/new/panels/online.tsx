@@ -68,7 +68,7 @@ export function PageOnline() {
           {confirm ? (
             <div className="b2-subcard">
               <p style={{ margin: 0 }}>Close your page now? Guests will see “This page is now closed” instead of your page, replies and photos.</p>
-              <p className="b2-small b2-tip" style={{ margin: 0 }}><Icon name="clock" className="" />You can open it again within 30 days. After that, guests’ photos and details are deleted.</p>
+              <p className="b2-small b2-tip" style={{ margin: 0 }}><Icon name="clock" className="" />You can open it again within 30 days. After that, your event is deleted for good, with its replies and photos.</p>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <button type="button" className="b2-btn b2-primary" disabled={busy} onClick={() => void set(true)}><Icon name="lock" className="" />Yes, close it now</button>
                 <button type="button" className="b2-btn b2-quiet" onClick={() => setConfirm(false)}><Icon name="back" className="" />Keep it open</button>
@@ -85,7 +85,7 @@ export function PageOnline() {
           {canReopen ? (
             <>
               <button type="button" className="b2-btn b2-secondary" disabled={busy} onClick={() => void set(false)}><Icon name="eye" className="" />Open it again</button>
-              <p className="b2-small b2-tip" style={{ margin: 0 }}><Icon name="clock" className="" />You can open it again until {date(new Date(reopenBy!).toISOString())}. After that, guests’ photos and details are deleted.</p>
+              <p className="b2-small b2-tip" style={{ margin: 0 }}><Icon name="clock" className="" />You can open it again until {date(new Date(reopenBy!).toISOString())}.</p>
             </>
           ) : <p className="b2-small" style={{ margin: 0 }}>It can no longer be opened again.</p>}
         </>

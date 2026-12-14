@@ -57,7 +57,7 @@ export default function Privacy() {
           ["What", "Names of the people you celebrate and their family, the date, the place, the words, the running order and menu, your main photo, and the preview picture made from it."],
           ["Why", "To make your page and show it to the people you share it with."],
           ["Legal reason", "Contract."],
-          ["How long", "Until your page closes, plus 30 days. Longer only if you choose to keep it for next year (section 6)."],
+          ["How long", "Until your page closes, plus 30 days."],
         ] },
         { what: "What you give the AI writer", lines: [
           ["Why", "When you press “Write it for me”, your event’s facts go to Google’s Gemini service, which writes suggested words."],
@@ -152,9 +152,8 @@ export default function Privacy() {
 
       <h2 id="how-long"><Icon name="clock" className="s-i" />6. How long we keep things</h2>
       <ul>
-        <li><strong>An event page</strong> is online until its plan ends: 90 days to 12 months after the event.</li>
+        <li><strong>An event page</strong> is online until its plan ends: 90 days to 12 months after the event. It closes sooner if the host closes or cancels it. 30 days after it closes, the whole event is deleted.</li>
         <li><strong>Guest details, photos and messages</strong> are deleted 30 days after the page closes. We email the host when the page goes live, and again shortly before it ends, with the end date and how to save the photos and the guest list. The host can save all the photos in one go. A host can delete an event at any time: its guest details go at once and its photo files within a few days.</li>
-        <li><strong>Kept for next year</strong>, only if the host chooses: the guest list and the page details, offline, for up to 13 months after the event. Any guest can ask to be taken off.</li>
         <li><strong>Your account:</strong> until you delete it, or after 2 years without use. We email you first.</li>
         <li><strong>Payment records:</strong> 6 years, for tax.</li>
         <li><strong>Backups:</strong> 30 days.</li>

@@ -1218,6 +1218,71 @@ ok("a visitor value that isn't a scrambled one is refused", (await find(page.sho
 await db.exec(`reset role`);
 }
 
+{ // its own names
+console.log("Automatic deletion (0027):");
+await db.exec(`reset role; select set_config('request.jwt.claim.sub', '${A}', false)`);
+const make = async (slug) => (await q(`insert into events (owner_id, event_type, slug, title, starts_at, status) values ('${A}', 'birthday', '${slug}', '${slug}', now(), 'published') returning id`))[0].id;
+const ends = (id, days) => db.exec(`reset role; update events set hosting_until = now() - interval '${days} days' where id = '${id}'`);
+const open = (id) => db.exec(`reset role; update events set hosting_until = now() + interval '60 days' where id = '${id}'`);
+const [d29, d31, shut, off, demo, kept] = [await make("del-29"), await make("del-31"), await make("del-shut"), await make("del-off"), await make("del-demo"), await make("del-kept")];
+await ends(d29, 29); await ends(d31, 31); await ends(demo, 90); await ends(kept, 31);
+await open(shut); await open(off);
+await db.exec(`update events set is_demo = true where id = '${demo}'; update events set keep_for_next_year = true where id = '${kept}'`);
+const due = async () => (await q(`select data_cleanup(false, 100) as r`))[0].r;
+const isDue = (r, id) => r.events.some((e) => e.id === id);
+
+await as(A);
+await q(`update events set closed_at = now() - interval '2 years' where id = $1`, [shut]);
+ok("a host's closing time is the server's, whatever the phone says", (await q(`select closed_at > now() - interval '1 minute' as now from events where id = $1`, [shut]))[0].now === true);
+await q(`update events set status = 'cancelled' where id = $1`, [off]);
+ok("cancelling records when", (await q(`select cancelled_at is not null as c from events where id = $1`, [off]))[0].c === true);
+await expectError("a host can't write cancelled_at", `update events set cancelled_at = now() - interval '1 year' where id = '${off}'`, /permission denied/);
+await expectError("a host can't run the deletion", `select data_cleanup(true, 100)`, /permission denied/);
+await as(null);
+await expectError("…nor can the public", `select data_cleanup(false, 100)`, /permission denied/);
+
+await db.exec(`reset role`);
+let r = await due();
+ok("not due at 29 days", !isDue(r, d29));
+ok("due at 31 days", isDue(r, d31));
+ok("a page just closed or cancelled is not due yet", !isDue(r, shut) && !isDue(r, off));
+ok("the demo is never due", !isDue(r, demo));
+ok("delete means delete: 'keep for next year' does not hold one back", isDue(r, kept));
+ok("the list carries no names", !JSON.stringify(r).includes("del-31"));
+await db.exec(`update events set closed_at = now() - interval '31 days' where id = '${shut}'; update events set cancelled_at = now() - interval '31 days' where id = '${off}'`);
+r = await due();
+ok("due 31 days after closing early or cancelling", isDue(r, shut) && isDue(r, off));
+await db.exec(`update events set status = 'published' where id = '${off}'`);
+ok("published again: no longer due", !isDue(await due(), off));
+await db.exec(`update events set closed_at = null where id = '${shut}'`);
+ok("opened again: no longer due", !isDue(await due(), shut));
+
+await db.exec(`insert into guest_crm (event_id, full_name) values ('${d31}', 'Del Guest');
+  insert into event_photos (event_id, status, width, height, bytes, device) values ('${d31}', 'shown', 100, 100, 100, 'devicedeldeldel01');
+  insert into event_cheers (event_id, device, emoji) values ('${d31}', 'devicedeldeldel01', 'clap');
+  insert into event_announcements (event_id, body) values ('${d31}', 'Hello');
+  insert into event_photographers (event_id, name) values ('${d31}', 'Sam');
+  insert into event_people (event_id, names) values ('${d31}', 'Del');
+  insert into sub_events (event_id, title, starts_at) values ('${d31}', 'Meal', now());
+  insert into enquiries (name, email, message, created_at, replied_at) values
+    ('old', 'o@example.com', 'hello there', now() - interval '14 months', now() - interval '13 months'),
+    ('answered lately', 'l@example.com', 'hello there', now() - interval '14 months', now() - interval '1 month'),
+    ('new', 'n@example.com', 'hello there', now(), null)`);
+const count = async (table, id) => (await q(`select count(*)::int as n from ${table} where ${table === "events" ? "id" : "event_id"} = '${id}'`))[0].n;
+r = await due();
+ok("a practice run says what would go", r.deleted === 0 && r.enquiries === 1 && r.events.find((e) => e.id === d31).replies === 1 && r.events.find((e) => e.id === d31).photos === 1);
+ok("…and deletes nothing", (await count("events", d31)) === 1 && (await count("guest_crm", d31)) === 1);
+await db.exec(`set role service_role`);
+r = (await q(`select data_cleanup(true, 100) as r`))[0].r;
+await db.exec(`reset role`);
+ok("the server can delete what is due", r.deleted === 2 && r.enquiries_deleted === 1, JSON.stringify(r).slice(0, 200));
+let left = 0;
+for (const t of ["events", "guest_crm", "event_photos", "event_cheers", "event_announcements", "event_photographers", "event_people", "sub_events", "feature_toggles", "event_hosts"]) left += await count(t, d31);
+ok("everything belonging to the event went with it", left === 0, String(left));
+ok("events not due are still there", (await count("events", d29)) + (await count("events", off)) + (await count("events", shut)) + (await count("events", demo)) === 4);
+ok("only the old contact message went", (await q(`select string_agg(name, ',' order by name) as n from enquiries where name in ('old', 'answered lately', 'new')`))[0].n === "answered lately,new");
+}
+
 // For practising a restore without real data: BACKUP_SAMPLE=/path/file.json npm run test:db
 if (process.env.BACKUP_SAMPLE) fs.writeFileSync(process.env.BACKUP_SAMPLE, JSON.stringify(snap));
 

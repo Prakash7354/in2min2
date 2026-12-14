@@ -81,7 +81,9 @@ function explain(e: { code?: string; message?: string }): PublishResult {
   if (e.code === "23505") return { ok: false, step: 6, message: "That web address is already taken. Change it under “Web address” and publish again." };
   if (m.includes("community_organiser_named")) return { ok: false, step: 1, message: "A public event needs the organiser's name, what kind of organiser, and whether anyone profits." };
   if (e.code === "23514") return { ok: false, message: "Something is too long or not filled in properly. Check the words and numbers, then try again." };
-  if (e.code === "42501" || e.code === "PGRST116") return { ok: false, message: "This event belongs to another account. Sign in with the account that made it." };
+  if (e.code === "42501") return { ok: false, message: "This event belongs to another account. Sign in with the account that made it." };
+  // Nothing to update: deleted 30 days after it closed (0027), or another account's.
+  if (e.code === "PGRST116") return { ok: false, message: "We can't find this event in your account. Events are deleted 30 days after their page closes. If yours hasn't closed, sign in with the email you made it with." };
   return { ok: false, message: `Couldn't publish: ${m || "please try again."}` };
 }
 

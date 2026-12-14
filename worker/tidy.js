@@ -10,7 +10,8 @@
 //              uploads still arriving).
 //   "all":     also delete files of events 30 days past their close. Switch on
 //              only once hosts get their warning email and can download.
-// An event with keep_for_next_year on is never touched.
+// Events themselves are deleted by worker/cleanup.js; their folders are then
+// orphans here.
 
 export const GRACE_DAYS = 30;
 const DAY = 86_400_000;
@@ -32,7 +33,6 @@ export function classify(folders, events, nowMs) {
     if (!UUID.test(id)) continue;
     const e = events.get(id);
     if (!e) { orphans.push(id); continue; }
-    if (e.keep_for_next_year) continue;
     const ended = pageEnded(e);
     if (ended !== null && nowMs >= ended + GRACE_DAYS * DAY) expired.push(id);
   }
@@ -65,7 +65,7 @@ async function sweep(bucket, id, nowMs, { live, fresh }) {
   return { files, bytes, deleted, skipped: false };
 }
 
-// events: Map of id -> { hosting_until, closed_at, keep_for_next_year }.
+// events: Map of id -> { hosting_until, closed_at }.
 export async function tidy(bucket, events, nowMs, mode) {
   const folders = [];
   let cursor;

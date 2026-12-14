@@ -18,7 +18,7 @@ const events = [
 ];
 const due = dueNotices(events, now).map((d) => `${d.event.id}:${d.kind}`);
 console.log("due:", due.join(", "));
-const want = ["new:live", "ending:end", "free-short:end"];
+const want = ["new:live", "ending:end", "free-short:end", "kept:end"];
 if (JSON.stringify(due) !== JSON.stringify(want)) { console.error("expected", want.join(", ")); process.exit(1); }
 for (const d of dueNotices(events, now).slice(0, 2)) { const m = compose(d.kind, d.event, now); console.log(`\n--- ${m.subject} ---\n${m.text}`); }
 const secret = compose("live", { ...events[0], is_private: true }, now);
