@@ -2,12 +2,12 @@
 // so it explains the Replies dashboard guests just saw there. Bullet points,
 // not paragraphs — the contrast is with counting "yes"es by hand in a
 // WhatsApp or Viber group, which is slow, easy to miscount, and puts the
-// writing-up burden on the host. The same still Dashboard as the hero
-// (components/site/hero-devices.tsx), so the picture matches what it's
+// writing-up burden on the host. The same Reply dashboard as the hero and the
+// builder (components/site/demo-dashboard.tsx), so the picture matches what it's
 // explaining.
 
 import { PhoneChrome } from "@/components/site/phone-chrome";
-import { Dashboard } from "@/components/site/hero-devices";
+import { DemoDashboard } from "@/components/site/demo-dashboard";
 import { daysUntil } from "@/lib/event-view";
 import type { HeroShow } from "@/lib/site-samples";
 
@@ -35,7 +35,7 @@ export function WhyRepliesSection({ show, now }: { show: HeroShow; now: number }
           </ul>
         </div>
         <div className="s-tablet s-whytablet" aria-hidden="true">
-          <div className="s-tabscreen"><Dashboard d={show.dash} days={days} /></div>
+          <div className="s-tabscreen"><DemoDashboard d={show.dash} days={days} /></div>
           <PhoneChrome tablet dark={false} time="9:41" battery={100} />
         </div>
       </div>

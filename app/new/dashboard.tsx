@@ -19,7 +19,7 @@ import { CountdownRing } from "@/components/countdown-ring";
 import { venueLines } from "@/lib/venue-lines";
 import { whatsappUrl } from "@/lib/share";
 import { foodLabel } from "@/lib/catalog";
-import { foodOf, hasGift, isAllergy, planning, type Reply } from "../builder/replies";
+import { filterCounts, foodOf, hasGift, isAllergy, planning, type Reply, type ReplyFilter } from "@/lib/replies";
 import { TYPE_ART } from "./kinds";
 import { AnswerDonut, HBars, Meter, Spark } from "./charts";
 import type { Slice } from "./charts";
@@ -154,7 +154,49 @@ export function DashHero(p: HeroProps) {
   );
 }
 
+// ───────── Reminders and the list: the buttons above the replies ─────────
+
+export function ActionChips({ remind, maybe, open, canCopy, onRemind, onCopy, onRefresh }: {
+  remind: boolean; maybe: number; open: "all" | "maybe" | null; canCopy: boolean;
+  onRemind: (who: "all" | "maybe") => void; onCopy: () => void; onRefresh: () => void;
+}) {
+  return (
+    <div className="b2-chips">
+      {remind && (
+        <button type="button" className="b2-chip b2-chip-sm b2-wa" aria-expanded={open === "all"} onClick={() => onRemind("all")}>
+          <AppIcon app="whatsapp" bare size={18} />Send a reminder
+        </button>
+      )}
+      {remind && maybe > 0 && (
+        <button type="button" className="b2-chip b2-chip-sm b2-wa" aria-expanded={open === "maybe"} onClick={() => onRemind("maybe")}>
+          <AppIcon app="whatsapp" bare size={18} />Chase the {maybe === 1 ? "Maybe" : `${maybe} Maybes`}
+        </button>
+      )}
+      <button type="button" className="b2-chip b2-chip-sm" disabled={!canCopy} onClick={onCopy}>
+        <Icon name="copy" className="" />Copy the list
+      </button>
+      <button type="button" className="b2-chip b2-chip-sm" onClick={onRefresh}>Refresh</button>
+    </div>
+  );
+}
+
+export function FilterChips({ counts, active, onPick }: { counts: ReturnType<typeof filterCounts>; active: string; onPick: (f: ReplyFilter) => void }) {
+  return (
+    <div className="b2-chips" role="radiogroup" aria-label="Show these replies">
+      {([["all", "All", counts.all], ["attending", "Coming", counts.attending], ["maybe", "Maybe", counts.maybe], ["declined", "Can't come", counts.declined],
+        ["waitlist", "Waiting list", counts.waitlist], ["gift", "Gift sent", counts.gift], ["comment", "With a message", counts.comment], ["food", "With food needs", counts.food]] as const)
+        .filter(([k, , n]) => k === "all" || n > 0).map(([k, label, n]) => (
+          <button key={k} type="button" role="radio" aria-checked={active === k} className="b2-chip b2-chip-sm" onClick={() => onPick(k)}>{label} · {n}</button>
+        ))}
+    </div>
+  );
+}
+
 // ───────── The replies, grouped by answer ─────────
+// A long list stays quick: each answer shows its first 50, with a button for more.
+// From 10 replies the host can also find one by name (the panel does the search).
+const PAGE = 50;
+export const SEARCH_FROM = 10;
 
 const GROUPS: { status: Reply["rsvp_status"]; label: string; icon: IconName | "maybe" }[] = [
   { status: "attending", label: "Coming", icon: "check" },
@@ -165,36 +207,41 @@ const GROUPS: { status: Reply["rsvp_status"]; label: string; icon: IconName | "m
 
 export type ReplyItem = { r: Reply; no: number };
 
-export function ReplyGroups({ items, ago, twice, ended, link, thankYouLink, thankYouMessage, onRemove, say }: {
+export function ReplyGroups({ items, ago, twice, ended, link, thankYouLink, thankYouMessage, onRemove, say, searching, sums }: {
   items: ReplyItem[]; ago: (iso: string | null) => string; twice: Set<string>; ended: boolean; link: string | null;
   thankYouLink: (r: Reply) => string | null; thankYouMessage: (r: Reply) => string;
   onRemove: (id: string) => Promise<boolean>; say: (m: string) => void;
+  searching?: boolean;   // a name is being looked for: every group opens and nothing is held back
+  sums?: Partial<Record<Reply["rsvp_status"], { replies: number; people: number }>>;   // the website's picture draws a few rows of a long list
 }) {
   const [folded, setFolded] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<string | null>(null);
+  const [more, setMore] = useState<Partial<Record<Reply["rsvp_status"], number>>>({});
   const flip = (s: string) => setFolded((f) => { const n = new Set(f); if (n.has(s)) n.delete(s); else n.add(s); return n; });
   return (
     <div className="b2-rgroups">
       {GROUPS.map((g) => {
         const rows = items.filter((x) => x.r.rsvp_status === g.status);
         if (!rows.length) return null;
-        const people = rows.reduce((a, x) => a + x.r.party_size, 0);
-        const shut = folded.has(g.status);
+        const people = sums?.[g.status]?.people ?? rows.reduce((a, x) => a + x.r.party_size, 0);
+        const count = sums?.[g.status]?.replies ?? rows.length;
+        const shut = !searching && folded.has(g.status);
+        const limit = searching ? rows.length : more[g.status] ?? PAGE;
         return (
           <section key={g.status} className="b2-rgroup" data-status={g.status}>
             <button type="button" className="b2-rgroup-head" aria-expanded={!shut} onClick={() => flip(g.status)}>
               <span className="b2-rgroup-ic" aria-hidden="true">{g.icon === "maybe" ? "?" : <Icon name={g.icon} className="" />}</span>
               <strong>{g.label}</strong>
               <span className="b2-rgroup-n">
-                {rows.length} {rows.length === 1 ? "reply" : "replies"}{g.status !== "declined" && <> · {people} {people === 1 ? "person" : "people"}</>}
+                {count} {count === 1 ? "reply" : "replies"}{g.status !== "declined" && <> · {people} {people === 1 ? "person" : "people"}</>}
                 {g.status === "declined" && rows.some((x) => hasGift(x.r)) && <> · {rows.filter((x) => hasGift(x.r)).length} with a gift</>}
               </span>
               <Icon name="next" className="b2-rgroup-chev" />
             </button>
             {!shut && (
               <div className="b2-rgroup-body">
-                {rows.map(({ r, no }) => {
+                {rows.slice(0, limit).map(({ r, no }) => {
                   const needs = foodOf(r);
                   const note = r.rsvp_note?.trim();
                   const isOpen = open === r.id;
@@ -242,6 +289,11 @@ export function ReplyGroups({ items, ago, twice, ended, link, thankYouLink, than
                     </div>
                   );
                 })}
+                {rows.length > limit && (
+                  <button type="button" className="b2-more" onClick={() => setMore((m) => ({ ...m, [g.status]: limit + PAGE }))}>
+                    <Icon name="plus" className="" />Show {Math.min(PAGE, rows.length - limit)} more ({rows.length - limit} left)
+                  </button>
+                )}
               </div>
             )}
           </section>

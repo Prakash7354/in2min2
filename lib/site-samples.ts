@@ -7,7 +7,7 @@ import { applyLook, designOf, WOVEN_DHAKA, CARVED_WINDOW, MARIGOLD_CASCADE, MARI
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
-import { longDate, type EventViewData } from "@/lib/event-view";
+import type { EventViewData } from "@/lib/event-view";
 
 // A date a few weeks ahead, so "Saturday 12 December" never looks out of date.
 function saturdayAhead(weeks: number, from = new Date()): string {
@@ -331,26 +331,29 @@ export function pageFull(kind: string): EventViewData {
 // coming, maybe, can't come, not replied (or the waiting list for a
 // community event), each reply with its note, "Send a reminder" and "Copy the
 // list", and the food needs ticked (0014), as the host sees them.
-export type DashReply = { name: string; status: "yes" | "maybe" | "no"; size?: number; note: string; ago: string; gift?: boolean };
-export type Dash = { kind: string; title: string; dateLong: string; venue: string[]; coming: number; maybe: number; cant: number; gift?: number; fourth: [string, number]; bell: number;
+export type DashReply = { name: string; status: "yes" | "maybe" | "no"; size?: number; note: string; ago: string; gift?: boolean; food?: FoodNeed[] };
+export type Dash = { kind: string; title: string; date: string; replyBy: string; venue: string[]; coming: number; maybe: number; cant: number; gift?: number; fourth: [string, number]; bell: number;
   food: [FoodNeed, number][]; replies: DashReply[] };
 export type HeroShow = { key: string; label: string; card: EventViewData; full: EventViewData; dash: Dash };
 
+// The reply-by date the sample dashboards show: two weeks before the day.
+const twoWeeksBefore = (date: string) => date ? new Date(Date.parse(`${date}T12:00:00Z`) - 14 * 86_400_000).toISOString().slice(0, 10) : "";
+
 export function heroShows(): HeroShow[] {
   // `where` is the town and country that go under the venue's name (the real dashboard makes them from the address box).
-  const show = (key: string, label: string, card: EventViewData, where: [string, string], dash: Omit<Dash, "kind" | "title" | "dateLong" | "venue">): HeroShow =>
-    ({ key, label, card, full: fullSample(key), dash: { kind: key, title: card.title, dateLong: longDate(card.date), venue: [card.venueName, ...where].filter(Boolean), ...dash } });
+  const show = (key: string, label: string, card: EventViewData, where: [string, string], dash: Omit<Dash, "kind" | "title" | "date" | "replyBy" | "venue">): HeroShow =>
+    ({ key, label, card, full: fullSample(key), dash: { kind: key, title: card.title, date: card.date, replyBy: twoWeeksBefore(card.date), venue: [card.venueName, ...where].filter(Boolean), ...dash } });
   return [
     show("birthday", "Birthday", heroSample(), ["Reading", "United Kingdom"], { coming: 41, maybe: 6, cant: 4, gift: 1, fourth: ["Not replied", 18], bell: 3, food: [["nut_allergy", 1], ["vegetarian", 9], ["vegan", 2]], replies: [
-      { name: "Priya Sharma", status: "yes", size: 3, note: "Can’t wait! Two of us are vegetarian 🌱", ago: "2 min ago" },
+      { name: "Priya Sharma", food: ["vegetarian"], status: "yes", size: 3, note: "Can’t wait! Two of us are vegetarian 🌱", ago: "2 min ago" },
       { name: "Tom Whitfield", status: "maybe", size: 2, note: "Hoping to come after work.", ago: "1 hour ago" },
-      { name: "Aarav Thapa Magar", status: "yes", size: 4, note: "", ago: "3 hours ago" },
+      { name: "Aarav Thapa Magar", food: ["vegetarian", "nut_allergy"], status: "yes", size: 4, note: "", ago: "3 hours ago" },
       { name: "Fatima Khan", status: "no", note: "So sorry, we’re away. Happy birthday Sagar! 🎉", ago: "Yesterday", gift: true },
       { name: "Grace Okafor", status: "yes", size: 2, note: "Wouldn’t miss it!", ago: "Yesterday" },
       { name: "Daniel Brooks", status: "maybe", size: 1, note: "", ago: "2 days ago" },
     ] }),
     show("pasni", "Pasni", kindSample("pasni"), ["Reading", "United Kingdom"], { coming: 52, maybe: 5, cant: 3, gift: 1, fourth: ["Not replied", 11], bell: 2, food: [["vegetarian", 14], ["vegan", 3], ["dairy_free", 1]], replies: [
-      { name: "Bimala Gurung", status: "yes", size: 4, note: "Blessings to little Jeena 🙏 One of us is vegan.", ago: "5 min ago" },
+      { name: "Bimala Gurung", food: ["vegan"], status: "yes", size: 4, note: "Blessings to little Jeena 🙏 One of us is vegan.", ago: "5 min ago" },
       { name: "Dipak Adhikari", status: "yes", size: 2, note: "We’ll be there for the ceremony.", ago: "2 hours ago" },
       { name: "Emma Collins", status: "yes", size: 3, note: "", ago: "4 hours ago" },
       { name: "Gita Shrestha", status: "no", note: "Sorry to miss it. Lots of love to Jeena 💛", ago: "Yesterday", gift: true },
@@ -358,15 +361,15 @@ export function heroShows(): HeroShow[] {
       { name: "Sunita Rai", status: "yes", size: 5, note: "", ago: "2 days ago" },
     ] }),
     show("wedding", "Wedding", heroWedding(), ["Reading", "United Kingdom"], { coming: 128, maybe: 14, cant: 9, gift: 3, fourth: ["Not replied", 37], bell: 5, food: [["nut_allergy", 3], ["vegetarian", 38], ["halal", 12], ["vegan", 6]], replies: [
-      { name: "Simran Kaur", status: "yes", size: 2, note: "Congratulations! ❤️ One vegetarian meal, please.", ago: "Just now" },
+      { name: "Simran Kaur", food: ["vegetarian"], status: "yes", size: 2, note: "Congratulations! ❤️ One vegetarian meal, please.", ago: "Just now" },
       { name: "Arjun Nair", status: "maybe", size: 3, note: "Waiting to hear about leave. Will confirm soon.", ago: "3 hours ago" },
       { name: "Oliver Hughes", status: "yes", size: 2, note: "", ago: "5 hours ago" },
       { name: "Sarah Lim", status: "no", note: "Sorry we’ll miss it. Sending love from Hong Kong!", ago: "Yesterday", gift: true },
-      { name: "Imran Siddiqui", status: "yes", size: 4, note: "Halal for the four of us, please.", ago: "Yesterday" },
+      { name: "Imran Siddiqui", food: ["halal"], status: "yes", size: 4, note: "Halal for the four of us, please.", ago: "Yesterday" },
       { name: "Maya Thapa", status: "yes", size: 2, note: "", ago: "2 days ago" },
     ] }),
     show("lhosar", "Lhosar", kindSample("lhosar"), ["Reading", "United Kingdom"], { coming: 236, maybe: 31, cant: 12, fourth: ["Waiting list", 8], bell: 4, food: [["vegetarian", 61], ["halal", 9], ["gluten_free", 4]], replies: [
-      { name: "Suman Tamang", status: "yes", size: 5, note: "Lhosar ko shubhakamana! 🎉 Is there vegetarian food?", ago: "10 min ago" },
+      { name: "Suman Tamang", food: ["vegetarian"], status: "yes", size: 5, note: "Lhosar ko shubhakamana! 🎉 Is there vegetarian food?", ago: "10 min ago" },
       { name: "Maya Lama", status: "yes", size: 2, note: "We’ll join the cultural dance 💃", ago: "1 hour ago" },
       { name: "Dil Bahadur Gurung", status: "maybe", size: 4, note: "Coming if the children finish football in time.", ago: "Today" },
       { name: "Chloe Bennett", status: "yes", size: 2, note: "", ago: "Today" },
@@ -374,7 +377,7 @@ export function heroShows(): HeroShow[] {
       { name: "Hannah Price", status: "no", note: "Wishing you all a happy Lhosar!", ago: "Yesterday" },
     ] }),
     show("anniversary", "Anniversary", kindSample("anniversary"), ["Reading", "United Kingdom"], { coming: 46, maybe: 4, cant: 2, fourth: ["Not replied", 6], bell: 2, food: [["vegetarian", 11], ["gluten_free", 2], ["dairy_free", 1]], replies: [
-      { name: "Neha Joshi", status: "yes", size: 2, note: "So happy for you both 💛 A no-sugar dessert for Dad, please.", ago: "15 min ago" },
+      { name: "Neha Joshi", food: ["dairy_free"], status: "yes", size: 2, note: "So happy for you both 💛 A no-sugar dessert for Dad, please.", ago: "15 min ago" },
       { name: "Raj Patel", status: "yes", size: 4, note: "Wouldn’t miss it! Congratulations!", ago: "2 hours ago" },
       { name: "Margaret Ellis", status: "yes", size: 2, note: "", ago: "4 hours ago" },
       { name: "Laxmi Poudel", status: "no", note: "Sorry, we’re in Nepal. Happy anniversary! 🌹", ago: "Yesterday" },

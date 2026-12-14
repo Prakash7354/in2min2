@@ -11,7 +11,6 @@
 
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
-import { AppIcon } from "@/components/app-icons";
 import { replyByOfDraft } from "@/lib/draft";
 import { tagged } from "@/lib/link-preview";
 import { daysUntil, formatDate } from "@/lib/event-view";
@@ -26,7 +25,7 @@ import { PanelShell } from "../panels";
 import { eventEnded, eventLink } from "../sheets";
 import { Note } from "../ui";
 import { answerSlices, dailyCounts } from "../charts";
-import { DashHero, ReplyGroups } from "../dashboard";
+import { ActionChips, DashHero, FilterChips, ReplyGroups, SEARCH_FROM } from "../dashboard";
 
 function ago(iso: string | null, now: number): string {
   if (!iso) return "";
@@ -45,6 +44,7 @@ export function RepliesPanel() {
   const [filter, setFilter] = useState<ReplyFilter>("all");
   const [sending, setSending] = useState<"all" | "maybe" | null>(null);   // which reminder is open
   const [now] = useState(() => Date.now());
+  const [find, setFind] = useState("");   // a name being looked for
   const { markSeen, refresh } = state;
   useEffect(() => { markSeen(); refresh(); }, [markSeen]); // eslint-disable-line react-hooks/exhaustive-deps -- once, on opening
 
@@ -77,7 +77,8 @@ export function RepliesPanel() {
   const counts = filterCounts(rows);
   // A filter that no longer shows anything (the last reply removed) goes back to all.
   const active: ReplyFilter = filter === "all" || (filter.startsWith("need:") ? food.some((f) => `need:${f.key}` === filter) : counts[filter as keyof typeof counts] > 0) ? filter : "all";
-  const shown = rows.map((r, i) => ({ r, no: replyNo(rows, i) })).filter(({ r }) => matchesFilter(r, active));
+  const wanted = rows.length >= SEARCH_FROM ? find.trim().toLowerCase() : "";
+  const shown = rows.map((r, i) => ({ r, no: replyNo(rows, i) })).filter(({ r }) => matchesFilter(r, active) && (!wanted || r.full_name.toLowerCase().includes(wanted)));
   const days = d.date ? daysUntil(d.date, d.timezone, now) : null;
   const replyBy = replyByOfDraft(d);
   const left = u && u.venue_capacity !== null ? Math.max(0, u.capacity_left ?? 0) : null;
@@ -113,16 +114,6 @@ export function RepliesPanel() {
   const byLeft = replyBy ? daysUntil(replyBy, d.timezone, now) : null;
   // Shown until the event itself has passed; not for memorials.
   const replyByInfo = replyBy && byLeft !== null && !kindSensitive && (days === null || days >= 0) ? { by: replyBy, daysLeft: byLeft, toReply: notYet, replies: rows.length } : null;
-  const filterRow = rows.length > 0 && (
-    <div className="b2-chips" role="radiogroup" aria-label="Show these replies">
-      {([["all", "All", counts.all], ["attending", "Coming", counts.attending], ["maybe", "Maybe", counts.maybe], ["declined", "Can't come", counts.declined],
-        ["waitlist", "Waiting list", counts.waitlist], ["gift", "Gift sent", counts.gift], ["comment", "With a message", counts.comment], ["food", "With food needs", counts.food]] as const)
-        .filter(([k, , n]) => k === "all" || n > 0).map(([k, label, n]) => (
-          <button key={k} type="button" role="radio" aria-checked={active === k} className="b2-chip b2-chip-sm" onClick={() => setFilter(k)}>{label} · {n}</button>
-        ))}
-    </div>
-  );
-
   return (
     <PanelShell icon="message" title="Reply dashboard" line={d.toggles.rsvp ? "Every reply, with its message. New ones also show on the bell." : "Replies are switched off in Settings, so guests can't reply."}>
       {state.error && <Note tone="warn">{state.error}</Note>}
@@ -158,23 +149,10 @@ export function RepliesPanel() {
               )}
             </p>
           )}
-          <div className="b2-chips">
-            {link && !ended && (
-              <button type="button" className="b2-chip b2-chip-sm b2-wa" aria-expanded={sending === "all"} onClick={() => setSending(sending === "all" ? null : "all")}>
-                <AppIcon app="whatsapp" bare size={18} />Send a reminder
-              </button>
-            )}
-            {link && !ended && t.maybe > 0 && (
-              <button type="button" className="b2-chip b2-chip-sm b2-wa" aria-expanded={sending === "maybe"} onClick={() => setSending(sending === "maybe" ? null : "maybe")}>
-                <AppIcon app="whatsapp" bare size={18} />Chase the {t.maybe === 1 ? "Maybe" : `${t.maybe} Maybes`}
-              </button>
-            )}
-            <button type="button" className="b2-chip b2-chip-sm" disabled={!rows.length}
-              onClick={async () => b.say((await copyLink(copyText(title, rows, u))) === "copied" ? "List copied. Paste it for the caterer or venue." : "Couldn't copy here.")}>
-              <Icon name="copy" className="" />Copy the list
-            </button>
-            <button type="button" className="b2-chip b2-chip-sm" onClick={() => { refresh(); b.say("Checked for new replies."); }}>Refresh</button>
-          </div>
+          <ActionChips remind={!!link && !ended} maybe={t.maybe} open={sending} canCopy={rows.length > 0}
+            onRemind={(who) => setSending(sending === who ? null : who)}
+            onCopy={async () => b.say((await copyLink(copyText(title, rows, u))) === "copied" ? "List copied. Paste it for the caterer or venue." : "Couldn't copy here.")}
+            onRefresh={() => { refresh(); b.say("Checked for new replies."); }} />
 
           {link && !ended && sending && (sending === "all" || t.maybe > 0) && (
             <SendBox url={chaseUrl} text={chaseWords}>
@@ -184,16 +162,24 @@ export function RepliesPanel() {
 
           {state.rows === null && !state.error && <p className="b2-small">Loading…</p>}
           {state.rows !== null && rows.length === 0 && <Note>No replies yet. Share your link, and each reply appears here and on the bell.</Note>}
-          {filterRow}
+          {rows.length >= SEARCH_FROM && (
+            <label className="b2-find">
+              <Icon name="search" className="" />
+              <input className="b2-input b2-input-sm" type="search" value={find} placeholder="Find a name" aria-label="Find a name" enterKeyHint="search" autoComplete="off"
+                onChange={(e) => setFind(e.target.value)} />
+            </label>
+          )}
+          {rows.length > 0 && <FilterChips counts={counts} active={active} onPick={setFilter} />}
           {rows.length > 0 && (
             <p className="b2-small" style={{ margin: 0 }}>
-              {active === "all"
+              {active === "all" && !wanted
                 ? `${rows.length} ${rows.length === 1 ? "reply" : "replies"}, newest first`
                 : `Showing ${shown.length} of ${rows.length} ${rows.length === 1 ? "reply" : "replies"}, newest first`}
               {notYet > 0 ? ` · ${notYet} personal ${notYet === 1 ? "invitation" : "invitations"} not answered yet` : ""}
             </p>
           )}
-          <ReplyGroups items={shown} ago={(iso) => ago(iso, now)} twice={twice} ended={ended} link={link}
+          {wanted && shown.length === 0 && <Note>No reply with that name. Check the spelling, or choose All.</Note>}
+          <ReplyGroups searching={!!wanted} items={shown} ago={(iso) => ago(iso, now)} twice={twice} ended={ended} link={link}
             thankYouLink={thankYouLink} thankYouMessage={thankYouMessage} onRemove={state.remove} say={b.say} />
         </div>
       </div>

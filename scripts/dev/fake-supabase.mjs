@@ -112,7 +112,8 @@ const guests = [];
 const posted = [];
 // SEED_REPLIES=1: replies already in (oldest first) and two personal invitations
 // not answered, for the Replies panel. SEED_REPLIES=many: fourteen replies with full
-// names (the dashboard, 9 Dec 2026). VENUE_CAP=120: the venue's safe capacity.
+// names (the dashboard, 9 Dec 2026). A number over 1 (SEED_REPLIES=300) makes that
+// many, to try a long guest list. VENUE_CAP=120: the venue's safe capacity.
 if (process.env.SEED_REPLIES) {
   const many = [["Priya Sharma", "attending", 3, "Can’t wait! Two of us are vegetarian.", ["vegetarian"]], ["Tom Whitfield", "maybe", 2, "Hoping to come after work.", []],
     ["Fatima Khan", "declined", 1, "So sorry, we’re away. Happy birthday Sagar!", [], true], ["Aarav Thapa Magar", "attending", 4, "", ["vegetarian", "nut_allergy"]],
@@ -121,7 +122,9 @@ if (process.env.SEED_REPLIES) {
     ["Mei Ling Chen", "attending", 2, "", []], ["Hari Prasad Adhikari", "attending", 2, "We’ll bring a cake!", ["gluten_free"]],
     ["Olivia Hart", "declined", 2, "Sorry, a wedding that day.", [], true], ["Jasmine Kaur", "attending", 3, "", ["vegetarian"]],
     ["Kamala Shrestha", "attending", 2, "Congratulations Sagar!", []], ["Liam O’Connor", "maybe", 2, "Will confirm Friday.", []]];
-  const seed = process.env.SEED_REPLIES === "many" ? many : [["Asha Gurung", "attending", 3, "Can't wait!", ["vegetarian"]], ["Hari", "maybe", 2, "Hoping to come after work.", []],
+  const count = Number(process.env.SEED_REPLIES);
+  const long = Array.from({ length: count > 1 ? count : 0 }, (_, i) => { const [n, ...rest] = many[i % many.length]; return [i < many.length ? n : `${n} ${Math.floor(i / many.length) + 1}`, ...rest]; });
+  const seed = count > 1 ? long : process.env.SEED_REPLIES === "many" ? many : [["Asha Gurung", "attending", 3, "Can't wait!", ["vegetarian"]], ["Hari", "maybe", 2, "Hoping to come after work.", []],
     ["Kamala", "declined", 1, "So sorry, we're away.", []], ["Sunita & family", "attending", 4, "", ["vegetarian", "nut_allergy"]],
     ["Bikash", "attending", 1, "See you there", ["halal"]], ["Maya", "attending", 2, "", []]];
   seed.forEach(([n, st, size, note, food, gift], i) => {

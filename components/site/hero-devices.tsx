@@ -14,18 +14,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import EventView from "@/components/event/event-view";
 import { GuestDemoButton } from "@/components/site/guest-demo";
 import { WheelDemo } from "@/components/site/wheel-demo";
-import { FoodIcon, foodColour } from "@/components/food-icons";
-import { Icon } from "@/components/icons";
-import { TYPE_ART } from "@/app/new/kinds";
-import { eventType, FOOD_NEEDS } from "@/lib/catalog";
+import { DemoDashboard } from "@/components/site/demo-dashboard";
 import { daysUntil } from "@/lib/event-view";
-import { CountdownRing } from "@/components/countdown-ring";
-import type { Dash, HeroShow } from "@/lib/site-samples";
+import type { HeroShow } from "@/lib/site-samples";
 
 // The examples change slowly (8 s), and only for one full round: after the sixth the top of the page settles on the first example
 // and stays still, so it never keeps moving while someone reads (owner, 9 Dec 2026). Tapping a button still chooses one.
 const EVERY = 8000;
-const STATUS = { yes: "Coming", maybe: "Maybe", no: "Can’t come" } as const;
 
 export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[]; now: number; tvVars: React.CSSProperties; children: React.ReactNode }) {
   const [at, setAt] = useState(0);
@@ -77,7 +72,7 @@ export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[
             </div>
             <div className="s-tablet s-herotab">
               <div className="s-tabscreen">
-                {shows.map((s, i) => <div key={s.key} className="s-slide" data-pos={pos(i)}><DashScroll><Dashboard d={s.dash} days={s.card.date ? daysUntil(s.card.date, s.card.timezone, now) : null} /></DashScroll></div>)}
+                {shows.map((s, i) => <div key={s.key} className="s-slide" data-pos={pos(i)}><DashScroll><DemoDashboard d={s.dash} days={s.card.date ? daysUntil(s.card.date, s.card.timezone, now) : null} /></DashScroll></div>)}
               </div>
               <PhoneChrome tablet dark={false} time="9:41" battery={100} />
             </div>
@@ -142,106 +137,6 @@ function Fit({ children }: { children: React.ReactNode }) {
   return (
     <div ref={box} className="s-fit">
       <div ref={inner} className="s-fitin" style={{ transform: `scale(${scale})` }}>{children}</div>
-    </div>
-  );
-}
-
-// Exported so the same Replies dashboard can be shown again, still, beside
-// "Why counted replies matter" (owner, 30 Nov 2026). Drawn like the builder's
-// Replies screen (9 Dec 2026, owner's brief): a teal "Your guests" band, a dark
-// data panel (kind of event, title, day and year, the venue as place, town and
-// country, a gold days-to-go badge, the ring of the answers, food needs each in
-// its own colour), then each reply as a thin row with its time to the right of
-// its message. Full made-up names, a mix of cultures. The content is taller than
-// the tablet, like a real screen, ready to scroll later.
-const ANSWER = { yes: "#46c28a", maybe: "#e8b64e", no: "#f0839a" } as const;
-
-export function Dashboard({ d, days }: { d: Dash; days: number | null }) {
-  // Numbered like the real Replies: No. 1 the first in, newest at the top.
-  const replies = Math.round((d.coming + d.maybe) / 2.4) + d.cant;
-  const waiting = d.fourth[0] === "Waiting list";
-  const slices = [
-    { k: "yes", label: "Coming", n: d.coming, c: ANSWER.yes },
-    { k: "maybe", label: "Maybe", n: d.maybe, c: ANSWER.maybe },
-    { k: "no", label: "Can’t come", n: d.cant - (d.gift ?? 0), c: ANSWER.no },
-    ...(d.gift ? [{ k: "gift", label: "Gift sent", n: d.gift, c: "url(#dash-stripe)" }] : []),
-    { k: "wait", label: d.fourth[0], n: d.fourth[1], c: waiting ? "#9fb3e6" : "#8a97ad" },
-  ];
-  const total = slices.reduce((a, x) => a + x.n, 0);
-  const R = 38, C = 2 * Math.PI * R;
-  let off = 0;
-  const art = TYPE_ART[d.kind];
-  const kind = eventType(d.kind)?.label.replace(/\s*\(.*\)\s*/, "") ?? "";
-  return (
-    <div className="s-dash">
-      <div className="s-dash-band">
-        <div className="s-dash-eyebrow"><i aria-hidden="true">💬</i>Your guests<span className="s-dash-bell">🔔<b>{d.bell}</b></span></div>
-        <p className="s-dash-app">Reply dashboard</p>
-      </div>
-      <div className="s-dash-hero">
-        <div className="s-dash-top">
-          <span className="s-dash-kind">
-            {art && <i aria-hidden="true" style={{ background: `linear-gradient(145deg, ${art.from}, ${art.to})` }}><Icon name={art.icon} className="" /></i>}
-            <span>{kind}</span>
-          </span>
-          {days !== null && days >= 0 && (
-            <span className="s-dash-badge" data-word={days <= 1 ? "" : undefined}>
-              <CountdownRing days={days} thickness="0.22em" inset="0.28em" />
-              <b>{days === 0 ? "Today" : days === 1 ? "Tomorrow" : days}</b>{days > 1 && <small>days to go</small>}</span>
-          )}
-        </div>
-        <p className="s-dash-ev">{d.title}</p>
-        <p className="s-dash-when"><Icon name="calendar" className="" />{d.dateLong}</p>
-        <p className="s-dash-where"><Icon name="pin" className="" /><span>{d.venue.join(", ")}</span></p>
-        <div className="s-dash-ring">
-          <div className="s-dash-donut">
-            <svg viewBox="0 0 100 100">
-              <defs>
-                <pattern id="dash-stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <rect width="6" height="6" fill="#f7b9cb" /><rect width="3" height="6" fill={ANSWER.no} />
-                </pattern>
-              </defs>
-              <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="15" />
-              {slices.map((x) => {
-                const len = (x.n / total) * C;
-                const el = <circle key={x.k} cx="50" cy="50" r={R} fill="none" stroke={x.c} strokeWidth="15" strokeDasharray={`${Math.max(len - 1.6, 1)} ${C}`} strokeDashoffset={-off} />;
-                off += len;
-                return el;
-              })}
-            </svg>
-            <span><b>{d.coming}</b>coming</span>
-          </div>
-          <ul className="s-dash-legend">
-            {slices.map((x) => <li key={x.k} style={{ "--c": x.c } as React.CSSProperties}><i data-striped={x.k === "gift" ? "" : undefined} />{x.label}<b>{x.n}</b></li>)}
-          </ul>
-        </div>
-        <p className="s-dash-plan">
-          <span>Plan for about <b>{d.coming + Math.round(d.maybe / 2)}</b></span>
-          <em>Share with caterer</em>
-        </p>
-        <div className="s-dash-food">
-          {d.food.map(([k, n]) => {
-            const f = FOOD_NEEDS.find((x) => x.key === k);
-            return f ? (
-              <span key={k} data-alert={k === "nut_allergy" ? "" : undefined} style={{ "--fc": foodColour(k, true) } as React.CSSProperties}>
-                <FoodIcon k={k} size={14} dark />{f.label} <b>{n}</b>
-              </span>
-            ) : null;
-          })}
-        </div>
-      </div>
-      <div className="s-dash-list">
-        {d.replies.map((r, i) => (
-          <div key={r.name} className="s-dash-row" data-k={r.status} data-note={r.note ? "" : undefined}>
-            <i className="s-dash-no">{replies - i}</i>
-            <b className="s-dash-name">{r.name}</b>
-            <span className="s-dash-meta">{r.gift && <span className="s-dash-gift"><Icon name="gift" className="" />Gift sent</span>}<Icon name="people" className="" />{r.status === "no" ? "—" : r.size}<span className="s-dash-pill" data-k={r.status}>{STATUS[r.status]}</span></span>
-            {r.note && <span className="s-dash-note">“{r.note}”</span>}
-            <span className="s-dash-ago">{r.ago}</span>
-          </div>
-        ))}
-      </div>
-      <div className="s-dash-btns"><span data-k="wa">Send a reminder</span><span>Copy the list</span></div>
     </div>
   );
 }

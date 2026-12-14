@@ -1354,6 +1354,12 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-rrow-ago { font-size: 12.5px; font-weight: 600; color: var(--b2-text-2); white-space: nowrap; font-style: normal; }
 .b2-rrow-main > .b2-rrow-ago { grid-column: 3; justify-self: end; align-self: start; }
 .b2-rrow-more { display: grid; gap: 8px; padding: 2px 14px 12px 50px; }
+/* Find a name in a long list, and "Show 50 more" at the foot of a group. */
+.b2-find { position: relative; display: block; }
+.b2-find > svg { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--b2-field-hint); pointer-events: none; }
+.b2-find > .b2-input { padding-left: 46px; }
+.b2-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; border: 0; border-top: 1px solid color-mix(in srgb, var(--b2-text) 9%, transparent); background: none; color: var(--b2-accent-text); font: inherit; font-weight: 800; cursor: pointer; }
+.b2-more svg { width: 18px; height: 18px; }
 .b2-dash .b2-donutrow { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; }
 .b2-dash .b2-donut { width: 116px; height: 116px; }
 .b2-dash .b2-donut strong { font-size: 30px; }

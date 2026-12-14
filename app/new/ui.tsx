@@ -12,6 +12,9 @@ import { Icon, type IconName } from "@/components/icons";
 import { TapHand } from "@/components/tap-hand";
 import type { Panel } from "./nav";
 import { lockScroll } from "@/lib/scroll-lock";
+import type { Tone } from "./panel-head";
+
+export { PanelHead, TONE_GROUP, toneStyle, type Tone } from "./panel-head";
 
 export const spring = { type: "spring", stiffness: 420, damping: 38, mass: 0.9 } as const;
 
@@ -22,7 +25,7 @@ export const spring = { type: "spring", stiffness: 420, damping: 38, mass: 0.9 }
 // day, burgundy memories, slate behind the scenes, gold going live. The colours
 // themselves are the --tone-* tokens in new.css (deep in the light look,
 // brighter in the dark one), so one place changes them for both.
-export type Tone = "plum" | "teal" | "pine" | "burgundy" | "slate" | "gold";
+// The groups' names, colours and the heading band are in panel-head.tsx.
 export const PANEL_TONE: Record<Panel, Tone> = {
   // The three stages: 1 the invitation, 2 on the day, 3 after (owner, 10 Dec 2026).
   words: "plum", after: "burgundy", look: "plum", people: "plum", details: "plum", guests: "plum", replies: "plum",
@@ -30,14 +33,6 @@ export const PANEL_TONE: Record<Panel, Tone> = {
   settings: "slate",
   publish: "gold", preview: "gold",
 };
-export const TONE_GROUP: Record<Tone, string> = {
-  plum: "1 · Invitation", teal: "Your guests", pine: "2 · On the day", burgundy: "3 · After the day", slate: "Behind the scenes", gold: "Go live",
-};
-// The style that gives an area's colour (and the right colour for words on it) to everything inside.
-export function toneStyle(tone: Tone): CSSProperties {
-  return { "--b2-hue": `var(--tone-${tone})`, "--b2-on-hue": tone === "gold" ? "#1b1a2e" : "#fff", "--b2-eyebrow": tone === "gold" ? "#1b1a2e" : "#f7e8b8" } as CSSProperties;
-}
-
 // ── Hints: a hand showing where to tap or swipe, until it's been done once ──
 export const HAND = "#FFC94A";   // the builder's hand: gold, so it isn't mistaken for words
 // Kept on this phone (localStorage), so each hint shows only to newcomers.
@@ -383,21 +378,6 @@ export function AiHead({ title, line }: { title: string; line?: ReactNode }) {
   );
 }
 
-// A full-screen panel's heading line, under its top bar.
-// The top of every area: a band in the area's own colour with its group name ("Your guests"),
-// the icon, the title and a line of help, over a thin gold line.
-export function PanelHead({ icon, title, line, group }: { icon: IconName; title: string; line?: ReactNode; group?: string }) {
-  return (
-    <header className="b2-band">
-      <div className="b2-eyebrow">
-        <span className="b2-sicon b2-sicon-lg" aria-hidden="true"><Icon name={icon} className="" /></span>
-        {group && <span>{group}</span>}
-      </div>
-      <h1 className="b2-h1">{title}</h1>
-      {line && <p className="b2-lead">{line}</p>}
-    </header>
-  );
-}
 
 // The little envelope on the "See what your guests get" buttons, sealed with the logo's heart.
 export function HeartEnvelope() {
