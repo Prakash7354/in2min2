@@ -1295,6 +1295,12 @@ await db.exec(`update events set plan = 'half_year' where id = '${party.id}';
 const L = "99999999-0000-4000-8000-000000000001", E1 = "99999999-0000-4000-8000-0000000000e1", E2 = "99999999-0000-4000-8000-0000000000e2";
 await as(A);
 await q(`insert into guest_lists (id, event_type, title) values ('${L}', 'birthday', 'Maya is 50')`);
+// 0030: "new-year" is the one event type with a hyphen; the list's own check must allow it.
+const NY = "99999999-0000-4000-8000-00000000ea71";
+await q(`insert into guest_lists (id, event_type) values ('${NY}', 'new-year')`);
+ok("a New Year's Eve guest list can be saved", (await q(`select event_type from guest_lists where id = '${NY}'`))[0].event_type === "new-year");
+await q(`delete from guest_lists where id = '${NY}'`);
+await expectError("but not just anything", `insert into guest_lists (event_type) values ('made up!')`, /check constraint/);
 await q(`insert into guest_list_entries (id, list_id, name, party_size, note, position) values ('${E1}', '${L}', 'Maya & family', 4, 'brings cake', 0)`);
 await q(`insert into guest_list_entries (id, list_id, name, party_size, group_name, position) values ('${E2}', '${L}', 'Hari Thapa', 45, 'Reading Samaj', 1)`);
 await q(`insert into guest_list_entries (id, list_id, name) values ('${E1}', '${L}', 'Maya & family') on conflict (id) do update set name = excluded.name`);

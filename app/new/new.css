@@ -1542,7 +1542,7 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-gform { display: grid; padding: 14px; }
 .b2-gkind { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .b2-gkind .b2-chip { justify-content: center; }
-.b2-gstats { flex-direction: row; align-items: center; gap: 22px; padding: 16px 18px; margin-bottom: 14px; }
+.b2-gstats { display: flex; flex-direction: row; align-items: center; gap: 22px; padding: 16px 18px; margin-bottom: 14px; }
 .b2-gstat { display: flex; align-items: center; gap: 12px; flex: 1; }
 .b2-gstat span { display: grid; }
 .b2-gstat b { font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
