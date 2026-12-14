@@ -9,6 +9,7 @@ import { SocialLinks } from "@/components/site/social";
 import { CONTACT } from "@/components/legal/legal-page";
 import { ContactForm } from "./form";
 import "../site.css";
+import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Contact us · in2min2",
@@ -28,8 +29,8 @@ export default function Contact() {
             <p className="s-lead">A question about a page, a price, or something that isn’t working? Send us a message and we’ll reply by email.</p>
             <ContactForm />
             <p className="mt-6 text-[15px] text-muted">
-              Prefer email? Write to <a href={`mailto:${CONTACT}`} className="font-semibold underline underline-offset-4">{CONTACT}</a>.
-              See how we look after what you send in our <Link href="/privacy" className="font-semibold underline underline-offset-4">privacy notice</Link>.
+              <Icon name="envelope" className="s-i" />Prefer email? Write to <a href={`mailto:${CONTACT}`} className="font-semibold underline underline-offset-4">{CONTACT}</a>.
+              <Icon name="shield" className="s-i" />See how we look after what you send in our <Link href="/privacy" className="font-semibold underline underline-offset-4">privacy notice</Link>.
             </p>
             <SocialLinks />
           </div>

@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ADDRESS, CONTACT, Items, OWNER, legalMetadata, ICO_NUMBER } from "@/components/legal/legal-page";
 import { LegalPage } from "@/components/legal/legal-frame";
+import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = legalMetadata("Privacy notice", "What in2min2 collects, why, where it’s kept, and for how long.", "/privacy");
 
@@ -18,14 +19,14 @@ export default function Privacy() {
       title="Privacy notice"
       intro={<p>This explains what in2min2 collects about hosts, organisers and guests, why, where it’s kept and for how long, and your rights.</p>}
       short={[
-        <>We collect as little as we can: your email to sign in, what you type about your event, guests’ replies, and the photos guests choose to add.</>,
-        <>Your data is stored in London. We never sell it, never show adverts and never track you around the internet.</>,
-        <>Event pages are not listed on Google or other search engines, unless the organiser of a public event chooses to show it. Guests’ photos never are. Photos have their hidden location removed.</>,
-        <>Everything is deleted on a timetable. Guest details and photos go 30 days after an event page closes.</>,
-        <>You can see, correct or delete your data at any time. Email {mail}.</>,
+        <><Icon name="list" className="s-i" />We collect as little as we can: your email to sign in, what you type about your event, guests’ replies, and the photos guests choose to add.</>,
+        <><Icon name="globe" className="s-i" />Your data is stored in London. We never sell it, never show adverts and never track you around the internet.</>,
+        <><Icon name="eye" className="s-i" />Event pages are not listed on Google or other search engines, unless the organiser of a public event chooses to show it. Guests’ photos never are. Photos have their hidden location removed.</>,
+        <><Icon name="trash" className="s-i" />Everything is deleted on a timetable. Guest details and photos go 30 days after an event page closes.</>,
+        <><Icon name="envelope" className="s-i" />You can see, correct or delete your data at any time. Email {mail}.</>,
       ]}
     >
-      <h2 id="who">1. Who we are</h2>
+      <h2 id="who"><Icon name="user" className="s-i" />1. Who we are</h2>
       <p>
         in2min2 is a service of GoChuchuro, run by {OWNER} as a sole trader in the UK. Under data protection law we
         are the &ldquo;controller&rdquo; of the information in this notice, except where section 4 says the host is responsible.
@@ -36,10 +37,10 @@ export default function Privacy() {
         {ICO_NUMBER && <li>ICO registration number: {ICO_NUMBER}</li>}
       </ul>
 
-      <h2 id="what">2. What we collect, and why</h2>
+      <h2 id="what"><Icon name="list" className="s-i" />2. What we collect, and why</h2>
       <p>Each card says what we collect, why, the legal reason we’re allowed to, and how long we keep it.</p>
 
-      <h3>If you make an event (hosts and organisers)</h3>
+      <h3><Icon name="pen" className="s-i" />If you make an event (hosts and organisers)</h3>
       <Items items={[
         { what: "Your email address", lines: [
           ["Why", "To send your sign-in code, and to tell you about your event (for example, before your page closes)."],
@@ -76,7 +77,7 @@ export default function Privacy() {
         ] },
       ]} />
 
-      <h3>If you’re a guest</h3>
+      <h3><Icon name="people" className="s-i" />If you’re a guest</h3>
       <Items items={[
         { what: "Your reply", lines: [
           ["What", "Your name, whether you’re coming, how many of you, and a message for the host if you write one."],
@@ -98,7 +99,7 @@ export default function Privacy() {
         ] },
       ]} />
 
-      <h3>Everyone</h3>
+      <h3><Icon name="globe" className="s-i" />Everyone</h3>
       <Items items={[
         { what: "Technical records", lines: [
           ["What", "Your internet address, browser type and the pages opened, in our hosting provider’s logs."],
@@ -114,7 +115,7 @@ export default function Privacy() {
         ] },
       ]} />
 
-      <h2 id="never">3. What we never do</h2>
+      <h2 id="never"><Icon name="stop" className="s-i" />3. What we never do</h2>
       <ul>
         <li>Sell, rent or swap your data.</li>
         <li>Show adverts, or use advertising or tracking cookies.</li>
@@ -124,7 +125,7 @@ export default function Privacy() {
         <li>Send you marketing unless you’ve said yes.</li>
       </ul>
 
-      <h2 id="hosts">4. Guests’ details: who is responsible</h2>
+      <h2 id="hosts"><Icon name="people" className="s-i" />4. Guests’ details: who is responsible</h2>
       <p>
         The host or organiser decides who to invite and what to ask. We look after guests’ replies, photos and messages for them, under a written
         agreement (section 5 of our <Link href="/terms#guests">terms</Link>), and use them only to run that event.
@@ -135,7 +136,7 @@ export default function Privacy() {
       </ul>
       <p>To change or remove something, ask the host, or write to us at {mail} and we’ll help.</p>
 
-      <h2 id="helpers">5. Who helps us</h2>
+      <h2 id="helpers"><Icon name="briefcase" className="s-i" />5. Who helps us</h2>
       <p>These companies run parts of in2min2 for us. Each may use your data only to do that job, under a contract.</p>
       <Items items={[
         { what: "Supabase", lines: [["Does", "Our database, sign-in, and each event’s main photo and preview picture"], ["Where", "London, UK"]] },
@@ -149,7 +150,7 @@ export default function Privacy() {
         EU-US Data Privacy Framework, or the UK’s International Data Transfer Addendum.
       </p>
 
-      <h2 id="how-long">6. How long we keep things</h2>
+      <h2 id="how-long"><Icon name="clock" className="s-i" />6. How long we keep things</h2>
       <ul>
         <li><strong>An event page</strong> is online until its plan ends: 90 days to 12 months after the event.</li>
         <li><strong>Guest details, photos and messages</strong> are deleted 30 days after the page closes. We email the host when the page goes live, and again shortly before it ends, with the end date and how to save the photos and the guest list. The host can save all the photos in one go. A host can delete an event at any time: its guest details go at once and its photo files within a few days.</li>
@@ -160,21 +161,21 @@ export default function Privacy() {
         <li><strong>A draft on your phone</strong> stays in your browser until you start a new event or clear your browser.</li>
       </ul>
 
-      <h2 id="children">7. Children</h2>
+      <h2 id="children"><Icon name="balloon" className="s-i" />7. Children</h2>
       <p>
         Accounts are for adults (18 and over). Children can be guests, and can appear in photos with their family’s permission. Event pages are
         open only to people with the link, not listed on search engines unless the organiser of a public event chooses to, with no adverts, tracking or location. Organisers of public events must
         have parents’ permission before showing under-18s in team photos.
       </p>
 
-      <h2 id="cookies">8. Cookies and storage on your device</h2>
+      <h2 id="cookies"><Icon name="phone" className="s-i" />8. Cookies and storage on your device</h2>
       <p>
         We use no advertising or tracking cookies, so there’s no cookie banner. Your browser stores only what in2min2 needs to work: that
         you’re signed in, the event you’re building, and, if you reply to an invitation, your reply, so you can change it later. If you add
         photos, it also keeps a random number that counts how many your phone has added, and any photos still waiting to send.
       </p>
 
-      <h2 id="rights">9. Your rights</h2>
+      <h2 id="rights"><Icon name="shield" className="s-i" />9. Your rights</h2>
       <p>You can ask us to:</p>
       <ul>
         <li>give you a copy of your data;</li>
@@ -189,7 +190,7 @@ export default function Privacy() {
         0303 123 1113. Please tell us first, so we can put it right.
       </p>
 
-      <h2 id="safety">10. How we keep it safe</h2>
+      <h2 id="safety"><Icon name="lock" className="s-i" />10. How we keep it safe</h2>
       <ul>
         <li>Everything is encrypted on its way to us and where it’s stored.</li>
         <li>Each host sees only their own events. These rules are tested automatically before every change to in2min2.</li>
@@ -200,7 +201,7 @@ export default function Privacy() {
         If something ever goes wrong that puts you at risk, we’ll tell you, and tell the ICO within 72 hours.
       </p>
 
-      <h2 id="changes">11. Changes to this notice</h2>
+      <h2 id="changes"><Icon name="pen" className="s-i" />11. Changes to this notice</h2>
       <p>
         When something changes, we update this page and its date. If the change matters to you, we’ll email account holders first.
       </p>

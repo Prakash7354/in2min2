@@ -26,6 +26,7 @@ import { SHARE_DESCRIPTION, SHARE_IMAGE, SHARE_TITLE } from "@/lib/site-share";
 import { PhoneChrome } from "@/components/site/phone-chrome";
 import AppLink from "@/components/site/app-link";
 import "./site.css";
+import { Icon } from "@/components/icons";
 
 // in2min2.com: the website (owner, 21 Nov 2026). What in2min2 does, shown
 // with real examples: the photos are the owner's free stock photos
@@ -65,10 +66,10 @@ const GALLERY: [string, string][] = [
 ];
 
 const STEPS = [
-  { title: "Choose your event", line: "Birthday, wedding, mehndi, Pasni, a Diwali or Eid party, Lhosar or a tournament. Each one comes with the right questions." },
-  { title: "Answer a few questions", line: "Mostly taps: names, the date and the place. Then pick a look you like." },
-  { title: "Let the AI write it", line: "In English, your language or both, warm, fun or formal. You check every word." },
-  { title: "Share and celebrate", line: "Send one link. Guests open an envelope with their name on it, reply, and add photos on the day." },
+  { icon: "star" as const, title: "Choose your event", line: "Birthday, wedding, mehndi, Pasni, a Diwali or Eid party, Lhosar or a tournament. Each one comes with the right questions." },
+  { icon: "list" as const, title: "Answer a few questions", line: "Mostly taps: names, the date and the place. Then pick a look you like." },
+  { icon: "sparkle" as const, title: "Let the AI write it", line: "In English, your language or both, warm, fun or formal. You check every word." },
+  { icon: "share" as const, title: "Share and celebrate", line: "Send one link. Guests open an envelope with their name on it, reply, and add photos on the day." },
 ];
 
 
@@ -111,7 +112,7 @@ export default function Home() {
             <h1 className="s-h1">Create. Invite. <span>Celebrate.</span></h1>
             <p className="s-lead"><strong>Your event online in two minutes.</strong> One link on WhatsApp, Viber or Facebook. Replies, photos and messages all come back to one place.</p>
             <div className="s-btnrow">
-              <AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink>
+              <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />Start free</AppLink>
               <GuestDemoButton data={hero} title={hero.copy.card_headline || hero.title} className="s-btn s-btn-ghost-light">
                 <span className="s-play" aria-hidden="true">▶</span>See what your guests get
               </GuestDemoButton>
@@ -124,10 +125,10 @@ export default function Home() {
         {/* ── What you get ── */}
         <section className="s-strip" aria-label="What you get">
           <ul className="s-wrap s-striplist">
-            <li><b>Your languages</b> English, Nepali, Hindi, Punjabi and more</li>
-            <li><b>AI writer</b> Your first draft in seconds</li>
-            <li><b>On the day</b> Photos, comments and the TV wheel</li>
-            <li><b>Fair price</b> Free to start, from £9 to keep longer</li>
+            <li><b><Icon name="globe" className="s-i" />Your languages</b> English, Nepali, Hindi, Punjabi and more</li>
+            <li><b><Icon name="sparkle" className="s-i" />AI writer</b> Your first draft in seconds</li>
+            <li><b><Icon name="camera" className="s-i" />On the day</b> Photos, comments and the TV wheel</li>
+            <li><b><Icon name="coins" className="s-i" />Fair price</b> Free to start, from £9 to keep longer</li>
           </ul>
         </section>
 
@@ -184,12 +185,12 @@ export default function Home() {
                 {STEPS.map((s, i) => (
                   <li key={s.title} className="s-step" style={{ ["--i" as string]: i }}>
                     <span className="s-stepnum">{i + 1}</span>
-                    <span><b>{s.title}</b><span>{s.line}</span></span>
+                    <span><b><Icon name={s.icon} className="s-i" />{s.title}</b><span>{s.line}</span></span>
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="s-center"><AppLink href="/new" className="s-btn s-btn-go">Try it now, it’s free</AppLink></div>
+            <div className="s-center"><AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />Try it now, it’s free</AppLink></div>
           </div>
         </section>
 
@@ -202,9 +203,9 @@ export default function Home() {
             <h2 className="s-h2">Invitations that look made for you</h2>
             <p className="s-lead s-narrow">This is what your guests get on their phone: a card they open like an envelope, with the date, the place and a reply button. Pick one you love and try it free. Nothing is sent until you press Publish.</p>
             <ul className="s-galvalue">
-              <li><b>Looks designed</b><span>Rich colours, borders and lettering, ready in two minutes.</span></li>
-              <li><b>Fun to open</b><span>An envelope, a seal and music, then your page.</span></li>
-              <li><b>Easy for everyone</b><span>One link on WhatsApp. Guests reply in one tap, and you see every answer.</span></li>
+              <li><Icon name="palette" className="s-i" /><b>Looks designed</b><span>Rich colours, borders and lettering, ready in two minutes.</span></li>
+              <li><Icon name="envelope" className="s-i" /><b>Fun to open</b><span>An envelope, a seal and music, then your page.</span></li>
+              <li><Icon name="share" className="s-i" /><b>Easy for everyone</b><span>One link on WhatsApp. Guests reply in one tap, and you see every answer.</span></li>
             </ul>
             <Gallery madeAt={now} items={designsFor(GALLERY.map(([t]) => t)).flatMap((dsg) => {
               const k = kindPage(dsg.kind);
@@ -225,10 +226,10 @@ export default function Home() {
               <h2 className="s-h2">Written for you, in your languages</h2>
               <p className="s-lead">The AI writes your invitation in seconds. Then you make it yours.</p>
               <ul className="s-ticks">
-                <li><b>Two languages on one card,</b> for example English with Nepali, Hindi or Punjabi underneath, so grandparents and grandchildren can both read it.</li>
-                <li><b>Choose the tone:</b> warm, formal, fun or festive.</li>
-                <li><b>Ready to send:</b> messages for WhatsApp, Facebook and text, with the right link, for each step from the invitation to the thank-you.</li>
-                <li><b>You’re in charge.</b> The AI only suggests. Nothing goes live until you check it and press Publish.</li>
+                <li><Icon name="globe" className="s-i" /><b>Two languages on one card,</b> for example English with Nepali, Hindi or Punjabi underneath, so grandparents and grandchildren can both read it.</li>
+                <li><Icon name="sparkle" className="s-i" /><b>Choose the tone:</b> warm, formal, fun or festive.</li>
+                <li><Icon name="message" className="s-i" /><b>Ready to send:</b> messages for WhatsApp, Facebook and text, with the right link, for each step from the invitation to the thank-you.</li>
+                <li><Icon name="check" className="s-i" /><b>You’re in charge.</b> The AI only suggests. Nothing goes live until you check it and press Publish.</li>
               </ul>
             </div>
             <div className="s-wordsart" aria-hidden="true">
@@ -250,16 +251,16 @@ export default function Home() {
               <h2 className="s-h2">Made for big celebrations</h2>
               <p className="s-lead">Weddings, receptions, engagements and milestone anniversaries bring hundreds of guests and more than one event. in2min2 keeps it all on one link, and looks the part.</p>
               <ul className="s-ticks">
-                <li><b>Every event, one link:</b> mehndi, sangeet, haldi, the ceremony and the reception, each with its own day, time and place.</li>
-                <li><b>Every guest by name:</b> personal invitations with their name on the envelope, and replies counted in people, with food needs for the caterer.</li>
-                <li><b>Both families, both languages:</b> English with Nepali, Hindi or Punjabi on the same invitation.</li>
-                <li><b>On the day:</b> everyone’s photos on the big screen at the reception, your photographer’s work with their name, and a thank-you page to keep.</li>
-                <li><b>Room for everyone:</b> plans for 300, 400 or 500 guests, more at £3 for each 100, and your page and photos kept for up to 12 months.</li>
+                <li><Icon name="link" className="s-i" /><b>Every event, one link:</b> mehndi, sangeet, haldi, the ceremony and the reception, each with its own day, time and place.</li>
+                <li><Icon name="people" className="s-i" /><b>Every guest by name:</b> personal invitations with their name on the envelope, and replies counted in people, with food needs for the caterer.</li>
+                <li><Icon name="globe" className="s-i" /><b>Both families, both languages:</b> English with Nepali, Hindi or Punjabi on the same invitation.</li>
+                <li><Icon name="camera" className="s-i" /><b>On the day:</b> everyone’s photos on the big screen at the reception, your photographer’s work with their name, and a thank-you page to keep.</li>
+                <li><Icon name="coins" className="s-i" /><b>Room for everyone:</b> plans for 300, 400 or 500 guests, more at £3 for each 100, and your page and photos kept for up to 12 months.</li>
               </ul>
               <div className="s-btnrow">
-                <Link href="/wedding" className="s-btn s-btn-go">See wedding pages</Link>
-                <Link href="/engagement" className="s-btn s-btn-line">Engagements</Link>
-                <Link href="/anniversary" className="s-btn s-btn-line">Anniversaries</Link>
+                <Link href="/wedding" className="s-btn s-btn-go"><Icon name="rings" className="s-i" />See wedding pages</Link>
+                <Link href="/engagement" className="s-btn s-btn-line"><Icon name="heart" className="s-i" />Engagements</Link>
+                <Link href="/anniversary" className="s-btn s-btn-line"><Icon name="star" className="s-i" />Anniversaries</Link>
               </div>
             </div>
           </div>
@@ -275,10 +276,10 @@ export default function Home() {
             <h2 className="s-h2">Everyone joins in</h2>
             <p className="s-lead">Guests add photos from their own phones. No app, no sign-up.</p>
             <ul className="s-ticks">
-              <li><b>The photo wheel:</b> everyone’s photos turn on a wheel. Tap the heart to love one.</li>
-              <li><b>Comments and cheers</b> float up live, like on a video.</li>
-              <li><b>On the big screen:</b> go to in2min2.com/tv on the venue’s TV or a laptop and type your code. No cables, no app, and a QR code so more guests join in.</li>
-              <li><b>Updates:</b> “Food is served”, “Car park full”: guests see it straight away.</li>
+              <li><Icon name="images" className="s-i" /><b>The photo wheel:</b> everyone’s photos turn on a wheel. Tap the heart to love one.</li>
+              <li><Icon name="message" className="s-i" /><b>Comments and cheers</b> float up live, like on a video.</li>
+              <li><Icon name="tv" className="s-i" /><b>On the big screen:</b> go to in2min2.com/tv on the venue’s TV or a laptop and type your code. No cables, no app, and a QR code so more guests join in.</li>
+              <li><Icon name="megaphone" className="s-i" /><b>Updates:</b> “Food is served”, “Car park full”: guests see it straight away.</li>
             </ul>
             <h3 className="s-h3">Try it on a TV, right now</h3>
             <p className="s-lead">This is the real thing, with sample pictures. You can run it on any TV or laptop and your own phone.</p>
@@ -297,10 +298,10 @@ export default function Home() {
               <h2 className="s-h2">A memory to keep</h2>
               <p className="s-lead">The day after, your page turns into a thank-you page by itself, with your message and everyone’s photos in one gallery. Most events just go quiet the next day; this one doesn’t have to.</p>
               <ul className="s-ticks">
-                <li><b>Thank each guest by name,</b> with your words and everyone’s photos, sent from the Reply dashboard, one tap each.</li>
-                <li><b>Save any photo</b> to your phone, free.</li>
-                <li><b>Guests’ messages</b> stay with the photos, to read again later.</li>
-                <li><b>Online until 90 days after the day,</b> free. Longer plans from February.</li>
+                <li><Icon name="heart" className="s-i" /><b>Thank each guest by name,</b> with your words and everyone’s photos, sent from the Reply dashboard, one tap each.</li>
+                <li><Icon name="image" className="s-i" /><b>Save any photo</b> to your phone, free.</li>
+                <li><Icon name="message" className="s-i" /><b>Guests’ messages</b> stay with the photos, to read again later.</li>
+                <li><Icon name="clock" className="s-i" /><b>Online until 90 days after the day,</b> free. Longer plans from February.</li>
               </ul>
             </div>
           </div>
@@ -332,7 +333,7 @@ export default function Home() {
               <span className="s-offer-tag">Festive offer</span>
               <p className="s-offer-h">Completely free until 31 January 2027</p>
               <p>Every family event, for up to 300 people and 300 photos, online for 90 days after the day. No card needed.</p>
-              <AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink>
+              <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />Start free</AppLink>
             </div>
             <h3 className="s-h3">From 1 February 2027</h3>
             <PlanCards now={now} />
@@ -353,10 +354,10 @@ export default function Home() {
               </div>
               <p className="s-paystripe">Secure checkout by <StripeLogo height={20} />. Your card details go straight to Stripe: we never see them.</p>
               <ul className="s-payticks">
-                <li>Pay once per event, no subscription</li>
-                <li>No card needed to start</li>
-                <li>Cancel within 14 days, as UK law allows</li>
-                <li>If we let you down, you may get your money back</li>
+                <li><Icon name="coins" className="s-i" />Pay once per event, no subscription</li>
+                <li><Icon name="check" className="s-i" />No card needed to start</li>
+                <li><Icon name="calendar" className="s-i" />Cancel within 14 days, as UK law allows</li>
+                <li><Icon name="shield" className="s-i" />If we let you down, you may get your money back</li>
               </ul>
             </div>
           </div>
@@ -404,7 +405,7 @@ export default function Home() {
           <div className="s-wrap s-center-text">
             <h2 className="s-h2">Ready when you are</h2>
             <p className="s-lead">Your first invitation takes about two minutes. It’s free.</p>
-            <AppLink href="/new" className="s-btn s-btn-go s-btn-big">Start free</AppLink>
+            <AppLink href="/new" className="s-btn s-btn-go s-btn-big"><Icon name="next" className="s-i" />Start free</AppLink>
           </div>
         </section>
       </main>

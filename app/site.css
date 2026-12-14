@@ -989,3 +989,27 @@
 .s-season[data-season="new-year"] .s-lights i:nth-child(even)::after { top: 14px; width: 9px; height: 9px; --bulb: #fff3d6; }
 @keyframes s-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 @media (prefers-reduced-motion: reduce) { .s-lights i::after { animation: none; } }
+
+/* Pictures beside instructions (14 Dec 2026): the builder's line icons, for readers of English as a second language. */
+.s-i { display: inline-block; flex: none; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+:is(h2, h3, b, .s-pr-h) > .s-i { margin-right: 0.4em; }
+.s-legal h2 > .s-i, .s-legal h3 > .s-i { color: var(--s-teal-deep); }
+.s-legal-items dt > .s-i, .s-legalnav .s-i { margin-right: 6px; }
+:is(.s-ticks, .s-whyreplies, .s-pr-ticks, .s-payticks, .s-plan-ticks, .s-gdpr-list) li:has(> .s-i)::before,
+.s-gdpr-list li:has(> .s-i)::after { content: none; }
+:is(.s-ticks, .s-whyreplies, .s-pr-ticks, .s-payticks, .s-gdpr-list) li > .s-i { position: absolute; left: 0; top: 0.15em; width: 21px; height: 21px; color: var(--s-teal-deep); }
+.s-plan-ticks li > .s-i { position: absolute; left: 0; top: 0.15em; width: 15px; height: 15px; color: var(--s-teal-deep); }
+.s-night .s-ticks li > .s-i { color: var(--s-gold); }
+.s-pr-steps li > .s-i { margin-right: 8px; color: var(--s-teal-deep); }
+.s-striplist b > .s-i { color: var(--s-gold); }
+.s-kicon { width: 34px; height: 34px; color: var(--s-teal-deep); }
+.s-nostrings li > span:first-child { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #a3761c; background: #fcf5e3; box-shadow: inset 0 0 0 1.5px #e8cd8a; }
+.s-nostrings li > span:first-child svg { width: 25px; height: 25px; }
+.s-trysteps li > div > .s-i { margin-right: 6px; color: var(--s-gold); }
+.s-hsteps li > .s-hstepicon { align-self: flex-start; margin-top: -3px; }
+.s-hstepicon svg { width: 20px; height: 20px; }
+.s-hlist { list-style: none; padding-left: 0; gap: 10px; }
+.s-hlist li { display: flex; gap: 12px; align-items: flex-start; }
+.s-hlist li > .s-i { width: 22px; height: 22px; margin-top: 0.2em; color: var(--s-teal-deep); }
+.s-hmore a > .s-i { margin-right: 10px; color: var(--s-teal-deep); }
+.s-hstuck h2 > .s-i { color: var(--s-gold); }

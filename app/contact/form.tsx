@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { Button, Field, Notice, inputClass } from "@/app/builder/ui";
+import { Icon } from "@/components/icons";
 
 const REASONS: Record<string, string> = {
   name: "Please type your name.",
@@ -40,7 +41,7 @@ export function ContactForm() {
   if (sent) {
     return (
       <div className="mt-6 grid gap-2 rounded-3xl border border-line bg-card p-6" role="status">
-        <h2 className="font-display text-2xl font-extrabold text-brand">Thank you, message sent</h2>
+        <h2 className="font-display text-2xl font-extrabold text-brand"><Icon name="check" className="s-i" />Thank you, message sent</h2>
         <p className="text-[17px]">We’ll reply to <strong>{email.trim()}</strong>. Please check your junk folder if you don’t see us in a day or two.</p>
       </div>
     );
@@ -48,25 +49,25 @@ export function ContactForm() {
 
   return (
     <form className="mt-6 grid gap-4 rounded-3xl border border-line bg-card p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); void send(); }}>
-      <Field id="c-name" label="Your name">
+      <Field id="c-name" label={<><Icon name="user" className="s-i" /> Your name</>}>
         <input id="c-name" className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={120} required />
       </Field>
-      <Field id="c-email" label="Your email" hint="So we can reply. We never share it.">
+      <Field id="c-email" label={<><Icon name="envelope" className="s-i" /> Your email</>} hint="So we can reply. We never share it.">
         <input id="c-email" type="email" inputMode="email" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" maxLength={254} required />
       </Field>
-      <Field id="c-phone" label="Phone (if you’d like a call)">
+      <Field id="c-phone" label={<><Icon name="phone" className="s-i" /> Phone (if you’d like a call)</>}>
         <input id="c-phone" type="tel" inputMode="tel" className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" maxLength={40} />
       </Field>
-      <Field id="c-message" label="Your message" aside={`${message.length}/2000`}>
+      <Field id="c-message" label={<><Icon name="message" className="s-i" /> Your message</>} aside={`${message.length}/2000`}>
         <textarea id="c-message" className={`${inputClass} min-h-36`} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={2000} required />
       </Field>
       {/* The robot trap: people never see or tab to it. */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
         <label>Leave this empty<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
       </div>
-      {error && <Notice tone="warn">{error}</Notice>}
+      {error && <Notice tone="warn"><Icon name="alert" className="s-i" /> {error}</Notice>}
       <Button type="submit" kind="brand" disabled={busy || !name.trim() || !email.trim() || message.trim().length < 5} className="w-full sm:w-auto">
-        {busy ? "Sending…" : "Send message"}
+        <Icon name="message" className="s-i" /> {busy ? "Sending…" : "Send message"}
       </Button>
     </form>
   );

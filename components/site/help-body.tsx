@@ -6,6 +6,8 @@ import Link from "next/link";
 import { QrCode } from "@/components/qr-code";
 import { StepIcon } from "@/components/site/step-icon";
 import type { Block } from "@/lib/help";
+import { Icon } from "@/components/icons";
+import { iconFor } from "@/lib/icon-for";
 
 const MARK = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
 
@@ -29,15 +31,15 @@ export function HelpBody({ blocks }: { blocks: Block[] }) {
           <ol key={i} className="s-hsteps">
             {b.steps.map((x, j) => (
               <li key={j}>
-                {b.icons?.[j] && <span className="s-hstepicon"><StepIcon icon={b.icons[j]} /></span>}
+                <span className="s-hstepicon">{b.icons?.[j] ? <StepIcon icon={b.icons[j]} /> : <Icon name={iconFor(x)} />}</span>
                 <span><Inline text={x} /></span>
               </li>
             ))}
           </ol>
         );
-        if ("list" in b) return <ul key={i} className="s-hlist">{b.list.map((x, j) => <li key={j}><Inline text={x} /></li>)}</ul>;
-        if ("tip" in b) return <p key={i} className="s-hnote s-htip"><b>Tip</b><span><Inline text={b.tip} /></span></p>;
-        if ("warn" in b) return <p key={i} className="s-hnote s-hwarn"><b>Please note</b><span><Inline text={b.warn} /></span></p>;
+        if ("list" in b) return <ul key={i} className="s-hlist">{b.list.map((x, j) => <li key={j}><Icon name={iconFor(x)} className="s-i" /><span><Inline text={x} /></span></li>)}</ul>;
+        if ("tip" in b) return <p key={i} className="s-hnote s-htip"><b><Icon name="info" className="s-i" /> Tip</b><span><Inline text={b.tip} /></span></p>;
+        if ("warn" in b) return <p key={i} className="s-hnote s-hwarn"><b><Icon name="alert" className="s-i" /> Please note</b><span><Inline text={b.warn} /></span></p>;
         if ("qr" in b) return (
           <figure key={i} className="s-hqr">
             <QrCode text={b.qr} label={b.caption} className="s-hqrcode" />

@@ -9,6 +9,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Icon, type IconName } from "@/components/icons";
 
 export const DRAFT = false;
 // Change this whenever the privacy notice, terms or prices page changes (last: 3 December 2026, host emails).
@@ -53,6 +54,8 @@ export function Ask({ children }: { children: ReactNode }) {
   );
 }
 
+const LINE_ICONS: Record<string, IconName> = { What: "list", Why: "help", "Legal reason": "book", "How long": "clock", Does: "switches", Where: "pin" };
+
 // "What, why, how long" as stacked cards: easier on a phone than a wide table.
 export function Items({ items }: { items: { what: string; lines: [string, ReactNode][] }[] }) {
   return (
@@ -63,7 +66,7 @@ export function Items({ items }: { items: { what: string; lines: [string, ReactN
           <dl>
             {it.lines.map(([k, v]) => (
               <div key={k}>
-                <dt>{k}</dt>
+                <dt>{LINE_ICONS[k] && <Icon name={LINE_ICONS[k]} className="s-i" />}{k}</dt>
                 <dd>{v}</dd>
               </div>
             ))}

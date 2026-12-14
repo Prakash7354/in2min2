@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ADDRESS, CONTACT, OWNER, legalMetadata } from "@/components/legal/legal-page";
 import { LegalPage } from "@/components/legal/legal-frame";
+import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = legalMetadata("Terms", "The rules for using in2min2: accounts, event pages, payments, refunds and public events.", "/terms");
 
@@ -19,16 +20,16 @@ export default function Terms() {
       title="Terms"
       intro={<p>The agreement between you and in2min2. Guests only need section 6, the rules for everyone.</p>}
       short={[
-        <>in2min2 makes event pages: the invitation, the day itself and the memory book, on one link.</>,
-        <>You need to be 18 or over to make an account. Guests don’t need one.</>,
-        <>Your words and photos stay yours. You’re responsible for what you publish, and for having permission for photos of other people, especially children.</>,
-        <>The AI writes suggestions. Check every word before you publish.</>,
-        <>The free plan stays free. Paid plans are one-off payments, never subscriptions. <Link href="/pricing">See prices and fair fees</Link>.</>,
-        <>Organisers of public events sell their own tickets and are responsible for their event, its safety and its refunds.</>,
-        <>Be kind and stay within the law. We can take down a page that breaks these rules.</>,
+        <><Icon name="envelope" className="s-i" />in2min2 makes event pages: the invitation, the day itself and the memory book, on one link.</>,
+        <><Icon name="user" className="s-i" />You need to be 18 or over to make an account. Guests don’t need one.</>,
+        <><Icon name="images" className="s-i" />Your words and photos stay yours. You’re responsible for what you publish, and for having permission for photos of other people, especially children.</>,
+        <><Icon name="sparkle" className="s-i" />The AI writes suggestions. Check every word before you publish.</>,
+        <><Icon name="coins" className="s-i" />The free plan stays free. Paid plans are one-off payments, never subscriptions. <Link href="/pricing">See prices and fair fees</Link>.</>,
+        <><Icon name="tag" className="s-i" />Organisers of public events sell their own tickets and are responsible for their event, its safety and its refunds.</>,
+        <><Icon name="heart" className="s-i" />Be kind and stay within the law. We can take down a page that breaks these rules.</>,
       ]}
     >
-      <h2 id="us">1. Who we are</h2>
+      <h2 id="us"><Icon name="user" className="s-i" />1. Who we are</h2>
       <p>
         in2min2 (in2min2.com) is a service of GoChuchuro, run by {OWNER}, a sole trader in England.
         Address: {ADDRESS}. Email: {mail}.
@@ -38,14 +39,14 @@ export default function Terms() {
         handle personal data.
       </p>
 
-      <h2 id="account">2. Your account</h2>
+      <h2 id="account"><Icon name="lock" className="s-i" />2. Your account</h2>
       <ul>
         <li>You must be 18 or over.</li>
         <li>You sign in with a code we email you. Keep your email account secure, and tell us straight away if you think someone else has got in.</li>
         <li>One person per account. You can add helpers to an event when that arrives; don’t share your sign-in.</li>
       </ul>
 
-      <h2 id="content">3. Your event page and what you put on it</h2>
+      <h2 id="content"><Icon name="images" className="s-i" />3. Your event page and what you put on it</h2>
       <ul>
         <li>Your words, photos and details stay yours.</li>
         <li>
@@ -57,7 +58,7 @@ export default function Terms() {
         <li>You confirm you have the right to publish what you add, and permission from the people in your photos. For children, that means their parent or guardian.</li>
       </ul>
 
-      <h2 id="ai">4. Words written by AI</h2>
+      <h2 id="ai"><Icon name="sparkle" className="s-i" />4. Words written by AI</h2>
       <ul>
         <li>The AI writer suggests words. They can be wrong, especially names, dates, places and languages other than English.</li>
         <li>You check and approve every word before publishing. Nothing goes live until you press Publish.</li>
@@ -65,13 +66,13 @@ export default function Terms() {
         <li>There’s a daily limit, to keep it fair and affordable.</li>
       </ul>
 
-      <h2 id="guests">5. Guests’ details: our data agreement with you</h2>
+      <h2 id="guests"><Icon name="people" className="s-i" />5. Guests’ details: our data agreement with you</h2>
       <p>
         When your page collects replies, guest details, photos or messages, you decide what’s collected and why. We handle them for you.
         In data protection law you’re the &ldquo;controller&rdquo; and we’re your &ldquo;processor&rdquo;. This section is our agreement
         for that.
       </p>
-      <h3>We will</h3>
+      <h3><Icon name="check" className="s-i" />We will</h3>
       <ul>
         <li>use guests’ details only to run your event, as you set it up, and never for anything of our own;</li>
         <li>keep them confidential, and make sure anyone working on in2min2 does too;</li>
@@ -82,14 +83,14 @@ export default function Terms() {
         <li>delete them 30 days after your page closes, or promptly when you delete the event, and let you save what you need first (we email you when your page goes live and again before it ends);</li>
         <li>give you the information you need to show you’ve looked after your guests’ details properly.</li>
       </ul>
-      <h3>You will</h3>
+      <h3><Icon name="user" className="s-i" />You will</h3>
       <ul>
         <li>invite people and ask them only for what your event needs;</li>
         <li>have a good reason for any guest details you add yourself (for example, a guest list you type in);</li>
         <li>have permission for the photos you add.</li>
       </ul>
 
-      <h2 id="rules">6. Rules for everyone</h2>
+      <h2 id="rules"><Icon name="flag" className="s-i" />6. Rules for everyone</h2>
       <p>Hosts, organisers and guests must not use in2min2 to:</p>
       <ul>
         <li>break the law, or help anyone else to;</li>
@@ -105,7 +106,7 @@ export default function Terms() {
         a fee was avoided, and report crimes where the law requires it.
       </p>
 
-      <h2 id="prices">7. Prices and paying</h2>
+      <h2 id="prices"><Icon name="coins" className="s-i" />7. Prices and paying</h2>
       <ul>
         <li>The Free plan stays free.</li>
         <li>Paid plans and &ldquo;+100 people&rdquo; packs are one-off payments for one event. Your page stays online for the time you bought. There’s nothing to renew or cancel.</li>
@@ -115,7 +116,7 @@ export default function Terms() {
         <li>Launch offers and reduced fees: see <Link href="/pricing">prices and fair fees</Link>.</li>
       </ul>
 
-      <h2 id="refunds">8. Cancelling and refunds</h2>
+      <h2 id="refunds"><Icon name="calendar" className="s-i" />8. Cancelling and refunds</h2>
       <ul>
         <li>
           <strong>Your 14 days.</strong> If you buy a paid plan, you can cancel within 14 days of paying, without giving a reason. This is your
@@ -134,7 +135,7 @@ export default function Terms() {
         <li>None of this affects your legal rights as a consumer.</li>
       </ul>
 
-      <h2 id="public-events">9. Public events, tickets and sales (from February 2027)</h2>
+      <h2 id="public-events"><Icon name="tag" className="s-i" />9. Public events, tickets and sales (from February 2027)</h2>
       <ul>
         <li>
           <strong>The organiser is the seller.</strong> A ticket, parking pass, stall or team entry is an agreement between the buyer and the
@@ -156,14 +157,14 @@ export default function Terms() {
         </li>
       </ul>
 
-      <h2 id="service">10. Our service</h2>
+      <h2 id="service"><Icon name="tv" className="s-i" />10. Our service</h2>
       <ul>
         <li>We work hard to keep in2min2 running and your data safe, but we can’t promise it will never be interrupted.</li>
         <li>We improve in2min2 all the time. We’ll tell you before we take away anything you’ve paid for.</li>
         <li>If we ever close in2min2, we’ll give at least 60 days’ notice, time to download your photos, and a refund for paid time not used.</li>
       </ul>
 
-      <h2 id="liability">11. If something goes wrong</h2>
+      <h2 id="liability"><Icon name="alert" className="s-i" />11. If something goes wrong</h2>
       <ul>
         <li>
           <strong>If you use in2min2 for yourself or your family:</strong> we’re responsible for loss you suffer that was foreseeable and
@@ -177,7 +178,7 @@ export default function Terms() {
         <li>Nothing here limits our responsibility for death or injury caused by our negligence, for fraud, or for anything else the law doesn’t allow us to limit.</li>
       </ul>
 
-      <h2 id="ending">12. Ending</h2>
+      <h2 id="ending"><Icon name="logout" className="s-i" />12. Ending</h2>
       <ul>
         <li>You can delete your event, or your account, at any time.</li>
         <li>
@@ -186,10 +187,10 @@ export default function Terms() {
         </li>
       </ul>
 
-      <h2 id="changes">13. Changes to these terms</h2>
+      <h2 id="changes"><Icon name="pen" className="s-i" />13. Changes to these terms</h2>
       <p>We’ll email account holders at least 14 days before an important change. The latest version is always on this page.</p>
 
-      <h2 id="law">14. The law</h2>
+      <h2 id="law"><Icon name="book" className="s-i" />14. The law</h2>
       <p>
         These terms are under the law of England and Wales. If you live in Scotland or Northern Ireland, you can also bring a claim in your local
         courts. Questions or complaints: {mail}.

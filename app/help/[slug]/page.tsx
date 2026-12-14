@@ -85,17 +85,17 @@ export default async function HelpArticle({ params }: PageProps<"/help/[slug]">)
             <p className="s-hupdated">Updated {HELP_UPDATED}</p>
 
             <div className="s-hstuck">
-              <h2>Still stuck?</h2>
+              <h2><Icon name="help" className="s-i" />Still stuck?</h2>
               <p>Write to <a className="s-hmail" href={`mailto:${HELP_EMAIL}`}>{HELP_EMAIL}</a> or use the <Link href="/contact" className="s-hmail">contact form</Link>. A real person will reply.</p>
             </div>
 
             {related.length > 0 && (
               <nav className="s-hmore" aria-label="Related answers">
-                <h2>Related answers</h2>
-                <ul>{related.map((r) => <li key={r.slug}><Link href={`/help/${r.slug}`}>{r.title}</Link></li>)}</ul>
+                <h2><Icon name="book" className="s-i" />Related answers</h2>
+                <ul>{related.map((r) => <li key={r.slug}><Link href={`/help/${r.slug}`}><Icon name={groupOf(r.group).icon} className="s-i" />{r.title}</Link></li>)}</ul>
               </nav>
             )}
-            <p className="s-btnrow">{!a.next.to.startsWith("/new") && <AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink>}<Link href="/help" className="s-btn s-btn-line">All help</Link></p>
+            <p className="s-btnrow">{!a.next.to.startsWith("/new") && <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />Start free</AppLink>}<Link href="/help" className="s-btn s-btn-line"><Icon name="list" className="s-i" />All help</Link></p>
           </div>
         </section>
       </main>

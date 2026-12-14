@@ -7,20 +7,21 @@
 
 import Link from "next/link";
 import { DRAFT, ICO_NUMBER } from "@/components/legal/legal-page";
+import { Icon, type IconName } from "@/components/icons";
 
-const NO_STRINGS: [string, string, string][] = [
-  ["📲", "Nothing to download", "Works in any phone’s web browser, for you and for every guest."],
-  ["🤝", "No subscription, no contract", "Free to start. Pay once, only if you want more."],
-  ["✋", "Stop whenever you like", "Close your page at any time, without asking anyone."],
+const NO_STRINGS: [IconName, string, string][] = [
+  ["phone", "Nothing to download", "Works in any phone’s web browser, for you and for every guest."],
+  ["coins", "No subscription, no contract", "Free to start. Pay once, only if you want more."],
+  ["logout", "Stop whenever you like", "Close your page at any time, without asking anyone."],
 ];
 
-const DATA = [
-  "We collect only what your event needs.",
-  "Kept in the UK and Europe, protected by UK data protection law (UK GDPR).",
-  "Only your event’s hosts see replies, messages and food needs.",
-  "Never sold. No adverts. No tracking cookies.",
-  "Guests’ details and photos are deleted 30 days after your page closes.",
-  "See, correct or delete your data at any time: just email hello@in2min2.com.",
+const DATA: [IconName, string][] = [
+  ["check", "We collect only what your event needs."],
+  ["globe", "Kept in the UK and Europe, protected by UK data protection law (UK GDPR)."],
+  ["eye", "Only your event’s hosts see replies, messages and food needs."],
+  ["shield", "Never sold. No adverts. No tracking cookies."],
+  ["trash", "Guests’ details and photos are deleted 30 days after your page closes."],
+  ["envelope", "See, correct or delete your data at any time: just email hello@in2min2.com."],
 ];
 
 export function TrustBand({ tint = false }: { tint?: boolean }) {
@@ -30,7 +31,7 @@ export function TrustBand({ tint = false }: { tint?: boolean }) {
         <p className="s-kicker">No strings</p>
         <h2 className="s-h2">Use it when you need it. Stop when you like.</h2>
         <ul className="s-nostrings">
-          {NO_STRINGS.map(([icon, title, line]) => <li key={title}><span aria-hidden="true">{icon}</span><b>{title}</b><span>{line}</span></li>)}
+          {NO_STRINGS.map(([icon, title, line]) => <li key={title}><span aria-hidden="true"><Icon name={icon} className="" /></span><b>{title}</b><span>{line}</span></li>)}
         </ul>
         <div className="s-gdpr">
           <div className="s-gdpr-head">
@@ -45,7 +46,7 @@ export function TrustBand({ tint = false }: { tint?: boolean }) {
             </div>
           </div>
           <ul className="s-gdpr-list">
-            {DATA.map((x) => <li key={x}>{x}</li>)}
+            {DATA.map(([icon, x]) => <li key={x}><Icon name={icon} className="s-i" />{x}</li>)}
           </ul>
           {(!DRAFT || ICO_NUMBER) && (
             <p className="s-gdpr-foot">

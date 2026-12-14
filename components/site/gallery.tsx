@@ -19,6 +19,7 @@ import { useSeason } from "@/components/site/use-season";
 import { StageLights, StagePhone } from "@/components/site/stage-phone";
 import { useStageEnvelope } from "@/components/site/stage-envelope";
 import type { EventViewData } from "@/lib/event-view";
+import { Icon } from "@/components/icons";
 
 export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; tone: { glow: string; deep: string; accent: string; paper: string }; node: ReactNode; data: EventViewData };
 
@@ -112,7 +113,7 @@ function Stage({ item }: { item: GalleryItem }) {
         {designLine(item.id) && <p className="s-stageline">{designLine(item.id)!.map((w) => <span key={w}>{w}</span>)}</p>}
         <p>{item.line}</p>
         <div className="s-gbtns">
-          <AppLink href={`/new?design=${item.id}`} className="s-btn s-btn-go">Try it free</AppLink>
+          <AppLink href={`/new?design=${item.id}`} className="s-btn s-btn-go"><Icon name="next" className="s-i" />Try it free</AppLink>
           <Link href={`/${item.type}`} className="s-gmore">See the whole page →</Link>
         </div>
         <p className="s-stagenote">Free until you publish. Nothing is sent until you press Publish.</p>

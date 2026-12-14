@@ -7,9 +7,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { searchHelp, type HelpText } from "@/lib/help-search";
+import { Icon, type IconName } from "@/components/icons";
 
 export type HelpEntry = HelpText & { slug: string; group: string };
-export type HelpGroup = { key: string; title: string; line: string };
+export type HelpGroup = { key: string; title: string; line: string; icon: IconName };
 
 const FIRST = 8;   // answers shown before "Show all"
 
@@ -39,7 +40,7 @@ export function HelpSearch({ groups, entries }: { groups: HelpGroup[]; entries: 
         <div className="s-hgroups">
           {groups.map((g) => (
             <section key={g.key} className="s-hgroup" aria-labelledby={`hg-${g.key}`}>
-              <h2 id={`hg-${g.key}`}>{g.title}</h2>
+              <h2 id={`hg-${g.key}`}><Icon name={g.icon} className="s-i" />{g.title}</h2>
               <p>{g.line}</p>
               <ul>{entries.filter((e) => e.group === g.key).map((e) => item(e))}</ul>
             </section>

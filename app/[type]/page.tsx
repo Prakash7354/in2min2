@@ -25,6 +25,8 @@ import { pageCard, pageFull } from "@/lib/site-samples";
 import { SHARE_IMAGE } from "@/lib/site-share";
 import AppLink from "@/components/site/app-link";
 import "../site.css";
+import { Icon } from "@/components/icons";
+import { iconFor } from "@/lib/icon-for";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -89,7 +91,7 @@ export default async function KindPage({ params }: PageProps<"/[type]">) {
               <h1 className="s-h1 s-h1-kind">{k.h1}</h1>
               <p className="s-lead">{k.intro}</p>
               <div className="s-btnrow">
-                <AppLink href={`/new?type=${k.type}`} className="s-btn s-btn-go">Start free</AppLink>
+                <AppLink href={`/new?type=${k.type}`} className="s-btn s-btn-go"><Icon name="next" className="s-i" />Start free</AppLink>
                 <GuestDemoButton data={full} title={title} className="s-btn s-btn-line">
                   <span className="s-play" aria-hidden="true">▶</span>See it as a guest
                 </GuestDemoButton>
@@ -111,11 +113,11 @@ export default async function KindPage({ params }: PageProps<"/[type]">) {
               <h2 className="s-h2">The invitation, then everything they need</h2>
               <p className="s-lead">Guests open the envelope, see the invitation, then scroll for the rest. This is the real page: scroll the phone.</p>
               <ul className="s-ticks">
-                <li><b>When and where:</b> the date, the time and the place, with directions in one tap, and parking if you add it.</li>
-                <li><b>The day plan:</b> {plan.map(([t]) => t).join(", ")}, each with its time.</li>
-                {meal && k.type !== "memorial" && <li><b>The menu:</b> for example {dishes.join(", ")}.</li>}
-                <li><b>The reply:</b> yes, maybe or no, how many people and a message{food ? ", with food needs such as vegetarian, halal or a nut allergy" : ""}.</li>
-                <li><b>On the day and after:</b> everyone’s photos, comments, and a thank-you page.</li>
+                <li><Icon name="pin" className="s-i" /><b>When and where:</b> the date, the time and the place, with directions in one tap, and parking if you add it.</li>
+                <li><Icon name="list" className="s-i" /><b>The day plan:</b> {plan.map(([t]) => t).join(", ")}, each with its time.</li>
+                {meal && k.type !== "memorial" && <li><Icon name="bowlfood" className="s-i" /><b>The menu:</b> for example {dishes.join(", ")}.</li>}
+                <li><Icon name="check" className="s-i" /><b>The reply:</b> yes, maybe or no, how many people and a message{food ? ", with food needs such as vegetarian, halal or a nut allergy" : ""}.</li>
+                <li><Icon name="camera" className="s-i" /><b>On the day and after:</b> everyone’s photos, comments, and a thank-you page.</li>
               </ul>
             </div>
             <div className="s-fullphone">
@@ -132,7 +134,7 @@ export default async function KindPage({ params }: PageProps<"/[type]">) {
             <p className="s-kicker">Made for the day</p>
             <h2 className="s-h2">Ready for your {k.name === "Memorials" ? "family" : "day"}, in two minutes</h2>
             <ul className="s-kpoints">
-              {k.points.map(([t, line]) => <li key={t}><b>{t}</b><span>{line}</span></li>)}
+              {k.points.map(([t, line]) => <li key={t}><Icon name={iconFor(t, iconFor(line, "star"))} className="s-i s-kicon" /><b>{t}</b><span>{line}</span></li>)}
             </ul>
           </div>
         </section>
@@ -158,7 +160,7 @@ export default async function KindPage({ params }: PageProps<"/[type]">) {
           <div className="s-wrap s-center-text">
             <h2 className="s-h2">Ready when you are</h2>
             <p className="s-lead">Your first invitation takes about two minutes. It’s free.</p>
-            <AppLink href={`/new?type=${k.type}`} className="s-btn s-btn-go s-btn-big">Start free</AppLink>
+            <AppLink href={`/new?type=${k.type}`} className="s-btn s-btn-go s-btn-big"><Icon name="next" className="s-i" />Start free</AppLink>
             {related.length > 0 && (
               <nav className="s-related" aria-label="Also made for">
                 <span>Also made for:</span>

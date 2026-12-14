@@ -10,16 +10,17 @@ import { PhoneChrome } from "@/components/site/phone-chrome";
 import { DemoDashboard } from "@/components/site/demo-dashboard";
 import { daysUntil } from "@/lib/event-view";
 import type { HeroShow } from "@/lib/site-samples";
+import { Icon, type IconName } from "@/components/icons";
 
-const POINTS = [
-  "One link, one accurate number — no scrolling a WhatsApp or Viber group counting “yes” replies by hand.",
-  "Nothing missed, nothing double-counted, nothing lost halfway down a chat.",
-  "Every card says “Please reply by” a date, set for you (2 weeks before, say), so answers arrive in time to plan.",
-  "See who hasn’t replied yet, and send a reminder in one tap — not from memory.",
-  "Real numbers for the caterer, the venue and the seating plan, not a guess.",
-  "One figure everyone helping you can trust: you, your co-host, whoever’s cooking.",
-  "Guests can still greet you or leave a kind message — you just also get a number you can work with.",
-  "Your event deserves the same care as a professionally run one, whatever its size.",
+const POINTS: [IconName, string][] = [
+  ["link", "One link, one accurate number — no scrolling a WhatsApp or Viber group counting “yes” replies by hand."],
+  ["check", "Nothing missed, nothing double-counted, nothing lost halfway down a chat."],
+  ["calendar", "Every card says “Please reply by” a date, set for you (2 weeks before, say), so answers arrive in time to plan."],
+  ["bell", "See who hasn’t replied yet, and send a reminder in one tap — not from memory."],
+  ["bowlfood", "Real numbers for the caterer, the venue and the seating plan, not a guess."],
+  ["people", "One figure everyone helping you can trust: you, your co-host, whoever’s cooking."],
+  ["message", "Guests can still greet you or leave a kind message — you just also get a number you can work with."],
+  ["star", "Your event deserves the same care as a professionally run one, whatever its size."],
 ];
 
 export function WhyRepliesSection({ show, now }: { show: HeroShow; now: number }) {
@@ -31,7 +32,7 @@ export function WhyRepliesSection({ show, now }: { show: HeroShow; now: number }
           <p className="s-kicker">Replies</p>
           <h2 className="s-h2" id="why-replies-h">Why counted replies matter</h2>
           <ul className="s-whyreplies">
-            {POINTS.map((p) => <li key={p}>{p}</li>)}
+            {POINTS.map(([icon, p]) => <li key={p}><Icon name={icon} className="s-i" />{p}</li>)}
           </ul>
         </div>
         <div className="s-tablet s-whytablet" aria-hidden="true">

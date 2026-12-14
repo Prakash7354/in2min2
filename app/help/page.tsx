@@ -11,6 +11,7 @@ import { ARTICLES, GROUPS, HELP_EMAIL, bodyOf, plainText } from "@/lib/help";
 import { words } from "@/lib/help-search";
 import { SITE } from "@/lib/site-facts";
 import "../site.css";
+import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Help library · in2min2",
@@ -52,7 +53,7 @@ export default function HelpPage() {
             <p className="s-lead">Quick answers, step by step. Search, or pick a group.</p>
             <HelpSearch groups={GROUPS} entries={entries} />
             <div className="s-hstuck">
-              <h2>Can’t find it?</h2>
+              <h2><Icon name="help" className="s-i" />Can’t find it?</h2>
               <p>Write to us and a real person will reply: <a className="s-hmail" href={`mailto:${HELP_EMAIL}`}>{HELP_EMAIL}</a> or use the <Link href="/contact" className="s-hmail">contact form</Link>.</p>
             </div>
           </div>

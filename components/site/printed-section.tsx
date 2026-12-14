@@ -10,6 +10,7 @@ import AppLink from "@/components/site/app-link";
 import type { EventViewData, ViewFunction } from "@/lib/event-view";
 import { printStyle } from "@/lib/programme";
 import { designSample } from "@/lib/site-samples";
+import { Icon } from "@/components/icons";
 
 function sampleDay(): EventViewData {
   const base = designSample("wedding-blush-rose")!;
@@ -72,12 +73,12 @@ export function PrintedSection() {
         <p className="s-pp-cap">Folds from one sheet of A4.</p>
 
         <div className="s-pp-points">
-          <ul className="s-ticks"><li><b>Nothing to type twice:</b> names, date, programme and menu are already there.</li></ul>
-          <ul className="s-ticks"><li><b>Three styles:</b> Black tie, Gold line, or flowers to match some invitations.</li></ul>
-          <ul className="s-ticks"><li><b>A code on the back:</b> guests scan it and add their photos.</li></ul>
+          <ul className="s-ticks"><li><Icon name="check" className="s-i" /><b>Nothing to type twice:</b> names, date, programme and menu are already there.</li></ul>
+          <ul className="s-ticks"><li><Icon name="palette" className="s-i" /><b>Three styles:</b> Black tie, Gold line, or flowers to match some invitations.</li></ul>
+          <ul className="s-ticks"><li><Icon name="qr" className="s-i" /><b>A code on the back:</b> guests scan it and add their photos.</li></ul>
         </div>
         <div className="s-pp-foot">
-          <AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink>
+          <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />Start free</AppLink>
           <p className="s-small">in2min2 does not print or post the cards.</p>
         </div>
       </div>

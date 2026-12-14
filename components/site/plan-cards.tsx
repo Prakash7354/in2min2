@@ -2,6 +2,7 @@
 // Numbers come from PLANS in lib/catalog.ts. While the festive launch lasts, Season shows its offer.
 
 import { FESTIVE_UNTIL, PLANS, formatPence, type Plan } from "@/lib/catalog";
+import { Icon } from "@/components/icons";
 
 // What each price card ticks (every one is built; the numbers are PLANS').
 function planTicks(p: Plan): string[] {
@@ -10,6 +11,9 @@ function planTicks(p: Plan): string[] {
     : p.key === "popup" ? "Every design, envelope and music" : p.key === "season" ? "Everything in Free" : "Everything in Season";
   return [online, `${p.guestLimit} people`, `${p.photoLimit?.toLocaleString("en-GB")} photos`, `${p.aiWrites} AI writes`, last];
 }
+
+// In the order of planTicks: time online, people, photos, AI writes, the rest.
+const TICKS = ["clock", "people", "images", "sparkle", "check"] as const;
 
 export function PlanCards({ now }: { now: number }) {
   const family = PLANS.filter((p) => ["popup", "season", "half_year", "keepsake"].includes(p.key));
@@ -34,7 +38,7 @@ export function PlanCards({ now }: { now: number }) {
               </>
             )}
             <ul className="s-plan-ticks">
-              {planTicks(p).map((t) => <li key={t}>{t}</li>)}
+              {planTicks(p).map((t, i) => <li key={t}><Icon name={TICKS[i]} className="s-i" />{t}</li>)}
             </ul>
             <p className="s-plan-for">Best for: {p.bestFor}</p>
           </div>

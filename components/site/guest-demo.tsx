@@ -11,6 +11,7 @@ import { Opening } from "@/components/event/opening";
 import type { EventViewData } from "@/lib/event-view";
 import { lockScroll } from "@/lib/scroll-lock";
 import AppLink from "@/components/site/app-link";
+import { Icon } from "@/components/icons";
 
 export function GuestDemoButton({ data, title, className, label, children }: { data: EventViewData; title: string; className?: string; label?: string; children: React.ReactNode }) {
   const [step, setStep] = useState<"closed" | "envelope" | "page">("closed");
@@ -31,8 +32,8 @@ export function GuestDemoButton({ data, title, className, label, children }: { d
           <div className="s-demo-page"><EventView data={data} view="page" heading="h2" now={now} /></div>
           {step === "page" && (
             <div className="s-demo-bar">
-              <button type="button" className="s-btn s-btn-ghost-light" onClick={close}>Close</button>
-              <AppLink className="s-btn s-btn-go" href="/new" onClick={() => stopMusic()}>Make mine</AppLink>
+              <button type="button" className="s-btn s-btn-ghost-light" onClick={close}><Icon name="close" className="s-i" />Close</button>
+              <AppLink className="s-btn s-btn-go" href="/new" onClick={() => stopMusic()}><Icon name="pen" className="s-i" />Make mine</AppLink>
             </div>
           )}
           {step === "envelope" && (

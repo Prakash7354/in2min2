@@ -13,6 +13,7 @@ import { PhoneChrome } from "@/components/site/phone-chrome";
 import { WheelDemo } from "@/components/site/wheel-demo";
 import { copyLink } from "@/lib/share";
 import { DEMO_CODE, DEMO_PICS } from "@/lib/tv-demo";
+import { Icon } from "@/components/icons";
 
 const TV = "in2min2.com/tv";
 const PHONE = `in2min2.com/e/${DEMO_CODE}`;
@@ -72,18 +73,18 @@ export function TryTv({ vars, lazy = false }: { vars: React.CSSProperties; lazy?
 
       <div className="s-trybox">
         <ol className="s-trysteps">
-          <li><span>1</span><div>On a TV, open its Internet or Browser app and type <CopyChip text={TV} copy={`https://${TV}`} big /></div></li>
-          <li><span>2</span><div>Type the code <CopyChip text={DEMO_CODE} copy={DEMO_CODE} big /> and press <b>Photo wheel</b> or <b>Slideshow</b>.</div></li>
-          <li><span>3</span><div>On your phone, go to <CopyChip text={PHONE} copy={`https://${PHONE}`} big /> or scan this code.</div></li>
-          <li><span>4</span><div>Tap a picture. It turns up on the TV in a few seconds. <b>That is how it works on the day.</b></div></li>
+          <li><span>1</span><div><Icon name="tv" className="s-i" /> On a TV, open its Internet or Browser app and type <CopyChip text={TV} copy={`https://${TV}`} big /></div></li>
+          <li><span>2</span><div><Icon name="pen" className="s-i" /> Type the code <CopyChip text={DEMO_CODE} copy={DEMO_CODE} big /> and press <b>Photo wheel</b> or <b>Slideshow</b>.</div></li>
+          <li><span>3</span><div><Icon name="phone" className="s-i" /> On your phone, go to <CopyChip text={PHONE} copy={`https://${PHONE}`} big /> or scan this code.</div></li>
+          <li><span>4</span><div><Icon name="image" className="s-i" /> Tap a picture. It turns up on the TV in a few seconds. <b>That is how it works on the day.</b></div></li>
         </ol>
         <div className="s-tryqr">
           <QrCode text={`https://${PHONE}`} className="block w-full" label="Scan to open the phone demo" />
         </div>
       </div>
       <div className="s-btnrow">
-        <Link href={`/tv/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-go">Open the TV demo</Link>
-        <Link href={`/e/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-line">Open the phone demo</Link>
+        <Link href={`/tv/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-go"><Icon name="tv" className="s-i" />Open the TV demo</Link>
+        <Link href={`/e/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-line"><Icon name="phone" className="s-i" />Open the phone demo</Link>
       </div>
       <p className="s-small">The TV and your phone do not need the same wifi. Each only needs internet.</p>
       <p className="s-small">Sample pictures only. Nothing you tap is kept for long, and nobody can add their own words or photos to the demo.</p>

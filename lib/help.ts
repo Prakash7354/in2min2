@@ -26,7 +26,7 @@ export type Block =
   | { qr: string; caption: string }   // a QR code that opens `qr` (a full address)
   | { table: string[][]; wrap?: boolean };   // wrap: a table of words, not of numbers
 
-export type Group = { key: string; title: string; line: string };
+export type Group = { key: string; title: string; line: string; icon: IconName };
 
 export type Article = {
   slug: string;
@@ -43,16 +43,16 @@ export type Article = {
 export type NextStep = { do: string; to: string; icon: IconName };
 
 export const GROUPS: Group[] = [
-  { key: "start", title: "Getting started", line: "Your first invitation, in two minutes" },
-  { key: "words", title: "Words and AI", line: "Write it, change it, in your language" },
-  { key: "look", title: "Look, envelope and music", line: "Make it feel like yours" },
-  { key: "day", title: "The day and its details", line: "When, where and what happens" },
-  { key: "share", title: "Sharing", line: "Publish, send and keep it private" },
-  { key: "guests", title: "Replies and guests", line: "Who is coming, and what they need" },
-  { key: "photos", title: "Photos on the day and after", line: "Guests’ photos, the TV and keeping them" },
-  { key: "app", title: "in2min2 as an app", line: "On your home screen, on your phone and computer" },
-  { key: "plans", title: "Plans, payment and your page", line: "What’s free, how long it’s online, closing" },
-  { key: "privacy", title: "Privacy and contact", line: "Your data, and how to reach us" },
+  { key: "start", icon: "flag", title: "Getting started", line: "Your first invitation, in two minutes" },
+  { key: "words", icon: "pen", title: "Words and AI", line: "Write it, change it, in your language" },
+  { key: "look", icon: "palette", title: "Look, envelope and music", line: "Make it feel like yours" },
+  { key: "day", icon: "calendar", title: "The day and its details", line: "When, where and what happens" },
+  { key: "share", icon: "share", title: "Sharing", line: "Publish, send and keep it private" },
+  { key: "guests", icon: "people", title: "Replies and guests", line: "Who is coming, and what they need" },
+  { key: "photos", icon: "camera", title: "Photos on the day and after", line: "Guests’ photos, the TV and keeping them" },
+  { key: "app", icon: "phone", title: "in2min2 as an app", line: "On your home screen, on your phone and computer" },
+  { key: "plans", icon: "coins", title: "Plans, payment and your page", line: "What’s free, how long it’s online, closing" },
+  { key: "privacy", icon: "shield", title: "Privacy and contact", line: "Your data, and how to reach us" },
 ];
 
 const MAIL = `[${HELP_EMAIL}](mailto:${HELP_EMAIL})`;
