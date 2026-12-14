@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { designLine, designTag } from "@/lib/design-lines";
+import { FAMILIES } from "@/lib/families";
 import AppLink from "@/components/site/app-link";
 import { useSeason } from "@/components/site/use-season";
 import { StageLights, StagePhone } from "@/components/site/stage-phone";
@@ -24,12 +25,6 @@ export type GalleryItem = { id: string; type: string; name: string; pill: string
 const PREFIX = "invitations-";
 
 // The tabs. Every kind of event sits in exactly one family (owner, 9 Dec 2026).
-export const FAMILIES: { id: string; name: string; kinds: string[] }[] = [
-  { id: "love", name: "Weddings & love", kinds: ["wedding", "engagement", "anniversary"] },
-  { id: "party", name: "Birthdays & parties", kinds: ["birthday", "party", "new-year", "reunion"] },
-  { id: "culture", name: "Family & cultural", kinds: ["pasni", "bratabandha", "ceremony", "lhosar", "mela"] },
-  { id: "community", name: "Seasons & community", kinds: ["christmas", "community", "charity", "corporate", "sport", "memorial"] },
-];
 const toneVars = (t: GalleryItem["tone"]) => ({ "--g-glow": t.glow, "--g-deep": t.deep, "--g-accent": t.accent, "--g-paper": t.paper }) as CSSProperties;
 const familyOf = (type: string) => FAMILIES.find((f) => f.kinds.includes(type))?.id ?? FAMILIES[0]!.id;
 

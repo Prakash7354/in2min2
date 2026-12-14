@@ -81,8 +81,6 @@
 .s-navpanel a.s-navall { display: block; margin-bottom: 8px; padding: 10px 14px; background: rgba(255, 201, 74, 0.16); color: #ffd978; }
 .s-navkinds { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
 .s-navkinds a { padding: 8px 12px; font-size: 15px; font-weight: 600; }
-.s-menukinds { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-.s-menukinds a { padding: 7px 14px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-size: 15px; }
 /* the invitations gallery (9 Dec 2026) */
 .s-galvalue { list-style: none; margin: 22px 0 6px; padding: 0; display: grid; gap: 12px; }
 .s-galvalue li { display: grid; gap: 2px; padding-left: 14px; border-left: 3px solid var(--s-orange, #f58220); }
@@ -172,12 +170,27 @@
 .s-signin { display: none; padding: 8px 12px; font-weight: 700; font-size: 16px; text-decoration: none; color: #fff; }
 .s-menubtn { display: grid; gap: 4px; place-content: center; width: 46px; height: 46px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.12); cursor: pointer; }
 .s-menubtn span { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: #fff; }
-.s-menu { display: none; padding: 6px 20px 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
-.s-menu[data-open] { display: grid; }
-.s-menu a { padding: 13px 4px; font-weight: 700; font-size: 18px; text-decoration: none; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+/* The phone menu: scrolls by itself when the screen is short, over a dimmed page. */
+.s-menu { display: grid; grid-auto-rows: max-content; max-height: calc(100vh - 74px); max-height: calc(100dvh - 74px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.s-menuveil { position: absolute; top: 100%; left: 0; right: 0; height: 100dvh; background: rgba(5, 12, 26, 0.6); }
+.s-menurow { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 8px 4px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); background: none; font: inherit; font-weight: 700; font-size: 18px; text-align: left; text-decoration: none; color: #fff; cursor: pointer; }
+.s-menurow svg { flex: none; width: 22px; height: 22px; color: var(--s-gold); }
+.s-menurow .s-menuchev { margin-left: auto; transition: transform 0.2s; }
+.s-menurow[aria-expanded="true"] .s-menuchev { transform: rotate(90deg); }
+.s-menusub { display: grid; gap: 12px; padding: 12px 0 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.s-menusub a { text-decoration: none; color: #fff; }
+.s-menusub p { margin: 0 0 7px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #ffd978; }
+.s-menuall { display: block; padding: 11px 14px; border-radius: 12px; background: rgba(255, 201, 74, 0.16); font-weight: 800; font-size: 16px; }
+.s-menusub a.s-menuall { color: #ffd978; }
+.s-menukinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.s-menukinds a { padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); font-size: 15px; font-weight: 700; }
+/* The three lines become a cross while the menu is open. */
+.s-menubtn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.s-menubtn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.s-menubtn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 @media (min-width: 900px) {
   .s-nav, .s-signin { display: flex; }
-  .s-menubtn, .s-menu, .s-menu[data-open] { display: none; }
+  .s-menubtn, .s-menu, .s-menuveil { display: none; }
   .s-logo img { height: 62px; }
 }
 

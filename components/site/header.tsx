@@ -2,20 +2,26 @@
 
 // The website's top bar, in navy: the logo, the menu and Start free. On a
 // phone the menu folds into a button; on a laptop the links sit in a row.
+// The phone menu (owner, 14 Dec 2026): the event kinds stay folded under
+// "Invitations", in the gallery's four families, so every other line is in
+// sight; the menu scrolls if the screen is short, and the page behind waits.
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { KIND_PAGES } from "@/lib/kind-pages";
+import { KIND_PAGES, kindPage } from "@/lib/kind-pages";
+import { FAMILIES } from "@/lib/families";
+import { lockScroll } from "@/lib/scroll-lock";
+import { Icon, type IconName } from "@/components/icons";
 import AppLink from "@/components/site/app-link";
 
 // The gallery on the home page; a kind opens it on that kind (components/site/gallery.tsx reads the hash).
 const galleryAt = (type?: string) => (type ? `/#invitations-${type}` : "/#invitations");
 
-const LINKS = [
-  { href: "/#how", label: "How it works" },
-  { href: "/#prices", label: "Prices" },
-  { href: "/#questions", label: "Questions" },
-  { href: "/help", label: "Help" },
+const LINKS: { href: string; label: string; icon: IconName }[] = [
+  { href: "/#how", label: "How it works", icon: "play" },
+  { href: "/#prices", label: "Prices", icon: "tag" },
+  { href: "/#questions", label: "Questions", icon: "help" },
+  { href: "/help", label: "Help", icon: "info" },
 ];
 
 // "Invitations" on a laptop: a list of the kinds of event; each opens the gallery on that kind.
@@ -45,14 +51,49 @@ function InvitationsMenu() {
   );
 }
 
+// The phone menu. Mounted only while open, so it always starts folded.
+function PhoneMenu({ close }: { close: () => void }) {
+  const [kinds, setKinds] = useState(false);
+  useEffect(() => {
+    const unlock = lockScroll();
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const wide = window.matchMedia("(min-width: 900px)");   // turned sideways into the laptop layout: no menu there
+    const turned = () => { if (wide.matches) close(); };
+    window.addEventListener("keydown", esc);
+    wide.addEventListener("change", turned);
+    return () => { unlock(); window.removeEventListener("keydown", esc); wide.removeEventListener("change", turned); };
+  }, [close]);
+  return (
+    <>
+      <div className="s-menuveil" aria-hidden="true" onClick={close} />
+      <nav id="s-menu" className="s-menu" aria-label="Menu">
+        <button type="button" className="s-menurow" aria-expanded={kinds} aria-controls="s-menusub" onClick={() => setKinds(!kinds)}>
+          <Icon name="envelope" className="" />Invitations<Icon name="next" className="s-menuchev" />
+        </button>
+        {kinds && (
+          <div id="s-menusub" className="s-menusub">
+            <a href={galleryAt()} className="s-menuall" onClick={close}>See all invitations</a>
+            {FAMILIES.map((f) => (
+              <div key={f.id} role="group" aria-label={f.name}>
+                <p>{f.name}</p>
+                <div className="s-menukinds">
+                  {f.kinds.map((type) => <a key={type} href={galleryAt(type)} onClick={close}>{kindPage(type)?.name}</a>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {LINKS.map((l) => <a key={l.href} href={l.href} className="s-menurow" onClick={close}><Icon name={l.icon} className="" />{l.label}</a>)}
+        <Link href="/contact" className="s-menurow" onClick={close}><Icon name="message" className="" />Contact us</Link>
+        <AppLink href="/new?signin=1" className="s-menurow" onClick={close}><Icon name="user" className="" />Sign in</AppLink>
+      </nav>
+    </>
+  );
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
   return (
     <header className="s-header">
       <div className="s-wrap s-headrow">
@@ -75,14 +116,7 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-      <nav id="s-menu" className="s-menu" data-open={open ? "" : undefined} aria-label="Menu">
-        <a href={galleryAt()} onClick={() => setOpen(false)}>All invitations</a>
-        <div className="s-menukinds" aria-label="Invitations by event">
-          {KIND_PAGES.map((k) => <a key={k.type} href={galleryAt(k.type)} onClick={() => setOpen(false)}>{k.name}</a>)}
-        </div>
-        {LINKS.map((l) => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
-        <AppLink href="/new?signin=1" onClick={() => setOpen(false)}>Sign in</AppLink>
-      </nav>
+      {open && <PhoneMenu close={close} />}
     </header>
   );
 }
