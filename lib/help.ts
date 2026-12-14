@@ -463,7 +463,7 @@ export const ARTICLES: Article[] = [
         "Tap **Share** to send your link.",
       ] },
       { h: "Check before you send" },
-      { p: "On **Share** and on **Who’s invited**, the box **Check before you send** shows the name, date, time, place and reply-by date, each with **Change**. Tap **Test map** to try the directions, **Open it as your guest** to see the envelope and page, or **Send it to yourself first** (not on private events). It points out anything that looks wrong, such as a very early time. It never stops you sending." },
+      { p: "On **Share** and on **Who’s invited**, the box **Check before you send** shows the name, date, time, place and reply-by date, each with **Change**. Tap **Test map** to try the directions, **Open it as your guest** to see the envelope and page, or **Send it to yourself first** (not on private events). It points out anything that looks wrong, such as a very early time, or more people on your list than your plan holds. It never stops you sending." },
       { p: "After you have sent your invitation, the box folds to **Ready to send**. Tap **Check details** to open it again." },
       { h: "Changing it afterwards" },
       { p: "You can change anything at any time: the time, the place, the words. Make your change, then tap **Save and update my page** at the bottom of the screen you changed (or **Update my page** on Home). **The link stays the same**, so nobody needs a new one." },

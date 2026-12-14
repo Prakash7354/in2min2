@@ -12,6 +12,7 @@ import { moments } from "@/app/builder/share-links";
 import { language } from "@/lib/catalog";
 import { replyByOfDraft, toViewData, unpublishedChanges, type Draft } from "@/lib/draft";
 import { directionsUrl, formatDate, formatTime } from "@/lib/event-view";
+import { listPeople } from "@/lib/guest-list";
 import { whatsappUrl } from "@/lib/share";
 import { todayFor } from "@/lib/time";
 import { useB2 } from "./context";
@@ -52,6 +53,22 @@ export function markSent(d: Draft) {
 // The same time, twelve hours later.
 const later = (time: string) => `${String(Number(time.slice(0, 2)) + 12).padStart(2, "0")}${time.slice(2)}`;
 
+// More people than the plan holds (guest list, stage 2): replies stop 10% over
+// (0028). Shown even when the box is folded. It never blocks sending.
+function TooMany() {
+  const b = useB2();
+  const limit = b.replies.usage?.guest_limit;
+  if (limit == null) return null;
+  const listed = Math.max(b.replies.listed, listPeople(b.d.guestList));
+  const expected = b.d.expectedGuests ?? 0;
+  const people = Math.max(listed, expected);
+  if (people <= limit) return null;
+  return (
+    <Warn title={listed >= expected ? `Your list has ${people} people.` : `You expect about ${people} people.`}
+      line={`Your plan holds ${limit} coming or maybe. Replies stop at ${Math.floor((limit * 11) / 10)}. You can still send; paying for more places opens in February 2027.`} />
+  );
+}
+
 export function SendCheck({ ready }: { ready?: string }) {
   const b = useB2();
   const { d, now, update, say } = b;
@@ -64,7 +81,7 @@ export function SendCheck({ ready }: { ready?: string }) {
   if (!link || eventEnded(d, now)) return <ReadyLine publish={!link} ready={ready} />;
 
   const stale = unpublishedChanges(d);
-  if (!stale && !opened && sent === stampOf(d)) return <ReadyLine ready={ready} check={() => setOpened(true)} />;
+  if (!stale && !opened && sent === stampOf(d)) return <><TooMany /><ReadyLine ready={ready} check={() => setOpened(true)} /></>;
 
   const data = toViewData(d);
   const title = d.title.trim();
@@ -117,6 +134,7 @@ export function SendCheck({ ready }: { ready?: string }) {
         {d.toggles.rsvp && (
           <Fact icon="clock" label="Reply by" value={by ? formatDate(by) : "No date"}>{changeChip("details", "the reply-by date")}</Fact>
         )}
+        <TooMany />
         {warn.includes("late") && <Warn title="The reply-by date has passed." line="Choose a later date if you still want replies." />}
         {warn.includes("noReplies") && (
           <Warn title="Guests can't reply." line="Replies are switched off.">

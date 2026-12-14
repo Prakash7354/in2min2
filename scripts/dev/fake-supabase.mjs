@@ -230,9 +230,9 @@ http.createServer((req, res) => {
     if (u.pathname === "/rest/v1/rpc/find_short_code") return send(args.p_code === "zzzzz" ? { slow: true } : args.p_code === "wrong" ? null : { type: "wedding", slug: "meenu-jose" });
     if (u.pathname === "/rest/v1/rpc/event_usage") {
       const sum = (f) => guests.filter(f).reduce((n, g) => n + g.party_size, 0);
-      const people = sum((g) => ["invited", "attending", "maybe"].includes(g.rsvp_status)), attending = sum((g) => g.rsvp_status === "attending");
+      const people = sum((g) => ["attending", "maybe"].includes(g.rsvp_status)), attending = sum((g) => g.rsvp_status === "attending");
       const e = mine.find((x) => x.id === args.p_event);
-      return send({ people, attending, guest_limit: 300, level: "ok", venue_capacity: venueCap, capacity_left: venueCap === null ? null : venueCap - attending, hosting_until: e?.hosting_until ?? null });
+      return send({ people, attending, guest_limit: Number(process.env.LIMIT) || 300, level: "ok", venue_capacity: venueCap, capacity_left: venueCap === null ? null : venueCap - attending, hosting_until: e?.hosting_until ?? null });
     }
     const pic = u.pathname.match(/\/event-media\/.*cover-sample(\d)\.jpg$/);
     if (pic) { res.writeHead(200, { "content-type": "image/jpeg" }); return res.end(readFileSync(new URL(`../../public/site/${SAMPLE_PHOTOS[pic[1]]}.jpg`, import.meta.url))); }

@@ -22,6 +22,7 @@ export * from "@/lib/replies";
 export type RepliesState = {
   rows: Reply[] | null;
   usage: Usage | null;
+  listed: number;              // people on the host's own invitations, group links included
   error: string | null;
   fresh: number;               // replies since the host last looked
   refresh: () => void;
@@ -36,7 +37,7 @@ const readSeen = (id: string | undefined) => {
 
 export function useReplies(eventId: string | undefined, session: Session | null): RepliesState {
   // Everything is kept with its event's id, so switching events never shows the last one's numbers.
-  const [data, setData] = useState<{ id: string; rows: Reply[] | null; usage: Usage | null; error: string | null } | null>(null);
+  const [data, setData] = useState<{ id: string; rows: Reply[] | null; listed: number; usage: Usage | null; error: string | null } | null>(null);
   const [marked, setMarked] = useState<{ id: string; at: string } | null>(null);
   const current = useRef(eventId);
   useEffect(() => { current.current = eventId; }, [eventId]);
@@ -56,17 +57,17 @@ export function useReplies(eventId: string | undefined, session: Session | null)
       for (let from = 0; ; from += 1000) {
         const r = await sb.from("guest_crm").select("id, full_name, party_size, rsvp_status, rsvp_at, rsvp_note, created_at, guest_metadata, invite_token, team_name, source")
           .eq("event_id", eventId).order("created_at", { ascending: false }).order("id").range(from, from + 999);
-        if (r.error) return { data: null, error: r.error };
+        if (r.error) return { data: null, listed: 0, error: r.error };
         rows.push(...(r.data as Reply[]));
-        if (r.data.length < 1000 || from >= 9000) return { data: rows.filter((x) => !isGroupLink(x)), error: null };
+        if (r.data.length < 1000 || from >= 9000) return { data: rows.filter((x) => !isGroupLink(x)), listed: rows.filter((x) => x.source === "host").reduce((n, x) => n + x.party_size, 0), error: null };
       }
     };
     const [r, u] = await Promise.all([all(), sb.rpc("event_usage", { p_event: eventId })]);
     if (current.current !== eventId) return;   // the host has moved to another event meanwhile
     setData((old) => {
-      const kept = old?.id === eventId ? old : { id: eventId, rows: null, usage: null, error: null };
+      const kept = old?.id === eventId ? old : { id: eventId, rows: null, listed: 0, usage: null, error: null };
       if (r.error) return { ...kept, error: `Couldn't load replies. (Details for Claude Code: ${r.error.code ?? ""} ${r.error.message})` };
-      return { id: eventId, rows: r.data, usage: u.error ? kept.usage : (u.data as Usage), error: null };
+      return { id: eventId, rows: r.data, listed: r.listed, usage: u.error ? kept.usage : (u.data as Usage), error: null };
     });
   }, [eventId, session]);
 
@@ -93,7 +94,7 @@ export function useReplies(eventId: string | undefined, session: Session | null)
   }, [load]);
 
   const fresh = (rows ?? []).filter((x) => x.rsvp_status !== "invited" && (x.rsvp_at ?? x.created_at) > seen).length;
-  return { rows: live ? rows : null, usage: live ? usage : null, error, fresh: live ? fresh : 0, refresh: () => void load(), markSeen, remove };
+  return { rows: live ? rows : null, usage: live ? usage : null, listed: live ? mine?.listed ?? 0 : 0, error, fresh: live ? fresh : 0, refresh: () => void load(), markSeen, remove };
 }
 
 const LABEL: Record<Reply["rsvp_status"], string> = { attending: "Coming", maybe: "Maybe", declined: "Can't come", waitlist: "Waiting list", invited: "Not replied" };

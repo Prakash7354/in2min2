@@ -1,6 +1,8 @@
 # Guest list, from the start of planning
 
-**Stage 1 agreed and built 14 December 2026. 0029 run on the live project 14 December.** Picture: `docs/mockups/guest-list-1.png`. The earlier notes are further down; where they differ, this part wins.
+**Stage 1 agreed and built 14 December 2026. 0029 run on the live project 14 December.**
+
+**Stage 2 built 14 December:** a warning in Check before you send when the list (or the expected number) is more than the plan holds. Picture: `docs/mockups/guest-list-1.png`. The earlier notes are further down; where they differ, this part wins.
 
 ## Stage 1: what we build
 Owner's rule: **everything works without a guest list; a host who has one starts from it.**
