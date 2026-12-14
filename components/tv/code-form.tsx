@@ -15,6 +15,8 @@ export function TvCodeForm({ code = "", error }: { code?: string; error?: string
         <div className="flex flex-wrap justify-center gap-4">
           <button type="submit" name="show" value="wheel" className="min-w-56 rounded-2xl bg-[#ffb627] px-8 py-4 text-[clamp(20px,2.6vw,30px)] font-extrabold text-[#0b1530]">Photo wheel</button>
           <button type="submit" name="show" value="slideshow" className="min-w-56 rounded-2xl border-2 border-white/60 px-8 py-4 text-[clamp(20px,2.6vw,30px)] font-bold text-white">Slideshow</button>
+          {/* On a phone this comes first: a guest there wants to watch and add, not be the big screen. */}
+          <button type="submit" name="show" value="phone" className="w-full rounded-2xl bg-[#19a9a8] px-8 py-4 text-[clamp(20px,2.6vw,30px)] font-extrabold text-[#0b1530] [@media(pointer:coarse)_and_(max-width:600px)]:order-first">I’m on my phone: watch and add photos</button>
         </div>
         <p className="m-0 text-[clamp(14px,1.6vw,20px)] text-[#9fb2d0]">The TV and the phones do not need the same wifi. Each one only needs internet.</p>
         <p className="m-0 text-[clamp(14px,1.6vw,20px)] text-[#9fb2d0]">The code is the last part of your invitation link. It is on your invitation link: in2min2.com/e/<b>code</b></p>

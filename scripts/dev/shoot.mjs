@@ -54,6 +54,7 @@ const w = plan.width ?? 390, h = plan.height ?? 844;
 await send("Page.enable");
 await send("Runtime.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: w < 700 });
+if (plan.touch) await send("Emulation.setTouchEmulationEnabled", { enabled: true });
 if (plan.ua) await send("Emulation.setUserAgentOverride", { userAgent: plan.ua });
 await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: plan.dark === false ? "light" : "dark" }, { name: "prefers-reduced-motion", value: plan.reduced ? "reduce" : "no-preference" }] });
 

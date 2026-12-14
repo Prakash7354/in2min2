@@ -15,7 +15,7 @@ function blockText(b: Block): string {
   if ("tip" in b) return `Tip: ${clean(b.tip)}`;
   if ("warn" in b) return `Note: ${clean(b.warn)}`;
   if ("qr" in b) return clean(b.caption);
-  return b.table.map((r) => r.join(" | ")).join("\n");
+  return b.table.map((r) => r.map(clean).join(" | ")).join("\n");
 }
 
 export function llmsFullText(now: number): string {

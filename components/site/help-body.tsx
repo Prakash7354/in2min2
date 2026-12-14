@@ -45,10 +45,10 @@ export function HelpBody({ blocks }: { blocks: Block[] }) {
           </figure>
         );
         return (
-          <div key={i} className="s-htable" role="region" tabIndex={0} aria-label="Table">
+          <div key={i} className={b.wrap ? "s-htable s-htable-wrap" : "s-htable"} role="region" tabIndex={0} aria-label="Table">
             <table>
-              <thead><tr>{b.table[0].map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-              <tbody>{b.table.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody>
+              <thead><tr>{b.table[0].map((c) => <th key={c} scope="col"><Inline text={c} /></th>)}</tr></thead>
+              <tbody>{b.table.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}><Inline text={c} /></td>)}</tr>)}</tbody>
             </table>
           </div>
         );

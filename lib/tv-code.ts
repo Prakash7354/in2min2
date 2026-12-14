@@ -9,7 +9,8 @@ import { DEMO_CODE } from "@/lib/tv-demo";
 import { resolveShortCode } from "@/lib/short-code";
 import { wallPath } from "@/lib/photos";
 
-export type TvShow = "wheel" | "slideshow";
+// "phone" is a guest on their own phone (owner, 14 Dec 2026): the photos page, to watch and add.
+export type TvShow = "wheel" | "slideshow" | "phone";
 export type TvTarget = { kind: "demo" } | { kind: "event"; path: string } | { kind: "none"; code: string } | { kind: "slow"; code: string };
 
 export const TV_SLOW = "Too many wrong codes. Please wait a little while, then try again.";
@@ -20,7 +21,7 @@ export function tidyCode(raw: string): string {
   return (raw.trim().toLowerCase().replace(/\s+/g, "").split(/[/?#]/).filter(Boolean).pop() ?? "").slice(0, 24);
 }
 
-export const asShow = (v: string | string[] | undefined): TvShow => (v === "slideshow" ? "slideshow" : "wheel");
+export const asShow = (v: string | string[] | undefined): TvShow => (v === "slideshow" || v === "phone" ? v : "wheel");
 
 export async function tvTarget(raw: string, show: TvShow): Promise<TvTarget> {
   const code = tidyCode(raw);
@@ -28,5 +29,6 @@ export async function tvTarget(raw: string, show: TvShow): Promise<TvTarget> {
   const hit = code ? await resolveShortCode(code) : null;
   if (hit === "slow") return { kind: "slow", code };
   if (!hit) return { kind: "none", code };
+  if (show === "phone") return { kind: "event", path: wallPath(hit.type, hit.slug) };
   return { kind: "event", path: wallPath(hit.type, hit.slug, null, "tv", show === "wheel" ? "wheel" : undefined) };
 }

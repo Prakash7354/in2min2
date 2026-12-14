@@ -23,7 +23,7 @@ export type Block =
   | { tip: string }
   | { warn: string }
   | { qr: string; caption: string }   // a QR code that opens `qr` (a full address)
-  | { table: string[][] };
+  | { table: string[][]; wrap?: boolean };   // wrap: a table of words, not of numbers
 
 export type Group = { key: string; title: string; line: string };
 
@@ -606,21 +606,76 @@ export const ARTICLES: Article[] = [
     summary: "Open the TV wheel or slideshow on a laptop or smart TV, and print table cards.",
     also: "wheel slideshow screen big projector table cards print",
     body: [
+      { h: "Who uses which address" },
+      { wrap: true, table: [
+        ["Who", "Screen", "Address"],
+        ["You, the host", "Your phone", "in2min2.com/new"],
+        ["Guests", "Their own phone", "in2min2.com/e/**code**"],
+        ["TV", "The big screen", "in2min2.com/tv, then the code"],
+      ] },
+      { p: "The **code** is the short code at the end of your link." },
+      { h: "On a smart TV" },
+      { steps: [
+        "Open the TV’s **Internet** or **Browser** app. Not every TV has one.",
+        "Type **in2min2.com/tv**.",
+        "Type your event’s code.",
+        "Press **Photo wheel** or **Slideshow**.",
+      ] },
+      { tip: "In **Photos**, under **On the day**, tap **Short TV address** to copy these words and send them to whoever runs the TV." },
+      { h: "With a laptop plugged into the TV" },
       { steps: [
         "Open **Photos**, then find **On the day**.",
         "Tap **TV wheel** (photos turning in the sky) or **TV slideshow** (one photo at a time).",
-        "On a smart TV, open its **Internet** or **Browser** app (not every TV has one) and type **in2min2.com/tv**. Then type your event’s code (the short code at the end of your link, in2min2.com/e/**code**) and press **Photo wheel** or **Slideshow**. Tap **Short TV address** in Photos to copy these words and send them to whoever runs the TV.",
-        "If the code is typed wrongly many times, the TV asks you to wait a little before trying again.",
-        "Or plug a laptop into the venue’s TV, open the **TV wheel** or **TV slideshow** link on it, and press **Full screen**.",
-        "Tap **Print table cards** for cards with a QR code, four to a page. Guests scan to add photos.",
+        "Press **Full screen**.",
       ] },
-      { p: "**Do the TV and phones need the same wifi?** No. The TV, your phone and your guests’ phones only each need an internet connection. Guests can use their own mobile data. The venue’s wifi only matters for the TV, so check it works before the day." },
-      { p: "TVs have no camera, so the screen also shows the short address guests can type, as well as the QR code. Private events don’t have a short TV address yet: use the **TV wheel** or **TV slideshow** link from Photos." },
-      { p: "Want to see it first? Open the browser on a TV or laptop, type **in2min2.com/tv** and then **demo**. Then open **in2min2.com/e/demo** on your phone and tap a picture. It turns up on the TV. There is also a page for it at in2min2.com/try." },
-      { p: "New photos and comments appear on the screen as guests add them. Each photo keeps its own shape: on a wide screen two upright photos show side by side." },
-      { tip: "Try it at home first. Check the venue’s wifi on the day." },
+      { h: "Table cards" },
+      { p: "Tap **Print table cards** for cards with a QR code, four to a page. Guests scan one to add photos." },
+      { h: "Good to know" },
+      { list: [
+        "The TV and the phones **do not need the same wifi**. Each one only needs internet. Check the venue’s wifi for the TV before the day.",
+        "Guests can use their own mobile data.",
+        "The screen shows a QR code and a short address, for guests to add photos.",
+        "New photos and comments appear as guests add them. On a wide screen, two upright photos show side by side.",
+        "Private events don’t have a short TV address yet: use the **TV wheel** or **TV slideshow** link from **Photos**.",
+        "If the code is typed wrongly many times, the screen asks you to wait a little.",
+      ] },
+      { h: "Try it first" },
+      { p: "Type **in2min2.com/tv** on a TV or laptop, then **demo**. Open **in2min2.com/e/demo** on your phone and tap a picture. It turns up on the TV." },
     ],
-    related: ["photos-wall", "qr-code"],
+    related: ["watch-and-add-photos", "photos-wall", "qr-code"],
+  },
+  {
+    slug: "watch-and-add-photos", group: "photos", title: "Guests: watch the photos on your phone and add yours",
+    summary: "See the photo wheel on your own phone and add your photos, while the big screen carries on.",
+    also: "guest upload phone wheel tv far scan qr code add picture",
+    body: [
+      { wrap: true, table: [
+        ["You want to", "Open this on", "Address"],
+        ["Watch and add photos", "Your own phone", "in2min2.com/e/**code**"],
+        ["Show photos to the room", "The TV or big screen", "in2min2.com/tv, then the code"],
+      ] },
+      { p: "The **code** is on the big screen, under the QR code, and at the end of the host’s link. You don’t need an app or an account." },
+      { h: "Add your photos" },
+      { steps: [
+        "Open the host’s link, or type **in2min2.com/e/** and then the code.",
+        "On the day, tap **Live** at the top.",
+        "Tap **Add your photos**.",
+        "Choose your photos. They join the wheel, on your phone and on the big screen.",
+      ] },
+      { h: "If you are already at in2min2.com/tv on your phone" },
+      { list: [
+        "Type the code, then tap **I’m on my phone: watch and add photos**.",
+        "If your phone is showing the TV screen, tap **Add your photos** at the bottom.",
+      ] },
+      { h: "Good to know" },
+      { list: [
+        "There is no need to scan the QR code on the big screen if it is too far away.",
+        "Photos can usually be added from midnight on the day. The host may open them earlier.",
+        "The host chooses how many photos each phone can add.",
+        "For a private event, use the personal link the host sent you, or scan a table card.",
+      ] },
+    ],
+    related: ["tv-and-table-cards", "photos-wall"],
   },
   {
     slug: "photos-kept", group: "photos", title: "How long are photos kept, and how do I save them?",
@@ -901,5 +956,5 @@ export function plainText(blocks: Block[]): string {
   const strip = (s: string) => s.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   return blocks.map((b) =>
     "p" in b ? strip(b.p) : "h" in b ? strip(b.h) : "steps" in b ? b.steps.map(strip).join(" ") : "list" in b ? b.list.map(strip).join(" ")
-      : "tip" in b ? strip(b.tip) : "warn" in b ? strip(b.warn) : "qr" in b ? strip(b.caption) : b.table.map((r) => r.join(" ")).join(" ")).join(" ");
+      : "tip" in b ? strip(b.tip) : "warn" in b ? strip(b.warn) : "qr" in b ? strip(b.caption) : b.table.map((r) => r.map(strip).join(" ")).join(" ")).join(" ");
 }

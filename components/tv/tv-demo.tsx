@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { QrCode } from "@/components/qr-code";
 import { FullScreenButton } from "@/components/tv/full-screen";
+import { PhoneAdd } from "@/components/tv/phone-add";
 import { eventVars } from "@/components/event/event-view";
 import { eventFontVariables } from "@/components/event/fonts";
 import { PhotoWheel } from "@/components/photos/photo-wheel";
@@ -132,6 +133,7 @@ export function TvDemo({ origin, show = "wheel" }: { origin: string; show?: TvSh
             <p className="ev-tvQrLine">or go to {host}/e/{DEMO_CODE}</p>
           </div>
         </div>
+        <PhoneAdd href={`/e/${DEMO_CODE}`} label="Send a picture" />
         <FullScreenButton full={full} awake={!idle} />
       </div>
     </main>

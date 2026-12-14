@@ -3325,3 +3325,21 @@ button.ev-btn { cursor: pointer; }
 .ev-bestSample { aspect-ratio: 1; border-radius: 10px; overflow: hidden; }
 .ev-bestSample img { width: 100%; height: 100%; object-fit: cover; }
 .ev-bestSample > span, .ev-bestBlank > span { position: absolute; right: 4px; bottom: 4px; padding: 1px 6px; border-radius: 999px; background: rgb(0 0 0 / 0.45); color: #fff; font-size: 12px; }
+
+/* A TV page on a phone (14 Dec 2026, components/tv/phone-add.tsx): a button to add photos, no QR codes
+   (a phone can't scan its own screen). Small touch screens only, so TVs and laptops are unchanged. */
+.ev-tvPhoneAdd, .ev-tvOnPhone { display: none; }
+@media (hover: none) and (pointer: coarse) and (max-width: 600px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
+  .ev-tvPhoneAdd {
+    display: flex; align-items: center; gap: 10px; position: absolute; z-index: 20; left: 50%; transform: translateX(-50%);
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding: 14px 24px; border-radius: 999px; white-space: nowrap;
+    background: #ffb627; color: #0b1530; font: 800 18px/1.2 system-ui, sans-serif; text-decoration: none; box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.6);
+  }
+  .ev-tvPhoneAdd svg { width: 22px; height: 22px; flex: none; }
+  .ev-tvOnPhone { display: block; }
+  /* Full screen goes too: it covers the title on a phone, and iPhones can't do it. */
+  .ev-tvOnScreen, .ev-tvCorner, .ev-tvSide .ev-tvQr, .ev-slideQr, .ev-tvFull { display: none !important; }
+  .ev-slideBy { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+  .ev-tv[data-cheers="bottom"] .ev-tvPhoneAdd { bottom: calc(var(--band) + 12px); }
+  .ev-tv[data-cheers="right"] .ev-tvPhoneAdd { left: calc((100% - var(--side) - 3vw) / 2); }
+}

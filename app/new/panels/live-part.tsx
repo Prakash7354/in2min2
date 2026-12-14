@@ -52,13 +52,14 @@ export function TvLinks() {
   const tvCode = d.shortPath?.split("/").pop()?.toUpperCase() ?? null;
   const tvHost = origin.replace(/^https?:\/\//, "");
   const tvLine = tvCode && !isPrivate ? `On the TV, open its Internet or Browser app, type ${tvHost}/tv and then the code ${tvCode}` : null;
+  const phoneLine = `Guests on their own phones: ${tvHost}/e/${tvCode}`;
   const wine = "linear-gradient(135deg, var(--tone-burgundy), color-mix(in srgb, var(--tone-burgundy) 55%, #000))";
   if (!link) return null;
   return (
     <Section icon="tv" title="TV and table cards" line={`${tvLine ? "On a smart TV, use the short address below. " : ""}Or run the TV on a laptop plugged into the venue's TV, then press Full screen. The TV and phones only need internet, not the same wifi.${isPrivate ? " These links carry your event's photo key: share them only at the venue." : ""}`}>
       {tvLine && tvCode && (
         <Row icon="tv" tone={wine} label="Short TV address" line={`${tvHost}/tv, then the code ${tvCode}. Tap to copy.`}
-          onClick={async () => b.say((await copyLink(`${tvLine}. Press Photo wheel.`)) === "copied" ? "Copied. You can send it to whoever runs the TV." : "Couldn't copy here.")} end={<span />} />
+          onClick={async () => b.say((await copyLink(`${tvLine}. Press Photo wheel. ${phoneLine}`)) === "copied" ? "Copied. You can send it to whoever runs the TV." : "Couldn't copy here.")} end={<span />} />
       )}
       <Row icon="tv" tone={wine} label="TV wheel" line="Photos turning in the sky" href={linkTo("tv", "wheel") ?? undefined} />
       <Row icon="tv" label="TV slideshow" line="One photo at a time, full screen" href={linkTo("tv") ?? undefined} />

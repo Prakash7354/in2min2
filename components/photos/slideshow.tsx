@@ -15,6 +15,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { QrCode } from "@/components/qr-code";
 import { FullScreenButton } from "@/components/tv/full-screen";
+import { PhoneAdd } from "@/components/tv/phone-add";
 import { fromLine, photoUrl, publicRpc, type PublicWall, type WallPhoto } from "@/lib/photos";
 
 const SHOW_MS = 8000;
@@ -155,7 +156,7 @@ export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText
                 {/* eslint-disable-next-line @next/next/no-img-element -- R2 photo */}
                 <img src={photoUrl(eventId, a.p.id, "p")} alt={a.p.by ? `Photo by ${a.p.by}` : "A guest's photo"}
                   className={`absolute inset-0 size-full object-contain ${motion ? (current.n % 2 ? "tv-zoom-in" : "tv-zoom-out") : ""}`} />
-                {(a.p.by || a.fresh) && <div className="absolute bottom-[4vh] left-[3vw]">{label(a)}</div>}
+                {(a.p.by || a.fresh) && <div className="ev-slideBy absolute bottom-[4vh] left-[3vw]">{label(a)}</div>}
               </>
             )}
           </div>
@@ -185,6 +186,7 @@ export function Slideshow({ type, slug, token, eventId, title, joinUrl, joinText
         </div>
       )}
 
+      <PhoneAdd href={`${joinUrl}#add`} />
       <FullScreenButton full={full} awake={!idle} />
     </div>
   );

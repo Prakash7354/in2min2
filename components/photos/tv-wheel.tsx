@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, useSyncExternalStore } from "react";
 import { QrCode } from "@/components/qr-code";
 import { FullScreenButton } from "@/components/tv/full-screen";
+import { PhoneAdd } from "@/components/tv/phone-add";
 import type { Sky } from "@/lib/catalog";
 import { CheerFloats, MegaphoneIcon, TvCheers } from "@/components/live/cheers";
 import { useLive } from "@/lib/live";
@@ -112,7 +113,8 @@ export function TvWheel({ type, slug, token, eventId, title, joinUrl, joinText, 
               <p className="m-0 text-[clamp(28px,4.5vw,80px)] font-bold leading-tight" style={{ fontFamily: display }}>
                 {photos.length ? "More photos, please!" : "Be the first to add a photo"}
               </p>
-              <p className="m-0 text-[clamp(16px,2vw,34px)] opacity-80">Scan the code with your phone’s camera. No app needed.</p>
+              <p className="ev-tvOnScreen m-0 text-[clamp(16px,2vw,34px)] opacity-80">Scan the code with your phone’s camera. No app needed.</p>
+              <p className="ev-tvOnPhone m-0 text-[clamp(16px,2vw,34px)] opacity-80">Tap the button below. No app needed.</p>
             </div>
           </div>
         )}
@@ -134,6 +136,7 @@ export function TvWheel({ type, slug, token, eventId, title, joinUrl, joinText, 
           </>
         )}
 
+        <PhoneAdd href={`${joinUrl}#add`} />
         <FullScreenButton full={full} awake={!idle} />
       </div>
     </div>

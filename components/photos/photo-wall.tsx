@@ -202,6 +202,12 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
     return () => window.clearInterval(t);
   }, [live, refresh]);
 
+  // From a TV page opened on a phone ("Add your photos", phone-add.tsx): land on the upload button.
+  const loaded = wall !== null && wall !== "error";
+  useEffect(() => {
+    if (loaded && window.location.hash === "#add") wallRef.current?.querySelector("[data-add]")?.scrollIntoView({ block: "center" });
+  }, [loaded]);
+
   async function add(files: FileList | null) {
     if (!files?.length) return;
     try { window.localStorage.setItem("in2min2.name", name.trim()); } catch { /* fine */ }
@@ -350,7 +356,7 @@ export function PhotoWall({ type, slug, token, sensitive, live, motion = true, n
               placeholder="For example, Sita" />
           </label>
           <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => void add(e.target.files)} />
-          <button type="button" className={`${s("btn")} ${s("btnAccent")} ${s("btnBig")}`} disabled={busy || shareLeft === 0}
+          <button type="button" className={`${s("btn")} ${s("btnAccent")} ${s("btnBig")}`} disabled={busy || shareLeft === 0} data-add
             onClick={() => input.current?.click()}>
             <CameraIcon /> {busy ? "Sending…" : sensitive ? "Share a photo or memory" : "Add your photos"}
           </button>
