@@ -5,7 +5,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { TvCodeForm } from "@/components/tv/code-form";
-import { asShow, tidyCode, tvTarget } from "@/lib/tv-code";
+import { asShow, tidyCode, tvTarget, TV_SLOW } from "@/lib/tv-code";
 import { DEMO_CODE } from "@/lib/tv-demo";
 
 export const metadata: Metadata = {
@@ -21,5 +21,6 @@ export default async function TvEntry({ searchParams }: PageProps<"/tv">) {
   const t = await tvTarget(raw, asShow(sp.show));
   if (t.kind === "demo") redirect(`/tv/${DEMO_CODE}?show=${asShow(sp.show)}`);
   if (t.kind === "event") redirect(t.path);
+  if (t.kind === "slow") return <TvCodeForm code={tidyCode(raw)} error={TV_SLOW} />;
   return <TvCodeForm code={tidyCode(raw)} error="We can’t find that code. Please check it and try again." />;
 }

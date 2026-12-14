@@ -6,11 +6,13 @@
 // comes from the builder, because it carries the photo key.
 
 import { DEMO_CODE } from "@/lib/tv-demo";
-import { resolveShortCode } from "@/lib/public-event";
+import { resolveShortCode } from "@/lib/short-code";
 import { wallPath } from "@/lib/photos";
 
 export type TvShow = "wheel" | "slideshow";
-export type TvTarget = { kind: "demo" } | { kind: "event"; path: string } | { kind: "none"; code: string };
+export type TvTarget = { kind: "demo" } | { kind: "event"; path: string } | { kind: "none"; code: string } | { kind: "slow"; code: string };
+
+export const TV_SLOW = "Too many wrong codes. Please wait a little while, then try again.";
 
 // What was typed, made tidy: spaces gone, small letters, and if a whole
 // address was typed (in2min2.com/e/ab3k9) only the code at the end.
@@ -24,6 +26,7 @@ export async function tvTarget(raw: string, show: TvShow): Promise<TvTarget> {
   const code = tidyCode(raw);
   if (code === DEMO_CODE) return { kind: "demo" };
   const hit = code ? await resolveShortCode(code) : null;
+  if (hit === "slow") return { kind: "slow", code };
   if (!hit) return { kind: "none", code };
   return { kind: "event", path: wallPath(hit.type, hit.slug, null, "tv", show === "wheel" ? "wheel" : undefined) };
 }

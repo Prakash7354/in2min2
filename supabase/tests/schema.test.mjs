@@ -206,6 +206,9 @@ await expectError("anon cannot read event_people directly", `select * from event
 [pe] = await q(`select public_event('wedding','meenu-jose', $1) as p`, [g1.invite_token]);
 ok("invited guest's link shows Mehndi too", pe.p.sub_events.length === 2);
 ok("guest's own name on their link", pe.p.guest?.name === "Asha Gurung");
+// 0026: only the server (service key) may look a code up.
+await expectError("the public can't look a short code up directly (0026)", `select resolve_short_code('${ev.short_code}')`, /permission denied/);
+await db.exec(`reset role; set role service_role`);
 const [sc] = await q(`select resolve_short_code(short_code) as r from (select $1::text as short_code) x`, [ev.short_code]);
 ok("short code resolves to type/slug", sc.r?.type === "wedding" && sc.r?.slug === "meenu-jose");
 
@@ -1178,6 +1181,42 @@ await db.exec(`reset role; update tv_demo_picks set created_at = now() - interva
 await as(null);
 ok("old pictures are cleared and don't show on the TV", (await demoSend("bd-friends-hats-s", demoB)).ok === true && (await q(`select count(*)::int as n from (select tv_demo_list() r) t, jsonb_array_elements(t.r)`))[0].n === 1);
 await db.exec(`reset role; delete from tv_demo_picks`);
+
+{ // its own names
+console.log("Short code limit (0026):");
+await db.exec(`reset role`);
+const [page] = await q(`select short_code, slug from events where status = 'published' limit 1`);
+ok("there is a published event to look up", !!page);
+const who = (c) => c.repeat(64);
+const find = async (code, visitor) => (await q(`select find_short_code($1, $2) as r`, [code, visitor]))[0].r;
+await as(null);
+await expectError("the public can't call the limited lookup", `select find_short_code('abcde', '${who("a")}')`, /permission denied/);
+await expectError("…or the old lookup", `select resolve_short_code('abcde')`, /permission denied/);
+await expectError("…or read the wrong codes", `select * from short_code_misses`, /permission denied/);
+await as(A);
+await expectError("a signed-in host can't call it either", `select find_short_code('abcde', '${who("a")}')`, /permission denied/);
+await expectError("…or read the wrong codes", `select * from short_code_misses`, /permission denied/);
+await db.exec(`reset role; delete from short_code_misses; set role service_role`);
+ok("the server finds a right code, capitals too", (await find(page.short_code.toUpperCase(), who("a")))?.slug === page.slug);
+ok("a wrong code gives nothing", (await find("zzz00", who("a"))) === null);
+for (let i = 0; i < 20; i++) await find("zzz00", who("a"));
+ok("the same wrong code again is counted once", (await q(`select count(*)::int as n from short_code_misses`))[0].n === 1);
+for (let i = 1; i < 10; i++) await find(`zzz0${i}`, who("a"));
+ok("after 10 different wrong codes the visitor is told to slow down", (await find("zzz99", who("a")))?.slow === true);
+ok("…even with a right code, so a lucky guess shows nothing", (await find(page.short_code, who("a")))?.slow === true);
+ok("another visitor is not affected", (await find(page.short_code, who("b")))?.slug === page.slug);
+for (let i = 0; i < 30; i++) await find(page.short_code, who("b"));
+ok("right codes are never counted", (await q(`select count(*)::int as n from short_code_misses where visitor = '${who("b")}'`))[0].n === 0);
+await db.exec(`reset role; update short_code_misses set created_at = now() - interval '11 minutes'; set role service_role`);
+ok("10 minutes later they can try again", (await find(page.short_code, who("a")))?.slug === page.slug);
+await db.exec(`reset role; insert into short_code_misses (visitor, code, created_at) select '${who("a")}', 'old' || g, now() - interval '2 hours' from generate_series(1, 30) g; set role service_role`);
+ok("40 different wrong codes in a day is the most", (await find(page.short_code, who("a")))?.slow === true);
+await db.exec(`reset role; update short_code_misses set created_at = now() - interval '25 hours'; set role service_role`);
+ok("after a day it starts again", (await find(page.short_code, who("a")))?.slug === page.slug);
+ok("…and the old wrong codes are deleted", (await q(`select count(*)::int as n from short_code_misses`))[0].n === 0);
+ok("a visitor value that isn't a scrambled one is refused", (await find(page.short_code, "1.2.3.4")) === null);
+await db.exec(`reset role`);
+}
 
 // For practising a restore without real data: BACKUP_SAMPLE=/path/file.json npm run test:db
 if (process.env.BACKUP_SAMPLE) fs.writeFileSync(process.env.BACKUP_SAMPLE, JSON.stringify(snap));

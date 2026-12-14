@@ -106,6 +106,12 @@ export default function Privacy() {
           ["Legal reason", "Legitimate interests: keeping the service safe."],
           ["How long", "A few days."],
         ] },
+        { what: "Wrong event codes", lines: [
+          ["What", "If someone types or opens a short event code that doesn’t exist, we keep that code with a scrambled form of their internet address."],
+          ["Why", "To stop people guessing codes until they find somebody’s page."],
+          ["Legal reason", "Legitimate interests: keeping events private."],
+          ["How long", "About a day."],
+        ] },
       ]} />
 
       <h2 id="never">3. What we never do</h2>

@@ -59,7 +59,7 @@ export const SERVICES: Service[] = [
 
 // Names only, never values. Set with: npx wrangler secret put NAME
 export const SECRET_NAMES: { name: string; for: string }[] = [
-  { name: "SUPABASE_SECRET_KEY", for: "Nightly backup and the new-enquiry alert" },
+  { name: "SUPABASE_SECRET_KEY", for: "Nightly backup, the new-enquiry alert and the limit on guessing short codes" },
   { name: "ALERT_EMAIL", for: "Where the safety job's alert emails go" },
   { name: "GEMINI_API_KEY", for: "The AI writer" },
   { name: "RESEND_API_KEY", for: "Sending your replies from /admin" },

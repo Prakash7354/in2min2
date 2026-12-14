@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { TvDemo } from "@/components/tv/tv-demo";
 import { TvCodeForm } from "@/components/tv/code-form";
 import { siteOrigin } from "@/lib/public-wall";
-import { asShow, tvTarget } from "@/lib/tv-code";
+import { asShow, tvTarget, TV_SLOW } from "@/lib/tv-code";
 
 export const metadata: Metadata = { title: "Photos on a TV · in2min2", robots: { index: false, follow: false } };
 
@@ -14,6 +14,7 @@ export default async function TvByCode({ params, searchParams }: PageProps<"/tv/
   const { code } = await params;
   const t = await tvTarget(decodeURIComponent(code), asShow((await searchParams).show));
   if (t.kind === "event") redirect(t.path);
+  if (t.kind === "slow") return <TvCodeForm code={t.code} error={TV_SLOW} />;
   if (t.kind === "none") return <TvCodeForm code={t.code} error="We can't find that code. Please check it and try again." />;
   return <TvDemo origin={await siteOrigin()} show={asShow((await searchParams).show)} />;
 }

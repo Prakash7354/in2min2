@@ -217,6 +217,8 @@ http.createServer((req, res) => {
       return send({ ok: true, status: g.rsvp_status, name: g.full_name, party_size: g.party_size, token: g.invite_token });
     }
     if (u.pathname === "/rest/v1/rpc/resolve_short_code") return send({ type: "wedding", slug: "meenu-jose" });
+    // 0026, asked only when `next dev` has SUPABASE_SECRET_KEY set: "zzzzz" shows the "slow down" answer.
+    if (u.pathname === "/rest/v1/rpc/find_short_code") return send(args.p_code === "zzzzz" ? { slow: true } : args.p_code === "wrong" ? null : { type: "wedding", slug: "meenu-jose" });
     if (u.pathname === "/rest/v1/rpc/event_usage") {
       const sum = (f) => guests.filter(f).reduce((n, g) => n + g.party_size, 0);
       const people = sum((g) => ["invited", "attending", "maybe"].includes(g.rsvp_status)), attending = sum((g) => g.rsvp_status === "attending");

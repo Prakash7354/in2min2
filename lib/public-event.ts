@@ -155,9 +155,3 @@ export const getPublicEvent = cache(async (type: string, slug: string, token?: s
     cards: Object.fromEntries(Object.entries(cardKeysOf(features.settings?.cards)).map(([k, key]) => [k, mediaUrl(key)!])),
   };
 });
-
-export const resolveShortCode = cache(async (code: string): Promise<{ type: string; slug: string } | null> => {
-  if (!/^[a-z0-9]{3,12}$/i.test(code)) return null;
-  const r = await rpc<{ type: string; slug: string } | null>("resolve_short_code", { p_code: code });
-  return r.ok ? r.data : null;
-});
