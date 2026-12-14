@@ -7,7 +7,8 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { HelpSearch, type HelpEntry } from "@/components/site/help-search";
-import { ARTICLES, GROUPS, HELP_EMAIL } from "@/lib/help";
+import { ARTICLES, GROUPS, HELP_EMAIL, bodyOf, plainText } from "@/lib/help";
+import { words } from "@/lib/help-search";
 import { SITE } from "@/lib/site-facts";
 import "../site.css";
 
@@ -17,10 +18,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/help" },
 };
 
+// When the page was made (at build time), for date-based wording.
+function madeAt(): number {
+  return Date.now();
+}
+
 export default function HelpPage() {
+  // Each article's own words are searched too; each word is sent once.
+  const now = madeAt();
   const entries: HelpEntry[] = ARTICLES.map((a) => ({
-    slug: a.slug, group: a.group, title: a.title, summary: a.summary,
-    text: `${a.title} ${a.summary} ${a.also ?? ""}`.toLowerCase(),
+    slug: a.slug, group: a.group, title: a.title, summary: a.summary, also: a.also ?? "",
+    body: [...new Set(words(plainText(bodyOf(a, now))))].join(" "),
   }));
   const jsonLd = {
     "@context": "https://schema.org",

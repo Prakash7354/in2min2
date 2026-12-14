@@ -741,6 +741,18 @@
 .s-hmore ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .s-hmore a { display: block; padding: 14px 16px; border-radius: 16px; background: var(--s-card); box-shadow: var(--s-shadow); color: var(--s-navy); font-weight: 700; text-decoration: none; }
 .s-hmore a:hover { color: var(--s-teal-deep); }
+.s-hfound { margin-top: 18px; }
+.s-hfound > .s-btn { margin: 6px 0 10px; }
+.s-hgroup li a small { color: var(--s-teal-deep); font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.s-hcount a { color: var(--s-teal-deep); font-weight: 700; }
+.s-hnext { display: flex; align-items: center; gap: 14px; margin-top: 30px; padding: 18px 16px; border-radius: 22px; background: var(--s-mint); box-shadow: inset 0 0 0 2px var(--s-teal-deep), var(--s-shadow); color: var(--s-navy); text-decoration: none; }
+.s-hnext > svg { flex: none; width: 24px; height: 24px; margin-left: auto; color: var(--s-teal-deep); }
+.s-hnexticon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 999px; background: var(--s-teal-deep); color: #fff; }
+.s-hnexticon svg { width: 28px; height: 28px; }
+.s-hnextwords { display: grid; gap: 2px; min-width: 0; }
+.s-hnextwords small { color: var(--s-teal-deep); font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.s-hnextwords b { font-family: var(--font-display); font-size: 21px; line-height: 1.2; }
+.s-hnextwords span { color: var(--s-muted); font-size: 15px; line-height: 1.4; }
 .s-hupdated { margin: 8px 0 0; font-size: 14.5px; color: var(--s-muted); }
 
 /* Try it on a TV (owner, 29 Nov 2026): the wheel on a TV beside a phone, the

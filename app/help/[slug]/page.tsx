@@ -8,7 +8,8 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { HelpBody } from "@/components/site/help-body";
-import { ARTICLES, HELP_EMAIL, HELP_UPDATED, articleOf, bodyOf, groupOf, plainText } from "@/lib/help";
+import { ARTICLES, HELP_EMAIL, HELP_UPDATED, articleOf, bodyOf, groupOf, plainText, type NextStep } from "@/lib/help";
+import { Icon } from "@/components/icons";
 import { SITE } from "@/lib/site-facts";
 import { SHARE_IMAGE } from "@/lib/site-share";
 import AppLink from "@/components/site/app-link";
@@ -31,6 +32,21 @@ export async function generateMetadata({ params }: PageProps<"/help/[slug]">): P
   };
 }
 
+// The one thing to do or read next, as one big button.
+function NextCard({ next }: { next: NextStep }) {
+  const article = next.to.startsWith("/") ? null : articleOf(next.to);
+  const line = article ? `Read: ${article.title}` : next.to.startsWith("/new") ? "Opens in2min2" : next.to === "/tv" ? "Opens in2min2.com/tv" : "Opens the contact form";
+  const inside = (
+    <>
+      <span className="s-hnexticon"><Icon name={next.icon} /></span>
+      <span className="s-hnextwords"><small>Next step</small><b>{next.do}</b><span>{line}</span></span>
+      <Icon name="next" />
+    </>
+  );
+  if (next.to.startsWith("/new")) return <AppLink href={next.to} className="s-hnext">{inside}</AppLink>;
+  return <Link href={article ? `/help/${next.to}` : next.to} className="s-hnext">{inside}</Link>;
+}
+
 // When the page was made (at build time), for date-based wording.
 function madeAt(): number {
   return Date.now();
@@ -41,7 +57,7 @@ export default async function HelpArticle({ params }: PageProps<"/help/[slug]">)
   if (!a) notFound();
   const blocks = bodyOf(a, madeAt());
   const group = groupOf(a.group);
-  const related = (a.related ?? []).map(articleOf).filter((x) => !!x);
+  const related = (a.related ?? []).filter((slug) => slug !== a.next.to).map(articleOf).filter((x) => !!x);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -65,6 +81,7 @@ export default async function HelpArticle({ params }: PageProps<"/help/[slug]">)
             <h1 className="s-h1 s-h1-kind">{a.title}</h1>
             <p className="s-lead">{a.summary}</p>
             <HelpBody blocks={blocks} />
+            <NextCard next={a.next} />
             <p className="s-hupdated">Updated {HELP_UPDATED}</p>
 
             <div className="s-hstuck">
@@ -78,7 +95,7 @@ export default async function HelpArticle({ params }: PageProps<"/help/[slug]">)
                 <ul>{related.map((r) => <li key={r.slug}><Link href={`/help/${r.slug}`}>{r.title}</Link></li>)}</ul>
               </nav>
             )}
-            <p className="s-btnrow"><AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink><Link href="/help" className="s-btn s-btn-line">All help</Link></p>
+            <p className="s-btnrow">{!a.next.to.startsWith("/new") && <AppLink href="/new" className="s-btn s-btn-go">Start free</AppLink>}<Link href="/help" className="s-btn s-btn-line">All help</Link></p>
           </div>
         </section>
       </main>

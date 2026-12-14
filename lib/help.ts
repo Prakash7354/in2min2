@@ -10,6 +10,7 @@
 // Inline marks in text: **bold** and [label](/path).
 
 import { FESTIVE_UNTIL, PLANS, formatPence, plan } from "@/lib/catalog";
+import type { IconName } from "@/components/icons";
 import type { StepIconKey } from "@/components/site/step-icon";
 
 export const HELP_UPDATED = "14 December 2026";
@@ -35,7 +36,11 @@ export type Article = {
   also?: string;                 // extra search words
   body: Block[] | ((now: number) => Block[]);
   related?: string[];            // slugs
+  next: NextStep;                // the one thing to do or read next
 };
+
+// `to` is another article's slug, or a page such as /new.
+export type NextStep = { do: string; to: string; icon: IconName };
 
 export const GROUPS: Group[] = [
   { key: "start", title: "Getting started", line: "Your first invitation, in two minutes" },
@@ -58,6 +63,7 @@ export const ARTICLES: Article[] = [
     slug: "what-is-in2min2", group: "start", title: "What is in2min2, and how does it work?",
     summary: "A beautiful invitation and event page in about two minutes, with replies and photos in one place.",
     also: "about explain intro overview",
+    next: { do: "Make your first invitation", to: "first-invitation", icon: "envelope" },
     body: [
       { p: "in2min2 makes organising your event simple. You answer a few quick questions, pick a look, and we write the words for you. You then share **one link** on WhatsApp, Viber, text or email." },
       { h: "What your guests get" },
@@ -81,6 +87,7 @@ export const ARTICLES: Article[] = [
     slug: "first-invitation", group: "start", title: "Make your first invitation in 2 minutes",
     summary: "Pick your kind of event, answer a few questions, check the words and publish.",
     also: "begin create new start tutorial",
+    next: { do: "Publish it and get your link", to: "publish-your-invitation", icon: "link" },
     body: [
       { steps: [
         "Open [in2min2.com/new](/new) and tap what you are celebrating, for example **Birthday** or **Wedding**.",
@@ -100,6 +107,7 @@ export const ARTICLES: Article[] = [
     slug: "account-needed", group: "start", title: "Do I need an account to start?",
     summary: "No. You only sign in when you publish or use the AI writer. Guests never need one.",
     also: "register login sign up guests account",
+    next: { do: "Start your invitation", to: "/new", icon: "envelope" },
     body: [
       { p: "You can open the builder, answer the questions, change the look and preview your invitation **without signing in**." },
       { p: "You sign in when you:" },
@@ -114,6 +122,7 @@ export const ARTICLES: Article[] = [
     slug: "sign-in", group: "start", title: "Sign in with an email code (what to do if it doesn’t arrive)",
     summary: "We email you a 6-digit code. No password to remember.",
     also: "login code email not received spam promotions captcha",
+    next: { do: "Open your invitation", to: "/new?signin=1", icon: "user" },
     body: [
       { steps: [
         "Tap **Sign in**. Type your email address.",
@@ -135,6 +144,7 @@ export const ARTICLES: Article[] = [
     slug: "which-kind", group: "start", title: "Which kind of event should I pick?",
     summary: "Pick the nearest one. Each kind has its own questions, colours and ready-made words.",
     also: "diwali eid holi vaisakhi lunar new year type category choose",
+    next: { do: "Start your invitation", to: "/new", icon: "envelope" },
     body: [
       { p: "Pick the kind that is closest to your day. It sets suggested colours, questions and words. You can change it later in **Settings**." },
       { table: [
@@ -158,6 +168,7 @@ export const ARTICLES: Article[] = [
     slug: "write-with-ai", group: "words", title: "How to write your invitation words with AI",
     summary: "Choose a language and a tone, tap Let the AI write, then check every word.",
     also: "artificial intelligence generate text writer",
+    next: { do: "Choose colours and style", to: "colours-and-style", icon: "palette" },
     body: [
       { steps: [
         "On Home, tap **Invitation words**.",
@@ -177,6 +188,7 @@ export const ARTICLES: Article[] = [
     slug: "write-your-own", group: "words", title: "Change or write the words yourself",
     summary: "Every box is yours to edit. Type your own words at any time.",
     also: "edit text type own writing",
+    next: { do: "Choose colours and style", to: "colours-and-style", icon: "palette" },
     body: [
       { steps: [
         "Tap **Invitation words**.",
@@ -192,6 +204,7 @@ export const ARTICLES: Article[] = [
     slug: "parents-names", group: "words", title: "Add “Daughter of / Son of” and the parents’ names",
     summary: "For weddings, engagements, Pasni, Bratabandha and birthdays: show whose son or daughter someone is, as on printed cards.",
     also: "daughter of son of parents families names wedding card family line grandson reception",
+    next: { do: "Add the date, time and place", to: "date-time-place", icon: "calendar" },
     body: [
       { p: "Many printed invitations say “Daughter of Mr and Mrs …” and “Son of Mr and Mrs …”. You can do the same. It shows under the names, on the card and on the page." },
       { steps: [
@@ -209,6 +222,7 @@ export const ARTICLES: Article[] = [
     slug: "language-choice", group: "words", title: "Choose a language, or use two languages",
     summary: "English and Nepali are ready. Choose English, your language, or both on one invitation.",
     also: "nepali hindi punjabi gujarati bengali tamil tagalog polish translate bilingual",
+    next: { do: "Let the AI write the words", to: "write-with-ai", icon: "sparkle" },
     body: [
       { steps: [
         "Tap **Invitation words**.",
@@ -225,6 +239,7 @@ export const ARTICLES: Article[] = [
     slug: "who-wrote-it", group: "words", title: "Why does it say who wrote each box (AI, you, ready-made)?",
     summary: "A small label shows if the words came from the AI, from you, or were ready-made.",
     also: "colour label violet green grey",
+    next: { do: "See what guests will see", to: "preview-as-guest", icon: "eye" },
     body: [
       { p: "Each box on **Invitation words** has a small label so you always know where the words came from:" },
       { list: [
@@ -242,6 +257,7 @@ export const ARTICLES: Article[] = [
     slug: "colours-and-style", group: "look", title: "Change the colours and style",
     summary: "In Look you can change colours, background, border, letters and layout.",
     also: "theme design palette font border background layout",
+    next: { do: "Add your photo", to: "add-photo", icon: "camera" },
     body: [
       { steps: [
         "On Home, tap **Look**.",
@@ -259,6 +275,7 @@ export const ARTICLES: Article[] = [
     slug: "add-photo", group: "look", title: "Add your photo and choose its shape",
     summary: "Add a photo in Look, then pick a shape such as arch, heart, polaroid, oval, fade, curve or scattered.",
     also: "picture image upload frame",
+    next: { do: "Set up the envelope", to: "envelope-settings", icon: "envelope" },
     body: [
       { steps: [
         "Tap **Look**, then **Photos at the top**.",
@@ -276,6 +293,7 @@ export const ARTICLES: Article[] = [
     slug: "envelope-settings", group: "look", title: "Turn the envelope on or off, and change its colour",
     summary: "Guests can open an envelope with their name on it before they see the invitation.",
     also: "seal stamp flap opening animation portrait landscape tall shape sparkle sparks petals glow scene surprise",
+    next: { do: "Choose music", to: "music", icon: "music" },
     body: [
       { steps: [
         "Tap **Look**, then **Envelope**.",
@@ -296,6 +314,7 @@ export const ARTICLES: Article[] = [
     slug: "music", group: "look", title: "Choose music (and why it starts after a tap)",
     summary: "Pick a gentle tune under Look › Music. It plays once the guest taps.",
     also: "song sound audio tune play",
+    next: { do: "See what guests will see", to: "preview-as-guest", icon: "eye" },
     body: [
       { steps: ["Tap **Look**, then **Music**.", "Pick a tune from the list.", "To have no music, choose the option that says so, or leave music off."] },
       { p: "Phones do not allow a page to make a sound until the guest has touched the screen. That is why the music starts when the guest taps the envelope." },
@@ -307,6 +326,7 @@ export const ARTICLES: Article[] = [
     slug: "preview-as-guest", group: "look", title: "See what guests will see before you publish",
     summary: "Tap Preview to see the invitation and the full page as a guest does.",
     also: "test check demo",
+    next: { do: "Publish your invitation", to: "publish-your-invitation", icon: "link" },
     body: [
       { steps: [
         "Tap the little card at the bottom, marked **Preview**.",
@@ -323,7 +343,8 @@ export const ARTICLES: Article[] = [
   {
     slug: "date-time-place", group: "day", title: "Add the date, time and place",
     summary: "In When and where, add the date, start and end time, the venue and parking.",
-    also: "venue address map directions postcode parking",
+    also: "venue address map directions postcode parking change move new date when location",
+    next: { do: "Add a running order for the day", to: "running-order", icon: "list" },
     body: [
       { steps: [
         "On Home, tap **When and where**.",
@@ -342,6 +363,7 @@ export const ARTICLES: Article[] = [
     slug: "running-order", group: "day", title: "Add a running order for the day",
     summary: "List what happens when. Mark meals and add dishes.",
     also: "schedule programme timetable agenda menu dishes food plan print printed pdf order of service",
+    next: { do: "Print your programme", to: "print-programme", icon: "printer" },
     body: [
       { steps: [
         "On Home, under **2 · On the day**, tap **On the day page**, then **Programme**.",
@@ -360,6 +382,7 @@ export const ARTICLES: Article[] = [
     slug: "print-programme", group: "day", title: "Print or save your programme for the day",
     summary: "A four-page card filled in from your event: print it at home, at a print shop, or save it as a PDF.",
     also: "printed printable programme pdf download save paper card fold menu order of service order of the day wedding print shop",
+    next: { do: "Let guests share photos", to: "photos-wall", icon: "images" },
     body: [
       { p: "Your programme fills itself in. The names, date, place and parents come from your invitation. The welcome words, programme and menu come from your **On the day page**. You do not type anything twice." },
       { p: "It has four pages: a front with the names, the programme and the menu inside, and a back with your welcome words and a code that opens your page for photos." },
@@ -394,6 +417,7 @@ export const ARTICLES: Article[] = [
     slug: "announce-news", group: "day", title: "Tell guests news on the day (Announce)",
     summary: "Post a short update, such as running late, the car park is full, or a weather plan.",
     also: "update message notice late weather parking",
+    next: { do: "Let guests share photos", to: "photos-wall", icon: "images" },
     body: [
       { steps: [
         "Publish your page first.",
@@ -412,7 +436,8 @@ export const ARTICLES: Article[] = [
   {
     slug: "publish-your-invitation", group: "share", title: "Publish your invitation and get your link",
     summary: "Tap Publish, check the list, then publish. Your link never changes after that.",
-    also: "go live update change edit after publishing link web address",
+    also: "go live update change edit after publishing link web address lost find my link address",
+    next: { do: "Send your link", to: "share-apps", icon: "share" },
     body: [
       { steps: [
         "On Home, tap **Publish**. You see **Check and publish**.",
@@ -430,6 +455,7 @@ export const ARTICLES: Article[] = [
     slug: "share-apps", group: "share", title: "Share on WhatsApp, Viber, text or email",
     summary: "Use Share, then Send it. Pick WhatsApp, Viber, text, email or Messenger.",
     also: "send whatsapp viber sms messenger facebook copy link",
+    next: { do: "Watch the replies come in", to: "see-replies", icon: "people" },
     body: [
       { steps: [
         "Tap **Share** (after you publish).",
@@ -449,6 +475,7 @@ export const ARTICLES: Article[] = [
     slug: "qr-code", group: "share", title: "Use the QR code on a printed card or poster",
     summary: "Print the QR code so guests can point their phone at it to open your page.",
     also: "scan print poster card",
+    next: { do: "Watch the replies come in", to: "see-replies", icon: "people" },
     body: [
       { steps: ["Tap **Share**.", "Tap **QR code**.", "Print it, or save a picture of it, and add it to a card, a poster or a sign."] },
       { p: "Guests point their phone camera at the code to open the page. There is nothing to install." },
@@ -460,6 +487,7 @@ export const ARTICLES: Article[] = [
     slug: "personal-links", group: "share", title: "Send a personal link to each guest",
     summary: "Each guest gets their own link, with their name on the envelope.",
     also: "invite names envelope named guests token",
+    next: { do: "See who has answered", to: "see-replies", icon: "people" },
     body: [
       { steps: [
         "Tap **Who’s invited**, then choose **Personal**.",
@@ -476,7 +504,8 @@ export const ARTICLES: Article[] = [
   {
     slug: "private-or-google", group: "share", title: "Make your page private, or show it on Google",
     summary: "Private means only guests with their own link. Show on Google is an optional switch.",
-    also: "search seo visible public hide indexed",
+    also: "search seo visible public hide indexed strangers stop seeing who can see only guests password",
+    next: { do: "Send your link", to: "share-apps", icon: "share" },
     body: [
       { p: "Both are switches in **Settings**." },
       { h: "Private event" },
@@ -498,6 +527,7 @@ export const ARTICLES: Article[] = [
     slug: "how-guests-reply", group: "guests", title: "How guests reply (Yes, No, Maybe)",
     summary: "Guests tap Yes, Maybe or No, say how many are coming, and may leave a message.",
     also: "rsvp response answer reply by deadline date",
+    next: { do: "See who is coming", to: "see-replies", icon: "people" },
     body: [
       { p: "On your page, guests see the reply form. They:" },
       { list: ["tap **Yes**, **Maybe** or **No**", "say how many people are coming", "can add a message", "can tick any food needs", "if they tap **No**, can tick **I’ve sent, or I’m sending, a gift** (not offered on memorial pages)"] },
@@ -511,6 +541,7 @@ export const ARTICLES: Article[] = [
     slug: "reply-by-date", group: "guests", title: "Ask guests to reply by a date",
     summary: "Every invitation can say “Please reply by Sat 12 Dec”. Choose 1 week before, 2 weeks before and so on, or pick a date.",
     also: "rsvp deadline reply by date weeks before chase maybe closing date",
+    next: { do: "Send your invitation", to: "share-apps", icon: "share" },
     body: [
       { p: "A reply-by date helps you plan the food, the seating and the numbers. Guests see it in two places: on the **invitation card**, just above the Reply button, and above the reply buttons on the **page**. It is also in the ready-made WhatsApp invitation message, and anyone who said Maybe is asked for a firm answer by that date." },
       { p: "You do not have to do anything. When you choose your date, we set a reply-by date for you: 2 weeks before if your event is a month or more away, then 1 week, 5 days or 3 days before as it gets closer. If your event is less than a week away, no date is set, but you can still choose one." },
@@ -530,6 +561,7 @@ export const ARTICLES: Article[] = [
     slug: "see-replies", group: "guests", title: "See who is coming and copy the list",
     summary: "The Reply dashboard shows every reply, numbered, with totals. Copy the list for the caterer or venue.",
     also: "guest list count total numbered reminder remove",
+    next: { do: "Check the food needs", to: "food-needs", icon: "bowlfood" },
     body: [
       { steps: [
         "Open your event. Once your page is live, **Reply dashboard** is at the top of Home, showing who is coming, maybe and can’t come. Tap it.",
@@ -547,6 +579,7 @@ export const ARTICLES: Article[] = [
     slug: "food-needs", group: "guests", title: "Ask about food needs (vegetarian, halal, allergies and so on)",
     summary: "Guests tick their needs when they reply. You see totals and each person’s needs.",
     also: "diet vegan vegetarian halal gluten nut allergy dairy caterer",
+    next: { do: "See your replies", to: "see-replies", icon: "people" },
     body: [
       { p: "Guests can tick: vegetarian, vegan, halal, gluten-free, nut allergy or dairy-free." },
       { p: "In the **Reply dashboard** the **Food needs** panel shows each need in its own colour with its total (tap one to see who), and each reply carries small icons for that guest’s needs. **Copy the list** includes them for your caterer." },
@@ -560,6 +593,7 @@ export const ARTICLES: Article[] = [
     slug: "limit-guests", group: "guests", title: "Limit how many people can come",
     summary: "Two limits matter: your plan’s people limit, and the venue’s safe capacity.",
     also: "capacity waiting list full maximum places",
+    next: { do: "Check what your plan includes", to: "plans-and-prices", icon: "tag" },
     body: [
       { h: "The venue’s safe capacity" },
       { p: "On **When and where**, fill in **The venue’s safe capacity**. When it is reached, replies stop and a waiting list takes over." },
@@ -572,6 +606,7 @@ export const ARTICLES: Article[] = [
     slug: "add-to-calendar", group: "guests", title: "Guests can add the event to their calendar",
     summary: "An Add to calendar button is on your page and after a Yes. It includes a day-before reminder.",
     also: "ics reminder google apple outlook",
+    next: { do: "Send your invitation", to: "share-apps", icon: "share" },
     body: [
       { p: "Guests see **Add to calendar** on your page and after they tap Yes. It works with Apple, Google and Outlook calendars." },
       { p: "The calendar entry has the date, time and place, and a **reminder the day before**." },
@@ -584,7 +619,8 @@ export const ARTICLES: Article[] = [
   {
     slug: "photos-wall", group: "photos", title: "Let guests share photos and comments",
     summary: "A photo wall opens on the day. Guests add photos from their phone, with no app.",
-    also: "upload gallery wall comments cheers moderate approve hide remove",
+    also: "upload gallery wall comments cheers moderate approve hide remove picture pictures add",
+    next: { do: "Show the photos on a TV", to: "tv-and-table-cards", icon: "tv" },
     body: [
       { p: "Photos open at midnight on the day of your event. To let guests add them earlier, open **Photos** and switch on **Let guests add photos before the day**." },
       { steps: [
@@ -605,6 +641,7 @@ export const ARTICLES: Article[] = [
     slug: "tv-and-table-cards", group: "photos", title: "Show photos on a TV with a QR code",
     summary: "Open the TV wheel or slideshow on a laptop or smart TV, and print table cards.",
     also: "wheel slideshow screen big projector table cards print",
+    next: { do: "Try it: open the TV page", to: "/tv", icon: "play" },
     body: [
       { h: "Who uses which address" },
       { wrap: true, table: [
@@ -648,6 +685,7 @@ export const ARTICLES: Article[] = [
     slug: "watch-and-add-photos", group: "photos", title: "Guests: watch the photos on your phone and add yours",
     summary: "See the photo wheel on your own phone and add your photos, while the big screen carries on.",
     also: "guest upload phone wheel tv far scan qr code add picture",
+    next: { do: "Open the page with your code", to: "/tv", icon: "phone" },
     body: [
       { wrap: true, table: [
         ["You want to", "Open this on", "Address"],
@@ -681,6 +719,7 @@ export const ARTICLES: Article[] = [
     slug: "photos-kept", group: "photos", title: "How long are photos kept, and how do I save them?",
     summary: "They stay while your page is online. Save the ones you want before your page closes.",
     also: "download keep delete storage expire",
+    next: { do: "Check how long your page is online", to: "how-long-online", icon: "hourglass" },
     body: [
       { p: "Photos stay while your page is online. Your plan sets how long that is: see [How long does my page stay online?](/help/how-long-online)." },
       { p: "When your page closes, guests’ photos and details are deleted 30 days later. They cannot be brought back after that." },
@@ -700,6 +739,7 @@ export const ARTICLES: Article[] = [
     slug: "web-app", group: "app", title: "Is there an in2min2 app? What is the web app?",
     summary: "No app store needed. in2min2 opens in your browser, and you can add it to your home screen so it works like an app.",
     also: "app download install app store play store ios android iphone pwa web app home screen",
+    next: { do: "Add it to your home screen", to: "add-to-home-screen", icon: "phone" },
     body: [
       { p: "**You don’t need to download anything.** in2min2 works in the browser on any phone, tablet or computer." },
       { p: "If you like, you can add it to your home screen. It then gets its own icon and opens full-screen, like an app. This is the **web app**. It is the same in2min2, with the same account and the same events." },
@@ -722,6 +762,7 @@ export const ARTICLES: Article[] = [
     slug: "add-to-home-screen", group: "app", title: "Install or add in2min2 to your phone",
     summary: "No app store. Add it once and it opens from its own icon. Follow the numbers.",
     also: "install add to home screen icon shortcut iphone safari android chrome laptop dock",
+    next: { do: "Use it on your computer too", to: "phone-and-computer", icon: "globe" },
     body: [
       { warn: "**Sign in first.** On an iPhone, the home-screen app starts with nothing saved in it, so you sign in again with the same email. An event you have not published yet stays in the browser where you made it. Publish it first, then add in2min2 to your home screen." },
       { h: "iPhone or iPad (Safari)" },
@@ -760,6 +801,7 @@ export const ARTICLES: Article[] = [
     slug: "phone-and-computer", group: "app", title: "Use in2min2 on your phone and your computer",
     summary: "Sign in with the same email on both. Your events are waiting on each.",
     also: "laptop desktop phone sync devices same account switch computer",
+    next: { do: "Open your invitation", to: "/new?signin=1", icon: "user" },
     body: [
       { p: "Your events belong to your account, not to one device. Sign in with the **same email** on your phone and your computer, and both show the same events." },
       { h: "What works well where" },
@@ -781,6 +823,7 @@ export const ARTICLES: Article[] = [
     slug: "remove-the-app", group: "app", title: "Take in2min2 off your phone, or free up space",
     summary: "Press and hold the icon, then remove it. Your events stay in your account.",
     also: "uninstall remove delete app icon free up space storage memory phone full",
+    next: { do: "Delete an event or account too", to: "delete-event-account", icon: "trash" },
     body: [
       { warn: "Removing the icon does **not** delete your events, your account, or your guests’ replies and photos. They stay safe in your account." },
       { h: "iPhone or iPad" },
@@ -810,6 +853,7 @@ export const ARTICLES: Article[] = [
     slug: "plans-and-prices", group: "plans", title: "What is free, and what do the paid plans add?",
     summary: "Free is free for ever. Paid plans add more people and photos, and keep your page online longer.",
     also: "price cost pay free upgrade season keepsake half-year pack people",
+    next: { do: "Start your free invitation", to: "/new", icon: "envelope" },
     body: (now) => {
       const free = plan("popup"); const festive = plan("festive");
       const paid = PLANS.filter((p) => ["season", "half_year", "keepsake"].includes(p.key));
@@ -832,6 +876,7 @@ export const ARTICLES: Article[] = [
     slug: "how-long-online", group: "plans", title: "How long does my page stay online, and how do I close it early?",
     summary: "It depends on your plan. You can close it yourself at any time.",
     also: "close early expire reopen end finish remove offline",
+    next: { do: "Save your photos in time", to: "photos-kept", icon: "images" },
     body: (now) => [
       ...(now < FESTIVE_UNTIL ? [{ p: "Until 31 January 2027, a family page stays online until **90 days after your event**, free." }] : []),
       { list: [
@@ -855,6 +900,7 @@ export const ARTICLES: Article[] = [
     slug: "refunds", group: "plans", title: "How do I pay, and what is the refund rule?",
     summary: "Payments are taken by Stripe from February 2027. You have 14 days to cancel, and may get a refund in genuine cases.",
     also: "payment card stripe money back cancel cooling off 14 days",
+    next: { do: "Write to us about a payment", to: "/contact", icon: "message" },
     body: [
       { warn: "Paying opens in February 2027. Until then every page is free." },
       { h: "Paying" },
@@ -871,7 +917,8 @@ export const ARTICLES: Article[] = [
   {
     slug: "delete-event-account", group: "plans", title: "Delete my event or my account, and what happens to guests’ data",
     summary: "When an account is closed, everything is deleted. Write to us and we do it.",
-    also: "remove erase data gdpr close account forget",
+    also: "remove erase data gdpr close account forget cancel cancelled party called off stop",
+    next: { do: "Save your photos first", to: "photos-kept", icon: "images" },
     body: [
       { p: "You can delete your event, or your whole account, at any time." },
       { h: "How" },
@@ -899,6 +946,7 @@ export const ARTICLES: Article[] = [
     slug: "privacy-summary", group: "privacy", title: "Privacy: what we keep and who can see it",
     summary: "We keep what we need to run your event, and delete it on a timetable.",
     also: "data protection gdpr ico cookies safe secure",
+    next: { do: "Choose who can see your page", to: "private-or-google", icon: "lock" },
     body: [
       { list: [
         "Only people you send the link to can open your page, unless you switch on **Show on Google**.",
@@ -916,6 +964,7 @@ export const ARTICLES: Article[] = [
     slug: "contact-us", group: "privacy", title: "Contact us",
     summary: "Use the form, or email us. A real person replies.",
     also: "email help support message phone",
+    next: { do: "Open the contact form", to: "/contact", icon: "message" },
     body: [
       { p: "Use the [contact form](/contact), or email " + MAIL + "." },
       { p: "Please tell us:" },
@@ -928,6 +977,7 @@ export const ARTICLES: Article[] = [
     slug: "report-problem", group: "privacy", title: "Report a problem",
     summary: "Tell us what happened, and what you saw, so we can fix it quickly.",
     also: "bug error broken not working fault",
+    next: { do: "Send us a message", to: "/contact", icon: "message" },
     body: [
       { p: "Send us a message through the [contact form](/contact). The more we know, the faster we fix it." },
       { list: [
