@@ -499,8 +499,10 @@ export const ARTICLES: Article[] = [
       { steps: ["Tap **Share**.", "Tap **QR code**.", "Print it, or save a picture of it, and add it to a card, a poster or a sign."] },
       { p: "Guests point their phone camera at the code to open the page. There is nothing to install." },
       { tip: "Print it at least 3 cm wide, in dark on light. Test it with your own phone first." },
+      { h: "Private events" },
+      { p: "A private event has **no QR code for the invitation**, because anyone could scan it. Send each guest [their own link](/help/personal-links) instead." },
     ],
-    related: ["share-apps", "tv-and-table-cards"],
+    related: ["share-apps", "tv-and-table-cards", "private-or-google"],
   },
   {
     slug: "personal-links", group: "share", title: "Send a personal link to each guest",
@@ -530,7 +532,22 @@ export const ARTICLES: Article[] = [
     body: [
       { p: "Both are switches in **Settings**." },
       { h: "Private event" },
-      { p: "Only guests with their own **personal link** can open the page. A shared link, the short link and the event code will not work. Good for family events." },
+      { p: "A private event is not a different kind of event. It is a switch you can turn on for any event, and it is off unless you choose it. Only guests with their own **personal link** can open the page. A shared link, the short link and the event code will not work." },
+      { steps: [
+        "Tap **Settings**, then switch on **Private event**.",
+        "If your page is already published, tap **Update my page**.",
+        "Tap **Who’s invited**, choose **Personal**, and add each guest’s name.",
+        "Send each guest their own link.",
+      ] },
+      { wrap: true, table: [
+        ["What", "On a private event"],
+        ["Invitation", "Each guest’s own link only. No general link or QR code."],
+        ["Replies", "Guests reply from their own link."],
+        ["Reminders and updates", "The message has no link. Guests use the one you sent them."],
+        ["Photos", "Guests use their own link, or scan the photo QR code at the event."],
+        ["TV", "No short TV address. Use the TV links under **Photos**."],
+      ] },
+      { warn: "Private is not a password. Anyone a guest forwards their link to can open the page and reply as that guest. Anyone with the photo QR code can see and add photos, so show it only at the event." },
       { h: "Show on Google" },
       { p: "Off unless you choose it. When on, anyone can find your page by searching, with its date and place shown in Google’s event listings. It can be a good way to connect family and friends at home and abroad, or to fill a community day." },
       { list: [
