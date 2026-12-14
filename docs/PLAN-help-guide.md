@@ -1,6 +1,6 @@
 # Help library: making it easier
 
-**Built 14 Dec 2026:** smarter search and Next step. The rest are still ideas.
+**Built 14 Dec 2026:** smarter search, Next step and Do it now. The rest are still ideas.
 
 Owner's idea (14 Dec 2026): help already has a search; how do we make it easier to get to the next step?
 

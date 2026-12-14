@@ -34,6 +34,7 @@ const TABS: { key: Tab; label: string; icon: IconName }[] = [
 // Which part to open on next time (Day plan › Welcome opens "photos").
 let startTab: Tab = "looks";
 export function lookAtPhotos() { startTab = "photos"; }
+export function lookAt(tab: "photos" | "envelope") { startTab = tab; }
 
 export function LookPanel() {
   const { d, now } = useB2();

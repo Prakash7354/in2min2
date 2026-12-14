@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/site/header";
 import { HelpBody } from "@/components/site/help-body";
 import { ARTICLES, HELP_EMAIL, HELP_UPDATED, articleOf, bodyOf, groupOf, plainText, type NextStep } from "@/lib/help";
 import { Icon } from "@/components/icons";
+import { doSpot } from "@/lib/do-now";
 import { SITE } from "@/lib/site-facts";
 import { SHARE_IMAGE } from "@/lib/site-share";
 import AppLink from "@/components/site/app-link";
@@ -81,6 +82,12 @@ export default async function HelpArticle({ params }: PageProps<"/help/[slug]">)
             <h1 className="s-h1 s-h1-kind">{a.title}</h1>
             <p className="s-lead">{a.summary}</p>
             <HelpBody blocks={blocks} />
+            {a.doNow && (
+              <div className="s-hdo">
+                <AppLink href={`/new?do=${a.doNow}`} className="s-btn s-btn-go s-btn-big"><Icon name={doSpot(a.doNow).icon} className="s-i" />Do it now</AppLink>
+                <p>Opens {doSpot(a.doNow).label} for your event.</p>
+              </div>
+            )}
             <NextCard next={a.next} />
             <p className="s-hupdated">Updated {HELP_UPDATED}</p>
 

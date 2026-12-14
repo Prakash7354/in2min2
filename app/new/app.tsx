@@ -29,7 +29,9 @@ import { applyLook, designOf, suggestedSlug, suggestedWords, titleFor, type Look
 import { useNav, type Nav, type Screen } from "./nav";
 import { PanelView } from "./panels";
 import { previewAt } from "./panels/preview";
-import { useStageFromPanel } from "./day-focus";
+import { setDayPart, useStageFromPanel } from "./day-focus";
+import { lookAt } from "./panels/look";
+import { asDoKey, doSpot, type DoKey } from "@/lib/do-now";
 import { QuickScreen, quickSteps } from "./quick";
 import { Sheets } from "./sheets";
 import { DesignChoice } from "./design-choice";
@@ -62,11 +64,13 @@ function started(d: Draft, a: Asked): Draft {
 }
 
 // What the builder opens with. An event with something in it is never replaced here: the host is asked (`choice`).
-// `signin`: the website's Sign in link, /new?signin=1.
-function firstOpen(): { draft: Draft; choice: Asked | null; signin: boolean } {
+// `signin`: the website's Sign in link, /new?signin=1. `todo`: a help article's Do it now, /new?do=look.
+function firstOpen(): { draft: Draft; choice: Asked | null; signin: boolean; todo?: DoKey | null } {
   const d = loadDraft();
   const asked = askedFor();
   const signin = new URLSearchParams(window.location.search).has("signin");
+  const todo = asDoKey(new URLSearchParams(window.location.search).get("do"));
+  if (todo) return { draft: d, choice: null, signin: false, todo };
   if (!asked) return { draft: d, choice: null, signin };
   if (!d.eventType) return { draft: started(d, asked), choice: null, signin };
   const empty = !d.eventId && !worthKeeping(d) && !d.cover;
@@ -102,10 +106,11 @@ export default function Builder2() {
   // The website's ?design=, ?type= or ?signin= is used once: a reload mustn't start or ask again.
   useEffect(() => {
     const u = new URL(window.location.href);
-    if (!["design", "type", "signin"].some((k) => u.searchParams.has(k))) return;
+    if (!["design", "type", "signin", "do"].some((k) => u.searchParams.has(k))) return;
     u.searchParams.delete("design");
     u.searchParams.delete("type");
     u.searchParams.delete("signin");
+    u.searchParams.delete("do");
     window.history.replaceState(window.history.state, "", u.pathname + u.search);
   }, []);
   const [now] = useState(() => Date.now());
@@ -431,19 +436,47 @@ export default function Builder2() {
 
   // The website's Sign in: ask for sign-in, then go to the host's event, or to
   // Your events when there is more than one (or work on this phone to keep).
-  const arrive = useCallback(async () => {
+  // True when that one event is the one now open.
+  const arrive = useCallback(async (): Promise<boolean> => {
     const { data } = await supabase().auth.getSession();
-    if (!data.session) return;
+    if (!data.session) return false;
     say("Opening your events…");
     const r = await listMyEvents(supabase(), data.session.user.id);
-    if (!r.ok) { go({ sheet: "events" }); return; }
-    if (!r.events.length) { say("No published events in this account yet."); return; }
+    if (!r.ok) { go({ sheet: "events" }); return false; }
+    if (!r.events.length) { say("No published events in this account yet."); return false; }
     const cur = latest.current;
     const only = r.events.length === 1 ? r.events[0] : null;
-    if (only && shelfKey(cur) === only.id) return;
-    if (only && !worthKeeping(cur) && !readShelf().length) await openEvent(only.id, true);
-    else go({ sheet: "events" });
+    if (only && shelfKey(cur) === only.id) return true;
+    if (only && !worthKeeping(cur) && !readShelf().length) { await openEvent(only.id, true); return true; }
+    go({ sheet: "events" });
+    return false;
   }, [say, go, openEvent]);
+
+  // A help article's "Do it now": open that screen over the host's event. With
+  // no event on this phone, find it in their account; a new visitor is told to
+  // make the invitation first.
+  const did = useRef(false);
+  useEffect(() => {
+    const key = first.todo;
+    if (!key || did.current) return;
+    did.current = true;
+    const spot = doSpot(key);
+    const openSpot = () => {
+      if (spot.tab) lookAt(spot.tab);
+      if (spot.part) setDayPart(spot.part);
+      go(spot.sheet ? { sheet: spot.sheet, panel: null } : { panel: spot.panel, sheet: null });
+    };
+    const later = () => window.setTimeout(openSpot, 120);   // after the event is on screen
+    const makeFirst = `First make your invitation. Then you’ll find ${spot.label} from Home.`;
+    if (startPlace(latest.current).screen === "home") { later(); return; }
+    void supabase().auth.getSession().then(async ({ data }) => {
+      // Half-way through the questions: finish them first.
+      if (latest.current.eventType) { say(makeFirst); return; }
+      if (data.session) { if (await arrive()) later(); }
+      else if (spot.account) askSignIn(`Sign in to open ${spot.label} for your event.`, () => void arrive().then((ok) => { if (ok) later(); }));
+      else say(makeFirst);
+    });
+  }, [first.todo, arrive, askSignIn, go, say]);
   const arrived = useRef(false);
   useEffect(() => {
     if (!first.signin || arrived.current) return;
