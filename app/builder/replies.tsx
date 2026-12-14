@@ -35,14 +35,21 @@ export type RepliesState = {
 };
 
 const seenKey = (id: string) => `in2min2.repliesSeen.${id}`;
+const readSeen = (id: string | undefined) => {
+  try { return id ? window.localStorage.getItem(seenKey(id)) ?? "" : ""; } catch { return ""; }
+};
 
 export function useReplies(eventId: string | undefined, session: Session | null): RepliesState {
-  const [rows, setRows] = useState<Reply[] | null>(null);
-  const [usage, setUsage] = useState<Usage | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [seen, setSeen] = useState<string>(() => {
-    try { return eventId ? window.localStorage.getItem(seenKey(eventId)) ?? "" : ""; } catch { return ""; }
-  });
+  // Everything is kept with its event's id, so switching events never shows the last one's numbers.
+  const [data, setData] = useState<{ id: string; rows: Reply[] | null; usage: Usage | null; error: string | null } | null>(null);
+  const [marked, setMarked] = useState<{ id: string; at: string } | null>(null);
+  const current = useRef(eventId);
+  useEffect(() => { current.current = eventId; }, [eventId]);
+  const mine = data && data.id === eventId ? data : null;
+  const rows = mine?.rows ?? null;
+  const usage = mine?.usage ?? null;
+  const error = mine?.error ?? null;
+  const seen = marked && marked.id === eventId ? marked.at : readSeen(eventId);
   const live = !!eventId && !!session;
 
   const load = useCallback(async () => {
@@ -53,10 +60,12 @@ export function useReplies(eventId: string | undefined, session: Session | null)
         .eq("event_id", eventId).order("created_at", { ascending: false }).limit(1000),
       sb.rpc("event_usage", { p_event: eventId }),
     ]);
-    if (r.error) { setError(`Couldn't load replies. (Details for Claude Code: ${r.error.code ?? ""} ${r.error.message})`); return; }
-    setError(null);
-    setRows(r.data as Reply[]);
-    if (!u.error) setUsage(u.data as Usage);
+    if (current.current !== eventId) return;   // the host has moved to another event meanwhile
+    setData((old) => {
+      const kept = old?.id === eventId ? old : { id: eventId, rows: null, usage: null, error: null };
+      if (r.error) return { ...kept, error: `Couldn't load replies. (Details for Claude Code: ${r.error.code ?? ""} ${r.error.message})` };
+      return { id: eventId, rows: r.data as Reply[], usage: u.error ? kept.usage : (u.data as Usage), error: null };
+    });
   }, [eventId, session]);
 
   // Load now, then every minute while the builder is on screen.
@@ -70,7 +79,7 @@ export function useReplies(eventId: string | undefined, session: Session | null)
   const markSeen = useCallback(() => {
     if (!eventId) return;
     const now = new Date().toISOString();
-    setSeen(now);
+    setMarked({ id: eventId, at: now });
     try { window.localStorage.setItem(seenKey(eventId), now); } catch { /* fine */ }
   }, [eventId]);
 

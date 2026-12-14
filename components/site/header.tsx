@@ -67,7 +67,7 @@ export function SiteHeader() {
           {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
         <div className="s-headbtns">
-          <AppLink href="/new" className="s-signin">Sign in</AppLink>
+          <AppLink href="/new?signin=1" className="s-signin">Sign in</AppLink>
           <AppLink href="/new" className="s-btn s-btn-go s-btn-sm">Start free</AppLink>
           <button type="button" className="s-menubtn" aria-expanded={open} aria-controls="s-menu" aria-label={open ? "Close the menu" : "Open the menu"}
             onClick={() => setOpen(!open)}>
@@ -81,7 +81,7 @@ export function SiteHeader() {
           {KIND_PAGES.map((k) => <a key={k.type} href={galleryAt(k.type)} onClick={() => setOpen(false)}>{k.name}</a>)}
         </div>
         {LINKS.map((l) => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
-        <AppLink href="/new" onClick={() => setOpen(false)}>Sign in</AppLink>
+        <AppLink href="/new?signin=1" onClick={() => setOpen(false)}>Sign in</AppLink>
       </nav>
     </header>
   );

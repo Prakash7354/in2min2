@@ -101,6 +101,8 @@ const minePeople = { [mine[0].id]: [{ role: "star", relation: "The couple", name
 const mineSubs = { [mine[0].id]: [{ title: "Ceremony", kind: "other", starts_at: "2027-05-15T10:00:00Z", venue_name: null, description: null, details: {}, sort_order: 0 },
   { title: "Lunch", kind: "meal", starts_at: "2027-05-15T12:30:00Z", venue_name: null, description: null, details: { menu: [{ course: "Main", dish: "Dal bhat" }] }, sort_order: 1 }] };
 const mineToggles = { [mine[0].id]: { rsvp: true, photo_wall: true, settings: { envelope: true, music: "wedding_vows", envelope_from: "Meenu & Jose", ...(process.env.REPLY_BY ? { rsvp_by: process.env.REPLY_BY } : {}) } } };
+// ONE_EVENT=1: the account has only Meenu & Jose.
+if (process.env.ONE_EVENT) mine.splice(1);
 // PRIVATE=1 makes Meenu & Jose private, with a photo key.
 if (process.env.PRIVATE) Object.assign(mine[0], { is_private: true, wall_key: "0123456789abcdef0123456789abcdef" });
 // REPLY_BY=YYYY-MM-DD gives every account event that reply-by date.
@@ -225,6 +227,10 @@ http.createServer((req, res) => {
     if (u.pathname === "/rest/v1/rpc/love_photo") return send({ ok: true, loves: 13, mine: !!args.p_love });
     if (u.pathname === "/rest/v1/rpc/post_cheer") return send({ ok: true, status: "shown" });
     if (u.pathname === "/rest/v1/rpc/take_ai_write") return send(true);
+    // Signing in with an email code: any code works.
+    if (u.pathname === "/auth/v1/otp") return send({});
+    if (u.pathname === "/auth/v1/verify") return send({ access_token: "test", refresh_token: "test", token_type: "bearer", expires_in: 3600, expires_at: 1900000000,
+      user: { id: HOST, aud: "authenticated", role: "authenticated", email: "host@example.com" } });
     if (u.pathname === "/auth/v1/user") return send({ id: HOST, aud: "authenticated", role: "authenticated", email: "host@example.com" });
 
     if (u.pathname === "/rest/v1/events" && req.method === "GET") {

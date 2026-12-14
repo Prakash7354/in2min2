@@ -12,7 +12,7 @@ import { eventType, paletteFor, TOGGLES } from "@/lib/catalog";
 import { missingForPublish, toViewData, unpublishedChanges } from "@/lib/draft";
 import { daysUntil, formatDate, formatTime } from "@/lib/event-view";
 import { totals } from "../builder/replies";
-import { answerSlices, MiniDonut } from "./charts";
+import { ANSWER_COLOURS, answerSlices, MiniDonut } from "./charts";
 import { useB2 } from "./context";
 import { TYPE_ART } from "./kinds";
 import type { Panel } from "./nav";
@@ -35,6 +35,8 @@ export function Home() {
   const toGo = d.date ? daysUntil(d.date, d.timezone, now) : null;
   const when = [d.date && formatDate(d.date, false), d.startTime && formatTime(d.startTime)].filter(Boolean).join(" · ");
   const r = b.replies.rows ? totals(b.replies.rows) : null;
+  // Once the page is live, replies are what the host comes back for: they sit above the three stages (owner, 14 Dec 2026).
+  const repliesOnTop = live && d.toggles.rsvp;
   const onWall = b.photos.rows?.filter((x) => x.status === "shown").length ?? null;
   const plan = [...d.functions].filter((f) => f.title.trim()).sort((a, c) => `${a.date || d.date}${a.time}`.localeCompare(`${c.date || d.date}${c.time}`));
   const on = TOGGLES.filter((x) => !x.hidden && x.scales.includes(d.scale) && d.toggles[x.key]).length;
@@ -78,6 +80,8 @@ export function Home() {
           </button>
         </motion.section>
 
+        {repliesOnTop && <ReplyCard totals={r} />}
+
         {b.pub.note && <p className="b2-note">{b.pub.note}</p>}
         <InstallNudge />
         {!live && missing.length > 0 && (
@@ -106,10 +110,8 @@ export function Home() {
             <Tile tone="plum" icon="envelope" label="Who's invited" delay={0.12} panel="guests"
               line={(d.inviteWay ?? (d.scale === "community" ? "open" : "personal")) === "personal" ? "Personal: each guest's name on their envelope"
                 : d.inviteWay === "shared" ? "One shared link for family and friends" : "An open invitation for anyone"} />
-            <Tile tone="plum" span icon="message" label="Reply dashboard" delay={0.14} panel="replies"
-              big={r ? String(r.coming) : undefined} tag={b.replies.fresh ? `+${b.replies.fresh} new` : undefined}
-              ring={r && r.replies > 0 ? <MiniDonut slices={answerSlices(r)} /> : undefined}
-              line={!d.toggles.rsvp ? "Switched off" : r ? `coming · ${r.maybe} maybe` : live ? (b.session ? "Loading…" : "Sign in to see") : "Open once published"} />
+            {!repliesOnTop && <Tile tone="plum" span icon="message" label="Reply dashboard" delay={0.14} panel="replies"
+              line={!d.toggles.rsvp ? "Switched off" : "Open once published"} />}
           </Stage>
 
           <Stage no={2} tone="pine" title="On the day" when="Welcome, programme, menu and live photos">
@@ -144,6 +146,45 @@ export function Home() {
   );
 }
 
+
+// The replies at a glance, on top of Home once the page is live. A tap opens the Reply dashboard.
+function ReplyCard({ totals: r }: { totals: ReturnType<typeof totals> | null }) {
+  const b = useB2();
+  const fresh = b.replies.fresh;
+  const numbers = r ? [
+    { label: "Coming", n: r.coming, colour: ANSWER_COLOURS.coming },
+    { label: "Maybe", n: r.maybe, colour: ANSWER_COLOURS.maybe },
+    { label: "Can’t come", n: r.cant, colour: ANSWER_COLOURS.cant },
+    ...(r.waiting ? [{ label: "Waiting", n: r.waiting, colour: ANSWER_COLOURS.waiting }] : []),
+  ] : [];
+  const note = !b.session ? "Sign in to see your replies."
+    : b.replies.error ? "Replies couldn’t be loaded. Tap to try again."
+    : !r ? "Loading replies…"
+    : !r.replies ? "No replies yet. Share your link and they show here." : null;
+  return (
+    <motion.button type="button" className="b2-tile b2-replycard" style={toneStyle("plum")}
+      onClick={() => { setStage("page"); if (b.replies.error) b.replies.refresh(); b.open("replies"); }}
+      initial={{ y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring} whileTap={{ scale: 0.97 }}>
+      <span className="b2-replyhead">
+        <span className="b2-ico" style={{ background: "linear-gradient(135deg, var(--tone-plum), color-mix(in srgb, var(--tone-plum) 55%, #000))" }} aria-hidden="true">
+          <Icon name="message" className="" />
+        </span>
+        <strong>Reply dashboard</strong>
+        {!!fresh && <span className="b2-replynew">{fresh} new</span>}
+        <span className="b2-tilego" aria-hidden="true"><Icon name="next" className="" /></span>
+      </span>
+      {r && r.replies > 0 && (
+        <span className="b2-replynums">
+          {numbers.map((x) => (
+            <span key={x.label}><b>{x.n}</b><small><i style={{ background: x.colour }} aria-hidden="true" />{x.label}</small></span>
+          ))}
+          <MiniDonut slices={answerSlices(r)} />
+        </span>
+      )}
+      {note && <span className="b2-small">{note}</span>}
+    </motion.button>
+  );
+}
 
 // One stage of the event: a numbered card in its own colour, with an arrow on
 // to the next, so the host always knows where they are.

@@ -62,13 +62,15 @@ function started(d: Draft, a: Asked): Draft {
 }
 
 // What the builder opens with. An event with something in it is never replaced here: the host is asked (`choice`).
-function firstOpen(): { draft: Draft; choice: Asked | null } {
+// `signin`: the website's Sign in link, /new?signin=1.
+function firstOpen(): { draft: Draft; choice: Asked | null; signin: boolean } {
   const d = loadDraft();
   const asked = askedFor();
-  if (!asked) return { draft: d, choice: null };
-  if (!d.eventType) return { draft: started(d, asked), choice: null };
+  const signin = new URLSearchParams(window.location.search).has("signin");
+  if (!asked) return { draft: d, choice: null, signin };
+  if (!d.eventType) return { draft: started(d, asked), choice: null, signin };
   const empty = !d.eventId && !worthKeeping(d) && !d.cover;
-  return empty ? { draft: started(newDraft(), asked), choice: null } : { draft: d, choice: asked };
+  return empty ? { draft: started(newDraft(), asked), choice: null, signin } : { draft: d, choice: asked, signin };
 }
 
 function startPlace(d: Draft): Omit<Nav, "n"> {
@@ -97,12 +99,13 @@ export default function Builder2() {
   const [first] = useState(firstOpen);
   const [draft, setDraft] = useState<Draft>(first.draft);
   const [choice, setChoice] = useState(first.choice);
-  // The website's ?design= or ?type= is used once: a reload mustn't start or ask again.
+  // The website's ?design=, ?type= or ?signin= is used once: a reload mustn't start or ask again.
   useEffect(() => {
     const u = new URL(window.location.href);
-    if (!u.searchParams.has("design") && !u.searchParams.has("type")) return;
+    if (!["design", "type", "signin"].some((k) => u.searchParams.has(k))) return;
     u.searchParams.delete("design");
     u.searchParams.delete("type");
+    u.searchParams.delete("signin");
     window.history.replaceState(window.history.state, "", u.pathname + u.search);
   }, []);
   const [now] = useState(() => Date.now());
@@ -425,6 +428,31 @@ export default function Builder2() {
     say(next.eventId && unpublishedChanges(next) ? `Opened “${next.title}”, with your changes that aren't live yet.` : `Opened “${next.title || "your event"}”.`);
     if (to) { previewAt("after"); window.setTimeout(() => go({ panel: "preview" }), 0); }
   }, [back, go, keepCurrent, say, show]);
+
+  // The website's Sign in: ask for sign-in, then go to the host's event, or to
+  // Your events when there is more than one (or work on this phone to keep).
+  const arrive = useCallback(async () => {
+    const { data } = await supabase().auth.getSession();
+    if (!data.session) return;
+    say("Opening your events…");
+    const r = await listMyEvents(supabase(), data.session.user.id);
+    if (!r.ok) { go({ sheet: "events" }); return; }
+    if (!r.events.length) { say("No published events in this account yet."); return; }
+    const cur = latest.current;
+    const only = r.events.length === 1 ? r.events[0] : null;
+    if (only && shelfKey(cur) === only.id) return;
+    if (only && !worthKeeping(cur) && !readShelf().length) await openEvent(only.id, true);
+    else go({ sheet: "events" });
+  }, [say, go, openEvent]);
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (!first.signin || arrived.current) return;
+    arrived.current = true;
+    void supabase().auth.getSession().then(({ data }) => {
+      if (data.session) void arrive();
+      else askSignIn("Sign in to open your events and see your replies.", () => void arrive());
+    });
+  }, [first.signin, arrive, askSignIn]);
 
   // Leaves the screen if the event removed is the one open now; keeps the events list open.
   const dropOpen = useCallback((key: string) => {
