@@ -77,7 +77,7 @@
 		// Automatic deletion (worker/cleanup.js): events 30 days after their page
 		// closes, old contact messages, photos of deleted events. "dry" tells the
 		// owner and deletes nothing, "on" deletes, "off" does nothing.
-		"DELETE_DATA": "dry"
+		"DELETE_DATA": "on"
 	},
 	"observability": {
 		"enabled": true
