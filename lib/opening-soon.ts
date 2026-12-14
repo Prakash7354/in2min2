@@ -22,5 +22,13 @@ export function useSignupsClosed(): boolean {
   return closed;
 }
 
+// True only once the switch has been read as on, for things that invite people
+// to start (the Christmas strip): they never flash up while we're closed.
+export function useSignupsOpen(): boolean {
+  const [open, setOpen] = useState(false);
+  useEffect(() => { let gone = false; void signupsClosed().then((v) => { if (!gone) setOpen(!v); }); return () => { gone = true; }; }, []);
+  return open;
+}
+
 // What Supabase says to a new email while sign-ups are off.
 export const isSignupClosedError = (message: string) => /signups? not allowed|signup is disabled|signups? (are )?disabled/i.test(message);

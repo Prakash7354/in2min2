@@ -6,6 +6,7 @@
 
 import AppLink from "@/components/site/app-link";
 import { useSeason } from "@/components/site/use-season";
+import { useSignupsOpen } from "@/lib/opening-soon";
 
 const WORDS = {
   "christmas": { line: "Christmas get-together?", button: "Make your invitation free", design: "christmas-own" },
@@ -14,7 +15,8 @@ const WORDS = {
 
 export function SeasonStrip({ madeAt }: { madeAt: number }) {
   const season = useSeason(madeAt);
-  if (!season) return null;
+  const open = useSignupsOpen();   // no invitation to a locked door (owner, 14 Dec 2026)
+  if (!season || !open) return null;
   const words = WORDS[season];
   return (
     <aside className="s-season" data-season={season} aria-label={season === "christmas" ? "Christmas" : "New Year"}>
