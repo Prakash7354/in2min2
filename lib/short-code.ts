@@ -8,6 +8,7 @@
 import { headers } from "next/headers";
 import { cache } from "react";
 import { recordError } from "@/lib/ops";
+import { getPublicEvent } from "@/lib/public-event";
 import { SUPABASE_URL } from "@/lib/supabase/config";
 import { rpc } from "@/lib/supabase/rest";
 
@@ -58,3 +59,13 @@ export const resolveShortCode = cache(async (code: string): Promise<ShortCodeAns
   const r = await rpc<ShortCodeHit | null>("resolve_short_code", { p_code: code });
   return r.ok ? r.data : null;
 });
+
+// A code must never give away a private event's address, which holds names
+// (owner, 14 Dec 2026): only a guest's own link (?g=) gets through. A closed
+// page goes no further either, as we can no longer tell whether it was private.
+// If the event can't be read, the answer is "missing": shut, not open.
+export async function shortCodeDoor(hit: ShortCodeHit, token?: string): Promise<"open" | "private" | "closed" | "missing"> {
+  const page = await getPublicEvent(hit.type, hit.slug, token);
+  if (page.kind === "event") return "open";
+  return page.kind === "ended" ? "closed" : page.kind;
+}

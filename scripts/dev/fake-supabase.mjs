@@ -198,6 +198,7 @@ http.createServer((req, res) => {
     if (u.pathname === "/rest/v1/rpc/public_event") {
       const e = pages[`${args.p_type}/${args.p_slug}`];
       const g = args.p_token ? guests.find((x) => x.invite_token === args.p_token) : null;
+      if (process.env.PRIVATE && args.p_slug === "meenu-jose" && !g) return send({ stage: e.stage, private: true });
       return send(e ? { ...e, guest: g ? { name: g.full_name, rsvp_status: g.rsvp_status, party_size: g.party_size } : null } : null);
     }
     // Replies (submit_rsvp, 0004 + food needs 0014), kept in guests.

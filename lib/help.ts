@@ -530,7 +530,7 @@ export const ARTICLES: Article[] = [
     body: [
       { p: "Both are switches in **Settings**." },
       { h: "Private event" },
-      { p: "Only guests with their own **personal link** can open the page. A shared link will not work. Good for family events." },
+      { p: "Only guests with their own **personal link** can open the page. A shared link, the short link and the event code will not work. Good for family events." },
       { h: "Show on Google" },
       { p: "Off unless you choose it. When on, anyone can find your page by searching, with its date and place shown in Google’s event listings. It can be a good way to connect family and friends at home and abroad, or to fill a community day." },
       { list: [
