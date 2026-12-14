@@ -119,9 +119,12 @@ export default function Home() {
             </div>
             <ShareStrip compact />
             <p className="s-small">No app to download. Works on any phone.</p>
-            <AppLink href="/new?do=list" className="s-herolist">
-              <Icon name="peopleplus" className="s-i" />Not ready to design yet? <u>Start your guest list</u> &mdash; free, no sign-in needed.
-            </AppLink>
+            <div className="s-herolist">
+              <AppLink href="/new?do=list" className="s-herolist-pill">
+                <Icon name="peopleplus" className="s-i" />Planning an event? <b>Start your guest list</b>
+              </AppLink>
+              <p className="s-herolist-sub">Free. No sign-in needed.</p>
+            </div>
           </HeroDevices>
         </section>
 

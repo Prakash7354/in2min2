@@ -30,7 +30,10 @@ type Props = {
 };
 
 export function GuestForm({ names, busy, edit, onDone, onCancel, onTyping }: Props) {
-  const [kind, setKind] = useState<"family" | "group">(edit?.group ? "group" : "family");
+  // Individual first (the common case), then family, then group (owner, 14 Dec 2026). An
+  // existing entry's kind isn't stored; it's worked out from its data: a group has a group
+  // name, and a size over 1 (with no group) is a family.
+  const [kind, setKind] = useState<"person" | "family" | "group">(edit?.group ? "group" : edit && edit.size > 1 ? "family" : "person");
   const [name, setNameRaw] = useState(edit?.name ?? "");
   const [group, setGroupRaw] = useState(edit?.group ?? "");
   const [size, setSize] = useState(edit?.size ?? 1);
@@ -79,9 +82,12 @@ export function GuestForm({ names, busy, edit, onDone, onCancel, onTyping }: Pro
 
   return (
     <form style={{ display: "grid", gap: 10 }} onSubmit={(e) => { e.preventDefault(); submit(); }}>
-      <div className="b2-gkind" role="radiogroup" aria-label="A family, or a group">
-        {([["family", "Family", "user"], ["group", "Group", "people"]] as const).map(([k, label, icon]) => (
-          <button key={k} type="button" role="radio" aria-checked={kind === k} className="b2-chip" onClick={() => { setKind(k); setTwice(false); onTyping?.(name, k === "group" ? group : ""); }}>
+      <div className="b2-gkind" role="radiogroup" aria-label="One person, a family, or a group">
+        {([["person", "Individual", "user"], ["family", "Family", "home"], ["group", "Group", "people"]] as const).map(([k, label, icon]) => (
+          <button key={k} type="button" role="radio" aria-checked={kind === k} className="b2-chip" onClick={() => {
+            setKind(k); setTwice(false); onTyping?.(name, k === "group" ? group : "");
+            if (k === "person") setSize(1); else if (k === "family" && size < 2) setSize(2);
+          }}>
             <Icon name={icon} className="" />{label}
           </button>
         ))}
@@ -98,12 +104,15 @@ export function GuestForm({ names, busy, edit, onDone, onCancel, onTyping }: Pro
         </>
       ) : (
         <>
-          <input className="b2-input" value={name} maxLength={120} aria-label="Name, as it goes on the envelope" placeholder="e.g. Maya & family, or Mrs Gurung"
+          <input className="b2-input" value={name} maxLength={120} aria-label="Name, as it goes on the envelope"
+            placeholder={kind === "family" ? "e.g. Maya & family, or the Gurung family" : "e.g. Maya Gurung, or Mrs Gurung"}
             onChange={(e) => setName(e.target.value)} />
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-            <span className="b2-label">How many people</span>
-            <Stepper n={size} set={setSize} />
-          </div>
+          {kind === "family" && (
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+              <span className="b2-label">How many people</span>
+              <Stepper n={size} set={setSize} />
+            </div>
+          )}
         </>
       )}
       {note !== null && (
