@@ -117,7 +117,7 @@ export function Home() {
           </Stage>
           {!live && !listCount(d.guestList) && (
             <button type="button" className="b2-link" style={{ justifySelf: "center" }} onClick={() => b.open("list")}>
-              <Icon name="list" className="" />Have a guest list? Add it
+              <Icon name="peopleplus" className="" />Have a guest list? Add it
             </button>
           )}
 

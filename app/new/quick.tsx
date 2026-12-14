@@ -119,7 +119,7 @@ function WhatScreen() {
       </div>
       {!more && <button type="button" className="b2-btn b2-secondary" onClick={() => setMore(true)}><Icon name="plus" className="" />More kinds of event</button>}
       <button type="button" className="b2-row" onClick={() => open("list")}>
-        <span className="b2-ico" style={{ background: "linear-gradient(135deg, var(--tone-plum), color-mix(in srgb, var(--tone-plum) 55%, #000))", color: "#fff" }} aria-hidden="true"><Icon name="list" className="" /></span>
+        <span className="b2-ico" style={{ background: "linear-gradient(135deg, var(--tone-plum), color-mix(in srgb, var(--tone-plum) 55%, #000))", color: "#fff" }} aria-hidden="true"><Icon name={listed ? "list" : "peopleplus"} className="" /></span>
         <span className="b2-grow">
           <strong>{listed ? "My guest list" : "Start with my guest list"}</strong>
           <small>{listed ? `${listWords(listed, listPeople(d.guestList))}. Now tap what you're celebrating.` : "Have a list? Add the names first, then make the invitation."}</small>
