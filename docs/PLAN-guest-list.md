@@ -20,8 +20,20 @@ Most hosts write their list on paper, or send without one. Help them make it fir
 | 5. Send | One tap per entry. A group gets one link, sent to its lead |
 | 6. Reply by | The lead answers with one number. The host sees who has not answered |
 
-- **Where to start it:** a **Guest list** card on Home, and a line on the website. Not a step everyone must do, so the card is still made in 2 minutes.
+- **Where to start it:** see Two ways in, below.
 - **Sign in:** type first, then "Sign in to keep your list safe". Names kept only on an iPhone can be wiped after a week or so unused.
+
+## Two ways in (your rule, 14 December)
+The invitation must work without a list. A host who has one starts from it.
+
+| | No list | Has a list |
+|---|---|---|
+| First screen | What are you celebrating? | **Start with my guest list** |
+| Home | The three stages, as today | A **Guest list** card above them: entries and people |
+| Numbers | The host's own guess | Filled in from the list |
+| Who's invited | Add names, or share one link | Already filled; just send |
+
+A list can be added later at any time. It is never asked for.
 
 ## Build in three stages
 | Stage | What | How hard |
