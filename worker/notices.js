@@ -49,12 +49,20 @@ export function compose(kind, e, nowMs = Date.now()) {
   const save = `- Photos: open your event in in2min2 (${SITE}/new), tap Photos, then "Save all photos".
 - Replies: tap Replies, then "Copy the list", and paste it somewhere safe.`;
   if (kind === "live") {
+    // A private page opens only from a guest's own link, so never offer the general one.
+    const share = e.is_private
+      ? `It is private, so each guest needs their own link. To send them:
+1. Open your event in in2min2 (${SITE}/new).
+2. Tap "Who's invited", then choose "Personal".
+3. In "Personal invitations", add each guest's name.
+4. Send each guest their own link on WhatsApp, or copy it.`
+      : `This is the link to share with your guests:
+${link}`;
     return {
       subject: `Your page is live: ${title}`,
       text: `Hello,
 
-Your page "${title}" is live. This is the link to share with your guests:
-${link}
+Your page "${title}" is live. ${share}
 
 It stays online until ${day(ends, tz)}. After that, guests can no longer open it.
 

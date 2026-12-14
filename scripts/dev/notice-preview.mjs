@@ -21,3 +21,6 @@ console.log("due:", due.join(", "));
 const want = ["new:live", "ending:end", "free-short:end"];
 if (JSON.stringify(due) !== JSON.stringify(want)) { console.error("expected", want.join(", ")); process.exit(1); }
 for (const d of dueNotices(events, now).slice(0, 2)) { const m = compose(d.kind, d.event, now); console.log(`\n--- ${m.subject} ---\n${m.text}`); }
+const secret = compose("live", { ...events[0], is_private: true }, now);
+if (secret.text.includes("/e/x9k2b")) { console.error("a private event's email must not carry the general link"); process.exit(1); }
+console.log(`\n--- PRIVATE: ${secret.subject} ---\n${secret.text}`);

@@ -270,7 +270,7 @@ async function sendNotices(env, at, state) {
   if (!key || !env.RESEND_API_KEY) return { failed: "Host emails skipped: the Worker secret SUPABASE_SECRET_KEY or RESEND_API_KEY isn't set. FAILED" };
   if (mode === "test" && !env.ALERT_EMAIL) return { failed: "Host emails (test) skipped: ALERT_EMAIL isn't set. FAILED" };
   const headers = { apikey: key, "content-type": "application/json", ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}) };
-  const cols = "id,owner_id,title,short_code,timezone,published_at,hosting_until,closed_at,status,is_demo,keep_for_next_year,live_email_at,end_email_at";
+  const cols = "id,owner_id,title,short_code,is_private,timezone,published_at,hosting_until,closed_at,status,is_demo,keep_for_next_year,live_email_at,end_email_at";
   const r = await fetch(`${SUPABASE_URL}/rest/v1/events?select=${cols}&status=eq.published&is_demo=eq.false&closed_at=is.null&hosting_until=gt.${encodeURIComponent(at.toISOString())}&or=(live_email_at.is.null,end_email_at.is.null)&order=hosting_until&limit=200`, { headers });
   if (!r.ok) return { failed: `Host emails FAILED: the database said ${r.status} when listing events.${r.status === 400 ? " Has supabase/migrations/0021_host_notices.sql been run?" : ""}` };
   const due = dueNotices(await r.json(), at.getTime()).slice(0, 30);   // a day's cap, well inside Resend's free limit
