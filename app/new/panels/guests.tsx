@@ -23,7 +23,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useB2 } from "../context";
 import { PanelShell } from "../panels";
 import { StageShare } from "../share-stage";
-import { ReadyLine } from "../ready-line";
+import { markSent, SendCheck } from "../send-check";
 import { SendPreview } from "../send-preview";
 import { exampleLink } from "../envelope-peek";
 import { exampleDraft } from "../kinds";
@@ -115,12 +115,12 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
         <input className="b2-input" value={(d.envTo ?? "").trimStart()} maxLength={60} aria-label="Your own To line" placeholder="e.g. All our friends at the gym"
           onChange={(e) => update((x) => ({ ...x, envTo: e.target.value || " " }))} />
       )}
-      <ReadyLine publish={!link} />
+      {!d.isPrivate && <SendCheck />}
       {!d.isPrivate && <SendPreview message="invite" text={message} url={link ?? exampleLink(d)} />}
       {d.isPrivate ? null : link ? (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <a className="b2-btn b2-primary" href={whatsappUrl(link, message)} target="_blank" rel="noreferrer"><AppIcon app="whatsapp" bare size={20} />Send on WhatsApp</a>
-          <button type="button" className="b2-btn b2-secondary" onClick={async () => { const r = await copyLink(link); say(r === "copied" ? "Link copied." : "Couldn't copy here."); }}>
+          <a className="b2-btn b2-primary" href={whatsappUrl(link, message)} target="_blank" rel="noreferrer" onClick={() => markSent(d)}><AppIcon app="whatsapp" bare size={20} />Send on WhatsApp</a>
+          <button type="button" className="b2-btn b2-secondary" onClick={async () => { markSent(d); const r = await copyLink(link); say(r === "copied" ? "Link copied." : "Couldn't copy here."); }}>
             <Icon name="copy" className="" />Copy link
           </button>
           {way === "open" && <button type="button" className="b2-btn b2-quiet" onClick={() => b.openSheet("share")}><Icon name="qr" className="" />QR code and poster</button>}
@@ -222,6 +222,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
   const linkFor = (g: Guest) => `${base}?g=${g.invite_token}`;
   const message = (g: Guest) => personalMessage(d, g.full_name);
   async function sent(g: Guest) {
+    markSent(d);
     if (g.invited_at) return;
     await supabase().from("guest_crm").update({ invited_at: new Date().toISOString() }).eq("id", g.id);
     setRows((rs) => rs?.map((x) => (x.id === g.id ? { ...x, invited_at: new Date().toISOString() } : x)) ?? rs);
@@ -268,6 +269,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
         </div>
       )}
       {problem && <Note tone="warn">{problem}</Note>}
+      <SendCheck ready="Ready to send: each guest gets their own link" />
       <PersonalPreview name={name.trim() || rows?.[0]?.full_name || "Maya & family"} />
       {rows && rows.length > 0 && (
         <>

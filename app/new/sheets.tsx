@@ -25,7 +25,7 @@ import { StageBar } from "./stage-bar";
 import { ExampleSend, messageFor, StageShare, type StageKey } from "./share-stage";
 import { SendBox } from "./send-box";
 import { EnvelopePeek } from "./envelope-peek";
-import { ReadyLine } from "./ready-line";
+import { markSent, SendCheck } from "./send-check";
 import { SendPreview } from "./send-preview";
 import { useWallPreview } from "./wall-preview";
 import { DRAFT } from "@/components/legal/legal-page";
@@ -162,24 +162,26 @@ function ShareLinks({ d, link, say }: { d: Draft; link: string; say: (m: string)
         <p className="b2-small b2-tip"><Icon name="people" className="" />{d.toggles.rsvp ? (sensitive ? "Guests open it and let the family know if they can come." : "Guests open the invitation and reply on it: yes, no or maybe.") : "Guests open it for all the details."}</p>
         {d.isPrivate ? (
           <>
-            <ReadyLine ready="Ready to send: each guest gets their own link" />
+            <SendCheck ready="Ready to send: each guest gets their own link" />
             <EnvelopePeek stage="page" />
             <p className="b2-small b2-tip" style={{ color: "var(--b2-text)", fontWeight: 700 }}><Icon name="lock" className="" />Your page is private: only each guest’s own link opens it.</p>
             <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void fromSheet("guests")}><Icon name="user" className="" />Send personal invitations</button>
           </>
         ) : (
           <>
-        <ReadyLine />
+        <SendCheck />
         <SendPreview message="invite" text={invite.text} url={link} />
         <a className="b2-btn b2-primary b2-block b2-wa" href={whatsappUrl(link, invite.text)} target="_blank" rel="noreferrer"
-          style={{ position: "relative" }} onClick={() => markHint("share-send")}>
+          style={{ position: "relative" }} onClick={() => { markHint("share-send"); markSent(d); }}>
           <AppIcon app="whatsapp" bare size={22} />Send on WhatsApp
           {b.pub.first && <Hint id="share-send" label="Send it" style={{ right: 18, bottom: 4 }} />}
         </a>
         <p className="b2-small" style={{ margin: "2px 0 -2px" }}>Or send it with:</p>
-        <ShareApps url={link} text={invite.text} subject={d.title.trim() || "You're invited"} isPrivate={d.isPrivate} onMore={() => void share(link, invite.text)} />
+        <div style={{ display: "contents" }} onClick={() => markSent(d)}>
+          <ShareApps url={link} text={invite.text} subject={d.title.trim() || "You're invited"} isPrivate={d.isPrivate} onMore={() => void share(link, invite.text)} />
+        </div>
         <div className="b2-chips">
-          <button type="button" className="b2-chip b2-chip-sm" onClick={() => void copy(`${invite.text}\n${link}`, "Invitation")}><Icon name="copy" className="" />Copy</button>
+          <button type="button" className="b2-chip b2-chip-sm" onClick={() => { markSent(d); void copy(`${invite.text}\n${link}`, "Invitation"); }}><Icon name="copy" className="" />Copy</button>
           <button type="button" className="b2-chip b2-chip-sm" aria-expanded={qr} onClick={() => setQr(!qr)}><Icon name="qr" className="" />QR code</button>
           {!community && <button type="button" className="b2-chip b2-chip-sm" onClick={() => void fromSheet("guests")}><Icon name="user" className="" />Personal invitations</button>}
         </div>

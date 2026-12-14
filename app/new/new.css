@@ -1523,3 +1523,15 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-ready[data-state="todo"] { background: color-mix(in srgb, #e0a100 20%, transparent); }
 .b2-ready[data-state="todo"] strong { flex: 1 1 180px; }
 .b2-ready[data-state="later"] { background: var(--b2-s3); }
+
+/* Check before you send (send-check.tsx) */
+.b2-check { display: grid; gap: 10px; padding: 14px; border-radius: 18px; background: var(--b2-s1); color: var(--b2-text); box-shadow: var(--b2-edge); min-width: 0; }
+.b2-check p { margin: 0; }
+.b2-check-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--b2-text) 12%, transparent); }
+.b2-check-row > svg { width: 20px; height: 20px; flex: none; color: var(--b2-accent-text); }
+.b2-check-row > p { flex: 1 1 150px; min-width: 0; display: grid; overflow-wrap: anywhere; font-size: 15px; line-height: 1.35; }
+.b2-check-row small { font-size: 13px; color: var(--b2-text-2); }
+.b2-check-row > span { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-left: auto; }
+.b2-check-row[data-warn] { padding: 10px; border-top: 0; border-radius: 12px; background: color-mix(in srgb, #e0a100 20%, transparent); }
+.b2-check-row[data-warn] small { color: var(--b2-text); }
+.b2-check .b2-btn { min-width: 0; }
