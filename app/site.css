@@ -205,6 +205,9 @@
 .s-hero .s-lead { color: #e2eaf6; }
 .s-hero .s-lead strong { color: #fff; }
 .s-hero .s-small { color: #c6d3e8; }
+.s-herolist { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 14.5px; color: #c6d3e8; text-decoration: none; }
+.s-herolist u { color: #fff; }
+.s-herolist .s-i { width: 17px; height: 17px; flex: none; }
 .s-pill { display: inline-block; margin: 0 0 16px; padding: 7px 16px; border-radius: 999px; background: var(--s-gold); color: var(--s-navy); font-weight: 800; font-size: 15px; text-shadow: none; }
 .s-pill::before { content: "🎉 "; }
 .s-hero .s-btn { text-shadow: none; }
