@@ -1015,3 +1015,8 @@
 .s-hlist li > .s-i { width: 22px; height: 22px; margin-top: 0.2em; color: var(--s-teal-deep); }
 .s-hmore a > .s-i { margin-right: 10px; color: var(--s-teal-deep); }
 .s-hstuck h2 > .s-i { color: var(--s-gold); }
+
+/* "We're opening soon" (components/site/opening-soon.tsx). */
+.s-opening { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; margin: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #0f2a4f; color: #fff; border-top: 2px solid #c9a24b; font-size: 15px; line-height: 1.45; text-align: center; }
+.s-opening a { color: #f7d98a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+body:has(.s-opening) { padding-bottom: 84px; }

@@ -13,6 +13,7 @@ import { FAMILIES } from "@/lib/families";
 import { lockScroll } from "@/lib/scroll-lock";
 import { Icon, type IconName } from "@/components/icons";
 import AppLink from "@/components/site/app-link";
+import { OpeningSoonBar } from "@/components/site/opening-soon";
 
 // The gallery on the home page; a kind opens it on that kind (components/site/gallery.tsx reads the hash).
 const galleryAt = (type?: string) => (type ? `/#invitations-${type}` : "/#invitations");
@@ -95,28 +96,31 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   return (
-    <header className="s-header">
-      <div className="s-wrap s-headrow">
-        <Link href="/" className="s-logo" aria-label="in2min2 home">
-          {/* The new lockup for the navy bar (8 Dec 2026): people rising from the envelope, wordmark and tagline,
-              made by scripts/art/in2min2-logo-marks.py. */}
-          {/* eslint-disable-next-line @next/next/no-img-element -- the logo, already sized */}
-          <img src="/brand/in2min2-logo-lockup-dark.svg" alt="in2min2: Create, Invite, Celebrate" width={1763} height={620} />
-        </Link>
-        <nav className="s-nav" aria-label="Main">
-          <InvitationsMenu />
-          {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-        </nav>
-        <div className="s-headbtns">
-          <AppLink href="/new?signin=1" className="s-signin">Sign in</AppLink>
-          <AppLink href="/new" className="s-btn s-btn-go s-btn-sm">Start free</AppLink>
-          <button type="button" className="s-menubtn" aria-expanded={open} aria-controls="s-menu" aria-label={open ? "Close the menu" : "Open the menu"}
-            onClick={() => setOpen(!open)}>
-            <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
-          </button>
+    <>
+      <header className="s-header">
+        <div className="s-wrap s-headrow">
+          <Link href="/" className="s-logo" aria-label="in2min2 home">
+            {/* The new lockup for the navy bar (8 Dec 2026): people rising from the envelope, wordmark and tagline,
+                made by scripts/art/in2min2-logo-marks.py. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- the logo, already sized */}
+            <img src="/brand/in2min2-logo-lockup-dark.svg" alt="in2min2: Create, Invite, Celebrate" width={1763} height={620} />
+          </Link>
+          <nav className="s-nav" aria-label="Main">
+            <InvitationsMenu />
+            {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          </nav>
+          <div className="s-headbtns">
+            <AppLink href="/new?signin=1" className="s-signin">Sign in</AppLink>
+            <AppLink href="/new" className="s-btn s-btn-go s-btn-sm">Start free</AppLink>
+            <button type="button" className="s-menubtn" aria-expanded={open} aria-controls="s-menu" aria-label={open ? "Close the menu" : "Open the menu"}
+              onClick={() => setOpen(!open)}>
+              <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
+            </button>
+          </div>
         </div>
-      </div>
-      {open && <PhoneMenu close={close} />}
-    </header>
+        {open && <PhoneMenu close={close} />}
+      </header>
+      <OpeningSoonBar />
+    </>
   );
 }

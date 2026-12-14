@@ -3,6 +3,8 @@
 // Signing in: type your email, get a 6-digit code, type the code. No password
 // to remember or lose. The session stays on this device until signing out.
 
+import { OpeningSoonWords } from "@/components/opening-soon-words";
+import { isSignupClosedError, useSignupsClosed } from "@/lib/opening-soon";
 import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/client";
@@ -24,6 +26,7 @@ export function useSession(): { session: Session | null; ready: boolean } {
 
 function friendly(message: string): string {
   const m = message.toLowerCase();
+  if (isSignupClosedError(message)) return "We’re opening soon, so new accounts can’t be made yet. Please use the Contact us page.";
   if (m.includes("captcha")) return CAPTCHA_FAILED;
   if (m.includes("fetch") || m.includes("load failed") || m.includes("network")) {
     return "Couldn't connect to the sign-in service. Check your signal and try again.";
@@ -91,6 +94,7 @@ function SignInForm({ onDone }: { onDone: () => void }) {
     setDetail(`${e.message}${e.status ? ` (${e.status})` : ""}`);
   };
   const { box: captchaBox, token: captchaToken, used: captchaUsed } = useCaptcha();
+  const closed = useSignupsClosed();
 
   async function sendCode() {
     const clean = email.trim().toLowerCase();
@@ -116,6 +120,7 @@ function SignInForm({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="grid gap-4">
+      {closed && <p className="text-sm"><OpeningSoonWords link="font-semibold underline" /></p>}
       <ol className="flex items-center gap-2 text-sm font-bold" aria-label="Two steps">
         <li className={`flex items-center gap-1.5 ${stage === "email" ? "text-ink" : "text-muted"}`}>
           <span className={`grid size-6 place-items-center rounded-full text-xs ${stage === "email" ? "bg-marigold text-ink" : "bg-brand text-white"}`}>{stage === "email" ? "1" : "✓"}</span>

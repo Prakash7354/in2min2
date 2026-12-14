@@ -4,6 +4,8 @@
 // 2026): Share, the bell (what needs doing, and reminders of what to send
 // when), and the account (sign in and out, light or dark, a new event).
 // Each opens as a sheet from the bottom, over whatever screen is open.
+import { OpeningSoonWords } from "@/components/opening-soon-words";
+import { isSignupClosedError, useSignupsClosed } from "@/lib/opening-soon";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import EventView from "@/components/event/event-view";
@@ -484,16 +486,19 @@ function SignInBody({ why, onDone }: { why: string; onDone: () => void }) {
   const [error, setError] = useState<{ text: string; detail: string } | null>(null);
   const fail = (e: { message: string; status?: number }) => setError({ text: friendly(e.message), detail: `${e.message}${e.status ? ` (${e.status})` : ""}` });
   const { box: captchaBox, token: captchaToken, used: captchaUsed } = useCaptcha();
+  const closed = useSignupsClosed();
+  const [refused, setRefused] = useState(false);   // a new email while sign-ups are off
 
   async function sendCode() {
     const clean = email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) { setError({ text: "Please check the email address.", detail: "" }); return; }
-    setBusy(true); setError(null);
+    setBusy(true); setError(null); setRefused(false);
     // Waits for the "are you a person?" check (components/captcha.tsx).
     const captcha = await captchaToken();
     const { error: e } = await supabase().auth.signInWithOtp({ email: clean, options: { shouldCreateUser: true, captchaToken: captcha ?? undefined } });
     captchaUsed();
     setBusy(false);
+    if (e && isSignupClosedError(e.message)) { setRefused(true); return; }
     if (e) { fail(e); return; }
     setEmail(clean);
     setStage("code");
@@ -508,6 +513,10 @@ function SignInBody({ why, onDone }: { why: string; onDone: () => void }) {
   return (
     <div style={{ display: "grid", gap: 14 }}>
       <p className="b2-lead b2-tip"><Icon name="envelope" className="" />{why || "Free, with no password: we email you a 6-digit code."}</p>
+      {(closed || refused) && (
+        <p className="b2-note b2-tip" data-tone={refused ? "warn" : undefined} role={refused ? "alert" : undefined}><Icon name="bell" className="" />
+          <span><OpeningSoonWords link="b2-link" />{refused ? " New accounts can’t be made just yet." : " Already have an account? Sign in as usual."}</span></p>
+      )}
       <ol className="b2-steps" aria-label="Two steps">
         <li data-on={stage === "email" ? "" : undefined}><span>{stage === "email" ? "1" : "✓"}</span>Your email</li>
         <li data-on={stage === "code" ? "" : undefined}><span>2</span>The code we email you</li>
