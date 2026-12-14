@@ -1548,3 +1548,12 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-gtotals small { color: var(--b2-text-2); }
 .b2-gno { color: var(--b2-text-2); font-variant-numeric: tabular-nums; }
 .b2-gtag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: color-mix(in srgb, var(--tone-teal) 18%, transparent); color: var(--tone-teal); vertical-align: 2px; }
+
+/* Guest list stage 3: those who have not replied (app/new/chase-list.tsx). */
+.b2-dash-toreply { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; padding: 6px 0; color: inherit; font: inherit; font-size: 14px; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.b2-dash-toreply svg { width: 16px; height: 16px; flex: none; }
+.b2-chase li.b2-guest, .b2-chase .b2-guest { display: flex; align-items: center; gap: 10px; }
+.b2-chase a.b2-chip { flex: none; }
+.b2-chip.b2-chase-done { box-shadow: none; background: color-mix(in srgb, #1e7a55 18%, transparent); }
+.b2-chase-warn { display: flex; gap: 8px; margin: 0 0 6px; padding: 10px 12px; border-radius: 14px; box-shadow: inset 4px 0 0 #a33a4b, var(--b2-edge); font-size: 14px; line-height: 1.35; }
+.b2-chase-warn svg { width: 18px; height: 18px; flex: none; }

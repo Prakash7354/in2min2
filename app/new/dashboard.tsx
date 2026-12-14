@@ -61,10 +61,11 @@ type HeroProps = {
   active: string; onPickFood: (key: string) => void;
   replyBy: { by: string; daysLeft: number; toReply: number; replies: number } | null;
   onShareCaterer: () => void;
+  onToReply?: () => void;   // opens the list of those who have not replied
 };
 
 // How long guests have left to reply, as a thin bar that fills (and warms from blue to crimson) over the last 4 weeks.
-export function ReplyByBar({ by, daysLeft, toReply, replies }: { by: string; daysLeft: number; toReply: number; replies: number }) {
+export function ReplyByBar({ by, daysLeft, toReply, replies, onToReply }: { by: string; daysLeft: number; toReply: number; replies: number; onToReply?: () => void }) {
   const t = daysLeft <= 0 ? 1 : 1 - Math.min(daysLeft, 28) / 28;
   const words = daysLeft < 0 ? "Reply-by date has passed" : daysLeft === 0 ? "Reply-by date is today" : daysLeft === 1 ? "1 day left to reply" : `${daysLeft} days left to reply`;
   const who = toReply > 0 ? `${toReply} personal ${toReply === 1 ? "invitation" : "invitations"} still to reply` : `${replies} ${replies === 1 ? "reply" : "replies"} so far`;
@@ -74,7 +75,9 @@ export function ReplyByBar({ by, daysLeft, toReply, replies }: { by: string; day
       <div className="b2-rbbar" role="img" aria-label={`${words}, by ${shortDate(by)}`}>
         <i style={{ width: `${Math.max(t, 0.05) * 100}%`, background: `linear-gradient(90deg, ${ringColour(0)}, ${ringColour(t)})` }} />
       </div>
-      <small>{who}</small>
+      {toReply > 0 && onToReply
+        ? <button type="button" className="b2-dash-toreply" onClick={onToReply}><Icon name="bell" className="" />{who}<Icon name="next" className="" /></button>
+        : <small>{who}</small>}
     </div>
   );
 }
@@ -108,7 +111,7 @@ export function DashHero(p: HeroProps) {
       {p.date && <p className="b2-dash-date"><Icon name="calendar" className="" />{longDate(p.date)}</p>}
       {lines.length > 0 && <p className="b2-dash-where" title={lines.join(", ")}><Icon name="pin" className="" /><span>{lines.join(", ")}</span></p>}
 
-      {p.replyBy && <ReplyByBar {...p.replyBy} />}
+      {p.replyBy && <ReplyByBar {...p.replyBy} onToReply={p.onToReply} />}
 
       <div className="b2-dash-sec">
         {p.charts ? (
@@ -156,15 +159,21 @@ export function DashHero(p: HeroProps) {
 
 // ───────── Reminders and the list: the buttons above the replies ─────────
 
-export function ActionChips({ remind, maybe, open, canCopy, onRemind, onCopy, onRefresh }: {
-  remind: boolean; maybe: number; open: "all" | "maybe" | null; canCopy: boolean;
-  onRemind: (who: "all" | "maybe") => void; onCopy: () => void; onRefresh: () => void;
+export type Chase = "all" | "none" | "maybe";   // everyone, those not replied, the Maybes
+export function ActionChips({ remind, maybe, notReplied, groups, open, canCopy, onRemind, onCopy, onRefresh }: {
+  remind: boolean; maybe: number; notReplied: number; groups: number; open: Chase | null; canCopy: boolean;
+  onRemind: (who: Chase) => void; onCopy: () => void; onRefresh: () => void;
 }) {
   return (
     <div className="b2-chips">
       {remind && (
         <button type="button" className="b2-chip b2-chip-sm b2-wa" aria-expanded={open === "all"} onClick={() => onRemind("all")}>
           <AppIcon app="whatsapp" bare size={18} />Send a reminder
+        </button>
+      )}
+      {remind && (notReplied > 0 || groups > 0) && (
+        <button type="button" className="b2-chip b2-chip-sm" aria-expanded={open === "none"} onClick={() => onRemind("none")}>
+          <Icon name="bell" className="" />{notReplied > 0 ? `Not replied · ${notReplied}` : "Your groups"}
         </button>
       )}
       {remind && maybe > 0 && (

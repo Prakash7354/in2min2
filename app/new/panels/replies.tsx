@@ -25,7 +25,8 @@ import { PanelShell } from "../panels";
 import { eventEnded, eventLink } from "../sheets";
 import { Note } from "../ui";
 import { answerSlices, dailyCounts } from "../charts";
-import { ActionChips, DashHero, FilterChips, ReplyGroups, SEARCH_FROM } from "../dashboard";
+import { ActionChips, DashHero, FilterChips, ReplyGroups, SEARCH_FROM, type Chase } from "../dashboard";
+import { ChaseList } from "../chase-list";
 
 function ago(iso: string | null, now: number): string {
   if (!iso) return "";
@@ -42,7 +43,7 @@ export function RepliesPanel() {
   const b = useB2();
   const { d, replies: state } = b;
   const [filter, setFilter] = useState<ReplyFilter>("all");
-  const [sending, setSending] = useState<"all" | "maybe" | null>(null);   // which reminder is open
+  const [sending, setSending] = useState<Chase | null>(null);   // which reminder is open
   const [now] = useState(() => Date.now());
   const [find, setFind] = useState("");   // a name being looked for
   const { markSeen, refresh } = state;
@@ -68,6 +69,7 @@ export function RepliesPanel() {
 
   const rows = (state.rows ?? []).filter((r) => r.rsvp_status !== "invited");
   const notYet = (state.rows ?? []).length - rows.length;   // personal invitations not answered
+  const quiet = (state.rows ?? []).filter((r) => r.rsvp_status === "invited" && r.source === "host").reverse();   // oldest first
   const t = totals(rows);
   const names = rows.map((r) => replyName(r).trim().toLowerCase());
   const twice = new Set(names.filter((n, i) => names.indexOf(n) !== i));
@@ -111,6 +113,8 @@ export function RepliesPanel() {
     return `Dear ${greetingName(r.full_name)},\n${thanks} ${next}`;
   };
 
+  // Nobody is chased once the day is over, or when replies are off.
+  const chasing = !!link && !ended && d.toggles.rsvp;
   const byLeft = replyBy ? daysUntil(replyBy, d.timezone, now) : null;
   // Shown until the event itself has passed; not for memorials.
   const replyByInfo = replyBy && byLeft !== null && !kindSensitive && (days === null || days >= 0) ? { by: replyBy, daysLeft: byLeft, toReply: notYet, replies: rows.length } : null;
@@ -128,6 +132,7 @@ export function RepliesPanel() {
             food={food.map((f) => ({ key: f.key, label: f.label, n: f.n }))}
             active={active} onPickFood={(k) => setFilter(active === k ? "all" : (k as ReplyFilter))}
             replyBy={replyByInfo}
+            onToReply={chasing ? () => setSending("none") : undefined}
             onShareCaterer={async () => b.say((await copyLink(caterMessage(title, d.date ? formatDate(d.date) : "", rows, u))) === "copied" ? "Copied. Paste it to your caterer." : "Couldn't copy here.")} />
         </div>
         <div className="b2-dashcol">
@@ -149,12 +154,16 @@ export function RepliesPanel() {
               )}
             </p>
           )}
-          <ActionChips remind={!!link && !ended} maybe={t.maybe} open={sending} canCopy={rows.length > 0}
+          <ActionChips remind={!!link && !ended} maybe={t.maybe} notReplied={chasing ? quiet.length : 0} groups={chasing ? state.groups.length : 0} open={sending} canCopy={rows.length > 0}
             onRemind={(who) => setSending(sending === who ? null : who)}
             onCopy={async () => b.say((await copyLink(copyText(title, rows, u))) === "copied" ? "List copied. Paste it for the caterer or venue." : "Couldn't copy here.")}
             onRefresh={() => { refresh(); b.say("Checked for new replies."); }} />
 
-          {link && !ended && sending && (sending === "all" || t.maybe > 0) && (
+          {chasing && link && sending === "none" && (quiet.length > 0 || state.groups.length > 0) && (
+            <ChaseList link={link} quiet={quiet} replied={rows} groups={state.groups} replyBy={byLeft !== null && byLeft >= 0 ? replyBy ?? "" : ""} memorial={kindSensitive} />
+          )}
+
+          {link && !ended && sending && sending !== "none" && (sending === "all" || t.maybe > 0) && (
             <SendBox url={chaseUrl} text={chaseWords}>
               <SendPreview message="reply" text={chaseWords} url={chaseUrl} />
             </SendBox>

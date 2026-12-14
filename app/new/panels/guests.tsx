@@ -144,11 +144,11 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
 }
 
 // The words each guest gets with their own link.
-const personalMessage = (d: Draft, name: string) =>
+export const personalMessage = (d: Draft, name: string) =>
   `Dear ${name},\nYou're invited: ${d.title.trim() || "our event"}${d.date ? `, ${formatDate(d.date)}` : ""}. This is your own invitation, with your name on it. Please tap to open it and let us know if you can come${replyByWords(d)}:`;
 
 // A group's contact gets one link to pass round; each family replies for itself.
-const groupMessage = (d: Draft, name: string, group: string) =>
+export const groupMessage = (d: Draft, name: string, group: string) =>
   `Dear ${name},\nYou're invited: ${d.title.trim() || "our event"}${d.date ? `, ${formatDate(d.date)}` : ""}. Please share this invitation with ${group}. Each family can tap to open it and reply for itself${replyByWords(d)}:`;
 
 // One preview for them all: the name typed, else the first guest's, else an example.

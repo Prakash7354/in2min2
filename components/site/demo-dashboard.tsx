@@ -67,7 +67,7 @@ export function DemoDashboard({ d, days }: { d: Dash; days: number | null }) {
             food={[...food].sort((a, b) => Number(isAllergy(b.key)) - Number(isAllergy(a.key)))} active="all" onPickFood={nothing}
             replyBy={d.replyBy && replyByDays !== null && replyByDays >= 0 ? { by: d.replyBy, daysLeft: replyByDays, toReply: notYet, replies: all } : null}
             onShareCaterer={nothing} />
-          <ActionChips remind maybe={d.maybe} open={null} canCopy onRemind={nothing} onCopy={nothing} onRefresh={nothing} />
+          <ActionChips remind maybe={d.maybe} notReplied={notYet} groups={0} open={null} canCopy onRemind={nothing} onCopy={nothing} onRefresh={nothing} />
           <FilterChips active="all" onPick={nothing}
             counts={{ all, attending: coming, maybe, declined: d.cant, waitlist: queued, gift, comment: Math.max(message, Math.round(all / 2)), food: withFood }} />
           <ReplyGroups items={items} ago={(label) => label ?? ""} twice={new Set()} ended={false} link={null}

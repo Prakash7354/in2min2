@@ -140,6 +140,18 @@ if (process.env.SEED_REPLIES) {
   for (const n of ["Uncle Ram", "Didi"]) guests.push({ id: randomUUID(), invite_token: randomBytes(16).toString("hex"), invited_at: new Date().toISOString(),
     created_at: new Date(Date.now() - 9 * 3_600_000).toISOString(), rsvp_at: null, source: "host", full_name: n, party_size: 2, rsvp_status: "invited", rsvp_note: null, guest_metadata: {} });
 }
+// CHASE=1 (with SEED_REPLIES): more to chase (guest list stage 3): sent long ago,
+// reminded, not sent yet, a name that has replied another way, and a group.
+if (process.env.CHASE) {
+  const days = (n) => new Date(Date.now() - n * 86_400_000).toISOString();
+  const add = (o) => guests.push({ id: randomUUID(), invite_token: randomBytes(16).toString("hex"), invited_at: days(9), last_contacted_at: null, created_at: days(10),
+    rsvp_at: null, source: "host", party_size: 2, rsvp_status: "invited", rsvp_note: null, guest_metadata: {}, ...o });
+  add({ full_name: "Maya & family", party_size: 4 }); add({ full_name: "Anita Rai", party_size: 1, last_contacted_at: days(3) });
+  add({ full_name: "Priya Sharma" }); add({ full_name: "Uncle Hari", party_size: 3, invited_at: null });
+  const g = { id: randomUUID(), full_name: "Prakash Gurung", team_name: "Reading Samaj", party_size: 40, guest_metadata: { group_link: true } };
+  add(g);
+  add({ full_name: "Nisha Thapa", source: "rsvp_form", rsvp_status: "attending", party_size: 3, rsvp_at: days(1), team_name: "Reading Samaj", guest_metadata: { group_id: g.id } });
+}
 // Enquiries and the admin (0018): in memory. ADMIN=0 makes the signed-in account a non-admin.
 const enquiries = [
   { id: randomUUID(), source: "in2min2", created_at: new Date(Date.now() - 3_600_000).toISOString(), name: "Sita Rai", email: "sita@example.com", phone: "07700 900123",

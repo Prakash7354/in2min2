@@ -11,6 +11,8 @@ export type Reply = {
   guest_metadata?: { food?: unknown; gift?: unknown } | null;   // food needs (0014) and the gift note (0022) from the reply form
   team_name?: string | null;   // the group, on a reply that came through a group link (0029)
   source?: string;
+  invited_at?: string | null;          // when the host first sent this invitation
+  last_contacted_at?: string | null;   // when the host last reminded them (guest list stage 3)
   invite_token: string;   // this guest's own link (every reply gets one, 0001); used to send them a personal thank-you afterwards (owner, 30 Nov 2026)
 };
 export type Usage = { people: number; attending: number; guest_limit: number | null; level: string; venue_capacity: number | null; capacity_left: number | null; hosting_until?: string | null };

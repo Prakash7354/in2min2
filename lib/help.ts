@@ -633,7 +633,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "see-replies", group: "guests", title: "See who is coming and copy the list",
     summary: "The Reply dashboard shows every reply, numbered, with totals. Copy the list for the caterer or venue.",
-    also: "guest list count total numbered reminder remove",
+    also: "guest list count total numbered reminder remove chase not replied yet who has not answered nudge ask leader group",
     doNow: "replies",
     next: { do: "Check the food needs", to: "food-needs", icon: "bowlfood" },
     body: [
@@ -643,7 +643,8 @@ export const ARTICLES: Article[] = [
         "Below it the replies are grouped as **Coming**, **Maybe**, **Can’t come** and **Waiting list**. Tap a group’s heading to fold it. With 10 or more replies, a **Find a name** box finds one guest quickly, and a long group shows the first 50 with a **Show 50 more** button. A guest who can’t come but has sent a gift shows a pink **Gift sent** tag, a striped slice on the ring, and a **Gift sent** filter. No. 1 is the first reply in.",
         "Tap **Share with caterer** under **Plan for about** to copy a short message with the numbers and food needs, ready to paste to your caterer. Or tap **Copy the list** for every name, then paste it in a message or document.",
       ] },
-      { p: "Tap **Send a reminder** to nudge guests who haven’t replied: you see how the message will look, then tap **Send on WhatsApp**. Tap **Refresh** to see new replies." },
+      { p: "Tap **Send a reminder** to nudge everyone at once: you see how the message will look, then tap **Send on WhatsApp**. Tap **Refresh** to see new replies." },
+      { p: "**To chase only those who haven’t replied** (personal invitations), tap **Not replied**, or the line that says how many are still to reply. You see one example of the message, then each name has its own **Remind** button, which sends that guest their own link. Names you haven’t sent to yet are listed apart, with **Send**. in2min2 notes “reminded today” when you tap; it can’t tell whether you then pressed send in WhatsApp. A warning appears if a reply with the same name has already come in another way. For a group you can’t know who is missing, so **Ask leader** asks them to share the link again. The list goes once the day is over." },
       { p: "Tap a reply to open it. To remove it, tap **Remove this reply**, then **Yes, remove**." },
       { p: "**After your event**, tap a reply to see its **Send a thank-you** button: it opens WhatsApp with your thank-you words and that guest’s own link, which shows the photos too if you have them switched on. A name such as “Mrs Maya Gurung” or “Maya & family” is used in full. There’s one button per guest, so you send them one at a time, in whatever order you like, all from this one screen." },
     ],

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Guest list, stage 3 (mock-up)</title>
+<link rel="stylesheet" href="../../app/new/new.css">
+<style>
+  body { margin: 0; padding: 28px; width: 1290px; background: #e2dccd; font-family: -apple-system, sans-serif; color: #1b1a2e; }
+  body > h1 { font: 700 28px/1.3 Georgia, serif; margin: 0 0 4px; }
+  body > p { margin: 0 0 22px; font-size: 17px; color: #4e4a5e; }
+  .grid { display: grid; grid-template-columns: repeat(3, 400px); gap: 34px 45px; align-items: start; }
+  .cap { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+  .b2.phone { min-height: 0; border-radius: 34px; padding: 22px 18px; display: grid; gap: 14px; box-shadow: 0 18px 34px -20px rgba(27,26,46,.55); --font-sans: -apple-system, sans-serif; --f-playfair: "Playfair Display"; font-size: 17px; background-attachment: scroll; }
+  .card { background: #fff; border-radius: 22px; padding: 16px; display: grid; gap: 12px; box-shadow: var(--b2-edge); }
+  .i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .band { background: linear-gradient(135deg, #5b2a74, #341743); color: #fff; border-radius: 22px; padding: 16px 18px; border-bottom: 3px solid #c9a24b; }
+  .band small { color: #f7e8b8; font-weight: 800; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .band h2 { font: 800 29px/1.1 Georgia, serif; margin: 6px 0 4px; }
+  .band p { margin: 0; font-size: 15px; opacity: .92; }
+  .box { background: #fff; border-radius: 14px; box-shadow: inset 0 0 0 2px #e3d9be; padding: 12px 14px; font-size: 17px; font-weight: 600; }
+  .lab { font-size: 14px; font-weight: 700; margin: 0 0 5px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg > span { border-radius: 14px; padding: 11px; display: flex; gap: 8px; justify-content: center; align-items: center; font-weight: 700; font-size: 16px; background: #efe8f1; color: #3d1b4f; }
+  .seg .on, .gold { background: linear-gradient(180deg, #e0be68, #c9a24b) !important; color: #1b1a2e !important; }
+  .line { display: flex; align-items: center; gap: 10px; }
+  .grow { flex: 1; min-width: 0; }
+  .round { width: 38px; height: 38px; border-radius: 13px; background: #f5efe0; display: grid; place-items: center; box-shadow: var(--b2-edge); flex: none; }
+  .wa { background: #25d366; color: #073b1c; }
+  .btn { border-radius: 18px; padding: 14px; font-weight: 800; font-size: 17px; display: flex; gap: 8px; justify-content: center; align-items: center; background: #f5efe0; box-shadow: var(--b2-edge); }
+  .item { background: #fff; border-radius: 16px; padding: 11px 12px; display: flex; gap: 10px; align-items: center; box-shadow: var(--b2-edge); }
+  .item strong { font-size: 16.5px; display: block; }
+  .item small, .s { font-size: 14px; color: #4e4a5e; line-height: 1.35; }
+  .ico { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #5b2a74, #341743); flex: none; }
+  .tot { display: flex; gap: 22px; }
+  .tot b { font: 800 34px/1 Georgia, serif; color: #5b2a74; display: block; }
+  .note { border-radius: 16px; padding: 12px 14px; background: #fff; box-shadow: inset 5px 0 0 #c9a24b, var(--b2-edge); font-size: 14.5px; line-height: 1.35; display: flex; gap: 10px; }
+  .tag { font-size: 12px; font-weight: 800; background: #dff0ec; color: #14545b; border-radius: 8px; padding: 2px 7px; display: inline-block; margin-left: 4px; }
+  .env { position: relative; height: 178px; border-radius: 10px; background: linear-gradient(160deg, #8e1426, #5f0c19); color: #f3dfa6; padding: 18px; box-shadow: 0 10px 18px -12px rgba(0,0,0,.6); }
+  .env::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(233,200,120,.7); border-radius: 6px; }
+  .env .from { font: italic 14px Georgia, serif; }
+  .env .to { position: absolute; left: 0; right: 0; top: 74px; text-align: center; font: italic 25px/1.25 Georgia, serif; }
+  .env .stamp { position: absolute; right: 22px; top: 22px; width: 40px; height: 48px; border: 2px dashed #f3dfa6; display: grid; place-items: center; font: 700 14px Georgia, serif; }
+  .opt { font-size: 16px; font-weight: 800; margin: 0; }
+  .msg { background: #dcf8c6; border-radius: 4px 16px 16px 16px; padding: 11px 13px; font-size: 15px; line-height: 1.4; }
+</style>
+</head>
+<style>.chips{display:flex;flex-wrap:wrap;gap:8px}.c{display:flex;gap:6px;align-items:center;border-radius:13px;padding:9px 11px;font-weight:700;font-size:14.5px;background:#fff;box-shadow:var(--b2-edge)}.c.on{background:#14545b;color:#fff}.pill{display:flex;gap:5px;align-items:center;border-radius:13px;padding:9px 11px;font-weight:800;font-size:14px;background:#f5efe0;box-shadow:var(--b2-edge);flex:none}.pill.done{background:#dff0ec;color:#14545b;box-shadow:none}.pill.wa{background:#25d366;color:#073b1c}.warn{box-shadow:inset 5px 0 0 #a33a4b,var(--b2-edge)}.s{margin:0}.s .i,.opt .i{vertical-align:-4px}</style><body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.200 6 5.500M16 5a3 3 0 0 1 0 6M17.500 15c2.200.6 3.500 2.400 3.500 5"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.600"/><path d="M5 20c0-3.600 3-6 7-6s7 2.400 7 6"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.1M4.500 12v.1M4.500 18v.1"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 5.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M20.500 3.500 3.500 10.500l7 3 3 7zM10.500 13.500l10-10"/></symbol>
+  <symbol id="cake" viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 16c2.300 1.500 4.700-1.500 7 0s4.700 1.500 7 0M12 13V9M12 6.500v-1"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.500A4 4 0 0 1 12 7.500a4 4 0 0 1 8 2C20 15 12 20 12 20z"/></symbol>
+  <symbol id="env" viewBox="0 0 24 24"><rect x="3.500" y="6" width="17" height="12.500" rx="2"/><path d="m4 7.500 8 6 8-6"/></symbol>
+  <symbol id="palette" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16c1.500 0 1.500-1.500 1-2.500-.6-1.400.3-2.500 2-2.500h2a3 3 0 0 0 3-3c0-4.500-3.600-8-8-8z"/><path d="M8 11v.1M11 8v.1M15 8.500v.1"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></symbol><symbol id="warn" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17v.1"/></symbol></svg>
+<h1>Guest list, stage 3: chase those who have not replied</h1><p>Mock-up only, with made-up names. Nothing is built yet.</p><div class="grid"><div><p class="cap">1 · One new button</p><div class="b2 phone" data-theme="light"><div class="band"><small><svg class="i"><use href="#people"/></svg> YOUR GUESTS</small><h2>Reply dashboard</h2><p>Every reply, with its message.</p></div>
+<div class="card"><div class="tot"><div><b>38</b>coming</div><div><b>6</b>maybe</div><div><b>3</b>can't</div></div><p class="s"><svg class="i"><use href="#bell"/></svg> <u>12 personal invitations still to reply</u></p></div>
+<div class="chips"><span class="c"><svg class="i"><use href="#send"/></svg> Send a reminder</span><span class="c on"><svg class="i"><use href="#bell"/></svg> Not replied · 12</span><span class="c"><svg class="i"><use href="#send"/></svg> Chase the 6 Maybes</span><span class="c"><svg class="i"><use href="#copy"/></svg> Copy the list</span></div>
+<p class="s">Tap <b>Not replied</b> (or the “still to reply” line) to open the list below.</p></div></div><div><p class="cap">2 · The list</p><div class="b2 phone" data-theme="light"><div class="card"><p class="opt"><svg class="i"><use href="#bell"/></svg> Not replied · 12</p><p class="s">What each one gets, with their own link:</p>
+<div class="msg">Hi Maya, a gentle reminder about <b>Meenu &amp; Jose</b> on Sat 9 Jan. Could you let us know if you can come by 26 Dec? Tap your own link:<br><u>in2min2.com/…</u></div></div>
+<p class="lab">Sent, not replied (10)</p>
+<div class="item"><span class="grow"><strong>1. Maya &amp; family</strong><small>4 people · sent 9 days ago</small></span><span class="pill wa"><svg class="i"><use href="#send"/></svg> Remind</span></div>
+<div class="item"><span class="grow"><strong>2. David Jones</strong><small>2 people · sent 9 days ago</small></span><span class="pill wa"><svg class="i"><use href="#send"/></svg> Remind</span></div>
+<div class="item"><span class="grow"><strong>3. Anita Rai</strong><small>1 person · reminded 3 days ago</small></span><span class="pill wa"><svg class="i"><use href="#send"/></svg> Remind</span></div>
+<p class="lab">Not sent yet (2)</p>
+<div class="item"><span class="grow"><strong>4. Uncle Hari</strong><small>3 people · has not had the invitation</small></span><span class="pill"><svg class="i"><use href="#send"/></svg> Send</span></div></div></div><div><p class="cap">3 · As you go</p><div class="b2 phone" data-theme="light"><p class="lab">Sent, not replied (10)</p>
+<div class="item"><span class="grow"><strong>1. Maya &amp; family</strong><small>4 people · reminded today</small></span><span class="pill done"><svg class="i"><use href="#check"/></svg> Reminded</span></div>
+<div class="item"><span class="grow"><strong>2. David Jones</strong><small>2 people · reminded today</small></span><span class="pill done"><svg class="i"><use href="#check"/></svg> Reminded</span></div>
+<div class="item"><span class="grow"><strong>3. Anita Rai</strong><small>1 person · reminded 3 days ago</small></span><span class="pill wa"><svg class="i"><use href="#send"/></svg> Remind</span></div>
+<div class="note warn"><svg class="i"><use href="#warn"/></svg><span><b>Priya Shah</b>: a reply with this name has already come in through another link. Check before you remind.</span></div>
+<div class="item"><span class="grow"><strong>5. Priya Shah</strong><small>2 people · sent 9 days ago</small></span><span class="pill wa"><svg class="i"><use href="#send"/></svg> Remind</span></div>
+<p class="lab">Groups (no one to chase by name)</p>
+<div class="item"><span class="grow"><strong>G. Reading Samaj</strong><small>8 replies · 21 coming, about 40 expected</small></span><span class="pill"><svg class="i"><use href="#send"/></svg> Ask leader</span></div>
+<p class="s">Nothing moves while you tap. in2min2 never messages guests: each one goes from your own WhatsApp.</p></div></div></div></body></html>

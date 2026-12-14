@@ -4,6 +4,8 @@
 
 **Stage 2 built 14 December:** a warning in Check before you send when the list (or the expected number) is more than the plan holds. Picture: `docs/mockups/guest-list-1.png`. The earlier notes are further down; where they differ, this part wins.
 
+**Stage 3 built 14 December** (no database change): **Not replied** on the Reply dashboard (`app/new/chase-list.tsx`), one Remind each with their own link, "Not sent yet" apart, "reminded" kept in `guest_crm.last_contacted_at`, a warning for a same-name reply, **Ask leader** for groups. Picture: `docs/mockups/guest-list-3.png`.
+
 ## Stage 1: what we build
 Owner's rule: **everything works without a guest list; a host who has one starts from it.**
 
