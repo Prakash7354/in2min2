@@ -157,7 +157,7 @@ export function RepliesDialog({ d, state, link, onClose, say }: { d: Draft; stat
           </div>
           {u && (
             <p className="text-[15px] text-muted">
-              {u.guest_limit !== null && <>{u.people} of {u.guest_limit} people on your plan{u.level === "near" ? " (nearly full)" : u.level === "full" || u.level === "over" ? " (full)" : ""}. </>}
+              {u.guest_limit !== null && <>{u.people} of {u.guest_limit} coming or maybe on your plan{u.level === "near" ? " (nearly full)" : u.level === "full" || u.level === "over" ? " (full)" : ""}. </>}
               {u.venue_capacity !== null && <>{u.attending} of {u.venue_capacity} places at the venue.</>}
             </p>
           )}

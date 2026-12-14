@@ -142,7 +142,7 @@ export function RepliesPanel() {
           )}
           {u && (
             <p className="b2-small">
-              {u.guest_limit !== null && <>{u.people} of {u.guest_limit} people on your plan{u.level === "near" ? " (nearly full)" : u.level === "full" || u.level === "over" ? " (full)" : ""}. </>}
+              {u.guest_limit !== null && <>{u.people} of {u.guest_limit} coming or maybe on your plan{u.level === "near" ? " (nearly full)" : u.level === "full" || u.level === "over" ? " (full)" : ""}. </>}
               {u.venue_capacity === null && (
                 <>To see places left, add the venue&apos;s safe capacity in{" "}
                   <button type="button" className="b2-link" onClick={() => b.open("details")}>When and where</button>.</>

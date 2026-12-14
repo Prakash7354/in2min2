@@ -275,7 +275,7 @@ function Personal({ name, onNameChange }: { name: string; onNameChange: (name: s
         <>
           <p className="b2-small">
             {rows.length} {rows.length === 1 ? "invitation" : "invitations"} · {people} {people === 1 ? "person" : "people"} · {rows.filter((g) => g.invited_at).length} sent
-            {u?.guest_limit != null && <> · {u.people} of {u.guest_limit} on your plan</>}
+            {u?.guest_limit != null && <> · {u.people} of {u.guest_limit} coming or maybe on your plan</>}
           </p>
           <ul className="b2-guests">
             {rows.map((g, i) => (

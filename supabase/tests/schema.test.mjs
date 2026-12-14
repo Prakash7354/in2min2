@@ -279,11 +279,12 @@ const usage = async () => (await q(`select event_usage($1) as u`, [ru.id]))[0].u
 let u = await usage();
 ok("empty event: 0 people, Free limit 100, level ok", u.people === 0 && u.guest_limit === 100 && u.level === "ok", JSON.stringify(u));
 await q(`insert into guest_crm (event_id, full_name, party_size, rsvp_status) values
-  ($1, 'The Rai family', 4, 'attending'), ($1, 'B Company tables', 76, 'invited'), ($1, 'Could not come', 6, 'declined')`, [ru.id]);
+  ($1, 'The Rai family', 4, 'attending'), ($1, 'B Company tables', 76, 'maybe'), ($1, 'Could not come', 6, 'declined'),
+  ($1, 'Not answered yet', 500, 'invited')`, [ru.id]);
 u = await usage();
-ok("head count adds party sizes and skips those who declined", u.people === 80 && u.attending === 4, JSON.stringify(u));
+ok("head count adds Coming and Maybe only: not those who declined or haven't answered (0028)", u.people === 80 && u.attending === 4, JSON.stringify(u));
 ok("80% of the limit → near", u.level === "near");
-await q(`insert into guest_crm (event_id, full_name, party_size) values ($1, 'Late additions', 48)`, [ru.id]);
+await q(`insert into guest_crm (event_id, full_name, party_size, rsvp_status) values ($1, 'Late additions', 48, 'maybe')`, [ru.id]);
 u = await usage();
 ok("over the limit → over, with the 100-guest pack at £3 offered", u.level === "over" && u.guest_pack.size === 100 && u.guest_pack.pence === 300, JSON.stringify(u));
 ok("venue capacity left counts only those attending", u.capacity_left === 196);
@@ -495,9 +496,10 @@ ok("a draft can't be replied to", (await reply({ name: "Early", status: "attendi
 
 await as(A);
 await q(`update events set venue_capacity = null where id = $1`, [rv.id]);
-await q(`insert into guest_crm (event_id, full_name, party_size, rsvp_status) values ($1, 'Whole class', 90, 'invited')`, [rv.id]);
+await q(`insert into guest_crm (event_id, full_name, party_size, rsvp_status) values
+  ($1, 'Whole class', 90, 'maybe'), ($1, 'A long guest list', 400, 'invited')`, [rv.id]);
 await as(null);
-// 90 invited + Hari 6 + Gita 2 = 98 of 100 so far; 10% grace allows 110.
+// 90 maybe + Hari 6 + Gita 2 = 98 of 100 so far; 10% grace allows 110. The 400 invited don't count (0028).
 ok("the plan's limit has 10% grace", (await reply({ name: "Grace", status: "maybe", party_size: 12 })).ok === true);
 ok("…then replies pause kindly", (await reply({ name: "One more", status: "attending", party_size: 1 })).reason === "full");
 ok("…though anyone can still say they can't come", (await reply({ name: "Sorry", status: "declined" })).ok === true);

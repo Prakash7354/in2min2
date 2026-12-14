@@ -644,7 +644,7 @@ export const ARTICLES: Article[] = [
       { h: "The venue’s safe capacity" },
       { p: "On **When and where**, fill in **The venue’s safe capacity**. When it is reached, replies stop and a waiting list takes over." },
       { h: "Your plan’s people limit" },
-      { p: "Each plan allows a number of people (see [What is free, and what do the paid plans add?](/help/plans-and-prices)). If you need more, you can add **+100 people** packs once paying opens." },
+      { p: "Each plan allows a number of people (see [What is free, and what do the paid plans add?](/help/plans-and-prices)). Only guests who reply **Coming** or **Maybe** count, so you can invite as many as you like. If you need more, you can add **+100 people** packs once paying opens." },
     ],
     related: ["date-time-place", "plans-and-prices", "see-replies"],
   },
