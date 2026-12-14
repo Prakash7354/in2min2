@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Guest list, stage 1 (mock-up)</title>
+<link rel="stylesheet" href="../../app/new/new.css">
+<style>
+  body { margin: 0; padding: 28px; width: 1290px; background: #e2dccd; font-family: -apple-system, sans-serif; color: #1b1a2e; }
+  body > h1 { font: 700 28px/1.3 Georgia, serif; margin: 0 0 4px; }
+  body > p { margin: 0 0 22px; font-size: 17px; color: #4e4a5e; }
+  .grid { display: grid; grid-template-columns: repeat(3, 400px); gap: 34px 45px; align-items: start; }
+  .cap { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+  .b2.phone { min-height: 0; border-radius: 34px; padding: 22px 18px; display: grid; gap: 14px; box-shadow: 0 18px 34px -20px rgba(27,26,46,.55); --font-sans: -apple-system, sans-serif; --f-playfair: "Playfair Display"; font-size: 17px; background-attachment: scroll; }
+  .card { background: #fff; border-radius: 22px; padding: 16px; display: grid; gap: 12px; box-shadow: var(--b2-edge); }
+  .i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .band { background: linear-gradient(135deg, #5b2a74, #341743); color: #fff; border-radius: 22px; padding: 16px 18px; border-bottom: 3px solid #c9a24b; }
+  .band small { color: #f7e8b8; font-weight: 800; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .band h2 { font: 800 29px/1.1 Georgia, serif; margin: 6px 0 4px; }
+  .band p { margin: 0; font-size: 15px; opacity: .92; }
+  .box { background: #fff; border-radius: 14px; box-shadow: inset 0 0 0 2px #e3d9be; padding: 12px 14px; font-size: 17px; font-weight: 600; }
+  .lab { font-size: 14px; font-weight: 700; margin: 0 0 5px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg > span { border-radius: 14px; padding: 11px; display: flex; gap: 8px; justify-content: center; align-items: center; font-weight: 700; font-size: 16px; background: #efe8f1; color: #3d1b4f; }
+  .seg .on, .gold { background: linear-gradient(180deg, #e0be68, #c9a24b) !important; color: #1b1a2e !important; }
+  .line { display: flex; align-items: center; gap: 10px; }
+  .grow { flex: 1; min-width: 0; }
+  .round { width: 38px; height: 38px; border-radius: 13px; background: #f5efe0; display: grid; place-items: center; box-shadow: var(--b2-edge); flex: none; }
+  .wa { background: #25d366; color: #073b1c; }
+  .btn { border-radius: 18px; padding: 14px; font-weight: 800; font-size: 17px; display: flex; gap: 8px; justify-content: center; align-items: center; background: #f5efe0; box-shadow: var(--b2-edge); }
+  .item { background: #fff; border-radius: 16px; padding: 11px 12px; display: flex; gap: 10px; align-items: center; box-shadow: var(--b2-edge); }
+  .item strong { font-size: 16.5px; display: block; }
+  .item small, .s { font-size: 14px; color: #4e4a5e; line-height: 1.35; }
+  .ico { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #5b2a74, #341743); flex: none; }
+  .tot { display: flex; gap: 22px; }
+  .tot b { font: 800 34px/1 Georgia, serif; color: #5b2a74; display: block; }
+  .note { border-radius: 16px; padding: 12px 14px; background: #fff; box-shadow: inset 5px 0 0 #c9a24b, var(--b2-edge); font-size: 14.5px; line-height: 1.35; display: flex; gap: 10px; }
+  .tag { font-size: 12px; font-weight: 800; background: #dff0ec; color: #14545b; border-radius: 8px; padding: 2px 7px; display: inline-block; margin-left: 4px; }
+  .env { position: relative; height: 178px; border-radius: 10px; background: linear-gradient(160deg, #8e1426, #5f0c19); color: #f3dfa6; padding: 18px; box-shadow: 0 10px 18px -12px rgba(0,0,0,.6); }
+  .env::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(233,200,120,.7); border-radius: 6px; }
+  .env .from { font: italic 14px Georgia, serif; }
+  .env .to { position: absolute; left: 0; right: 0; top: 74px; text-align: center; font: italic 25px/1.25 Georgia, serif; }
+  .env .stamp { position: absolute; right: 22px; top: 22px; width: 40px; height: 48px; border: 2px dashed #f3dfa6; display: grid; place-items: center; font: 700 14px Georgia, serif; }
+  .opt { font-size: 16px; font-weight: 800; margin: 0; }
+  .msg { background: #dcf8c6; border-radius: 4px 16px 16px 16px; padding: 11px 13px; font-size: 15px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.200 6 5.500M16 5a3 3 0 0 1 0 6M17.500 15c2.200.6 3.500 2.400 3.500 5"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.600"/><path d="M5 20c0-3.600 3-6 7-6s7 2.400 7 6"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.1M4.500 12v.1M4.500 18v.1"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 5.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M20.500 3.500 3.500 10.500l7 3 3 7zM10.500 13.500l10-10"/></symbol>
+  <symbol id="cake" viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 16c2.300 1.500 4.700-1.500 7 0s4.700 1.500 7 0M12 13V9M12 6.500v-1"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.500A4 4 0 0 1 12 7.500a4 4 0 0 1 8 2C20 15 12 20 12 20z"/></symbol>
+  <symbol id="env" viewBox="0 0 24 24"><rect x="3.500" y="6" width="17" height="12.500" rx="2"/><path d="m4 7.500 8 6 8-6"/></symbol>
+  <symbol id="palette" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16c1.500 0 1.500-1.500 1-2.500-.6-1.400.3-2.500 2-2.500h2a3 3 0 0 0 3-3c0-4.500-3.600-8-8-8z"/><path d="M8 11v.1M11 8v.1M15 8.500v.1"/></symbol>
+</svg>
+<h1>Your guest list, before anything is sent</h1>
+<p>Stage 1 mock-up. All names and numbers are made up. A host with no list can ignore all of it.</p>
+
+<div class="grid">
+  <div><p class="cap">1. First screen: a second way in</p>
+    <div class="b2 phone" data-theme="light">
+      <h2 class="b2-h1" style="font-size:34px">What are you celebrating?</h2>
+      <p class="s" style="margin:0;font-size:16px">Tap one. Everything else is set up for you.</p>
+      <div class="seg" style="gap:12px">
+        <div class="card"><span class="ico"><svg class="i"><use href="#cake"/></svg></span><strong>Birthday</strong></div>
+        <div class="card"><span class="ico" style="background:linear-gradient(135deg,#8b2a3d,#551625)"><svg class="i"><use href="#heart"/></svg></span><strong>Wedding</strong></div>
+      </div>
+      <p class="s" style="margin:0;text-align:center">… the other kinds, as today …</p>
+      <div class="item" style="padding:15px 14px"><span class="ico"><svg class="i"><use href="#list"/></svg></span><span class="grow"><strong>Start with my guest list</strong><small>Have a list? Add the names first, then make the invitation.</small></span><svg class="i"><use href="#next"/></svg></div>
+    </div>
+  </div>
+
+  <div><p class="cap">2. Guest list: a family</p>
+    <div class="b2 phone" data-theme="light">
+      <div class="band"><small><svg class="i"><use href="#list"/></svg>1 · Invitation</small><h2>Guest list</h2><p>Add everyone you want to invite. Nothing is sent yet.</p></div>
+      <div class="card">
+        <div class="seg"><span class="on"><svg class="i"><use href="#user"/></svg>Family</span><span><svg class="i"><use href="#people"/></svg>Group</span></div>
+        <div class="box">Maya &amp; family</div>
+        <div class="line"><span class="grow" style="font-weight:700">How many people</span><span class="round"><svg class="i"><use href="#minus"/></svg></span><strong>4</strong><span class="round"><svg class="i"><use href="#plus"/></svg></span></div>
+        <div class="btn gold"><svg class="i"><use href="#plus"/></svg>Add</div>
+        <div class="line s" style="justify-content:space-between;font-weight:700;font-size:15px"><span class="line" style="gap:6px"><svg class="i"><use href="#pen"/></svg>Add a note</span><span class="line" style="gap:6px"><svg class="i"><use href="#list"/></svg>Paste several</span></div>
+      </div>
+      <div class="note"><svg class="i"><use href="#lock"/></svg><span><strong>Only on this phone.</strong> Sign in to keep your list safe.</span></div>
+      <div class="tot"><span><b>3</b><span class="s">entries</span></span><span><b>51</b><span class="s">people</span></span></div>
+      <div class="item"><span class="grow"><strong>1. Maya &amp; family</strong><small>4 people</small></span><svg class="i"><use href="#pen"/></svg></div>
+      <div class="item"><span class="grow"><strong>2. Hari Thapa</strong><small>Reading Magar Samaj · about 45<br>Note: group leader</small></span><svg class="i"><use href="#pen"/></svg></div>
+      <div class="item"><span class="grow"><strong>3. Uncle Hari</strong><small>2 people</small></span><svg class="i"><use href="#pen"/></svg></div>
+    </div>
+  </div>
+
+  <div><p class="cap">3. Guest list: a group</p>
+    <div class="b2 phone" data-theme="light">
+      <div class="band"><small><svg class="i"><use href="#list"/></svg>1 · Invitation</small><h2>Guest list</h2><p>Add everyone you want to invite. Nothing is sent yet.</p></div>
+      <div class="card">
+        <div class="seg"><span><svg class="i"><use href="#user"/></svg>Family</span><span class="on"><svg class="i"><use href="#people"/></svg>Group</span></div>
+        <p class="s" style="margin:0;display:flex;gap:8px"><svg class="i"><use href="#send"/></svg>One link for the whole group. Your contact shares it, and each family replies for itself.</p>
+        <div><p class="lab">Who will share it?</p><div class="box">Hari Thapa</div></div>
+        <div><p class="lab">Name of the group</p><div class="box">Reading Magar Samaj</div></div>
+        <div><p class="lab">About how many people?</p><div class="box">45</div></div>
+        <div><p class="lab">Note (only you see this)</p><div class="box">Group leader. Will post it in their WhatsApp group.</div></div>
+        <div class="btn gold"><svg class="i"><use href="#plus"/></svg>Add</div>
+      </div>
+    </div>
+  </div>
+
+  <div><p class="cap">4. Home, before publishing</p>
+    <div class="b2 phone" data-theme="light">
+      <div class="card"><span class="s" style="font-weight:700">Not published yet</span><span class="b2-h2">Maya’s 50th Birthday</span><span class="s">Sat 13 Mar · The Grand Hall</span></div>
+      <div class="card" style="box-shadow:inset 5px 0 0 #5b2a74,var(--b2-edge)">
+        <div class="line"><span class="ico"><svg class="i"><use href="#list"/></svg></span><strong class="grow" style="font-size:19px">Guest list</strong><svg class="i"><use href="#next"/></svg></div>
+        <div class="tot"><span><b>48</b><span class="s">entries</span></span><span><b>132</b><span class="s">people</span></span></div>
+        <span class="s" style="display:flex;gap:7px;color:#1e7a55;font-weight:700"><svg class="i"><use href="#check"/></svg>Saved to your account</span>
+      </div>
+      <div class="card" style="background:#f3ebf3">
+        <div class="line"><span class="ico" style="border-radius:50%;font-weight:800">1</span><span class="b2-h2" style="font-size:22px">Invitation</span></div>
+        <div class="seg"><div class="card"><span class="ico"><svg class="i"><use href="#pen"/></svg></span><strong>Words</strong></div><div class="card"><span class="ico"><svg class="i"><use href="#palette"/></svg></span><strong>Look</strong></div></div>
+      </div>
+      <div class="btn gold"><svg class="i"><use href="#check"/></svg>Publish</div>
+      <p class="s" style="margin:0;text-align:center">With no list, this card is not shown.</p>
+    </div>
+  </div>
+
+  <div><p class="cap">5. Who’s invited, after publishing</p>
+    <div class="b2 phone" data-theme="light">
+      <div class="band"><small><svg class="i"><use href="#env"/></svg>1 · Invitation</small><h2>Who’s invited</h2><p>Your guest list is here, ready to send.</p></div>
+      <div class="note" style="box-shadow:inset 5px 0 0 #1e7a55,var(--b2-edge)"><svg class="i"><use href="#check"/></svg><span><strong>48 invitations made from your list.</strong> Nothing is sent until you send it.</span></div>
+      <div class="item"><span class="grow"><strong>1. Maya &amp; family</strong><small>4 people · Not sent yet</small></span><span class="round wa"><svg class="i"><use href="#send"/></svg></span><span class="round"><svg class="i"><use href="#copy"/></svg></span></div>
+      <div class="item"><span class="grow"><strong>2. Hari Thapa <span class="tag">Group link</span></strong><small>Reading Magar Samaj · about 45<br><b>12 replies · 38 coming</b></small></span><span class="round wa"><svg class="i"><use href="#send"/></svg></span><span class="round"><svg class="i"><use href="#copy"/></svg></span></div>
+      <div class="item"><span class="grow"><strong>3. Uncle Hari</strong><small>2 people · Coming</small></span><span class="round wa"><svg class="i"><use href="#send"/></svg></span><span class="round"><svg class="i"><use href="#copy"/></svg></span></div>
+      <p class="lab" style="margin:4px 0 -6px">What Hari Thapa gets</p>
+      <div class="msg">Dear Hari Thapa,<br>Please share this invitation with Reading Magar Samaj. Each family can reply for itself.</div>
+    </div>
+  </div>
+
+  <div><p class="cap">6. Please choose: the group’s envelope</p>
+    <div class="b2 phone" data-theme="light">
+      <p class="s" style="margin:0;font-size:15.5px">Everyone in the WhatsApp group opens this same envelope.</p>
+      <p class="opt">A. His name only (your choice)</p>
+      <div class="env"><span class="from">From The Gurung family</span><span class="stamp">MG</span><span class="to">To<br>Hari Thapa</span></div>
+      <p class="s" style="margin:0">Other families may think it was sent to them by mistake.</p>
+      <p class="opt">B. The group’s name (recommended)</p>
+      <div class="env"><span class="from">From The Gurung family</span><span class="stamp">MG</span><span class="to">To<br>Reading Magar Samaj</span></div>
+      <p class="s" style="margin:0">Everyone feels invited. Hari Thapa’s name stays in your list and in the message you send him.</p>
+    </div>
+  </div>
+</div>
+</body></html>

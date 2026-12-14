@@ -1,5 +1,63 @@
 # Guest list, from the start of planning
 
+**Stage 1 agreed with the owner, 14 December 2026. Not built yet.** Picture: `docs/mockups/guest-list-1.png`. The earlier notes are further down; where they differ, this part wins.
+
+## Stage 1: what we build
+Owner's rule: **everything works without a guest list; a host who has one starts from it.**
+
+| Where | What is new |
+|---|---|
+| "What are you celebrating?" | A second choice, **Start with my guest list**. It can be ignored |
+| Home, before publishing | With a list: a **Guest list** card on top ("48 entries · 132 people"). Without one: a small link under Who's invited |
+| Guest list screen | Add a name and how many, or paste several. Tap an entry to change or remove it. A private **note** on any entry |
+| Family or group | A group has its **leader's name**, the group's name, about how many, and a note such as "Group leader" |
+| How many people? | Filled in from the list, unless the host typed a number |
+| Your events | A list with no event yet shows here, so it opens on another phone or a laptop |
+
+- Same name twice: asks first, never blocks.
+- Pasting more than 300 lines loses the rest without saying so today. Fix that. Safety limit: 2,000 entries.
+- Not signed in: the list stays on that phone and says so. Signed in: each change saves to the account. Only the host sees it; co-hosts see the names after publishing.
+
+## Groups (owner, 14 December)
+- **The leader does not collect numbers.** He posts the link in the group's WhatsApp, and each family replies for itself.
+- A personal link today holds ONE reply: each new reply on it replaces the last, and the page greets everyone by the leader's name. So a group gets a **group link**: every reply on it is a new reply, marked with the group's name.
+- So replies above 20 are **not** needed (this replaces the earlier idea). One family can still reply for up to 20.
+- A group is never counted in "still to reply".
+- Private events: anyone the group link is passed to can open the page. Say so beside the link.
+- **Envelope:** the owner chose the leader's name only, "Hari Thapa". **To confirm from the picture:** everyone in the WhatsApp group would then see "To Hari Thapa". Recommended: his name in the message, the group's name on the envelope.
+
+## When they publish
+- Personal: the list **moves** into Who's invited. Nothing is sent until the host sends it.
+- Shared or Open: the list waits; choosing Personal later offers **Use my list**.
+- Because it moves, names are kept once and go when the event is deleted.
+- A list never used: deleted 12 months after its last change (agreed). Add to the privacy notice.
+
+## Build order
+| Step | What | The owner does |
+|---|---|---|
+| 1 | The picture | Approves it |
+| 2 | `0029`: the two list tables (list, entries), the move, the group link's replies, the 12-month deletion, with tests for each role | Runs it in Supabase |
+| 3 | Guest list screen, saving, sign-in | |
+| 4 | First screen, Home, Your events, publishing | |
+| 5 | Help article, website question, `/llms.txt`, privacy notice | Reads the privacy line |
+| 6 | Tests, then push | Tries it on his phone |
+
+## For whoever builds it
+- Lists: `owner_id` = the signed-in person, `event_id` empty until used. Entries get their id on the phone, so saving twice never makes two.
+- The move is one database function that adds the entries to `guest_crm` (source `host`) and deletes the list, so it can't half-happen.
+- `submit_rsvp` (latest version in 0028): when the token belongs to a group, insert a new reply with `team_name` = the group; never update the group's row. Don't tie replies to the group with `primary_guest_id`: removing the group would delete them.
+- The guest page must not treat a group token as that guest's own reply (`app/[type]/[slug]/rsvp.tsx`), or fill in the leader's name.
+- Who's invited and the dashboard read 1,000 rows at a time: load in pages.
+- `arrive()` in `app/new/app.tsx` says "No published events" to someone who only has a list: open the list instead.
+- `data_cleanup()` and `worker/cleanup.js` gain the unused lists; still "dry" until the owner switches deletion on.
+
+## Left out for now
+Phone contacts, phone numbers, spreadsheet upload, family adding names, bride's or groom's side. Stage 2 is the plan reminder before sending; stage 3 is chasing those who have not replied.
+
+---
+
+# Earlier notes (before stage 1 was agreed)
+
 For discussion. Nothing here is built yet. Written 14 December 2026. Everything is **Recommended**, not confirmed.
 
 ## The aim
