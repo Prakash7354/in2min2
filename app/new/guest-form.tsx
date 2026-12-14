@@ -67,7 +67,7 @@ export function GuestForm({ names, busy, edit, onDone, onCancel, onTyping }: Pro
     return (
       <div style={{ display: "grid", gap: 8 }}>
         <textarea className="b2-input" rows={6} value={many} aria-label="Several names, one per line" autoFocus
-          placeholder={"One per line, with how many people:\nMaya & family, 4\nUncle Hari, 2\nSunita"} onChange={(e) => setMany(e.target.value)} />
+          placeholder={"One per line, with how many people:\nMaria & family, 4\nUncle Hari, 2\nSunita"} onChange={(e) => setMany(e.target.value)} />
         {already > 0 && <p className="b2-small b2-tip"><Icon name="alert" className="" />{already} of these {already === 1 ? "names is" : "names are"} already on your list.</p>}
         {pasted.length > room && <p className="b2-small b2-tip"><Icon name="alert" className="" />A list holds {LIST_MAX}. Only the first {Math.max(0, room)} of these will be added.</p>}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -96,16 +96,16 @@ export function GuestForm({ names, busy, edit, onDone, onCancel, onTyping }: Pro
         <>
           <p className="b2-small b2-tip"><Icon name="share" className="" />One link for the whole group. Your contact shares it, and each family replies for itself.</p>
           <label className="b2-field"><span className="b2-label">Who will share it?</span>
-            <input className="b2-input b2-input-sm" value={name} maxLength={120} placeholder="e.g. Hari Thapa" onChange={(e) => setName(e.target.value)} /></label>
+            <input className="b2-input b2-input-sm" value={name} maxLength={120} placeholder="e.g. Ana Cruz" onChange={(e) => setName(e.target.value)} /></label>
           <label className="b2-field"><span className="b2-label">Name of the group</span>
-            <input className="b2-input b2-input-sm" value={group} maxLength={80} placeholder="e.g. Reading Samaj" onChange={(e) => setGroup(e.target.value)} /></label>
+            <input className="b2-input b2-input-sm" value={group} maxLength={80} placeholder="e.g. Kabayan Club, or Reading Samaj" onChange={(e) => setGroup(e.target.value)} /></label>
           <label className="b2-field"><span className="b2-label">About how many people?</span>
             <input className="b2-input b2-input-sm" value={about} inputMode="numeric" maxLength={3} placeholder="e.g. 45" onChange={(e) => setAbout(e.target.value.replace(/\D/g, ""))} /></label>
         </>
       ) : (
         <>
           <input className="b2-input" value={name} maxLength={120} aria-label="Name, as it goes on the envelope"
-            placeholder={kind === "family" ? "e.g. Maya & family, or the Gurung family" : "e.g. Maya Gurung, or Mrs Gurung"}
+            placeholder={kind === "family" ? "e.g. The Reyes family, or Maya & family" : "e.g. Maria Santos, or Mrs Gurung"}
             onChange={(e) => setName(e.target.value)} />
           {kind === "family" && (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>

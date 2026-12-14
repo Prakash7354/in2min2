@@ -66,6 +66,12 @@ export function ListPanel() {
 
   return (
     <PanelShell icon="list" tone="plum" title="Guest list" line="Add everyone you want to invite. Nothing is sent yet." footer={footer}>
+      {entries.length > 0 && (
+        <div className="b2-subcard b2-gstats">
+          <span className="b2-gstat"><span className="b2-sicon"><Icon name="list" className="" /></span><span><b>{entries.length}</b><small>{entries.length === 1 ? "entry" : "entries"}</small></span></span>
+          <span className="b2-gstat"><span className="b2-sicon"><Icon name="people" className="" /></span><span><b>{listPeople(list)}</b><small>people</small></span></span>
+        </div>
+      )}
       <div className="b2-card b2-gform">
         <GuestForm names={names} onDone={(more) => {
           update((x) => ({ ...x, guestList: addEntries(x.guestList, more) }));
@@ -81,10 +87,6 @@ export function ListPanel() {
         <p className="b2-small b2-tip"><Icon name="plus" className="" />No names yet. Add the first one above.</p>
       ) : (
         <>
-          <p className="b2-gtotals">
-            <span><b>{entries.length}</b><small>{entries.length === 1 ? "entry" : "entries"}</small></span>
-            <span><b>{listPeople(list)}</b><small>people</small></span>
-          </p>
           {entries.length >= 10 && (
             <label className="b2-find"><Icon name="search" className="" />
               <input className="b2-input b2-input-sm" type="search" value={find} placeholder="Find a name" aria-label="Find a name" autoComplete="off" onChange={(e) => setFind(e.target.value)} />
