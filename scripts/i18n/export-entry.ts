@@ -53,7 +53,7 @@ function helpIndex(lang: Lang): { path: string; en: string; tr: string } {
   const uiEn = helpUi("en");
   const uiTr = helpUi(lang);
   const groupText = (l: Lang) => localGroups(l).map((g) => `- ${g.title}: ${g.line}`).join("\n");
-  const text = (ui: typeof uiEn, l: Lang) => [`# ${ui.heading}`, ui.lead, "", "## Groups", groupText(l)].join("\n\n");
+  const text = (ui: typeof uiEn, l: Lang) => [`# ${ui.heading}`, ui.lead, "", "## Help topics (the ten groups on the help home page)", groupText(l)].join("\n\n");
   return { path: "/help", en: text(uiEn, "en"), tr: text(uiTr, lang) };
 }
 

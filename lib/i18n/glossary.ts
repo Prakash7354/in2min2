@@ -44,6 +44,8 @@ export const GLOSSARY: Term[] = [
   { en: "engagement", ne: "इन्गेजमेन्ट", note: "the older word सगाई sounds Hindi-leaning to UK and Nepali families" },
   { en: "subscription", ne: "सब्सक्रिप्सन", note: "सदस्यता means club membership" },
   { en: "reminder", ne: "रिमाइन्डर", note: "सम्झना means memory" },
+  { en: "help topic (a group of help answers)", ne: "विषय", note: "समूह means a group of people" },
+  { en: "guests, as people (polite)", ne: "उहाँहरू / आउँदै हुनुहुन्छ", note: "never उनीहरू or आउँदैछन् for guests: elders and relatives read this" },
   { en: "feature / tool", ne: "सुविधा", note: "औजार means a hammer or spanner; स्विच means an electric switch" },
   { en: "capacity (people, photos)", ne: "क्षमता", note: "आकार means physical size" },
   { en: "waive a fee", ne: "मिनाहा गर्नु", note: "माफ गर्नु means to forgive" },
