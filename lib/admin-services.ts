@@ -66,5 +66,6 @@ export const SECRET_NAMES: { name: string; for: string }[] = [
   { name: "ALERT_EMAIL", for: "Where the safety job's alert emails go" },
   { name: "GEMINI_API_KEY", for: "The AI writer (Google)" },
   { name: "ANTHROPIC_API_KEY", for: "The AI writer (Anthropic)" },
+  { name: "ANTHROPIC_HELP_KEY", for: "The help chat (its own Anthropic workspace; optional)" },
   { name: "RESEND_API_KEY", for: "Sending your replies from /admin" },
 ];

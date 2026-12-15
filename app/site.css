@@ -1029,7 +1029,7 @@
 body:has(.s-opening) { padding-bottom: 84px; }
 
 /* The help chat (components/site/help-chat.tsx, 15 Dec 2026). */
-.s-chat-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 70; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px; border: 0; border-radius: 26px; background: var(--s-orange); color: var(--s-navy); font: 800 17px/1 var(--font-sans); cursor: pointer; box-shadow: 0 14px 28px -12px rgba(15, 42, 79, 0.7); }
+.s-chat-fab { position: fixed; overflow: hidden; background-image: linear-gradient(135deg, #f47c20 0%, #f9a649 100%); right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 70; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px; border: 0; border-radius: 26px; background: var(--s-orange); color: var(--s-navy); font: 800 17px/1 var(--font-sans); cursor: pointer; box-shadow: 0 14px 28px -12px rgba(15, 42, 79, 0.7), 0 0 0 3px rgba(227, 179, 65, 0.35); }
 .s-chat-fab:active { transform: scale(0.97); }
 .s-chat { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 75; display: flex; flex-direction: column; height: min(82vh, 680px); border-radius: 22px; background: var(--s-cream); box-shadow: 0 30px 70px -20px rgba(15, 42, 79, 0.75), 0 0 0 1px var(--s-line); overflow: hidden; }
 .s-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 12px 18px; background: var(--s-navy); color: #fff; font-weight: 800; font-size: 17px; }
@@ -1061,3 +1061,19 @@ body:has(.s-opening) .s-chat { bottom: calc(88px + env(safe-area-inset-bottom));
 }
 @media (prefers-reduced-motion: no-preference) { .s-chat { animation: s-chat-in 0.22s ease-out; } }
 @keyframes s-chat-in { from { opacity: 0; transform: translateY(14px); } }
+
+.s-ai { flex: none; }
+.s-ai-star { fill: var(--star, #fff); stroke: var(--cut, transparent); stroke-width: 3; paint-order: stroke; transform-box: fill-box; transform-origin: center; }
+.s-chat-fab .s-ai { --star: #fff; --cut: #f68a2c; color: var(--s-navy); }
+.s-chat-head > span { display: inline-flex; align-items: center; gap: 8px; }
+.s-chat-head .s-ai { --star: var(--s-gold); --cut: var(--s-navy); color: #fff; }
+.s-chat-dots { display: inline-flex; align-items: center; gap: 6px; }
+.s-chat-dots .s-ai { --star: var(--s-orange); color: var(--s-navy); }
+@media (prefers-reduced-motion: no-preference) {
+  .s-ai-star1 { animation: s-twinkle 2.4s ease-in-out infinite; }
+  .s-ai-star2 { animation: s-twinkle 2.4s ease-in-out 0.8s infinite; }
+  .s-ai-star3 { animation: s-twinkle 2.4s ease-in-out 1.6s infinite; }
+  .s-chat-fab::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%); transform: translateX(-120%); animation: s-shimmer 5s ease-in-out 1.5s infinite; pointer-events: none; }
+}
+@keyframes s-twinkle { 0%, 100% { opacity: 1; transform: scale(1) rotate(0); } 50% { opacity: 0.45; transform: scale(0.7) rotate(20deg); } }
+@keyframes s-shimmer { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }

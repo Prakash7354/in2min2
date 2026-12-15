@@ -34,6 +34,20 @@ function rich(text: string): ReactNode[] {
   });
 }
 
+
+// A chat bubble with two sparkles: the "AI" look of the helper (stars twinkle unless motion is reduced).
+const STAR = "M12 2c.8 5.5 4.5 9.2 10 10-5.5.8-9.2 4.5-10 10-.8-5.5-4.5-9.2-10-10 5.5-.8 9.2-4.5 10-10z";
+function AiSpark({ size = 26 }: { size?: number }) {
+  return (
+    <svg className="s-ai" width={size} height={size} viewBox="0 0 28 28" aria-hidden="true">
+      <path transform="translate(-0.5 2) scale(0.9)" d="M2.5 12.5A4 4 0 0 1 6.5 8.5h7a4 4 0 0 1 4 4v3.5a4 4 0 0 1-4 4H9.6l-3.6 3v-3A4 4 0 0 1 2.5 16z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <g transform="translate(14 0) scale(0.58)"><path className="s-ai-star s-ai-star1" d={STAR} /></g>
+      <g transform="translate(20.5 13.5) scale(0.32)"><path className="s-ai-star s-ai-star2" d={STAR} /></g>
+      <g transform="translate(7.4 11) scale(0.22)"><path className="s-ai-star s-ai-star3" d={STAR} /></g>
+    </svg>
+  );
+}
+
 export function HelpChat() {
   const [on, setOn] = useState(false);
   const [open, setOpen] = useState(false);
@@ -106,13 +120,13 @@ export function HelpChat() {
     <>
       {!open && (
         <button type="button" className="s-chat-fab" onClick={() => setOpen(true)} aria-label="Ask the in2min2 helper">
-          <Icon name="message" className="s-i" /> Ask
+          <AiSpark /> Ask AI
         </button>
       )}
       {open && (
         <section className="s-chat" role="dialog" aria-label="in2min2 helper">
           <header className="s-chat-head">
-            <span><Icon name="help" className="s-i" /> in2min2 helper <small>AI</small></span>
+            <span><AiSpark size={28} /> in2min2 helper <small>AI</small></span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close the helper"><Icon name="close" /></button>
           </header>
           <div className="s-chat-body" aria-live="polite">
@@ -126,7 +140,7 @@ export function HelpChat() {
               ? <p key={i} className="s-chat-me">{t.text}</p>
               : (
                 <div key={i} className="s-chat-bot">
-                  {t.text ? <p>{rich(t.text)}</p> : <p className="s-chat-dots" aria-label="Writing">…</p>}
+                  {t.text ? <p>{rich(t.text)}</p> : <p className="s-chat-dots" aria-label="Writing"><AiSpark size={22} /> Thinking…</p>}
                   {t.person && !busy && <AppLink className="s-chat-person" href="/contact" onClick={saveHandover}><Icon name="user" className="s-i" /> Talk to a person</AppLink>}
                 </div>
               ))}

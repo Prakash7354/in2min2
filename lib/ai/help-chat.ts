@@ -37,7 +37,10 @@ function systemText(): string {
   return cached.text;
 }
 
-export const helpChatOn = () => process.env.HELP_CHAT === "on" && !!process.env.ANTHROPIC_API_KEY;
+// The chat can have its own Anthropic key (made in its own workspace, with its own spend limit): ANTHROPIC_HELP_KEY.
+// Without it the writer's key is used.
+const chatKey = () => process.env.ANTHROPIC_HELP_KEY || process.env.ANTHROPIC_API_KEY;
+export const helpChatOn = () => process.env.HELP_CHAT === "on" && !!chatKey();
 
 // Read and check the conversation the page sent. Returns the cleaned turns or an error.
 export function readTurns(body: unknown): ChatTurn[] | string {
@@ -90,7 +93,7 @@ export async function askHelper(turns: ChatTurn[]): Promise<ReadableStream<Uint8
   const model = process.env.HELP_MODEL || ANTHROPIC_MODEL;
   const res = await fetch(`${base}/v1/messages`, {
     method: "POST",
-    headers: { "x-api-key": process.env.ANTHROPIC_API_KEY ?? "", "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    headers: { "x-api-key": chatKey() ?? "", "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
       model, max_tokens: 700, stream: true,
       // The help library is the same for every question, so Anthropic keeps it ready for a few minutes (cheaper, faster).
