@@ -34,16 +34,16 @@ function anthropicSchema(secondLanguage: string | undefined, only?: AiKey) {
   return { ...main, properties: { ...main.properties, translation: boxes(`In ${secondLanguage}. `) }, required: [...keysOf(only), "translation"] };
 }
 
-function anthropicRequest(job: WriteJob, stream: boolean) {
+function anthropicRequest(job: WriteJob, stream: boolean, forced = true) {
   const base = (process.env.NODE_ENV === "development" && process.env.ANTHROPIC_BASE_URL) || "https://api.anthropic.com";
   const body = {
     model: job.model ?? modelFor("anthropic"),
     max_tokens: job.secondLanguage ? 8192 : 4096,
     stream,
-    system: job.system,
+    system: forced ? job.system : `${job.system}\nAlways answer by calling the write_boxes tool, and say nothing else.`,
     messages: [{ role: "user", content: job.prompt }],
     tools: [{ name: "write_boxes", description: "Return the text boxes for this event.", input_schema: anthropicSchema(job.secondLanguage, job.only) }],
-    tool_choice: { type: "tool", name: "write_boxes" },
+    tool_choice: forced ? { type: "tool", name: "write_boxes" } : { type: "auto" },
   };
   return fetch(`${base}/v1/messages`, {
     method: "POST",
@@ -53,13 +53,21 @@ function anthropicRequest(job: WriteJob, stream: boolean) {
   });
 }
 
+// Some models (Sonnet 5.5) refuse a forced tool; then ask them to use it by themselves.
+async function anthropicCall(job: WriteJob, stream: boolean) {
+  const res = await anthropicRequest(job, stream);
+  if (res.status !== 400) return res;
+  const text = await res.clone().text().catch(() => "");
+  return text.includes("tool_choice") ? anthropicRequest(job, stream, false) : res;
+}
+
 async function anthropicFail(res: Response): Promise<never> {
   const j = (await res.json().catch(() => ({}))) as { error?: { type?: string; message?: string } };
   throw new AiError(`${j.error?.type ?? res.status}: ${j.error?.message ?? ""}`.trim(), res.status);
 }
 
 async function* anthropicStream(job: WriteJob): AsyncGenerator<string> {
-  const res = await anthropicRequest(job, true);
+  const res = await anthropicCall(job, true);
   if (!res.ok || !res.body) return anthropicFail(res);
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
@@ -82,7 +90,7 @@ async function* anthropicStream(job: WriteJob): AsyncGenerator<string> {
 }
 
 async function anthropicText(job: WriteJob): Promise<string> {
-  const res = await anthropicRequest(job, false);
+  const res = await anthropicCall(job, false);
   if (!res.ok) return anthropicFail(res);
   const j = (await res.json()) as { content?: { type: string; input?: unknown }[] };
   const use = j.content?.find((c) => c.type === "tool_use");
