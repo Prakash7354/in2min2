@@ -40,33 +40,7 @@ Checkers so far (owner, 15 Dec 2026): he reads Hindi himself; Nepali he can read
 
 **Gemini can't open live addresses, so give it the actual words instead (15 Dec 2026):** `node scripts/i18n/export.mjs ne <page>` prints a page's real English and Nepali text side by side, plain, ready to paste — taken from the same word objects the live pages render (`scripts/i18n/export-entry.ts`, bundled by `scripts/i18n/export.mjs` with esbuild so the `@/...` imports resolve; reused unchanged for Hindi and Punjabi). `<page>` is `home`, `pricing`, `contact`, `help-index`, or `help <slug> <slug>…` (several articles in one go). Gemini's own recommended order: Home, Prices, Contact, Help index, then the 46 help articles in batches of 4–5 (so sentence-level detail and cross-page term consistency both stay visible). A batch this size fits one Gemini turn.
 
-**The Gemini prompt** (copy it, then paste in the English and the language's own text or page address where it says to). It covers any kind of page — a help article, the home page, pricing, or contact — not only help:
-
-> You are checking a [LANGUAGE] translation of a page on in2min2, a UK website that helps people create and share online invitations for events (weddings, birthdays, Nepali ceremonies such as Pasni and Bratabandha, Lhosar, memorials, and more). The readers are [LANGUAGE]-speaking families living in the UK and in [COUNTRY/REGION], of all ages, including people whose first language is [LANGUAGE] and who may find English difficult.
->
-> I will give you a page in English, and the same page in [LANGUAGE] (as a web address, or as pasted text). Compare them sentence by sentence and list every real problem you find. Look for:
-> - Mistranslation: meaning added, dropped, or changed from the English.
-> - Unnatural or overly formal [LANGUAGE] that a native speaker would not actually say or write.
-> - The wrong word for a cultural, family or religious term (warmth and accuracy matter more than a literal dictionary translation).
-> - Spelling, grammar, punctuation and spacing mistakes.
-> - The same English word or phrase translated two different ways in different places (it should be consistent throughout).
-> - Politeness level: "you" should always be the respectful/polite form, never an impolite or overly casual one.
-> - Numbers, dates, prices and times: these must stay as ordinary digits (0, 1, 2…), never spelled out in words or written in another numeral system.
-> - The brand name "in2min2" must stay lower-case and unchanged, in Latin letters.
-> - Anything that would read as odd, confusing, overly literal, or culturally insensitive or wrong for this audience.
->
-> Do NOT flag as a mistake:
-> - App or button names kept in English and shown in **bold** (for example **Settings**, **Publish**, **Reply dashboard**) — these are deliberate, because the in2min2 app itself is in English.
-> - Design, plan or product names kept in English (for example Heirloom, Season, Keepsake).
->
-> For every real problem, give me, in this order: (1) the exact [LANGUAGE] sentence or phrase, quoted; (2) what is wrong with it, in plain English; (3) a better [LANGUAGE] version.
->
-> If a whole paragraph or section reads naturally and matches the English, say nothing about it — only list genuine problems. At the end, give: a naturalness score out of 10 (would a native speaker enjoy reading this?), an accuracy score out of 10 (does it say the same thing as the English?), and a one-line summary of how many problems you found and how serious the worst of them is.
->
-> English page: [PASTE URL OR TEXT]
-> [LANGUAGE] page: [PASTE URL OR TEXT]
-
-For Nepali, paste it with `[LANGUAGE]` → Nepali, `[COUNTRY/REGION]` → Nepal. **Gemini cannot open in2min2.com itself** (tried and confirmed 15 Dec 2026), so always give it the text from `scripts/i18n/export.mjs`, never a bare address — paste the "ENGLISH" block as the English page and the "NE" block as the Nepali page.
+**The Gemini prompt and the ready-made batches (15 Dec 2026).** The prompt lives in one file, `scripts/i18n/prompts/gemini-check.txt` (placeholders for the language, the readers, the politeness rule and the list of words already decided from `lib/i18n/glossary.ts`). Do not retype it in chat. Run `node scripts/i18n/batch.mjs ne --all` and it writes every batch, prompt plus the real English and translated text, into the folder `i18n-batches/` in the project (git-ignored): `ne-1-home.txt`, `ne-2-pricing.txt`, `ne-3-contact.txt`, `ne-4-help-index.txt`, then `ne-5-help-01.txt` onwards (five articles each). One batch alone: `node scripts/i18n/batch.mjs ne home` (also puts it on the Mac's clipboard); `hi` and `pa` work the same once those pages exist. Paste a whole file into Gemini as one message. **Gemini cannot open in2min2.com itself** (confirmed 15 Dec 2026), so the text always goes in the message.
 
 Send his corrections back in a Claude Code session; when a help article is fixed, run `node scripts/i18n/stale.mjs --accept ne <article>`; for the other pages (home, pricing, contact), just edit the word file directly — they have no staleness tracking yet. When every page of a language has been read this way, set `checked: true` for it in `lib/i18n/locales.ts` and the AI note goes away everywhere at once.
 

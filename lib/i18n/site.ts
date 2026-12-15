@@ -7,8 +7,8 @@ import { FAMILIES } from "@/lib/families";
 import { SITE_LANGS, siteLang, type Lang } from "./locales";
 
 const KINDS_NE: Record<string, string> = {
-  birthday: "जन्मदिन", pasni: "पास्नी", bratabandha: "ब्रतबन्ध", ceremony: "पारिवारिक संस्कार",
-  wedding: "विवाह", engagement: "सगाई", anniversary: "विवाह वार्षिकोत्सव", reunion: "पुनर्मिलन",
+  birthday: "जन्मदिन", pasni: "पास्नी", bratabandha: "व्रतबन्ध", ceremony: "पारिवारिक संस्कार",
+  wedding: "विवाह", engagement: "इन्गेजमेन्ट", anniversary: "विवाह वार्षिकोत्सव", reunion: "पुनर्मिलन",
   corporate: "अफिसको पार्टी", mela: "मेला", sport: "खेलकुद प्रतियोगिता", charity: "परोपकार कार्यक्रम",
   community: "सामुदायिक कार्यक्रम", lhosar: "ल्होसार", memorial: "श्रद्धाञ्जली", christmas: "क्रिसमस",
   "new-year": "नयाँ वर्षको पूर्वसन्ध्या", party: "पार्टी",

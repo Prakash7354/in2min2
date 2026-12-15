@@ -62,3 +62,6 @@ supabase/.branches/
 
 # licensed pictures used only inside our videos (Canva Pro): never deployed as loose files
 /public/_studio/
+
+# Gemini check batches (made by scripts/i18n/batch.mjs)
+/i18n-batches/
