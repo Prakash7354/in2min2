@@ -125,7 +125,7 @@ function pricingText(lang: Lang): string {
 function contactText(lang: Lang): string {
   const t = contactWords(lang);
   return [`# ${t.h1}`, t.lead, "", t.name, t.email, t.emailHint, t.phone, t.message, t.trap, t.send, t.sending, t.thanks,
-    `${t.thanksPre} [the guest's email] ${t.thanksPost}`, t.preferEmail, `${t.seePrivacy} ${t.privacyLink}`, ...Object.values(t.reasons)].join("\n");
+    `${t.thanksPre} [the guest's email]${t.thanksPost}`, t.preferEmail, `${t.seePrivacy} ${t.privacyLink}${t.seePrivacyEnd}`, ...Object.values(t.reasons)].join("\n");
 }
 
 // ---- CLI ----

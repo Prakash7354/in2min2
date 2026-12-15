@@ -46,7 +46,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
             <ContactForm lang={lang} />
             <p className="mt-6 text-[15px] text-muted">
               <Icon name="envelope" className="s-i" />{t.preferEmail} <a href={`mailto:${CONTACT}`} className="font-semibold underline underline-offset-4">{CONTACT}</a>.
-              <Icon name="shield" className="s-i" />{t.seePrivacy} <Link href="/privacy" lang="en-GB" className="font-semibold underline underline-offset-4">{t.privacyLink}</Link>.
+              <Icon name="shield" className="s-i" />{t.seePrivacy} <Link href="/privacy" lang="en-GB" className="font-semibold underline underline-offset-4">{t.privacyLink}</Link>{t.seePrivacyEnd}
             </p>
             <SocialLinks />
           </div>
