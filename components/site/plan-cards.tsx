@@ -20,7 +20,7 @@ function planTicksNe(p: Plan): string[] {
   const d = DUR_NE[p.duration] ?? p.duration;
   const online = p.fromPublish ? `Publish गरेदेखि ${d} अनलाइन` : `कार्यक्रमको ${d} पछिसम्म अनलाइन`;
   const last = p.key === "keepsake" ? "पूरा गुणस्तरमा डाउनलोड, in2min2 ब्याज बिना"
-    : p.key === "popup" ? "हरेक डिजाइन, खाम र संगीत" : p.key === "season" ? "Free मा भएका सबै" : "Season मा भएका सबै";
+    : p.key === "popup" ? "हरेक डिजाइन, खाम र सङ्गीत" : p.key === "season" ? "Free मा भएका सबै" : "Season मा भएका सबै";
   return [online, `${p.guestLimit} जना`, `${p.photoLimit?.toLocaleString("en-GB")} फोटो`, `${p.aiWrites} पटक AI लेखन`, last];
 }
 

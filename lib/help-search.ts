@@ -14,7 +14,7 @@ const SMALL = new Set(("a an and am are as at be been but by can cant could did 
 const ALSO: Record<string, string> = { pic: "photo", pics: "photo", mobile: "phone", invite: "invitation", invites: "invitation", rsvp: "reply", money: "pay", erase: "delete" };
 
 export function words(text: string): string[] {
-  return text.toLowerCase().replace(/['’]/g, "").split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+  return text.toLowerCase().replace(/['’]/g, "").replace(/ङ्(?=[कखगघ])/g, "ं").split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
 }
 
 // "replies", "reply" and "replied" all start "repl"; "sharing" and "share", "shar".

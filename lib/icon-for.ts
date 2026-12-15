@@ -20,7 +20,7 @@ const RULES: [RegExp, IconName][] = [
   [/copy|कपी/, "copy"],
   [/publish|update my page|\bgo live\b|\blink\b|प्रकाशित|लिङ्क/, "link"],
   [/envelope|खाम/, "envelope"],
-  [/music|tune|song|संगीत|धुन/, "music"],
+  [/music|tune|song|संगीत|सङ्गीत|धुन/, "music"],
   [/photo|picture|gallery|फोटो|तस्बिर/, "images"],
   [/private|password|safe|secure|निजी|सुरक्षित/, "lock"],
   [/language|nepali|english|google|भाषा|नेपाली|अंग्रेजी/, "globe"],
