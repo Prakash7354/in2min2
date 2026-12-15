@@ -26,7 +26,8 @@ import { SHARE_DESCRIPTION, SHARE_IMAGE, SHARE_TITLE } from "@/lib/site-share";
 import { PhoneChrome } from "@/components/site/phone-chrome";
 import AppLink from "@/components/site/app-link";
 import "./site.css";
-import { Icon } from "@/components/icons";
+import { Icon, type IconName } from "@/components/icons";
+import { homeWords, type Bold } from "@/lib/i18n/home";
 
 // in2min2.com: the website (owner, 21 Nov 2026). What in2min2 does, shown
 // with real examples: the photos are the owner's free stock photos
@@ -35,7 +36,7 @@ import { Icon } from "@/components/icons";
 // for readers whose first language may not be English. Mobile first.
 
 export const metadata: Metadata = {
-  title: "in2min2 · Easy online invitations with RSVP and photos",
+  title: homeWords("en").meta.title,
   description: META_DESCRIPTION,
   alternates: { canonical: "/" },
   // What WhatsApp, Viber and Facebook show (lib/site-share.ts).
@@ -43,34 +44,31 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
-// The gallery's order and the one line under each invitation: what the host gets (owner, 9 Dec 2026).
-const GALLERY: [string, string][] = [
-  ["wedding", "Every ceremony on one link, in the languages your guests read, for hundreds of people."],
-  ["birthday", "Looks like a party before it starts. Music, cake and everyone’s photos."],
-  ["pasni", "The day plan, the menu and Nepali beside English, on one page."],
-  ["anniversary", "Twenty-five years or fifty: a card worth keeping."],
-  ["christmas", "A warm card that opens like a real envelope."],
-  ["engagement", "Announce it beautifully, then watch the replies come in."],
-  ["new-year", "Count down together, wherever everyone is."],
-  ["party", "House-warming, graduation, or just because."],
-  ["bratabandha", "A sacred day, shown with the care it deserves."],
-  ["ceremony", "Pujas and naming days, simple to send to every relative."],
-  ["lhosar", "Tamu, Sonam and Gyalpo Lhosar, for the whole community."],
-  ["reunion", "Old friends, one link, a day to remember."],
-  ["corporate", "A smart invitation, and a head count for the venue."],
-  ["mela", "The programme, the stalls and the music in one place."],
-  ["sport", "Teams, fixtures and supporters, with photos on the day."],
-  ["charity", "Show the cause, count the guests, thank your helpers."],
-  ["community", "Meetings and gatherings with a clear count of who is coming."],
-  ["memorial", "Gentle and respectful, and always free."],
+// The gallery's order (owner, 9 Dec 2026); the line under each kind is in lib/i18n/home.ts.
+const GALLERY = [
+  "wedding", "birthday", "pasni", "anniversary", "christmas", "engagement", "new-year", "party", "bratabandha",
+  "ceremony", "lhosar", "reunion", "corporate", "mela", "sport", "charity", "community", "memorial",
 ];
 
-const STEPS = [
-  { icon: "star" as const, title: "Choose your event", line: "Birthday, wedding, mehndi, Pasni, a Diwali or Eid party, Lhosar or a tournament. Each one comes with the right questions." },
-  { icon: "list" as const, title: "Answer a few questions", line: "Mostly taps: names, the date and the place. Then pick a look you like." },
-  { icon: "sparkle" as const, title: "Let the AI write it", line: "In English, your language or both, warm, fun or formal. You check every word." },
-  { icon: "share" as const, title: "Share and celebrate", line: "Send one link. Guests open an envelope with their name on it, reply, and add photos on the day." },
-];
+// The icons beside each list, in the same order as the words in lib/i18n/home.ts.
+const STEP_ICONS: IconName[] = ["star", "list", "sparkle", "share"];
+const STRIP_ICONS: IconName[] = ["globe", "sparkle", "camera", "coins"];
+const VALUE_ICONS: IconName[] = ["palette", "envelope", "share"];
+const WORDS_ICONS: IconName[] = ["globe", "sparkle", "message", "check"];
+const BIG_ICONS: IconName[] = ["link", "people", "globe", "camera", "coins"];
+const DAY_ICONS: IconName[] = ["images", "message", "tv", "megaphone"];
+const AFTER_ICONS: IconName[] = ["heart", "image", "message", "clock"];
+const PAY_ICONS: IconName[] = ["coins", "check", "calendar", "shield"];
+const MEAN_ICONS = ["✉️", "🙌", "⏱️", "💛"];
+
+// A list of ticks: an icon, the bold start, then the rest.
+function Ticks({ items, icons }: { items: Bold[]; icons: IconName[] }) {
+  return (
+    <ul className="s-ticks">
+      {items.map((x, i) => <li key={x.b}><Icon name={icons[i]} className="s-i" /><b>{x.b}</b>{x.t}</li>)}
+    </ul>
+  );
+}
 
 
 function Photo({ name, alt, wide = false }: { name: string; alt: string; wide?: boolean }) {
@@ -90,6 +88,7 @@ export default function Home() {
   const shows = heroShows();
   const bigDay = bigDaySample();
   const wedding = heroWedding();
+  const t = homeWords("en");
   // The first example's border art (Peonies and bubbly), asked for in the page's head so the invitation in the hero
   // phone is whole at its first paint, not filled in several seconds later (9 Dec 2026). Keep in step with the first `show()` in heroShows().
   return (
@@ -108,33 +107,30 @@ export default function Home() {
              together through six events. Plain navy; no photos behind. ── */}
         <section className="s-hero">
           <HeroDevices shows={shows} now={now} tvVars={eventVars(wedding.palette, wedding.textStyle)}>
-            <p className="s-pill">Free until 31 January 2027</p>
-            <h1 className="s-h1">Create. Invite. <span>Celebrate.</span></h1>
-            <p className="s-lead"><strong>Your event online in two minutes.</strong> One link on WhatsApp, Viber or Facebook. Replies, photos and messages all come back to one place.</p>
+            <p className="s-pill">{t.hero.pill}</p>
+            <h1 className="s-h1">{t.hero.h1}<span>{t.hero.h1Accent}</span></h1>
+            <p className="s-lead"><strong>{t.hero.lead.b}</strong>{t.hero.lead.t}</p>
             <div className="s-btnrow">
-              <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />Start free</AppLink>
+              <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />{t.hero.start}</AppLink>
               <GuestDemoButton data={hero} title={hero.copy.card_headline || hero.title} className="s-btn s-btn-ghost-light">
-                <span className="s-play" aria-hidden="true">▶</span>See what your guests get
+                <span className="s-play" aria-hidden="true">▶</span>{t.hero.seeGuests}
               </GuestDemoButton>
             </div>
             <ShareStrip compact />
-            <p className="s-small">No app to download. Works on any phone.</p>
+            <p className="s-small">{t.hero.noApp}</p>
             <div className="s-herolist">
               <AppLink href="/new?do=list" className="s-herolist-pill">
-                <Icon name="peopleplus" className="s-i" />Planning an event? <b>Start your guest list</b>
+                <Icon name="peopleplus" className="s-i" />{t.hero.listPre}<b>{t.hero.listBold}</b>
               </AppLink>
-              <p className="s-herolist-sub">Free. No sign-in needed.</p>
+              <p className="s-herolist-sub">{t.hero.listSub}</p>
             </div>
           </HeroDevices>
         </section>
 
         {/* ── What you get ── */}
-        <section className="s-strip" aria-label="What you get">
+        <section className="s-strip" aria-label={t.strip.label}>
           <ul className="s-wrap s-striplist">
-            <li><b><Icon name="globe" className="s-i" />Your languages</b> English, Nepali, Hindi, Punjabi and more</li>
-            <li><b><Icon name="sparkle" className="s-i" />AI writer</b> Your first draft in seconds</li>
-            <li><b><Icon name="camera" className="s-i" />On the day</b> Photos, comments and the TV wheel</li>
-            <li><b><Icon name="coins" className="s-i" />Fair price</b> Free to start, from £9 to keep longer</li>
+            {t.strip.items.map((x, i) => <li key={x.b}><b><Icon name={STRIP_ICONS[i]} className="s-i" />{x.b}</b>{x.t}</li>)}
           </ul>
         </section>
 
@@ -143,10 +139,11 @@ export default function Home() {
         {/* ── How it works ── */}
         <section id="how" className="s-section">
           <div className="s-wrap">
-            <p className="s-kicker">How it works</p>
-            <h2 className="s-h2">Four simple steps</h2>
-            <p className="s-lead s-narrow">You don’t need to be good with computers. The builder asks one thing at a time, and most answers are a tap.</p>
+            <p className="s-kicker">{t.how.kicker}</p>
+            <h2 className="s-h2">{t.how.h2}</h2>
+            <p className="s-lead s-narrow">{t.how.lead}</p>
             <div className="s-howgrid">
+              {/* The builder app as it looks: always English (the app is never translated). */}
               <div className="s-phone s-howphone" aria-hidden="true">
                 <div className="s-phonescreen s-howscreen">
                                     <div className="s-scene s-scene1">
@@ -188,15 +185,15 @@ export default function Home() {
                 <PhoneChrome dark={false} />
               </div>
               <ol className="s-steps">
-                {STEPS.map((s, i) => (
+                {t.how.steps.map((s, i) => (
                   <li key={s.title} className="s-step" style={{ ["--i" as string]: i }}>
                     <span className="s-stepnum">{i + 1}</span>
-                    <span><b><Icon name={s.icon} className="s-i" />{s.title}</b><span>{s.line}</span></span>
+                    <span><b><Icon name={STEP_ICONS[i]} className="s-i" />{s.title}</b><span>{s.line}</span></span>
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="s-center"><AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />Try it now, it’s free</AppLink></div>
+            <div className="s-center"><AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />{t.how.tryIt}</AppLink></div>
           </div>
         </section>
 
@@ -205,20 +202,18 @@ export default function Home() {
         <section id="invitations" className="s-section s-tint">
           <span id="events" aria-hidden="true" />
           <div className="s-wrap">
-            <p className="s-kicker">The invitations</p>
-            <h2 className="s-h2">Invitations that look made for you</h2>
-            <p className="s-lead s-narrow">This is what your guests get on their phone: a card they open like an envelope, with the date, the place and a reply button. Pick one you love and try it free. Nothing is sent until you press Publish.</p>
+            <p className="s-kicker">{t.invitations.kicker}</p>
+            <h2 className="s-h2">{t.invitations.h2}</h2>
+            <p className="s-lead s-narrow">{t.invitations.lead}</p>
             <ul className="s-galvalue">
-              <li><Icon name="palette" className="s-i" /><b>Looks designed</b><span>Rich colours, borders and lettering, ready in two minutes.</span></li>
-              <li><Icon name="envelope" className="s-i" /><b>Fun to open</b><span>An envelope, a seal and music, then your page.</span></li>
-              <li><Icon name="share" className="s-i" /><b>Easy for everyone</b><span>One link on WhatsApp. Guests reply in one tap, and you see every answer.</span></li>
+              {t.invitations.values.map((x, i) => <li key={x.b}><Icon name={VALUE_ICONS[i]} className="s-i" /><b>{x.b}</b><span>{x.t}</span></li>)}
             </ul>
-            <Gallery madeAt={now} items={designsFor(GALLERY.map(([t]) => t)).flatMap((dsg) => {
+            <Gallery madeAt={now} items={designsFor(GALLERY).flatMap((dsg) => {
               const k = kindPage(dsg.kind);
               const data = designSample(dsg.id) ?? kindSample(dsg.kind);
-              const line = GALLERY.find(([t]) => t === dsg.kind)?.[1] ?? "";
+              const line = t.invitations.lines[dsg.kind] ?? "";
               return k ? [{ id: dsg.id, type: dsg.kind, name: dsg.id.endsWith("-own") ? k.name : `${k.name} · ${dsg.name}`, pill: k.name, line, tone: designTone(data), data, node: <EventView data={data} view="card" now={now} thumb /> }] : [];
-            }).sort((a, b) => GALLERY.findIndex(([t]) => t === a.type) - GALLERY.findIndex(([t]) => t === b.type))} />
+            }).sort((a, b) => GALLERY.indexOf(a.type) - GALLERY.indexOf(b.type))} />
           </div>
         </section>
 
@@ -228,15 +223,10 @@ export default function Home() {
         <section className="s-section">
           <div className="s-wrap s-split">
             <div>
-              <p className="s-kicker">Your words, your way</p>
-              <h2 className="s-h2">Written for you, in your languages</h2>
-              <p className="s-lead">The AI writes your invitation in seconds. Then you make it yours.</p>
-              <ul className="s-ticks">
-                <li><Icon name="globe" className="s-i" /><b>Two languages on one card,</b> for example English with Nepali, Hindi or Punjabi underneath, so grandparents and grandchildren can both read it.</li>
-                <li><Icon name="sparkle" className="s-i" /><b>Choose the tone:</b> warm, formal, fun or festive.</li>
-                <li><Icon name="message" className="s-i" /><b>Ready to send:</b> messages for WhatsApp, Facebook and text, with the right link, for each step from the invitation to the thank-you.</li>
-                <li><Icon name="check" className="s-i" /><b>You’re in charge.</b> The AI only suggests. Nothing goes live until you check it and press Publish.</li>
-              </ul>
+              <p className="s-kicker">{t.words.kicker}</p>
+              <h2 className="s-h2">{t.words.h2}</h2>
+              <p className="s-lead">{t.words.lead}</p>
+              <Ticks items={t.words.ticks} icons={WORDS_ICONS} />
             </div>
             <div className="s-wordsart" aria-hidden="true">
               <div className="s-phone"><div className="s-phonescreen"><EventView data={words} view="card" now={now} thumb /></div><PhoneChrome bg={words.palette.bg} battery={64} /></div>
@@ -250,23 +240,17 @@ export default function Home() {
         <section className="s-section s-tint">
           <div className="s-wrap s-split">
             <div className="s-fullphone">
-              <AutoPlayPhone data={bigDay} title={bigDay.copy.card_headline || bigDay.title} now={now} label="A wedding invitation opening, then the whole page, as guests see it" />
+              <AutoPlayPhone data={bigDay} title={bigDay.copy.card_headline || bigDay.title} now={now} label={t.bigDays.label} />
             </div>
             <div>
-              <p className="s-kicker">The big days</p>
-              <h2 className="s-h2">Made for big celebrations</h2>
-              <p className="s-lead">Weddings, receptions, engagements and milestone anniversaries bring hundreds of guests and more than one event. in2min2 keeps it all on one link, and looks the part.</p>
-              <ul className="s-ticks">
-                <li><Icon name="link" className="s-i" /><b>Every event, one link:</b> mehndi, sangeet, haldi, the ceremony and the reception, each with its own day, time and place.</li>
-                <li><Icon name="people" className="s-i" /><b>Every guest by name:</b> personal invitations with their name on the envelope, and replies counted in people, with food needs for the caterer.</li>
-                <li><Icon name="globe" className="s-i" /><b>Both families, both languages:</b> English with Nepali, Hindi or Punjabi on the same invitation.</li>
-                <li><Icon name="camera" className="s-i" /><b>On the day:</b> everyone’s photos on the big screen at the reception, your photographer’s work with their name, and a thank-you page to keep.</li>
-                <li><Icon name="coins" className="s-i" /><b>Room for everyone:</b> plans for 300, 400 or 500 guests, more at £3 for each 100, and your page and photos kept for up to 12 months.</li>
-              </ul>
+              <p className="s-kicker">{t.bigDays.kicker}</p>
+              <h2 className="s-h2">{t.bigDays.h2}</h2>
+              <p className="s-lead">{t.bigDays.lead}</p>
+              <Ticks items={t.bigDays.ticks} icons={BIG_ICONS} />
               <div className="s-btnrow">
-                <Link href="/wedding" className="s-btn s-btn-go"><Icon name="rings" className="s-i" />See wedding pages</Link>
-                <Link href="/engagement" className="s-btn s-btn-line"><Icon name="heart" className="s-i" />Engagements</Link>
-                <Link href="/anniversary" className="s-btn s-btn-line"><Icon name="star" className="s-i" />Anniversaries</Link>
+                <Link href="/wedding" className="s-btn s-btn-go"><Icon name="rings" className="s-i" />{t.bigDays.wedding}</Link>
+                <Link href="/engagement" className="s-btn s-btn-line"><Icon name="heart" className="s-i" />{t.bigDays.engagement}</Link>
+                <Link href="/anniversary" className="s-btn s-btn-line"><Icon name="star" className="s-i" />{t.bigDays.anniversary}</Link>
               </div>
             </div>
           </div>
@@ -278,17 +262,12 @@ export default function Home() {
         {/* ── On the day ── */}
         <section className="s-section s-night" id="try-tv">
           <div className="s-wrap">
-            <p className="s-kicker">On the day</p>
-            <h2 className="s-h2">Everyone joins in</h2>
-            <p className="s-lead">Guests add photos from their own phones. No app, no sign-up.</p>
-            <ul className="s-ticks">
-              <li><Icon name="images" className="s-i" /><b>The photo wheel:</b> everyone’s photos turn on a wheel. Tap the heart to love one.</li>
-              <li><Icon name="message" className="s-i" /><b>Comments and cheers</b> float up live, like on a video.</li>
-              <li><Icon name="tv" className="s-i" /><b>On the big screen:</b> go to in2min2.com/tv on the venue’s TV or a laptop and type your code. No cables, no app, and a QR code so more guests join in.</li>
-              <li><Icon name="megaphone" className="s-i" /><b>Updates:</b> “Food is served”, “Car park full”: guests see it straight away.</li>
-            </ul>
-            <h3 className="s-h3">Try it on a TV, right now</h3>
-            <p className="s-lead">This is the real thing, with sample pictures. You can run it on any TV or laptop and your own phone.</p>
+            <p className="s-kicker">{t.onTheDay.kicker}</p>
+            <h2 className="s-h2">{t.onTheDay.h2}</h2>
+            <p className="s-lead">{t.onTheDay.lead}</p>
+            <Ticks items={t.onTheDay.ticks} icons={DAY_ICONS} />
+            <h3 className="s-h3">{t.onTheDay.tryH3}</h3>
+            <p className="s-lead">{t.onTheDay.tryLead}</p>
             <TryTv vars={eventVars(wedding.palette, wedding.textStyle)} lazy />
           </div>
         </section>
@@ -300,15 +279,10 @@ export default function Home() {
               <Photo name="marquee" alt="" /><Photo name="christmas" alt="" /><Photo name="wedding" alt="" /><Photo name="newyear" alt="" />
             </div>
             <div>
-              <p className="s-kicker">Afterwards</p>
-              <h2 className="s-h2">A memory to keep</h2>
-              <p className="s-lead">The day after, your page turns into a thank-you page by itself, with your message and everyone’s photos in one gallery. Most events just go quiet the next day; this one doesn’t have to.</p>
-              <ul className="s-ticks">
-                <li><Icon name="heart" className="s-i" /><b>Thank each guest by name,</b> with your words and everyone’s photos, sent from the Reply dashboard, one tap each.</li>
-                <li><Icon name="image" className="s-i" /><b>Save any photo</b> to your phone, free.</li>
-                <li><Icon name="message" className="s-i" /><b>Guests’ messages</b> stay with the photos, to read again later.</li>
-                <li><Icon name="clock" className="s-i" /><b>Online until 90 days after the day,</b> free. Longer plans from February.</li>
-              </ul>
+              <p className="s-kicker">{t.after.kicker}</p>
+              <h2 className="s-h2">{t.after.h2}</h2>
+              <p className="s-lead">{t.after.lead}</p>
+              <Ticks items={t.after.ticks} icons={AFTER_ICONS} />
             </div>
           </div>
         </section>
@@ -317,33 +291,33 @@ export default function Home() {
         <section className="s-section s-tint">
           <div className="s-wrap s-split s-split-rev">
             <div>
-              <p className="s-kicker">Bigger events</p>
-              <h2 className="s-h2">For societies, clubs and organisers</h2>
-              <p className="s-lead">Melas, tournaments, charity days and cultural shows can already have their own page, programme, updates and photo wall.</p>
+              <p className="s-kicker">{t.bigger.kicker}</p>
+              <h2 className="s-h2">{t.bigger.h2}</h2>
+              <p className="s-lead">{t.bigger.lead}</p>
               <div className="s-soon">
-                <span>Online tickets</span><span>Business stalls</span><span>Sponsors</span><span>Team entries and fixtures</span>
+                {t.bigger.soon.map((x) => <span key={x}>{x}</span>)}
               </div>
-              <p className="s-small">These are coming soon. Running a big event in 2027? Email <a href="mailto:hello@in2min2.com">hello@in2min2.com</a> and we’ll help you set it up.</p>
+              <p className="s-small">{t.bigger.soonPre}<a href="mailto:hello@in2min2.com">hello@in2min2.com</a>{t.bigger.soonPost}</p>
             </div>
-            <div className="s-bigpic"><Photo name="sport" alt="A football tournament with teams, tents and supporters" wide /></div>
+            <div className="s-bigpic"><Photo name="sport" alt={t.bigger.photoAlt} wide /></div>
           </div>
         </section>
 
         {/* ── Prices ── */}
         <section id="prices" className="s-section">
           <div className="s-wrap">
-            <p className="s-kicker">Prices</p>
-            <h2 className="s-h2">Prices</h2>
-            <p className="s-lead">Pay once per event. No subscription.</p>
+            <p className="s-kicker">{t.prices.kicker}</p>
+            <h2 className="s-h2">{t.prices.h2}</h2>
+            <p className="s-lead">{t.prices.lead}</p>
             <div className="s-offer">
-              <span className="s-offer-tag">Festive offer</span>
-              <p className="s-offer-h">Completely free until 31 January 2027</p>
-              <p>Every family event, for up to 300 people and 300 photos, online for 90 days after the day. No card needed.</p>
-              <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />Start free</AppLink>
+              <span className="s-offer-tag">{t.prices.offerTag}</span>
+              <p className="s-offer-h">{t.prices.offerH}</p>
+              <p>{t.prices.offerText}</p>
+              <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />{t.prices.start}</AppLink>
             </div>
-            <h3 className="s-h3">From 1 February 2027</h3>
+            <h3 className="s-h3">{t.prices.fromH3}</h3>
             <PlanCards now={now} />
-            <p className="s-small s-center-text">Run out on the day? Add 100 people for {formatPence(PLANS[0].packPence ?? 300)}, or move up a plan and pay only the difference. Memorials are always free. Community events: a free page, and a small fee only on online ticket sales (coming soon).</p>
+            <p className="s-small s-center-text">{t.prices.more(formatPence(PLANS[0].packPence ?? 300))}</p>
             {/* Paying, with the same trust as sharing (owner, 23 Nov 2026). Payments open in February. */}
             <div className="s-paytrust">
               <div className="s-payhead">
@@ -351,19 +325,16 @@ export default function Home() {
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>
                 </span>
                 <div>
-                  <p className="s-payh">Safe, simple payments</p>
-                  <p className="s-paysub">Paid plans open in February 2027</p>
+                  <p className="s-payh">{t.prices.payH}</p>
+                  <p className="s-paysub">{t.prices.paySub}</p>
                 </div>
               </div>
-              <div className="s-paycards" role="list" aria-label="Ways to pay">
+              <div className="s-paycards" role="list" aria-label={t.prices.payLabel}>
                 {PAY_ORDER.map((k) => <span key={k} role="listitem"><PayCard pay={k} /></span>)}
               </div>
-              <p className="s-paystripe">Secure checkout by <StripeLogo height={20} />. Your card details go straight to Stripe: we never see them.</p>
+              <p className="s-paystripe">{t.prices.stripePre}<StripeLogo height={20} />{t.prices.stripePost}</p>
               <ul className="s-payticks">
-                <li><Icon name="coins" className="s-i" />Pay once per event, no subscription</li>
-                <li><Icon name="check" className="s-i" />No card needed to start</li>
-                <li><Icon name="calendar" className="s-i" />Cancel within 14 days, as UK law allows</li>
-                <li><Icon name="shield" className="s-i" />If we let you down, you may get your money back</li>
+                {t.prices.payTicks.map((x, i) => <li key={x}><Icon name={PAY_ICONS[i]} className="s-i" />{x}</li>)}
               </ul>
             </div>
           </div>
@@ -374,20 +345,16 @@ export default function Home() {
         {/* ── Why ── */}
         <section className="s-section s-why">
           <div className="s-wrap s-narrow s-center-text">
-            <p className="s-kicker">Why we made in2min2</p>
-            <h2 className="s-h2">Your special day shouldn’t be hard work</h2>
-            <p className="s-lead">We love a good celebration. But planning one can be expensive and complicated. in2min2 helps you make the invitation, set the mood on the day, and keep the memories, without the cost and without the stress.</p>
-            <p className="s-lead">We keep it simple, creative and fun, and we add new features all the time.</p>
+            <p className="s-kicker">{t.why.kicker}</p>
+            <h2 className="s-h2">{t.why.h2}</h2>
+            {t.why.leads.map((x) => <p key={x} className="s-lead">{x}</p>)}
             {/* The new logo (8 Dec 2026), with what it means (words for the owner to check). */}
             <div className="s-logomean">
               {/* eslint-disable-next-line @next/next/no-img-element -- the logo, already sized */}
-              <img src="/brand/in2min2-mark.svg" alt="The in2min2 logo: two people celebrating as they rise from an open envelope, with a heart on it and a swoosh around them" width={512} height={512} loading="lazy" />
-              <h3 className="s-h3">What our logo means</h3>
+              <img src="/brand/in2min2-mark.svg" alt={t.why.logoAlt} width={512} height={512} loading="lazy" />
+              <h3 className="s-h3">{t.why.logoH3}</h3>
               <ul className="s-meanlist">
-                <li><i aria-hidden="true">✉️</i><span><b>The envelope:</b> your invitation, shared with one link.</span></li>
-                <li><i aria-hidden="true">🙌</i><span><b>The two people:</b> you and your guests, celebrating together.</span></li>
-                <li><i aria-hidden="true">⏱️</i><span><b>The swoosh:</b> quick. Your invitation is ready in about two minutes.</span></li>
-                <li><i aria-hidden="true">💛</i><span><b>The heart:</b> made with care, for the people you love.</span></li>
+                {t.why.meanings.map((x, i) => <li key={x.b}><i aria-hidden="true">{MEAN_ICONS[i]}</i><span><b>{x.b}</b>{x.t}</span></li>)}
               </ul>
             </div>
           </div>
@@ -396,8 +363,8 @@ export default function Home() {
         {/* ── Questions ── */}
         <section id="questions" className="s-section s-tint">
           <div className="s-wrap s-narrow">
-            <p className="s-kicker">Questions</p>
-            <h2 className="s-h2">Good to know</h2>
+            <p className="s-kicker">{t.questions.kicker}</p>
+            <h2 className="s-h2">{t.questions.h2}</h2>
             <div className="s-faq">
               {QUESTIONS.map((x) => (
                 <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>
@@ -409,9 +376,9 @@ export default function Home() {
         {/* ── Last call ── */}
         <section className="s-section s-final">
           <div className="s-wrap s-center-text">
-            <h2 className="s-h2">Ready when you are</h2>
-            <p className="s-lead">Your first invitation takes about two minutes. It’s free.</p>
-            <AppLink href="/new" className="s-btn s-btn-go s-btn-big"><Icon name="next" className="s-i" />Start free</AppLink>
+            <h2 className="s-h2">{t.final.h2}</h2>
+            <p className="s-lead">{t.final.lead}</p>
+            <AppLink href="/new" className="s-btn s-btn-go s-btn-big"><Icon name="next" className="s-i" />{t.final.start}</AppLink>
           </div>
         </section>
       </main>

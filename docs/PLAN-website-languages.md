@@ -17,7 +17,9 @@ First drafts are written in a Claude Code session (his plan's usage, no API cost
 - Not done from Stage 1: moving the home page's words into a file (do it with Stage 2, when the home page is translated).
 
 ## Stage 2: help library (46 articles, `lib/help.ts`), home, pricing, contact
-- **Help library in Nepali: built 15 Dec 2026** (`lib/i18n/ne/help-1..4.ts`, all 46, at `/ne/help`). Button names stay English in bold, because the app is English. Home, pricing, contact: not yet.
+- **Help library in Nepali: built 15 Dec 2026** (`lib/i18n/ne/help-1..4.ts`, all 46, at `/ne/help`). Button names stay English in bold, because the app is English.
+- **Home page words moved into a file: 15 Dec 2026** (`lib/i18n/home.ts`, `homeWords(lang)`; English only so far). The page's HTML was compared before and after: identical. Still typed inside components: hero devices, gallery, WhySection, WhyReplies, PrintedSection, TryTv, PlanCards, TrustBand, season strip, header, footer, the FAQ (`QUESTIONS` in `lib/site-facts.ts`). The "How it works" phone shows the builder, so it stays English.
+- Next: `/ne` home page from `homeWords("ne")` (then those components' words), pricing, contact.
 ## Stage 3: the 18 event-type pages (`lib/kind-pages.ts`)
 ## Stage 4: Ask AI already answers in the visitor's language; give it the translated help.
 
