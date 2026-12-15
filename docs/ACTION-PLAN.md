@@ -22,6 +22,8 @@ Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks diff
 
 ## Now
 
+- [ ] **Turn on Google billing for the Gemini key (15 Dec 2026).** The free tier was "busy" (503) 3 of 4 times in one afternoon's testing, and on the free tier Google may use the text sent to it to improve its own products. Paid billing (small, pay-per-use) fixes both. Do it before sign-ups reopen: aistudio.google.com › your project › turn on billing. No code change needed after.
+
 - [ ] **Anthropic key (created 15 Dec 2026): replace it by 15 March 2027** (every 90 days). 1. console.anthropic.com › Settings › API keys › create a new key. 2. Tell Claude Code "new key made"; it gives you the one `wrangler secret put` command. 3. Test the writer. 4. Delete the old key in the console. Credit limit £10 a month, auto-reload off. The key is **not yet stored in the Worker**: that is the next step.
 
 - [ ] **Automatic deletion (14 Dec 2026): practice mode.** 1. Run [0027_data_cleanup.sql](../supabase/migrations/0027_data_cleanup.sql): open it on your Mac, select everything (Cmd+A), copy (Cmd+C). Supabase › your project › **SQL Editor** › **New query** › paste › **Run** ("Success. No rows returned"). 2. Tell Claude Code to push. 3. Next morning, read the email "in2min2: data clean-up". 4. If the list looks right, say "switch deletion on" (before 23 December).
