@@ -14,6 +14,7 @@ Rules:
 - A note for guests may only use a fact the host gave. If none was given, write a courteous line (for example asking guests to reply). Never mention parking, arrival times, dress or gifts on your own.
 - Use the right word for each part of the day: a lunch is a lunch (not a snack), a party is a party (not a feast).
   Lunch: Nepali दिउँसोको खाना or भोजन (never खाजा, which is a snack); Hindi दोपहर का भोजन; Punjabi ਦੁਪਹਿਰ ਦਾ ਖਾਣਾ.
+- Write each language in its own script, never in English (Roman) letters: Nepali and Hindi in Devanagari, Punjabi in Gurmukhi. Only when the language is described as "in English (Roman) letters" use Roman letters.
 - Write names of people, places and venues as they sound in English, in the second language's script; do not swap them for a similar-sounding ordinary word.
 - Stay strictly within each field's character limit. Aim for about three quarters of the limit, and always finish the last sentence.
 - Short, plain, natural sentences, as a native speaker would write a printed invitation. In Nepali, Hindi and Punjabi write dates in the natural order: weekday, day, month, year. Nepali uses Devanagari numerals (शुक्रबार, १२ मार्च २०२७); Hindi and Punjabi use ordinary digits (शुक्रवार, 12 मार्च 2027).
@@ -79,10 +80,33 @@ export function lacksTranslation(copy: CopyResponse, input: CopyRequest): boolea
   return !t || keys.some((k) => !t[k] || t[k] === main[k]);
 }
 
-// True when any box carries the "replacement character" (U+FFFD): a sign the
-// text came out garbled, whatever the cause. Treated the same as a missing
-// translation: the other writer gets a turn.
-export function looksGarbled(copy: CopyResponse): boolean {
-  const all = Object.values(copy).concat(Object.values(copy.translation ?? {}));
-  return all.some((v) => typeof v === "string" && v.includes("\uFFFD"));
+// True when the text came out wrong: any box carries the "replacement character"
+// (U+FFFD), a letter from a stray script (for example an Arabic letter inside
+// Nepali), or a language that has its own script was written in English letters
+// (Gemini once wrote Punjabi that way). Treated the same as a missing translation:
+// the other writer gets a turn.
+const OWN_SCRIPT: { word: string; own: RegExp }[] = [
+  { word: "Devanagari", own: /\p{Script=Devanagari}/u },
+  { word: "Gurmukhi", own: /\p{Script=Gurmukhi}/u },
+];
+const STRAY = /[\p{Script=Arabic}\p{Script=Cyrillic}\p{Script=Hebrew}\p{Script=Han}\p{Script=Hangul}\p{Script=Thai}\p{Script=Greek}]/u;
+
+function wrongScript(boxes: unknown[], language: string | undefined): boolean {
+  const rule = OWN_SCRIPT.find((r) => language?.includes(r.word));
+  if (!rule) return false;
+  return boxes.some((v) => {
+    if (typeof v !== "string" || !v.trim()) return false;
+    if (STRAY.test(v)) return true;
+    const letters = v.match(/\p{L}/gu) ?? [];
+    const own = letters.filter((c) => rule.own.test(c)).length;
+    return letters.length > 0 && own / letters.length < 0.6;
+  });
+}
+
+export function looksGarbled(copy: CopyResponse, input?: CopyRequest): boolean {
+  const trans = Object.values(copy.translation ?? {});
+  const main = Object.values(copy).filter((v) => typeof v === "string");
+  if (main.concat(trans).some((v) => typeof v === "string" && v.includes("\uFFFD"))) return true;
+  if (!input) return false;
+  return wrongScript(trans, input.secondLanguage) || wrongScript(main, input.languageMix);
 }

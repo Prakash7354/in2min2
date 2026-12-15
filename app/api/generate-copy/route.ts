@@ -143,11 +143,11 @@ export async function POST(request: Request) {
           if (!open) return;
           let result = finish(all, input);
           // Second language missing from the translation boxes: ask the other writer, quietly.
-          if (typeof result !== "string" && (lacksTranslation(result.copy, input) || looksGarbled(result.copy))) {
-            const why = typeof result !== "string" && looksGarbled(result.copy) ? "a garbled character" : "left out the second language";
+          if (typeof result !== "string" && (lacksTranslation(result.copy, input) || looksGarbled(result.copy, input))) {
+            const why = typeof result !== "string" && looksGarbled(result.copy, input) ? "a garbled character or the wrong script" : "left out the second language";
             await recordError(`AI writer: ${provider} ${why}`, input.secondLanguage ?? "", { model });
             const again = await writeTextBackup(job, note, provider).then((r) => finish(r.text, input), () => null);
-            if (again && typeof again !== "string" && !lacksTranslation(again.copy, input)) result = again;
+            if (again && typeof again !== "string" && !lacksTranslation(again.copy, input) && !looksGarbled(again.copy, input)) result = again;
           }
           if (typeof result === "string") {
             console.error("generate-copy: reply was not JSON", { provider, model, text: all.slice(0, 200) });
@@ -177,11 +177,11 @@ export async function POST(request: Request) {
   }
   const model = modelFor(provider);
   let result = finish(text ?? "", input);
-  if (typeof result !== "string" && (lacksTranslation(result.copy, input) || looksGarbled(result.copy))) {
-    const why = typeof result !== "string" && looksGarbled(result.copy) ? "a garbled character" : "left out the second language";
+  if (typeof result !== "string" && (lacksTranslation(result.copy, input) || looksGarbled(result.copy, input))) {
+    const why = typeof result !== "string" && looksGarbled(result.copy, input) ? "a garbled character or the wrong script" : "left out the second language";
     await recordError(`AI writer: ${provider} ${why}`, input.secondLanguage ?? "", { model });
     const again = await writeTextBackup(job, note, provider).then((r) => finish(r.text, input), () => null);
-    if (again && typeof again !== "string" && !lacksTranslation(again.copy, input)) result = again;
+    if (again && typeof again !== "string" && !lacksTranslation(again.copy, input) && !looksGarbled(again.copy, input)) result = again;
   }
   if (typeof result === "string") {
     console.error("generate-copy: reply was not JSON", { provider, model, text: text?.slice(0, 200) });

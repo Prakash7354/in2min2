@@ -8,7 +8,7 @@
 
 import { NextResponse } from "next/server";
 import { COPY_KEYS, type CopyRequest } from "@/lib/ai/copy";
-import { SYSTEM_INSTRUCTION, buildPrompt, finish } from "@/lib/ai/prompt";
+import { SYSTEM_INSTRUCTION, buildPrompt, finish, lacksTranslation, looksGarbled } from "@/lib/ai/prompt";
 import { keyFor, modelFor, writeText, type Provider } from "@/lib/ai/writer";
 import { LANGUAGES } from "@/lib/catalog";
 import { rpc } from "@/lib/supabase/rest";
@@ -25,7 +25,10 @@ async function run(p: Provider, input: CopyRequest, model?: string) {
   try {
     const text = await writeText(p, { system: SYSTEM_INSTRUCTION, prompt: buildPrompt(input), secondLanguage: input.secondLanguage, model });
     const done = finish(text, input);
-    return typeof done === "string" ? { model: model ?? modelFor(p), error: done, ms: Date.now() - started } : { model: model ?? modelFor(p), copy: done.copy, ms: Date.now() - started };
+    if (typeof done === "string") return { model: model ?? modelFor(p), error: done, ms: Date.now() - started };
+    // What the live writer's own checks would say: a flagged reply goes to the other writer.
+    const flag = lacksTranslation(done.copy, input) ? "Left out the second language." : looksGarbled(done.copy, input) ? "Garbled text or the wrong script." : undefined;
+    return { model: model ?? modelFor(p), copy: done.copy, ms: Date.now() - started, flag };
   } catch (e) {
     return { model: model ?? modelFor(p), error: (e as Error).message, ms: Date.now() - started };
   }
@@ -43,6 +46,6 @@ export async function POST(req: Request) {
   if (!lang || !kind) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
   const input: CopyRequest = { ...kind, languageMix: "British English", tone: "Formal and elegant", secondLanguage: lang.ai };
-  const [anthropic, sonnet, gemini] = await Promise.all([run("anthropic", input), run("anthropic", input, "claude-sonnet-5-5"), run("gemini", input)]);
-  return NextResponse.json({ keys: COPY_KEYS, anthropic, sonnet, gemini }, { headers: { "Cache-Control": "no-store" } });
+  const [anthropic, gemini] = await Promise.all([run("anthropic", input), run("gemini", input)]);
+  return NextResponse.json({ keys: COPY_KEYS, anthropic, gemini }, { headers: { "Cache-Control": "no-store" } });
 }

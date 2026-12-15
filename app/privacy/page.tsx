@@ -66,12 +66,12 @@ export default function Privacy() {
           ["How long", "Once used, as your event’s details. A list never used is deleted 12 months after you last changed it. Only you see it."],
         ] },
         { what: "What you give the AI writer", lines: [
-          ["Why", "When you press “Write it for me”, your event’s facts go to Google’s Gemini service, which writes suggested words. If Gemini is busy, they go to Anthropic’s Claude service instead."],
+          ["Why", "When you press “Write it for me”, your event’s facts go to Google’s Gemini service, which writes suggested words. If Gemini is busy, or its answer isn’t usable, they go to Anthropic’s Claude service instead."],
           ["Legal reason", "Contract."],
-          ["How long", "We keep only a count of how many times you used it that day. Google keeps the request for a limited time to stop misuse, and doesn’t use it to train or improve its products."],
+          ["How long", "We keep only a count of how many times you used it that day. We use Google’s paid service, under which Google does not use what you send to train or improve its products. Google may keep the request for a limited time to prevent misuse. Anthropic does not train its models on what we send it."],
         ] },
         { what: "The help chat", lines: [
-          ["Why", "When you ask the in2min2 helper a question on our help pages, your question goes to Anthropic’s Claude service, which writes an answer from our help articles."],
+          ["Why", "When you ask the in2min2 helper a question on our help pages, your question goes to Anthropic’s Claude service, which writes an answer from our help articles. Anthropic does not train its models on it."],
           ["What we keep", "Only a count of questions per visitor for one day, to stop misuse (a scrambled code, never your internet address). We do not keep the questions or answers. If you choose “Talk to a person”, what you send us through the contact form is kept like any other message to us. Please don’t type passwords or personal details into the chat."],
           ["Legal reason", "Our legitimate interest in helping visitors and keeping the service safe."],
         ] },

@@ -303,8 +303,8 @@ const STATE_STYLE: Record<string, string> = {
   live: "bg-emerald-100 text-emerald-900", check: "bg-amber-100 text-amber-900", planned: "bg-wash text-muted", waiting: "bg-amber-100 text-amber-900",
 };
 
-type WriterResult = { model: string; ms?: number; error?: string; copy?: Record<string, unknown> & { translation?: Record<string, string> } };
-type Compare = { keys: string[]; anthropic: WriterResult; sonnet: WriterResult; gemini: WriterResult };
+type WriterResult = { model: string; ms?: number; error?: string; flag?: string; copy?: Record<string, unknown> & { translation?: Record<string, string> } };
+type Compare = { keys: string[]; anthropic: WriterResult; gemini: WriterResult };
 
 function Writers() {
   const [language, setLanguage] = useState("ne");
@@ -328,7 +328,7 @@ function Writers() {
   return (
     <section className="grid gap-3" aria-labelledby="wr-title">
       <h2 id="wr-title" className="font-display text-2xl font-extrabold text-brand">AI writers side by side</h2>
-      <p className="text-[15px] text-muted">The same invitation facts, written by Haiku and Sonnet (Anthropic) and by Gemini (Google). Ask someone who reads the language which one reads better. Each press uses a little of the Anthropic credit.</p>
+      <p className="text-[15px] text-muted">The same invitation facts, written by Gemini (Google, the first writer) and by Haiku (Anthropic, the back-up). A red line under a writer means the live checks would have sent that reply to the other writer. Each press uses a little credit from both.</p>
       <div className="flex flex-wrap items-center gap-2">
         <select className={pick} value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Language">
           {[["ne", "Nepali"], ["hi", "Hindi"], ["pa", "Punjabi"]].map(([k, n]) => <option key={k} value={k}>{n}</option>)}
@@ -336,14 +336,15 @@ function Writers() {
         <select className={pick} value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Kind of event">
           {[["birthday", "Birthday"], ["wedding", "Wedding"], ["memorial", "Memorial"]].map(([k, n]) => <option key={k} value={k}>{n}</option>)}
         </select>
-        <Button kind="brand" onClick={() => void compare()} disabled={busy}>{busy ? "Writing… (up to a minute)" : "Write with all three"}</Button>
+        <Button kind="brand" onClick={() => void compare()} disabled={busy}>{busy ? "Writing… (up to a minute)" : "Write with both"}</Button>
       </div>
       {problem && <Notice tone="warn">{problem}</Notice>}
       {out && (
-        <div className="grid gap-3 lg:grid-cols-3">
-          {([["Haiku (Anthropic)", out.anthropic], ["Sonnet (Anthropic)", out.sonnet], ["Gemini (Google)", out.gemini]] as const).map(([name, r]) => (
+        <div className="grid gap-3 lg:grid-cols-2">
+          {([["Gemini (Google)", out.gemini], ["Haiku (Anthropic)", out.anthropic]] as const).map(([name, r]) => (
             <article key={name} className="grid content-start gap-2 rounded-2xl border border-line bg-card p-4">
               <h3 className="font-display text-lg font-bold">{name} <span className="text-sm font-normal text-muted">· {r.model}{r.ms ? ` · ${(r.ms / 1000).toFixed(1)} s` : ""}</span></h3>
+              {r.flag && <p className="text-[15px] font-bold text-red-700">Live check would reject this: {r.flag}</p>}
               {r.error ? <p className="text-[15px] text-red-700">{r.error}</p> : out.keys.map((k) => (
                 <div key={k} className="grid gap-1 border-t border-line pt-2">
                   <p className="text-xs font-bold uppercase tracking-wide text-muted">{k.replace(/_/g, " ")}</p>
