@@ -75,7 +75,7 @@ const PARTY_CASES: Case[] = [
 const MARIGOLD: Case[] = [
   { label: "The sample", change: {} },
   { label: "Long names and place", change: { title: "Aadhya Bahadur Gurung’s Pasni", stars: { relation: "", names: "Aadhya Bahadur Gurung" }, venueName: "Gurkha Community Hall, 14 Greenfield Road, Farnborough, Hampshire", startTime: "10:30", endTime: "15:00", copy: { card_headline: "Aadhya Bahadur Gurung’s Pasni" } as Draft["copy"] } },
-  { label: "English and Nepali", change: { languages: ["en", "ne"], translation: { card_headline: "जीनाको पास्नी", card_invite_body: "आज हाम्रो छोरी जीनाको पास्नी हो। यस खुशीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ।", landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } as unknown as Draft["translation"] } },
+  { label: "English and Nepali", change: { languages: ["en", "ne"], translation: { card_headline: "जीनाको पास्नी", card_invite_body: "हाम्री छोरी जीनाको पास्नीको खुसीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ। कृपया उपस्थित भई आशीर्वाद दिनुहोला।", landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } as unknown as Draft["translation"] } },
   { label: "With a photo", change: { cover: "/site/jeena-s.jpg" } },
   { label: "As a new Pasni starts (festive layout)", change: { template: "festive" } },
 ];

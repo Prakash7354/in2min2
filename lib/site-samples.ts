@@ -35,7 +35,7 @@ function heroDraft(): Draft {
     title: "Sagar’s 23rd birthday", stars: { relation: "The birthday star", names: "Sagar" }, milestone: "23rd",
     venueName: "Riverside Hall", cover: "/site/birthday-s.jpg", coverFit: "fill", languages: ["en", "ne"], palette: "plum_foil", backdrop: "sat_plum", border: "bubbly_blooms", textStyle: "name_script", template: "classic",
     copy: { card_invite_body: "Come and celebrate Sagar’s 23rd birthday with us. There’ll be food, fun and cake, and we’d love you to be there." },
-    translation: { card_headline: "", card_invite_body: "सागरको २३ औँ जन्मदिनको उत्सवमा तपाईंलाई न्यानो निमन्त्रणा छ। खाना, रमाइलो र केक हुनेछ, तपाईंको उपस्थितिले हामीलाई खुशी बनाउनेछ।",
+    translation: { card_headline: "", card_invite_body: "सागरको 23औँ जन्मदिनको उत्सवमा तपाईंलाई हार्दिक निमन्त्रणा छ। खाना, रमाइलो र केकको व्यवस्था हुनेछ। तपाईंको उपस्थितिले हामीलाई अझ खुसी बनाउनेछ।",
       landing_page_story: "", guest_note_box: "", post_event_thank_you: "" },
   });
 }
@@ -182,7 +182,7 @@ export function kindDraft(kind: string): Draft {
     case "pasni": return applyLook(draftOf("pasni", { parents: [{ label: "Daughter of", names: "Mr Sanjay Gurung\nMrs Pema Gurung" }], stars: { relation: "", names: "Jeena" }, title: "Jeena’s Pasni", startTime: "10:00",
       cover: "/site/jeena-s.jpg", languages: ["en", "ne"],
       copy: { card_invite_body: "Our daughter Jeena will taste her first rice at this happy ceremony. Please join us and share in the blessing." },
-      translation: { card_headline: "", card_invite_body: "आज हाम्रो छोरी जीनाको पास्नी हो। यस खुशीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ।",
+      translation: { card_headline: "", card_invite_body: "हाम्री छोरी जीनाको पास्नीको खुसीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ। कृपया उपस्थित भई आशीर्वाद दिनुहोला।",
         landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } }), MARIGOLD_TORAN);
     case "lhosar": return applyLook(draftOf("lhosar", { title: "Tamu Lhosar", organiserName: "Gurung community", organiserType: "community_group", forProfit: false, startTime: "11:00",
       cover: "/site/lhosar-s.jpg",

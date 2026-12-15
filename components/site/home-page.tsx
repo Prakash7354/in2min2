@@ -191,7 +191,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                     <p className="s-mini-step">Step 3 of 4</p>
                     <p className="s-mini-ai">✨ The AI is writing…</p>
                     <p className="s-mini-line s-l1">Join us for Sagar’s 23rd birthday! Food, music and lots of dancing.</p>
-                    <p className="s-mini-line s-l2" lang="ne">सागरको २३ औँ जन्मदिनमा तपाईंलाई हार्दिक निमन्त्रणा छ।</p>
+                    <p className="s-mini-line s-l2" lang="ne">सागरको 23औँ जन्मदिनमा तपाईंलाई हार्दिक निमन्त्रणा छ।</p>
                     <div className="s-mini-chips"><span>Warm</span><span className="s-on">Fun</span><span>Formal</span></div>
                   </div>
                   <div className="s-scene s-scene4">

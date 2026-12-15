@@ -38,6 +38,8 @@ Checkers so far (owner, 15 Dec 2026): he reads Hindi himself; Nepali he can read
 
 **The full list of pages to check, as English/translated address pairs:** `node scripts/i18n/urls.mjs ne` (or `hi`, `pa`) prints every pair, straight from the live list of help articles and which of home/pricing/contact are built — so it never drifts from what the owner is actually asked to send me corrections on. 15 Dec 2026, 50 pairs for Nepali (home, the help index, all 46 help articles, pricing, contact).
 
+**Gemini can't open live addresses, so give it the actual words instead (15 Dec 2026):** `node scripts/i18n/export.mjs ne <page>` prints a page's real English and Nepali text side by side, plain, ready to paste — taken from the same word objects the live pages render (`scripts/i18n/export-entry.ts`, bundled by `scripts/i18n/export.mjs` with esbuild so the `@/...` imports resolve; reused unchanged for Hindi and Punjabi). `<page>` is `home`, `pricing`, `contact`, `help-index`, or `help <slug> <slug>…` (several articles in one go). Gemini's own recommended order: Home, Prices, Contact, Help index, then the 46 help articles in batches of 4–5 (so sentence-level detail and cross-page term consistency both stay visible). A batch this size fits one Gemini turn.
+
 **The Gemini prompt** (copy it, then paste in the English and the language's own text or page address where it says to). It covers any kind of page — a help article, the home page, pricing, or contact — not only help:
 
 > You are checking a [LANGUAGE] translation of a page on in2min2, a UK website that helps people create and share online invitations for events (weddings, birthdays, Nepali ceremonies such as Pasni and Bratabandha, Lhosar, memorials, and more). The readers are [LANGUAGE]-speaking families living in the UK and in [COUNTRY/REGION], of all ages, including people whose first language is [LANGUAGE] and who may find English difficult.
@@ -64,9 +66,17 @@ Checkers so far (owner, 15 Dec 2026): he reads Hindi himself; Nepali he can read
 > English page: [PASTE URL OR TEXT]
 > [LANGUAGE] page: [PASTE URL OR TEXT]
 
-For Nepali, paste it with `[LANGUAGE]` → Nepali, `[COUNTRY/REGION]` → Nepal. The help library and the home page are already live, so their English/Nepali pairs can be given as address pairs (`in2min2.com/help/...` and `in2min2.com/ne/help/...`, or `/` and `/ne`). **Pricing and contact are built but not yet pushed live** (committed locally only), so until they're pushed, paste their text directly rather than an address — or ask for them to be pushed first.
+For Nepali, paste it with `[LANGUAGE]` → Nepali, `[COUNTRY/REGION]` → Nepal. **Gemini cannot open in2min2.com itself** (tried and confirmed 15 Dec 2026), so always give it the text from `scripts/i18n/export.mjs`, never a bare address — paste the "ENGLISH" block as the English page and the "NE" block as the Nepali page.
 
 Send his corrections back in a Claude Code session; when a help article is fixed, run `node scripts/i18n/stale.mjs --accept ne <article>`; for the other pages (home, pricing, contact), just edit the word file directly — they have no staleness tracking yet. When every page of a language has been read this way, set `checked: true` for it in `lib/i18n/locales.ts` and the AI note goes away everywhere at once.
+
+### First pass, 15 Dec 2026: 3 real problems found and fixed
+Gemini (asked without the export tool, from search snippets it had already seen) found three genuine problems on live sample text, all fixed the same day:
+- Home page's "Sagar's 23rd" sample (`lib/site-samples.ts`, and the matching short line in `components/site/home-page.tsx`): Devanagari numeral `२३` with a stray space before `औँ` → ordinary digit, no space (`23औँ`); `न्यानो निमन्त्रणा` ("warm invitation", too literal) → `हार्दिक निमन्त्रणा`; a comma-spliced sentence split in two; spelling `खुशी` → the standard `खुसी`.
+- Pasni sample "Jeena's Pasni" (`lib/site-samples.ts`, and the same text duplicated in `app/studio/page.tsx`): rewritten from `आज हाम्रो छोरी जीनाको पास्नी हो। यस खुशीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ।` to `हाम्री छोरी जीनाको पास्नीको खुसीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ। कृपया उपस्थित भई आशीर्वाद दिनुहोला।` (feminine `हाम्री छोरी`, drops the odd "today is" framing on an invitation sent ahead of the day, adds back the blessing the English mentions, standard spelling).
+- A footer reading "Made with In2Min2": checked every real footer (`components/event/event-view.tsx`, `app/[type]/[slug]/photos/page.tsx`, `app/photographer/[key]/page.tsx`, the printed programme, `lib/media-upload.ts`, `lib/pdf/programme-pdf.ts`) — all already correctly lower-case. The capitalised form only exists as an `alternateName` in the home page's JSON-LD (`lib/site-facts.ts`), a deliberate alternate spelling for search engines, never shown to a reader — **not a bug**, left as is.
+
+A repo-wide check after the fix: `खुशी` and Devanagari digits (०-९) no longer appear anywhere in the Nepali content.
 
 ## Keeping them fresh
 Each translated article records the fingerprint of its English in `lib/i18n/{lang}/help.sources.json`. `node scripts/i18n/stale.mjs` lists the out-of-date and missing ones (exit 1 when any are out of date); an out-of-date page shows a note pointing to the English until it is redone. Refresh them by asking a Claude Code session (uses his plan, no API cost; best quality, manual), or later by a script using an Anthropic key kept only in the Worker or his own Mac, never committed (a few pence a time; automatic). Start with the first.
