@@ -5,7 +5,7 @@
 // refine, send the invite, where the replies arrive, the day with comments
 // and the wheel, and the thank-you"). Six short steps, each with a real,
 // working example drawn by the same code guests see, and a button to try
-// it. Sample event: "Sita's 50th birthday"; pictures are drawn scenes of
+// it. Sample event: "Mei's 50th birthday"; pictures are drawn scenes of
 // hills, rivers and flowers (components/photos/samples.ts), never real people.
 // Bigger and ticketed events get their own guide in the second build.
 
@@ -25,27 +25,27 @@ function sample(): Draft {
   const d0 = applyType(newDraft(), "birthday");
   const look = looksFor("birthday").find((l) => l.key === "sindoor") ?? looksFor("birthday")[0];
   const d: Draft = {
-    ...applyLook(d0, look), title: "Sita’s 50th birthday", milestone: "50th", stars: { ...d0.stars, names: "Sita" },
+    ...applyLook(d0, look), title: "Mei’s 50th birthday", milestone: "50th", stars: { ...d0.stars, names: "Mei" },
     date: saturday(1), startTime: "14:00", endTime: "18:00", venueName: "Riverside Community Hall", venueAddress: "1 Station Road",
-    family: [{ relation: "Parents", names: "Ram & Gita Gurung" }], topLine: "॥ श्री गणेशाय नमः ॥",
+    family: [{ relation: "Parents", names: "Jin & Soo Lee" }],
     functions: [
       { id: "g1", title: "Guests arrive", time: "14:00", date: "", place: "", note: "", meal: false, menu: [] },
-      { id: "g2", title: "Lunch", time: "15:00", date: "", place: "", note: "", meal: true, menu: [{ course: "Main", dish: "Dal bhat" }, { course: "Dessert", dish: "Cake" }] },
+      { id: "g2", title: "Lunch", time: "15:00", date: "", place: "", note: "", meal: true, menu: [{ course: "Main", dish: "Roast chicken" }, { course: "Dessert", dish: "Cake" }] },
       { id: "g3", title: "Cake and dancing", time: "16:30", date: "", place: "", note: "", meal: false, menu: [] },
     ],
   };
   return {
     ...d, copy: {
       ...suggestedWords(d),
-      post_event_thank_you: "Thank you for making Sita’s 50th so special! Every hug, every dance and every photo meant the world to us.",
+      post_event_thank_you: "Thank you for making Mei’s 50th so special! Every hug, every dance and every photo meant the world to us.",
     },
   };
 }
 
 const CHEERS: Cheer[] = [
-  { id: "c3", name: "Maya", body: "Dancing all night! 💃", emoji: "like", at: "" },
-  { id: "c2", name: "Hari", body: "What a party! The cake was amazing", emoji: "party", at: "" },
-  { id: "c1", name: "Asha", body: "Happy birthday Sita! 🎂", emoji: "love", at: "" },
+  { id: "c3", name: "Maria", body: "Dancing all night! 💃", emoji: "like", at: "" },
+  { id: "c2", name: "Tomasz", body: "What a party! The cake was amazing", emoji: "party", at: "" },
+  { id: "c1", name: "Asha", body: "Happy birthday Mei! 🎂", emoji: "love", at: "" },
 ];
 
 // Cheers float up now and then, as they do on the day.
@@ -113,10 +113,10 @@ export default function Guide() {
             line="Publish, then tap Share. The invitation is at the top: send it on WhatsApp, as a text, or print its QR code on a card."
             try={{ href: "/new", label: "Go to Share" }}>
             <div className="b2-chat" aria-hidden="true">
-              <p>You’re invited: Sita’s 50th birthday<br />Saturday, 2pm · Riverside Community Hall<br />All the details, and please reply here:</p>
+              <p>You’re invited: Mei’s 50th birthday<br />Saturday, 2pm · Riverside Community Hall<br />All the details, and please reply here:</p>
               <div className="b2-chatlink">
                 <div className="b2-chatcard"><EventView data={view} view="card" now={now} thumb /></div>
-                <span><strong>Sita is 50!</strong><small>in2min2.com</small></span>
+                <span><strong>Mei is 50!</strong><small>in2min2.com</small></span>
               </div>
             </div>
             <p className="b2-small">Share has one message for each stage: the invitation, one for the day itself and the thank-you afterwards, with a reminder for the day before if you like.</p>
@@ -127,7 +127,7 @@ export default function Guide() {
             try={{ href: "/new", label: "See the Reply dashboard" }}>
             <div className="b2-guidelist" aria-hidden="true">
               <p><strong>12</strong> coming · 3 maybe · 2 can’t come</p>
-              {[["Asha Gurung", "Coming · 3", "Can’t wait! We’ll bring the cake."], ["Hari Thapa", "Maybe · 2", ""], ["Gita Rai", "Can’t come", "Sorry, away that weekend"]].map(([n, s, m]) => (
+              {[["Asha Patel", "Coming · 3", "Can’t wait! We’ll bring the cake."], ["Tomasz Nowak", "Maybe · 2", ""], ["Yuki Sato", "Can’t come", "Sorry, away that weekend"]].map(([n, s, m]) => (
                 <div key={n}><strong>{n}</strong><span className="b2-pill">{s}</span>{m && <small>“{m}”</small>}</div>
               ))}
             </div>

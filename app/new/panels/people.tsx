@@ -48,7 +48,7 @@ export function PeoplePanel() {
       {!community && (
         <Section icon="heart" title={t?.starLabel ?? "Whose day"}>
           <Field label="Names" aside={`${charCount(d.stars.names)}/120`}>
-            <input className="b2-input b2-input-sm" value={d.stars.names} maxLength={120} placeholder={k.couple ? "e.g. Meenu & Jose" : `e.g. ${k.example}`}
+            <input className="b2-input b2-input-sm" value={d.stars.names} maxLength={120} placeholder={k.couple ? "e.g. Hana & Daniel" : `e.g. ${k.example}`}
               onChange={(e) => update((x) => ({ ...x, stars: { ...x.stars, names: e.target.value } }))} />
           </Field>
           <div className="b2-field">
@@ -78,7 +78,7 @@ export function PeoplePanel() {
             <div key={i} className="b2-subcard">
               <input className="b2-input b2-input-sm" list="b2-family" value={f.relation} maxLength={40} aria-label={`Who (${i + 1})`} placeholder="Who, e.g. Grandparents"
                 onChange={(e) => editFamily(i, "relation", e.target.value)} />
-              <input className="b2-input b2-input-sm" value={f.names} maxLength={120} aria-label={`Their names (${i + 1})`} placeholder="Their names, e.g. Mr & Mrs Gurung"
+              <input className="b2-input b2-input-sm" value={f.names} maxLength={120} aria-label={`Their names (${i + 1})`} placeholder="Their names, e.g. Mr & Mrs Tanaka"
                 onChange={(e) => editFamily(i, "names", e.target.value)} />
               <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }}
                 onClick={() => update((x) => ({ ...x, family: x.family.filter((_, j) => j !== i) }))}>
@@ -121,7 +121,7 @@ function ParentsSection() {
           <input className="b2-input b2-input-sm" list="b2-parent-labels" value={p.label} maxLength={30} aria-label={`Label (${i + 1})`}
             placeholder="e.g. Daughter of" onChange={(e) => edit(i, "label", e.target.value)} />
           <textarea className="b2-input b2-input-sm" rows={2} value={p.names} maxLength={160} aria-label={`Parents' names (${i + 1})`}
-            placeholder={"One parent on each line\ne.g. Mr Kesh Bahadur Thapa\nMrs Bhes Kumari Thapa"} onChange={(e) => edit(i, "names", e.target.value)} />
+            placeholder={"One parent on each line\ne.g. Mr Jan Kowalski\nMrs Maria Kowalska"} onChange={(e) => edit(i, "names", e.target.value)} />
         </div>
       ))}
       <datalist id="b2-parent-labels">{PARENT_LABELS.map((r) => <option key={r} value={r} />)}</datalist>
@@ -183,7 +183,7 @@ function CreditSection() {
         options={[...CREDIT_LABELS.map((l) => ({ key: l as string, label: l })), { key: "none", label: "Don’t show" }]}
         onChange={(v) => update((x) => ({ ...x, credit: !v || v === "none" ? null : { label: v, name } }))} />
       {d.credit !== null && (
-        <input className="b2-input b2-input-sm" value={name} maxLength={80} aria-label="Who" placeholder={d.scale === "community" ? "e.g. Riverside Community Association" : "e.g. The Gurung family"}
+        <input className="b2-input b2-input-sm" value={name} maxLength={80} aria-label="Who" placeholder={d.scale === "community" ? "e.g. Riverside Community Association" : "e.g. The Kim family"}
           onChange={(e) => update((x) => ({ ...x, credit: { label, name: e.target.value } }))} />
       )}
       <p className="b2-small b2-tip"><Icon name="eye" className="" />

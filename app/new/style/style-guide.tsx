@@ -87,7 +87,7 @@ export default function StyleGuide() {
               ))}
             </div>
             <div className="b2-chips"><button type="button" className="b2-chip" aria-pressed>This Saturday</button><button type="button" className="b2-chip">Next Saturday</button><button type="button" className="b2-chip">6pm</button></div>
-            <label className="b2-field"><span className="b2-label">A big input</span><input className="b2-input" placeholder="e.g. Sita" /></label>
+            <label className="b2-field"><span className="b2-label">A big input</span><input className="b2-input" placeholder="e.g. Mei" /></label>
             <div className="b2-progress" style={{ maxWidth: 280 }}><small>Step 3 of 6</small><div className="b2-bar"><i style={{ width: "50%" }} /></div></div>
           </Part>
 

@@ -72,7 +72,7 @@ export function PublishPanel() {
         ) : <Note tone="ok">Everything needed is filled in.</Note>}
         {!community && (
           <Field label="Hosted by (shown at the bottom of the page)" hint="So guests know who it's from. Leave empty if you like.">
-            <input className="b2-input b2-input-sm" value={host} maxLength={80} placeholder="e.g. The Gurung family"
+            <input className="b2-input b2-input-sm" value={host} maxLength={80} placeholder="e.g. The Santos family"
               onChange={(e) => update((x) => ({ ...x, credit: e.target.value ? { label: x.credit?.label ?? "Hosted by", name: e.target.value } : undefined }))} />
           </Field>
         )}

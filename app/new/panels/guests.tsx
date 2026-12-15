@@ -81,7 +81,7 @@ export function GuestsPanel() {
 
       <Section icon="pen" title="From" line="On every envelope, like the sender's address, so guests know it's really from you.">
         <input className="b2-input" value={d.envFrom ?? ""} maxLength={60} aria-label="From"
-          placeholder={fromAuto || "Your names, e.g. The Gurung family"}
+          placeholder={fromAuto || "Your names, e.g. The Kim family"}
           onChange={(e) => update((x) => ({ ...x, envFrom: e.target.value }))} />
         {fromChoices.length > 0 && (
           <div className="b2-chips" role="group" aria-label="Quick choices for From">

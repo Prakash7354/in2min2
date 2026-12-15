@@ -197,7 +197,7 @@ const NEPALI_VENUES = ["At home", "Community hall", "Temple", "Function hall"];
 export const KINDS: Record<string, Kind> = {
   birthday: {
   parents: { sides: ["Son of"] },
-    who: "Whose birthday is it?", label: "Their name", example: "Sita",
+    who: "Whose birthday is it?", label: "Their name", example: "Mei",
     relations: ["The birthday girl", "The birthday boy", "The birthday star"],
     milestone: { label: "Which birthday? (if you like)", chips: ["1st", "16th", "18th", "21st", "30th", "40th", "50th", "60th"], max: 120, other: "Another age" },
     times: ["11:00", "14:00", "16:00", "19:00"], hours: [2, 3, 4],
@@ -243,7 +243,7 @@ export const KINDS: Record<string, Kind> = {
     plan: [["Guests arrive", 0], ["Tika", 30], ["Ring ceremony", 60], ["Dinner", 120, true]], dishes: "nepali",
   },
   anniversary: {
-    who: "Whose anniversary is it?", label: "Their names", example: "Ram", couple: true,
+    who: "Whose anniversary is it?", label: "Their names", example: "Anna", couple: true,
     relations: ["The couple", "Mum and Dad", "Grandma and Grandpa"],
     milestone: { label: "How many years? (if you like)", chips: ["1st", "10th", "25th", "30th", "40th", "50th", "60th"], max: 90, other: "Another year" },
     times: ["13:00", "18:00", "19:00"], hours: [3, 4, 5],
@@ -301,14 +301,14 @@ export const KINDS: Record<string, Kind> = {
     plan: [["Welcome", 0], ["Programme", 30], ["Food", 120, true], ["Close", 240]], dishes: "nepali",
   },
   memorial: {
-    who: "Who are we remembering?", label: "Their name", example: "Bhim Bahadur Gurung", memorialKinds: true,
+    who: "Who are we remembering?", label: "Their name", example: "Margaret Ellis", memorialKinds: true,
     relations: ["In loving memory of", "In memory of", "Remembering", "Celebrating the life of"],
     times: ["10:00", "11:00", "13:00", "14:00"], hours: [2, 3, 4],
     venues: ["Crematorium", "Church", "Temple", "Community hall", "At home"],
     plan: [["Service", 0], ["Prayers", 45], ["Refreshments", 90, true]], dishes: "general",
   },
   christmas: {
-    who: "What's the party?", label: "The party's name", example: "The Gurung family Christmas", titleFirst: true,
+    who: "What's the party?", label: "The party's name", example: "The Kim family Christmas", titleFirst: true,
     titleChips: ["Family Christmas", "Christmas party", "Christmas dinner", "Christmas lunch", "Office Christmas party"],
     times: ["12:00", "13:00", "18:00", "19:00"], hours: [4, 5, 6],
     venues: ["At home", "Restaurant", "Pub", "Function hall", "Office"],

@@ -230,8 +230,8 @@ function Photographers({ list, rows, state, title, origin }: { list: Photographe
       })}
       {adding ? (
         <div style={{ display: "grid", gap: 10 }}>
-          <Field label="Their name"><input className="b2-input b2-input-sm" placeholder="e.g. Ram Thapa" value={form.name} maxLength={60} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
-          <Field label="Business name (if any)"><input className="b2-input b2-input-sm" placeholder="e.g. Ram Studio" value={form.business} maxLength={80} onChange={(e) => setForm({ ...form, business: e.target.value })} /></Field>
+          <Field label="Their name"><input className="b2-input b2-input-sm" placeholder="e.g. Ana Silva" value={form.name} maxLength={60} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
+          <Field label="Business name (if any)"><input className="b2-input b2-input-sm" placeholder="e.g. Silva Studio" value={form.business} maxLength={80} onChange={(e) => setForm({ ...form, business: e.target.value })} /></Field>
           <Field label="Website, @instagram or phone" hint="For their “Book them” card."><input className="b2-input b2-input-sm" value={form.link} maxLength={200} onChange={(e) => setForm({ ...form, link: e.target.value })} /></Field>
           <div className="b2-chips">
             <button type="button" className="b2-chip b2-chip-strong" disabled={busy} onClick={() => void add()}><Icon name="plus" className="" />{busy ? "Adding…" : "Add photographer"}</button>

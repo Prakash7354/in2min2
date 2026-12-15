@@ -179,7 +179,7 @@ function WhoScreen() {
           <label className="b2-field">
             <span className="b2-label sr-only">And</span>
             <input className="b2-input" value={parts[1]} maxLength={58} enterKeyHint="next" autoComplete="off" aria-label="And"
-              placeholder={d.eventType === "wedding" ? "e.g. Jose" : d.eventType === "anniversary" ? "e.g. Sita" : "e.g. Sam"} onChange={(e) => setCouple(1, e.target.value)} />
+              placeholder={d.eventType === "wedding" ? "e.g. Daniel" : d.eventType === "anniversary" ? "e.g. Mei" : "e.g. Sam"} onChange={(e) => setCouple(1, e.target.value)} />
           </label>
         </div>
       ) : (

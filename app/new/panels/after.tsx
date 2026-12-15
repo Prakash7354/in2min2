@@ -155,13 +155,13 @@ function Sign() {
         </div>
       </div>
       <Field label="From">
-        <input className="b2-input b2-input-sm" value={d.sign?.from ?? auto.from} maxLength={SIGN_LIMITS.from} placeholder="e.g. Meenu & Jose" onChange={(e) => set({ from: e.target.value })} />
+        <input className="b2-input b2-input-sm" value={d.sign?.from ?? auto.from} maxLength={SIGN_LIMITS.from} placeholder="e.g. Hana & Daniel" onChange={(e) => set({ from: e.target.value })} />
       </Field>
       <Field label="Family, one line each">
-        <textarea className="b2-input b2-textarea" rows={3} value={d.sign?.family ?? auto.family.join("\n")} maxLength={SIGN_LIMITS.family} placeholder="e.g. Parents: Ram & Gita" onChange={(e) => set({ family: e.target.value })} />
+        <textarea className="b2-input b2-textarea" rows={3} value={d.sign?.family ?? auto.family.join("\n")} maxLength={SIGN_LIMITS.family} placeholder="e.g. Parents: Anna & Marek" onChange={(e) => set({ family: e.target.value })} />
       </Field>
       <Field label="Hosted by (optional)">
-        <input className="b2-input b2-input-sm" value={d.sign?.host ?? auto.host?.name ?? ""} maxLength={SIGN_LIMITS.host} placeholder="e.g. The Thapa family" onChange={(e) => set({ host: e.target.value })} />
+        <input className="b2-input b2-input-sm" value={d.sign?.host ?? auto.host?.name ?? ""} maxLength={SIGN_LIMITS.host} placeholder="e.g. The Santos family" onChange={(e) => set({ host: e.target.value })} />
       </Field>
       <p className="b2-small b2-tip"><Icon name="people" className="" />Filled in from People. A change here changes the thank-you page only.</p>
       {!!d.sign && <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }} onClick={() => update((x) => ({ ...x, sign: undefined }))}><Icon name="people" className="" />Fill from People again</button>}
