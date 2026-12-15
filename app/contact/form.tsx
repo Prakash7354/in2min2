@@ -4,10 +4,11 @@
 // never straight into the table. The box called "website" is hidden from
 // people; robots fill it in and the database then quietly drops the message.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { Button, Field, Notice, inputClass } from "@/app/builder/ui";
 import { Icon } from "@/components/icons";
+import { HANDOVER_KEY } from "@/components/site/help-chat";
 
 const REASONS: Record<string, string> = {
   name: "Please type your name.",
@@ -26,6 +27,17 @@ export function ContactForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+
+  // "Talk to a person" in the help chat leaves the question and the helper's answer here.
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      try {
+        const note = sessionStorage.getItem(HANDOVER_KEY);
+        if (note) { setMessage(note.slice(0, 1900)); sessionStorage.removeItem(HANDOVER_KEY); }
+      } catch { /* private mode */ }
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, []);
 
   async function send() {
     setBusy(true); setError(null);

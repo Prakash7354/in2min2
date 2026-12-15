@@ -17,7 +17,7 @@ export type ShortCodeAnswer = ShortCodeHit | "slow" | null;
 
 // An IPv6 line has a whole block of addresses to itself (the first four
 // groups), so the block is counted, not the single address.
-function connectionOf(ip: string): string {
+export function connectionOf(ip: string): string {
   if (!ip.includes(":") || ip.includes(".")) return ip;
   const [head, tail] = ip.toLowerCase().split("::");
   const left = head ? head.split(":") : [];
@@ -26,7 +26,7 @@ function connectionOf(ip: string): string {
   return groups.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(":");
 }
 
-async function scrambled(value: string, key: string): Promise<string> {
+export async function scrambled(value: string, key: string): Promise<string> {
   const enc = new TextEncoder();
   const k = await crypto.subtle.importKey("raw", enc.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", k, enc.encode(value));

@@ -253,6 +253,7 @@ http.createServer((req, res) => {
     if (u.pathname === "/rest/v1/rpc/love_photo") return send({ ok: true, loves: 13, mine: !!args.p_love });
     if (u.pathname === "/rest/v1/rpc/post_cheer") return send({ ok: true, status: "shown" });
     if (u.pathname === "/rest/v1/rpc/take_ai_write") return send(true);
+    if (u.pathname === "/rest/v1/rpc/help_chat_take") return send("ok");
     // Signing in with an email code: any code works.
     // SOON=1: new sign-ups switched off ("We're opening soon", 14 Dec 2026).
     if (process.env.SOON && u.pathname === "/auth/v1/settings") return send({ disable_signup: true });

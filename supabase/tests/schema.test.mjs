@@ -1378,6 +1378,34 @@ await db.exec(`insert into guest_list_entries (id, list_id, name) select gen_ran
 await expectError("2,000 entries is the most", `insert into guest_list_entries (id, list_id, name) values (gen_random_uuid(), '99999999-0000-4000-8000-000000000003', 'one more')`, /guest list is full/);
 }
 
+{ // its own names
+console.log("Help chat limit (0031):");
+await db.exec(`reset role`);
+const who = (c) => c.repeat(64);
+const take = async (visitor, ...more) => (await q(`select help_chat_take($1${more.length ? ", " + more.join(", ") : ""}) as r`, [visitor]))[0].r;
+await as(null);
+await expectError("the public can't ask to count a question", `select help_chat_take('${who("a")}')`, /permission denied/);
+await expectError("…or read the counts", `select * from help_chat_hits`, /permission denied/);
+await as(A);
+await expectError("a signed-in host can't either", `select help_chat_take('${who("a")}')`, /permission denied/);
+await expectError("…or read the counts", `select * from help_chat_hits`, /permission denied/);
+await db.exec(`reset role; delete from help_chat_hits; set role service_role`);
+ok("the server counts a first question", (await take(who("a"))) === "ok");
+for (let i = 1; i < 12; i++) await take(who("a"));
+ok("12 questions in 10 minutes is the most", (await take(who("a"))) === "slow");
+ok("another visitor is not affected", (await take(who("b"))) === "ok");
+await db.exec(`reset role; update help_chat_hits set created_at = now() - interval '11 minutes'; set role service_role`);
+ok("10 minutes later they can ask again", (await take(who("a"))) === "ok");
+await db.exec(`reset role; insert into help_chat_hits (visitor, created_at) select '${who("a")}', now() - interval '2 hours' from generate_series(1, 40) g; set role service_role`);
+ok("40 questions in a day is the most", (await take(who("a"))) === "slow");
+ok("everyone together can be capped", (await take(who("c"), 12, 40, 3)) === "busy");
+await db.exec(`reset role; update help_chat_hits set created_at = now() - interval '25 hours'; set role service_role`);
+ok("after a day it starts again", (await take(who("a"))) === "ok");
+ok("…and the old counts are deleted", (await q(`select count(*)::int as n from help_chat_hits`))[0].n === 1);
+ok("a visitor value that isn't a scrambled one is refused", (await take("1.2.3.4")) === "bad");
+await db.exec(`reset role`);
+}
+
 // For practising a restore without real data: BACKUP_SAMPLE=/path/file.json npm run test:db
 if (process.env.BACKUP_SAMPLE) fs.writeFileSync(process.env.BACKUP_SAMPLE, JSON.stringify(snap));
 

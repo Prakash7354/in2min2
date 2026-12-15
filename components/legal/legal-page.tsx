@@ -13,7 +13,7 @@ import { Icon, type IconName } from "@/components/icons";
 
 export const DRAFT = false;
 // Change this whenever the privacy notice, terms or prices page changes (last: 3 December 2026, host emails).
-export const UPDATED = "14 December 2026";
+export const UPDATED = "15 December 2026";
 export const CONTACT = "hello@in2min2.com";
 // The owner's details, until GoChuchuro is incorporated (owner, 14 Nov 2026).
 // The address is his home for now; swap in the virtual business address when he has one.

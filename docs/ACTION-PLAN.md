@@ -22,6 +22,8 @@ Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks diff
 
 ## Now
 
+- [ ] **Help chat (15 Dec 2026): built, switched OFF until you run its database file.** 1. Run [0031_help_chat_limit.sql](../supabase/migrations/0031_help_chat_limit.sql): open it on your Mac, select everything (Cmd+A), copy (Cmd+C). Supabase › your project › **SQL Editor** › **New query** › paste › **Run** ("Success. No rows returned"). 2. Tell Claude Code "0031 run"; it switches the chat on (`HELP_CHAT` in `wrangler.jsonc`) and pushes. 3. On your phone open in2min2.com/help: an orange **Ask** button appears. Try a how-to question, then a refund question (it should offer **Talk to a person**, which opens the contact form already filled in). Also nice to do: in the Anthropic console make a separate **workspace** for the chat with its own small monthly limit (£3), so heavy chat use can never use up the writer's credit.
+
 - [ ] **Turn on Google billing for the Gemini key (15 Dec 2026).** The free tier was "busy" (503) 3 of 4 times in one afternoon's testing, and on the free tier Google may use the text sent to it to improve its own products. Paid billing (small, pay-per-use) fixes both. Do it before sign-ups reopen: aistudio.google.com › your project › turn on billing. No code change needed after.
 
 - [ ] **Anthropic key (created 15 Dec 2026): replace it by 15 March 2027** (every 90 days). 1. console.anthropic.com › Settings › API keys › create a new key. 2. Tell Claude Code "new key made"; it gives you the one `wrangler secret put` command. 3. Test the writer. 4. Delete the old key in the console. Credit limit £10 a month, auto-reload off. The key is **not yet stored in the Worker**: that is the next step.

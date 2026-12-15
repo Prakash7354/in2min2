@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site/footer";
+import { HelpChat } from "@/components/site/help-chat";
 import { SiteHeader } from "@/components/site/header";
 import { HelpSearch, type HelpEntry } from "@/components/site/help-search";
 import { ARTICLES, GROUPS, HELP_EMAIL, bodyOf, plainText } from "@/lib/help";
@@ -60,6 +61,7 @@ export default function HelpPage() {
         </section>
       </main>
       <SiteFooter />
+      <HelpChat />
     </div>
   );
 }

@@ -66,9 +66,14 @@ export default function Privacy() {
           ["How long", "Once used, as your event’s details. A list never used is deleted 12 months after you last changed it. Only you see it."],
         ] },
         { what: "What you give the AI writer", lines: [
-          ["Why", "When you press “Write it for me”, your event’s facts go to Google’s Gemini service, which writes suggested words."],
+          ["Why", "When you press “Write it for me”, your event’s facts go to Google’s Gemini service, which writes suggested words. If Gemini is busy, they go to Anthropic’s Claude service instead."],
           ["Legal reason", "Contract."],
           ["How long", "We keep only a count of how many times you used it that day. Google keeps the request for a limited time to stop misuse, and doesn’t use it to train or improve its products."],
+        ] },
+        { what: "The help chat", lines: [
+          ["Why", "When you ask the in2min2 helper a question on our help pages, your question goes to Anthropic’s Claude service, which writes an answer from our help articles."],
+          ["What we keep", "Only a count of questions per visitor for one day, to stop misuse (a scrambled code, never your internet address). We do not keep the questions or answers. If you choose “Talk to a person”, what you send us through the contact form is kept like any other message to us. Please don’t type passwords or personal details into the chat."],
+          ["Legal reason", "Our legitimate interest in helping visitors and keeping the service safe."],
         ] },
         { what: "Payments (from February 2027)", lines: [
           ["Why", "To take payment for a plan. Stripe handles your card: we never see or store the card number."],
@@ -148,6 +153,7 @@ export default function Privacy() {
         { what: "Supabase", lines: [["Does", "Our database, sign-in, and each event’s main photo and preview picture"], ["Where", "London, UK"]] },
         { what: "Cloudflare", lines: [["Does", "Hosting, security, and guests’ photos"], ["Where", "Worldwide network; stored files in Europe"]] },
         { what: "Google (Gemini)", lines: [["Does", "The AI writer"], ["Where", "Google’s data centres, including the USA"]] },
+        { what: "Anthropic (Claude)", lines: [["Does", "The help chat, and the AI writer when Gemini is busy"], ["Where", "Anthropic’s data centres, including the USA"]] },
         { what: "Resend", lines: [["Does", "Sends sign-in codes and event emails"], ["Where", "Sent from Ireland; a US company"]] },
         { what: "Stripe (from February 2027)", lines: [["Does", "Takes payments"], ["Where", "UK, Europe and the USA"]] },
       ]} />

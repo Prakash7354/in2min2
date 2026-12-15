@@ -70,6 +70,8 @@
 		"GEMINI_MODEL": "gemini-3.5-flash-lite",
 		// Which AI writes invitation words: "gemini" (live) or "anthropic" (Haiku). Switch once the owner's checker approves the comparison in /admin.
 		"AI_PROVIDER": "gemini",
+		// The help chat on /help (Haiku, from the help articles only). "off" hides it. Switch to "on" after 0031_help_chat_limit.sql has been run.
+		"HELP_CHAT": "off",
 		// Photo clean-up (worker/tidy.js): "dry" counts and emails, deletes nothing;
 		// "orphans" deletes files of deleted events; "all" also files 30 days past closing.
 		"TIDY_PHOTOS": "orphans",

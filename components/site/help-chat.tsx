@@ -1,0 +1,150 @@
+"use client";
+
+// The help chat (15 Dec 2026): a button on the help pages that opens the in2min2
+// helper (Anthropic's Haiku, answering only from the help library; see
+// lib/ai/help-chat.ts). It shows only when the Worker setting HELP_CHAT is "on".
+// "Talk to a person" opens /contact with the question and the helper's answer
+// already written in, so the owner sees the context in /admin. Nothing said here
+// is kept on our side, and the chat is forgotten when the page is closed.
+
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Icon } from "@/components/icons";
+import AppLink from "@/components/site/app-link";
+
+const MARK = "[[PERSON]]";
+export const HANDOVER_KEY = "in2min2.handover";
+type Turn = { role: "user" | "assistant"; text: string; person?: boolean };
+
+const STARTERS = ["How do I send my invitation?", "How much does it cost?", "How do guests add photos?"];
+
+// What the visitor sees: the marker taken out (also when only half of it has arrived).
+function clean(text: string): { text: string; person: boolean } {
+  const person = text.includes(MARK);
+  return { text: text.replace(MARK, "").replace(/\[{1,2}P?E?R?S?O?N?\]?\]?$/, "").trim(), person };
+}
+
+// **bold** and [links](/help/x). Only links inside in2min2 are allowed, whatever the AI writes.
+const SAFE = /^(\/(?!\/)[\w\-./#?=]*|mailto:hello@in2min2\.com)$/;
+function rich(text: string): ReactNode[] {
+  return text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (link) return SAFE.test(link[2]) ? <a key={i} href={link[2]}>{link[1]}</a> : <Fragment key={i}>{link[1]}</Fragment>;
+    const bold = part.match(/^\*\*([^*]+)\*\*$/);
+    return bold ? <strong key={i}>{bold[1]}</strong> : <Fragment key={i}>{part}</Fragment>;
+  });
+}
+
+export function HelpChat() {
+  const [on, setOn] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const end = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/help-chat", { cache: "no-store" }).then((r) => r.json()).then((j: { on?: boolean }) => { if (live) setOn(!!j.on); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [turns, open]);
+  useEffect(() => {
+    if (!open) return;
+    input.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const ask = useCallback(async (question: string) => {
+    const q = question.trim();
+    if (!q || busy) return;
+    const history: Turn[] = [...turns, { role: "user", text: q }];
+    setTurns([...history, { role: "assistant", text: "" }]);
+    setText(""); setBusy(true); setProblem(null);
+    const res = await fetch("/api/help-chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history.slice(-7).map((t) => ({ role: t.role, content: t.role === "assistant" ? clean(t.text).text || "…" : t.text })) }),
+    }).catch(() => null);
+    if (!res?.ok || !res.body) {
+      const j = res ? ((await res.json().catch(() => ({}))) as { error?: string }) : {};
+      setTurns(history);
+      setProblem(j.error ?? "That didn’t send. Please check your signal and try again, or talk to a person.");
+      setBusy(false);
+      return;
+    }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let all = "";
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        all += decoder.decode(value, { stream: true });
+        const c = clean(all);
+        setTurns([...history, { role: "assistant", text: c.text, person: c.person }]);
+      }
+    } catch {
+      setProblem("The answer stopped part-way. Please try again, or talk to a person.");
+    }
+    setBusy(false);
+  }, [busy, turns]);
+
+  // Leaves the question and answer for the contact form, then the link opens it.
+  function saveHandover() {
+    const lastQ = [...turns].reverse().find((t) => t.role === "user")?.text ?? "";
+    const lastA = [...turns].reverse().find((t) => t.role === "assistant")?.text ?? "";
+    const note = [lastQ && `My question: ${lastQ}`, lastA && `What the in2min2 helper said: ${lastA.slice(0, 600)}`].filter(Boolean).join("\n\n");
+    try { sessionStorage.setItem(HANDOVER_KEY, note ? `(From the help chat)\n\n${note}\n\n` : ""); } catch { /* private mode: they just write it themselves */ }
+  }
+
+  if (!on) return null;
+  return (
+    <>
+      {!open && (
+        <button type="button" className="s-chat-fab" onClick={() => setOpen(true)} aria-label="Ask the in2min2 helper">
+          <Icon name="message" className="s-i" /> Ask
+        </button>
+      )}
+      {open && (
+        <section className="s-chat" role="dialog" aria-label="in2min2 helper">
+          <header className="s-chat-head">
+            <span><Icon name="help" className="s-i" /> in2min2 helper <small>AI</small></span>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close the helper"><Icon name="close" /></button>
+          </header>
+          <div className="s-chat-body" aria-live="polite">
+            <p className="s-chat-bot">Hello! I’m the in2min2 helper, an AI. Ask me how to do something. I can’t see your account.</p>
+            {turns.length === 0 && (
+              <div className="s-chat-starters">
+                {STARTERS.map((s) => <button key={s} type="button" onClick={() => void ask(s)}>{s}</button>)}
+              </div>
+            )}
+            {turns.map((t, i) => t.role === "user"
+              ? <p key={i} className="s-chat-me">{t.text}</p>
+              : (
+                <div key={i} className="s-chat-bot">
+                  {t.text ? <p>{rich(t.text)}</p> : <p className="s-chat-dots" aria-label="Writing">…</p>}
+                  {t.person && !busy && <AppLink className="s-chat-person" href="/contact" onClick={saveHandover}><Icon name="user" className="s-i" /> Talk to a person</AppLink>}
+                </div>
+              ))}
+            {problem && <p className="s-chat-problem" role="alert"><Icon name="alert" className="s-i" /> {problem}</p>}
+            <div ref={end} />
+          </div>
+          <form className="s-chat-form" onSubmit={(e) => { e.preventDefault(); void ask(text); }}>
+            <textarea ref={input} rows={1} value={text} maxLength={500} placeholder="Type your question" aria-label="Your question"
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void ask(text); } }} />
+            <button type="submit" disabled={busy || !text.trim()} aria-label="Send"><Icon name="next" /></button>
+          </form>
+          <p className="s-chat-foot">
+            AI can be wrong. Please don’t type passwords or personal details.{" "}
+            <AppLink href="/contact" onClick={saveHandover}>Talk to a person</AppLink>
+          </p>
+        </section>
+      )}
+    </>
+  );
+}
