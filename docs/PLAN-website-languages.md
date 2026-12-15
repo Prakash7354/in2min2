@@ -29,15 +29,45 @@ First drafts are written in a Claude Code session (his plan's usage, no API cost
 ## Not in scope
 The builder app's buttons and labels; guests' invitation pages (hosts write those in any language already); privacy and terms in full.
 
-## Checking a translation (owner, 15 Dec 2026)
-He reads Hindi himself; Nepali and Hindi can be checked by him; Punjabi and the rest rely on AI, with Gemini as a second opinion. Paste a page address (or its text) into Gemini with:
+## Checking a translation (the rule, owner 15 Dec 2026)
+**A language's `checked` flag (`lib/i18n/locales.ts`) may only turn `true`, and its "translated with AI, being checked" note only come off, once every one of its pages has had a second pair of eyes: the owner reading it himself where he can, and/or a Gemini pass with the prompt below, with any corrections applied.** This applies to every translated page, not just the help library — home, pricing, contact, and whatever Stage 3 and later add. The rule travels with the language, so it applies the same way to Hindi and Punjabi.
 
-> You are checking a Nepali translation of a help page for in2min2, a UK website for event invitations. Readers are Nepali families in the UK and Nepal. Compare it with the English version at the same address without "/ne". List only real problems: wrong meaning, unnatural or overly formal Nepali, wrong word for a cultural term, spelling, anything a native speaker would find odd. Button names in English in bold are on purpose (the app is in English). For each problem give the Nepali sentence, the problem, and a better sentence.
+Checkers so far (owner, 15 Dec 2026): he reads Hindi himself; Nepali he can read too; Punjabi relies on Gemini as the second opinion, since he doesn't read it. Any language can get the Gemini pass as well, as a double-check.
 
-Send his corrections back in a Claude Code session; when a page is fixed, run `node scripts/i18n/stale.mjs --accept ne <article>`. When every page has been read, set `checked: true` for Nepali in `lib/i18n/locales.ts` and the AI note goes away.
+**Before a review pass, see how much there is to read:** `node scripts/i18n/count.mjs ne` (or `hi`, `pa`) lists the pages built so far and a rough line count, by file, so a reviewer (him or Gemini) knows the size of the job and nothing is skipped. Re-run it as more pages are built.
+
+**The Gemini prompt** (copy it, then paste in the English and the language's own text or page address where it says to). It covers any kind of page — a help article, the home page, pricing, or contact — not only help:
+
+> You are checking a [LANGUAGE] translation of a page on in2min2, a UK website that helps people create and share online invitations for events (weddings, birthdays, Nepali ceremonies such as Pasni and Bratabandha, Lhosar, memorials, and more). The readers are [LANGUAGE]-speaking families living in the UK and in [COUNTRY/REGION], of all ages, including people whose first language is [LANGUAGE] and who may find English difficult.
+>
+> I will give you a page in English, and the same page in [LANGUAGE] (as a web address, or as pasted text). Compare them sentence by sentence and list every real problem you find. Look for:
+> - Mistranslation: meaning added, dropped, or changed from the English.
+> - Unnatural or overly formal [LANGUAGE] that a native speaker would not actually say or write.
+> - The wrong word for a cultural, family or religious term (warmth and accuracy matter more than a literal dictionary translation).
+> - Spelling, grammar, punctuation and spacing mistakes.
+> - The same English word or phrase translated two different ways in different places (it should be consistent throughout).
+> - Politeness level: "you" should always be the respectful/polite form, never an impolite or overly casual one.
+> - Numbers, dates, prices and times: these must stay as ordinary digits (0, 1, 2…), never spelled out in words or written in another numeral system.
+> - The brand name "in2min2" must stay lower-case and unchanged, in Latin letters.
+> - Anything that would read as odd, confusing, overly literal, or culturally insensitive or wrong for this audience.
+>
+> Do NOT flag as a mistake:
+> - App or button names kept in English and shown in **bold** (for example **Settings**, **Publish**, **Reply dashboard**) — these are deliberate, because the in2min2 app itself is in English.
+> - Design, plan or product names kept in English (for example Heirloom, Season, Keepsake).
+>
+> For every real problem, give me, in this order: (1) the exact [LANGUAGE] sentence or phrase, quoted; (2) what is wrong with it, in plain English; (3) a better [LANGUAGE] version.
+>
+> If a whole paragraph or section reads naturally and matches the English, say nothing about it — only list genuine problems. At the end, give: a naturalness score out of 10 (would a native speaker enjoy reading this?), an accuracy score out of 10 (does it say the same thing as the English?), and a one-line summary of how many problems you found and how serious the worst of them is.
+>
+> English page: [PASTE URL OR TEXT]
+> [LANGUAGE] page: [PASTE URL OR TEXT]
+
+For Nepali, paste it with `[LANGUAGE]` → Nepali, `[COUNTRY/REGION]` → Nepal. The help library and the home page are already live, so their English/Nepali pairs can be given as address pairs (`in2min2.com/help/...` and `in2min2.com/ne/help/...`, or `/` and `/ne`). **Pricing and contact are built but not yet pushed live** (committed locally only), so until they're pushed, paste their text directly rather than an address — or ask for them to be pushed first.
+
+Send his corrections back in a Claude Code session; when a help article is fixed, run `node scripts/i18n/stale.mjs --accept ne <article>`; for the other pages (home, pricing, contact), just edit the word file directly — they have no staleness tracking yet. When every page of a language has been read this way, set `checked: true` for it in `lib/i18n/locales.ts` and the AI note goes away everywhere at once.
 
 ## Keeping them fresh
 Each translated article records the fingerprint of its English in `lib/i18n/{lang}/help.sources.json`. `node scripts/i18n/stale.mjs` lists the out-of-date and missing ones (exit 1 when any are out of date); an out-of-date page shows a note pointing to the English until it is redone. Refresh them by asking a Claude Code session (uses his plan, no API cost; best quality, manual), or later by a script using an Anthropic key kept only in the Worker or his own Mac, never committed (a few pence a time; automatic). Start with the first.
 
 ## Open questions for the owner
-Who reads Nepali, Hindi and Punjabi to check? Order of Hindi and Punjabi after Nepali.
+Order of Hindi and Punjabi after Nepali (who checks each is answered above).
