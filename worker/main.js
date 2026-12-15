@@ -5,10 +5,9 @@
 // Every hour:
 //   - asks the database a simple question. This keeps the free Supabase
 //     project from pausing, and emails the owner if it stops answering;
-//   - emails the owner one list of any errors noted since the last hour
-//     (lib/ops.ts), then clears them;
-//   - tells the owner if there are new enquiries from /contact (a nudge to open
-//     in2min2.com/admin; never the message itself).
+//   - notes any errors (lib/ops.ts) and new enquiries from /contact. These go into
+//     one email a day (from 08:00 UTC, only on days with something to say). Only the
+//     database not answering, a failed backup or 10+ errors in an hour email at once.
 // Every night (the 02:07 UTC run, or the next hour's if that one fails):
 //   - saves a copy of every table (0012 backup_snapshot) and of the sign-in
 //     accounts to the private R2 bucket in2min2-backups (EU), as
@@ -24,7 +23,7 @@
 //     secrets SUPABASE_SECRET_KEY and RESEND_API_KEY.
 //   - tells Bing (IndexNow, worker/indexnow.js) which public pages are new, changed or gone.
 //   - a short welcome email to each new account, within the hour (same NOTICE_EMAILS switch).
-//   - on Mondays, a short "all well" email, so the owner knows alerts work.
+//   - on Mondays, a short "all well" email if there is nothing else, so the owner knows alerts work.
 //
 // Needs two Worker secrets, set by the owner in the dashboard:
 //   SUPABASE_SECRET_KEY (for the backup) and ALERT_EMAIL (where alerts go;
@@ -69,6 +68,7 @@ export default worker;
 
 async function hourly(env, at, ctx) {
   const lines = [];
+  let urgent = false;
   const state = await readState(env);
 
   // 1. Is the database answering? (Also keeps it awake.)
@@ -81,10 +81,12 @@ async function hourly(env, at, ctx) {
     state.dbDownSince ??= at.toISOString();
     // First failure, then every 6 hours while it lasts.
     if (!state.dbAlertAt || at - new Date(state.dbAlertAt) > 6 * 3_600_000) {
+      urgent = true;
       lines.push(`The database isn't answering (since ${state.dbDownSince}). If Supabase paused the project: supabase.com › your project › Restore project. Otherwise check status.supabase.com.`);
       state.dbAlertAt = at.toISOString();
     }
   } else if (state.dbDownSince) {
+    urgent = true;
     lines.push(`The database is answering again (it stopped at ${state.dbDownSince}).`);
     state.dbDownSince = null;
     state.dbAlertAt = null;
@@ -100,38 +102,36 @@ async function hourly(env, at, ctx) {
     const bad = backupNote.includes("FAILED") || backupNote.includes("skipped");
     state.lastBackup = { at: at.toISOString(), note: backupNote };
     if (!bad) state.backupDay = day;
-    else if (state.backupAlertDay !== day) { lines.push(backupNote); state.backupAlertDay = day; }
+    else if (state.backupAlertDay !== day) { urgent = true; lines.push(backupNote); state.backupAlertDay = day; }
   }
 
   // 2b. Photo clean-up, once a day after the backup hour. Failure is emailed once a day.
-  let tidyNote = null;
   if (at.getUTCHours() >= 3 && state.tidyDay !== day) {
     const r = await tidyPhotos(env, at).catch((e) => ({ failed: `Photo clean-up FAILED: ${e?.message ?? e}` }));
     if (r.failed) {
-      if (state.tidyAlertDay !== day) { lines.push(r.failed); state.tidyAlertDay = day; tidyNote = r.failed; }
+      if (state.tidyAlertDay !== day) { lines.push(r.failed); state.tidyAlertDay = day; }
     } else {
       state.tidyDay = day;
       state.lastTidy = { at: at.toISOString(), ...r.summary };
       // Say it when something is there, and only when it changed since the last email.
       const sig = JSON.stringify(r.summary);
-      if (r.line && sig !== state.tidySig) { lines.push(r.line); state.tidySig = sig; tidyNote = r.line; }
+      if (r.line && sig !== state.tidySig) { lines.push(r.line); state.tidySig = sig; }
     }
   }
 
   // 2b2. Automatic deletion (worker/cleanup.js), once a day from 04:00 UTC.
-  let cleanupNote = null;
   const deleting = cleanupMode(env.DELETE_DATA);
   if (at.getUTCHours() >= 4 && state.cleanupDay !== day && deleting !== "off") {
     const r = await cleanup(env, at, deleting === "on", state.backupDay === day).catch((e) => ({ failed: `Data clean-up FAILED: ${e?.message ?? e}` }));
     if (r.failed) {
-      if (state.cleanupAlertDay !== day) { lines.push(r.failed); state.cleanupAlertDay = day; cleanupNote = r.failed; }
+      if (state.cleanupAlertDay !== day) { lines.push(r.failed); state.cleanupAlertDay = day; }
     } else {
       state.cleanupDay = day;
       const summary = { apply: r.apply, due: r.due, deleted: r.deleted, ids: r.events.map((e) => e.id), enquiries: r.enquiries, media: r.media };
       state.lastCleanup = { at: at.toISOString(), ...summary };
       // Say it only when it changed since the last email.
       const line = cleanupLine(r), sig = JSON.stringify(summary);
-      if (line && sig !== state.cleanupSig) { lines.push(line); cleanupNote = line; }
+      if (line && sig !== state.cleanupSig) { lines.push(line); }
       state.cleanupSig = sig;
     }
   }
@@ -164,6 +164,7 @@ async function hourly(env, at, ctx) {
 
   // 3. Errors noted since the last run.
   const errors = await listErrors(env);
+  if (errors.length >= 10) urgent = true;
   if (errors.length) {
     lines.push(`${errors.length} error${errors.length === 1 ? "" : "s"} on the site in the last hour${errors.length >= 50 ? " (showing the first 50)" : ""}:`);
     for (const e of errors.slice(0, 15)) {
@@ -188,25 +189,40 @@ async function hourly(env, at, ctx) {
     }
   }
 
-  // 4. Monday's "all well", so silence never hides a broken alert.
-  const weekly = at.getUTCHours() === 2 && at.getUTCDay() === 1;
-  if (weekly && !lines.length) lines.push(`All well this week. ${backupNote ?? ""}`.trim());
+  // 4. Sending. Only the urgent things email at once: the database not answering (or back),
+  // a failed backup, or 10 or more site errors in an hour. Everything else (clean-up notes,
+  // a few errors, enquiries, search-engine notes) is kept and goes out in one email a day
+  // from 08:00 UTC, and only on days there is something to say. Mondays always send one, so
+  // silence never hides a broken alert.
+  const stamp = at.toISOString().slice(5, 16).replace("T", " ");
+  state.digest = state.digest ?? [];
+  if (!urgent && lines.length) {
+    for (const l of lines) state.digest.push(`${stamp} UTC · ${l}`);
+    state.digest = state.digest.slice(-60);
+    if (errors.length) await env.BACKUPS.delete(errors.map((e) => e.key));
+    if (enquiryCount) state.enquiriesSeen = at.toISOString();
+  }
 
-  if (lines.length) {
-    const subject = errors.length ? `in2min2: ${errors.length} error${errors.length === 1 ? "" : "s"}` : !dbOk ? "in2min2: database not answering"
-      : lines.some((l) => l.includes("answering again")) ? "in2min2: database answering again"
-      : enquiryCount ? `in2min2: ${enquiryCount} new enquir${enquiryCount === 1 ? "y" : "ies"}`
-      : cleanupNote ? "in2min2: data clean-up"
-      : tidyNote ? "in2min2: photo clean-up"
-      : lines.some((l) => l.startsWith("Host emails") || l.startsWith("Welcome emails")) ? "in2min2: emails problem"
-      : lines.some((l) => l.startsWith("Telling Bing")) ? "in2min2: search engines not told"
-      : weekly ? "in2min2: weekly check" : "in2min2: backup problem";
-    const sent = await email(env, subject, `${lines.join("\n\n")}\n\nSent by the in2min2 Worker's hourly check. Give this email to Claude Code if anything needs fixing.\n`);
+  const weekly = at.getUTCHours() >= 8 && at.getUTCDay() === 1;
+  const digestDue = at.getUTCHours() >= 8 && state.digestDay !== day && (state.digest.length > 0 || (weekly && state.weeklyDay !== day));
+  if (urgent || digestDue) {
+    const backlog = state.digest;
+    const body = urgent
+      ? [...backlog.map((l) => `Earlier: ${l}`), ...lines]
+      : backlog.length ? backlog : [`All well this week. ${state.lastBackup?.note ?? ""}`.trim()];
+    const subject = urgent
+      ? (errors.length >= 10 ? `in2min2: ${errors.length} errors in an hour` : !dbOk ? "in2min2: database not answering"
+        : lines.some((l) => l.includes("answering again")) ? "in2min2: database answering again" : "in2min2: backup problem")
+      : backlog.length ? `in2min2: daily check (${backlog.length} note${backlog.length === 1 ? "" : "s"})` : "in2min2: weekly check";
+    const sent = await email(env, subject, `${body.join("\n\n")}\n\nSent by the in2min2 Worker. Urgent problems email at once; everything else comes once a day. Give this email to Claude Code if anything needs fixing.\n`);
     state.lastEmail = { at: at.toISOString(), subject, sent: sent === true, ...(sent === true ? {} : { why: sent || "not set up" }) };
-    // Clear the reported errors only once the email has gone.
-    if (sent === true && errors.length) await env.BACKUPS.delete(errors.map((e) => e.key));
-    if (sent === true && enquiryCount) state.enquiriesSeen = at.toISOString();
-    if (sent !== true) console.log("alert (email not sent):", lines.join(" | "));
+    if (sent === true) {
+      state.digest = [];
+      if (urgent) {
+        if (errors.length) await env.BACKUPS.delete(errors.map((e) => e.key));
+        if (enquiryCount) state.enquiriesSeen = at.toISOString();
+      } else { state.digestDay = day; if (weekly) state.weeklyDay = day; }
+    } else console.log("alert (email not sent):", body.join(" | "));
   }
   // What the job last did, readable with wrangler (ops/state.json), so a
   // problem can be found without the dashboard. Only yes/no for the secrets.
