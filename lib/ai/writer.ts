@@ -17,7 +17,7 @@ export const providerNow = (): Provider => (process.env.AI_PROVIDER === "anthrop
 export const modelFor = (p: Provider) => (p === "anthropic" ? process.env.ANTHROPIC_MODEL || ANTHROPIC_MODEL : process.env.GEMINI_MODEL || DEFAULT_MODEL);
 export const keyFor = (p: Provider) => (p === "anthropic" ? process.env.ANTHROPIC_API_KEY : process.env.GEMINI_API_KEY);
 
-export type WriteJob = { system: string; prompt: string; secondLanguage?: string; only?: AiKey };
+export type WriteJob = { system: string; prompt: string; secondLanguage?: string; only?: AiKey; model?: string };
 
 const keysOf = (only?: AiKey) => (only ? [only] : [...COPY_KEYS]);
 
@@ -37,7 +37,7 @@ function anthropicSchema(secondLanguage: string | undefined, only?: AiKey) {
 function anthropicRequest(job: WriteJob, stream: boolean) {
   const base = (process.env.NODE_ENV === "development" && process.env.ANTHROPIC_BASE_URL) || "https://api.anthropic.com";
   const body = {
-    model: modelFor("anthropic"),
+    model: job.model ?? modelFor("anthropic"),
     max_tokens: job.secondLanguage ? 8192 : 4096,
     stream,
     system: job.system,
@@ -163,7 +163,8 @@ export const writeText = (p: Provider, job: WriteJob): Promise<string> => (p ===
 // stream that breaks after words have gone out is not retried.
 
 const other = (p: Provider): Provider => (p === "anthropic" ? "gemini" : "anthropic");
-const order = (): Provider[] => [providerNow(), other(providerNow())].filter((p) => !!keyFor(p));
+// `skip` goes last: used when one writer's answer was unusable, so the other tries first.
+const order = (skip?: Provider): Provider[] => [providerNow(), other(providerNow())].filter((p) => !!keyFor(p)).sort((a, b) => Number(a === skip) - Number(b === skip));
 export const anyWriterReady = () => order().length > 0;
 type Note = (provider: Provider, err: AiError, backupNext: boolean) => void | Promise<void>;
 
@@ -183,8 +184,8 @@ export async function startStream(job: WriteJob, note: Note): Promise<{ stream: 
   throw last;
 }
 
-export async function writeTextBackup(job: WriteJob, note: Note): Promise<{ text: string; provider: Provider }> {
-  const tries = order();
+export async function writeTextBackup(job: WriteJob, note: Note, skip?: Provider): Promise<{ text: string; provider: Provider }> {
+  const tries = order(skip);
   let last = new AiError("no writer is set up");
   for (const [i, p] of tries.entries()) {
     try {

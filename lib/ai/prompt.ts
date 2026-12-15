@@ -13,6 +13,8 @@ Rules:
 - Each box has its own job. card_invite_body always states the date, time and venue, once; the other boxes must not repeat them.
 - A note for guests may only use a fact the host gave. If none was given, write a courteous line (for example asking guests to reply). Never mention parking, arrival times, dress or gifts on your own.
 - Use the right word for each part of the day: a lunch is a lunch (not a snack), a party is a party (not a feast).
+  Lunch: Nepali दिउँसोको खाना or भोजन (never खाजा, which is a snack); Hindi दोपहर का भोजन; Punjabi ਦੁਪਹਿਰ ਦਾ ਖਾਣਾ.
+- Write names of people, places and venues as they sound in English, in the second language's script; do not swap them for a similar-sounding ordinary word.
 - Stay strictly within each field's character limit. Aim for about three quarters of the limit, and always finish the last sentence.
 - Short, plain, natural sentences, as a native speaker would write a printed invitation. In Nepali, Hindi and Punjabi write dates in the natural order: weekday, day, month, year. Nepali uses Devanagari numerals (शुक्रबार, १२ मार्च २०२७); Hindi and Punjabi use ordinary digits (शुक्रवार, 12 मार्च 2027).
 - landing_page_story is exactly two short paragraphs separated by one blank line.
@@ -65,4 +67,14 @@ export function finish(text: string, input: CopyRequest): { copy: CopyResponse; 
     copy.translation = boxes(parsed.translation as Record<string, unknown>, "translation.");
   }
   return { copy, trimmed };
+}
+
+// True when a second language was asked for but the reply doesn't carry it in the
+// translation boxes (some models put it in the main boxes instead).
+export function lacksTranslation(copy: CopyResponse, input: CopyRequest): boolean {
+  if (!input.secondLanguage) return false;
+  const keys: AiKey[] = input.only ? [input.only as AiKey] : COPY_KEYS;
+  const t = copy.translation as Record<string, string> | undefined;
+  const main = copy as unknown as Record<string, string>;
+  return !t || keys.some((k) => !t[k] || t[k] === main[k]);
 }

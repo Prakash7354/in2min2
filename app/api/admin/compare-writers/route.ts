@@ -19,15 +19,15 @@ const KINDS: Record<string, Omit<CopyRequest, "secondLanguage" | "languageMix" |
   memorial: { eventType: "Memorial service (a funeral or memorial)", hostNames: "In memory of Margaret Ellis", dateAndVenue: "Friday 12 March 2027, 1:00 pm, St Mary's Hall", details: "With love from Her family" },
 };
 
-async function run(p: Provider, input: CopyRequest) {
+async function run(p: Provider, input: CopyRequest, model?: string) {
   const started = Date.now();
-  if (!keyFor(p)) return { model: modelFor(p), error: "No key set for this writer." };
+  if (!keyFor(p)) return { model: model ?? modelFor(p), error: "No key set for this writer." };
   try {
-    const text = await writeText(p, { system: SYSTEM_INSTRUCTION, prompt: buildPrompt(input), secondLanguage: input.secondLanguage });
+    const text = await writeText(p, { system: SYSTEM_INSTRUCTION, prompt: buildPrompt(input), secondLanguage: input.secondLanguage, model });
     const done = finish(text, input);
-    return typeof done === "string" ? { model: modelFor(p), error: done, ms: Date.now() - started } : { model: modelFor(p), copy: done.copy, ms: Date.now() - started };
+    return typeof done === "string" ? { model: model ?? modelFor(p), error: done, ms: Date.now() - started } : { model: model ?? modelFor(p), copy: done.copy, ms: Date.now() - started };
   } catch (e) {
-    return { model: modelFor(p), error: (e as Error).message, ms: Date.now() - started };
+    return { model: model ?? modelFor(p), error: (e as Error).message, ms: Date.now() - started };
   }
 }
 
@@ -43,6 +43,6 @@ export async function POST(req: Request) {
   if (!lang || !kind) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
   const input: CopyRequest = { ...kind, languageMix: "British English", tone: "Formal and elegant", secondLanguage: lang.ai };
-  const [anthropic, gemini] = await Promise.all([run("anthropic", input), run("gemini", input)]);
-  return NextResponse.json({ keys: COPY_KEYS, anthropic, gemini }, { headers: { "Cache-Control": "no-store" } });
+  const [anthropic, sonnet, gemini] = await Promise.all([run("anthropic", input), run("anthropic", input, "claude-sonnet-5-5"), run("gemini", input)]);
+  return NextResponse.json({ keys: COPY_KEYS, anthropic, sonnet, gemini }, { headers: { "Cache-Control": "no-store" } });
 }

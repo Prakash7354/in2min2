@@ -21,7 +21,7 @@
 // object. Gemini is told to think minimally (it only adds waiting here).
 
 import { ADJUSTMENTS, AI_FIELDS, type AiKey, type CopyRequest } from "@/lib/ai/copy";
-import { SYSTEM_INSTRUCTION, buildPrompt, finish } from "@/lib/ai/prompt";
+import { SYSTEM_INSTRUCTION, buildPrompt, finish, lacksTranslation } from "@/lib/ai/prompt";
 import { AiError, anyWriterReady, modelFor, startStream, writeTextBackup, type Provider } from "@/lib/ai/writer";
 import { rpc } from "@/lib/supabase/rest";
 import { recordError } from "@/lib/ops";
@@ -141,7 +141,13 @@ export async function POST(request: Request) {
             all += chunk; send({ t: chunk });
           }
           if (!open) return;
-          const result = finish(all, input);
+          let result = finish(all, input);
+          // Second language missing from the translation boxes: ask the other writer, quietly.
+          if (typeof result !== "string" && lacksTranslation(result.copy, input)) {
+            await recordError(`AI writer: ${provider} left out the second language`, input.secondLanguage ?? "", { model });
+            const again = await writeTextBackup(job, note, provider).then((r) => finish(r.text, input), () => null);
+            if (again && typeof again !== "string" && !lacksTranslation(again.copy, input)) result = again;
+          }
           if (typeof result === "string") {
             console.error("generate-copy: reply was not JSON", { provider, model, text: all.slice(0, 200) });
             send({ error: result });
@@ -169,7 +175,12 @@ export async function POST(request: Request) {
     return failed(err);
   }
   const model = modelFor(provider);
-  const result = finish(text ?? "", input);
+  let result = finish(text ?? "", input);
+  if (typeof result !== "string" && lacksTranslation(result.copy, input)) {
+    await recordError(`AI writer: ${provider} left out the second language`, input.secondLanguage ?? "", { model });
+    const again = await writeTextBackup(job, note, provider).then((r) => finish(r.text, input), () => null);
+    if (again && typeof again !== "string" && !lacksTranslation(again.copy, input)) result = again;
+  }
   if (typeof result === "string") {
     console.error("generate-copy: reply was not JSON", { provider, model, text: text?.slice(0, 200) });
     return Response.json({ error: result }, { status: 502 });
