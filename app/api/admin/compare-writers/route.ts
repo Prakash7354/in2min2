@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   const kind = typeof body?.kind === "string" ? KINDS[body.kind] : undefined;
   if (!lang || !kind) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
-  const input: CopyRequest = { ...kind, languageMix: "British English", tone: "Warm and welcoming", secondLanguage: lang.ai };
+  const input: CopyRequest = { ...kind, languageMix: "British English", tone: "Formal and elegant", secondLanguage: lang.ai };
   const [anthropic, gemini] = await Promise.all([run("anthropic", input), run("gemini", input)]);
   return NextResponse.json({ keys: COPY_KEYS, anthropic, gemini }, { headers: { "Cache-Control": "no-store" } });
 }

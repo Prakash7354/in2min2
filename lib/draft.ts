@@ -181,7 +181,7 @@ export function newDraft(): Draft {
     venueCapacity: null,
     plan: "popup",
     languages: ["en"],
-    tone: "Warm and welcoming",
+    tone: "Formal and elegant",
     copy: { ...EMPTY_COPY },
     translation: { ...EMPTY_COPY },
     template: "classic",

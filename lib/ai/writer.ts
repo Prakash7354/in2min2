@@ -155,3 +155,44 @@ async function geminiText(job: WriteJob): Promise<string> {
 
 export const writeStream = (p: Provider, job: WriteJob): AsyncGenerator<string> => (p === "anthropic" ? anthropicStream(job) : geminiStream(job));
 export const writeText = (p: Provider, job: WriteJob): Promise<string> => (p === "anthropic" ? anthropicText(job) : geminiText(job));
+
+// ---- With a back-up (15 Dec 2026) -------------------------------------------
+// The live writer first; if it fails (busy, timed out, key trouble) the other
+// writer, when its key is set, answers instead. `note` hears about each
+// failure so the daily email can say how often the back-up was needed. A
+// stream that breaks after words have gone out is not retried.
+
+const other = (p: Provider): Provider => (p === "anthropic" ? "gemini" : "anthropic");
+const order = (): Provider[] => [providerNow(), other(providerNow())].filter((p) => !!keyFor(p));
+export const anyWriterReady = () => order().length > 0;
+type Note = (provider: Provider, err: AiError, backupNext: boolean) => void | Promise<void>;
+
+export async function startStream(job: WriteJob, note: Note): Promise<{ stream: AsyncGenerator<string>; provider: Provider }> {
+  const tries = order();
+  let last = new AiError("no writer is set up");
+  for (const [i, p] of tries.entries()) {
+    const it = writeStream(p, job);
+    try {
+      const first = await it.next();
+      return { stream: (async function* () { if (!first.done) yield first.value; yield* it; })(), provider: p };
+    } catch (e) {
+      last = asAiError(e);
+      await note(p, last, i < tries.length - 1);
+    }
+  }
+  throw last;
+}
+
+export async function writeTextBackup(job: WriteJob, note: Note): Promise<{ text: string; provider: Provider }> {
+  const tries = order();
+  let last = new AiError("no writer is set up");
+  for (const [i, p] of tries.entries()) {
+    try {
+      return { text: await writeText(p, job), provider: p };
+    } catch (e) {
+      last = asAiError(e);
+      await note(p, last, i < tries.length - 1);
+    }
+  }
+  throw last;
+}

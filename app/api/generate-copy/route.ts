@@ -5,7 +5,8 @@
 // builder can drop each value straight into its React state.
 //
 // Which writer: Anthropic's Haiku or Google's Gemini, by the Worker setting
-// AI_PROVIDER (lib/ai/writer.ts; Gemini if unset). Secrets ANTHROPIC_API_KEY
+// AI_PROVIDER (lib/ai/writer.ts; Gemini if unset). If it fails, the other
+// writer answers instead (when its key is set). Secrets ANTHROPIC_API_KEY
 // and GEMINI_API_KEY are never in the code: locally they live in .env.local
 // (git-ignored), on Cloudflare they are Worker secrets.
 //
@@ -21,7 +22,7 @@
 
 import { ADJUSTMENTS, AI_FIELDS, type AiKey, type CopyRequest } from "@/lib/ai/copy";
 import { SYSTEM_INSTRUCTION, buildPrompt, finish } from "@/lib/ai/prompt";
-import { AiError, keyFor, modelFor, providerNow, writeStream, writeText } from "@/lib/ai/writer";
+import { AiError, anyWriterReady, modelFor, startStream, writeTextBackup, type Provider } from "@/lib/ai/writer";
 import { rpc } from "@/lib/supabase/rest";
 import { recordError } from "@/lib/ops";
 
@@ -41,7 +42,7 @@ const INPUT_LIMITS: Record<keyof CopyRequest, number> = {
 };
 const REQUIRED: (keyof CopyRequest)[] = ["eventType", "hostNames", "dateAndVenue"];
 const OPTIONAL: (keyof CopyRequest)[] = ["secondLanguage", "details", "only", "current", "adjust"];
-const DEFAULTS: Partial<CopyRequest> = { languageMix: "English", tone: "Warm and welcoming" };
+const DEFAULTS: Partial<CopyRequest> = { languageMix: "English", tone: "Formal and elegant" };
 
 function badRequest(error: string) {
   return Response.json({ error }, { status: 400 });
@@ -71,10 +72,9 @@ function readInput(body: unknown): CopyRequest | string {
 }
 
 export async function POST(request: Request) {
-  const provider = providerNow();
-  if (!keyFor(provider)) {
+  if (!anyWriterReady()) {
     return Response.json(
-      { error: `AI writing is not switched on yet: the ${provider === "anthropic" ? "ANTHROPIC_API_KEY" : "GEMINI_API_KEY"} has not been set.` },
+      { error: "AI writing is not switched on yet: no AI key has been set." },
       { status: 503 },
     );
   }
@@ -106,12 +106,14 @@ export async function POST(request: Request) {
     return Response.json({ error: "You've used today's 20 AI writes. They come back tomorrow; you can still type or edit the words yourself." }, { status: 429 });
   }
 
-  const model = modelFor(provider);
   const job = { system: SYSTEM_INSTRUCTION, prompt: buildPrompt(input), secondLanguage: input.secondLanguage, only: input.only as AiKey | undefined };
-  const failed = async (err: unknown) => {
+  // Each failed try is noted, so the daily email shows how often the back-up writer was needed.
+  const note = async (p: Provider, err: AiError, backupNext: boolean) => {
+    console.error("generate-copy: AI call failed", { provider: p, model: modelFor(p), status: err.status, message: err.message, backupNext });
+    await recordError(`AI writer: ${p}${backupNext ? " (the other writer was used instead)" : ""}`, `${err.status ?? ""} ${err.message}`, { model: modelFor(p) });
+  };
+  const failed = (err: unknown) => {
     const status = err instanceof AiError ? err.status : undefined;
-    console.error("generate-copy: AI call failed", { provider, model, status, message: (err as Error)?.message });
-    await recordError(`AI writer: ${provider}`, `${status ?? ""} ${(err as Error)?.message ?? err}`, { model });
     return status === 429 || status === 529
       ? Response.json({ error: "The AI is busy. Please try again in a minute." }, { status: 429 })
       : Response.json({ error: "The AI could not write the text this time. Please try again." }, { status: 502 });
@@ -119,7 +121,10 @@ export async function POST(request: Request) {
 
   // Builder 2.0: send the words on as they come.
   if (request.headers.get("accept")?.includes("application/x-ndjson")) {
-    const stream = writeStream(provider, job);
+    let started;
+    try { started = await startStream(job, note); } catch (err) { return failed(err); }
+    const { stream, provider } = started;
+    const model = modelFor(provider);
     const encoder = new TextEncoder();
     // If the phone goes away part-way (closed, or lost signal), stop quietly.
     let open = true;
@@ -157,11 +162,13 @@ export async function POST(request: Request) {
   }
 
   let text: string | undefined;
+  let provider: Provider;
   try {
-    text = await writeText(provider, job);
+    ({ text, provider } = await writeTextBackup(job, note));
   } catch (err) {
     return failed(err);
   }
+  const model = modelFor(provider);
   const result = finish(text ?? "", input);
   if (typeof result === "string") {
     console.error("generate-copy: reply was not JSON", { provider, model, text: text?.slice(0, 200) });
