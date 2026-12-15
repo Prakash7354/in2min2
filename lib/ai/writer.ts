@@ -39,7 +39,6 @@ function anthropicRequest(job: WriteJob, stream: boolean) {
   const body = {
     model: modelFor("anthropic"),
     max_tokens: job.secondLanguage ? 8192 : 4096,
-    temperature: 0.8,
     stream,
     system: job.system,
     messages: [{ role: "user", content: job.prompt }],
