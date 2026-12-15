@@ -26,27 +26,28 @@ function asLang(s: string): Lang {
 
 // ---- help articles ----
 
-function blockText(b: Block): string {
+function blockText(b: Block, lang: Lang): string {
+  const ui = helpUi(lang);
   if ("p" in b) return b.p;
   if ("h" in b) return `\n### ${b.h}`;
   if ("steps" in b) return b.steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
   if ("list" in b) return b.list.map((s) => `- ${s}`).join("\n");
-  if ("tip" in b) return `Tip: ${b.tip}`;
-  if ("warn" in b) return `Note: ${b.warn}`;
+  if ("tip" in b) return `${ui.tip}: ${b.tip}`;
+  if ("warn" in b) return `${ui.note}: ${b.warn}`;
   if ("qr" in b) return `[QR code → ${b.qr}] ${b.caption}`;
   return b.table.map((row) => row.join(" | ")).join("\n");
 }
 
-function articleText(a: LocalArticle): string {
+function articleText(a: LocalArticle, lang: Lang): string {
   const body = typeof a.body === "function" ? a.body(Date.now()) : a.body;
-  return [`# ${a.title}`, a.summary, "", ...body.map(blockText)].join("\n\n");
+  return [`# ${a.title}`, a.summary, "", ...body.map((b) => blockText(b, lang))].join("\n\n");
 }
 
 function helpArticle(lang: Lang, slug: string): { path: string; en: string; tr: string } | null {
   const en = localArticle("en", slug);
   const tr = localArticle(lang, slug);
   if (!en || !tr) return null;
-  return { path: `/help/${slug}`, en: articleText(en), tr: articleText(tr) };
+  return { path: `/help/${slug}`, en: articleText(en, "en"), tr: articleText(tr, lang) };
 }
 
 function helpIndex(lang: Lang): { path: string; en: string; tr: string } {
