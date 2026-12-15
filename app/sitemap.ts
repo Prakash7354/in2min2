@@ -7,12 +7,20 @@ import type { MetadataRoute } from "next";
 import { DRAFT, UPDATED } from "@/components/legal/legal-page";
 import { ARTICLES, HELP_UPDATED } from "@/lib/help";
 import { KIND_PAGES } from "@/lib/kind-pages";
+import { helpLangs } from "@/lib/i18n/help";
+import { helpPath, siteLang } from "@/lib/i18n/locales";
 
 const SITE = "https://in2min2.com";
 // When each group of pages last really changed (9 Dec 2026), for search engines' "lastmod". Be honest: change a date only when
 // that group's words change. The help and legal dates are the ones shown on those pages.
 const SITE_UPDATED = "14 December 2026";
 const day = (s: string) => new Date(`${s} 12:00 UTC`);
+// The help pages in every language that has them, each listing all its languages (hreflang).
+function helpPages(slug: string | undefined, priority: number): MetadataRoute.Sitemap {
+  const langs = helpLangs(slug);
+  const languages = Object.fromEntries(langs.map((l) => [siteLang(l).tag, `${SITE}${helpPath(l, slug)}`]));
+  return langs.map((l) => ({ url: `${SITE}${helpPath(l, slug)}`, lastModified: day(HELP_UPDATED), changeFrequency: "monthly" as const, priority, alternates: { languages } }));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
@@ -21,9 +29,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/new/guide`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/contact`, lastModified: day(SITE_UPDATED), changeFrequency: "yearly", priority: 0.4 },
     { url: `${SITE}/try`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly", priority: 0.6 },
-    // The help library (27 Nov 2026).
-    { url: `${SITE}/help`, lastModified: day(HELP_UPDATED), changeFrequency: "monthly", priority: 0.6 },
-    ...ARTICLES.map((a) => ({ url: `${SITE}/help/${a.slug}`, lastModified: day(HELP_UPDATED), changeFrequency: "monthly" as const, priority: 0.5 })),
+    // The help library (27 Nov 2026), and in Nepali (/ne/help, 15 Dec 2026).
+    ...helpPages(undefined, 0.6),
+    ...ARTICLES.flatMap((a) => helpPages(a.slug, 0.5)),
     // The page for each kind of event (in2min2.com/pasni…), never the guests' pages under them.
     ...KIND_PAGES.map((k) => ({ url: `${SITE}/${k.type}`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly" as const, priority: 0.7 })),
   ];

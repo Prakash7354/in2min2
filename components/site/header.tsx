@@ -15,6 +15,17 @@ import { Icon, type IconName } from "@/components/icons";
 import AppLink from "@/components/site/app-link";
 import { OpeningSoonBar } from "@/components/site/opening-soon";
 
+// The same page in another website language (lib/i18n/locales.ts). Only pages
+// that have a translation pass these, so the switch shows only where it leads somewhere.
+export type LangLink = { lang: string; name: string; href: string; here: boolean };
+
+// The other languages of this page, as small links.
+function LangSwitch({ langs, className, onClick }: { langs: LangLink[]; className: string; onClick?: () => void }) {
+  return langs.filter((l) => !l.here).map((l) => (
+    <Link key={l.lang} href={l.href} lang={l.lang} hrefLang={l.lang} className={className} onClick={onClick}><Icon name="globe" className="" />{l.name}</Link>
+  ));
+}
+
 // The gallery on the home page; a kind opens it on that kind (components/site/gallery.tsx reads the hash).
 const galleryAt = (type?: string) => (type ? `/#invitations-${type}` : "/#invitations");
 
@@ -53,7 +64,7 @@ function InvitationsMenu() {
 }
 
 // The phone menu. Mounted only while open, so it always starts folded.
-function PhoneMenu({ close }: { close: () => void }) {
+function PhoneMenu({ close, langs }: { close: () => void; langs: LangLink[] }) {
   const [kinds, setKinds] = useState(false);
   useEffect(() => {
     const unlock = lockScroll();
@@ -87,12 +98,13 @@ function PhoneMenu({ close }: { close: () => void }) {
         {LINKS.map((l) => <a key={l.href} href={l.href} className="s-menurow" onClick={close}><Icon name={l.icon} className="" />{l.label}</a>)}
         <Link href="/contact" className="s-menurow" onClick={close}><Icon name="message" className="" />Contact us</Link>
         <AppLink href="/new?signin=1" className="s-menurow" onClick={close}><Icon name="user" className="" />Sign in</AppLink>
+        <LangSwitch langs={langs} className="s-menurow" onClick={close} />
       </nav>
     </>
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ langs = [] }: { langs?: LangLink[] }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   return (
@@ -110,6 +122,7 @@ export function SiteHeader() {
             {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
           </nav>
           <div className="s-headbtns">
+            <LangSwitch langs={langs} className="s-langsw" />
             <AppLink href="/new?signin=1" className="s-signin">Sign in</AppLink>
             <AppLink href="/new" className="s-btn s-btn-go s-btn-sm">Start free</AppLink>
             <button type="button" className="s-menubtn" aria-expanded={open} aria-controls="s-menu" aria-label={open ? "Close the menu" : "Open the menu"}
@@ -118,7 +131,7 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-        {open && <PhoneMenu close={close} />}
+        {open && <PhoneMenu close={close} langs={langs} />}
       </header>
       <OpeningSoonBar />
     </>

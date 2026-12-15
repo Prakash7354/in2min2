@@ -8,6 +8,8 @@ import { StepIcon } from "@/components/site/step-icon";
 import type { Block } from "@/lib/help";
 import { Icon } from "@/components/icons";
 import { iconFor } from "@/lib/icon-for";
+import type { Lang } from "@/lib/i18n/locales";
+import { helpUi } from "@/lib/i18n/ui";
 
 const MARK = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
 
@@ -21,7 +23,8 @@ export function Inline({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-export function HelpBody({ blocks }: { blocks: Block[] }) {
+export function HelpBody({ blocks, lang = "en" }: { blocks: Block[]; lang?: Lang }) {
+  const ui = helpUi(lang);
   return (
     <div className="s-hbody">
       {blocks.map((b, i) => {
@@ -38,8 +41,8 @@ export function HelpBody({ blocks }: { blocks: Block[] }) {
           </ol>
         );
         if ("list" in b) return <ul key={i} className="s-hlist">{b.list.map((x, j) => <li key={j}><Icon name={iconFor(x)} className="s-i" /><span><Inline text={x} /></span></li>)}</ul>;
-        if ("tip" in b) return <p key={i} className="s-hnote s-htip"><b><Icon name="info" className="s-i" /> Tip</b><span><Inline text={b.tip} /></span></p>;
-        if ("warn" in b) return <p key={i} className="s-hnote s-hwarn"><b><Icon name="alert" className="s-i" /> Please note</b><span><Inline text={b.warn} /></span></p>;
+        if ("tip" in b) return <p key={i} className="s-hnote s-htip"><b><Icon name="info" className="s-i" /> {ui.tip}</b><span><Inline text={b.tip} /></span></p>;
+        if ("warn" in b) return <p key={i} className="s-hnote s-hwarn"><b><Icon name="alert" className="s-i" /> {ui.note}</b><span><Inline text={b.warn} /></span></p>;
         if ("qr" in b) return (
           <figure key={i} className="s-hqr">
             <QrCode text={b.qr} label={b.caption} className="s-hqrcode" />
@@ -47,7 +50,7 @@ export function HelpBody({ blocks }: { blocks: Block[] }) {
           </figure>
         );
         return (
-          <div key={i} className={b.wrap ? "s-htable s-htable-wrap" : "s-htable"} role="region" tabIndex={0} aria-label="Table">
+          <div key={i} className={b.wrap ? "s-htable s-htable-wrap" : "s-htable"} role="region" tabIndex={0} aria-label={ui.table}>
             <table>
               <thead><tr>{b.table[0].map((c) => <th key={c} scope="col"><Inline text={c} /></th>)}</tr></thead>
               <tbody>{b.table.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}><Inline text={c} /></td>)}</tr>)}</tbody>

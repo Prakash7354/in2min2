@@ -1086,3 +1086,23 @@ body:has(.s-opening) .s-chat { bottom: calc(88px + env(safe-area-inset-bottom));
 body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bottom)); }
 @media (min-width: 700px) { .s-chat-nudge { right: 24px; bottom: 90px; } }
 @media (prefers-reduced-motion: no-preference) { .s-chat-nudge { animation: s-chat-in 0.3s ease-out; } }
+
+/* Website languages (15 Dec 2026, docs/PLAN-website-languages.md). Pages in Nepali, Hindi or
+   Punjabi carry lang= on .s-site. Bricolage has no Devanagari, so headings there use Mukta
+   (the text font, which has it) at its boldest; Devanagari needs a little more line height. */
+.s-site:lang(ne), .s-site:lang(hi) { --font-display: var(--f-mukta), system-ui, sans-serif; }
+.s-site:lang(ne) .s-h1, .s-site:lang(hi) .s-h1 { letter-spacing: 0; line-height: 1.2; font-weight: 700; }
+.s-site:lang(ne) .s-hbody, .s-site:lang(hi) .s-hbody { line-height: 1.7; }
+/* The language switch in the top bar (only on translated pages). */
+.s-langsw { display: none; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.12); font-weight: 700; font-size: 15px; text-decoration: none; color: #fff; white-space: nowrap; }
+.s-langsw svg { width: 17px; height: 17px; color: var(--s-gold); }
+.s-langsw:hover { background: rgba(255, 255, 255, 0.2); }
+@media (min-width: 900px) { .s-langsw { display: inline-flex; } }
+/* On English pages that have a translation: "Read in Nepali", near the top. */
+.s-langoffer { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.s-langoffer a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--s-mint, #e3f6f3); color: var(--s-teal-deep); font-weight: 700; font-size: 15px; text-decoration: none; }
+.s-langoffer .s-i { width: 16px; height: 16px; }
+/* "Translated with AI, being checked by a native speaker". */
+.s-langnote { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 18px; padding: 12px 14px; border-radius: 14px; background: #fff6df; border: 1px solid #f0d58e; color: #5a4210; font-size: 15px; line-height: 1.55; }
+.s-langnote .s-i { flex: none; margin-top: 3px; color: #b07d12; }
+.s-langnote a { font-weight: 700; color: var(--s-teal-deep); }
