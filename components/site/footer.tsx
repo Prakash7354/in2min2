@@ -1,15 +1,19 @@
 // The website's footer, on the home page and every event page (owner, 23 Nov
 // 2026): links to every kind of event's page, so people and search engines
-// can reach them all.
+// can reach them all. It also holds the Ask AI helper (15 Dec 2026), so the
+// button is on every website page (not guests' pages or the builder).
 
 import Link from "next/link";
 import { LegalLinks } from "@/components/legal/legal-page";
 import { KIND_PAGES } from "@/lib/kind-pages";
 import { SocialLinks } from "@/components/site/social";
 import AppLink from "@/components/site/app-link";
+import { HelpChat } from "@/components/site/help-chat";
 
 export function SiteFooter() {
   return (
+    <>
+    <HelpChat />
     <footer className="s-footer">
       <div className="s-wrap s-footgrid">
         <div className="s-footbrand">
@@ -40,5 +44,6 @@ export function SiteFooter() {
         <LegalLinks className="s-legal" />
       </div>
     </footer>
+    </>
   );
 }

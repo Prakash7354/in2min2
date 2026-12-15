@@ -1077,3 +1077,12 @@ body:has(.s-opening) .s-chat { bottom: calc(88px + env(safe-area-inset-bottom));
 }
 @keyframes s-twinkle { 0%, 100% { opacity: 1; transform: scale(1) rotate(0); } 50% { opacity: 0.45; transform: scale(0.7) rotate(20deg); } }
 @keyframes s-shimmer { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* The helper's "Questions?" bubble (15 Dec 2026): above the Ask AI button, once per visit. */
+.s-chat-nudge { position: fixed; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 70; display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 14px; border-radius: 18px; background: var(--s-navy); color: #fff; font: 700 16px/1.2 var(--font-sans); box-shadow: 0 14px 28px -12px rgba(15, 42, 79, 0.7); }
+.s-chat-nudge-ask { border: 0; background: none; color: inherit; font: inherit; min-height: 40px; cursor: pointer; }
+.s-chat-nudge-x { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+.s-chat-nudge-x svg { width: 18px; height: 18px; }
+body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bottom)); }
+@media (min-width: 700px) { .s-chat-nudge { right: 24px; bottom: 90px; } }
+@media (prefers-reduced-motion: no-preference) { .s-chat-nudge { animation: s-chat-in 0.3s ease-out; } }

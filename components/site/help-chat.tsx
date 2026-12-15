@@ -48,6 +48,8 @@ function AiSpark({ size = 26 }: { size?: number }) {
   );
 }
 
+const NUDGE_KEY = "in2min2.chat.nudge";
+
 export function HelpChat() {
   const [on, setOn] = useState(false);
   const [open, setOpen] = useState(false);
@@ -55,6 +57,7 @@ export function HelpChat() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const [nudge, setNudge] = useState(false);
   const end = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
@@ -63,6 +66,19 @@ export function HelpChat() {
     fetch("/api/help-chat", { cache: "no-store" }).then((r) => r.json()).then((j: { on?: boolean }) => { if (live) setOn(!!j.on); }).catch(() => {});
     return () => { live = false; };
   }, []);
+  // A small "Questions?" bubble, once per visit, after 20 seconds: never a pop-up window.
+  useEffect(() => {
+    if (!on) return;
+    let seen = false;
+    try { seen = sessionStorage.getItem(NUDGE_KEY) === "1"; } catch { /* private mode: show it once per page */ }
+    if (seen) return;
+    const t = setTimeout(() => setNudge(true), 20000);
+    return () => clearTimeout(t);
+  }, [on]);
+  function hideNudge() {
+    setNudge(false);
+    try { sessionStorage.setItem(NUDGE_KEY, "1"); } catch { /* fine */ }
+  }
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [turns, open]);
   useEffect(() => {
     if (!open) return;
@@ -118,8 +134,14 @@ export function HelpChat() {
   if (!on) return null;
   return (
     <>
+      {!open && nudge && (
+        <div className="s-chat-nudge" role="status">
+          <button type="button" className="s-chat-nudge-ask" onClick={() => { hideNudge(); setOpen(true); }}>Questions? Ask me.</button>
+          <button type="button" className="s-chat-nudge-x" onClick={hideNudge} aria-label="Hide this"><Icon name="close" /></button>
+        </div>
+      )}
       {!open && (
-        <button type="button" className="s-chat-fab" onClick={() => setOpen(true)} aria-label="Ask the in2min2 helper">
+        <button type="button" className="s-chat-fab" onClick={() => { hideNudge(); setOpen(true); }} aria-label="Ask the in2min2 helper">
           <AiSpark /> Ask AI
         </button>
       )}

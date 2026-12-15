@@ -6,7 +6,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site/footer";
-import { HelpChat } from "@/components/site/help-chat";
 import { SiteHeader } from "@/components/site/header";
 import { HelpBody } from "@/components/site/help-body";
 import { ARTICLES, HELP_EMAIL, HELP_UPDATED, articleOf, bodyOf, groupOf, plainText, type NextStep } from "@/lib/help";
@@ -108,7 +107,6 @@ export default async function HelpArticle({ params }: PageProps<"/help/[slug]">)
         </section>
       </main>
       <SiteFooter />
-      <HelpChat />
     </div>
   );
 }
