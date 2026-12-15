@@ -13,7 +13,8 @@ import { lockScroll } from "@/lib/scroll-lock";
 import AppLink from "@/components/site/app-link";
 import { Icon } from "@/components/icons";
 
-export function GuestDemoButton({ data, title, className, label, children }: { data: EventViewData; title: string; className?: string; label?: string; children: React.ReactNode }) {
+export function GuestDemoButton({ data, title, className, label, lang = "en", children }: { data: EventViewData; title: string; className?: string; label?: string; lang?: "en" | "ne" | "hi" | "pa"; children: React.ReactNode }) {
+  const ne = lang === "ne";
   const [step, setStep] = useState<"closed" | "envelope" | "page">("closed");
   const [now] = useState(() => Date.now());
   useEffect(() => {
@@ -28,12 +29,12 @@ export function GuestDemoButton({ data, title, className, label, children }: { d
     <>
       <button type="button" className={className} aria-label={label} onClick={() => setStep("envelope")}>{children}</button>
       {step !== "closed" && (
-        <div className="s-demo" role="dialog" aria-modal="true" aria-label="What your guests get">
+        <div className="s-demo" role="dialog" aria-modal="true" aria-label={ne ? "तपाईंका पाहुनाले के पाउँछन्" : "What your guests get"}>
           <div className="s-demo-page"><EventView data={data} view="page" heading="h2" now={now} /></div>
           {step === "page" && (
             <div className="s-demo-bar">
-              <button type="button" className="s-btn s-btn-ghost-light" onClick={close}><Icon name="close" className="s-i" />Close</button>
-              <AppLink className="s-btn s-btn-go" href="/new" onClick={() => stopMusic()}><Icon name="pen" className="s-i" />Make mine</AppLink>
+              <button type="button" className="s-btn s-btn-ghost-light" onClick={close}><Icon name="close" className="s-i" />{ne ? "बन्द गर्नुहोस्" : "Close"}</button>
+              <AppLink className="s-btn s-btn-go" href="/new" onClick={() => stopMusic()}><Icon name="pen" className="s-i" />{ne ? "मेरो बनाउनुहोस्" : "Make mine"}</AppLink>
             </div>
           )}
           {step === "envelope" && (

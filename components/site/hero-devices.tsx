@@ -16,13 +16,17 @@ import { GuestDemoButton } from "@/components/site/guest-demo";
 import { WheelDemo } from "@/components/site/wheel-demo";
 import { DemoDashboard } from "@/components/site/demo-dashboard";
 import { daysUntil } from "@/lib/event-view";
+import type { Lang } from "@/lib/i18n/locales";
+import { kindName } from "@/lib/i18n/site";
 import type { HeroShow } from "@/lib/site-samples";
 
 // The examples change slowly (8 s), and only for one full round: after the sixth the top of the page settles on the first example
 // and stays still, so it never keeps moving while someone reads (owner, 9 Dec 2026). Tapping a button still chooses one.
 const EVERY = 8000;
 
-export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[]; now: number; tvVars: React.CSSProperties; children: React.ReactNode }) {
+export function HeroDevices({ shows, now, tvVars, lang = "en", children }: { shows: HeroShow[]; now: number; tvVars: React.CSSProperties; lang?: Lang; children: React.ReactNode }) {
+  const ne = lang === "ne";
+  const labelOf = (s: HeroShow) => (ne ? kindName(s.key, lang) : s.label);
   const [at, setAt] = useState(0);
   const [held, setHeld] = useState(false);
   // The wheel (and the changing examples) only move while the hero is on screen.
@@ -50,11 +54,11 @@ export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[
     <div className="s-wrap s-herogrid">
       <div className="s-herotext">
         {children}
-        <div className="s-devdots" role="group" aria-label="Examples">
+        <div className="s-devdots" role="group" aria-label={ne ? "उदाहरणहरू" : "Examples"}>
           {shows.map((s, i) => (
-            <button key={s.key} type="button" aria-label={`${s.label} example`} aria-pressed={i === at} data-on={i === at ? "" : undefined}
+            <button key={s.key} type="button" aria-label={ne ? `${labelOf(s)} को उदाहरण` : `${s.label} example`} aria-pressed={i === at} data-on={i === at ? "" : undefined}
               onClick={() => { setAt(i); setHeld(true); }}>
-              <span>{s.label}</span>
+              <span>{labelOf(s)}</span>
             </button>
           ))}
         </div>
@@ -90,11 +94,11 @@ export function HeroDevices({ shows, now, tvVars, children }: { shows: HeroShow[
           </div>
           {/* Opening the invitation as a guest: tap the phone, or the button under it. It holds the examples still, so the invitation doesn't change underneath. */}
           <div className="s-heroopen" onClickCapture={() => setHeld(true)}>
-            <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-phonetap" label="Open this invitation as a guest">
+            <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-phonetap" lang={lang} label={ne ? "यो निमन्त्रणा पाहुनाका रूपमा खोल्नुहोस्" : "Open this invitation as a guest"}>
               <span className="s-tapring" aria-hidden="true" />
             </GuestDemoButton>
-            <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-devopen s-devopen-under">
-              <span aria-hidden="true">▶</span> Open the invitation
+            <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-devopen s-devopen-under" lang={lang}>
+              <span aria-hidden="true">▶</span> {ne ? "निमन्त्रणा खोल्नुहोस्" : "Open the invitation"}
             </GuestDemoButton>
           </div>
         </div>

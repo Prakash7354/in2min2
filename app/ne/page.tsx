@@ -1,9 +1,12 @@
-// in2min2.com/ne: only the help library is in Nepali so far (15 Dec 2026), so
-// this goes there. When the home page is translated (Stage 2 of
-// docs/PLAN-website-languages.md) it becomes the Nepali home page.
+// in2min2.com/ne: the home page in Nepali (stage 2 of
+// docs/PLAN-website-languages.md; words in lib/i18n/home.ts).
 
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { HomePage, homeMetadata } from "@/components/site/home-page";
+import "../site.css";
+
+export const metadata: Metadata = homeMetadata("ne");
 
 export default function NepaliHome() {
-  redirect("/ne/help");
+  return <HomePage lang="ne" />;
 }

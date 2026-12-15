@@ -19,7 +19,9 @@ First drafts are written in a Claude Code session (his plan's usage, no API cost
 ## Stage 2: help library (46 articles, `lib/help.ts`), home, pricing, contact
 - **Help library in Nepali: built 15 Dec 2026** (`lib/i18n/ne/help-1..4.ts`, all 46, at `/ne/help`). Button names stay English in bold, because the app is English.
 - **Home page words moved into a file: 15 Dec 2026** (`lib/i18n/home.ts`, `homeWords(lang)`; English only so far). The page's HTML was compared before and after: identical. Still typed inside components: hero devices, gallery, WhySection, WhyReplies, PrintedSection, TryTv, PlanCards, TrustBand, season strip, header, footer, the FAQ (`QUESTIONS` in `lib/site-facts.ts`). The "How it works" phone shows the builder, so it stays English.
-- Next: `/ne` home page from `homeWords("ne")` (then those components' words), pricing, contact.
+- **Nepali home page `/ne`: built 15 Dec 2026** (AI first draft). One page for both (`components/site/home-page.tsx`, `HomePage lang`); words in `lib/i18n/home.ts`, FAQ in `lib/i18n/faq.ts` (follows `QUESTIONS` one for one; out of step = English), kinds and families by name in `lib/i18n/site.ts`. The sections it uses take `lang` and keep their own Nepali beside the English (header, footer, gallery, why cards, replies points, printed programme, TV demo, price cards, trust band, season strip, share strip, guest demo, opening-soon bar). Language switch in the top bar on both, hreflang and sitemap. Spaced small headings are set close for Nepali (`[lang="ne"]` rule at the end of `app/site.css`; this also fixed the Nepali help pages).
+- Left English on purpose: sample invitations, the builder and dashboard mock-ups, design names, plan names, legal links, the help chat. Not yet: the three words under each design (`lib/design-lines.ts`), "Follow us", the kind pages (stage 3, so "See the whole page" says "in English"). When an English line on the home page changes, change its Nepali (no stale check for these yet).
+- Next: pricing and contact in Nepali.
 ## Stage 3: the 18 event-type pages (`lib/kind-pages.ts`)
 ## Stage 4: Ask AI already answers in the visitor's language; give it the translated help.
 

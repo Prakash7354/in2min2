@@ -36,10 +36,12 @@ function fit([p0, p1, p2, p3]: [number, number][]): string {
 const BEND = fit(CORNERS);
 
 const STEPS: [IconName, string][] = [["message", "The message"], ["envelope", "The envelope"], ["image", "The invitation"]];
+const STEPS_NE = ["सन्देश", "खाम", "निमन्त्रणा"];
 const QUERY = "(prefers-reduced-motion: reduce)";
 const watch = (cb: () => void) => { const m = window.matchMedia(QUERY); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
 
-export function SeeBeforeSend({ data, title, line, now }: { data: EventViewData; title: string; line: string; now: number }) {
+export function SeeBeforeSend({ data, title, line, now, lang = "en" }: { data: EventViewData; title: string; line: string; now: number; lang?: "en" | "ne" | "hi" | "pa" }) {
+  const ne = lang === "ne";
   const still = useSyncExternalStore(watch, () => window.matchMedia(QUERY).matches, () => true);
   const spot = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -76,14 +78,14 @@ export function SeeBeforeSend({ data, title, line, now }: { data: EventViewData;
       <ol className="s-seesteps">
         {STEPS.map(([icon, label], i) => (
           <li key={label}>
-            <button type="button" aria-pressed={step === i} onClick={() => show(i)}><Icon name={icon} className="" /><span>{i + 1}. {label}</span></button>
+            <button type="button" aria-pressed={step === i} onClick={() => show(i)}><Icon name={icon} className="" /><span>{i + 1}. {ne ? STEPS_NE[i] : label}</span></button>
           </li>
         ))}
       </ol>
       <div ref={spot} className="s-seephoto">
         <div ref={sheet} className="s-seesheet">
           {/* eslint-disable-next-line @next/next/no-img-element -- a small saved picture, already sized */}
-          <img src="/site/see-before-send-photo.jpg" alt="An in2min2 invitation arriving on a phone held in two hands" width={600} height={628} loading="lazy" />
+          <img src="/site/see-before-send-photo.jpg" alt={ne ? "दुवै हातमा समातिएको फोनमा आइपुगेको in2min2 निमन्त्रणा" : "An in2min2 invitation arriving on a phone held in two hands"} width={600} height={628} loading="lazy" />
           {scale > 0 && (
             <div className="s-seestage" style={{ transform: `scale(${scale})` }}>
               <div className="s-photoscreen" style={{ transform: BEND }}>
@@ -95,7 +97,7 @@ export function SeeBeforeSend({ data, title, line, now }: { data: EventViewData;
                       <span><b>{title}</b><small>{line}</small><small>in2min2.com</small></span>
                       <em>Please tap to open: <u>in2min2.com/birthday/priya</u></em>
                     </button>
-                    <p aria-hidden="true">Tap the message</p>
+                    <p aria-hidden="true">{ne ? "सन्देशमा थिच्नुहोस्" : "Tap the message"}</p>
                   </div>
                 ) : near && (
                   <>

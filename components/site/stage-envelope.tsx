@@ -15,7 +15,7 @@ const QUERY = "(prefers-reduced-motion: reduce)";
 const watch = (cb: () => void) => { const m = window.matchMedia(QUERY); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
 const played = new Set<string>();      // designs already opened on this visit
 
-export function useStageEnvelope(id: string, data: EventViewData | undefined) {
+export function useStageEnvelope(id: string, data: EventViewData | undefined, replayWords = "Replay the envelope") {
   const still = useSyncExternalStore(watch, () => window.matchMedia(QUERY).matches, () => true);
   const on = !!data && !data.sensitive && !still;
   const spot = useRef<HTMLDivElement>(null);
@@ -44,8 +44,8 @@ export function useStageEnvelope(id: string, data: EventViewData | undefined) {
   ) : null;
 
   const replay = on ? (
-    <button type="button" className="s-replay" data-hidden={finished ? undefined : ""} aria-label="Replay the envelope" onClick={() => setRound((r) => r + 1)}>
-      <span aria-hidden="true">↻</span><b>Replay the envelope</b>
+    <button type="button" className="s-replay" data-hidden={finished ? undefined : ""} aria-label={replayWords} onClick={() => setRound((r) => r + 1)}>
+      <span aria-hidden="true">↻</span><b>{replayWords}</b>
     </button>
   ) : null;
 

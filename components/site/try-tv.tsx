@@ -14,23 +14,39 @@ import { WheelDemo } from "@/components/site/wheel-demo";
 import { copyLink } from "@/lib/share";
 import { DEMO_CODE, DEMO_PICS } from "@/lib/tv-demo";
 import { Icon } from "@/components/icons";
+import type { Lang } from "@/lib/i18n/locales";
+
+// The visitor's words (the TV and phone pictures show the real demo pages, which are English).
+const EN = { copy: "Copy", copied: "Copied ✓", copyLabel: (t: string) => `Copy ${t}`, start: "Start the live demo",
+  s1: "On a TV, open its Internet or Browser app and type", s2a: "Type the code", s2b: "and press", or: "or", s2end: ".",
+  s3a: "On your phone, go to", s3b: "or scan this code.", s4: "Tap a picture. It turns up on the TV in a few seconds.", s4b: "That is how it works on the day.",
+  scan: "Scan to open the phone demo", tv: "Open the TV demo", phone: "Open the phone demo",
+  wifi: "The TV and your phone do not need the same wifi. Each only needs internet.",
+  sample: "Sample pictures only. Nothing you tap is kept for long, and nobody can add their own words or photos to the demo." };
+const NE: typeof EN = { copy: "कपी", copied: "कपी भयो ✓", copyLabel: (t) => `${t} कपी गर्नुहोस्`, start: "लाइभ डेमो सुरु गर्नुहोस्",
+  s1: "TV मा, त्यसको Internet वा Browser एप खोलेर यो टाइप गर्नुहोस्:", s2a: "कोड", s2b: "टाइप गर्नुहोस् र", or: "वा", s2end: " थिच्नुहोस्।",
+  s3a: "आफ्नो फोनमा", s3b: "खोल्नुहोस् वा यो कोड स्क्यान गर्नुहोस्।", s4: "कुनै तस्बिरमा थिच्नुहोस्। केही सेकेन्डमै TV मा देखिन्छ।", s4b: "कार्यक्रमको दिन पनि यसरी नै काम गर्छ।",
+  scan: "फोन डेमो खोल्न स्क्यान गर्नुहोस्", tv: "TV डेमो खोल्नुहोस्", phone: "फोन डेमो खोल्नुहोस्",
+  wifi: "TV र तपाईंको फोन एउटै wifi मा हुनु पर्दैन। दुवैलाई इन्टरनेट मात्र चाहिन्छ।",
+  sample: "नमुना तस्बिर मात्र। तपाईंले थिचेको कुरा धेरै समय राखिँदैन, र डेमोमा कसैले आफ्नै शब्द वा फोटो थप्न सक्दैन।" };
 
 const TV = "in2min2.com/tv";
 const PHONE = `in2min2.com/e/${DEMO_CODE}`;
 
-function CopyChip({ text, copy, big }: { text: string; copy: string; big?: boolean }) {
+function CopyChip({ text, copy, big, w = EN }: { text: string; copy: string; big?: boolean; w?: typeof EN }) {
   const [done, setDone] = useState(false);
   return (
     <span className={`s-copychip${big ? " s-copychip-big" : ""}`}>
       <code>{text}</code>
       <button type="button" onClick={async () => { if ((await copyLink(copy)) !== "failed") { setDone(true); window.setTimeout(() => setDone(false), 1800); } }}
-        aria-label={`Copy ${text}`}>{done ? "Copied ✓" : "Copy"}</button>
+        aria-label={w.copyLabel(text)}>{done ? w.copied : w.copy}</button>
     </span>
   );
 }
 
 // lazy: the live wheel starts only when the visitor taps Start (the home page keeps its weight low; /try starts at once).
-export function TryTv({ vars, lazy = false }: { vars: React.CSSProperties; lazy?: boolean }) {
+export function TryTv({ vars, lazy = false, lang = "en" }: { vars: React.CSSProperties; lazy?: boolean; lang?: Lang }) {
+  const w = lang === "ne" ? NE : EN;
   const [on, setOn] = useState(!lazy);
   return (
     <div className="s-try">
@@ -45,7 +61,7 @@ export function TryTv({ vars, lazy = false }: { vars: React.CSSProperties; lazy?
                     <img key={id} src={`/site/${id}.jpg`} alt="" width={160} height={240} loading="lazy" decoding="async" />
                   ))}
                 </div>
-                <button type="button" className="s-btn s-btn-go s-tvstart" onClick={() => setOn(true)}><span aria-hidden="true">▶</span> Start the live demo</button>
+                <button type="button" className="s-btn s-btn-go s-tvstart" onClick={() => setOn(true)}><span aria-hidden="true">▶</span> {w.start}</button>
               </div>
             )}
             <span className="s-tvurl" aria-hidden="true">{TV} <b>{DEMO_CODE}</b></span>
@@ -73,21 +89,21 @@ export function TryTv({ vars, lazy = false }: { vars: React.CSSProperties; lazy?
 
       <div className="s-trybox">
         <ol className="s-trysteps">
-          <li><span>1</span><div><Icon name="tv" className="s-i" /> On a TV, open its Internet or Browser app and type <CopyChip text={TV} copy={`https://${TV}`} big /></div></li>
-          <li><span>2</span><div><Icon name="pen" className="s-i" /> Type the code <CopyChip text={DEMO_CODE} copy={DEMO_CODE} big /> and press <b>Photo wheel</b> or <b>Slideshow</b>.</div></li>
-          <li><span>3</span><div><Icon name="phone" className="s-i" /> On your phone, go to <CopyChip text={PHONE} copy={`https://${PHONE}`} big /> or scan this code.</div></li>
-          <li><span>4</span><div><Icon name="image" className="s-i" /> Tap a picture. It turns up on the TV in a few seconds. <b>That is how it works on the day.</b></div></li>
+          <li><span>1</span><div><Icon name="tv" className="s-i" /> {w.s1} <CopyChip text={TV} copy={`https://${TV}`} big w={w} /></div></li>
+          <li><span>2</span><div><Icon name="pen" className="s-i" /> {w.s2a} <CopyChip text={DEMO_CODE} copy={DEMO_CODE} big w={w} /> {w.s2b} <b>Photo wheel</b> {w.or} <b>Slideshow</b>{w.s2end}</div></li>
+          <li><span>3</span><div><Icon name="phone" className="s-i" /> {w.s3a} <CopyChip text={PHONE} copy={`https://${PHONE}`} big w={w} /> {w.s3b}</div></li>
+          <li><span>4</span><div><Icon name="image" className="s-i" /> {w.s4} <b>{w.s4b}</b></div></li>
         </ol>
         <div className="s-tryqr">
-          <QrCode text={`https://${PHONE}`} className="block w-full" label="Scan to open the phone demo" />
+          <QrCode text={`https://${PHONE}`} className="block w-full" label={w.scan} />
         </div>
       </div>
       <div className="s-btnrow">
-        <Link href={`/tv/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-go"><Icon name="tv" className="s-i" />Open the TV demo</Link>
-        <Link href={`/e/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-line"><Icon name="phone" className="s-i" />Open the phone demo</Link>
+        <Link href={`/tv/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-go"><Icon name="tv" className="s-i" />{w.tv}</Link>
+        <Link href={`/e/${DEMO_CODE}`} target="_blank" className="s-btn s-btn-line"><Icon name="phone" className="s-i" />{w.phone}</Link>
       </div>
-      <p className="s-small">The TV and your phone do not need the same wifi. Each only needs internet.</p>
-      <p className="s-small">Sample pictures only. Nothing you tap is kept for long, and nobody can add their own words or photos to the demo.</p>
+      <p className="s-small">{w.wifi}</p>
+      <p className="s-small">{w.sample}</p>
     </div>
   );
 }

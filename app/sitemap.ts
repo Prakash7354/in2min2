@@ -8,12 +8,14 @@ import { DRAFT, UPDATED } from "@/components/legal/legal-page";
 import { ARTICLES, HELP_UPDATED } from "@/lib/help";
 import { KIND_PAGES } from "@/lib/kind-pages";
 import { helpLangs } from "@/lib/i18n/help";
-import { helpPath, siteLang } from "@/lib/i18n/locales";
+import { helpPath, liveLangs, siteLang } from "@/lib/i18n/locales";
+import { homePath } from "@/lib/i18n/site";
 
 const SITE = "https://in2min2.com";
 // When each group of pages last really changed (9 Dec 2026), for search engines' "lastmod". Be honest: change a date only when
 // that group's words change. The help and legal dates are the ones shown on those pages.
 const SITE_UPDATED = "14 December 2026";
+const HOME_NE_UPDATED = "15 December 2026";   // the Nepali home page (/ne)
 const day = (s: string) => new Date(`${s} 12:00 UTC`);
 // The help pages in every language that has them, each listing all its languages (hreflang).
 function helpPages(slug: string | undefined, priority: number): MetadataRoute.Sitemap {
@@ -24,7 +26,12 @@ function helpPages(slug: string | undefined, priority: number): MetadataRoute.Si
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
-    { url: `${SITE}/`, lastModified: day(SITE_UPDATED), changeFrequency: "weekly", priority: 1 },
+    // The home page in each live language (English at /, Nepali at /ne since 15 Dec 2026), each listing all of them.
+    ...liveLangs().map((l) => ({
+      url: `${SITE}${homePath(l.code)}`, lastModified: day(l.code === "en" ? SITE_UPDATED : HOME_NE_UPDATED),
+      changeFrequency: "weekly" as const, priority: l.code === "en" ? 1 : 0.8,
+      alternates: { languages: Object.fromEntries(liveLangs().map((x) => [x.tag, `${SITE}${homePath(x.code)}`])) },
+    })),
     { url: `${SITE}/new`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/new/guide`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/contact`, lastModified: day(SITE_UPDATED), changeFrequency: "yearly", priority: 0.4 },

@@ -1106,3 +1106,8 @@ body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bo
 .s-langnote { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 18px; padding: 12px 14px; border-radius: 14px; background: #fff6df; border: 1px solid #f0d58e; color: #5a4210; font-size: 15px; line-height: 1.55; }
 .s-langnote .s-i { flex: none; margin-top: 3px; color: #b07d12; }
 .s-langnote a { font-weight: 700; color: var(--s-teal-deep); }
+
+/* Devanagari and other joined scripts (15 Dec 2026): spaced-out letters break the joined letters apart
+   ("नि म न्त्र णा"), so the small spaced headings set them close on translated pages. */
+[lang="ne"] :is(.s-kicker, .s-stageline, .s-shelfname, .s-ribbon b, .s-menusub p, .s-foothead, .s-hnote b, .s-hgroup li a small, .s-hnextwords small, .s-pr-level, .s-legal-items dt) { letter-spacing: 0; }
+.s-langnote-top { padding-top: 14px; }

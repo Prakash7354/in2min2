@@ -11,6 +11,7 @@ import type { EventViewData, ViewFunction } from "@/lib/event-view";
 import { printStyle } from "@/lib/programme";
 import { designSample } from "@/lib/site-samples";
 import { Icon } from "@/components/icons";
+import type { Lang } from "@/lib/i18n/locales";
 
 function sampleDay(): EventViewData {
   const base = designSample("wedding-blush-rose")!;
@@ -40,7 +41,22 @@ function sampleDay(): EventViewData {
   };
 }
 
-export function PrintedSection() {
+const WORDS = {
+  en: { kicker: "On paper too", h2: "A printed programme, ready for your tables", lead: "Your day plan and menu become a four-page card. Print it at home or take it to a print shop.",
+    img: "A printed programme card on a linen table: the folded front with the names and date, the back with a code for photos, and the card open with the programme and menu inside",
+    frontBack: "Front and back", inside: "Inside: programme and menu", cap: "Folds from one sheet of A4.",
+    points: [{ b: "Nothing to type twice:", t: " names, date, programme and menu are already there." }, { b: "Three styles:", t: " Black tie, Gold line, or flowers to match some invitations." }, { b: "A code on the back:", t: " guests scan it and add their photos." }],
+    start: "Start free", foot: "in2min2 does not print or post the cards." },
+  ne: { kicker: "कागजमा पनि", h2: "टेबलमा राख्न तयार, छापिएको कार्यतालिका", lead: "तपाईंको दिनको कार्यतालिका र मेनु चार पेजको कार्ड बन्छ। घरमै छाप्नुहोस् वा प्रिन्ट पसलमा लैजानुहोस्।",
+    img: "लिनेनको टेबलमा छापिएको कार्यतालिका कार्ड: नाम र मितिसहितको पट्याइएको अगाडिको भाग, फोटोका लागि कोडसहितको पछाडिको भाग, र भित्र कार्यतालिका र मेनुसहित खुला कार्ड",
+    frontBack: "अगाडि र पछाडि", inside: "भित्र: कार्यतालिका र मेनु", cap: "A4 को एउटै पानाबाट पट्याइन्छ।",
+    points: [{ b: "दुई पटक टाइप गर्नु पर्दैन:", t: " नाम, मिति, कार्यतालिका र मेनु पहिल्यै भरिएका हुन्छन्।" }, { b: "तीन शैली:", t: " Black tie, Gold line, वा केही निमन्त्रणासँग मिल्ने फूल।" }, { b: "पछाडि एउटा कोड:", t: " पाहुनाले स्क्यान गरेर आफ्ना फोटो थप्छन्।" }],
+    start: "निःशुल्क सुरु गर्नुहोस्", foot: "in2min2 ले कार्ड छाप्दैन वा हुलाकबाट पठाउँदैन।" },
+};
+const POINT_ICONS = ["check", "palette", "qr"] as const;
+
+export function PrintedSection({ lang = "en" }: { lang?: Lang }) {
+  const w = lang === "ne" ? WORDS.ne : WORDS.en;
   const data = sampleDay();
   const style = printStyle(undefined, data.border);
   const { front, left, right, back } = programmePages(data, data.title.trim(), style, { live: "https://in2min2.com/e/demo", tv: null });
@@ -50,36 +66,34 @@ export function PrintedSection() {
   return (
     <section className="s-section" id="printed">
       <div className="s-wrap">
-        <p className="s-kicker">On paper too</p>
-        <h2 className="s-h2">A printed programme, ready for your tables</h2>
-        <p className="s-lead">Your day plan and menu become a four-page card. Print it at home or take it to a print shop.</p>
+        <p className="s-kicker">{w.kicker}</p>
+        <h2 className="s-h2">{w.h2}</h2>
+        <p className="s-lead">{w.lead}</p>
 
-        <div className="s-pp" role="img" aria-label="A printed programme card on a linen table: the folded front with the names and date, the back with a code for photos, and the card open with the programme and menu inside">
+        <div className="s-pp" role="img" aria-label={w.img}>
           <div className="s-pp-col">
             <div className="s-pp-closed">
               <div className="s-pp-card s-pp-front">{doc(<ProgrammeSheet s={front} style={style} />)}</div>
               <div className="s-pp-card s-pp-back">{doc(<ProgrammeSheet s={back} style={style} />)}</div>
             </div>
-            <p className="s-pp-label">Front and back</p>
+            <p className="s-pp-label">{w.frontBack}</p>
           </div>
           <div className="s-pp-col">
             <div className="s-pp-spread">
               <div className="s-pp-leaf">{doc(<ProgrammeSheet s={left} style={style} />)}</div>
               {right && <div className="s-pp-leaf">{doc(<ProgrammeSheet s={right} style={style} />)}</div>}
             </div>
-            <p className="s-pp-label">Inside: programme and menu</p>
+            <p className="s-pp-label">{w.inside}</p>
           </div>
         </div>
-        <p className="s-pp-cap">Folds from one sheet of A4.</p>
+        <p className="s-pp-cap">{w.cap}</p>
 
         <div className="s-pp-points">
-          <ul className="s-ticks"><li><Icon name="check" className="s-i" /><b>Nothing to type twice:</b> names, date, programme and menu are already there.</li></ul>
-          <ul className="s-ticks"><li><Icon name="palette" className="s-i" /><b>Three styles:</b> Black tie, Gold line, or flowers to match some invitations.</li></ul>
-          <ul className="s-ticks"><li><Icon name="qr" className="s-i" /><b>A code on the back:</b> guests scan it and add their photos.</li></ul>
+          {w.points.map((x, i) => <ul key={x.b} className="s-ticks"><li><Icon name={POINT_ICONS[i]!} className="s-i" /><b>{x.b}</b>{x.t}</li></ul>)}
         </div>
         <div className="s-pp-foot">
-          <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />Start free</AppLink>
-          <p className="s-small">in2min2 does not print or post the cards.</p>
+          <AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />{w.start}</AppLink>
+          <p className="s-small">{w.foot}</p>
         </div>
       </div>
     </section>
