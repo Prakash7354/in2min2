@@ -21,7 +21,7 @@
 // object. Gemini is told to think minimally (it only adds waiting here).
 
 import { ADJUSTMENTS, AI_FIELDS, type AiKey, type CopyRequest } from "@/lib/ai/copy";
-import { SYSTEM_INSTRUCTION, buildPrompt, finish, lacksTranslation } from "@/lib/ai/prompt";
+import { SYSTEM_INSTRUCTION, buildPrompt, finish, lacksTranslation, looksGarbled } from "@/lib/ai/prompt";
 import { AiError, anyWriterReady, modelFor, startStream, writeTextBackup, type Provider } from "@/lib/ai/writer";
 import { rpc } from "@/lib/supabase/rest";
 import { recordError } from "@/lib/ops";
@@ -143,8 +143,9 @@ export async function POST(request: Request) {
           if (!open) return;
           let result = finish(all, input);
           // Second language missing from the translation boxes: ask the other writer, quietly.
-          if (typeof result !== "string" && lacksTranslation(result.copy, input)) {
-            await recordError(`AI writer: ${provider} left out the second language`, input.secondLanguage ?? "", { model });
+          if (typeof result !== "string" && (lacksTranslation(result.copy, input) || looksGarbled(result.copy))) {
+            const why = typeof result !== "string" && looksGarbled(result.copy) ? "a garbled character" : "left out the second language";
+            await recordError(`AI writer: ${provider} ${why}`, input.secondLanguage ?? "", { model });
             const again = await writeTextBackup(job, note, provider).then((r) => finish(r.text, input), () => null);
             if (again && typeof again !== "string" && !lacksTranslation(again.copy, input)) result = again;
           }
@@ -176,8 +177,9 @@ export async function POST(request: Request) {
   }
   const model = modelFor(provider);
   let result = finish(text ?? "", input);
-  if (typeof result !== "string" && lacksTranslation(result.copy, input)) {
-    await recordError(`AI writer: ${provider} left out the second language`, input.secondLanguage ?? "", { model });
+  if (typeof result !== "string" && (lacksTranslation(result.copy, input) || looksGarbled(result.copy))) {
+    const why = typeof result !== "string" && looksGarbled(result.copy) ? "a garbled character" : "left out the second language";
+    await recordError(`AI writer: ${provider} ${why}`, input.secondLanguage ?? "", { model });
     const again = await writeTextBackup(job, note, provider).then((r) => finish(r.text, input), () => null);
     if (again && typeof again !== "string" && !lacksTranslation(again.copy, input)) result = again;
   }

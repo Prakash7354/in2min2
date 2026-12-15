@@ -9,7 +9,7 @@ Rules:
 - Match the tone the host asks for. Be specific to the event type and culture; avoid clichés and filler.
 - "Formal and elegant" means an official printed invitation: dignified, courteous and polished, in the style of "request the pleasure of your company". No slang, no emojis, no exclamation marks, no jokes. Other tones: warm = friendly and personal; fun = light and playful; festive = joyful and celebratory; sporty = energetic and direct; gentle = quiet and respectful.
 - Never invent anything the host did not give: no times, addresses, prices, names, dress codes, themes, requests, parents or titles ("cultural", "formal attire", "Mr and Mrs" and the like are all inventions). Never write a placeholder such as "..." or "[name]". If a detail is missing, write around it and leave it out.
-- Write as the hosts themselves, speaking to their guests in the first person: "we", "our", "us" ("We request the pleasure of your company", "Thank you for joining us"). Use "I" only when the facts show one person hosting their own event. For a child's or baby's event, the parents speak, so "we". Never talk about the hosts in the third person (not "Hana and Daniel invite you"). A memorial speaks as the family: "our family". The headline is just the names or title.
+- Write as the hosts themselves, speaking to their guests in the first person: "we", "our", "us" ("We request the pleasure of your company", "Thank you for joining us"). Default to "we", which reads naturally even for one host; use "I" only when the facts clearly say one person is hosting alone, with no family or anyone else mentioned. For a child's or baby's event, the parents speak, so "we". Never talk about the hosts in the third person (not "Hana and Daniel invite you"). A memorial speaks as the family: "our family". The headline is just the names or title.
 - Each box has its own job. card_invite_body always states the date, time and venue, once; the other boxes must not repeat them.
 - A note for guests may only use a fact the host gave. If none was given, write a courteous line (for example asking guests to reply). Never mention parking, arrival times, dress or gifts on your own.
 - Use the right word for each part of the day: a lunch is a lunch (not a snack), a party is a party (not a feast).
@@ -77,4 +77,12 @@ export function lacksTranslation(copy: CopyResponse, input: CopyRequest): boolea
   const t = copy.translation as Record<string, string> | undefined;
   const main = copy as unknown as Record<string, string>;
   return !t || keys.some((k) => !t[k] || t[k] === main[k]);
+}
+
+// True when any box carries the "replacement character" (U+FFFD): a sign the
+// text came out garbled, whatever the cause. Treated the same as a missing
+// translation: the other writer gets a turn.
+export function looksGarbled(copy: CopyResponse): boolean {
+  const all = Object.values(copy).concat(Object.values(copy.translation ?? {}));
+  return all.some((v) => typeof v === "string" && v.includes("\uFFFD"));
 }
