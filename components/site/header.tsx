@@ -15,7 +15,7 @@ import { Icon, type IconName } from "@/components/icons";
 import AppLink from "@/components/site/app-link";
 import { OpeningSoonBar } from "@/components/site/opening-soon";
 import type { Lang } from "@/lib/i18n/locales";
-import { familyName, helpHome, homeAt, homePath, kindName } from "@/lib/i18n/site";
+import { familyName, helpHome, homeAt, homePath, kindName, pagePath } from "@/lib/i18n/site";
 
 // The top bar's words in each website language.
 const EN = {
@@ -114,7 +114,7 @@ function PhoneMenu({ close, langs, lang }: { close: () => void; langs: LangLink[
           </div>
         )}
         {linksFor(lang).map((l) => <a key={l.href} href={l.href} className="s-menurow" onClick={close}><Icon name={l.icon} className="" />{l.label}</a>)}
-        <Link href="/contact" className="s-menurow" onClick={close}><Icon name="message" className="" />{w.contact}</Link>
+        <Link href={pagePath(lang, "contact")} className="s-menurow" onClick={close}><Icon name="message" className="" />{w.contact}</Link>
         <AppLink href="/new?signin=1" className="s-menurow" onClick={close}><Icon name="user" className="" />{w.signin}</AppLink>
         <LangSwitch langs={langs} className="s-menurow" onClick={close} />
       </nav>

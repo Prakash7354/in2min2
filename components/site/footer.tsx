@@ -10,7 +10,7 @@ import { SocialLinks } from "@/components/site/social";
 import AppLink from "@/components/site/app-link";
 import { HelpChat } from "@/components/site/help-chat";
 import type { Lang } from "@/lib/i18n/locales";
-import { helpHome, homeAt, kindName } from "@/lib/i18n/site";
+import { helpHome, homeAt, kindName, pagePath } from "@/lib/i18n/site";
 
 const EN = { tagline: "Beautiful invitations and event pages, from the invitation to the thank-you.", make: "Make an event", start: "Start free", how: "How it works", prices: "Prices",
   questions: "Questions", guide: "Step-by-step guide", help: "Help library", install: "Install or add this app to your phone", contact: "Contact us", events: "Events",
@@ -44,7 +44,7 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
             ? <Link href="/" lang="en-GB" hrefLang="en-GB">English website (अंग्रेजी)</Link>
             : <Link href="/ne" lang="ne" hrefLang="ne">नेपालीमा (in Nepali)</Link>}
           <Link href={`${helpHome(lang)}/add-to-home-screen`}>{w.install}</Link>
-          <Link href="/contact">{w.contact}</Link>
+          <Link href={pagePath(lang, "contact")}>{w.contact}</Link>
           <a href="mailto:hello@in2min2.com">hello@in2min2.com</a>
         </nav>
         <nav aria-label={w.events} className="s-footkinds">

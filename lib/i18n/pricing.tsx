@@ -1,0 +1,189 @@
+// The prices page's own words (components/site/pricing-page.tsx) in each website
+// language (plan: docs/PLAN-website-languages.md, stage 2). A language without
+// its own set uses English. Nepali is an AI first draft (15 Dec 2026), to be read
+// by a native speaker. The numbers come from lib/catalog.ts and arrive in `c`.
+// A `.tsx` file only because some lines hold a link or bold words.
+
+import type { ReactNode } from "react";
+import type { Lang } from "./locales";
+
+export type PricingCtx = {
+  mail: ReactNode; address: string; pack: string; bookingFee: string;
+  halfSeason: string; halfFeePct: string; halfFeePence: string; sameAgain: number; welcomeBack: number;
+};
+
+export type PricingWords = {
+  meta: { title: string; description: string };
+  kicker: string; h1: string; lead: string; updated: string;
+  shortH: string; short: (c: PricingCtx) => ReactNode[];
+  s1: { kicker: string; h2: string; lead: string; offerTag: string; offerH: string; offerText: string; start: string; fromH3: string; notes: (c: PricingCtx) => ReactNode[];
+        publicH3: string; publicTicks: (c: PricingCtx) => ReactNode[] };
+  s2: { kicker: string; h2: string; cards: { icon: string; h: string; t: string }[] };
+  s3: { kicker: string; h2: string; lead: string; levels: { Free: string; Half: string; Full: string };
+        rules: { level: "Free" | "Half" | "Full"; who: string; how: string }[]; notes: (c: PricingCtx) => ReactNode[] };
+  s4: { kicker: string; h2: string; ticks: string[]; askH: string; askPre: (c: PricingCtx) => ReactNode; askSteps: string[]; askPost: string;
+        laterH: string; later: (c: PricingCtx) => ReactNode[]; seeTerms: (link: ReactNode) => ReactNode };
+};
+
+const en: PricingWords = {
+  meta: { title: "Prices and fair fees", description: "in2min2’s prices, launch offers, and the rules for reduced fees." },
+  kicker: "Prices", h1: "Prices and fair fees",
+  lead: "What in2min2 costs, the launch offers, and the written rules we follow when someone asks for a reduced fee.",
+  updated: "Last updated",
+  shortH: "The short version",
+  short: (c) => [
+    <>Everyone pays the same published prices, and the same rules apply to everyone.</>,
+    <><strong>Festive launch: in2min2 is free until 31 January 2027.</strong></>,
+    <>Memorials and funerals are free, with no need to ask. Charities and armed forces welfare events can ask for half price.</>,
+    <>Public events are free to set up. Online ticket sales are coming soon (February 2027); the small fee applies only to them, and nothing on cash or free tickets.</>,
+    <>Ask about a reduced fee at {c.mail}.</>,
+  ],
+  s1: {
+    kicker: "1. Prices", h2: "Family events and celebrations",
+    lead: "You pay once per event. Your page is live from the moment you publish. The Free plan keeps it online for 14 days from publishing; paid plans keep it online until 90 days, 6 months or 12 months after the event. You can close it sooner at any time, in Settings.",
+    offerTag: "Festive offer", offerH: "Completely free until 31 January 2027",
+    offerText: "Every family event, for up to 300 people and 300 photos, online for 90 days after the day. No card needed.",
+    start: "Start free", fromH3: "From 1 February 2027",
+    notes: (c) => [
+      <>More people on any plan: {c.pack} for each extra 100. Need more photos or more time? Move up a plan and pay only the difference.</>,
+      <>Every switch works on every plan. You pay for time and size, never for features.</>,
+      <>No subscription, nothing to cancel. We’re not registered for VAT, so no VAT is added.</>,
+      <>Paying opens in February 2027.</>,
+    ],
+    publicH3: "Public events: melas, tournaments, fundraisers",
+    publicTicks: (c) => [
+      <>Free to set up, with every organiser tool.</>,
+      <><strong>Online ticket sales are coming soon (February 2027).</strong> When they open: {c.bookingFee} per online order, not per ticket. It’s shown before paying, and added to the buyer’s total unless the organiser chooses to pay it.</>,
+      <>Nothing on cash or card sales on the day, and nothing at all on free events.</>,
+      <>Stripe’s own card cost is included in the fee.</>,
+      <>Online payments go through Stripe: about 1.5% + 20p on standard UK cards, more on premium and overseas cards. Card details go straight to Stripe; in2min2 never sees them.</>,
+    ],
+  },
+  s2: {
+    kicker: "2. Launch offers", h2: "For everyone, no need to ask",
+    cards: [
+      { icon: "tree", h: "Festive launch: free until 31 January 2027", t: "Every event page made until then is free, with every switch. It stays online until 90 days after the event; after that you can keep it longer at the normal price." },
+      { icon: "gift", h: "LAUNCH50 (code opens soon)", t: "The first 50 families get a free Keepsake (12 months). One per account; not for public events. Type the code when you publish." },
+      { icon: "briefcase", h: "Organisers", t: "No in2min2 fee on your first event’s online sales, if you sign up by 31 March 2027. Stripe’s card cost (about 1.5% + 20p) still applies." },
+    ],
+  },
+  s3: {
+    kicker: "3. Reduced fees", h2: "Our rules",
+    lead: "The system never decides who pays less. These written rules do, and they’re the same for everyone.",
+    levels: { Free: "Free", Half: "Half", Full: "Full" },
+    rules: [
+      { level: "Free", who: "Memorials and funerals", how: "Automatic: choose “Memorial or funeral” and the page is free, online until 90 days after the day, like every free page. A grieving family never has to ask, and can close the page sooner at any time. Using it for any other event breaks our terms: we move the event to the normal price, or take the page down." },
+      { level: "Half", who: "Fundraising events run by a registered charity", how: "Ask by email or letter with your charity number. We check it on the Charity Commission, OSCR (Scotland) or Northern Ireland register." },
+      { level: "Half", who: "Small charities that don’t have to register (income under £5,000), and armed forces welfare or benevolent events", how: "Ask by email or letter, with evidence of who you are: for example, a bank statement in the group’s name, or a letter from the association." },
+      { level: "Free", who: "Showcase events", how: "A few events each season that show a kind of event we don’t have an example of yet, chosen only with the organiser’s permission to show them. We list every showcase event on our website." },
+      { level: "Full", who: "Everyone else", how: "The normal prices and launch offers." },
+    ],
+    notes: (c) => [
+      <><strong>Half</strong> means half of in2min2’s price or fee: for example, Season {c.halfSeason}, or {c.halfFeePct}% + {c.halfFeePence}p per online order.</>,
+      <>On Half and Free, Stripe’s card cost (about 1.5% + 20p) still applies to online sales. It’s Stripe’s charge, not ours, and we can’t waive it.</>,
+    ],
+  },
+  s4: {
+    kicker: "4. Fair, and how to ask", h2: "How we keep it fair",
+    ticks: [
+      "The same rules for everyone. A decision never depends on religion, race, nationality, sex, age, disability, or who you know.",
+      "We record every decision and the reason for it.",
+      "If we say no, we tell you why. You can ask again with more information.",
+      "Discounts don’t stack: the single best one applies.",
+    ],
+    askH: "5. How to ask",
+    askPre: (c) => <>Email {c.mail}, or write to us at {c.address}, with:</>,
+    askSteps: ["the organiser’s or family’s name;", "the event, and its date;", "which rule above applies, and your evidence: a charity number, or a letter or statement showing who you are."],
+    askPost: "We reply within 5 working days. From February 2027 there’ll also be an “Ask about a reduced fee” form.",
+    laterH: "6. Coming later: automatic discounts",
+    later: (c) => [
+      <><strong>Same event next year:</strong> {c.sameAgain}% off, with last year’s guest list and details ready.</>,
+      <><strong>Welcome back:</strong> {c.welcomeBack}% off a different event within 12 months of a paid one.</>,
+      <>Both apply by themselves, with no code to type. Memorials are never sent offers.</>,
+    ],
+    seeTerms: (link) => <>See also our {link} on paying and refunds.</>,
+  },
+};
+
+const ne: PricingWords = {
+  meta: { title: "मूल्य र निष्पक्ष शुल्क", description: "in2min2 को मूल्य, सुरुवाती अफरहरू, र शुल्क घटाउने नियमहरू।" },
+  kicker: "मूल्य", h1: "मूल्य र निष्पक्ष शुल्क",
+  lead: "in2min2 को मूल्य कति हो, सुरुवाती अफरहरू, र कसैले शुल्क घटाउन अनुरोध गर्दा हामीले पालना गर्ने लिखित नियमहरू।",
+  updated: "अन्तिम अद्यावधिक",
+  shortH: "छोटकरीमा",
+  short: (c) => [
+    <>सबैले प्रकाशित गरिएको एउटै मूल्य तिर्छन्, र सबैलाई एउटै नियम लाग्छ।</>,
+    <><strong>चाडपर्वको सुरुवाती अफर: 31 जनवरी 2027 सम्म in2min2 निःशुल्क छ।</strong></>,
+    <>श्रद्धाञ्जली र अन्त्येष्टि कार्यक्रम निःशुल्क छन्, सोध्नै पर्दैन। परोपकारी संस्था र सशस्त्र सेनाको कल्याण कार्यक्रमले आधा मूल्यका लागि अनुरोध गर्न सक्छन्।</>,
+    <>सार्वजनिक कार्यक्रम बनाउन निःशुल्क छ। अनलाइन टिकट बिक्री छिट्टै आउँदैछ (फेब्रुअरी 2027); सानो शुल्क त्यसमा मात्र लाग्छ, नगद वा निःशुल्क टिकटमा केही लाग्दैन।</>,
+    <>शुल्क घटाउने बारेमा {c.mail} मा सोध्नुहोस्।</>,
+  ],
+  s1: {
+    kicker: "1. मूल्य", h2: "पारिवारिक कार्यक्रम र उत्सव",
+    lead: "हरेक कार्यक्रमका लागि एक पटक तिर्नुहोस्। प्रकाशित गर्ने बित्तिकै तपाईंको पेज अनलाइन हुन्छ। Free प्लानमा प्रकाशित गरेदेखि 14 दिन अनलाइन रहन्छ; सशुल्क प्लानमा कार्यक्रमपछि 90 दिन, 6 महिना वा 12 महिनासम्म अनलाइन रहन्छ। तपाईं जुनसुकै बेला Settings मा गएर पेज चाँडै बन्द गर्न सक्नुहुन्छ।",
+    offerTag: "चाडपर्वको अफर", offerH: "31 जनवरी 2027 सम्म पूरै निःशुल्क",
+    offerText: "हरेक पारिवारिक कार्यक्रम, 300 जनासम्म र 300 फोटोसम्म, कार्यक्रमको 90 दिनपछिसम्म अनलाइन। कार्ड चाहिँदैन।",
+    start: "निःशुल्क सुरु गर्नुहोस्", fromH3: "1 फेब्रुअरी 2027 देखि",
+    notes: (c) => [
+      <>जुनसुकै प्लानमा थप मानिस: हरेक थप 100 जनाको {c.pack}। थप फोटो वा थप समय चाहिन्छ? माथिल्लो प्लानमा जानुहोस् र फरक रकम मात्र तिर्नुहोस्।</>,
+      <>हरेक स्विच हरेक प्लानमा चल्छ। तपाईं समय र आकारका लागि तिर्नुहुन्छ, सुविधाका लागि कहिल्यै होइन।</>,
+      <>कुनै सदस्यता छैन, रद्द गर्नु पर्ने केही छैन। हामी VAT मा दर्ता भएका छैनौँ, त्यसैले VAT थपिँदैन।</>,
+      <>भुक्तानी फेब्रुअरी 2027 मा खुल्छ।</>,
+    ],
+    publicH3: "सार्वजनिक कार्यक्रम: मेला, प्रतियोगिता, कोष सङ्कलन",
+    publicTicks: (c) => [
+      <>आयोजकका सबै औजारसहित, बनाउन निःशुल्क।</>,
+      <><strong>अनलाइन टिकट बिक्री छिट्टै आउँदैछ (फेब्रुअरी 2027)।</strong> खुलेपछि: प्रति अनलाइन अर्डर {c.bookingFee}, प्रति टिकट होइन। तिर्नुअघि नै देखाइन्छ, र आयोजकले आफैँ तिर्ने रोजेमा बाहेक किनमेल गर्नेको जम्मामा थपिन्छ।</>,
+      <>कार्यक्रमको दिन नगद वा कार्डबाट भएको बिक्रीमा केही लाग्दैन, र निःशुल्क कार्यक्रममा पटक्कै केही लाग्दैन।</>,
+      <>Stripe को आफ्नै कार्ड शुल्क यो शुल्कमै समावेश छ।</>,
+      <>अनलाइन भुक्तानी Stripe मार्फत हुन्छ: सामान्य बेलायती कार्डमा करिब 1.5% + 20p, प्रिमियम र विदेशी कार्डमा बढी। कार्डको विवरण सिधै Stripe मा जान्छ; in2min2 ले कहिल्यै देख्दैन।</>,
+    ],
+  },
+  s2: {
+    kicker: "2. सुरुवाती अफरहरू", h2: "सबैका लागि, सोध्नै पर्दैन",
+    cards: [
+      { icon: "tree", h: "चाडपर्वको सुरुवाती अफर: 31 जनवरी 2027 सम्म निःशुल्क", t: "त्यतिबेलासम्म बनाइएका हरेक कार्यक्रम पेज, हरेक स्विचसहित, निःशुल्क छन्। कार्यक्रमको 90 दिनपछिसम्म अनलाइन रहन्छ; त्यसपछि सामान्य मूल्यमा लामो समय राख्न सकिन्छ।" },
+      { icon: "gift", h: "LAUNCH50 (कोड छिट्टै खुल्छ)", t: "पहिलो 50 परिवारले Keepsake (12 महिना) निःशुल्क पाउँछन्। एउटा खातामा एउटा; सार्वजनिक कार्यक्रमका लागि होइन। प्रकाशित गर्दा कोड टाइप गर्नुहोस्।" },
+      { icon: "briefcase", h: "आयोजकहरू", t: "तपाईंले 31 मार्च 2027 सम्म साइन अप गर्नुभयो भने, पहिलो कार्यक्रमको अनलाइन बिक्रीमा in2min2 को कुनै शुल्क लाग्दैन। Stripe को कार्ड शुल्क (करिब 1.5% + 20p) भने लाग्छ।" },
+    ],
+  },
+  s3: {
+    kicker: "3. घटाइएको शुल्क", h2: "हाम्रा नियमहरू",
+    lead: "कसले कम तिर्ने भनेर प्रणालीले कहिल्यै निर्णय गर्दैन। यी लिखित नियमले गर्छन्, र ती सबैका लागि एउटै छन्।",
+    levels: { Free: "निःशुल्क", Half: "आधा", Full: "पूरा" },
+    rules: [
+      { level: "Free", who: "श्रद्धाञ्जली र अन्त्येष्टि कार्यक्रम", how: "आफैँ: “Memorial or funeral” छान्नुहोस् र पेज निःशुल्क हुन्छ, अरू निःशुल्क पेजजस्तै कार्यक्रमको 90 दिनपछिसम्म अनलाइन। शोकमा रहेको परिवारले कहिल्यै सोध्नु पर्दैन, र जुनसुकै बेला पेज चाँडै बन्द गर्न सक्छ। अर्को कुनै कार्यक्रमका लागि यसको प्रयोग गर्नु हाम्रो सर्तविरुद्ध हो: हामी त्यो कार्यक्रमलाई सामान्य मूल्यमा सार्छौँ, वा पेज हटाउँछौँ।" },
+      { level: "Half", who: "दर्ता भएको परोपकारी संस्थाले चलाएको कोष सङ्कलन कार्यक्रम", how: "इमेल वा चिठीमार्फत आफ्नो परोपकारी संस्थाको नम्बरसहित अनुरोध गर्नुहोस्। हामी त्यसलाई Charity Commission, OSCR (स्कटल्यान्ड) वा उत्तरी आयरल्यान्डको दर्तामा जाँच्छौँ।" },
+      { level: "Half", who: "दर्ता गर्नु नपर्ने साना परोपकारी संस्था (आम्दानी £5,000 भन्दा कम), र सशस्त्र सेनाको कल्याण वा परोपकारी कार्यक्रम", how: "इमेल वा चिठीमार्फत, तपाईं को हुनुहुन्छ भन्ने प्रमाणसहित अनुरोध गर्नुहोस्: उदाहरणका लागि समूहको नाममा रहेको बैंक स्टेटमेन्ट, वा सङ्गठनको चिठी।" },
+      { level: "Free", who: "नमुना कार्यक्रम", how: "हरेक मौसममा केही कार्यक्रम, जसले हामीसँग अहिलेसम्म उदाहरण नभएको प्रकारको कार्यक्रम देखाउँछन्, आयोजकको देखाउने अनुमतिमा मात्र छानिन्छन्। हामी हरेक नमुना कार्यक्रम हाम्रो वेबसाइटमा सूचीबद्ध गर्छौँ।" },
+      { level: "Full", who: "अरू सबै", how: "सामान्य मूल्य र सुरुवाती अफरहरू।" },
+    ],
+    notes: (c) => [
+      <><strong>आधा</strong> भनेको in2min2 को मूल्य वा शुल्कको आधा हो: उदाहरणका लागि Season {c.halfSeason}, वा प्रति अनलाइन अर्डर {c.halfFeePct}% + {c.halfFeePence}p।</>,
+      <>आधा र निःशुल्कमा पनि, अनलाइन बिक्रीमा Stripe को कार्ड शुल्क (करिब 1.5% + 20p) लाग्छ। यो Stripe को शुल्क हो, हाम्रो होइन, र हामी यसलाई माफ गर्न सक्दैनौँ।</>,
+    ],
+  },
+  s4: {
+    kicker: "4. निष्पक्षता, र कसरी अनुरोध गर्ने", h2: "हामी यसलाई कसरी निष्पक्ष राख्छौँ",
+    ticks: [
+      "सबैका लागि एउटै नियम। निर्णय कहिल्यै धर्म, जाति, राष्ट्रियता, लिङ्ग, उमेर, अपाङ्गता, वा तपाईंले कसलाई चिन्नुहुन्छ भन्ने कुरामा भर पर्दैन।",
+      "हामी हरेक निर्णय र त्यसको कारण अभिलेख गर्छौँ।",
+      "हामीले होइन भन्यौँ भने, किन भनेर बताउँछौँ। तपाईं थप जानकारीसहित फेरि अनुरोध गर्न सक्नुहुन्छ।",
+      "छुटहरू जोडिँदैनन्: सबैभन्दा राम्रो एउटा मात्र लागू हुन्छ।",
+    ],
+    askH: "5. कसरी अनुरोध गर्ने",
+    askPre: (c) => <>{c.mail} मा इमेल गर्नुहोस्, वा {c.address} मा हामीलाई चिठी लेख्नुहोस्, यसमा:</>,
+    askSteps: ["आयोजक वा परिवारको नाम;", "कार्यक्रम, र त्यसको मिति;", "माथिको कुन नियम लागू हुन्छ, र तपाईंको प्रमाण: परोपकारी संस्थाको नम्बर, वा तपाईं को हुनुहुन्छ भन्ने देखाउने चिठी वा स्टेटमेन्ट।"],
+    askPost: "हामी 5 कार्य दिनभित्र जवाफ दिन्छौँ। फेब्रुअरी 2027 देखि “शुल्क घटाउन अनुरोध गर्नुहोस्” फारम पनि हुनेछ।",
+    laterH: "6. पछि आउँदैछ: स्वचालित छुट",
+    later: (c) => [
+      <><strong>अर्को वर्ष उही कार्यक्रम:</strong> {c.sameAgain}% छुट, गत वर्षको पाहुना सूची र विवरण तयार राखिएको।</>,
+      <><strong>फेरि स्वागत छ:</strong> सशुल्क कार्यक्रमको 12 महिनाभित्र अर्को कार्यक्रममा {c.welcomeBack}% छुट।</>,
+      <>दुवै आफैँ लागू हुन्छन्, कोड टाइप गर्नु पर्दैन। श्रद्धाञ्जली कार्यक्रमलाई कहिल्यै अफर पठाइँदैन।</>,
+    ],
+    seeTerms: (link) => <>भुक्तानी र फिर्तीबारे हाम्रा {link} पनि हेर्नुहोस्।</>,
+  },
+};
+
+const SETS: Partial<Record<Lang, PricingWords>> = { en, ne };
+export const pricingWords = (lang: Lang): PricingWords => SETS[lang] ?? en;

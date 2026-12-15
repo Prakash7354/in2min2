@@ -37,3 +37,10 @@ export const helpHome = (lang: Lang = "en") => `${siteLang(lang).path}/help`;
 // The home page's other languages, for the switch in the top bar (only live ones).
 export const homeLangLinks = (here: Lang) =>
   SITE_LANGS.filter((l) => l.live).map((l) => ({ lang: l.code, name: l.name, href: homePath(l.code), here: l.code === here }));
+
+// A plain page in a language: pagePath("ne", "pricing") is "/ne/pricing", English "/pricing".
+export const pagePath = (lang: Lang, page: string) => `${siteLang(lang).path}/${page}`;
+
+// The top bar's language switch for a page that exists in every live language.
+export const pageLangLinks = (here: Lang, page: string) =>
+  SITE_LANGS.filter((l) => l.live).map((l) => ({ lang: l.code, name: l.name, href: pagePath(l.code, page), here: l.code === here }));

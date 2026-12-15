@@ -14,7 +14,7 @@ export function OpeningSoonBar({ lang = "en" }: { lang?: Lang }) {
   return (
     <p className="s-opening" role="status">
       <Icon name="bell" className="s-i" />{lang === "ne"
-        ? <span><strong>हामी छिट्टै खुल्दैछौँ।</strong> कुनै सुझाव वा चाँडै प्रयोग गर्न, कृपया <Link href="/contact" target="_blank">सम्पर्क गर्नुहोस्</Link>।</span>
+        ? <span><strong>हामी छिट्टै खुल्दैछौँ।</strong> कुनै सुझाव वा चाँडै प्रयोग गर्न, कृपया <Link href="/ne/contact" target="_blank">सम्पर्क गर्नुहोस्</Link>।</span>
         : <OpeningSoonWords />}
     </p>
   );
