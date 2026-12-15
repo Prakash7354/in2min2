@@ -22,6 +22,8 @@ Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks diff
 
 ## Now
 
+- [ ] **Anthropic key (created 15 Dec 2026): replace it by 15 March 2027** (every 90 days). 1. console.anthropic.com › Settings › API keys › create a new key. 2. Tell Claude Code "new key made"; it gives you the one `wrangler secret put` command. 3. Test the writer. 4. Delete the old key in the console. Credit limit £10 a month, auto-reload off. The key is **not yet stored in the Worker**: that is the next step.
+
 - [ ] **Automatic deletion (14 Dec 2026): practice mode.** 1. Run [0027_data_cleanup.sql](../supabase/migrations/0027_data_cleanup.sql): open it on your Mac, select everything (Cmd+A), copy (Cmd+C). Supabase › your project › **SQL Editor** › **New query** › paste › **Run** ("Success. No rows returned"). 2. Tell Claude Code to push. 3. Next morning, read the email "in2min2: data clean-up". 4. If the list looks right, say "switch deletion on" (before 23 December).
 
 - [x] **✓ Done 22 Nov (0014 run).** **Food needs on the reply form (22 Nov).** Built: guests can tick Vegetarian, Vegan, Halal, Gluten-free, Nut allergy or Dairy-free when they reply (optional; only the hosts see them). Replies shows the totals for the caterer, and "Copy the list" includes them. Hosts can switch it off in Settings (it starts off for memorials). **To make it save, run the database file [0014_food_needs.sql](../supabase/migrations/0014_food_needs.sql):** open it on your Mac, select everything (Cmd+A), copy (Cmd+C). Supabase › your project › **SQL Editor** › **New query** › paste › **Run**. You should see "Success. No rows returned." Tell Claude Code. Until then the question shows but the ticks aren't kept.
