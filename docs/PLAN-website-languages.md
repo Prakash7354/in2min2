@@ -57,3 +57,6 @@ Each translated article records the fingerprint of its English in `lib/i18n/{lan
 
 ## Open questions for the owner
 Order of Hindi and Punjabi after Nepali (who checks each is answered above).
+
+## Decision, 15 Dec 2026 (owner, a native Nepali reader)
+Nepali is **checked** (banner off): home, FAQs, prices, contact and the 46 help articles, read by the owner after the Gemini rounds. **Stop there for Nepali: no event-type pages, no more website pages**, so five to eight languages stay manageable; UK residents are expected to manage some English themselves or with family. Terms and privacy stay English. Words confirmed by the owner: फोटो ह्विल, फोटो वाल, नट (बदाम, काजु, ओखर आदि), सशुल्क प्लान, उहाँहरू for guests, डिभाइस / ब्राउजर / इन्स्टल, "तपाईं नेपालीमा पनि लेख्न सक्नुहुन्छ", जायज कारण, the English-is-legally-valid line. Next language's set is the same 50 pages (home, prices, contact, help index and 46 articles). Next: Ask AI answers from the translated help (stage 4).
