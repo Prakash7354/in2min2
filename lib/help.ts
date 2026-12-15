@@ -14,7 +14,7 @@ import type { IconName } from "@/components/icons";
 import type { DoKey } from "@/lib/do-now";
 import type { StepIconKey } from "@/components/site/step-icon";
 
-export const HELP_UPDATED = "14 December 2026";
+export const HELP_UPDATED = "15 December 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -168,7 +168,7 @@ export const ARTICLES: Article[] = [
   // ───────────── Words and AI ─────────────
   {
     slug: "write-with-ai", group: "words", title: "How to write your invitation words with AI",
-    summary: "Choose a language and a tone, tap Let the AI write, then check every word.",
+    summary: "Choose a language and a tone, tap Generate text, then check every word.",
     also: "artificial intelligence generate text writer",
     doNow: "words",
     next: { do: "Choose colours and style", to: "colours-and-style", icon: "palette" },
@@ -199,7 +199,7 @@ export const ARTICLES: Article[] = [
         "Tap any box and type. You can delete the AI’s words and write your own.",
         "Tap **Save**. Your changes show in the little card straight away.",
       ] },
-      { tip: "Your own words are never overwritten unless you tap **Let the AI write** again." },
+      { tip: "Your own words are never overwritten unless you tap **Generate text** again." },
       { p: "You can also pick **A blessing at the top**, or write **Your own line at the top**, for example a prayer or a favourite saying." },
     ],
     related: ["write-with-ai", "who-wrote-it"],
@@ -234,7 +234,7 @@ export const ARTICLES: Article[] = [
         "Tap **Invitation words**.",
         "Under **Language**, choose **English**, **Your language** or **Both**.",
         "If you choose your language, pick it from the list.",
-        "Tap **Let the AI write**.",
+        "Tap **Generate text**.",
       ] },
       { p: "**Ready now:** English and Nepali (in Nepali script or in English letters)." },
       { p: "**In beta:** Hindi and Punjabi (in their own script or in English letters), Gujarati, Bengali, Tamil, Tagalog, Polish, Romanian, Portuguese, Spanish and Italian. Beta means they are good but not perfect, so please ask someone who knows the language to read the words." },
