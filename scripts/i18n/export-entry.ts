@@ -89,7 +89,7 @@ function homeText(lang: Lang): string {
 function textOf(node: unknown): string {
   if (node === null || node === undefined || typeof node === "boolean") return "";
   if (typeof node === "string" || typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(textOf).join(" ");
+  if (Array.isArray(node)) return node.map(textOf).join("");
   if (typeof node === "object" && "props" in (node as Record<string, unknown>)) {
     const el = node as { type: unknown; props: { children?: unknown } };
     const inner = textOf(el.props?.children);
@@ -116,7 +116,7 @@ function pricingText(lang: Lang): string {
   lines.push(`## ${t.s1.h2}`, t.s1.lead, t.s1.offerH, t.s1.offerText, t.s1.start, t.s1.fromH3, ...t.s1.notes(c).map(textOf), t.s1.publicH3, ...t.s1.publicTicks(c).map(textOf), "");
   lines.push(`## ${t.s2.h2}`, ...t.s2.cards.flatMap((x) => [x.h, x.t]), "");
   lines.push(`## ${t.s3.h2}`, t.s3.lead, ...t.s3.rules.flatMap((r) => [`${t.s3.levels[r.level]}: ${r.who}`, r.how]), ...t.s3.notes(c).map(textOf), "");
-  lines.push(`## ${t.s4.h2}`, ...t.s4.ticks, t.s4.askH, textOf(t.s4.askPre(c)), ...t.s4.askSteps, t.s4.askPost, t.s4.laterH, ...t.s4.later(c).map(textOf), textOf(t.s4.seeTerms("the terms")));
+  lines.push(`## ${t.s4.h2}`, ...t.s4.ticks, t.s4.askH, textOf(t.s4.askPre(c)), ...t.s4.askSteps, t.s4.askPost, t.s4.laterH, ...t.s4.later(c).map(textOf), textOf(t.s4.seeTerms(lang === "ne" ? "सर्तहरू (अंग्रेजीमा)" : "terms")));
   return lines.join("\n");
 }
 
