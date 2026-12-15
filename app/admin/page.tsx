@@ -83,7 +83,7 @@ function Dashboard() {
   const [rows, setRows] = useState<Enquiry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Status>("new");
-  const [view, setView] = useState<"inbox" | "services">("inbox");
+  const [view, setView] = useState<"inbox" | "services" | "writers">("inbox");
 
   const [again, setAgain] = useState(0);
   const load = useCallback(() => setAgain((n) => n + 1), []);
@@ -134,12 +134,12 @@ function Dashboard() {
     <>
       {error && <Notice tone="warn">{error}</Notice>}
       <div role="tablist" aria-label="Admin sections" className="flex gap-2">
-        {([["inbox", "Inbox and totals"], ["services", "Connected services"]] as const).map(([k, label]) => (
+        {([["inbox", "Inbox and totals"], ["services", "Connected services"], ["writers", "AI writers"]] as const).map(([k, label]) => (
           <button key={k} role="tab" aria-selected={view === k} onClick={() => setView(k)}
             className={`min-h-11 rounded-full px-4 font-bold transition ${view === k ? "bg-ink text-white" : "bg-wash text-ink hover:bg-line"}`}>{label}</button>
         ))}
       </div>
-      {view === "services" ? <Services /> : <>
+      {view === "writers" ? <Writers /> : view === "services" ? <Services /> : <>
       {overview && <Totals o={overview} />}
 
       <section className="grid gap-3" aria-labelledby="enq-title">
@@ -302,6 +302,62 @@ function List({ title, rows, empty }: { title: string; rows: { key: string; n: n
 const STATE_STYLE: Record<string, string> = {
   live: "bg-emerald-100 text-emerald-900", check: "bg-amber-100 text-amber-900", planned: "bg-wash text-muted", waiting: "bg-amber-100 text-amber-900",
 };
+
+type WriterResult = { model: string; ms?: number; error?: string; copy?: Record<string, unknown> & { translation?: Record<string, string> } };
+type Compare = { keys: string[]; anthropic: WriterResult; gemini: WriterResult };
+
+function Writers() {
+  const [language, setLanguage] = useState("ne");
+  const [kind, setKind] = useState("birthday");
+  const [busy, setBusy] = useState(false);
+  const [out, setOut] = useState<Compare | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  async function compare() {
+    setBusy(true); setProblem(null); setOut(null);
+    const { data } = await supabase().auth.getSession();
+    const res = await fetch("/api/admin/compare-writers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token ?? ""}` },
+      body: JSON.stringify({ language, kind }),
+    }).catch(() => null);
+    setBusy(false);
+    if (!res?.ok) { setProblem("That didn't work. Check your signal and try again."); return; }
+    setOut((await res.json()) as Compare);
+  }
+  const pick = "min-h-11 rounded-xl border border-line bg-card px-3 text-[16px]";
+  return (
+    <section className="grid gap-3" aria-labelledby="wr-title">
+      <h2 id="wr-title" className="font-display text-2xl font-extrabold text-brand">AI writers side by side</h2>
+      <p className="text-[15px] text-muted">The same invitation facts, written by Haiku (Anthropic) and by Gemini (Google). Ask someone who reads the language which one reads better. Each press uses a little of the Anthropic credit.</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <select className={pick} value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Language">
+          {[["ne", "Nepali"], ["hi", "Hindi"], ["pa", "Punjabi"]].map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+        </select>
+        <select className={pick} value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Kind of event">
+          {[["birthday", "Birthday"], ["wedding", "Wedding"], ["memorial", "Memorial"]].map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+        </select>
+        <Button kind="brand" onClick={() => void compare()} disabled={busy}>{busy ? "Writing… (up to a minute)" : "Write with both"}</Button>
+      </div>
+      {problem && <Notice tone="warn">{problem}</Notice>}
+      {out && (
+        <div className="grid gap-3 md:grid-cols-2">
+          {([["Haiku (Anthropic)", out.anthropic], ["Gemini (Google)", out.gemini]] as const).map(([name, r]) => (
+            <article key={name} className="grid content-start gap-2 rounded-2xl border border-line bg-card p-4">
+              <h3 className="font-display text-lg font-bold">{name} <span className="text-sm font-normal text-muted">· {r.model}{r.ms ? ` · ${(r.ms / 1000).toFixed(1)} s` : ""}</span></h3>
+              {r.error ? <p className="text-[15px] text-red-700">{r.error}</p> : out.keys.map((k) => (
+                <div key={k} className="grid gap-1 border-t border-line pt-2">
+                  <p className="text-xs font-bold uppercase tracking-wide text-muted">{k.replace(/_/g, " ")}</p>
+                  <p className="whitespace-pre-line text-[15px]">{String(r.copy?.[k] ?? "")}</p>
+                  <p className="whitespace-pre-line text-[17px] leading-relaxed">{String(r.copy?.translation?.[k] ?? "")}</p>
+                </div>
+              ))}
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 function Services() {
   return (

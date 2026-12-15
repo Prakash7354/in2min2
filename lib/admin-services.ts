@@ -34,7 +34,10 @@ export const SERVICES: Service[] = [
     note: "Replies need the Worker secret RESEND_API_KEY. Sign-in codes already use it through Supabase." },
   { name: "Google Gemini", does: "The AI writer that suggests the words of an invitation.",
     login: "aistudio.google.com", url: "https://aistudio.google.com", cost: "Free quota for now. Turn billing on only after sign-in protects the writer.", state: "live",
-    note: "Worker secret GEMINI_API_KEY." },
+    note: "Worker secret GEMINI_API_KEY. The live writer is whichever the Worker setting AI_PROVIDER names (wrangler.jsonc)." },
+  { name: "Anthropic (Claude Haiku)", does: "The newer AI writer (and later the help chat). Pay as you go.",
+    login: "console.anthropic.com", url: "https://console.anthropic.com", cost: "Pay as you go from loaded credit: £10 a month limit, auto-reload off.", state: "check",
+    note: "Worker secret ANTHROPIC_API_KEY, made 15 Dec 2026: replace it by 15 March 2027." },
   { name: "Stripe", does: "Will take payment for plans. Card details never touch in2min2.",
     login: "dashboard.stripe.com", url: "https://dashboard.stripe.com", cost: "No monthly fee; UK cards about 1.5% + 20p each.", state: "planned",
     note: "Payments start from February 2027. Money totals will appear on the admin home once built." },
@@ -61,6 +64,7 @@ export const SERVICES: Service[] = [
 export const SECRET_NAMES: { name: string; for: string }[] = [
   { name: "SUPABASE_SECRET_KEY", for: "Nightly backup, the new-enquiry alert and the limit on guessing short codes" },
   { name: "ALERT_EMAIL", for: "Where the safety job's alert emails go" },
-  { name: "GEMINI_API_KEY", for: "The AI writer" },
+  { name: "GEMINI_API_KEY", for: "The AI writer (Google)" },
+  { name: "ANTHROPIC_API_KEY", for: "The AI writer (Anthropic)" },
   { name: "RESEND_API_KEY", for: "Sending your replies from /admin" },
 ];

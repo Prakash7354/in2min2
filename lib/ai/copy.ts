@@ -33,6 +33,9 @@ export const COPY_FIELDS = {
 // The Gemini model, unless the Worker's GEMINI_MODEL setting names another.
 export const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
+// The Anthropic model, unless the Worker's ANTHROPIC_MODEL setting names another.
+export const ANTHROPIC_MODEL = "claude-haiku-5-5";
+
 export type CopyKey = keyof typeof COPY_FIELDS;
 export type EventCopy = Record<CopyKey, string>;
 
