@@ -36,6 +36,8 @@ Checkers so far (owner, 15 Dec 2026): he reads Hindi himself; Nepali he can read
 
 **Before a review pass, see how much there is to read:** `node scripts/i18n/count.mjs ne` (or `hi`, `pa`) lists the pages built so far and a rough line count, by file, so a reviewer (him or Gemini) knows the size of the job and nothing is skipped. Re-run it as more pages are built.
 
+**The full list of pages to check, as English/translated address pairs:** `node scripts/i18n/urls.mjs ne` (or `hi`, `pa`) prints every pair, straight from the live list of help articles and which of home/pricing/contact are built — so it never drifts from what the owner is actually asked to send me corrections on. 15 Dec 2026, 50 pairs for Nepali (home, the help index, all 46 help articles, pricing, contact).
+
 **The Gemini prompt** (copy it, then paste in the English and the language's own text or page address where it says to). It covers any kind of page — a help article, the home page, pricing, or contact — not only help:
 
 > You are checking a [LANGUAGE] translation of a page on in2min2, a UK website that helps people create and share online invitations for events (weddings, birthdays, Nepali ceremonies such as Pasni and Bratabandha, Lhosar, memorials, and more). The readers are [LANGUAGE]-speaking families living in the UK and in [COUNTRY/REGION], of all ages, including people whose first language is [LANGUAGE] and who may find English difficult.
