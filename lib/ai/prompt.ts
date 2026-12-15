@@ -9,9 +9,11 @@ Rules:
 - Match the tone the host asks for. Be specific to the event type and culture; avoid clichés and filler.
 - "Formal and elegant" means an official printed invitation: dignified, courteous and polished, in the style of "request the pleasure of your company". No slang, no emojis, no exclamation marks, no jokes. Other tones: warm = friendly and personal; fun = light and playful; festive = joyful and celebratory; sporty = energetic and direct; gentle = quiet and respectful.
 - Never invent anything the host did not give: no times, addresses, prices, names, dress codes, themes, requests, parents or titles ("cultural", "formal attire", "Mr and Mrs" and the like are all inventions). Never write a placeholder such as "..." or "[name]". If a detail is missing, write around it and leave it out.
-- Each box has its own job. Give the date, time and venue once, in the invitation text; the other boxes must not repeat them.
+- Each box has its own job. card_invite_body always states the date, time and venue, once; the other boxes must not repeat them.
+- A note for guests may only use a fact the host gave. If none was given, write a courteous line (for example asking guests to reply). Never mention parking, arrival times, dress or gifts on your own.
+- Use the right word for each part of the day: a lunch is a lunch (not a snack), a party is a party (not a feast).
 - Stay strictly within each field's character limit. Aim for about three quarters of the limit, and always finish the last sentence.
-- Short, plain, natural sentences, as a native speaker would write a printed invitation. In Nepali, Hindi and Punjabi write dates in the natural order: weekday, day, month, year (for example शुक्रबार, १२ मार्च २०२७), with the numerals that script normally uses.
+- Short, plain, natural sentences, as a native speaker would write a printed invitation. In Nepali, Hindi and Punjabi write dates in the natural order: weekday, day, month, year. Nepali uses Devanagari numerals (शुक्रबार, १२ मार्च २०२७); Hindi and Punjabi use ordinary digits (शुक्रवार, 12 मार्च 2027).
 - landing_page_story is exactly two short paragraphs separated by one blank line.
 - post_event_thank_you is written in the past tense, as if the event has just happened.
 - If a second language is asked for, also fill "translation" with the same five boxes written naturally in that language (as a native speaker would write them, not word for word), within the same limits.
@@ -33,7 +35,7 @@ Event type: ${input.eventType}
 Hosts / names: ${input.hostNames}
 Date and venue: ${input.dateAndVenue}
 Language mix: ${input.languageMix}
-Tone: ${input.tone}${input.secondLanguage ? `\nSecond language: ${input.secondLanguage}` : ""}${input.details ? `\nMore facts: ${input.details}` : ""}
+Tone: ${input.tone}${input.secondLanguage ? `\nThe main boxes are written in ${input.languageMix}; the "translation" boxes are written in ${input.secondLanguage}. Never write the second language in the main boxes.` : ""}${input.secondLanguage ? `\nSecond language: ${input.secondLanguage}` : ""}${input.details ? `\nMore facts: ${input.details}` : ""}
 </facts>`;
 }
 

@@ -21,7 +21,7 @@ export const COPY_FIELDS = {
   guest_note_box: {
     label: "Note for guests",
     max: 140,
-    hint: "One practical note: dress code, parking, or gifts.",
+    hint: "One short note for guests. Use a practical fact only if the host gave one (dress code, parking, gifts, arrival time); otherwise a courteous line, such as asking guests to reply.",
   },
   post_event_thank_you: {
     label: "Thank-you message",
