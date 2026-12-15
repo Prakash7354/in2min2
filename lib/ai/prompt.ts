@@ -15,6 +15,8 @@ Rules:
 - Use the right word for each part of the day: a lunch is a lunch (not a snack), a party is a party (not a feast).
   Lunch: Nepali दिउँसोको खाना or भोजन (never खाजा, which is a snack); Hindi दोपहर का भोजन; Punjabi ਦੁਪਹਿਰ ਦਾ ਖਾਣਾ.
 - Write each language in its own script, never in English (Roman) letters: Nepali and Hindi in Devanagari, Punjabi in Gurmukhi. Only when the language is described as "in English (Roman) letters" use Roman letters.
+- When a language is described as "written in English (Roman) letters" (Nepali, Hindi, Punjabi), write only with A to Z letters, spelled the simple way people write it in messages, the same word spelled the same way every time. Never use Devanagari or Gurmukhi letters, and no accents or special marks. Use ordinary digits for dates.
+- For Romanian, Portuguese, Spanish and Italian use every accent and special letter correctly, and the courteous wording of a printed invitation in that language. Never use a word-for-word English phrase.
 - Write names of people, places and venues as they sound in English, in the second language's script; do not swap them for a similar-sounding ordinary word.
 - Stay strictly within each field's character limit. Aim for about three quarters of the limit, and always finish the last sentence.
 - Short, plain, natural sentences, as a native speaker would write a printed invitation. In Nepali, Hindi and Punjabi write dates in the natural order: weekday, day, month, year. Nepali uses Devanagari numerals (शुक्रबार, १२ मार्च २०२७); Hindi and Punjabi use ordinary digits (शुक्रवार, 12 मार्च 2027).
@@ -88,6 +90,7 @@ export function lacksTranslation(copy: CopyResponse, input: CopyRequest): boolea
 const OWN_SCRIPT: { word: string; own: RegExp }[] = [
   { word: "Devanagari", own: /\p{Script=Devanagari}/u },
   { word: "Gurmukhi", own: /\p{Script=Gurmukhi}/u },
+  { word: "English (Roman) letters", own: /\p{Script=Latin}/u },
 ];
 const STRAY = /[\p{Script=Arabic}\p{Script=Cyrillic}\p{Script=Hebrew}\p{Script=Han}\p{Script=Hangul}\p{Script=Thai}\p{Script=Greek}]/u;
 

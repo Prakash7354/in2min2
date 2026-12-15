@@ -331,7 +331,7 @@ function Writers() {
       <p className="text-[15px] text-muted">The same invitation facts, written by Gemini (Google, the first writer) and by Haiku (Anthropic, the back-up). A red line under a writer means the live checks would have sent that reply to the other writer. Each press uses a little credit from both.</p>
       <div className="flex flex-wrap items-center gap-2">
         <select className={pick} value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Language">
-          {[["ne", "Nepali"], ["hi", "Hindi"], ["pa", "Punjabi"]].map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+          {[["ne", "Nepali"], ["hi", "Hindi"], ["pa", "Punjabi"], ["hi-Latn", "Hindi (English letters)"], ["pa-Latn", "Punjabi (English letters)"], ["ro", "Romanian"], ["pt", "Portuguese"], ["es", "Spanish"], ["it", "Italian"]].map(([k, n]) => <option key={k} value={k}>{n}</option>)}
         </select>
         <select className={pick} value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Kind of event">
           {[["birthday", "Birthday"], ["wedding", "Wedding"], ["memorial", "Memorial"]].map(([k, n]) => <option key={k} value={k}>{n}</option>)}

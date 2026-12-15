@@ -27,7 +27,7 @@ export const QUESTIONS = [
   { q: "Do my guests need an app or an account?", a: "No. They open your link on any phone, tablet or computer. Only you, the host, sign in, with a code we email you." },
   { q: "Is there an app to download?", a: "You don’t need one. in2min2 works in your browser on a phone, tablet or computer, with nothing to download from a shop. If you like, you can add it to your home screen from your browser, so it opens like an app with its own icon, and take it off again by pressing and holding the icon. Your events stay in your account. Guests never install anything." },
   { q: "Which cultures and celebrations is it made for?", a: "Every culture. Weddings with mehndi, sangeet and haldi, Pasni (Annaprashan), Bratabandha, naming ceremonies, Lhosar, birthdays, Christmas, reunions and regimental days each come with their own questions, designs and ready-made words. For Diwali, Eid, Vaisakhi, Holi or Lunar New Year, choose a party or community event and name it your way." },
-  { q: "Which languages can I use?", a: "English and Nepali are ready, in Nepali script or in English letters. Hindi, Punjabi, Gujarati, Bengali, Tamil, Tagalog and Polish are in beta. You can put two languages on one invitation." },
+  { q: "Which languages can I use?", a: "English and Nepali are ready, in Nepali script or in English letters. Hindi and Punjabi (in their own script or in English letters), Gujarati, Bengali, Tamil, Tagalog, Polish, Romanian, Portuguese, Spanish and Italian are in beta. You can put two languages on one invitation." },
   { q: "Can I ask guests to reply by a certain date?", a: "Yes, and every invitation does it for you. The card says “Please reply by” with a date, right by the Reply button, and the page says it again above the reply buttons. We suggest a date from how far away your event is, and you can choose 3 days, 5 days, 1, 2 or 3 weeks or a month before, pick any date on the calendar, or leave it out. Anyone who says Maybe is asked for a firm answer by then. If someone opens the invitation after that date, it stays on the card with a note asking them to check with you before they reply, so your planning is respected." },
   { q: "Can I put “Daughter of / Son of” and the parents’ names on the invitation?", a: "Yes. For weddings and engagements there are two sides, “Daughter of” and “Son of”, each with the parents’ names, as on printed cards. Pasni, Bratabandha and birthdays have one, “Son of”, and you can change the words. It only appears for the events where it makes sense, and stays hidden until you type a name." },
   { q: "Can I print a programme for the day?", a: "Yes. It fills itself in from what you have typed: names, date, place, welcome words, programme and menu. It is four pages, to fold from one sheet of A4. Choose black and white, a gold line border with your colour, or, with some invitation designs, matching flowers, with or without calligraphy. Then print it or save it as a PDF." },
@@ -142,7 +142,7 @@ Birthdays, weddings and receptions, engagements, wedding anniversaries, Pasni (r
 
 ## Languages
 
-English and Nepali (Nepali script or English letters). Hindi, Punjabi, Gujarati, Bengali, Tamil, Tagalog and Polish are in beta. One invitation can show two languages.
+English and Nepali (Nepali script or English letters). Hindi and Punjabi (in their own script or in English letters), Gujarati, Bengali, Tamil, Tagalog, Polish, Romanian, Portuguese, Spanish and Italian are in beta. One invitation can show two languages.
 
 ## Prices (UK pounds)
 

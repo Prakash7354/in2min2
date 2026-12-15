@@ -237,7 +237,7 @@ export const ARTICLES: Article[] = [
         "Tap **Let the AI write**.",
       ] },
       { p: "**Ready now:** English and Nepali (in Nepali script or in English letters)." },
-      { p: "**In beta:** Hindi, Punjabi, Gujarati, Bengali, Tamil, Tagalog and Polish. Beta means they are good but not perfect, so please ask someone who knows the language to read the words." },
+      { p: "**In beta:** Hindi and Punjabi (in their own script or in English letters), Gujarati, Bengali, Tamil, Tagalog, Polish, Romanian, Portuguese, Spanish and Italian. Beta means they are good but not perfect, so please ask someone who knows the language to read the words." },
     ],
     related: ["write-with-ai", "write-your-own"],
   },

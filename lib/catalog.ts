@@ -1040,12 +1040,18 @@ export const LANGUAGES: { code: string; name: string; native: string; ready: boo
   { code: "ne", name: "Nepali", native: "नेपाली", ready: true, ai: "Nepali in Devanagari script", sample: "अ" },
   { code: "ne-Latn", name: "Nepali in English letters", native: "Nepali (Roman)", ready: true, ai: "Nepali written in English (Roman) letters", sample: "Aa" },
   { code: "hi", name: "Hindi", native: "हिन्दी", ready: false, ai: "Hindi in Devanagari script", sample: "अ" },
+  { code: "hi-Latn", name: "Hindi in English letters", native: "Hindi (Roman)", ready: false, ai: "Hindi written in English (Roman) letters, the way people spell it in messages", sample: "Aa" },
   { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", ready: false, ai: "Punjabi in Gurmukhi script", sample: "ਅ" },
+  { code: "pa-Latn", name: "Punjabi in English letters", native: "Punjabi (Roman)", ready: false, ai: "Punjabi written in English (Roman) letters, the way people spell it in messages", sample: "Aa" },
   { code: "gu", name: "Gujarati", native: "ગુજરાતી", ready: false, ai: "Gujarati", sample: "અ" },
   { code: "bn", name: "Bengali", native: "বাংলা", ready: false, ai: "Bengali", sample: "অ" },
   { code: "ta", name: "Tamil", native: "தமிழ்", ready: false, ai: "Tamil", sample: "அ" },
   { code: "tl", name: "Tagalog (Filipino)", native: "Tagalog", ready: false, ai: "Tagalog (Filipino)", sample: "Aa" },
   { code: "pl", name: "Polish", native: "Polski", ready: false, ai: "Polish", sample: "Ąa" },
+  { code: "ro", name: "Romanian", native: "Română", ready: false, ai: "Romanian (with the correct letters ă â î ș ț)", sample: "Șa" },
+  { code: "pt", name: "Portuguese", native: "Português", ready: false, ai: "Portuguese (plain wording understood in both Portugal and Brazil)", sample: "Ãa" },
+  { code: "es", name: "Spanish", native: "Español", ready: false, ai: "Spanish (plain wording understood in both Spain and Latin America)", sample: "Ñá" },
+  { code: "it", name: "Italian", native: "Italiano", ready: false, ai: "Italian", sample: "Àa" },
 ];
 
 export function language(code: string | undefined) {
