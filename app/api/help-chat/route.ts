@@ -1,11 +1,11 @@
 // /api/help-chat (15 Dec 2026): the help chat on /help.
 //   GET   {on: boolean}: is the chat switched on (the Worker setting HELP_CHAT
 //         is "on" and the Anthropic key is set)? The chat button shows only then.
-//   POST  {messages: [{role, content}]}: the last few turns; answers with plain
+//   POST  {messages: [{role, content}], lang?: "ne"}: the last few turns; answers with plain
 //         text streamed as it is written. Counted per visitor first
 //         (0031_help_chat_limit.sql). Nothing said is stored by us.
 
-import { askHelper, helpChatOn, readTurns, takeQuestion } from "@/lib/ai/help-chat";
+import { askHelper, helpChatOn, readLang, readTurns, takeQuestion } from "@/lib/ai/help-chat";
 
 const reply = (error: string, status: number) => Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 const CONTACT = "Please use Talk to a person to write to us.";
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   if (allowed === "error") return reply(`The helper isn't available just now. ${CONTACT}`, 503);
 
   try {
-    return new Response(await askHelper(turns), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+    return new Response(await askHelper(turns, readLang(body)), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
   } catch {
     return reply(`The helper is busy. Please try again in a minute. ${CONTACT}`, 502);
   }

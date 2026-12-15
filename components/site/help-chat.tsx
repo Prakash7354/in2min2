@@ -7,6 +7,7 @@
 // already written in, so the owner sees the context in /admin. Nothing said here
 // is kept on our side, and the chat is forgotten when the page is closed.
 
+import { usePathname } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import AppLink from "@/components/site/app-link";
@@ -15,7 +16,27 @@ const MARK = "[[PERSON]]";
 export const HANDOVER_KEY = "in2min2.handover";
 type Turn = { role: "user" | "assistant"; text: string; person?: boolean };
 
-const STARTERS = ["How do I send my invitation?", "How much does it cost?", "How do guests add photos?"];
+// The window's own words. On the Nepali pages (/ne...) the chat is in Nepali; the answers come from the Nepali help articles.
+const WORDS = {
+  en: {
+    starters: ["How do I send my invitation?", "How much does it cost?", "How do guests add photos?"],
+    nudge: "Questions? Ask me.", fab: "Ask AI", fabLabel: "Ask the in2min2 helper", dialog: "in2min2 helper", title: "in2min2 helper", close: "Close the helper", hideNudge: "Hide this",
+    hello: "Hello! I’m the in2min2 helper, an AI. Ask me how to do something. I can’t see your account.", thinking: "Thinking…", writing: "Writing",
+    person: "Talk to a person", placeholder: "Type your question", questionLabel: "Your question", send: "Send",
+    foot: "AI can be wrong. Please don’t type passwords or personal details.",
+    failed: "That didn’t send. Please check your signal and try again, or talk to a person.", stopped: "The answer stopped part-way. Please try again, or talk to a person.",
+    contact: "/contact",
+  },
+  ne: {
+    starters: ["निमन्त्रणा कसरी पठाउने?", "यसको मूल्य कति पर्छ?", "पाहुनाले फोटो कसरी थप्छन्?"],
+    nudge: "प्रश्न छ? मलाई सोध्नुहोस्।", fab: "AI लाई सोध्नुहोस्", fabLabel: "in2min2 सहयोगीलाई सोध्नुहोस्", dialog: "in2min2 सहयोगी", title: "in2min2 सहयोगी", close: "सहयोगी बन्द गर्नुहोस्", hideNudge: "यो लुकाउनुहोस्",
+    hello: "नमस्ते! म in2min2 सहयोगी हुँ, एक AI। कुनै काम कसरी गर्ने भनेर मलाई सोध्नुहोस्। म तपाईंको खाता देख्न सक्दिनँ।", thinking: "सोच्दै छु…", writing: "लेख्दै छु",
+    person: "व्यक्तिसँग कुरा गर्नुहोस्", placeholder: "आफ्नो प्रश्न लेख्नुहोस्", questionLabel: "तपाईंको प्रश्न", send: "पठाउनुहोस्",
+    foot: "AI ले गल्ती गर्न सक्छ। कृपया पासवर्ड वा व्यक्तिगत विवरण नलेख्नुहोस्।",
+    failed: "यो पठाइएन। कृपया सिग्नल जाँचेर फेरि प्रयास गर्नुहोस्, वा व्यक्तिसँग कुरा गर्नुहोस्।", stopped: "जवाफ बीचमै रोकियो। कृपया फेरि प्रयास गर्नुहोस्, वा व्यक्तिसँग कुरा गर्नुहोस्।",
+    contact: "/ne/contact",
+  },
+} as const;
 
 // What the visitor sees: the marker taken out (also when only half of it has arrived).
 function clean(text: string): { text: string; person: boolean } {
@@ -51,6 +72,8 @@ function AiSpark({ size = 26 }: { size?: number }) {
 const NUDGE_KEY = "in2min2.chat.nudge";
 
 export function HelpChat() {
+  const lang = (usePathname() ?? "").startsWith("/ne") ? "ne" : "en";
+  const w = WORDS[lang];
   const [on, setOn] = useState(false);
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -97,12 +120,12 @@ export function HelpChat() {
     const res = await fetch("/api/help-chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(-7).map((t) => ({ role: t.role, content: t.role === "assistant" ? clean(t.text).text || "…" : t.text })) }),
+      body: JSON.stringify({ lang, messages: history.slice(-7).map((t) => ({ role: t.role, content: t.role === "assistant" ? clean(t.text).text || "…" : t.text })) }),
     }).catch(() => null);
     if (!res?.ok || !res.body) {
       const j = res ? ((await res.json().catch(() => ({}))) as { error?: string }) : {};
       setTurns(history);
-      setProblem(j.error ?? "That didn’t send. Please check your signal and try again, or talk to a person.");
+      setProblem(j.error ?? w.failed);
       setBusy(false);
       return;
     }
@@ -118,10 +141,10 @@ export function HelpChat() {
         setTurns([...history, { role: "assistant", text: c.text, person: c.person }]);
       }
     } catch {
-      setProblem("The answer stopped part-way. Please try again, or talk to a person.");
+      setProblem(w.stopped);
     }
     setBusy(false);
-  }, [busy, turns]);
+  }, [busy, turns, lang, w]);
 
   // Leaves the question and answer for the contact form, then the link opens it.
   function saveHandover() {
@@ -136,48 +159,48 @@ export function HelpChat() {
     <>
       {!open && nudge && (
         <div className="s-chat-nudge" role="status">
-          <button type="button" className="s-chat-nudge-ask" onClick={() => { hideNudge(); setOpen(true); }}>Questions? Ask me.</button>
-          <button type="button" className="s-chat-nudge-x" onClick={hideNudge} aria-label="Hide this"><Icon name="close" /></button>
+          <button type="button" className="s-chat-nudge-ask" onClick={() => { hideNudge(); setOpen(true); }}>{w.nudge}</button>
+          <button type="button" className="s-chat-nudge-x" onClick={hideNudge} aria-label={w.hideNudge}><Icon name="close" /></button>
         </div>
       )}
       {!open && (
-        <button type="button" className="s-chat-fab" onClick={() => { hideNudge(); setOpen(true); }} aria-label="Ask the in2min2 helper">
-          <AiSpark /> Ask AI
+        <button type="button" className="s-chat-fab" onClick={() => { hideNudge(); setOpen(true); }} aria-label={w.fabLabel}>
+          <AiSpark /> {w.fab}
         </button>
       )}
       {open && (
-        <section className="s-chat" role="dialog" aria-label="in2min2 helper">
+        <section className="s-chat" role="dialog" aria-label={w.dialog}>
           <header className="s-chat-head">
-            <span><AiSpark size={28} /> in2min2 helper <small>AI</small></span>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close the helper"><Icon name="close" /></button>
+            <span><AiSpark size={28} /> {w.title} <small>AI</small></span>
+            <button type="button" onClick={() => setOpen(false)} aria-label={w.close}><Icon name="close" /></button>
           </header>
           <div className="s-chat-body" aria-live="polite">
-            <p className="s-chat-bot">Hello! I’m the in2min2 helper, an AI. Ask me how to do something. I can’t see your account.</p>
+            <p className="s-chat-bot">{w.hello}</p>
             {turns.length === 0 && (
               <div className="s-chat-starters">
-                {STARTERS.map((s) => <button key={s} type="button" onClick={() => void ask(s)}>{s}</button>)}
+                {w.starters.map((s) => <button key={s} type="button" onClick={() => void ask(s)}>{s}</button>)}
               </div>
             )}
             {turns.map((t, i) => t.role === "user"
               ? <p key={i} className="s-chat-me">{t.text}</p>
               : (
                 <div key={i} className="s-chat-bot">
-                  {t.text ? <p>{rich(t.text)}</p> : <p className="s-chat-dots" aria-label="Writing"><AiSpark size={22} /> Thinking…</p>}
-                  {t.person && !busy && <AppLink className="s-chat-person" href="/contact" onClick={saveHandover}><Icon name="user" className="s-i" /> Talk to a person</AppLink>}
+                  {t.text ? <p>{rich(t.text)}</p> : <p className="s-chat-dots" aria-label={w.writing}><AiSpark size={22} /> {w.thinking}</p>}
+                  {t.person && !busy && <AppLink className="s-chat-person" href={w.contact} onClick={saveHandover}><Icon name="user" className="s-i" /> {w.person}</AppLink>}
                 </div>
               ))}
             {problem && <p className="s-chat-problem" role="alert"><Icon name="alert" className="s-i" /> {problem}</p>}
             <div ref={end} />
           </div>
           <form className="s-chat-form" onSubmit={(e) => { e.preventDefault(); void ask(text); }}>
-            <textarea ref={input} rows={1} value={text} maxLength={500} placeholder="Type your question" aria-label="Your question"
+            <textarea ref={input} rows={1} value={text} maxLength={500} placeholder={w.placeholder} aria-label={w.questionLabel}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void ask(text); } }} />
-            <button type="submit" disabled={busy || !text.trim()} aria-label="Send"><Icon name="next" /></button>
+            <button type="submit" disabled={busy || !text.trim()} aria-label={w.send}><Icon name="next" /></button>
           </form>
           <p className="s-chat-foot">
-            AI can be wrong. Please don’t type passwords or personal details.{" "}
-            <AppLink href="/contact" onClick={saveHandover}>Talk to a person</AppLink>
+            {w.foot}{" "}
+            <AppLink href={w.contact} onClick={saveHandover}>{w.person}</AppLink>
           </p>
         </section>
       )}

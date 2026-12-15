@@ -2,6 +2,8 @@
 // answer how-to questions from one fetch. Made from the same data as the help pages (lib/help.ts), so it never drifts.
 
 import { ARTICLES, GROUPS, HELP_EMAIL, HELP_UPDATED, bodyOf, type Block } from "@/lib/help";
+import { localArticles, localGroups } from "@/lib/i18n/help";
+import { helpPath, type Lang } from "@/lib/i18n/locales";
 import { llmsText } from "@/lib/site-facts";
 
 const SITE = "https://in2min2.com";
@@ -16,6 +18,18 @@ function blockText(b: Block): string {
   if ("warn" in b) return `Note: ${clean(b.warn)}`;
   if ("qr" in b) return clean(b.caption);
   return b.table.map((r) => r.map(clean).join(" | ")).join("\n");
+}
+
+// The help library in one language for the help chat (a language with no pack, or an article not yet translated, falls back to English).
+// Links point at that language's own help pages.
+export function helpLibraryText(lang: Lang, now: number): string {
+  const articles = localArticles(lang);
+  return localGroups(lang).map((g) => {
+    const list = articles.filter((a) => a.group === g.key);
+    if (!list.length) return "";
+    const text = list.map((a) => `### ${a.title}\n${SITE}${helpPath(a.english ? "en" : lang, a.slug)}\n\n${a.summary}\n\n${bodyOf(a, now).map(blockText).join("\n\n")}`).join("\n\n");
+    return `## ${g.title}\n\n${text}`;
+  }).filter(Boolean).join("\n\n");
 }
 
 export function llmsFullText(now: number): string {
