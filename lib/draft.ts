@@ -16,7 +16,7 @@ import {
   STARTING_MUSIC,
   STARTING_RING,
   ringForMemorial,
-  eventType, heroMotionOf, isStationery, lightOnly, language, ORGANISER_TYPES, paletteFor, plan, togglesFor,
+  eventType, heroMotionOf, isStationery, lightOnly, darkOnly, language, ORGANISER_TYPES, paletteFor, plan, togglesFor,
   type CoverFit, type EffectKey, type HeroMotion, type Parking, type PhotoStyle, type PlanKey, type Scale, type Template, type TextStyle, type ToggleKey,
 } from "@/lib/catalog";
 import { replyByOf, shortDate } from "@/lib/reply-by";
@@ -378,6 +378,7 @@ function readablePalette(d: Draft) {
   const pal = paletteFor(d.palette, d.customColor);
   const bd = isStationery(d.border) ? undefined : backdropOf(d.backdrop);   // a painted design brings its own background
   if (lightOnly(d.border) && pal.dark) return paletteFor(eventType(d.eventType)?.palette ?? "heirloom_ivory", d.customColor);
+  if (darkOnly(d.border) && !pal.dark) return paletteFor("dhaka_slate", d.customColor);
   return bd && !!pal.dark !== bd.dark ? paletteFor(bd.palette, d.customColor) : pal;
 }
 

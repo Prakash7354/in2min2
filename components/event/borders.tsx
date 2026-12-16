@@ -518,6 +518,32 @@ function WovenDhaka() {
   );
 }
 
+// Dhaka ribbons (16 Dec 2026): the owner's own picture, cut into three see-through pieces
+// (scripts/art/dhaka-ribbon-frame.mjs). The top and bottom keep their shape; the middle stretches.
+function DhakaRibbons() {
+  return (
+    <>
+      <span className="ev-dkr ev-dkrMid" />
+      <span className="ev-dkr ev-dkrTop" />
+      <span className="ev-dkr ev-dkrBottom" />
+    </>
+  );
+}
+
+// Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
+// (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
+function DhakaFrame() {
+  return (
+    <>
+      <span className="ev-dkf ev-dkfRail" />
+      <span className="ev-dkf ev-dkfSide ev-dkfSideL" />
+      <span className="ev-dkf ev-dkfSide ev-dkfSideR" />
+      <span className="ev-dkf ev-dkfTop" />
+      <span className="ev-dkf ev-dkfBottom" />
+    </>
+  );
+}
+
 // Carved window (owner, 9 Dec 2026: "vintage ankhi jhyal ... slightly modern"): a carved walnut and gold
 // window frame in a lighter graphic style, top and bottom pieces (scripts/art/jhyal-frame.mjs), a fine
 // frame, and a faint carved lattice worked into the paper that fades out behind the words.
@@ -1709,6 +1735,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   marigold_toran: MarigoldToran,
   himalayan_blooms: HimalayanBlooms,
   woven_dhaka: WovenDhaka,
+  dhaka_ribbons: DhakaRibbons,
+  dhaka_frame: DhakaFrame,
   carved_window: CarvedWindow,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,

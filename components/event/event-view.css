@@ -3343,3 +3343,22 @@ button.ev-btn { cursor: pointer; }
   .ev-tv[data-cheers="bottom"] .ev-tvPhoneAdd { bottom: calc(var(--band) + 12px); }
   .ev-tv[data-cheers="right"] .ev-tvPhoneAdd { left: calc((100% - var(--side) - 3vw) / 2); }
 }
+
+/* ── Dhaka ribbons and Dhaka frame (16 Dec 2026) ── */
+.ev-root:is([data-border="dhaka_ribbons"], [data-border="dhaka_frame"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root[data-border="dhaka_ribbons"] { --bt: 0.3; --bb: 0.3; --side: 11cqi; }
+.ev-root[data-border="dhaka_frame"] { --bt: 0.22; --bb: 0.24; --side: 11cqi; }
+.ev-dkr, .ev-dkf { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.ev-dkrTop { top: 0; aspect-ratio: 1248 / 717; background-image: url(/art/frames/dhaka-ribbon-top.webp); }
+.ev-dkrMid { top: 57.4cqi; bottom: 59.7cqi; background-image: url(/art/frames/dhaka-ribbon-mid.webp); }
+.ev-dkrBottom { bottom: 0; aspect-ratio: 1248 / 746; background-image: url(/art/frames/dhaka-ribbon-bottom.webp); }
+.ev-dkfRail { inset: 2.05cqi; border: 0.4cqi solid #b89344; }
+.ev-dkfRail::after { content: ""; position: absolute; inset: 0.9cqi; border: 0.16cqi solid #b89344; }
+.ev-dkfTop { top: 0; aspect-ratio: 390 / 132; background-image: url(/art/frames/dhaka-frame-top.svg); }
+.ev-dkfBottom { bottom: 0; aspect-ratio: 390 / 132; background-image: url(/art/frames/dhaka-frame-bottom.svg); }
+.ev-dkfSide { top: 33.8cqi; bottom: 33.8cqi; width: 6.67cqi; right: auto; background-image: url(/art/frames/dhaka-frame-side.svg); background-size: 100% auto; background-repeat: no-repeat round; }
+.ev-dkfSideL { left: 3.08cqi; }
+.ev-dkfSideR { left: auto; right: 3.08cqi; }
+/* The art takes room at the sides, so the date is set tighter (SATURDAY stays off the line). */
+.ev-root:is([data-border="dhaka_ribbons"], [data-border="dhaka_frame"]) .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
+.ev-root:is([data-border="dhaka_ribbons"], [data-border="dhaka_frame"]) .ev-dateSide small { letter-spacing: 0.08em; }

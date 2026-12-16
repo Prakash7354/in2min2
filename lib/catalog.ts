@@ -58,11 +58,11 @@ export const EVENT_TYPES: EventType[] = [
   { key: "birthday", tag: "popular", label: "Birthday", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: true, sensitive: false,
     line: "Any age, any size", starLabel: "The birthday person", palette: "birthday_blooms", textStyle: "party_script", borders: ["birthday_blooms", "gold_flower_frame", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "pasni", tag: "popular", label: "Pasni (rice feeding)", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
-    line: "Baby's first rice", starLabel: "The child", palette: "marigold_cascade", textStyle: "brush_script", borders: ["marigold_cascade", "marigold_toran", "gold_filigree", "marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Formal and elegant" },
+    line: "Baby's first rice", starLabel: "The child", palette: "marigold_cascade", textStyle: "brush_script", borders: ["marigold_cascade", "marigold_toran", "dhaka_frame", "gold_filigree", "marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "party", label: "Party", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: false, sensitive: false,
     line: "House-warming, get-together", starLabel: "Who it's for", palette: "citrus", textStyle: "playful", borders: ["birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "confetti", "bunting", "balloons", "stars", "sunburst"], photoStyle: "hero", tone: "Formal and elegant" },
   { key: "ceremony", label: "Family ceremony", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
-    line: "Puja, naming, blessing", starLabel: "Who it's for", palette: "saffron", textStyle: "heritage", borders: ["gold_filigree", "woven_dhaka", "marigold", "mandala", "imperial_gold", "royal", "dhaka", "ornate"], photoStyle: "arch", tone: "Formal and elegant" },
+    line: "Puja, naming, blessing", starLabel: "Who it's for", palette: "saffron", textStyle: "heritage", borders: ["gold_filigree", "woven_dhaka", "dhaka_frame", "marigold", "mandala", "imperial_gold", "royal", "dhaka", "ornate"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "wedding", tag: "popular", label: "Wedding", scale: "celebration", theme: "classic", toggles: { gift_registry: true, guestbook: true }, repeatsYearly: true, sensitive: false,
     line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "gold_flower_frame", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "mandala", "fine_line"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "engagement", label: "Engagement", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: false, sensitive: false,
@@ -70,28 +70,28 @@ export const EVENT_TYPES: EventType[] = [
   { key: "anniversary", label: "Wedding anniversary", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
     line: "Silver, golden or any year", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "gold_flower_frame", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "art_deco", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "bratabandha", label: "Bratabandha", scale: "celebration", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
-    line: "Sacred thread ceremony", starLabel: "The boy", palette: "saffron", textStyle: "heritage", borders: ["gold_filigree", "woven_dhaka", "imperial_gold", "mandala", "royal", "marigold", "dhaka", "ornate"], photoStyle: "arch", tone: "Formal and elegant" },
+    line: "Sacred thread ceremony", starLabel: "The boy", palette: "saffron", textStyle: "heritage", borders: ["gold_filigree", "woven_dhaka", "dhaka_frame", "imperial_gold", "mandala", "royal", "marigold", "dhaka", "ornate"], photoStyle: "arch", tone: "Formal and elegant" },
   { key: "reunion", tag: "new", label: "Reunion or regimental day", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
     line: "Old comrades, classmates, family", starLabel: "Who's coming together", palette: "regimental", textStyle: "formal", borders: ["laurel", "carved_window", "khukuri", "fine_line", "art_deco", "bunting", "dhaka"], photoStyle: "hero", tone: "Formal and elegant" },
   { key: "corporate", label: "Corporate event", scale: "celebration", theme: "modern", toggles: { sponsors: true }, repeatsYearly: true, sensitive: false,
     line: "Dinner, launch, awards", starLabel: "The organisation", palette: "executive_blue", textStyle: "executive", borders: ["executive", "carved_window", "fine_line", "imperial_gold", "art_deco", "gold_crown", "golden_leaves", "none", "stars"], photoStyle: "hero", tone: "Formal and elegant" },
   { key: "mela", tag: "soon", soonNote: "Ticket and parking sales arrive in February. You can make the page now.", label: "Mela / festival", scale: "community", theme: "festive",
     toggles: { rsvp: false, tickets: true, stalls: true, parking: true, sponsors: true }, repeatsYearly: true, sensitive: false,
-    line: "Stalls, food, music, parking", starLabel: "The festival", palette: "festival_rainbow", textStyle: "bold", borders: ["rainbow", "woven_dhaka", "bunting", "sunburst", "dhaka", "confetti", "marigold"], photoStyle: "hero", tone: "Formal and elegant" },
+    line: "Stalls, food, music, parking", starLabel: "The festival", palette: "festival_rainbow", textStyle: "bold", borders: ["rainbow", "woven_dhaka", "dhaka_ribbons", "bunting", "sunburst", "dhaka", "confetti", "marigold"], photoStyle: "hero", tone: "Formal and elegant" },
   { key: "sport", tag: "soon", soonNote: "Teams, the draw and live scores arrive in March. You can make the page now.", label: "Sports tournament", scale: "community", theme: "sport",
     toggles: { rsvp: false, tickets: true, team_entries: true, stalls: true, parking: true, sponsors: true, live_scores: true }, repeatsYearly: true, sensitive: false,
     line: "Teams, draw, fixtures, live scores", starLabel: "The tournament", palette: "pitch_green", textStyle: "bold", borders: ["stadium_lights", "football_ribbons", "stripes", "pitch", "laurel", "bunting", "sunburst"], photoStyle: "hero", tone: "Formal and elegant" },
   { key: "charity", label: "Charity or fundraiser", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
     line: "Walks, dinners, appeals", starLabel: "The cause", palette: "garden_green", textStyle: "contemporary", borders: ["carved_window", "vines", "rainbow", "sunburst", "floral", "bunting"], photoStyle: "hero", tone: "Formal and elegant" },
   { key: "community", label: "Community event", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
-    line: "Dashain, Teej, cultural show", starLabel: "The event", palette: "dhaka", textStyle: "heritage", borders: ["woven_dhaka", "carved_window", "dhaka", "bunting", "rainbow", "marigold", "sunburst", "khukuri"], photoStyle: "hero", tone: "Formal and elegant" },
+    line: "Dashain, Teej, cultural show", starLabel: "The event", palette: "dhaka", textStyle: "heritage", borders: ["woven_dhaka", "dhaka_ribbons", "dhaka_frame", "carved_window", "dhaka", "bunting", "rainbow", "marigold", "sunburst", "khukuri"], photoStyle: "hero", tone: "Formal and elegant" },
   { key: "memorial", tag: "new", label: "Memorial or funeral", scale: "celebration", theme: "classic", toggles: { guestbook: true, countdown: false }, repeatsYearly: false, sensitive: true,
     line: "Funeral, prayers, remembrance", starLabel: "In memory of", palette: "calm", textStyle: "formal", borders: ["fine_line", "laurel", "golden_leaves", "khukuri", "vines", "none"], photoStyle: "arch", tone: "Gentle and respectful" },
   // Festive season (owner, 14 Nov 2026: seasonal designs to show off the festive launch; 0004)
   { key: "christmas", tag: "new", label: "Christmas party", scale: "personal", theme: "festive", toggles: {}, repeatsYearly: true, sensitive: false,
     line: "Family, friends or work", starLabel: "Who it's for", palette: "christmas_ivory", textStyle: "calligraphy", borders: ["christmas_bow", "christmas_presents", "christmas_candles", "golden_poinsettia", "winter_poinsettia", "christmas_greenery", "gold_branches", "snowflakes", "stars", "floral", "bunting"], photoStyle: "arch", tone: "Formal and elegant" }, // no snow by default: the Christmas bow is calm, printed-card luxury (6 Dec 2026)
   { key: "new-year", tag: "new", label: "New Year’s Eve party", scale: "personal", theme: "festive", toggles: {}, repeatsYearly: true, sensitive: false,
-    line: "Countdown to midnight", starLabel: "Who it's for", palette: "new_year_navy", textStyle: "contemporary", borders: ["night_fireworks", "fireworks", "gold_line_blooms", "stars", "art_deco", "confetti"], photoStyle: "arch", tone: "Formal and elegant", effect: "fireworks" },
+    line: "Countdown to midnight", starLabel: "Who it's for", palette: "new_year_navy", textStyle: "contemporary", borders: ["night_fireworks", "dhaka_ribbons", "fireworks", "gold_line_blooms", "stars", "art_deco", "confetti"], photoStyle: "arch", tone: "Formal and elegant", effect: "fireworks" },
   { key: "lhosar", tag: "new", label: "Lhosar celebration", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
     line: "Tamu, Sonam or Gyalpo Lhosar", starLabel: "The celebration", palette: "himalayan_blooms", textStyle: "copperplate", borders: ["himalayan_blooms", "prayer_flags", "lali_gurans", "dhaka", "bunting", "marigold"], photoStyle: "hero", tone: "Formal and elegant", effect: "petals" },
 ];
@@ -428,6 +428,8 @@ export const PALETTES: Palette[] = [
     party: ["#F3C969", "#E8B04B", "#FFF3E8", "#FF7AB6", "#7A5CFF"] },
   { key: "indigo_gold", tag: "new", name: "Indigo & Gold", family: "Nepali and South Asian", dark: true, bg: "#261A6B", main: "#F3C969", onMain: "#170F45", accent: "#E8B04B", onAccent: "#170F45", soft: "#1D1454", ink: "#FFF6E0", muted: "#D4CCF5",
     party: ["#F3C969", "#E8B04B", "#FFF6E0", "#8C7CFF", "#FF7AB6"] },
+  { key: "dhaka_slate", tag: "new", name: "Slate & Gold", family: "Nepali and South Asian", dark: true, bg: "#2F3866", bg2: "#434E7C", main: "#F3CB66", onMain: "#1B2250", accent: "#F0A080", onAccent: "#1B2250", soft: "#2B3362", ink: "#FFFFFF", muted: "#E0E4F5",
+    party: ["#F3CB66", "#F0A080", "#FFFFFF", "#C23A56", "#3D9AA0", "#8C9AD8"] },
   { key: "dhaka", name: "Dhaka Red", family: "Nepali and South Asian", bg: "#FFF8F0", main: "#A8201A", onMain: "#FFFFFF", accent: "#E39B2D", onAccent: "#1B1B1B", soft: "#F2E3CF", ink: "#1B1B1B", muted: "#5E534A",
     party: ["#A8201A", "#1B1B1B", "#E39B2D", "#F2E3CF", "#7A5C2E"] },
   { key: "saffron", name: "Saffron & Maroon", family: "Nepali and South Asian", bg: "#FFF7EA", main: "#7A1F2B", onMain: "#FFFFFF", accent: "#F08A24", onAccent: "#2A0E12", soft: "#FBE3C1", ink: "#2A0E12", muted: "#6B4F44" },
@@ -682,18 +684,21 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "gold_filigree" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "bubbly_blooms" | "bubbly_roses" | "gold_balloons" | "lantern_gifts" | "marigold_cascade" | "marigold_toran" | "himalayan_blooms" | "woven_dhaka" | "carved_window" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
+  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "gold_filigree" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "bubbly_blooms" | "bubbly_roses" | "gold_balloons" | "lantern_gifts" | "marigold_cascade" | "marigold_toran" | "himalayan_blooms" | "woven_dhaka" | "dhaka_frame" | "dhaka_ribbons" | "carved_window" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
   | "football_ribbons" | "stadium_lights";
 
 // Flagship designs (owner, 6 Dec 2026): printed-stationery quality. With one of these
 // borders the words take the stationery layout: script title with its last word in spaced
 // capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
 // block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
-export const STATIONERY_BORDERS: BorderKey[] = ["gold_filigree", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms", "woven_dhaka", "carved_window"];
+export const STATIONERY_BORDERS: BorderKey[] = ["gold_filigree", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms", "woven_dhaka", "carved_window", "dhaka_frame", "dhaka_ribbons"];
 // Painted borders that are drawn for light paper: only light colour sets and no painted background go with them, so the
 // words always read (owner, 9 Dec 2026). The others (marigold, Himalayan, the party borders) also have dark looks.
 export const LIGHT_ONLY_BORDERS: BorderKey[] = ["gold_filigree", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "christmas_bow", "woven_dhaka", "carved_window"];
 export const lightOnly = (border: string) => (LIGHT_ONLY_BORDERS as string[]).includes(border);
+// Drawn for deep colours (Dhaka ribbons, 16 Dec 2026): only dark colour sets go with it.
+export const DARK_ONLY_BORDERS: BorderKey[] = ["dhaka_ribbons"];
+export const darkOnly = (border: string) => (DARK_ONLY_BORDERS as string[]).includes(border);
 export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; premium?: boolean }[] = [
@@ -716,6 +721,8 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "marigold_toran", tag: "new", premium: true, name: "Marigold toran", line: "A festive toran of looping marigold garlands with crimson rhododendron, pink lotus and ferns across the top, tasselled strands down both sides and a bouquet of marigolds round a lotus in each bottom corner: Pasni, naming days, pujas and family ceremonies; shows well on cream and deep red" },
   { key: "himalayan_blooms", tag: "new", premium: true, name: "Himalayan blooms", line: "Prayer flags strung high across the top, sky-blue Himalayan poppies and crimson rhododendron with gold leaves in two opposite corners: Lhosar and Himalayan celebrations; shows well on snow white and deep navy" },
   { key: "woven_dhaka", tag: "new", premium: true, name: "Woven Dhaka", line: "Rows of woven temple triangles with a tassel fringe along the top and bottom, and rich woven corners in red, blue, yellow and green: cultural evenings, melas and community celebrations; shows well on cream" },
+  { key: "dhaka_ribbons", tag: "new", premium: true, name: "Dhaka ribbons", line: "Sweeping waves of woven Dhaka cloth edged in gold, with fine curls: New Year, melas and cultural evenings; for deep colours" },
+  { key: "dhaka_frame", tag: "new", premium: true, name: "Dhaka frame", line: "Jewelled Dhaka corners and crests with a gold chain down each side: weddings, Pasni, ceremonies and community evenings; on light or deep colours" },
   { key: "carved_window", tag: "new", premium: true, name: "Carved window", line: "A carved walnut and gold window frame in a lighter modern style: a lotus-petal cornice, curling corner scrolls with rosettes and a lozenge base, with a faint carved lattice in the paper: charity days, dinners, reunions and cultural evenings" },
   { key: "golden_poinsettia", tag: "new", premium: true, name: "Golden poinsettia", line: "Rich red poinsettias, holly, gold scrolls, a gold bow and baubles: Christmas; best on deep red, deep green or navy" },
   { key: "christmas_bow", tag: "new", premium: true, name: "Christmas bow", line: "A red satin bow, pine garland and hanging baubles above, holly below, gold stars and a fine red frame: Christmas; best on ivory" },

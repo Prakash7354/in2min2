@@ -10,7 +10,7 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, backdropOf, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, PHOTO_CHOICES, centredShape, isStationery, lightOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
+  BACKDROP_GROUPS, BACKDROPS, backdropOf, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, PHOTO_CHOICES, centredShape, isStationery, lightOnly, darkOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
@@ -225,7 +225,8 @@ function Colours() {
     const p = PALETTES.find((x) => x.key === key);
     if (!p) return null;
     if (bd && !!p.dark !== bd.dark && d.palette !== p.key) return null;
-    if (lightOnly(d.border) && p.dark && d.palette !== p.key) return null;   // this border is drawn for light paper   // only colour sets that read on this background
+    if (lightOnly(d.border) && p.dark && d.palette !== p.key) return null;   // this border is drawn for light paper
+    if (darkOnly(d.border) && !p.dark && d.palette !== p.key) return null;    // and this one for deep colours
     return (
       <button key={p.key} type="button" role="radio" aria-checked={d.palette === p.key} className="b2-palette" onClick={() => update((x) => ({ ...x, palette: p.key, wash: p.wash ?? x.wash }))}>
         <span className="b2-palette-sw" style={{ background: p.gradient ?? `linear-gradient(135deg, ${p.main} 0 50%, ${p.accent} 50% 75%, ${p.soft} 75%)` }} aria-hidden="true" />
