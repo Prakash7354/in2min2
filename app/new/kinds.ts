@@ -98,13 +98,18 @@ const TIHAR = (key: string, name: string, palette: string): Look => ({ key, name
   envelope: { shape: "portrait", colour: "royal_red" } });
 export const TIHAR_LAMPS = TIHAR("tihar_lamps", "Tihar lamps", "marigold_cascade");
 export const TIHAR_LAMPS_NIGHT = TIHAR("tihar_night_lamps", "Tihar night", "tihar_night");
+// Eid lanterns (16 Dec 2026): the owner’s picture, on cream or on deep emerald.
+const EID = (key: string, name: string, palette: string): Look => ({ key, name, palette, border: "eid_lanterns", textStyle: "copperplate", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "emerald" } });
+export const EID_LANTERNS = EID("eid_lanterns", "Eid lanterns", "heirloom_ivory");
+export const EID_LANTERNS_NIGHT = EID("eid_night_lanterns", "Eid night", "emerald_foil");
 // Christmas: the bow stays first (the default); the two from the owner's pictures follow it.
 const XMAS = (key: string, name: string, palette: string, border: BorderKey): Look => ({ key, name, palette, border, textStyle: "calligraphy", template: "festive", photoStyle: "arch" });
 const CHRISTMAS_LOOKS = [XMAS("own", "Christmas bow", "christmas_ivory", "christmas_bow"), XMAS("christmas_lights", "Christmas lights", "emerald_gold", "christmas_lights"), XMAS("winter_watercolour", "Winter watercolour", "christmas_ivory", "winter_watercolour")];
 // New Year: the kind's own look stays first; the owner's two pictures follow it.
 const NY = (key: string, name: string, border: BorderKey): Look => ({ key, name, palette: "new_year_navy", border, textStyle: "contemporary", template: "festive", photoStyle: "arch" });
 const NEW_YEAR_LOOKS = [NY("own", "New Year night", "night_fireworks"), NY("champagne_fireworks", "Champagne fireworks", "champagne_fireworks"), NY("colour_fireworks", "Colour fireworks", "colour_fireworks")];
-const KIND_LOOKS: Record<string, Look[]> = { birthday: [TEDDY_PARTY], charity: [CARVED_WINDOW], community: [WOVEN_DHAKA, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DHAKA_RIBBONS, DHAKA_FRAME, PEACOCK_WINDOW], mela: [TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DHAKA_RIBBONS, PEACOCK_WINDOW], ceremony: [TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DHAKA_FRAME, PEACOCK_WINDOW], bratabandha: [DHAKA_FRAME, PEACOCK_WINDOW], pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, DHAKA_FRAME], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT], christmas: CHRISTMAS_LOOKS, "new-year": [...NEW_YEAR_LOOKS, DHAKA_RIBBONS], wedding: [PEACOCK_WINDOW], reunion: [PEACOCK_WINDOW] };
+const KIND_LOOKS: Record<string, Look[]> = { party: [EID_LANTERNS, EID_LANTERNS_NIGHT], birthday: [TEDDY_PARTY], charity: [CARVED_WINDOW], community: [WOVEN_DHAKA, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, EID_LANTERNS, EID_LANTERNS_NIGHT, DHAKA_RIBBONS, DHAKA_FRAME, PEACOCK_WINDOW], mela: [TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DHAKA_RIBBONS, PEACOCK_WINDOW], ceremony: [TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, EID_LANTERNS, EID_LANTERNS_NIGHT, DHAKA_FRAME, PEACOCK_WINDOW], bratabandha: [DHAKA_FRAME, PEACOCK_WINDOW], pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, DHAKA_FRAME], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT], christmas: CHRISTMAS_LOOKS, "new-year": [...NEW_YEAR_LOOKS, DHAKA_RIBBONS], wedding: [PEACOCK_WINDOW], reunion: [PEACOCK_WINDOW] };
 // Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
 const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
 export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");

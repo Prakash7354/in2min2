@@ -610,6 +610,19 @@ function TiharLamps() {
   );
 }
 
+// Eid lanterns (16 Dec 2026): the owner’s Nano Banana picture: a top, a bottom and the side rails
+// repeated between them (scripts/art/green-frames.mjs).
+function EidLanterns() {
+  return (
+    <>
+      <span className="ev-thr ev-eidVine ev-thrVineL" />
+      <span className="ev-thr ev-eidVine ev-thrVineR" />
+      <span className="ev-thr ev-eidTop" />
+      <span className="ev-thr ev-eidBottom" />
+    </>
+  );
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1822,6 +1835,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   winter_watercolour: WinterWatercolour,
   teddy_party: TeddyParty,
   tihar_lamps: TiharLamps,
+  eid_lanterns: EidLanterns,
   champagne_fireworks: ChampagneFireworks,
   colour_fireworks: ColourFireworks,
   carved_window: CarvedWindow,

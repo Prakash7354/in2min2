@@ -3430,3 +3430,14 @@ button.ev-btn { cursor: pointer; }
 .ev-thrVineR { right: 0; transform: scaleX(-1); }
 .ev-root[data-border="tihar_lamps"] .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
 .ev-root[data-border="tihar_lamps"] .ev-dateSide small { letter-spacing: 0.08em; }
+
+/* ── Eid lanterns (16 Dec 2026). The lanterns hang into the top, so the first two lines are held
+   narrower than the rest. ── */
+.ev-root[data-border="eid_lanterns"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.51; --bb: 0.33; --side: 13cqi; font-variant-numeric: lining-nums; }
+.ev-root[data-border="eid_lanterns"] .ev-kicker { padding-inline: 10cqi; letter-spacing: 0.22em; }
+.ev-eidTop, .ev-eidBottom { left: 0; right: 0; }
+.ev-eidTop { top: 0; aspect-ratio: 1530 / 1370; background-image: url(/art/frames/eid-top.webp); }
+.ev-eidBottom { bottom: 0; aspect-ratio: 1530 / 820; background-image: url(/art/frames/eid-bottom.webp); }
+.ev-eidVine { top: 89cqi; bottom: 53cqi; width: 8.5cqi; background-image: url(/art/frames/eid-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-root[data-border="eid_lanterns"] .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root[data-border="eid_lanterns"] .ev-dateSide small { letter-spacing: 0.08em; }
