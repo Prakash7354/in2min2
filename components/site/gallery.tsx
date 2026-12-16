@@ -22,15 +22,17 @@ import type { EventViewData } from "@/lib/event-view";
 import { Icon } from "@/components/icons";
 import type { Lang } from "@/lib/i18n/locales";
 import { familyName } from "@/lib/i18n/site";
+import { hasKind, kindPath } from "@/lib/i18n/kinds";
 
 export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; tone: { glow: string; deep: string; accent: string; paper: string }; node: ReactNode; data: EventViewData };
 
 const PREFIX = "invitations-";
 
 // The gallery's own words in each website language (design names stay English, like the app).
-const EN = { kinds: "Kinds of invitation", more: "More designs", tryIt: "Try it free", whole: "See the whole page →", note: "Free until you publish. Nothing is sent until you press Publish.", replay: "Replay the envelope",
+const EN = { kinds: "Kinds of invitation", more: "More designs", tryIt: "Try it free", whole: "See the whole page →", wholeEnglish: "See the whole page →", note: "Free until you publish. Nothing is sent until you press Publish.", replay: "Replay the envelope",
   tags: { "New": "New", "Our pick": "Our pick", "Traditional": "Traditional" } as Record<string, string> };
-const NE: typeof EN = { kinds: "निमन्त्रणाका प्रकार", more: "थप डिजाइन", tryIt: "निःशुल्क चलाएर हेर्नुहोस्", whole: "पूरा पेज हेर्नुहोस् (अंग्रेजीमा) →", note: "Publish नगरेसम्म निःशुल्क। तपाईंले Publish नथिचेसम्म केही पनि पठाइँदैन।", replay: "खाम फेरि खोल्नुहोस्",
+// "(in English)" is added to "whole" where that event page isn't translated.
+const NE: typeof EN = { kinds: "निमन्त्रणाका प्रकार", more: "थप डिजाइन", tryIt: "निःशुल्क चलाएर हेर्नुहोस्", whole: "पूरा पेज हेर्नुहोस् →", wholeEnglish: "पूरा पेज हेर्नुहोस् (अंग्रेजीमा) →", note: "Publish नगरेसम्म निःशुल्क। तपाईंले Publish नथिचेसम्म केही पनि पठाइँदैन।", replay: "खाम फेरि खोल्नुहोस्",
   tags: { "New": "नयाँ", "Our pick": "हाम्रो छनोट", "Traditional": "परम्परागत" } };
 
 // The tabs. Every kind of event sits in exactly one family (owner, 9 Dec 2026).
@@ -90,7 +92,7 @@ export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; 
         ))}
       </div>
 
-      {stage && <Stage key={stage.id} item={stage} w={w} />}
+      {stage && <Stage key={stage.id} item={stage} w={w} lang={lang} />}
 
       <div className="s-shelf" role="group" aria-label={w.more}>
         {shelf.map((i) => (
@@ -106,7 +108,7 @@ export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; 
   );
 }
 
-function Stage({ item, w }: { item: GalleryItem; w: typeof EN }) {
+function Stage({ item, w, lang }: { item: GalleryItem; w: typeof EN; lang: Lang }) {
   const { spot, envelope, replay } = useStageEnvelope(item.id, item.data, w.replay);
   return (
     <div className="s-stage2" style={toneVars(item.tone)} data-calm={item.type === "memorial" || undefined}>
@@ -124,7 +126,7 @@ function Stage({ item, w }: { item: GalleryItem; w: typeof EN }) {
         <p>{item.line}</p>
         <div className="s-gbtns">
           <AppLink href={`/new?design=${item.id}`} className="s-btn s-btn-go"><Icon name="next" className="s-i" />{w.tryIt}</AppLink>
-          <Link href={`/${item.type}`} className="s-gmore">{w.whole}</Link>
+          <Link href={kindPath(lang, item.type)} className="s-gmore">{hasKind(lang, item.type) ? w.whole : w.wholeEnglish}</Link>
         </div>
         <p className="s-stagenote">{w.note}</p>
       </div>

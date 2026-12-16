@@ -7,6 +7,7 @@ import type { MetadataRoute } from "next";
 import { DRAFT, UPDATED } from "@/components/legal/legal-page";
 import { ARTICLES, HELP_UPDATED } from "@/lib/help";
 import { KIND_PAGES } from "@/lib/kind-pages";
+import { kindLangs, kindPath } from "@/lib/i18n/kinds";
 import { helpLangs } from "@/lib/i18n/help";
 import { helpPath, liveLangs, siteLang } from "@/lib/i18n/locales";
 import { homePath, pagePath } from "@/lib/i18n/site";
@@ -16,6 +17,7 @@ const SITE = "https://in2min2.com";
 // that group's words change. The help and legal dates are the ones shown on those pages.
 const SITE_UPDATED = "14 December 2026";
 const HOME_NE_UPDATED = "15 December 2026";   // the Nepali home page (/ne)
+const KINDS_NE_UPDATED = "16 December 2026";  // the Nepali event pages (/ne/wedding, /ne/birthday)
 const day = (s: string) => new Date(`${s} 12:00 UTC`);
 // The help pages in every language that has them, each listing all its languages (hreflang).
 function helpPages(slug: string | undefined, priority: number): MetadataRoute.Sitemap {
@@ -45,7 +47,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...helpPages(undefined, 0.6),
     ...ARTICLES.flatMap((a) => helpPages(a.slug, 0.5)),
     // The page for each kind of event (in2min2.com/pasni…), never the guests' pages under them.
-    ...KIND_PAGES.map((k) => ({ url: `${SITE}/${k.type}`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly" as const, priority: 0.7 })),
+    // Wedding and birthday are also in Nepali (16 Dec 2026), each listing both.
+    ...KIND_PAGES.flatMap((k) => {
+      const langs = kindLangs(k.type);
+      const languages = Object.fromEntries(langs.map((l) => [siteLang(l).tag, `${SITE}${kindPath(l, k.type)}`]));
+      return langs.map((l) => ({
+        url: `${SITE}${kindPath(l, k.type)}`, lastModified: day(l === "en" ? SITE_UPDATED : KINDS_NE_UPDATED), changeFrequency: "monthly" as const,
+        priority: l === "en" ? 0.7 : 0.6, ...(langs.length > 1 && { alternates: { languages } }),
+      }));
+    }),
   ];
   if (!DRAFT) {
     pages.push(

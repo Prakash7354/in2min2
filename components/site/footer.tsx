@@ -10,6 +10,7 @@ import { SocialLinks } from "@/components/site/social";
 import AppLink from "@/components/site/app-link";
 import { HelpChat } from "@/components/site/help-chat";
 import type { Lang } from "@/lib/i18n/locales";
+import { kindPath } from "@/lib/i18n/kinds";
 import { helpHome, homeAt, kindName, pagePath } from "@/lib/i18n/site";
 
 const EN = { tagline: "Beautiful invitations and event pages, from the invitation to the thank-you.", make: "Make an event", start: "Start free", how: "How it works", prices: "Prices",
@@ -49,7 +50,7 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
         </nav>
         <nav aria-label={w.events} className="s-footkinds">
           <p className="s-foothead">{w.events}</p>
-          {KIND_PAGES.map((k) => <Link key={k.type} href={`/${k.type}`}>{kindName(k.type, lang)}</Link>)}
+          {KIND_PAGES.map((k) => <Link key={k.type} href={kindPath(lang, k.type)}>{kindName(k.type, lang)}</Link>)}
         </nav>
       </div>
       <div className="s-wrap s-footlow">
