@@ -244,7 +244,7 @@ function DateStack({ d }: { d: EventViewData }) {
   );
 }
 function When({ d }: { d: EventViewData }) {
-  if (isStationery(d.border)) return <DateBlock d={d} />;
+  if (isStationery(d.border) && !d.sensitive) return <DateBlock d={d} />;
   if (d.date && !d.sensitive) return <DateStack d={d} />;
   return <p className={s.when}>{whenLine(d)}</p>;
 }

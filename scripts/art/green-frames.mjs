@@ -12,6 +12,8 @@ const FRAMES = [
   ["tihar", "festive/tihar-001.jpeg", 900, 2290, 1000, 1150, 140],
   ["eid", "festive/eid-001.jpeg", 1370, 1900, 1510, 250, 130],
   ["mithila", "traditional/mithila-wedding-002.jpeg", 1180, 1900, 1180, 720, 220, [34, 50, 40]],
+  ["lilies", "memorial/white-lily.jpeg", 1140, 2397, 1200, 400, 180, [40, 50, 30]],
+  ["moon", "naming/baby-naming-001.jpeg", 676, 2038, 676, 1362, 170, [30, 50, 50]],
 ];
 
 for (const [name, file, topEnd, bottomStart, tileTop, tileH, tileW, [side, head, foot] = [0, 0, 0]] of FRAMES) {

@@ -3452,3 +3452,19 @@ button.ev-btn { cursor: pointer; }
 .ev-mthVine { top: 77.2cqi; bottom: 53.3cqi; width: 15.05cqi; background-image: url(/art/frames/mithila-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
 .ev-root[data-border="mithila_peacocks"] .ev-dateSide { letter-spacing: 0; font-size: 0.66em; padding-inline: 0.5em; }
 .ev-root[data-border="mithila_peacocks"] .ev-dateSide small { letter-spacing: 0.08em; }
+
+/* ── White lilies, for memorials, and Moon and clouds, for babies (16 Dec 2026). ── */
+.ev-root[data-border="white_lilies"] { --s1: var(--slim-hair); --s2: var(--slim-twin); --s3: var(--slim-hair); --bt: 0.4; --bb: 0.22; --side: 11cqi; font-variant-numeric: lining-nums; }
+.ev-lilTop, .ev-lilBottom, .ev-mooTop, .ev-mooBottom { left: 0; right: 0; }
+.ev-lilTop { top: 0; aspect-ratio: 1450 / 1090; background-image: url(/art/frames/lilies-top.webp); }
+.ev-lilBottom { bottom: 0; aspect-ratio: 1450 / 293; background-image: url(/art/frames/lilies-bottom.webp); }
+.ev-lilVine { top: 75.1cqi; bottom: 20.2cqi; width: 12.4cqi; background-image: url(/art/frames/lilies-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-root[data-border="baby_moon"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.31; --bb: 0.23; --side: 13cqi; font-variant-numeric: lining-nums; }
+.ev-mooTop { top: 0; aspect-ratio: 1470 / 626; background-image: url(/art/frames/moon-top.webp); }
+.ev-mooBottom { bottom: 0; aspect-ratio: 1470 / 632; background-image: url(/art/frames/moon-bottom.webp); }
+.ev-mooVine { top: 42.5cqi; bottom: 42.9cqi; width: 11.57cqi; background-image: url(/art/frames/moon-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-root[data-border="baby_moon"] .ev-dateSide, .ev-root[data-border="white_lilies"] .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root[data-border="baby_moon"] .ev-dateSide small { letter-spacing: 0.08em; }
+/* a memorial's title is quieter, and long words such as "Remembering" stay whole */
+.ev-root[data-border="white_lilies"] .ev-headline { font-size: min(calc(var(--u) * 9.5), 50px); letter-spacing: 0.02em; }
+.ev-root[data-border="white_lilies"] .ev-card .ev-headline { font-size: min(10cqi, 52px); }
