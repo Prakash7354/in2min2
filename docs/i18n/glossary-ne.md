@@ -42,7 +42,7 @@ Sent to Gemini with every translation batch, and read by `scripts/check-i18n.mjs
 | capacity (people, photos) | क्षमता | आकार means physical size |
 | waive a fee | मिनाहा गर्नु | माफ गर्नु means to forgive |
 | season (of the year) | सिजन | मौसम means weather |
-| beta | परीक्षण चरणमा (beta) | बेटा means son |
+| beta | परीक्षण चरणमा (beta) | बेटा is Hindi for son (Nepali: छोरा) |
 | wedding | विवाह |  |
 | birthday | जन्मदिन |  |
 | Pasni | पास्नी |  |
@@ -69,7 +69,7 @@ The check script flags any of these in a reply.
 | चिनो | चिह्न | a keepsake, not a mark |
 | खुशी | खुसी | spelling |
 | सगाई | इन्गेजमेन्ट | sounds Hindi-leaning |
-| बेटा | परीक्षण चरणमा (beta) | means son |
+| बेटा | परीक्षण चरणमा (beta) | Hindi for son |
 | मौसम | सिजन | means weather |
 | औजार | सुविधा | a hand tool |
 | उनीहरू | उहाँहरू | not polite enough for guests |

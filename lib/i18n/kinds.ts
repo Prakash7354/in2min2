@@ -1,5 +1,5 @@
 // The translated event pages (/ne/wedding, /ne/birthday). The words are
-// Gemini's, word for word: lib/i18n/{lang}/kinds.reply.txt, turned into
+// Gemini's, with the owner's corrections (16 Dec 2026): lib/i18n/{lang}/kinds.reply.txt, turned into
 // kinds.json by scripts/i18n/import-kinds.mjs (never edit the JSON by hand).
 // When the English of an event page changes (lib/kind-pages.ts or
 // lib/i18n/kind-page.ts), export it again and import the new reply.
