@@ -3418,3 +3418,15 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border="teddy_party"] .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
 .ev-root[data-border="teddy_party"] .ev-dateSide small { letter-spacing: 0.08em; }
 .ev-root[data-border="teddy_party"] .ev-body { margin-top: 3.5cqi; }
+
+/* ── Tihar lamps (16 Dec 2026): a top, a bottom and a repeating side vine (the right one mirrored). ── */
+.ev-root[data-border="tihar_lamps"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.45; --bb: 0.3; --side: 13cqi; font-variant-numeric: lining-nums; }
+.ev-thr { position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.ev-thrTop, .ev-thrBottom { left: 0; right: 0; }
+.ev-thrTop { top: 0; aspect-ratio: 1248 / 734; background-image: url(/art/frames/tihar-top.webp); }
+.ev-thrBottom { bottom: 0; aspect-ratio: 1248 / 351; background-image: url(/art/frames/tihar-bottom.webp); }
+.ev-thrVine { top: 58.6cqi; bottom: 27.8cqi; width: 9.15cqi; background-image: url(/art/frames/tihar-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-thrVineL { left: 0; }
+.ev-thrVineR { right: 0; transform: scaleX(-1); }
+.ev-root[data-border="tihar_lamps"] .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
+.ev-root[data-border="tihar_lamps"] .ev-dateSide small { letter-spacing: 0.08em; }

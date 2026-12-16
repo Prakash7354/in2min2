@@ -597,6 +597,19 @@ function TeddyParty() {
   );
 }
 
+// Tihar lamps (16 Dec 2026): the owner’s Nano Banana picture: a top, a bottom and the side vine
+// repeated between them (scripts/art/tihar-frame.mjs).
+function TiharLamps() {
+  return (
+    <>
+      <span className="ev-thr ev-thrVine ev-thrVineL" />
+      <span className="ev-thr ev-thrVine ev-thrVineR" />
+      <span className="ev-thr ev-thrTop" />
+      <span className="ev-thr ev-thrBottom" />
+    </>
+  );
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1808,6 +1821,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   christmas_lights: ChristmasLights,
   winter_watercolour: WinterWatercolour,
   teddy_party: TeddyParty,
+  tihar_lamps: TiharLamps,
   champagne_fireworks: ChampagneFireworks,
   colour_fireworks: ColourFireworks,
   carved_window: CarvedWindow,
