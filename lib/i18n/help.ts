@@ -11,6 +11,8 @@ import { fingerprint } from "./hash";
 import { helpPath, type Lang } from "./locales";
 import { HELP_NE } from "./ne/help";
 import NE_SOURCES from "./ne/help.sources.json";
+import { HELP_HI } from "./hi/help";
+import HI_SOURCES from "./hi/help.sources.json";
 
 // One article's words in another language. Button names stay English, in **bold**.
 export type ArticleText = {
@@ -24,6 +26,7 @@ export type HelpPack = { groups: Record<string, { title: string; line: string }>
 
 const PACKS: Partial<Record<Lang, { pack: HelpPack; sources: Record<string, string> }>> = {
   ne: { pack: HELP_NE, sources: NE_SOURCES },
+  hi: { pack: HELP_HI, sources: HI_SOURCES as Record<string, string> },
 };
 
 // The fingerprint of an article's English. Date-based wording is read as of a

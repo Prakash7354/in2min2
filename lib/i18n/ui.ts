@@ -2,6 +2,7 @@
 // language. A language without its own set uses English.
 
 import type { Lang } from "./locales";
+import HI from "./hi/help.json";
 
 export type HelpUi = {
   kicker: string; heading: string; lead: string;
@@ -61,5 +62,14 @@ const ne: HelpUi = {
   titleEnd: " · in2min2 सहायता", stop: "।",
 };
 
-const SETS: Partial<Record<Lang, HelpUi>> = { en, ne };
+// Gemini's words (lib/i18n/hi/help.json), with the numbers and names put in.
+const hi: HelpUi = {
+  ...HI.ui,
+  found: (n) => HI.ui.found.replace("{n}", String(n)),
+  showAll: (n) => HI.ui.showAll.replace("{n}", String(n)),
+  doItNowLine: (s) => HI.ui.doItNowLine.replace("{screen}", s),
+  stop: "।",
+};
+
+const SETS: Partial<Record<Lang, HelpUi>> = { en, ne, hi };
 export const helpUi = (lang: Lang): HelpUi => SETS[lang] ?? en;

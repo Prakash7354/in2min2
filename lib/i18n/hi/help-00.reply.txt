@@ -1,0 +1,119 @@
+=== PAGE: /help (target: /hi/help) ===
+[ui.kicker]
+हेल्प लाइब्रेरी
+[ui.heading]
+हम आपकी क्या मदद कर सकते हैं?
+[ui.lead]
+झटपट जवाब, स्टेप-बाय-स्टेप। सर्च करें या कोई विषय चुनें।
+[ui.searchLabel]
+हेल्प लाइब्रेरी में सर्च करें
+[ui.searchHint]
+पूछें, जैसे “कौन आ रहा है?”
+[ui.found]
+{n} जवाब मिले। सबसे सही जवाब सबसे ऊपर है।
+[ui.nothing]
+कुछ नहीं मिला। कोई और शब्द आज़माएँ, या
+[ui.contactUs]
+हमसे संपर्क करें
+[ui.showAll]
+सभी {n} दिखाएँ
+[ui.cantFind]
+जवाब नहीं मिल रहा?
+[ui.cantFindText]
+हमें लिखें और एक असली इंसान आपको जवाब देगा:
+[ui.orUse]
+या इस्तेमाल करें
+[ui.contactForm]
+संपर्क फ़ॉर्म
+[ui.realPerson]
+एक असली इंसान आपको जवाब देगा।
+[ui.stillStuck]
+फिर भी कोई उलझन है?
+[ui.writeTo]
+यहाँ लिखें
+[ui.related]
+मिलते-जुलते जवाब
+[ui.nextStep]
+अगला कदम
+[ui.read]
+पढ़ें:
+[ui.opensApp]
+in2min2 खुलता है
+[ui.opensTv]
+in2min2.com/tv खुलता है
+[ui.opensContact]
+संपर्क फ़ॉर्म खुलता है
+[ui.doItNow]
+अभी करें
+[ui.doItNowLine]
+आपके इवेंट के लिए {screen} खुलता है।
+[ui.updated]
+अपडेट किया गया
+[ui.allHelp]
+सभी मदद
+[ui.startFree]
+फ़्री शुरू करें
+[ui.tip]
+सुझाव
+[ui.note]
+कृपया ध्यान दें
+[ui.table]
+तालिका
+[ui.crumbs]
+आप यहाँ हैं
+[ui.help]
+मदद
+[ui.aiNote]
+इस पेज का हिंदी में अनुवाद AI से किया गया है और एक हिंदी भाषी व्यक्ति इसकी जाँच कर रहा है। in2min2 ऐप अंग्रेज़ी में है, इसलिए बटनों के नाम अंग्रेज़ी में ही रखे गए हैं।
+[ui.aiNoteLink]
+अंग्रेज़ी में पढ़ें
+[ui.staleNote]
+इसके बाद इस जवाब का अंग्रेज़ी संस्करण बदल गया है। सबसे ताज़ा जानकारी के लिए कृपया अंग्रेज़ी संस्करण देखें।
+[ui.englishOnly]
+यह जवाब अभी हिंदी में नहीं है, इसलिए इसे अंग्रेज़ी में दिखाया जा रहा है।
+[ui.indexTitle]
+हेल्प लाइब्रेरी · in2min2
+[ui.indexDescription]
+हर सवाल के झटपट जवाब: अपना इनविटेशन बनाएँ, शेयर करें, जवाब देखें, फ़ोटो जोड़ें, प्लान और प्राइवेसी।
+[ui.titleEnd]
+· in2min2 मदद
+[group.start.title]
+शुरुआत करना
+[group.start.line]
+आपका पहला इनविटेशन, दो मिनट में
+[group.words.title]
+शब्द और AI
+[group.words.line]
+अपनी भाषा में लिखें और बदलें
+[group.look.title]
+डिज़ाइन, लिफ़ाफ़ा और म्यूज़िक
+[group.look.line]
+इसे बिल्कुल अपना जैसा बनाएँ
+[group.day.title]
+इवेंट का दिन और पूरी जानकारी
+[group.day.line]
+कब, कहाँ और क्या-क्या होगा
+[group.share.title]
+शेयर करना
+[group.share.line]
+लाइव करें, भेजें और प्राइवेट रखें
+[group.guests.title]
+जवाब और मेहमान
+[group.guests.line]
+कौन आ रहा है और उन्हें क्या चाहिए
+[group.photos.title]
+इवेंट के दिन और उसके बाद के फ़ोटो
+[group.photos.line]
+मेहमानों के फ़ोटो, TV और उन्हें संजोकर रखना
+[group.app.title]
+ऐप की तरह in2min2
+[group.app.line]
+आपके फ़ोन और कंप्यूटर की होम स्क्रीन पर
+[group.plans.title]
+प्लान, पेमेंट और आपका पेज
+[group.plans.line]
+क्या फ़्री है, पेज कितने दिन ऑनलाइन रहता है, और बंद करना
+[group.privacy.title]
+प्राइवेसी और संपर्क
+[group.privacy.line]
+आपका डेटा, और हमसे कैसे जुड़ें

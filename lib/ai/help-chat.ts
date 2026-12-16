@@ -35,20 +35,26 @@ How to answer:
 const NEPALI_RULES = `
 Nepali pages: the visitor is on the Nepali version of the website. Answer in Nepali (Devanagari) unless they write in another language. Use the wording of the Nepali help articles below, and write guests in the polite form (उहाँहरू). Link articles as [Article title](/ne/help/article-slug) and the contact form as /ne/contact.`;
 
+const HINDI_RULES = `
+Hindi pages: the visitor is on the Hindi version of the website. Answer in Hindi (Devanagari) unless they write in another language. Use the wording of the Hindi help articles below, and the polite आप. Link articles as [Article title](/hi/help/article-slug) and the contact form as /hi/contact. Messages to in2min2 are answered in English.`;
+
+const LANG_RULES: Partial<Record<Lang, string>> = { ne: NEPALI_RULES, hi: HINDI_RULES };
+
 const cached: Partial<Record<Lang, { day: number; text: string }>> = {};
 function systemText(lang: Lang): string {
   const day = Math.floor(Date.now() / 86_400_000);
   if (cached[lang]?.day !== day) {
     const now = Date.now();
-    const library = lang === "ne" ? `${helpLibraryText("ne", now)}\n\n(More about in2min2 itself, in English:)\n\n${llmsFullText(now).split("# The help library, in full")[0]}` : llmsFullText(now);
-    cached[lang] = { day, text: `${RULES}${lang === "ne" ? NEPALI_RULES : ""}\n\n# The in2min2 help library\n\n${library}` };
+    const library = LANG_RULES[lang] ? `${helpLibraryText(lang, now)}\n\n(More about in2min2 itself, in English:)\n\n${llmsFullText(now).split("# The help library, in full")[0]}` : llmsFullText(now);
+    cached[lang] = { day, text: `${RULES}${LANG_RULES[lang] ?? ""}\n\n# The in2min2 help library\n\n${library}` };
   }
   return cached[lang]!.text;
 }
 
 // Which language's library the visitor's page sent. Only languages we have a help library for.
 export function readLang(body: unknown): Lang {
-  return (body as { lang?: unknown } | null)?.lang === "ne" ? "ne" : "en";
+  const lang = (body as { lang?: unknown } | null)?.lang;
+  return lang === "ne" || lang === "hi" ? lang : "en";
 }
 
 // The chat can have its own Anthropic key (made in its own workspace, with its own spend limit): ANTHROPIC_HELP_KEY.
