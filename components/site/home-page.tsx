@@ -31,6 +31,7 @@ import { liveLangs, siteLang, type Lang } from "@/lib/i18n/locales";
 import { homeLangLinks, homePath, kindName } from "@/lib/i18n/site";
 import { homeQuestions } from "@/lib/i18n/faq";
 import { HomeLangNote } from "@/components/site/lang-note";
+import { Journey, hasJourney } from "@/components/site/journey";
 
 // in2min2.com and in2min2.com/ne: the home page in each website language
 // (app/page.tsx, app/ne/page.tsx). Words in lib/i18n/home.ts.
@@ -150,16 +151,19 @@ export function HomePage({ lang }: { lang: Lang }) {
           </HeroDevices>
         </section>
 
-        {/* ── What you get ── */}
+        {/* "More than an invitation card" stands in for "What you get" and "How it works" in a language that has its words. */}
+        {hasJourney(lang) ? <Journey lang={lang} /> : (
         <section className="s-strip" aria-label={t.strip.label}>
           <ul className="s-wrap s-striplist">
             {t.strip.items.map((x, i) => <li key={x.b}><b><Icon name={STRIP_ICONS[i]} className="s-i" />{x.b}</b>{x.t}</li>)}
           </ul>
         </section>
+        )}
 
         <WhyRepliesSection show={shows[0]} now={now} lang={lang} />
 
         {/* ── How it works ── */}
+        {!hasJourney(lang) && (
         <section id="how" className="s-section">
           <div className="s-wrap">
             <p className="s-kicker">{t.how.kicker}</p>
@@ -219,6 +223,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="s-center"><AppLink href="/new" className="s-btn s-btn-go"><Icon name="next" className="s-i" />{t.how.tryIt}</AppLink></div>
           </div>
         </section>
+        )}
 
         {/* ── The invitations (owner, 9 Dec 2026): the product is the card, so the cards come first; the kinds of
              event are a row of pills here and a list in the top menu (/#invitations-{type}). ── */}
