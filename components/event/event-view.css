@@ -3441,3 +3441,14 @@ button.ev-btn { cursor: pointer; }
 .ev-eidVine { top: 89cqi; bottom: 53cqi; width: 8.5cqi; background-image: url(/art/frames/eid-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
 .ev-root[data-border="eid_lanterns"] .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
 .ev-root[data-border="eid_lanterns"] .ev-dateSide small { letter-spacing: 0.08em; }
+
+/* ── Mithila peacocks (16 Dec 2026). The arch is narrow at its point and the gold scrolls hang inside it,
+   so the first line is held narrower than the rest. ── */
+.ev-root[data-border="mithila_peacocks"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.46; --bb: 0.35; --side: 14cqi; font-variant-numeric: lining-nums; }
+.ev-root[data-border="mithila_peacocks"] .ev-kicker { letter-spacing: 0.14em; white-space: nowrap; }
+.ev-mthTop, .ev-mthBottom { left: 0; right: 0; }
+.ev-mthTop { top: 0; aspect-ratio: 1462 / 1130; background-image: url(/art/frames/mithila-top.webp); }
+.ev-mthBottom { bottom: 0; aspect-ratio: 1462 / 780; background-image: url(/art/frames/mithila-bottom.webp); }
+.ev-mthVine { top: 77.2cqi; bottom: 53.3cqi; width: 15.05cqi; background-image: url(/art/frames/mithila-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-root[data-border="mithila_peacocks"] .ev-dateSide { letter-spacing: 0; font-size: 0.66em; padding-inline: 0.5em; }
+.ev-root[data-border="mithila_peacocks"] .ev-dateSide small { letter-spacing: 0.08em; }

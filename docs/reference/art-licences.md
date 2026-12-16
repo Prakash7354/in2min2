@@ -6,6 +6,7 @@
 | Dhaka ribbons (`images/borders/traditional/dhaka-ribbon-source.png`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | New pictures (the Dec 16 JPEGs): Tihar in `images/borders/festive/`, the floral set in `floral/`, teddy and birthday card in `birthday/`; not built yet | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | Eid (`festive/eid-*`), baby naming (`naming/`), white lily (`memorial/`), not built yet | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
+| Mithila peacocks (`images/borders/traditional/mithila-wedding-002.jpeg`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | Christmas lights and Winter watercolour (`images/borders/festive/christmas-*.jpeg`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | Champagne and Colour fireworks (`images/borders/festive/newyear-*.jpeg`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | Recraft borders | Recraft API with paid units (commercial use) | see `docs/ART-SOP.md` |

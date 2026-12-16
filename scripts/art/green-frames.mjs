@@ -6,14 +6,16 @@ import sharp from "sharp";
 
 const ramp = (v, from, to) => Math.max(0, Math.min(1, (v - from) / (to - from)));
 
-// name, picture, where the top ends, where the bottom starts, and the side tile: its first row, height and width
+// name, picture, where the top ends, where the bottom starts, the side tile (first row, height and width) and,
+// if the picture has a wide plain margin, what to trim off it [sides, top, bottom]
 const FRAMES = [
-  ["tihar", "tihar-001.jpeg", 900, 2290, 1000, 1150, 140],
-  ["eid", "eid-001.jpeg", 1370, 1900, 1510, 250, 130],
+  ["tihar", "festive/tihar-001.jpeg", 900, 2290, 1000, 1150, 140],
+  ["eid", "festive/eid-001.jpeg", 1370, 1900, 1510, 250, 130],
+  ["mithila", "traditional/mithila-wedding-002.jpeg", 1180, 1900, 1180, 720, 220, [34, 50, 40]],
 ];
 
-for (const [name, file, topEnd, bottomStart, tileTop, tileH, tileW] of FRAMES) {
-  const { data, info } = await sharp("images/borders/festive/" + file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+for (const [name, file, topEnd, bottomStart, tileTop, tileH, tileW, [side, head, foot] = [0, 0, 0]] of FRAMES) {
+  const { data, info } = await sharp("images/borders/" + file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: W, height: H } = info;
   const excess = (i) => data[i * 3 + 1] - Math.max(data[i * 3], data[i * 3 + 2]);   // how much greener than anything else
 
@@ -37,10 +39,10 @@ for (const [name, file, topEnd, bottomStart, tileTop, tileH, tileW] of FRAMES) {
     const r = await sharp(await img.png().toBuffer()).resize(width).webp({ quality: 84, alphaQuality: 90, effort: 6 }).toFile(`public/art/frames/${name}-${piece}.webp`);
     console.log(name, piece, r.width, r.height, Math.round(r.size / 1024) + " KB");
   };
-  await save("top", all().extract({ left: 0, top: 0, width: W, height: topEnd }), 1248);
-  await save("bottom", all().extract({ left: 0, top: bottomStart, width: W, height: H - bottomStart }), 1248);
-  const vine = await all().extract({ left: 0, top: tileTop, width: tileW, height: tileH }).png().toBuffer();
+  await save("top", all().extract({ left: side, top: head, width: W - 2 * side, height: topEnd - head }), 1248);
+  await save("bottom", all().extract({ left: side, top: bottomStart, width: W - 2 * side, height: H - foot - bottomStart }), 1248);
+  const vine = await all().extract({ left: side, top: tileTop, width: tileW, height: tileH }).png().toBuffer();
   const flipped = await sharp(vine).flip().png().toBuffer();
   await save("vine", sharp({ create: { width: tileW, height: tileH * 2, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([{ input: vine, top: 0, left: 0 }, { input: flipped, top: tileH, left: 0 }]), Math.round(tileW * 1248 / W));
+    .composite([{ input: vine, top: 0, left: 0 }, { input: flipped, top: tileH, left: 0 }]), Math.round(tileW * 1248 / (W - 2 * side)));
 }

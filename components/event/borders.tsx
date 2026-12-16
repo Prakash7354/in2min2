@@ -623,6 +623,19 @@ function EidLanterns() {
   );
 }
 
+// Mithila peacocks (16 Dec 2026): the owner’s Nano Banana picture in the Mithila style: the arch with two
+// peacocks, the lotus pond below, and the pillars repeated between them (scripts/art/green-frames.mjs).
+function MithilaPeacocks() {
+  return (
+    <>
+      <span className="ev-thr ev-mthVine ev-thrVineL" />
+      <span className="ev-thr ev-mthVine ev-thrVineR" />
+      <span className="ev-thr ev-mthTop" />
+      <span className="ev-thr ev-mthBottom" />
+    </>
+  );
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1836,6 +1849,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   teddy_party: TeddyParty,
   tihar_lamps: TiharLamps,
   eid_lanterns: EidLanterns,
+  mithila_peacocks: MithilaPeacocks,
   champagne_fireworks: ChampagneFireworks,
   colour_fireworks: ColourFireworks,
   carved_window: CarvedWindow,
