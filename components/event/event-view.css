@@ -3385,3 +3385,22 @@ button.ev-btn { cursor: pointer; }
 .ev-xwcBottom { bottom: 0; aspect-ratio: 1248 / 621; background-image: url(/art/frames/xmas-water-bottom.webp); }
 .ev-root:is([data-border="christmas_lights"], [data-border="winter_watercolour"]) .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
 .ev-root:is([data-border="christmas_lights"], [data-border="winter_watercolour"]) .ev-dateSide small { letter-spacing: 0.08em; }
+
+/* ── Champagne and Colour fireworks (16 Dec 2026) ── */
+.ev-root:is([data-border="champagne_fireworks"], [data-border="colour_fireworks"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bb: 0.27; --side: 13cqi; font-variant-numeric: lining-nums; }
+.ev-root[data-border="champagne_fireworks"] { --bt: 0.26; }
+.ev-root[data-border="colour_fireworks"] { --bt: 0.31; }
+.ev-nyg { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.ev-nygTop { top: 0; aspect-ratio: 1752 / 1170; }
+.ev-nygBottom { bottom: 0; aspect-ratio: 1752 / 1166; }
+.ev-nygChTop { background-image: url(/art/frames/ny-champagne-top.webp); }
+.ev-nygChBottom { background-image: url(/art/frames/ny-champagne-bottom.webp); }
+.ev-nygCoTop { background-image: url(/art/frames/ny-colour-top.webp); }
+.ev-nygCoBottom { background-image: url(/art/frames/ny-colour-bottom.webp); }
+.ev-nygRail { top: 12cqi; bottom: 12cqi; left: 4.15cqi; right: 4.15cqi; border-inline: 0.2cqi solid #b39350; }
+.ev-root:is([data-border="champagne_fireworks"], [data-border="colour_fireworks"]) .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
+.ev-root:is([data-border="champagne_fireworks"], [data-border="colour_fireworks"]) .ev-dateSide small { letter-spacing: 0.08em; }
+/* The fireworks need a night sky, not a pale sheen at the top. */
+.ev-root:is([data-border="champagne_fireworks"], [data-border="colour_fireworks"]) {
+  --ev-paper: radial-gradient(ellipse 140% 110% at 50% 45%, transparent 55%, color-mix(in srgb, var(--ev-bg) 70%, black) 100%), color-mix(in srgb, var(--ev-bg) 62%, black);
+}

@@ -564,6 +564,26 @@ function WinterWatercolour() {
   );
 }
 
+// Champagne and Colour fireworks (16 Dec 2026): the owner's Nano Banana pictures with the navy taken out
+// (scripts/art/newyear-gemini-frames.mjs). The colour one has a fine gold frame, carried down the sides here.
+function ChampagneFireworks() {
+  return (
+    <>
+      <span className="ev-nyg ev-nygTop ev-nygChTop" />
+      <span className="ev-nyg ev-nygBottom ev-nygChBottom" />
+    </>
+  );
+}
+function ColourFireworks() {
+  return (
+    <>
+      <span className="ev-nyg ev-nygRail" />
+      <span className="ev-nyg ev-nygTop ev-nygCoTop" />
+      <span className="ev-nyg ev-nygBottom ev-nygCoBottom" />
+    </>
+  );
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1774,6 +1794,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   peacock_window: PeacockWindow,
   christmas_lights: ChristmasLights,
   winter_watercolour: WinterWatercolour,
+  champagne_fireworks: ChampagneFireworks,
+  colour_fireworks: ColourFireworks,
   carved_window: CarvedWindow,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,
