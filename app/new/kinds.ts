@@ -89,7 +89,9 @@ export const DHAKA_RIBBONS: Look = { key: "dhaka_ribbons", name: "Dhaka ribbons"
   envelope: { shape: "portrait", colour: "royal_red" } };
 export const DHAKA_FRAME: Look = { key: "dhaka_frame", name: "Dhaka frame", palette: "royal_navy_foil", border: "dhaka_frame", textStyle: "heritage", template: "classic", photoStyle: "arch",
   envelope: { shape: "portrait", colour: "royal_red" } };
-const KIND_LOOKS: Record<string, Look[]> = { charity: [CARVED_WINDOW], community: [WOVEN_DHAKA, DHAKA_RIBBONS, DHAKA_FRAME], mela: [DHAKA_RIBBONS], "new-year": [DHAKA_RIBBONS], ceremony: [DHAKA_FRAME], bratabandha: [DHAKA_FRAME], pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, DHAKA_FRAME], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT] };
+export const PEACOCK_WINDOW: Look = { key: "peacock_window", name: "Peacock window", palette: "walnut_gold", border: "peacock_window", textStyle: "heritage", template: "classic", photoStyle: "arch",
+  envelope: { shape: "portrait", colour: "royal_red" } };
+const KIND_LOOKS: Record<string, Look[]> = { charity: [CARVED_WINDOW], community: [WOVEN_DHAKA, DHAKA_RIBBONS, DHAKA_FRAME, PEACOCK_WINDOW], mela: [DHAKA_RIBBONS, PEACOCK_WINDOW], "new-year": [DHAKA_RIBBONS], ceremony: [DHAKA_FRAME, PEACOCK_WINDOW], bratabandha: [DHAKA_FRAME, PEACOCK_WINDOW], pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, DHAKA_FRAME], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT], wedding: [PEACOCK_WINDOW], reunion: [PEACOCK_WINDOW] };
 // Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
 const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
 export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");

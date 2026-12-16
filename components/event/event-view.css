@@ -3362,3 +3362,15 @@ button.ev-btn { cursor: pointer; }
 /* The art takes room at the sides, so the date is set tighter (SATURDAY stays off the line). */
 .ev-root:is([data-border="dhaka_ribbons"], [data-border="dhaka_frame"]) .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
 .ev-root:is([data-border="dhaka_ribbons"], [data-border="dhaka_frame"]) .ev-dateSide small { letter-spacing: 0.08em; }
+
+/* ── Peacock window (16 Dec 2026) ── */
+.ev-root[data-border="peacock_window"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.26; --bb: 0.26; --side: 14cqi; font-variant-numeric: lining-nums; }
+.ev-pck { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.ev-pckTop { top: 0; aspect-ratio: 1248 / 666; background-image: url(/art/frames/peacock-window-top.webp); }
+.ev-pckMid { top: calc(50% - 19.65cqi); aspect-ratio: 1248 / 393; background-image: url(/art/frames/peacock-window-mid.webp); }
+.ev-pckBottom { bottom: 0; aspect-ratio: 1248 / 664; background-image: url(/art/frames/peacock-window-bottom.webp); }
+.ev-pckRail { background-image: url(/art/frames/peacock-window-rail.webp); }
+.ev-pckRailA { top: 53.3cqi; bottom: calc(50% + 11.75cqi); }
+.ev-pckRailB { top: calc(50% + 11.75cqi); bottom: 53.1cqi; }
+.ev-root[data-border="peacock_window"] .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
+.ev-root[data-border="peacock_window"] .ev-dateSide small { letter-spacing: 0.08em; }

@@ -1,0 +1,45 @@
+# Nano Banana prompts for in2min2 borders
+
+## How to use
+1. In Gemini, choose Nano Banana Pro (image). One prompt per new chat.
+2. Ask for 9:16 and the largest size. Make 2 or 3 versions of each.
+3. Download the full-size picture (not a screenshot) into the folder named under the prompt, inside `images/borders/`.
+4. Do them in this order, so the important ones are done before the credit runs out.
+
+Never upload another company's card to copy.
+
+## Paste this under EVERY prompt
+> Tall portrait invitation border, 9:16, highest resolution. Flat artwork only: no 3D, no shadows, no glow, no photograph, no mock-up, no paper texture. No words, letters, numbers, logos, signature or watermark. Everything that is not part of the artwork must be one flat, pure bright green (#00FF00), including the whole middle and outside the frame. Keep the middle 65% completely empty. Decoration richest at the top and bottom, very thin at the sides. Left and right sides mirror each other. Crisp clean edges, every part complete and not cut off.
+
+For pictures with a lot of green leaves, change "bright green (#00FF00)" to "bright magenta (#FF00FF)".
+
+## 1. Memorial (folder: memorial)
+1. Fine hand-painted watercolour of white lilies and pale grey-green leaves across the top, one small spray at the bottom, a single thin warm-grey line frame. Calm and respectful. **Use magenta.**
+2. Delicate fine-line drawing of white lotus flowers in soft stone grey and muted gold, quiet and spacious. No candles.
+
+## 2. Diwali (folder: diwali)
+3. Hand-painted gouache: garlands of orange marigolds and mango leaves across the top, a row of lit clay diyas along the bottom, every flame lit, deep maroon and saffron with flat gold details. **Use magenta.**
+4. Mithila (Madhubani) folk painting frame: lotus, fish, peacocks and lit diyas, fine black outlines filled with fine patterns, red, ochre and indigo. **Use magenta.**
+
+## 3. Eid (folder: eid)
+5. Flat gold line art: a pointed Islamic arch, hanging lanterns all lit, a slim crescent moon and stars, fine geometric lattice in the two top corners, deep emerald and gold. **Use magenta.**
+6. Soft watercolour: midnight blue and gold arch, lit lanterns, small white jasmine. **Use magenta.**
+
+## 4. Baby and naming (folder: baby)
+7. Very soft loose watercolour: small clouds, stars, a crescent moon and tiny wildflowers in butter yellow, sage and peach, suits a boy or a girl. **Use magenta.**
+8. Flat gouache: gentle baby elephants, lotus leaves and little birds in soft warm colours, children's picture-book style. **Use magenta.**
+
+## 5. Corporate and charity (folder: corporate)
+9. Restrained fine engraving: thin double rules with small Art Deco corner fans in deep navy and gold. No flowers.
+10. Flat geometric frame: slim overlapping arcs in the two opposite corners, deep teal and gold, lots of space. No flowers.
+11. Charity: a fine single-colour ink drawing of joined hands and olive sprigs, deep green and gold. No flowers. **Use magenta.**
+
+## 6. Vaisakhi, Lunar New Year, house-warming
+12. Folder vaisakhi: Punjabi phulkari embroidery pattern drawn flat, wheat ears, yellow, orange and deep blue. **Use magenta.**
+13. Folder lunar-new-year: Chinese paper-cut style, flat, red and gold, plum blossom, lit lanterns, fine lattice corners.
+14. Folder house-warming: hand block print, a welcoming carved doorway arch with marigold toran and potted tulsi, terracotta, mustard and leaf green. **Use magenta.**
+
+## 7. Extra Nepali designs, to set you apart (folder: traditional)
+15. Mithila wedding frame: pair of peacocks, lotus pond, bamboo, fine black outline, rich red and yellow. **Use magenta.**
+16. Newari paubha-inspired frame: fine gold line on deep maroon, lotus petal borders and curling vines, no deities or people.
+17. Sayapatri (marigold) and lali gurans (rhododendron) painted in bold gouache, with Himalayan peaks as a thin line at the bottom. **Use magenta.**

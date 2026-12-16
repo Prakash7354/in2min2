@@ -530,6 +530,20 @@ function DhakaRibbons() {
   );
 }
 
+// Peacock window (16 Dec 2026): the owner's Nano Banana picture of a Newari window with peacocks
+// (scripts/art/peacock-window-frame.mjs). The side rails stretch above and below the middle flourish.
+function PeacockWindow() {
+  return (
+    <>
+      <span className="ev-pck ev-pckRail ev-pckRailA" />
+      <span className="ev-pck ev-pckRail ev-pckRailB" />
+      <span className="ev-pck ev-pckMid" />
+      <span className="ev-pck ev-pckTop" />
+      <span className="ev-pck ev-pckBottom" />
+    </>
+  );
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1737,6 +1751,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   woven_dhaka: WovenDhaka,
   dhaka_ribbons: DhakaRibbons,
   dhaka_frame: DhakaFrame,
+  peacock_window: PeacockWindow,
   carved_window: CarvedWindow,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,

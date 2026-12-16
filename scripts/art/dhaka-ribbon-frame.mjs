@@ -3,7 +3,7 @@
 // Three slices: top and bottom keep their shape; the middle stretches to the card's height.
 //   node scripts/art/dhaka-ribbon-frame.mjs
 import sharp from "sharp";
-const SRC = "images/borders/dhaka/dhaka-ribbon-source.png", OUT = "public/art/frames/dhaka-ribbon-";
+const SRC = "images/borders/traditional/dhaka-ribbon-source.png", OUT = "public/art/frames/dhaka-ribbon-";
 const BOX = { left: 86, top: 40, width: 1322, height: 2850 }, TOP = 760, BOTTOM = 790;
 const { data, info } = await sharp(SRC).extract(BOX).removeAlpha().raw().toBuffer({ resolveWithObject: true });
 const W = info.width, H = info.height, N = W * H;
