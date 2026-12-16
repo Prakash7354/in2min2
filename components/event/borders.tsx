@@ -675,6 +675,22 @@ function creamFrame(p: string) {
   };
 }
 
+// The two Lhosar borders, Tamang (Sonam) and Tamu, from the owner's pictures (scripts/art/lhosar-frames.mjs),
+// laid out like the Peacock window.
+function lhosarFrame(p: string) {
+  return function LhosarFrame() {
+    return (
+      <>
+        <span className={`ev-pck ev-${p}Rail ev-${p}RailA`} />
+        <span className={`ev-pck ev-${p}Rail ev-${p}RailB`} />
+        <span className={`ev-pck ev-${p}Mid`} />
+        <span className={`ev-pck ev-${p}Top`} />
+        <span className={`ev-pck ev-${p}Bottom`} />
+      </>
+    );
+  };
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1895,6 +1911,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   spring_garden: creamFrame("spg"),
   bougainvillea: creamFrame("bgv"),
   frangipani: creamFrame("frg"),
+  tamang_lhosar: lhosarFrame("tmg"),
+  tamu_lhosar: lhosarFrame("tmu"),
   champagne_fireworks: ChampagneFireworks,
   colour_fireworks: ColourFireworks,
   carved_window: CarvedWindow,

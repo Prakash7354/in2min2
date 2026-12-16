@@ -3494,3 +3494,24 @@ button.ev-btn { cursor: pointer; }
 .ev-frgBottom { bottom: 0; aspect-ratio: 1248 / 745; background-image: url(/art/frames/frangi-bottom.webp); }
 .ev-frgVine { top: 63.4cqi; bottom: 59.7cqi; width: 12.58cqi; background-image: url(/art/frames/frangi-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
 .ev-root[data-border="frangipani"] .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+
+/* ── Tamang (Sonam) Lhosar and Tamu Lhosar (16 Dec 2026). ── */
+.ev-root[data-border="tamang_lhosar"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.36; --bb: 0.34; --side: 11cqi; font-variant-numeric: lining-nums; }
+.ev-tmgTop { top: 0; aspect-ratio: 1248 / 718; background-image: url(/art/frames/tamang-lhosar-top.webp); }
+.ev-tmgMid { top: calc(50% - 12.58cqi); aspect-ratio: 1248 / 314; background-image: url(/art/frames/tamang-lhosar-mid.webp); }
+.ev-tmgBottom { bottom: 0; aspect-ratio: 1248 / 644; background-image: url(/art/frames/tamang-lhosar-bottom.webp); }
+.ev-tmgRail { background-image: url(/art/frames/tamang-lhosar-rail.webp); }
+.ev-tmgRailA { top: 57.33cqi; bottom: calc(50% + 12.38cqi); }
+.ev-tmgRailB { top: calc(50% + 12.38cqi); bottom: 51.40cqi; }
+.ev-root[data-border="tamang_lhosar"] .ev-dateSide { letter-spacing: 0; font-size: 0.68em; padding-inline: 0.4em; }
+.ev-root[data-border="tamang_lhosar"] .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root[data-border="tamu_lhosar"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.46; --bb: 0.46; --side: 15cqi; font-variant-numeric: lining-nums; }
+.ev-tmuTop { top: 0; aspect-ratio: 1248 / 869; background-image: url(/art/frames/tamu-lhosar-top.webp); }
+.ev-tmuMid { top: calc(50% - 29.49cqi); aspect-ratio: 1248 / 736; background-image: url(/art/frames/tamu-lhosar-mid.webp); }
+.ev-tmuBottom { bottom: 0; aspect-ratio: 1248 / 637; background-image: url(/art/frames/tamu-lhosar-bottom.webp); }
+.ev-tmuRail { background-image: url(/art/frames/tamu-lhosar-rail.webp); }
+.ev-tmuRailA { top: 69.43cqi; bottom: calc(50% + 29.29cqi); }
+.ev-tmuRailB { top: calc(50% + 29.29cqi); bottom: 50.84cqi; }
+.ev-root[data-border="tamu_lhosar"] .ev-dateSide { letter-spacing: 0; font-size: 0.68em; padding-inline: 0.4em; }
+.ev-root[data-border="tamu_lhosar"] .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root[data-border="tamu_lhosar"] .ev-kicker, .ev-root[data-border="tamang_lhosar"] .ev-kicker { letter-spacing: 0.1em; white-space: nowrap; }
