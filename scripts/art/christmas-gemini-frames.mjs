@@ -25,7 +25,7 @@ async function cut(src, name, left, width, pieces, alphaAt) {
 }
 
 // deep green: solid, fading over the last 160 rows towards the middle, and a soft fade across the centre
-await cut("chrismas-card-border.jpeg", "xmas-lights", 0, 1752, [["top", 0, 1290], ["bottom", 1290, 2336]], (d, i, x, y, W, h, piece) => {
+await cut("christmas-lights.jpeg", "xmas-lights", 0, 1752, [["top", 0, 1290], ["bottom", 1290, 2336]], (d, i, x, y, W, h, piece) => {
   const edge = ramp(piece === "top" ? h - y : y, 0, 300);
   const art = Math.abs(d[i * 3] - 14) + Math.abs(d[i * 3 + 2] - 38) + Math.max(0, d[i * 3 + 1] - 75);   // how unlike the green
   // towards the middle only the painted things stay; soft ramps, so no box shows behind the words
@@ -34,7 +34,7 @@ await cut("chrismas-card-border.jpeg", "xmas-lights", 0, 1752, [["top", 0, 1290]
 });
 // ivory paper: see-through where it is paper, solid where it is painted
 const PAPER = [247, 246, 241];
-await cut("chrismas-card-waterpaint.jpeg", "xmas-water", 56, 1640, [["top", 0, 1520], ["bottom", 1520, 2336]], (d, i, x, y, W, h, piece) => {
+await cut("christmas-watercolour.jpeg", "xmas-water", 56, 1640, [["top", 0, 1520], ["bottom", 1520, 2336]], (d, i, x, y, W, h, piece) => {
   const off = Math.max(PAPER[0] - d[i * 3], PAPER[1] - d[i * 3 + 1], PAPER[2] - d[i * 3 + 2]);
   return Math.min(1, (off - 9) / 38) * ramp(piece === "top" ? h - y : y, 0, 130);
 });

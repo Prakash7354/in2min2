@@ -6,7 +6,7 @@ import sharp from "sharp";
 const DIR = "images/borders/festive/", OUT = "public/art/frames/", SPLIT = 1170, H = 2336, NAVY = [14, 21, 40];
 const ramp = (v, from, to) => Math.max(0, Math.min(1, (v - from) / (to - from)));
 
-for (const [src, name] of [["newyear-card-border.jpeg", "ny-champagne"], ["newyear-celebration.jpeg", "ny-colour"]]) {
+for (const [src, name] of [["newyear-champagne.jpeg", "ny-champagne"], ["newyear-colour.jpeg", "ny-colour"]]) {
   const { data, info } = await sharp(DIR + src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const W = info.width;
   for (const [piece, y0, y1] of [["top", 0, SPLIT], ["bottom", SPLIT, H]]) {
