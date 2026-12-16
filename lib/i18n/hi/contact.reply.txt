@@ -1,0 +1,55 @@
+=== PAGE: /contact (target: /hi/contact) ===
+[contact.meta.title]
+हमसे संपर्क करें · in2min2
+[contact.meta.description]
+in2min2 को कोई सवाल या संदेश भेजें। हम हर संदेश पढ़ते हैं।
+[contact.kicker]
+हमसे संपर्क करें
+[contact.h1]
+हमसे कुछ भी पूछें
+[contact.lead]
+किसी पेज, क़ीमत या किसी ऐसी चीज़ के बारे में सवाल है जो काम नहीं कर रही? हमें संदेश भेजें और हम ईमेल से जवाब देंगे।
+[contact.preferEmail]
+ईमेल करना पसंद करते हैं? हमें यहाँ लिखें:
+[contact.seePrivacy]
+आप जो जानकारी भेजते हैं, हम उसकी देखभाल कैसे करते हैं, यह हमारे
+[contact.privacyLink]
+प्राइवेसी नोटिस
+[contact.seePrivacyEnd]
+में देखें।
+[contact.name]
+आपका नाम
+[contact.email]
+आपका ईमेल
+[contact.emailHint]
+ताकि हम जवाब दे सकें। हम इसे कभी किसी के साथ शेयर नहीं करते।
+[contact.phone]
+फ़ोन नंबर (अगर आप कॉल पर बात करना चाहें)
+[contact.message]
+आपका संदेश
+[contact.trap]
+इसे ख़ाली छोड़ दें
+[contact.send]
+संदेश भेजें
+[contact.sending]
+भेजा जा रहा है…
+[contact.thanks]
+धन्यवाद, आपका संदेश भेज दिया गया है
+[contact.thanksPre]
+हम
+[contact.thanksPost]
+पर जवाब देंगे। अगर एक-दो दिन में हमारा ईमेल न दिखे, तो कृपया अपना जंक फ़ोल्डर जाँच लें।
+[contact.failed]
+माफ़ कीजिए, यह भेजा नहीं जा सका। कृपया अपना नेटवर्क जाँचें और फिर कोशिश करें, या हमें ईमेल करें।
+[contact.failedGeneric]
+माफ़ कीजिए, यह भेजा नहीं जा सका। कृपया फिर कोशिश करें।
+[contact.reasons.name]
+कृपया अपना नाम लिखें।
+[contact.reasons.email]
+कृपया अपना ईमेल पता जाँच लें।
+[contact.reasons.phone]
+यह फ़ोन नंबर बहुत लंबा है।
+[contact.reasons.message]
+कृपया कम से कम 5 अक्षरों (अधिकतम 2,000) का संदेश लिखें।
+[contact.reasons.too_many]
+अभी आपकी तरफ़ से बहुत सारे संदेश आए हैं। कृपया एक घंटे बाद फिर कोशिश करें, या हमें ईमेल करें।

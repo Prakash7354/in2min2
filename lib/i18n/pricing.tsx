@@ -6,6 +6,7 @@
 
 import { Fragment, isValidElement, type ReactNode } from "react";
 import type { Lang } from "./locales";
+import HI from "./hi/pricing.json";
 
 export type PricingCtx = {
   mail: ReactNode; address: string; pack: string; bookingFee: string;
@@ -185,8 +186,6 @@ const ne: PricingWords = {
   },
 };
 
-const SETS: Partial<Record<Lang, PricingWords>> = { en, ne };
-export const pricingWords = (lang: Lang): PricingWords => SETS[lang] ?? en;
 
 // The same words as plain text, for translating (scripts/i18n): each holds
 // {mail}, {pack} and so on where the page fills something in, and **bold**.
@@ -243,3 +242,7 @@ export function fromPlain(p: PricingPlain): PricingWords {
     s4: { ...p.s4, askPre: (c) => fill(p.s4.askPre, c), later: lines(p.s4.later), seeTerms: (link) => fill(p.s4.seeTerms, { link }) },
   };
 }
+
+// Last, because fromPlain() needs the English set above.
+const SETS: Partial<Record<Lang, PricingWords>> = { en, ne, hi: fromPlain(HI) };
+export const pricingWords = (lang: Lang): PricingWords => SETS[lang] ?? en;

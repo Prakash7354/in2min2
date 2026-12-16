@@ -26,7 +26,7 @@ export type SiteLang = {
 export const SITE_LANGS: SiteLang[] = [
   { code: "en", tag: "en-GB", name: "English", readIn: "Read in English", english: "English", path: "", live: true, checked: true, pages: ["pricing", "contact", "help"], weReply: true, stop: ".", footerLink: "English" },
   { code: "ne", tag: "ne", name: "नेपाली", readIn: "नेपालीमा पढ्नुहोस्", english: "Nepali", path: "/ne", live: true, checked: true, pages: ["pricing", "contact", "help"], weReply: true, stop: "।", footerLink: "नेपालीमा (in Nepali)" },
-  { code: "hi", tag: "hi", name: "हिन्दी", readIn: "हिन्दी में पढ़ें", english: "Hindi", path: "/hi", live: true, checked: false, pages: [], weReply: false, stop: "।", footerLink: "हिन्दी में (in Hindi)" },
+  { code: "hi", tag: "hi", name: "हिन्दी", readIn: "हिन्दी में पढ़ें", english: "Hindi", path: "/hi", live: true, checked: false, pages: ["pricing", "contact"], weReply: false, stop: "।", footerLink: "हिन्दी में (in Hindi)" },
   { code: "pa", tag: "pa", name: "ਪੰਜਾਬੀ", readIn: "ਪੰਜਾਬੀ ਵਿੱਚ ਪੜ੍ਹੋ", english: "Punjabi", path: "/pa", live: false, checked: false, pages: [], weReply: false, stop: "।", footerLink: "ਪੰਜਾਬੀ ਵਿੱਚ (in Punjabi)" },
 ];
 

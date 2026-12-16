@@ -31,7 +31,9 @@ for (const [route, tree] of Object.entries(pages("en"))) {
   // Keep the English spacing around split sentences; "-" means the piece is left empty.
   for (const [k, en] of flat(tree)) {
     const t = mine.get(k);
-    if (t !== undefined) mine.set(k, t === "-" ? "" : `${en.match(/^\s*/)[0]}${t}${en.match(/\s*$/)[0]}`);
+    // ". Press" after a button or link can come back starting with a word ("में देखें"), which then needs a space.
+    const gap = /^[.,;:!?]/.test(en) && /^[\u0904-\u0939\u0958-\u0961]/.test(t ?? "") ? " " : "";
+    if (t !== undefined) mine.set(k, t === "-" ? "" : `${gap}${en.match(/^\s*/)[0]}${t}${en.match(/\s*$/)[0]}`);
   }
   const lost = [];
   Object.assign(out, fillIn(tree, mine, lost));

@@ -3,6 +3,7 @@
 // first draft (15 Dec 2026), to be read by a native speaker.
 
 import type { Lang } from "./locales";
+import HI from "./hi/contact.json";
 
 export type ContactWords = {
   meta: { title: string; description: string };
@@ -50,5 +51,5 @@ const ne: ContactWords = {
   },
 };
 
-const SETS: Partial<Record<Lang, ContactWords>> = { en, ne };
+const SETS: Partial<Record<Lang, ContactWords>> = { en, ne, hi: HI };
 export const contactWords = (lang: Lang): ContactWords => SETS[lang] ?? en;

@@ -18,7 +18,7 @@ const SITE = "https://in2min2.com";
 const SITE_UPDATED = "14 December 2026";
 const HOME_NE_UPDATED = "15 December 2026";   // the Nepali home page (/ne)
 const KINDS_NE_UPDATED = "16 December 2026";  // the Nepali event pages (/ne/wedding, /ne/birthday)
-const HI_UPDATED = "16 December 2026";        // the Hindi home and event pages (/hi…)
+const HI_UPDATED = "16 December 2026";        // the Hindi pages (/hi…)
 const day = (s: string) => new Date(`${s} 12:00 UTC`);
 // The help pages in every language that has them, each listing all its languages (hreflang).
 function helpPages(slug: string | undefined, priority: number): MetadataRoute.Sitemap {
@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/new/guide`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly", priority: 0.6 },
     // Contact in each live language (Nepali since 15 Dec 2026).
     ...langsWith("contact").map((l) => ({
-      url: `${SITE}${pagePath(l.code, "contact")}`, lastModified: day(l.code === "en" ? SITE_UPDATED : HOME_NE_UPDATED),
+      url: `${SITE}${pagePath(l.code, "contact")}`, lastModified: day(l.code === "en" ? SITE_UPDATED : l.code === "hi" ? HI_UPDATED : HOME_NE_UPDATED),
       changeFrequency: "yearly" as const, priority: 0.4,
       alternates: { languages: Object.fromEntries(langsWith("contact").map((x) => [x.tag, `${SITE}${pagePath(x.code, "contact")}`])) },
     })),
@@ -61,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!DRAFT) {
     pages.push(
       ...langsWith("pricing").map((l) => ({
-        url: `${SITE}${pagePath(l.code, "pricing")}`, lastModified: day(l.code === "en" ? UPDATED : HOME_NE_UPDATED),
+        url: `${SITE}${pagePath(l.code, "pricing")}`, lastModified: day(l.code === "en" ? UPDATED : l.code === "hi" ? HI_UPDATED : HOME_NE_UPDATED),
         changeFrequency: "monthly" as const, priority: l.code === "en" ? 0.6 : 0.5,
         alternates: { languages: Object.fromEntries(langsWith("pricing").map((x) => [x.tag, `${SITE}${pagePath(x.code, "pricing")}`])) },
       })),
