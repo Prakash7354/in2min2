@@ -6,7 +6,7 @@ Sent to Gemini with every translation batch, and read by `scripts/check-i18n.mjs
 
 | English | Hindi | Why |
 |---|---|---|
-| invitation | इनविटेशन | Everyday UK Hindi; warmer and simpler than formal words |
+| invitation | निमंत्रण (निमंत्रण कार्ड in titles); इनविटेशन only now and then | What people type when searching (owner, 16 December 2026) |
 | event | इवेंट | Natural in everyday speech for all kinds of gatherings |
 | guest | मेहमान | Warm and universally understood by all ages |
 | host | मेज़बान | Warm, family-oriented term for the people hosting |
@@ -55,7 +55,7 @@ Sent to Gemini with every translation batch, and read by `scripts/check-i18n.mjs
 
 | Do not use | Use instead | Why |
 |---|---|---|
-| आमंत्रण / निमंत्रण | इनविटेशन | Too formal and Sanskrit-heavy for everyday family speech |
+| आमंत्रण | निमंत्रण | Less used when searching |
 | अतिथि | मेहमान | Sounds stiff; families say मेहमान |
 | पृष्ठ | पेज | Too formal for a web page |
 | प्रकाशित करना | लाइव करना | Sounds like publishing a book or newspaper |

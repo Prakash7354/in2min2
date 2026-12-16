@@ -37,13 +37,13 @@
     "staleNote": "इसके बाद इस जवाब का अंग्रेज़ी संस्करण बदल गया है। सबसे ताज़ा जानकारी के लिए कृपया अंग्रेज़ी संस्करण देखें।",
     "englishOnly": "यह जवाब अभी हिंदी में नहीं है, इसलिए इसे अंग्रेज़ी में दिखाया जा रहा है।",
     "indexTitle": "हेल्प लाइब्रेरी · in2min2",
-    "indexDescription": "हर सवाल के झटपट जवाब: अपना इनविटेशन बनाएँ, शेयर करें, जवाब देखें, फ़ोटो जोड़ें, प्लान और प्राइवेसी।",
+    "indexDescription": "हर सवाल के झटपट जवाब: अपना निमंत्रण बनाएँ, शेयर करें, जवाब देखें, फ़ोटो जोड़ें, प्लान और प्राइवेसी।",
     "titleEnd": " · in2min2 मदद"
   },
   "groups": {
     "start": {
       "title": "शुरुआत करना",
-      "line": "आपका पहला इनविटेशन, दो मिनट में"
+      "line": "आपका पहला निमंत्रण, दो मिनट में"
     },
     "words": {
       "title": "शब्द और AI",
@@ -87,7 +87,7 @@
       "words": {
         "in2min2 makes organising your event simple. You answer a few quick questions, pick a look, and we write the words for you. You then share **one link** on WhatsApp, Viber, text or email.": "in2min2 आपके इवेंट की तैयारी को आसान बनाता है। आप कुछ झटपट सवालों के जवाब देते हैं, एक डिज़ाइन चुनते हैं, और हम आपके लिए शब्द लिख देते हैं। फिर आप WhatsApp, Viber, टेक्स्ट या ईमेल पर **एक ही लिंक** शेयर करते हैं।",
         "What your guests get": "आपके मेहमानों को क्या मिलता है",
-        "An invitation they open on any phone. No app and no account.": "एक इनविटेशन जिसे वे किसी भी फ़ोन पर खोल सकते हैं। कोई ऐप नहीं और कोई अकाउंट नहीं।",
+        "An invitation they open on any phone. No app and no account.": "एक निमंत्रण जिसे वे किसी भी फ़ोन पर खोल सकते हैं। कोई ऐप नहीं और कोई अकाउंट नहीं।",
         "A reply in one tap: yes, maybe or no, how many are coming, and a message.": "एक टैप में जवाब: हाँ, शायद या नहीं, कितने लोग आ रहे हैं, और एक संदेश।",
         "The date, time, directions and day plan on the same page.": "तारीख़, समय, रास्ता और दिन का प्रोग्राम एक ही पेज पर।",
         "On the day and after: everyone’s photos, comments and a thank-you page.": "इवेंट के दिन और उसके बाद: सबके फ़ोटो, संदेश और एक थैंक-यू पेज।",
@@ -95,12 +95,12 @@
         "Every reply counted and numbered in one place.": "हर जवाब की गिनती और नंबर वाली लिस्ट एक ही जगह।",
         "Food needs and totals you can copy for the caterer.": "खाने-पीने की ज़रूरतें और कुल गिनती, जिसे आप कैटरर के लिए कॉपी कर सकते हैं।",
         "A page you can change at any time, with the same link.": "एक ऐसा पेज जिसे आप कभी भी बदल सकते हैं, और लिंक वही रहता है।",
-        "It is free to start. Read [Make your first invitation in 2 minutes](/help/first-invitation) next.": "इसकी शुरुआत फ़्री है। आगे [2 मिनट में अपना पहला इनविटेशन बनाएँ](/help/first-invitation) पढ़ें।"
+        "It is free to start. Read [Make your first invitation in 2 minutes](/help/first-invitation) next.": "इसकी शुरुआत फ़्री है। आगे [2 मिनट में अपना पहला निमंत्रण बनाएँ](/help/first-invitation) पढ़ें।"
       },
       "title": "in2min2 क्या है, और यह कैसे काम करता है?",
-      "summary": "लगभग दो मिनट में एक सुंदर इनविटेशन और इवेंट पेज, जिसमें सभी जवाब और फ़ोटो एक ही जगह रहते हैं।",
+      "summary": "लगभग दो मिनट में एक सुंदर निमंत्रण (इनविटेशन) और इवेंट पेज, जिसमें सभी जवाब और फ़ोटो एक ही जगह रहते हैं।",
       "also": "परिचय जानकारी कैसे काम करता है क्या है शुरुआत",
-      "next": "अपना पहला इनविटेशन बनाएँ"
+      "next": "अपना पहला निमंत्रण बनाएँ"
     },
     "first-invitation": {
       "words": {
@@ -114,14 +114,14 @@
         "Your draft is saved on your phone as you go. You can leave and come back.": "जैसे-जैसे आप आगे बढ़ते हैं, आपका ड्राफ़्ट आपके फ़ोन पर सेव होता रहता है। आप बीच में छोड़कर बाद में वापस आ सकते हैं।",
         "Already started one, then tapped **Try it free** or **Start free** on another? You are asked: start a new one, or **Carry on with yours**. Your first one stays in **Your events**.": "अगर आपने पहले एक शुरू कर दिया था, और फिर किसी दूसरे पर **Try it free** या **Start free** पर टैप कर दिया? तो आपसे पूछा जाएगा: नया शुरू करें, या **Carry on with yours**। आपका पहला वाला **Your events** में सुरक्षित रहता है।"
       },
-      "title": "2 मिनट में अपना पहला इनविटेशन बनाएँ",
+      "title": "2 मिनट में अपना पहला निमंत्रण बनाएँ",
       "summary": "अपने इवेंट का प्रकार चुनें, कुछ सवालों के जवाब दें, शब्द जाँचें और लाइव करें।",
-      "also": "शुरू बनाएँ नया इनविटेशन गाइड तरीका",
+      "also": "शुरू बनाएँ नया निमंत्रण गाइड तरीका इनविटेशन कार्ड",
       "next": "इसे लाइव करें और अपना लिंक पाएँ"
     },
     "account-needed": {
       "words": {
-        "You can open the builder, answer the questions, change the look and preview your invitation **without signing in**.": "आप **बिना साइन इन किए** बिल्डर खोल सकते हैं, सवालों के जवाब दे सकते हैं, डिज़ाइन बदल सकते हैं और अपने इनविटेशन का प्रीव्यू देख सकते हैं।",
+        "You can open the builder, answer the questions, change the look and preview your invitation **without signing in**.": "आप **बिना साइन इन किए** बिल्डर खोल सकते हैं, सवालों के जवाब दे सकते हैं, डिज़ाइन बदल सकते हैं और अपने निमंत्रण का प्रीव्यू देख सकते हैं।",
         "You sign in when you:": "आप तब साइन इन करते हैं जब आप:",
         "use the AI writer": "AI राइटर का इस्तेमाल करते हैं",
         "publish your page": "अपना पेज लाइव करते हैं",
@@ -133,7 +133,7 @@
       "title": "क्या शुरुआत करने के लिए मुझे अकाउंट की ज़रूरत है?",
       "summary": "नहीं। आप सिर्फ़ तभी साइन इन करते हैं जब आप लाइव करते हैं या AI राइटर इस्तेमाल करते हैं। मेहमानों को कभी अकाउंट की ज़रूरत नहीं होती।",
       "also": "अकाउंट रजिस्टर लॉगिन साइन अप मेहमान",
-      "next": "अपना इनविटेशन शुरू करें"
+      "next": "अपना निमंत्रण शुरू करें"
     },
     "sign-in": {
       "words": {
@@ -150,7 +150,7 @@
       "title": "ईमेल कोड से साइन इन करें (अगर कोड न आए तो क्या करें)",
       "summary": "हम आपको ईमेल पर 6 अंकों का कोड भेजते हैं। कोई पासवर्ड रखने की ज़रूरत नहीं।",
       "also": "लॉगिन साइन इन कोड ईमेल नहीं मिला स्पैम जंक",
-      "next": "अपना इनविटेशन खोलें"
+      "next": "अपना निमंत्रण खोलें"
     },
     "which-kind": {
       "words": {
@@ -177,7 +177,7 @@
       "title": "मुझे किस प्रकार का इवेंट चुनना चाहिए?",
       "summary": "जो सबसे करीब हो उसे चुनें। हर प्रकार के अपने सवाल, रंग और तैयार शब्द होते हैं।",
       "also": "दिवाली ईद होली बैसाखी लूनर न्यू ईयर प्रकार श्रेणी चुनें",
-      "next": "अपना इनविटेशन शुरू करें"
+      "next": "अपना निमंत्रण शुरू करें"
     },
     "write-with-ai": {
       "words": {
@@ -191,7 +191,7 @@
         "Always read the words before you publish. The AI can make mistakes with names, dates and cultural wording.": "लाइव करने से पहले हमेशा सभी शब्दों को पढ़ें। AI से नाम, तारीख़ और सांस्कृतिक शब्दों में ग़लती हो सकती है।",
         "Each plan includes a number of AI writes. The [plans page](/help/plans-and-prices) shows how many.": "हर प्लान में कुछ तय संख्या में AI ड्राफ़्ट शामिल होते हैं। [प्लान पेज](/help/plans-and-prices) पर दिखता है कि कितने शामिल हैं।"
       },
-      "title": "AI से अपने इनविटेशन के शब्द कैसे लिखें",
+      "title": "AI से अपने निमंत्रण के शब्द कैसे लिखें",
       "summary": "भाषा और अंदाज़ चुनें, Generate text पर टैप करें, फिर हर शब्द को जाँचें।",
       "also": "एआई आर्टिफ़िशियल इंटेलिजेंस शब्द लिखना टेक्स्ट बनाना राइटर",
       "next": "रंग और स्टाइल चुनें"
@@ -211,7 +211,7 @@
     },
     "parents-names": {
       "words": {
-        "Many printed invitations say “Daughter of Mr and Mrs …” and “Son of Mr and Mrs …”. You can do the same. It shows under the names, on the card and on the page.": "कई छपे हुए इनविटेशन पर “Daughter of Mr and Mrs …” और “Son of Mr and Mrs …” लिखा होता है। आप भी ऐसा ही कर सकते हैं। यह कार्ड और पेज पर नामों के नीचे दिखता है।",
+        "Many printed invitations say “Daughter of Mr and Mrs …” and “Son of Mr and Mrs …”. You can do the same. It shows under the names, on the card and on the page.": "कई छपे हुए निमंत्रण पर “Daughter of Mr and Mrs …” और “Son of Mr and Mrs …” लिखा होता है। आप भी ऐसा ही कर सकते हैं। यह कार्ड और पेज पर नामों के नीचे दिखता है।",
         "On Home, tap **Who it’s for**.": "Home पर जाकर **Who it’s for** पर टैप करें।",
         "Find **Families**. For a wedding or engagement it is already switched on. For a Pasni, Bratabandha or birthday, switch on **Add the parents’ names**.": "**Families** ढूँढें। शादी या सगाई के लिए यह पहले से चालू रहता है। पास्नी, व्रतबन्ध या जन्मदिन के लिए **Add the parents’ names** को चालू करें।",
         "A wedding or engagement has two sides: **Daughter of** and **Son of**. Pasni, Bratabandha and birthdays have one: **Son of**. Change the words if you like, for example to **Daughter of** or **Grandson of**.": "शादी या सगाई में दो पक्ष होते हैं: **Daughter of** और **Son of**। पास्नी, व्रतबन्ध और जन्मदिन में एक होता है: **Son of**। आप चाहें तो शब्दों को बदल सकते हैं, जैसे **Daughter of** या **Grandson of**।",
@@ -234,7 +234,7 @@
         "**In beta:** Hindi and Punjabi (in their own script or in English letters), Gujarati, Bengali, Tamil, Tagalog, Polish, Romanian, Portuguese, Spanish and Italian. Beta means they are good but not perfect, so please ask someone who knows the language to read the words.": "**बीटा (टेस्टिंग में):** हिंदी और पंजाबी (अपनी लिपि में या अंग्रेज़ी अक्षरों में), गुजराती, बंगाली, तमिल, तागालोग, पोलिश, रोमानियाई, पुर्तगाली, स्पेनिश और इतालवी। बीटा (टेस्टिंग में) का मतलब है कि ये अच्छी हैं लेकिन पूरी तरह त्रुटिरहित नहीं, इसलिए कृपया उस भाषा के किसी जानकार से शब्द एक बार पढ़वा लें।"
       },
       "title": "भाषा चुनें, या दो भाषाएँ इस्तेमाल करें",
-      "summary": "अंग्रेज़ी और नेपाली तैयार हैं। एक ही इनविटेशन पर अंग्रेज़ी, अपनी भाषा या दोनों चुनें।",
+      "summary": "अंग्रेज़ी और नेपाली तैयार हैं। एक ही निमंत्रण पर अंग्रेज़ी, अपनी भाषा या दोनों चुनें।",
       "also": "नेपाली हिंदी पंजाबी गुजराती बंगाली तमिल तागालोग पोलिश अनुवाद दो भाषाएँ",
       "next": "AI को शब्द लिखने दें"
     },
@@ -259,7 +259,7 @@
         "Tap **Save**.": "**Save** पर टैप करें।",
         "Under **Colours** you can pick a suggested set, or choose **Your own colour**.": "**Colours** के नीचे आप कोई सुझाया गया रंग चुन सकते हैं, या **Your own colour** चुन सकते हैं।",
         "Under **Looks**, swipe through complete looks. Each one sets the colours, border and letters together, and some set the envelope too. Swipe to one, then tap the **Use** button under it. **Blush rose** is a soft garden look with dusty-rose roses, thin gold lines and a tall (portrait) envelope. **Crimson dahlia** has deep red dahlias, gold leaves and ferns on warm cream, with an ivory tall envelope. **Blue garden** has deep blue hydrangeas, white anemones and gold leaves across the top and bottom on cool white, with an ivory tall envelope. **Birthday blooms** has sunflowers, zinnias and dahlias in bold colours with gold ribbons on warm cream, with an ivory tall envelope. For a Pasni, **Marigold cascade** hangs marigold garlands with gold tassels down both sides, on cream or deep red, with a Royal red tall envelope. **Marigold toran** is a second choice for a Pasni: looping garlands across the top with a bunch of flowers tied in the middle, and a lotus and marigold bouquet in each bottom corner, also on cream or deep red. For a Lhosar, **Himalayan blooms** has prayer flags across the top, blue Himalayan poppies and crimson rhododendron, on snow white or deep navy, with a Midnight blue tall envelope.": "**Looks** के नीचे, स्वाइप करके पूरे तैयार डिज़ाइन देखें। हर डिज़ाइन रंग, बॉर्डर और अक्षरों को एक साथ सेट कर देता है, और कुछ लिफ़ाफ़ा भी सेट करते हैं। किसी एक पर स्वाइप करें, फिर उसके नीचे **Use** बटन पर टैप करें। **Blush rose** एक कोमल गार्डन लुक है जिसमें हल्के गुलाबी गुलाब, पतली सुनहरी रेखाएँ और एक लंबा (पोर्ट्रेट) लिफ़ाफ़ा है। **Crimson dahlia** में हल्के क्रीम बैकग्राउंड पर गहरे लाल डहलिया, सुनहरी पत्तियाँ और फ़र्न हैं, आइवरी रंग के लंबे लिफ़ाफ़े के साथ। **Blue garden** में सफ़ेद बैकग्राउंड के ऊपर और नीचे गहरे नीले हाइड्रेंजिया, सफ़ेद एनीमोन और सुनहरी पत्तियाँ हैं, आइवरी लंबे लिफ़ाफ़े के साथ। **Birthday blooms** में हल्के क्रीम पर गहरे रंगों के सूरजमुखी, ज़िनिया और डहलिया के साथ सुनहरे रिबन हैं, आइवरी लंबे लिफ़ाफ़े के साथ। पास्नी के लिए, **Marigold cascade** में क्रीम या गहरे लाल बैकग्राउंड के दोनों तरफ़ सुनहरे लटकन के साथ गेंदे की मालाएँ लटकती हैं, शाही लाल लंबे लिफ़ाफ़े के साथ। पास्नी के लिए दूसरा विकल्प **Marigold toran** है: ऊपर लहराती हुई मालाएँ जिनके बीच में फूलों का गुच्छा बंधा है, और नीचे के दोनों कोनों में कमल और गेंदे का गुलदस्ता, यह भी क्रीम या गहरे लाल पर। ल्होसार के लिए, **Himalayan blooms** में बर्फीले सफ़ेद या गहरे नेवी बैकग्राउंड पर ऊपर प्रार्थना ध्वज, नीले हिमालयी पोस्ता और लाल बुरांस के फूल हैं, मिडनाइट ब्लू लंबे लिफ़ाफ़े के साथ।",
-        "The guest page uses your colours, so an invitation can match your outfit, your theme or your flag.": "मेहमानों के पेज पर आपके चुने हुए रंग ही दिखते हैं, इसलिए आपका इनविटेशन आपके कपड़ों, आपकी थीम या आपके झंडे से मेल खा सकता है।"
+        "The guest page uses your colours, so an invitation can match your outfit, your theme or your flag.": "मेहमानों के पेज पर आपके चुने हुए रंग ही दिखते हैं, इसलिए आपका निमंत्रण आपके कपड़ों, आपकी थीम या आपके झंडे से मेल खा सकता है।"
       },
       "title": "रंग और स्टाइल बदलें",
       "summary": "Look में जाकर आप रंग, बैकग्राउंड, बॉर्डर, अक्षर और लेआउट बदल सकते हैं।",
@@ -273,7 +273,7 @@
         "Choose how the photos change and how the photo fits.": "चुनें कि फ़ोटो कैसे बदलें और फ़ोटो फ़्रेम में कैसे फ़िट हो।",
         "Under **Photo style**, choose a shape, for example arch, heart, polaroid, oval with a gold ring, fade, curve or scattered.": "**Photo style** के नीचे कोई आकार चुनें, जैसे मेहराब, दिल, पोलरॉइड, सुनहरे घेरे के साथ अंडाकार, फ़ेड, कर्व या बिखरा हुआ।",
         "Under **Around the photo**, choose a gentle moving touch if you like: Glow, Ripples, Balloons, Shining stars, Hearts or Confetti. Some suit only certain shapes, so a greyed one is not for the shape you chose. Memorials offer only Glow and Shining stars.": "**Around the photo** के नीचे, अगर आप चाहें तो कोई हल्का चलता हुआ इफ़ेक्ट चुनें: चमक (Glow), लहरें (Ripples), गुब्बारे (Balloons), चमकते तारे (Shining stars), दिल (Hearts) या कॉन्फ़ेटी (Confetti)। कुछ इफ़ेक्ट केवल ख़ास आकारों के साथ ही जँचते हैं, इसलिए जो विकल्प हल्के ग्रे रंग में है वह आपके चुने हुए आकार के लिए नहीं है। श्रद्धांजलि सभा के लिए केवल Glow और Shining stars मिलते हैं।",
-        "If you add no photo, the invitation shows a monogram of your initials on your colours.": "अगर आप कोई फ़ोटो नहीं जोड़ते हैं, तो इनविटेशन आपके चुने हुए रंगों पर आपके नाम के पहले अक्षरों का मोनोग्राम दिखाता है।",
+        "If you add no photo, the invitation shows a monogram of your initials on your colours.": "अगर आप कोई फ़ोटो नहीं जोड़ते हैं, तो निमंत्रण आपके चुने हुए रंगों पर आपके नाम के पहले अक्षरों का मोनोग्राम दिखाता है।",
         "Only add photos you have the right to use. For children, make sure a parent or guardian agrees.": "केवल वही फ़ोटो जोड़ें जिन्हें इस्तेमाल करने का अधिकार आपके पास हो। बच्चों के फ़ोटो के लिए, सुनिश्चित करें कि उनके माता-पिता या अभिभावक की सहमति हो।"
       },
       "title": "अपना फ़ोटो जोड़ें और उसका आकार चुनें",
@@ -290,12 +290,12 @@
         "Under **Round the envelope**, choose a pattern, or keep it plain.": "**Round the envelope** के नीचे कोई पैटर्न चुनें, या इसे सादा रहने दें।",
         "The envelope arrives front first, like real post: your names, a stamp with your initials, what it is (such as **Wedding invitation**) and who it is for. With a personal link, the guest’s own name is on it. A tap turns it over and opens it.": "लिफ़ाफ़ा असली डाक की तरह सामने से दिखता है: आपके नाम, आपके नाम के पहले अक्षरों वाला टिकट, यह किस चीज़ का है (जैसे **Wedding invitation**) और यह किसके लिए है। पर्सनल लिंक के साथ, इस पर मेहमान का अपना नाम लिखा होता है। एक टैप से यह पलटता है और खुल जाता है।",
         "One envelope serves all three stages. On the day it says **Order of the day** and afterwards **With thanks**, with the kind of event in front, such as **Wedding · With thanks**.": "एक ही लिफ़ाफ़ा तीनों चरणों में काम आता है। इवेंट के दिन इस पर **Order of the day** लिखा होता है और उसके बाद **With thanks**, जिसके आगे इवेंट का प्रकार लिखा होता है, जैसे **Wedding · With thanks**।",
-        "Christmas invitations start with the portrait envelope on a Christmas table. You can change it at any time.": "क्रिसमस के इनविटेशन क्रिसमस टेबल पर रखे लंबे (पोर्ट्रेट) लिफ़ाफ़े के साथ शुरू होते हैं। आप इसे कभी भी बदल सकते हैं।",
+        "Christmas invitations start with the portrait envelope on a Christmas table. You can change it at any time.": "क्रिसमस के निमंत्रण क्रिसमस टेबल पर रखे लंबे (पोर्ट्रेट) लिफ़ाफ़े के साथ शुरू होते हैं। आप इसे कभी भी बदल सकते हैं।",
         "A portrait envelope sits on a scene that goes with the design: a candlelit table for Christmas, a wine-red velvet table with roses for the **Blush rose** border, a candlelit walnut table with dahlias for the **Crimson dahlia** border, a midnight-blue velvet table with hydrangeas for the **Blue garden** border, and a plum velvet table with sunflowers and gold stars for the **Birthday blooms** border. When a guest taps, the seal breaks with a burst of tiny gold and white sparks. With Blush rose, Crimson dahlia and Blue garden there is also a soft glow and falling petals; Birthday blooms throws confetti. The scene and the sparks come with the design, so you can’t change them yet.": "लंबा (पोर्ट्रेट) लिफ़ाफ़ा एक ऐसे दृश्य पर रखा होता है जो आपके डिज़ाइन से मेल खाता है: क्रिसमस के लिए मोमबत्तियों से सजी टेबल, **Blush rose** बॉर्डर के लिए गुलाबों से सजी वाइन-रेड मखमली टेबल, **Crimson dahlia** बॉर्डर के लिए डहलिया के साथ मोमबत्ती की रोशनी वाली अखरोट की लकड़ी की टेबल, **Blue garden** बॉर्डर के लिए हाइड्रेंजिया के साथ मिडनाइट-ब्लू मखमली टेबल, और **Birthday blooms** बॉर्डर के लिए सूरजमुखी और सुनहरे तारों के साथ प्लम मखमली टेबल। जब कोई मेहमान टैप करता है, तो मुहर सुनहरी और सफ़ेद नन्ही चिंगारियों के साथ खुलती है। Blush rose, Crimson dahlia और Blue garden के साथ हल्की चमक और गिरती हुई पंखुड़ियाँ भी होती हैं; Birthday blooms में कॉन्फ़ेटी उड़ती है। यह दृश्य और चिंगारियाँ डिज़ाइन के साथ ही आती हैं, इसलिए आप इन्हें अभी नहीं बदल सकते।",
-        "To change who it is **From** and **To**, tap **Who’s invited**.": "यह बदलने के लिए कि इनविटेशन किसकी तरफ़ से (**From**) और किसके लिए (**To**) है, **Who’s invited** पर टैप करें।"
+        "To change who it is **From** and **To**, tap **Who’s invited**.": "यह बदलने के लिए कि निमंत्रण किसकी तरफ़ से (**From**) और किसके लिए (**To**) है, **Who’s invited** पर टैप करें।"
       },
       "title": "लिफ़ाफ़ा चालू या बंद करें, और उसका रंग बदलें",
-      "summary": "इनविटेशन देखने से पहले आपके मेहमान अपने नाम का लिफ़ाफ़ा खोल सकते हैं।",
+      "summary": "निमंत्रण देखने से पहले आपके मेहमान अपने नाम का लिफ़ाफ़ा खोल सकते हैं।",
       "also": "लिफ़ाफ़ा मुहर टिकट खुलना एनिमेशन पोर्ट्रेट लैंडस्केप आकार चमक पंखुड़ियाँ रंग",
       "next": "म्यूज़िक चुनें"
     },
@@ -315,15 +315,15 @@
     "preview-as-guest": {
       "words": {
         "Tap the little card at the bottom, marked **Preview**.": "नीचे दिए छोटे कार्ड पर टैप करें, जिस पर **Preview** लिखा है।",
-        "You see **What guests see**: the full page, then **Card only** for just the invitation.": "आपको **What guests see** में पूरा पेज दिखता है, और सिर्फ़ इनविटेशन देखने के लिए **Card only** मिलता है।",
+        "You see **What guests see**: the full page, then **Card only** for just the invitation.": "आपको **What guests see** में पूरा पेज दिखता है, और सिर्फ़ निमंत्रण देखने के लिए **Card only** मिलता है।",
         "Scroll to check the time, place, day plan and the reply form.": "समय, जगह, दिन का प्रोग्राम और जवाब का फ़ॉर्म जाँचने के लिए नीचे स्क्रॉल करें।",
         "On a laptop the preview sits beside the builder and changes as you type.": "लैपटॉप पर प्रीव्यू बिल्डर के बगल में ही दिखता है और जैसे-जैसे आप टाइप करते हैं, यह बदलता जाता है।",
         "Look at it on your phone too, and ask someone else to open it before you share it widely.": "इसे अपने फ़ोन पर भी देखें, और सबको शेयर करने से पहले किसी और से भी इसे खोलकर देखने को कहें।"
       },
       "title": "लाइव करने से पहले देखें कि आपके मेहमानों को क्या दिखेगा",
-      "summary": "यह देखने के लिए Preview पर टैप करें कि मेहमान को इनविटेशन और पूरा पेज कैसा दिखेगा।",
+      "summary": "यह देखने के लिए Preview पर टैप करें कि मेहमान को निमंत्रण और पूरा पेज कैसा दिखेगा।",
       "also": "प्रीव्यू जाँचें टेस्ट डेमो कैसा दिखेगा",
-      "next": "अपना इनविटेशन लाइव करें"
+      "next": "अपना निमंत्रण लाइव करें"
     },
     "date-time-place": {
       "words": {
@@ -349,7 +349,7 @@
         "For food, open **Menu** and choose the meal. Type each dish under **Starter**, **Main**, **Dessert** or **Drinks**, or tap a suggestion. Use **Add a course** for **Side** or **Other**, and mark dishes **V**, **VG** or **GF**.": "खाने के लिए **Menu** खोलें और भोजन का समय चुनें। **Starter**, **Main**, **Dessert** या **Drinks** के नीचे हर व्यंजन लिखें, या किसी सुझाव पर टैप करें। **Side** या **Other** के लिए **Add a course** इस्तेमाल करें, और व्यंजनों पर **V**, **VG** या **GF** का निशान लगाएँ।",
         "Tap **Save**.": "**Save** पर टैप करें।",
         "Guests see the running order in time order. For a wedding with several days, give each step its own date.": "आपके मेहमानों को प्रोग्राम समय के क्रम में दिखता है। अगर शादी कई दिनों की है, तो हर हिस्से को उसकी अपनी तारीख़ दें।",
-        "On the invitation, guests reply first, then see the plan in short with **See the menu** folded away. If you want the invitation to link to the page for the day, open the **On the day page** and switch on **Show a link to this page on the invitation** (it is off until you do). The invitation then says **See the full programme and menu**, and the menu shows on that page only. On the day, the main link shows that page, with notes and menus. You can keep adding to it: change the **On the day page**, then publish again.": "इनविटेशन पर आपके मेहमान पहले जवाब देते हैं, फिर छोटा प्रोग्राम देखते हैं जहाँ **See the menu** बंद रहता है। अगर आप चाहते हैं कि इनविटेशन से उस दिन के पेज का लिंक जुड़े, तो **On the day page** खोलें और **Show a link to this page on the invitation** चालू करें (जब तक आप इसे चालू न करें, यह बंद रहता है)। इसके बाद इनविटेशन पर **See the full programme and menu** लिखा दिखता है, और मेन्यू सिर्फ़ उसी पेज पर दिखता है। इवेंट के दिन मुख्य लिंक पर वही पेज खुलता है, नोट्स और मेन्यू के साथ। आप इसमें बाद में भी चीज़ें जोड़ सकते हैं: **On the day page** में बदलाव करें, और फिर से लाइव करें।",
+        "On the invitation, guests reply first, then see the plan in short with **See the menu** folded away. If you want the invitation to link to the page for the day, open the **On the day page** and switch on **Show a link to this page on the invitation** (it is off until you do). The invitation then says **See the full programme and menu**, and the menu shows on that page only. On the day, the main link shows that page, with notes and menus. You can keep adding to it: change the **On the day page**, then publish again.": "निमंत्रण पर आपके मेहमान पहले जवाब देते हैं, फिर छोटा प्रोग्राम देखते हैं जहाँ **See the menu** बंद रहता है। अगर आप चाहते हैं कि निमंत्रण से उस दिन के पेज का लिंक जुड़े, तो **On the day page** खोलें और **Show a link to this page on the invitation** चालू करें (जब तक आप इसे चालू न करें, यह बंद रहता है)। इसके बाद निमंत्रण पर **See the full programme and menu** लिखा दिखता है, और मेन्यू सिर्फ़ उसी पेज पर दिखता है। इवेंट के दिन मुख्य लिंक पर वही पेज खुलता है, नोट्स और मेन्यू के साथ। आप इसमें बाद में भी चीज़ें जोड़ सकते हैं: **On the day page** में बदलाव करें, और फिर से लाइव करें।",
         "Switch **Running order** and **Food menu** on or off in **Settings**.": "**Settings** में जाकर **Running order** और **Food menu** को चालू या बंद करें।"
       },
       "title": "दिन का प्रोग्राम जोड़ें",
@@ -359,12 +359,12 @@
     },
     "print-programme": {
       "words": {
-        "Your programme fills itself in. The names, date, place and parents come from your invitation. The welcome words, programme and menu come from your **On the day page**. You do not type anything twice.": "आपका प्रोग्राम अपने आप भर जाता है। नाम, तारीख़, जगह और माता-पिता के नाम आपके इनविटेशन से आ जाते हैं। स्वागत के शब्द, प्रोग्राम और मेन्यू आपके **On the day page** से आ जाते हैं। आपको कुछ भी दो बार टाइप नहीं करना पड़ता।",
+        "Your programme fills itself in. The names, date, place and parents come from your invitation. The welcome words, programme and menu come from your **On the day page**. You do not type anything twice.": "आपका प्रोग्राम अपने आप भर जाता है। नाम, तारीख़, जगह और माता-पिता के नाम आपके निमंत्रण से आ जाते हैं। स्वागत के शब्द, प्रोग्राम और मेन्यू आपके **On the day page** से आ जाते हैं। आपको कुछ भी दो बार टाइप नहीं करना पड़ता।",
         "It has four pages: a front with the names, the programme and the menu inside, and a back with your welcome words and a code that opens your page for photos.": "इसमें चार पेज होते हैं: आगे के हिस्से पर नाम, अंदर प्रोग्राम और मेन्यू, और पीछे आपके स्वागत के शब्द व एक कोड जिसे स्कैन करके फ़ोटो के लिए आपका पेज खुलता है।",
         "Choose how it looks": "चुनें कि यह कैसा दिखे",
         "On Home, under **2 · On the day**, tap **On the day page**.": "Home पर **2 · On the day** के नीचे **On the day page** पर टैप करें।",
         "Go to **Printed programme**, below the four parts.": "चारों हिस्सों के नीचे **Printed programme** पर जाएँ।",
-        "Pick **Black tie** (black and white), **Gold line** (then **Burgundy**, **Emerald** or **Navy**) or, if your invitation uses Blush rose, Crimson dahlia or Blue garden, **Matching flowers**.": "**Black tie** (ब्लैक एंड व्हाइट), **Gold line** (फिर **Burgundy**, **Emerald** या **Navy**) चुनें, या अगर आपके इनविटेशन में Blush rose, Crimson dahlia या Blue garden डिज़ाइन है, तो **Matching flowers** चुनें।",
+        "Pick **Black tie** (black and white), **Gold line** (then **Burgundy**, **Emerald** or **Navy**) or, if your invitation uses Blush rose, Crimson dahlia or Blue garden, **Matching flowers**.": "**Black tie** (ब्लैक एंड व्हाइट), **Gold line** (फिर **Burgundy**, **Emerald** या **Navy**) चुनें, या अगर आपके निमंत्रण में Blush rose, Crimson dahlia या Blue garden डिज़ाइन है, तो **Matching flowers** चुनें।",
         "Pick the lettering: **Calligraphy** or **Classic**.": "लिखावट चुनें: **Calligraphy** या **Classic**।",
         "Switch on **Add one photo** if you want a photo on the back page.": "अगर आप पिछले पेज पर एक फ़ोटो चाहते हैं, तो **Add one photo** चालू करें।",
         "Check the preview. Use the arrows or **Front**, **Programme**, **Menu** and **Back** to see each page, **Folded** to see both sides of the sheet, and **See it bigger** to look closer.": "प्रीव्यू जाँचें। हर पेज देखने के लिए तीरों या **Front**, **Programme**, **Menu** और **Back** का इस्तेमाल करें, शीट के दोनों तरफ़ देखने के लिए **Folded**, और पास से देखने के लिए **See it bigger** पर टैप करें।",
@@ -410,12 +410,12 @@
         "Tap **Share** to send your link.": "अपना लिंक भेजने के लिए **Share** पर टैप करें।",
         "Check before you send": "भेजने से पहले जाँच लें",
         "On **Share** and on **Who’s invited**, the box **Check before you send** shows the name, date, time, place and reply-by date, each with **Change**. Tap **Test map** to try the directions, **Open it as your guest** to see the envelope and page, or **Send it to yourself first** (not on private events). It points out anything that looks wrong, such as a very early time, or more people on your list than your plan holds. It never stops you sending.": "**Share** और **Who’s invited** पर **Check before you send** बॉक्स में नाम, तारीख़, समय, जगह और जवाब देने की आख़िरी तारीख़ दिखती है, और हर किसी के साथ **Change** बटन होता है। रास्ता जाँचने के लिए **Test map**, लिफ़ाफ़ा और पेज देखने के लिए **Open it as your guest**, या पहले खुद को भेजकर देखने के लिए **Send it to yourself first** (प्राइवेट इवेंट पर नहीं) पर टैप करें। अगर कुछ ग़लत लगे — जैसे बहुत सुबह का समय, या आपकी लिस्ट में आपके प्लान की सीमा से ज़्यादा लोग — तो यह आपको बताता है। यह आपको भेजने से कभी नहीं रोकता।",
-        "After you have sent your invitation, the box folds to **Ready to send**. Tap **Check details** to open it again.": "जब आप अपना इनविटेशन भेज देते हैं, तो यह बॉक्स सिमटकर **Ready to send** बन जाता है। इसे फिर से खोलने के लिए **Check details** पर टैप करें।",
+        "After you have sent your invitation, the box folds to **Ready to send**. Tap **Check details** to open it again.": "जब आप अपना निमंत्रण भेज देते हैं, तो यह बॉक्स सिमटकर **Ready to send** बन जाता है। इसे फिर से खोलने के लिए **Check details** पर टैप करें।",
         "Changing it afterwards": "बाद में बदलाव करना",
         "You can change anything at any time: the time, the place, the words. Make your change, then tap **Save and update my page** at the bottom of the screen you changed (or **Update my page** on Home). **The link stays the same**, so nobody needs a new one.": "आप कभी भी कुछ भी बदल सकते हैं: समय, जगह या शब्द। अपना बदलाव करें, फिर जिस स्क्रीन पर बदलाव किया है उसके नीचे **Save and update my page** (या Home पर **Update my page**) पर टैप करें। **लिंक वही रहता है**, इसलिए किसी को नए लिंक की ज़रूरत नहीं पड़ती।",
         "If you change the kind of event after publishing, the web address changes when you update. Share the new link.": "अगर आप लाइव करने के बाद इवेंट का प्रकार बदलते हैं, तो अपडेट करने पर वेब पता बदल जाता है। नया लिंक शेयर करें।"
       },
-      "title": "अपना इनविटेशन लाइव करें और अपना लिंक पाएँ",
+      "title": "अपना निमंत्रण लाइव करें और अपना लिंक पाएँ",
       "summary": "Publish पर टैप करें, लिस्ट जाँचें, और फिर लाइव करें। इसके बाद आपका लिंक कभी नहीं बदलता।",
       "also": "लाइव करना अपडेट बदलना एडिट लिंक वेब पता खो गया लिंक ढूँढें",
       "next": "अपना लिंक भेजें"
@@ -426,9 +426,9 @@
         "Under **Send it**, tap **WhatsApp**, or choose another app under **Or send it with**: Viber, Text, Email, Facebook, Messenger or **More**.": "**Send it** के नीचे **WhatsApp** पर टैप करें, या **Or send it with** के नीचे कोई और ऐप चुनें: Viber, Text, Email, Facebook, Messenger या **More**।",
         "The message is ready to send. Choose your group or person and send.": "संदेश भेजने के लिए तैयार है। अपना ग्रुप या व्यक्ति चुनें और भेज दें।",
         "**Copy link** puts the link on your phone so you can paste it anywhere.": "**Copy link** से लिंक आपके फ़ोन में कॉपी हो जाता है ताकि आप इसे कहीं भी पेस्ट कर सकें।",
-        "Each message shows roughly how it will look in WhatsApp, with the picture that travels with your link. Under it is a small picture of the envelope that opens. **Tap the envelope** to see exactly what your guests get: the envelope, then the page. **Who's invited** shows the same for your invitation. Before you publish you see an example link, and anything you have not written yet is filled with a sample so you can see how it will look.": "हर संदेश दिखाता है कि वह WhatsApp में लगभग कैसा दिखेगा, उस तस्वीर के साथ जो आपके लिंक के साथ जाती है। उसके नीचे खुलने वाले लिफ़ाफ़े की एक छोटी तस्वीर होती है। आपके मेहमानों को बिल्कुल क्या मिलेगा यह देखने के लिए **लिफ़ाफ़े पर टैप करें**: पहले लिफ़ाफ़ा, फिर पेज। **Who's invited** में भी आपके इनविटेशन के लिए यही दिखता है। लाइव करने से पहले आपको एक उदाहरण लिंक दिखता है, और जो कुछ आपने अभी तक नहीं लिखा है वह सैंपल से भरा होता है ताकि आप देख सकें कि यह कैसा लगेगा।",
-        "Share has one ready-made message for each stage: **1 · Invitation** (with an optional reminder for the day before), **2 · On the day** and **3 · After the day**. The same boxes are at the end of each stage’s screen. For a private event, only each guest’s own link opens the page, so Share points you to the personal invitations.": "Share में हर चरण के लिए एक तैयार संदेश होता है: **1 · Invitation** (एक दिन पहले के लिए वैकल्पिक रिमाइंडर के साथ), **2 · On the day** और **3 · After the day**। यही बॉक्स हर चरण की स्क्रीन के आख़िर में भी होते हैं। प्राइवेट इवेंट के लिए, केवल हर मेहमान का अपना लिंक ही पेज खोलता है, इसलिए Share आपको पर्सनल इनविटेशन पर ले जाता है।",
-        "It is the **same link** every time. On the day, your page has four tabs: **Welcome**, **Programme**, **Menu** and **Live** (Menu only when you have added dishes). **Live** is where the photos, loves and comments are. After any change, tap **Save and update my page** at the bottom: until then guests and printing see the old page. **Welcome** has its own heading, words (you can **Write with AI**), note and photos, apart from the invitation: open the **On the day page**, tap **Welcome** and fill what you like. Leave a box empty and a ready-made line (or your invitation’s photos) is used. For your own photos, tap a photo to **Replace** or **Remove** it or **Make it the big one**, or tap **Add photos**: five in all. Changing them here leaves the invitation’s photos as they are. The three buttons above the preview, **1 · Invitation**, **2 · On the day** and **3 · After**, match the three stages on Home. The builder’s **On the day page** has the same four parts: open one to build it, and the preview beside it (or **See this page** on a phone) shows that tab. In **Menu**, choose a meal, type its dishes and mark them **V**, **VG** or **GF**. **Live** has the code guests scan, the photo link, the TV address and the photo rules. To put the day on paper, see [Print or save your programme](/help/print-programme). After the event it becomes the thank-you page.": "हर बार यह **वही एक लिंक** होता है। इवेंट के दिन आपके पेज पर चार टैब होते हैं: **Welcome**, **Programme**, **Menu** और **Live** (Menu तभी दिखता है जब आपने व्यंजन जोड़े हों)। **Live** वह जगह है जहाँ फ़ोटो, पसंद (लव) और संदेश होते हैं। किसी भी बदलाव के बाद नीचे **Save and update my page** पर टैप करें: तब तक आपके मेहमानों और प्रिंट में पुराना पेज ही दिखता है। **Welcome** का अपना शीर्षक, शब्द (आप **Write with AI** इस्तेमाल कर सकते हैं), नोट और फ़ोटो होते हैं, जो इनविटेशन से अलग होते हैं: **On the day page** खोलें, **Welcome** पर टैप करें और जो चाहें भरें। किसी बॉक्स को ख़ाली छोड़ने पर पहले से तैयार लाइन (या आपके इनविटेशन के फ़ोटो) इस्तेमाल हो जाते हैं। अपने फ़ोटो के लिए, किसी फ़ोटो पर टैप करके उसे **Replace** या **Remove** करें या **Make it the big one** चुनें, या **Add photos** पर टैप करें: कुल पाँच फ़ोटो। यहाँ इन्हें बदलने से इनविटेशन के फ़ोटो नहीं बदलते। प्रीव्यू के ऊपर तीन बटन — **1 · Invitation**, **2 · On the day** और **3 · After** — Home के तीनों चरणों से मेल खाते हैं। बिल्डर के **On the day page** में भी यही चार हिस्से हैं: बनाने के लिए किसी एक को खोलें, और बगल में प्रीव्यू (या फ़ोन पर **See this page**) वही टैब दिखाता है। **Menu** में भोजन का समय चुनें, व्यंजन लिखें और उन्हें **V**, **VG** या **GF** मार्क करें। **Live** में मेहमानों के स्कैन करने के लिए कोड, फ़ोटो लिंक, TV का पता और फ़ोटो के नियम होते हैं। उस दिन का प्रोग्राम काग़ज़ पर रखने के लिए [दिन का प्रोग्राम प्रिंट करें या सेव करें](/help/print-programme) देखें। इवेंट के बाद यह थैंक-यू पेज बन जाता है।",
+        "Each message shows roughly how it will look in WhatsApp, with the picture that travels with your link. Under it is a small picture of the envelope that opens. **Tap the envelope** to see exactly what your guests get: the envelope, then the page. **Who's invited** shows the same for your invitation. Before you publish you see an example link, and anything you have not written yet is filled with a sample so you can see how it will look.": "हर संदेश दिखाता है कि वह WhatsApp में लगभग कैसा दिखेगा, उस तस्वीर के साथ जो आपके लिंक के साथ जाती है। उसके नीचे खुलने वाले लिफ़ाफ़े की एक छोटी तस्वीर होती है। आपके मेहमानों को बिल्कुल क्या मिलेगा यह देखने के लिए **लिफ़ाफ़े पर टैप करें**: पहले लिफ़ाफ़ा, फिर पेज। **Who's invited** में भी आपके निमंत्रण के लिए यही दिखता है। लाइव करने से पहले आपको एक उदाहरण लिंक दिखता है, और जो कुछ आपने अभी तक नहीं लिखा है वह सैंपल से भरा होता है ताकि आप देख सकें कि यह कैसा लगेगा।",
+        "Share has one ready-made message for each stage: **1 · Invitation** (with an optional reminder for the day before), **2 · On the day** and **3 · After the day**. The same boxes are at the end of each stage’s screen. For a private event, only each guest’s own link opens the page, so Share points you to the personal invitations.": "Share में हर चरण के लिए एक तैयार संदेश होता है: **1 · Invitation** (एक दिन पहले के लिए वैकल्पिक रिमाइंडर के साथ), **2 · On the day** और **3 · After the day**। यही बॉक्स हर चरण की स्क्रीन के आख़िर में भी होते हैं। प्राइवेट इवेंट के लिए, केवल हर मेहमान का अपना लिंक ही पेज खोलता है, इसलिए Share आपको पर्सनल निमंत्रण पर ले जाता है।",
+        "It is the **same link** every time. On the day, your page has four tabs: **Welcome**, **Programme**, **Menu** and **Live** (Menu only when you have added dishes). **Live** is where the photos, loves and comments are. After any change, tap **Save and update my page** at the bottom: until then guests and printing see the old page. **Welcome** has its own heading, words (you can **Write with AI**), note and photos, apart from the invitation: open the **On the day page**, tap **Welcome** and fill what you like. Leave a box empty and a ready-made line (or your invitation’s photos) is used. For your own photos, tap a photo to **Replace** or **Remove** it or **Make it the big one**, or tap **Add photos**: five in all. Changing them here leaves the invitation’s photos as they are. The three buttons above the preview, **1 · Invitation**, **2 · On the day** and **3 · After**, match the three stages on Home. The builder’s **On the day page** has the same four parts: open one to build it, and the preview beside it (or **See this page** on a phone) shows that tab. In **Menu**, choose a meal, type its dishes and mark them **V**, **VG** or **GF**. **Live** has the code guests scan, the photo link, the TV address and the photo rules. To put the day on paper, see [Print or save your programme](/help/print-programme). After the event it becomes the thank-you page.": "हर बार यह **वही एक लिंक** होता है। इवेंट के दिन आपके पेज पर चार टैब होते हैं: **Welcome**, **Programme**, **Menu** और **Live** (Menu तभी दिखता है जब आपने व्यंजन जोड़े हों)। **Live** वह जगह है जहाँ फ़ोटो, पसंद (लव) और संदेश होते हैं। किसी भी बदलाव के बाद नीचे **Save and update my page** पर टैप करें: तब तक आपके मेहमानों और प्रिंट में पुराना पेज ही दिखता है। **Welcome** का अपना शीर्षक, शब्द (आप **Write with AI** इस्तेमाल कर सकते हैं), नोट और फ़ोटो होते हैं, जो निमंत्रण से अलग होते हैं: **On the day page** खोलें, **Welcome** पर टैप करें और जो चाहें भरें। किसी बॉक्स को ख़ाली छोड़ने पर पहले से तैयार लाइन (या आपके निमंत्रण के फ़ोटो) इस्तेमाल हो जाते हैं। अपने फ़ोटो के लिए, किसी फ़ोटो पर टैप करके उसे **Replace** या **Remove** करें या **Make it the big one** चुनें, या **Add photos** पर टैप करें: कुल पाँच फ़ोटो। यहाँ इन्हें बदलने से निमंत्रण के फ़ोटो नहीं बदलते। प्रीव्यू के ऊपर तीन बटन — **1 · Invitation**, **2 · On the day** और **3 · After** — Home के तीनों चरणों से मेल खाते हैं। बिल्डर के **On the day page** में भी यही चार हिस्से हैं: बनाने के लिए किसी एक को खोलें, और बगल में प्रीव्यू (या फ़ोन पर **See this page**) वही टैब दिखाता है। **Menu** में भोजन का समय चुनें, व्यंजन लिखें और उन्हें **V**, **VG** या **GF** मार्क करें। **Live** में मेहमानों के स्कैन करने के लिए कोड, फ़ोटो लिंक, TV का पता और फ़ोटो के नियम होते हैं। उस दिन का प्रोग्राम काग़ज़ पर रखने के लिए [दिन का प्रोग्राम प्रिंट करें या सेव करें](/help/print-programme) देखें। इवेंट के बाद यह थैंक-यू पेज बन जाता है।",
         "The **thank-you page** has your photo and thank-you words, then the **12 best photos**, your signature and the comments. To build it, tap **After the day page** on Home, under **3 · After the day**. Its four parts are **Thank-you words**, **Best 12 photos** (chosen for you: your favourites, then the most loved; tap a photo to **Replace** or **Remove** it), **Signature** (filled in from **People**; a change here changes the thank-you page only) and **Comments**. The last part ends with **Send on WhatsApp**, which unlocks once the day is over.": "**थैंक-यू पेज** पर आपका फ़ोटो और थैंक-यू के शब्द होते हैं, फिर **12 बेहतरीन फ़ोटो**, आपका नाम/दस्तख़त और संदेश। इसे बनाने के लिए Home पर **3 · After the day** के नीचे **After the day page** पर टैप करें। इसके चार हिस्से हैं: **Thank-you words**, **Best 12 photos** (आपके लिए चुने हुए: आपके पसंदीदा, फिर सबसे ज़्यादा पसंद किए गए; किसी फ़ोटो को **Replace** या **Remove** करने के लिए उस पर टैप करें), **Signature** (**People** से भरा हुआ; यहाँ बदलाव करने से सिर्फ़ थैंक-यू पेज बदलता है) और **Comments**। आख़िरी हिस्से के अंत में **Send on WhatsApp** होता है, जो इवेंट का दिन पूरा होने के बाद खुलता है।",
         "Facebook is not offered for private events. Messenger shows only on phones.": "प्राइवेट इवेंट के लिए Facebook का विकल्प नहीं मिलता। Messenger सिर्फ़ फ़ोन पर दिखता है।"
       },
@@ -445,7 +445,7 @@
         "Guests point their phone camera at the code to open the page. There is nothing to install.": "आपके मेहमान पेज खोलने के लिए बस अपने फ़ोन का कैमरा कोड पर ले जाते हैं। कुछ भी इंस्टॉल नहीं करना पड़ता।",
         "Print it at least 3 cm wide, in dark on light. Test it with your own phone first.": "इसे कम से कम 3 cm चौड़ा, हल्के बैकग्राउंड पर गहरे रंग में प्रिंट करें। पहले अपने फ़ोन से इसे टेस्ट कर लें।",
         "Private events": "प्राइवेट इवेंट",
-        "A private event has **no QR code for the invitation**, because anyone could scan it. Send each guest [their own link](/help/personal-links) instead.": "प्राइवेट इवेंट में **इनविटेशन के लिए कोई QR कोड नहीं होता**, क्योंकि इसे कोई भी स्कैन कर सकता है। इसके बजाय हर मेहमान को [उनका अपना पर्सनल लिंक](/help/personal-links) भेजें।"
+        "A private event has **no QR code for the invitation**, because anyone could scan it. Send each guest [their own link](/help/personal-links) instead.": "प्राइवेट इवेंट में **निमंत्रण के लिए कोई QR कोड नहीं होता**, क्योंकि इसे कोई भी स्कैन कर सकता है। इसके बजाय हर मेहमान को [उनका अपना पर्सनल लिंक](/help/personal-links) भेजें।"
       },
       "title": "छपे हुए कार्ड या पोस्टर पर QR कोड इस्तेमाल करें",
       "summary": "QR कोड प्रिंट करें ताकि आपके मेहमान अपने फ़ोन का कैमरा उस पर ले जाकर आपका पेज खोल सकें।",
@@ -478,7 +478,7 @@
         "Send each guest their own link.": "हर मेहमान को उनका अपना लिंक भेजें।",
         "What": "क्या",
         "On a private event": "प्राइवेट इवेंट पर",
-        "Invitation": "इनविटेशन",
+        "Invitation": "निमंत्रण",
         "Each guest’s own link only. No general link or QR code.": "सिर्फ़ हर मेहमान का अपना लिंक। कोई सामान्य लिंक या QR कोड नहीं।",
         "Replies": "जवाब",
         "Guests reply from their own link.": "आपके मेहमान अपने लिंक से जवाब देते हैं।",
@@ -517,7 +517,7 @@
         "A group is never counted as “still to reply”.": "किसी ग्रुप को कभी “जवाब बाकी है” में नहीं गिना जाता।",
         "If your event is private, anyone the group link is passed to can open the page.": "अगर आपका इवेंट प्राइवेट है, तो जिस किसी को भी ग्रुप लिंक भेजा जाएगा वह पेज खोल सकेगा।",
         "When you publish": "जब आप लाइव करते हैं",
-        "With **Personal** invitations your list moves into **Who’s invited**. Nothing is sent until you send it. With a **Shared** or **Open** link the list waits; if you choose Personal later, tap **Use my list**.": "**Personal** इनविटेशन के साथ आपकी लिस्ट **Who’s invited** में चली जाती है। जब तक आप न भेजें, कुछ भी नहीं भेजा जाता। **Shared** या **Open** लिंक के साथ लिस्ट सुरक्षित इंतज़ार करती है; अगर आप बाद में Personal चुनते हैं, तो **Use my list** पर टैप करें।",
+        "With **Personal** invitations your list moves into **Who’s invited**. Nothing is sent until you send it. With a **Shared** or **Open** link the list waits; if you choose Personal later, tap **Use my list**.": "**Personal** निमंत्रण के साथ आपकी लिस्ट **Who’s invited** में चली जाती है। जब तक आप न भेजें, कुछ भी नहीं भेजा जाता। **Shared** या **Open** लिंक के साथ लिस्ट सुरक्षित इंतज़ार करती है; अगर आप बाद में Personal चुनते हैं, तो **Use my list** पर टैप करें।",
         "A list you never use is deleted 12 months after you last changed it.": "जिस लिस्ट का आप कभी इस्तेमाल नहीं करते, वह आख़िरी बदलाव के 12 महीने बाद हटा दी जाती है।"
       },
       "title": "पहले अपनी मेहमानों की लिस्ट बनाएँ, और ग्रुप लिंक",
@@ -534,7 +534,7 @@
         "can tick any food needs": "खाने-पीने की ज़रूरतों पर टिक कर सकते हैं",
         "if they tap **No**, can tick **I’ve sent, or I’m sending, a gift** (not offered on memorial pages)": "अगर वे **No** पर टैप करते हैं, तो **I’ve sent, or I’m sending, a gift** पर टिक कर सकते हैं (श्रद्धांजलि सभा के पेजों पर यह नहीं होता)",
         "After a Yes they can **Add to calendar**. The gift tick is only a note so you can thank them: in2min2 never handles gifts or money.": "'हाँ' (Yes) के बाद वे **Add to calendar** कर सकते हैं। गिफ़्ट वाला टिक सिर्फ़ एक नोट है ताकि आप उनका शुक्रिया अदा कर सकें: in2min2 कभी गिफ़्ट या पैसों का लेन-देन नहीं करता।",
-        "**Reply by a date.** Every invitation asks guests to reply by a date, such as “Please reply by Sat 12 Dec”. It shows on the card, next to the Reply button, and again above the reply buttons on the page. We set it for you from how far away your event is, and you can change it any time: see **Ask guests to reply by a date**. Anyone who said Maybe is asked for a firm answer by then. On Replies, tap **Chase the Maybes** to send them a WhatsApp nudge.": "**Reply by a date.** हर इनविटेशन मेहमानों से एक तय तारीख़ तक जवाब देने को कहता है, जैसे “Please reply by Sat 12 Dec”। यह कार्ड पर जवाब बटन के बगल में, और पेज पर जवाब बटनों के ऊपर फिर से दिखता है। आपका इवेंट कितनी दूर है, इसके हिसाब से हम इसे आपके लिए सेट कर देते हैं, और आप इसे कभी भी बदल सकते हैं: **Ask guests to reply by a date** देखें। जिस किसी ने 'शायद' (Maybe) कहा है, उससे उस तारीख़ तक पक्का जवाब माँगा जाता है। Replies पर जाकर उन्हें WhatsApp पर रिमाइंडर भेजने के लिए **Chase the Maybes** पर टैप करें।",
+        "**Reply by a date.** Every invitation asks guests to reply by a date, such as “Please reply by Sat 12 Dec”. It shows on the card, next to the Reply button, and again above the reply buttons on the page. We set it for you from how far away your event is, and you can change it any time: see **Ask guests to reply by a date**. Anyone who said Maybe is asked for a firm answer by then. On Replies, tap **Chase the Maybes** to send them a WhatsApp nudge.": "**Reply by a date.** हर निमंत्रण मेहमानों से एक तय तारीख़ तक जवाब देने को कहता है, जैसे “Please reply by Sat 12 Dec”। यह कार्ड पर जवाब बटन के बगल में, और पेज पर जवाब बटनों के ऊपर फिर से दिखता है। आपका इवेंट कितनी दूर है, इसके हिसाब से हम इसे आपके लिए सेट कर देते हैं, और आप इसे कभी भी बदल सकते हैं: **Ask guests to reply by a date** देखें। जिस किसी ने 'शायद' (Maybe) कहा है, उससे उस तारीख़ तक पक्का जवाब माँगा जाता है। Replies पर जाकर उन्हें WhatsApp पर रिमाइंडर भेजने के लिए **Chase the Maybes** पर टैप करें।",
         "You can switch Replies off in **Settings** if you do not need them.": "अगर आपको जवाब नहीं चाहिए, तो आप **Settings** में जाकर Replies को बंद कर सकते हैं।"
       },
       "title": "मेहमान कैसे जवाब देते हैं (हाँ, नहीं, शायद)",
@@ -544,7 +544,7 @@
     },
     "reply-by-date": {
       "words": {
-        "A reply-by date helps you plan the food, the seating and the numbers. Guests see it in two places: on the **invitation card**, just above the Reply button, and above the reply buttons on the **page**. It is also in the ready-made WhatsApp invitation message, and anyone who said Maybe is asked for a firm answer by that date.": "जवाब देने की तय तारीख़ से आपको खाने, बैठने के इंतज़ाम और लोगों की गिनती की तैयारी करने में मदद मिलती है। आपके मेहमान इसे दो जगह देखते हैं: **इनविटेशन कार्ड** पर जवाब बटन के ठीक ऊपर, और **पेज** पर जवाब बटनों के ऊपर। यह तैयार WhatsApp इनविटेशन संदेश में भी होता है, और जिसने भी 'शायद' (Maybe) कहा है, उससे उस तारीख़ तक पक्का जवाब माँगा जाता है।",
+        "A reply-by date helps you plan the food, the seating and the numbers. Guests see it in two places: on the **invitation card**, just above the Reply button, and above the reply buttons on the **page**. It is also in the ready-made WhatsApp invitation message, and anyone who said Maybe is asked for a firm answer by that date.": "जवाब देने की तय तारीख़ से आपको खाने, बैठने के इंतज़ाम और लोगों की गिनती की तैयारी करने में मदद मिलती है। आपके मेहमान इसे दो जगह देखते हैं: **निमंत्रण कार्ड** पर जवाब बटन के ठीक ऊपर, और **पेज** पर जवाब बटनों के ऊपर। यह तैयार WhatsApp निमंत्रण संदेश में भी होता है, और जिसने भी 'शायद' (Maybe) कहा है, उससे उस तारीख़ तक पक्का जवाब माँगा जाता है।",
         "You do not have to do anything. When you choose your date, we set a reply-by date for you: 2 weeks before if your event is a month or more away, then 1 week, 5 days or 3 days before as it gets closer. If your event is less than a week away, no date is set, but you can still choose one.": "आपको कुछ करने की ज़रूरत नहीं है। जब आप अपने इवेंट की तारीख़ चुनते हैं, तो हम आपके लिए जवाब की तारीख़ सेट कर देते हैं: अगर आपका इवेंट एक महीने या उससे ज़्यादा दूर है तो 2 हफ़्ते पहले, और जैसे-जैसे दिन करीब आता है तो 1 हफ़्ता, 5 दिन या 3 दिन पहले। अगर आपका इवेंट एक हफ़्ते से भी कम दूर है, तो कोई तारीख़ सेट नहीं होती, लेकिन आप फिर भी अपनी पसंद की तारीख़ चुन सकते हैं।",
         "On Home, tap **When and where**. (You also see it on the **When is it?** screen as you start.)": "Home पर जाकर **When and where** पर टैप करें। (शुरू करते समय आपको यह **When is it?** स्क्रीन पर भी दिखता है।)",
         "Under **Reply by**, tap a quick choice: **3 days before**, **5 days before**, **1 week before**, **2 weeks before**, **3 weeks before** or **1 month before**. The date is counted back from your event, and moves with it if you change the day.": "**Reply by** के नीचे कोई झटपट विकल्प चुनें: **3 days before**, **5 days before**, **1 week before**, **2 weeks before**, **3 weeks before** या **1 month before**। यह तारीख़ आपके इवेंट के दिन से पीछे गिनकर तय होती है, और अगर आप इवेंट का दिन बदलते हैं तो यह भी उसके साथ बदल जाती है।",
@@ -555,18 +555,18 @@
         "Choose a date a few days before you need to give numbers to the caterer or venue. Ask guests to reply by then.": "कैटरर या जगह वालों को लोगों की संख्या बताने से कुछ दिन पहले की तारीख़ चुनें। मेहमानों से उस तारीख़ तक जवाब देने को कहें।"
       },
       "title": "मेहमानों से किसी तय तारीख़ तक जवाब देने को कहें",
-      "summary": "हर इनविटेशन पर “Please reply by Sat 12 Dec” लिखा हो सकता है। 1 हफ़्ते पहले, 2 हफ़्ते पहले आदि चुनें, या कोई तारीख़ चुनें।",
+      "summary": "हर निमंत्रण पर “Please reply by Sat 12 Dec” लिखा हो सकता है। 1 हफ़्ते पहले, 2 हफ़्ते पहले आदि चुनें, या कोई तारीख़ चुनें।",
       "also": "जवाब आख़िरी तारीख़ डेडलाइन हफ़्ते पहले शायद बंद होने की तारीख़",
-      "next": "अपना इनविटेशन भेजें"
+      "next": "अपना निमंत्रण भेजें"
     },
     "see-replies": {
       "words": {
         "Open your event. Once your page is live, **Reply dashboard** is at the top of Home, showing who is coming, maybe and can’t come. Tap it.": "अपना इवेंट खोलें। आपका पेज लाइव होते ही Home पर सबसे ऊपर **Reply dashboard** (जवाब देखने की जगह) दिखता है, जिसमें पता चलता है कि कौन आ रहा है, शायद आएगा और नहीं आ सकता। उस पर टैप करें।",
-        "At the top, a dark panel shows your kind of event, its day and date, the venue address on one line, a gold **days to go** badge, a **reply-by bar** (how many days guests have left, and how many personal invitations have not answered yet), a ring of who is coming, **Plan for about** (everyone coming plus about half of the Maybes, so you know how many to cater for), **Places left** and the **Food needs**. On a laptop it sits beside the replies.": "सबसे ऊपर एक गहरे रंग के पैनल में आपके इवेंट का प्रकार, उसका दिन और तारीख़, एक लाइन में जगह का पता, एक सुनहरा **days to go** बैज, एक **reply-by bar** (मेहमानों के पास कितने दिन बचे हैं और कितने पर्सनल इनविटेशन का जवाब अभी बाकी है), कौन आ रहा है इसका एक घेरा, **Plan for about** (आने वाले सभी लोग और 'शायद' वालों में से लगभग आधे, ताकि आपको खाने के इंतज़ाम का अंदाज़ा रहे), **Places left** और **Food needs** दिखते हैं। लैपटॉप पर यह जवाबों के बगल में दिखता है।",
+        "At the top, a dark panel shows your kind of event, its day and date, the venue address on one line, a gold **days to go** badge, a **reply-by bar** (how many days guests have left, and how many personal invitations have not answered yet), a ring of who is coming, **Plan for about** (everyone coming plus about half of the Maybes, so you know how many to cater for), **Places left** and the **Food needs**. On a laptop it sits beside the replies.": "सबसे ऊपर एक गहरे रंग के पैनल में आपके इवेंट का प्रकार, उसका दिन और तारीख़, एक लाइन में जगह का पता, एक सुनहरा **days to go** बैज, एक **reply-by bar** (मेहमानों के पास कितने दिन बचे हैं और कितने पर्सनल निमंत्रण का जवाब अभी बाकी है), कौन आ रहा है इसका एक घेरा, **Plan for about** (आने वाले सभी लोग और 'शायद' वालों में से लगभग आधे, ताकि आपको खाने के इंतज़ाम का अंदाज़ा रहे), **Places left** और **Food needs** दिखते हैं। लैपटॉप पर यह जवाबों के बगल में दिखता है।",
         "Below it the replies are grouped as **Coming**, **Maybe**, **Can’t come** and **Waiting list**. Tap a group’s heading to fold it. With 10 or more replies, a **Find a name** box finds one guest quickly, and a long group shows the first 50 with a **Show 50 more** button. A guest who can’t come but has sent a gift shows a pink **Gift sent** tag, a striped slice on the ring, and a **Gift sent** filter. No. 1 is the first reply in.": "इसके नीचे सभी जवाब **Coming**, **Maybe**, **Can’t come** और **Waiting list** में बँटे होते हैं। किसी ग्रुप को बंद करने के लिए उसके शीर्षक पर टैप करें। 10 या ज़्यादा जवाब होने पर **Find a name** बॉक्स से किसी एक मेहमान को झटपट ढूँढा जा सकता है, और लंबी लिस्ट में पहले 50 नाम **Show 50 more** बटन के साथ दिखते हैं। जो मेहमान नहीं आ सकते लेकिन उन्होंने गिफ़्ट भेजा है, उनके नाम पर गुलाबी **Gift sent** टैग, घेरे में एक धारीदार हिस्सा और एक **Gift sent** फ़िल्टर दिखता है। नंबर 1 सबसे पहला जवाब होता है।",
         "Tap **Share with caterer** under **Plan for about** to copy a short message with the numbers and food needs, ready to paste to your caterer. Or tap **Copy the list** for every name, then paste it in a message or document.": "लोगों की गिनती और खाने-पीने की ज़रूरतों वाला छोटा संदेश कॉपी करने के लिए **Plan for about** के नीचे **Share with caterer** पर टैप करें, जिसे आप सीधे कैटरर को पेस्ट कर सकते हैं। या हर नाम के लिए **Copy the list** पर टैप करें, फिर इसे किसी मैसेज या डॉक्यूमेंट में पेस्ट करें।",
         "Tap **Send a reminder** to nudge everyone at once: you see how the message will look, then tap **Send on WhatsApp**. Tap **Refresh** to see new replies.": "सबको एक साथ रिमाइंडर भेजने के लिए **Send a reminder** पर टैप करें: आपको दिखेगा कि संदेश कैसा लगेगा, फिर **Send on WhatsApp** पर टैप करें। नए जवाब देखने के लिए **Refresh** पर टैप करें।",
-        "**To chase only those who haven’t replied** (personal invitations), tap **Not replied**, or the line that says how many are still to reply. You see one example of the message, then each name has its own **Remind** button, which sends that guest their own link. Names you haven’t sent to yet are listed apart, with **Send**. in2min2 notes “reminded today” when you tap; it can’t tell whether you then pressed send in WhatsApp. A warning appears if a reply with the same name has already come in another way. For a group you can’t know who is missing, so **Ask leader** asks them to share the link again. The list goes once the day is over.": "**सिर्फ़ उन्हीं को रिमाइंडर भेजने के लिए जिन्होंने जवाब नहीं दिया है** (पर्सनल इनविटेशन), **Not replied** पर या उस लाइन पर टैप करें जो बताती है कि कितनों का जवाब बाकी है। आपको संदेश का एक उदाहरण दिखेगा, फिर हर नाम के साथ उसका अपना **Remind** बटन होगा, जो उस मेहमान को उनका अपना लिंक भेजता है। जिन नामों को आपने अभी तक नहीं भेजा है वे अलग से **Send** के साथ दिखते हैं। जब आप टैप करते हैं तो in2min2 “reminded today” नोट कर लेता है; यह नहीं जान सकता कि आपने उसके बाद WhatsApp में सेंड दबाया या नहीं। अगर उसी नाम से कोई जवाब किसी और तरीक़े से पहले ही आ चुका है, तो एक चेतावनी दिखती है। किसी ग्रुप के लिए यह पता नहीं चल सकता कि किसने जवाब नहीं दिया, इसलिए **Ask leader** उनसे लिंक फिर से शेयर करने को कहता है। इवेंट का दिन बीत जाने पर यह लिस्ट हट जाती है।",
+        "**To chase only those who haven’t replied** (personal invitations), tap **Not replied**, or the line that says how many are still to reply. You see one example of the message, then each name has its own **Remind** button, which sends that guest their own link. Names you haven’t sent to yet are listed apart, with **Send**. in2min2 notes “reminded today” when you tap; it can’t tell whether you then pressed send in WhatsApp. A warning appears if a reply with the same name has already come in another way. For a group you can’t know who is missing, so **Ask leader** asks them to share the link again. The list goes once the day is over.": "**सिर्फ़ उन्हीं को रिमाइंडर भेजने के लिए जिन्होंने जवाब नहीं दिया है** (पर्सनल निमंत्रण), **Not replied** पर या उस लाइन पर टैप करें जो बताती है कि कितनों का जवाब बाकी है। आपको संदेश का एक उदाहरण दिखेगा, फिर हर नाम के साथ उसका अपना **Remind** बटन होगा, जो उस मेहमान को उनका अपना लिंक भेजता है। जिन नामों को आपने अभी तक नहीं भेजा है वे अलग से **Send** के साथ दिखते हैं। जब आप टैप करते हैं तो in2min2 “reminded today” नोट कर लेता है; यह नहीं जान सकता कि आपने उसके बाद WhatsApp में सेंड दबाया या नहीं। अगर उसी नाम से कोई जवाब किसी और तरीक़े से पहले ही आ चुका है, तो एक चेतावनी दिखती है। किसी ग्रुप के लिए यह पता नहीं चल सकता कि किसने जवाब नहीं दिया, इसलिए **Ask leader** उनसे लिंक फिर से शेयर करने को कहता है। इवेंट का दिन बीत जाने पर यह लिस्ट हट जाती है।",
         "Tap a reply to open it. To remove it, tap **Remove this reply**, then **Yes, remove**.": "किसी जवाब को खोलने के लिए उस पर टैप करें। उसे हटाने के लिए **Remove this reply** पर टैप करें, फिर **Yes, remove** पर।",
         "**After your event**, tap a reply to see its **Send a thank-you** button: it opens WhatsApp with your thank-you words and that guest’s own link, which shows the photos too if you have them switched on. A name such as “Mrs Maya Gurung” or “Maya & family” is used in full. There’s one button per guest, so you send them one at a time, in whatever order you like, all from this one screen.": "**आपके इवेंट के बाद**, किसी जवाब पर टैप करने पर उसका **Send a thank-you** बटन दिखता है: इससे WhatsApp में आपके थैंक-यू के शब्द और उस मेहमान का अपना लिंक खुल जाता है, जिसमें अगर आपने फ़ोटो चालू किए हैं तो वे भी दिखते हैं। “Mrs Maya Gurung” या “Maya & family” जैसा नाम पूरा इस्तेमाल होता है। हर मेहमान के लिए एक बटन है, इसलिए आप उन्हें एक-एक करके, जिस क्रम में चाहें, इसी एक स्क्रीन से भेज सकते हैं।"
       },
@@ -609,7 +609,7 @@
       "title": "मेहमान इस इवेंट को अपने कैलेंडर में जोड़ सकते हैं",
       "summary": "आपके पेज पर और 'हाँ' (Yes) के बाद Add to calendar बटन मिलता है। इसमें एक दिन पहले का रिमाइंडर भी शामिल होता है।",
       "also": "कैलेंडर रिमाइंडर गूगल एप्पल आउटलुक तारीख़ सेव",
-      "next": "अपना इनविटेशन भेजें"
+      "next": "अपना निमंत्रण भेजें"
     },
     "photos-wall": {
       "words": {
@@ -734,7 +734,7 @@
         "**Your events:** the same account and the same events, whichever way you open it.": "**आपके इवेंट:** आप इसे जिस भी तरीक़े से खोलें, आपका अकाउंट और आपके इवेंट वही रहते हैं।",
         "Your guests never need it": "आपके मेहमानों को इसकी कभी ज़रूरत नहीं पड़ती",
         "Guests open your link and reply. They are never asked to install anything. The home-screen option is only for you, the host, inside the builder.": "आपके मेहमान आपका लिंक खोलते हैं और जवाब देते हैं। उनसे कभी कुछ इंस्टॉल करने को नहीं कहा जाता। होम-स्क्रीन का विकल्प केवल आपके, यानी मेज़बान के लिए, बिल्डर के अंदर होता है।",
-        "The web app is optional. If you only make one invitation, you can skip it and just sign in on the website when you need to.": "वेब ऐप वैकल्पिक है। अगर आप सिर्फ़ एक ही इनविटेशन बना रहे हैं, तो आप इसे छोड़ सकते हैं और ज़रूरत पड़ने पर बस वेबसाइट पर साइन इन कर सकते हैं।",
+        "The web app is optional. If you only make one invitation, you can skip it and just sign in on the website when you need to.": "वेब ऐप वैकल्पिक है। अगर आप सिर्फ़ एक ही निमंत्रण बना रहे हैं, तो आप इसे छोड़ सकते हैं और ज़रूरत पड़ने पर बस वेबसाइट पर साइन इन कर सकते हैं।",
         "To add it, see [Add in2min2 to your home screen](/help/add-to-home-screen).": "इसे जोड़ने के लिए, [in2min2 को अपनी होम स्क्रीन पर जोड़ें](/help/add-to-home-screen) देखें।"
       },
       "title": "क्या in2min2 का कोई ऐप है? वेब ऐप क्या है?",
@@ -787,7 +787,7 @@
       "title": "अपने फ़ोन और कंप्यूटर दोनों पर in2min2 इस्तेमाल करें",
       "summary": "दोनों पर एक ही ईमेल से साइन इन करें। आपके इवेंट दोनों जगह आपका इंतज़ार कर रहे होंगे।",
       "also": "लैपटॉप डेस्कटॉप फ़ोन सिंक डिवाइस एक ही अकाउंट कंप्यूटर बदलना",
-      "next": "अपना इनविटेशन खोलें"
+      "next": "अपना निमंत्रण खोलें"
     },
     "remove-the-app": {
       "words": {
@@ -830,7 +830,7 @@
       "title": "क्या फ़्री है, और पेड प्लान में क्या जुड़ता है?",
       "summary": "फ़्री प्लान हमेशा के लिए फ़्री है। पेड प्लान में ज़्यादा लोग और फ़ोटो जुड़ते हैं, और आपका पेज ज़्यादा समय तक ऑनलाइन रहता है।",
       "also": "क़ीमत शुल्क भुगतान फ़्री अपग्रेड सीज़न कीपसेक हाफ़-ईयर पैक लोग प्लान",
-      "next": "अपना फ़्री इनविटेशन शुरू करें"
+      "next": "अपना फ़्री निमंत्रण शुरू करें"
     },
     "how-long-online": {
       "words": {

@@ -15,7 +15,7 @@ const CONTACT = "hello@in2min2.com";
 // The short line for search results, sharing and the top of the page (owner, 23 Nov 2026).
 export const TAGLINE = "in2min2 makes organising your event simple: a beautiful invitation in two minutes, replies counted for you, and everyone’s photos on one link. Free to start.";
 // What search results show under the home page's title (owner, 10 Dec 2026).
-export const META_DESCRIPTION = "Make a beautiful invitation on your phone in 2 minutes. No design skills needed: tap, preview and send. Replies and photos in one place. Free to start.";
+export const META_DESCRIPTION = "Make a beautiful invitation card on your phone in 2 minutes. No design skills needed: tap, preview and send. Replies and photos in one place. Free to start.";
 export const WHAT_IT_IS = "in2min2 makes organising your event simple, quick and affordable. "
   + "Make a beautiful invitation on your phone in about two minutes and share one link on WhatsApp, Viber or anywhere. "
   + "Guests reply in a tap, find the plan and directions, and share their photos, and you see every reply counted in one place.";

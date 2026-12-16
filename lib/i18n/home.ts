@@ -34,7 +34,7 @@ export type HomeWords = {
 };
 
 const en: HomeWords = {
-  meta: { title: "in2min2 · Easy online invitations with RSVP and photos", description: META_DESCRIPTION },
+  meta: { title: "in2min2 · Online invitation cards with RSVP and photos", description: META_DESCRIPTION },
   hero: {
     pill: "Free until 31 January 2027",
     h1: "Create. Invite. ", h1Accent: "Celebrate.",
@@ -180,7 +180,7 @@ const en: HomeWords = {
 // rules in lib/i18n/glossary.ts: button and screen names stay English.
 const ne: HomeWords = {
   meta: {
-    title: "in2min2 · RSVP र फोटोसहितको सजिलो अनलाइन निमन्त्रणा",
+    title: "in2min2 · RSVP र फोटोसहितको अनलाइन निमन्त्रणा कार्ड",
     description: "2 मिनेटमै फोनमा सुन्दर निमन्त्रणा बनाउनुहोस्। डिजाइनको सिप चाहिँदैन: थिच्नुहोस्, हेर्नुहोस् र पठाउनुहोस्। जवाफ र फोटो एकै ठाउँमा। निःशुल्क सुरु गर्नुहोस्।",
   },
   hero: {

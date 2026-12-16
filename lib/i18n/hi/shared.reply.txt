@@ -1,8 +1,8 @@
 === PAGE: /(shared by all pages) (target: /hi/(shared by all pages)) ===
 [shared.header.invitations]
-इनविटेशन
+निमंत्रण
 [shared.header.seeAll]
-सभी इनविटेशन देखें
+सभी निमंत्रण देखें
 [shared.header.how]
 यह कैसे काम करता है
 [shared.header.prices]
@@ -30,7 +30,7 @@ in2min2 होम
 [shared.footer.english]
 अंग्रेज़ी वेबसाइट
 [shared.footer.tagline]
-सुंदर इनविटेशन और इवेंट पेज — इनविटेशन से लेकर थैंक-यू तक।
+सुंदर निमंत्रण और इवेंट पेज — निमंत्रण से लेकर थैंक-यू तक।
 [shared.footer.make]
 इवेंट बनाएँ
 [shared.footer.start]
@@ -56,13 +56,13 @@ in2min2 होम
 [shared.season.christmas.line]
 क्रिसमस का मिलन समारोह?
 [shared.season.christmas.button]
-अपना इनविटेशन फ़्री बनाएँ
+अपना निमंत्रण फ़्री बनाएँ
 [shared.season.christmas.label]
 क्रिसमस
 [shared.season.newYear.line]
 नए साल की पार्टी?
 [shared.season.newYear.button]
-अपना इनविटेशन फ़्री बनाएँ
+अपना निमंत्रण फ़्री बनाएँ
 [shared.season.newYear.label]
 नया साल
 [shared.opening.strong]
@@ -78,9 +78,9 @@ in2min2 होम
 [shared.see.steps.2]
 लिफ़ाफ़ा
 [shared.see.steps.3]
-इनविटेशन
+निमंत्रण
 [shared.see.alt]
-दो हाथों में पकड़े फ़ोन पर आता हुआ in2min2 का एक इनविटेशन
+दो हाथों में पकड़े फ़ोन पर आता हुआ in2min2 का एक निमंत्रण
 [shared.see.tap]
 संदेश पर टैप करें
 [shared.hero.examples]
@@ -88,9 +88,9 @@ in2min2 होम
 [shared.hero.example]
 {name} का उदाहरण
 [shared.hero.openAsGuest]
-मेहमान की तरह यह इनविटेशन खोलें
+मेहमान की तरह यह निमंत्रण खोलें
 [shared.hero.open]
-इनविटेशन खोलें
+निमंत्रण खोलें
 [shared.demo.title]
 आपके मेहमानों को क्या मिलेगा
 [shared.demo.close]
@@ -98,7 +98,7 @@ in2min2 होम
 [shared.demo.make]
 अपना बनाएँ
 [shared.gallery.kinds]
-इनविटेशन के प्रकार
+निमंत्रण के प्रकार
 [shared.gallery.more]
 और डिज़ाइन
 [shared.gallery.tryIt]
@@ -134,7 +134,7 @@ in2min2 ही क्यों
 [shared.why.cards.2.title]
 आपकी भाषाओं में
 [shared.why.cards.2.line]
-AI राइटर आपके शब्द अंग्रेज़ी और नेपाली में लिखता है, और हिंदी, पंजाबी, गुजराती, बंगाली, तमिल व अन्य भाषाएँ बीटा (टेस्टिंग में) हैं — ताकि दादा-दादी और पोते-पोतियाँ एक ही इनविटेशन पढ़ सकें।
+AI राइटर आपके शब्द अंग्रेज़ी और नेपाली में लिखता है, और हिंदी, पंजाबी, गुजराती, बंगाली, तमिल व अन्य भाषाएँ बीटा (टेस्टिंग में) हैं — ताकि दादा-दादी और पोते-पोतियाँ एक ही निमंत्रण पढ़ सकें।
 [shared.why.cards.3.title]
 हर मेहमान के लिए पर्सनल
 [shared.why.cards.3.line]
@@ -142,7 +142,7 @@ AI राइटर आपके शब्द अंग्रेज़ी और 
 [shared.why.cards.4.title]
 आपके ख़ास दिन जितना ही सुंदर
 [shared.why.cards.4.line]
-एक ख़ूबसूरत इनविटेशन और पूरा इवेंट पेज, न कि चैट में खो जाने वाला कोई साधारण मैसेज। यह आपके मेहमानों के दिल में बस जाता है।
+एक ख़ूबसूरत निमंत्रण और पूरा इवेंट पेज, न कि चैट में खो जाने वाला कोई साधारण मैसेज। यह आपके मेहमानों के दिल में बस जाता है।
 [shared.why.cards.5.title]
 सभी जवाब एक ही जगह
 [shared.why.cards.5.line]
@@ -234,7 +234,7 @@ UK और यूरोप में सुरक्षित, UK डेटा �
 [shared.printed.points.2.b]
 तीन स्टाइल:
 [shared.printed.points.2.t]
-ब्लैक टाई, सुनहरी लाइन, या कुछ इनविटेशन से मेल खाते फूल।
+ब्लैक टाई, सुनहरी लाइन, या कुछ निमंत्रण से मेल खाते फूल।
 [shared.printed.points.3.b]
 पीछे एक कोड:
 [shared.printed.points.3.t]
@@ -360,7 +360,7 @@ QR कोड
 [shared.pricing.months.December]
 दिसंबर
 [shared.chat.starters.1]
-अपना इनविटेशन कैसे भेजें?
+अपना निमंत्रण कैसे भेजें?
 [shared.chat.starters.2]
 इसकी क़ीमत कितनी है?
 [shared.chat.starters.3]

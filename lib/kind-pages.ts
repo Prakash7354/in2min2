@@ -27,9 +27,9 @@ const TICKETS = "Not yet. Online tickets, parking passes and business stalls arr
 export const KIND_PAGES: KindPage[] = [
   {
     type: "birthday", name: "Birthdays",
-    title: "Birthday invitations with replies and photos | in2min2",
-    description: "Make a birthday invitation on your phone in two minutes, free. Guests reply in one tap, see the plan and directions, and share photos on the day.",
-    kicker: "Birthdays", h1: "Birthday invitations, ready in two minutes",
+    title: "Birthday invitation cards with RSVP and photos | in2min2",
+    description: "Make a birthday invitation card on your phone in two minutes, free. Guests reply in one tap, see the plan and directions, and share photos on the day.",
+    kicker: "Birthdays", h1: "Birthday invitation cards, ready in two minutes",
     intro: "From a first birthday to a 60th, make a bright invitation and party page on your phone. Send one link on WhatsApp, and every reply comes back to you, counted and numbered.",
     points: [
       ["Any age, any style", "Tap 1st, 18th, 50th or any other age. Pick balloons, confetti, or something calm and classic."],
@@ -101,9 +101,9 @@ export const KIND_PAGES: KindPage[] = [
   },
   {
     type: "wedding", name: "Weddings",
-    title: "Online wedding invitations with RSVP | in2min2",
-    description: "Make a wedding invitation and wedding page on your phone, free. Mehndi, ceremony and reception on one link, replies with food needs, and every guest’s photos.",
-    kicker: "Weddings and receptions", h1: "Wedding invitations and wedding pages",
+    title: "Online wedding invitation cards with RSVP | in2min2",
+    description: "Make a wedding invitation card and wedding page on your phone, free. Mehndi, ceremony and reception on one link, replies with food needs, and every guest’s photos.",
+    kicker: "Weddings and receptions", h1: "Wedding invitation cards and wedding pages",
     intro: "Make a wedding invitation as special as your day, then share one link for everything: the mehndi, sangeet, ceremony and reception, directions and replies. In two languages if you like.",
     points: [
       ["Every part in one place", "Mehndi, haldi, sangeet, janti or baraat, ceremony, reception: each with its own time and place, in order."],
