@@ -4,7 +4,7 @@
 // by a native speaker. The numbers come from lib/catalog.ts and arrive in `c`.
 // A `.tsx` file only because some lines hold a link or bold words.
 
-import type { ReactNode } from "react";
+import { Fragment, isValidElement, type ReactNode } from "react";
 import type { Lang } from "./locales";
 
 export type PricingCtx = {
@@ -187,3 +187,59 @@ const ne: PricingWords = {
 
 const SETS: Partial<Record<Lang, PricingWords>> = { en, ne };
 export const pricingWords = (lang: Lang): PricingWords => SETS[lang] ?? en;
+
+// The same words as plain text, for translating (scripts/i18n): each holds
+// {mail}, {pack} and so on where the page fills something in, and **bold**.
+type Lines = string[];
+export type PricingPlain = {
+  meta: PricingWords["meta"]; kicker: string; h1: string; lead: string; updated: string; shortH: string; short: Lines;
+  s1: Omit<PricingWords["s1"], "notes" | "publicTicks"> & { notes: Lines; publicTicks: Lines };
+  s2: { kicker: string; h2: string; cards: { h: string; t: string }[] };
+  s3: Omit<PricingWords["s3"], "rules" | "notes"> & { rules: { who: string; how: string }[]; notes: Lines };
+  s4: Omit<PricingWords["s4"], "askPre" | "later" | "seeTerms"> & { askPre: string; later: Lines; seeTerms: string };
+};
+
+const slot = (name: keyof PricingCtx) => `{${name}}`;
+const SLOTS = {
+  mail: slot("mail"), address: slot("address"), pack: slot("pack"), bookingFee: slot("bookingFee"), halfSeason: slot("halfSeason"),
+  halfFeePct: slot("halfFeePct"), halfFeePence: slot("halfFeePence"), sameAgain: slot("sameAgain"), welcomeBack: slot("welcomeBack"),
+} as unknown as PricingCtx;
+
+function text(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(text).join("");
+  if (!isValidElement<{ children?: ReactNode }>(node)) return "";
+  const inside = text(node.props.children);
+  return node.type === "strong" ? `**${inside}**` : inside;
+}
+
+export function plainPricing(): PricingPlain {
+  const { short, s1, s2, s3, s4, ...top } = en;
+  return {
+    ...top, short: short(SLOTS).map(text),
+    s1: { ...s1, notes: s1.notes(SLOTS).map(text), publicTicks: s1.publicTicks(SLOTS).map(text) },
+    s2: { ...s2, cards: s2.cards.map(({ h, t }) => ({ h, t })) },
+    s3: { ...s3, rules: s3.rules.map(({ who, how }) => ({ who, how })), notes: s3.notes(SLOTS).map(text) },
+    s4: { ...s4, askPre: text(s4.askPre(SLOTS)), later: s4.later(SLOTS).map(text), seeTerms: text(s4.seeTerms("{link}")) },
+  };
+}
+
+function fill(line: string, values: Record<string, ReactNode>): ReactNode {
+  return line.split(/(\*\*[^*]+\*\*|\{\w+\})/).map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{fill(part.slice(2, -2), values)}</strong>;
+    const name = /^\{(\w+)\}$/.exec(part)?.[1];
+    return <Fragment key={i}>{name && name in values ? values[name] : part}</Fragment>;
+  });
+}
+
+// A translated plain set back into what the page reads (icons and levels stay the English ones).
+export function fromPlain(p: PricingPlain): PricingWords {
+  const lines = (list: Lines) => (c: PricingCtx) => list.map((l, i) => <Fragment key={i}>{fill(l, c)}</Fragment>);
+  return {
+    ...p, short: lines(p.short),
+    s1: { ...p.s1, notes: lines(p.s1.notes), publicTicks: lines(p.s1.publicTicks) },
+    s2: { ...p.s2, cards: p.s2.cards.map((card, i) => ({ icon: en.s2.cards[i]!.icon, ...card })) },
+    s3: { ...p.s3, rules: p.s3.rules.map((rule, i) => ({ level: en.s3.rules[i]!.level, ...rule })), notes: lines(p.s3.notes) },
+    s4: { ...p.s4, askPre: (c) => fill(p.s4.askPre, c), later: lines(p.s4.later), seeTerms: (link) => fill(p.s4.seeTerms, { link }) },
+  };
+}

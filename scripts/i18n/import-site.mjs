@@ -27,6 +27,7 @@ mkdirSync(dir, { recursive: true });
 const out = {}, missing = [];
 for (const [route, tree] of Object.entries(pages("en"))) {
   const mine = new Map([...got].filter(([k]) => k.startsWith(`${route} › `)).map(([k, v]) => [k.slice(route.length + 3), v]));
+  if (!mine.size) continue;   // no reply for this page in these files: leave its JSON alone
   // Keep the English spacing around split sentences; "-" means the piece is left empty.
   for (const [k, en] of flat(tree)) {
     const t = mine.get(k);

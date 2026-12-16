@@ -5,6 +5,8 @@
 import { homeWords } from "@/lib/i18n/home";
 import { homeQuestions } from "@/lib/i18n/faq";
 import { sharedWords } from "@/lib/i18n/shared";
+import { contactWords } from "@/lib/i18n/contact";
+import { plainPricing } from "@/lib/i18n/pricing";
 import type { Lang } from "@/lib/i18n/locales";
 
 type Tree = string | Tree[] | { [k: string]: Tree };
@@ -13,6 +15,8 @@ export type Flat = [string, string][];
 export const pages = (lang: Lang): Record<string, Tree> => ({
   "/": { home: homeWords(lang) as unknown as Tree, faq: homeQuestions(lang) as unknown as Tree },
   "/(shared by all pages)": { shared: sharedWords(lang) as unknown as Tree },
+  // English only: a translation arrives as JSON and is read by pricing.tsx.
+  ...(lang === "en" && { "/pricing": { pricing: plainPricing() as unknown as Tree }, "/contact": { contact: contactWords(lang) as unknown as Tree } }),
 });
 
 // { a: { b: ["x"] } } -> [["a.b.1", "x"]]. Empty pieces are not sent.

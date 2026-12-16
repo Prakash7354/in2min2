@@ -22,10 +22,11 @@ const header = [
 
 const { pages, flat } = await siteEntry();
 mkdirSync(join(ROOT, "i18n-batches"), { recursive: true });
-let n = 0;
+// The batch numbers (3 is the wedding and birthday pages).
+const NAMES = { "/": "1-home", "/(shared by all pages)": "2-shared", "/pricing": "4-pricing", "/contact": "5-contact" };
 for (const [route, tree] of Object.entries(pages("en"))) {
   const lines = ["", `=== PAGE: ${route} (target: /${lang}${route}) ===`, ...flat(tree).flatMap(([k, v]) => [`[${k}]`, v])];
-  const file = `i18n-batches/${lang}-${++n}-${route === "/" ? "home" : "shared"}.txt`;
+  const file = `i18n-batches/${lang}-${NAMES[route]}.txt`;
   writeFileSync(join(ROOT, file), `${prompt}\n${glossary}\n---\n\n${header}\n${lines.join("\n")}\n`);
   console.log(`${file}  (${flat(tree).length} pieces)`);
 }
