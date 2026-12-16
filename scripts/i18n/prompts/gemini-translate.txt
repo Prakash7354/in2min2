@@ -1,0 +1,7 @@
+Translate the pages below from British English into {LANGUAGE} for in2min2, a UK website for making and sharing event invitations. The readers are families in the UK, of all ages, some of whom find English hard. Write warm, natural, everyday {LANGUAGE} with the polite "you", not word for word.
+
+Rules:
+- Reply with the pages only, in exactly the same shape: keep every "=== PAGE: ... ===" line and every [key] line as it is, in the same order, and put the {LANGUAGE} on the line under each key. One line per key. Do not add, drop or merge anything.
+- Keep {title}, {plan} and {dishes} exactly as written. Keep **bold** English button names, links, email addresses and "in2min2" as they are.
+- Use digits 0-9, never {LANGUAGE} numerals.
+- Use the approved words below, and never the words in the second table.
