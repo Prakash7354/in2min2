@@ -3468,3 +3468,29 @@ button.ev-btn { cursor: pointer; }
 /* a memorial's title is quieter, and long words such as "Remembering" stay whole */
 .ev-root[data-border="white_lilies"] .ev-headline { font-size: min(calc(var(--u) * 9.5), 50px); letter-spacing: 0.02em; }
 .ev-root[data-border="white_lilies"] .ev-card .ev-headline { font-size: min(10cqi, 52px); }
+
+/* ── Painted on cream: Birthday cake, Spring garden, Bougainvillea, Frangipani (16 Dec 2026). ── */
+.ev-root[data-border="birthday_cake"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.3; --bb: 0.37; --side: 15cqi; font-variant-numeric: lining-nums; }
+.ev-cakTop, .ev-cakBottom { left: 0; right: 0; }
+.ev-cakTop { top: 0; aspect-ratio: 1248 / 997; background-image: url(/art/frames/cake-top.webp); }
+.ev-cakBottom { bottom: 0; aspect-ratio: 1248 / 499; background-image: url(/art/frames/cake-bottom.webp); }
+.ev-cakVine { top: 79.9cqi; bottom: 40.0cqi; width: 19.06cqi; background-image: url(/art/frames/cake-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-root[data-border="birthday_cake"] .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root[data-border="spring_garden"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.22; --bb: 0.34; --side: 13cqi; font-variant-numeric: lining-nums; }
+.ev-spgTop, .ev-spgBottom { left: 0; right: 0; }
+.ev-spgTop { top: 0; aspect-ratio: 1248 / 627; background-image: url(/art/frames/spring-top.webp); }
+.ev-spgBottom { bottom: 0; aspect-ratio: 1248 / 681; background-image: url(/art/frames/spring-bottom.webp); }
+.ev-spgVine { top: 50.2cqi; bottom: 54.6cqi; width: 12.21cqi; background-image: url(/art/frames/spring-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-root[data-border="spring_garden"] .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root[data-border="bougainvillea"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.24; --bb: 0.26; --side: 13cqi; font-variant-numeric: lining-nums; }
+.ev-bgvTop, .ev-bgvBottom { left: 0; right: 0; }
+.ev-bgvTop { top: 0; aspect-ratio: 1248 / 798; background-image: url(/art/frames/bougain-top.webp); }
+.ev-bgvBottom { bottom: 0; aspect-ratio: 1248 / 795; background-image: url(/art/frames/bougain-bottom.webp); }
+.ev-bgvVine { top: 63.9cqi; bottom: 63.7cqi; width: 8.33cqi; background-image: url(/art/frames/bougain-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-root[data-border="bougainvillea"] .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root[data-border="frangipani"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.22; --bb: 0.27; --side: 14cqi; font-variant-numeric: lining-nums; }
+.ev-frgTop, .ev-frgBottom { left: 0; right: 0; }
+.ev-frgTop { top: 0; aspect-ratio: 1248 / 791; background-image: url(/art/frames/frangi-top.webp); }
+.ev-frgBottom { bottom: 0; aspect-ratio: 1248 / 745; background-image: url(/art/frames/frangi-bottom.webp); }
+.ev-frgVine { top: 63.4cqi; bottom: 59.7cqi; width: 12.58cqi; background-image: url(/art/frames/frangi-vine.webp); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-root[data-border="frangipani"] .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }

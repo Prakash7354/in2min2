@@ -10,6 +10,7 @@
 | White lilies (`images/borders/memorial/white-lily.jpeg`) and Moon and clouds (`images/borders/naming/baby-naming-001.jpeg`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | Christmas lights and Winter watercolour (`images/borders/festive/christmas-*.jpeg`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | Champagne and Colour fireworks (`images/borders/festive/newyear-*.jpeg`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
+| Birthday cake (`birthday/birthday-cake-gifts.jpeg`), Spring garden, Bougainvillea and Frangipani (`floral/`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | Recraft borders | Recraft API with paid units (commercial use) | see `docs/ART-SOP.md` |
 
 Older borders in `images/borders/gold/` and `watercolour/` (owner, 16 Dec 2026): most are Gemini image generation (before Nano Banana), with Canva used only to turn them into vectors or PNGs. Canva Pro library art is therefore not the source of those.

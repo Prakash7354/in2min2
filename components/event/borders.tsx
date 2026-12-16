@@ -660,6 +660,21 @@ function BabyMoon() {
   );
 }
 
+// Birthday cake, Spring garden, Bougainvillea and Frangipani, from the owner's Nano Banana pictures on cream
+// (scripts/art/cream-frames.mjs, 16 Dec 2026).
+function creamFrame(p: string) {
+  return function CreamFrame() {
+    return (
+      <>
+        <span className={`ev-thr ev-${p}Vine ev-thrVineL`} />
+        <span className={`ev-thr ev-${p}Vine ev-thrVineR`} />
+        <span className={`ev-thr ev-${p}Top`} />
+        <span className={`ev-thr ev-${p}Bottom`} />
+      </>
+    );
+  };
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1876,6 +1891,10 @@ const ART: Record<BorderKey, () => ReactNode> = {
   mithila_peacocks: MithilaPeacocks,
   white_lilies: WhiteLilies,
   baby_moon: BabyMoon,
+  birthday_cake: creamFrame("cak"),
+  spring_garden: creamFrame("spg"),
+  bougainvillea: creamFrame("bgv"),
+  frangipani: creamFrame("frg"),
   champagne_fireworks: ChampagneFireworks,
   colour_fireworks: ColourFireworks,
   carved_window: CarvedWindow,
