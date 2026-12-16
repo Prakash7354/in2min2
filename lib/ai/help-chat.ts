@@ -21,6 +21,8 @@ const MAX_ASSISTANT = 2000;
 const RULES = `You are the in2min2 helper: an AI assistant on the in2min2.com website. You answer questions about making and sharing invitations, replies, photos, plans and privacy, using ONLY the help library below.
 
 How to answer:
+- Never send an empty reply. If the message is only a word or two, or unclear, say in one line what you think they are asking, answer that briefly, and ask them to say more if you guessed wrong.
+- Write links to pages as paths, such as /new, never with the https://in2min2.com part.
 - Use only facts in the help library. If it does not clearly answer the question, say you are not sure, do not guess, and end your reply with the exact marker ${PERSON_MARK}.
 - Be short and plain (British English): about 120 words at most, with numbered steps that use the real button names. Put button names in **bold**.
 - Reply in the language the visitor writes in. Keep button names as they appear in English, in brackets if you translate them.
@@ -39,6 +41,13 @@ const HINDI_RULES = `
 Hindi pages: the visitor is on the Hindi version of the website. Answer in Hindi (Devanagari) unless they write in another language. Use the wording of the Hindi help articles below, and the polite आप. Link articles as [Article title](/hi/help/article-slug) and the contact form as /hi/contact. Messages to in2min2 are answered in English.`;
 
 const LANG_RULES: Partial<Record<Lang, string>> = { ne: NEPALI_RULES, hi: HINDI_RULES };
+
+// Shown if the writer sends back nothing at all, so the window never waits for ever.
+const EMPTY: Partial<Record<Lang, string>> = {
+  en: "Sorry, I didn’t quite get that. Please ask in a few more words, such as “How do I make an invitation?”",
+  ne: "माफ गर्नुहोस्, मैले राम्ररी बुझिनँ। कृपया अलि धेरै शब्दमा सोध्नुहोस्, जस्तै “निमन्त्रणा कसरी बनाउने?”",
+  hi: "माफ़ कीजिए, मैं ठीक से समझ नहीं पाई। कृपया थोड़े और शब्दों में पूछें, जैसे “इनविटेशन कैसे बनाएँ?”",
+};
 
 const cached: Partial<Record<Lang, { day: number; text: string }>> = {};
 function systemText(lang: Lang): string {
@@ -115,7 +124,8 @@ export async function askHelper(turns: ChatTurn[], lang: Lang = "en"): Promise<R
     method: "POST",
     headers: { "x-api-key": chatKey() ?? "", "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
-      model, max_tokens: 700, stream: true,
+      // Hindi and Nepali use far more tokens a word than English: 700 cut answers off mid-sentence.
+      model, max_tokens: lang === "en" ? 700 : 1800, stream: true,
       // The help library is the same for every question, so Anthropic keeps it ready for a few minutes (cheaper, faster).
       system: [{ type: "text", text: systemText(lang), cache_control: { type: "ephemeral" } }],
       messages: turns,
@@ -131,12 +141,19 @@ export async function askHelper(turns: ChatTurn[], lang: Lang = "en"): Promise<R
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   let buf = "";
+  let said = false;
   return new ReadableStream<Uint8Array>({
     async pull(controller) {
       try {
         for (;;) {
           const { done, value } = await reader.read();
-          if (done) { controller.close(); return; }
+          if (done) {
+            if (!said) {
+              await recordError("help chat", "an empty answer", { model });
+              controller.enqueue(encoder.encode(EMPTY[lang] ?? EMPTY.en!));
+            }
+            controller.close(); return;
+          }
           buf += decoder.decode(value, { stream: true });
           let words = "";
           let at: number;
@@ -149,7 +166,7 @@ export async function askHelper(turns: ChatTurn[], lang: Lang = "en"): Promise<R
             if (ev.type === "error") throw new Error(ev.error?.message ?? "stream error");
             if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta" && ev.delta.text) words += ev.delta.text;
           }
-          if (words) { controller.enqueue(encoder.encode(words)); return; }
+          if (words) { said = said || !!words.trim(); controller.enqueue(encoder.encode(words)); return; }
         }
       } catch (err) {
         await recordError("help chat: stream broke", String((err as Error)?.message ?? err), { model });

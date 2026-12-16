@@ -32,7 +32,8 @@ const SAFE = /^(\/(?!\/)[\w\-./#?=]*|mailto:hello@in2min2\.com)$/;
 function rich(text: string): ReactNode[] {
   return text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g).map((part, i) => {
     const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-    if (link) return SAFE.test(link[2]) ? <a key={i} href={link[2]}>{link[1]}</a> : <Fragment key={i}>{link[1]}</Fragment>;
+    const href = link?.[2].replace(/^https:\/\/(www\.)?in2min2\.com(?=\/)/, "") ?? "";
+    if (link) return SAFE.test(href) ? <a key={i} href={href}>{link[1]}</a> : <Fragment key={i}>{link[1]}</Fragment>;
     const bold = part.match(/^\*\*([^*]+)\*\*$/);
     return bold ? <strong key={i}>{bold[1]}</strong> : <Fragment key={i}>{part}</Fragment>;
   });
