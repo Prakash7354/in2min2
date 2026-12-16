@@ -3404,3 +3404,17 @@ button.ev-btn { cursor: pointer; }
 .ev-root:is([data-border="champagne_fireworks"], [data-border="colour_fireworks"]) {
   --ev-paper: radial-gradient(ellipse 140% 110% at 50% 45%, transparent 55%, color-mix(in srgb, var(--ev-bg) 70%, black) 100%), color-mix(in srgb, var(--ev-bg) 62%, black);
 }
+
+/* ── Teddy party (16 Dec 2026). The pieces are drawn 8% wider than the card, so the outer wash is
+   trimmed and the words get more room; the rails sit on the picture's own frame lines. ── */
+.ev-root[data-border="teddy_party"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.34; --bb: 0.45; --side: 16cqi; font-variant-numeric: lining-nums; }
+.ev-ted { position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.ev-tedTop, .ev-tedBottom { left: -4%; right: -4%; }
+.ev-tedTop { top: 0; aspect-ratio: 1248 / 851; background-image: url(/art/frames/teddy-top.webp); }
+.ev-tedBottom { bottom: 0; aspect-ratio: 1248 / 1126; background-image: url(/art/frames/teddy-bottom.webp); }
+.ev-tedRail { top: 40cqi; bottom: 50cqi; width: 1.4cqi; border-inline: 1px solid #d5b879; opacity: 0.85; }
+.ev-tedRailL { left: 14.5%; }
+.ev-tedRailR { right: 14.5%; }
+.ev-root[data-border="teddy_party"] .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
+.ev-root[data-border="teddy_party"] .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root[data-border="teddy_party"] .ev-body { margin-top: 3.5cqi; }

@@ -584,6 +584,19 @@ function ColourFireworks() {
   );
 }
 
+// Teddy party (16 Dec 2026): the owner’s Nano Banana picture, a top and a bottom piece
+// (scripts/art/teddy-frame.mjs), with its gold frame lines carried down the sides between them.
+function TeddyParty() {
+  return (
+    <>
+      <span className="ev-ted ev-tedRail ev-tedRailL" />
+      <span className="ev-ted ev-tedRail ev-tedRailR" />
+      <span className="ev-ted ev-tedTop" />
+      <span className="ev-ted ev-tedBottom" />
+    </>
+  );
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1794,6 +1807,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   peacock_window: PeacockWindow,
   christmas_lights: ChristmasLights,
   winter_watercolour: WinterWatercolour,
+  teddy_party: TeddyParty,
   champagne_fireworks: ChampagneFireworks,
   colour_fireworks: ColourFireworks,
   carved_window: CarvedWindow,
