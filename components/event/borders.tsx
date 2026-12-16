@@ -544,6 +544,26 @@ function PeacockWindow() {
   );
 }
 
+// Christmas lights and Winter watercolour (16 Dec 2026): the owner's Nano Banana pictures, each a top
+// and a bottom piece (scripts/art/christmas-gemini-frames.mjs).
+function ChristmasLights() {
+  return (
+    <>
+      <span className="ev-xln ev-xlnPaint" />
+      <span className="ev-xln ev-xlnTop" />
+      <span className="ev-xln ev-xlnBottom" />
+    </>
+  );
+}
+function WinterWatercolour() {
+  return (
+    <>
+      <span className="ev-xln ev-xwcTop" />
+      <span className="ev-xln ev-xwcBottom" />
+    </>
+  );
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1752,6 +1772,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   dhaka_ribbons: DhakaRibbons,
   dhaka_frame: DhakaFrame,
   peacock_window: PeacockWindow,
+  christmas_lights: ChristmasLights,
+  winter_watercolour: WinterWatercolour,
   carved_window: CarvedWindow,
   christmas_presents: PineAndPresents,
   christmas_candles: BaublesAndCandles,

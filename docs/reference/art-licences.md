@@ -5,6 +5,7 @@
 | Peacock window (`images/borders/traditional/ankhijhyal-peacock-frame.jpeg`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | Dhaka ribbons (`images/borders/traditional/dhaka-ribbon-source.png`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | New pictures in `images/borders/festive/` and `floral/` (the Dec 16 JPEGs), not built yet | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
+| Christmas lights and Winter watercolour (`images/borders/festive/chrismas-card-*.jpeg`) | Nano Banana in the owner's paid Gemini Pro | 16 Dec 2026, owner |
 | Recraft borders | Recraft API with paid units (commercial use) | see `docs/ART-SOP.md` |
 
 Older borders in `images/borders/gold/` and `watercolour/` (owner, 16 Dec 2026): most are Gemini image generation (before Nano Banana), with Canva used only to turn them into vectors or PNGs. Canva Pro library art is therefore not the source of those.

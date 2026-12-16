@@ -3374,3 +3374,14 @@ button.ev-btn { cursor: pointer; }
 .ev-pckRailB { top: calc(50% + 11.75cqi); bottom: 53.1cqi; }
 .ev-root[data-border="peacock_window"] .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
 .ev-root[data-border="peacock_window"] .ev-dateSide small { letter-spacing: 0.08em; }
+
+/* ── Christmas lights and Winter watercolour (16 Dec 2026) ── */
+.ev-root:is([data-border="christmas_lights"], [data-border="winter_watercolour"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.31; --bb: 0.3; --side: 13cqi; font-variant-numeric: lining-nums; }
+.ev-xln { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.ev-xlnPaint { inset: 0; background: radial-gradient(ellipse 90% 60% at 50% 50%, #134335, #0d2f29 60%, #08201f); }
+.ev-xlnTop { top: 0; aspect-ratio: 1248 / 919; background-image: url(/art/frames/xmas-lights-top.webp); }
+.ev-xlnBottom { bottom: 0; aspect-ratio: 1248 / 745; background-image: url(/art/frames/xmas-lights-bottom.webp); }
+.ev-xwcTop { top: 0; aspect-ratio: 1248 / 1157; background-image: url(/art/frames/xmas-water-top.webp); }
+.ev-xwcBottom { bottom: 0; aspect-ratio: 1248 / 621; background-image: url(/art/frames/xmas-water-bottom.webp); }
+.ev-root:is([data-border="christmas_lights"], [data-border="winter_watercolour"]) .ev-dateSide { letter-spacing: 0.02em; font-size: 0.76em; padding-inline: 0.4em; }
+.ev-root:is([data-border="christmas_lights"], [data-border="winter_watercolour"]) .ev-dateSide small { letter-spacing: 0.08em; }

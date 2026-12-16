@@ -89,7 +89,7 @@ export const EVENT_TYPES: EventType[] = [
     line: "Funeral, prayers, remembrance", starLabel: "In memory of", palette: "calm", textStyle: "formal", borders: ["fine_line", "laurel", "golden_leaves", "khukuri", "vines", "none"], photoStyle: "arch", tone: "Gentle and respectful" },
   // Festive season (owner, 14 Nov 2026: seasonal designs to show off the festive launch; 0004)
   { key: "christmas", tag: "new", label: "Christmas party", scale: "personal", theme: "festive", toggles: {}, repeatsYearly: true, sensitive: false,
-    line: "Family, friends or work", starLabel: "Who it's for", palette: "christmas_ivory", textStyle: "calligraphy", borders: ["christmas_bow", "christmas_presents", "christmas_candles", "golden_poinsettia", "winter_poinsettia", "christmas_greenery", "gold_branches", "snowflakes", "stars", "floral", "bunting"], photoStyle: "arch", tone: "Formal and elegant" }, // no snow by default: the Christmas bow is calm, printed-card luxury (6 Dec 2026)
+    line: "Family, friends or work", starLabel: "Who it's for", palette: "christmas_ivory", textStyle: "calligraphy", borders: ["christmas_bow", "christmas_lights", "winter_watercolour", "christmas_presents", "christmas_candles", "golden_poinsettia", "winter_poinsettia", "christmas_greenery", "gold_branches", "snowflakes", "stars", "floral", "bunting"], photoStyle: "arch", tone: "Formal and elegant" }, // no snow by default: the Christmas bow is calm, printed-card luxury (6 Dec 2026)
   { key: "new-year", tag: "new", label: "New Year’s Eve party", scale: "personal", theme: "festive", toggles: {}, repeatsYearly: true, sensitive: false,
     line: "Countdown to midnight", starLabel: "Who it's for", palette: "new_year_navy", textStyle: "contemporary", borders: ["night_fireworks", "dhaka_ribbons", "fireworks", "gold_line_blooms", "stars", "art_deco", "confetti"], photoStyle: "arch", tone: "Formal and elegant", effect: "fireworks" },
   { key: "lhosar", tag: "new", label: "Lhosar celebration", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
@@ -684,20 +684,20 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
-  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "gold_filigree" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "bubbly_blooms" | "bubbly_roses" | "gold_balloons" | "lantern_gifts" | "marigold_cascade" | "marigold_toran" | "himalayan_blooms" | "woven_dhaka" | "dhaka_frame" | "dhaka_ribbons" | "peacock_window" | "carved_window" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
+  | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "gold_filigree" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "bubbly_blooms" | "bubbly_roses" | "gold_balloons" | "lantern_gifts" | "marigold_cascade" | "marigold_toran" | "himalayan_blooms" | "woven_dhaka" | "dhaka_frame" | "dhaka_ribbons" | "peacock_window" | "christmas_lights" | "winter_watercolour" | "carved_window" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
   | "football_ribbons" | "stadium_lights";
 
 // Flagship designs (owner, 6 Dec 2026): printed-stationery quality. With one of these
 // borders the words take the stationery layout: script title with its last word in spaced
 // capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
 // block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
-export const STATIONERY_BORDERS: BorderKey[] = ["gold_filigree", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms", "woven_dhaka", "carved_window", "dhaka_frame", "dhaka_ribbons", "peacock_window"];
+export const STATIONERY_BORDERS: BorderKey[] = ["gold_filigree", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms", "woven_dhaka", "carved_window", "dhaka_frame", "dhaka_ribbons", "peacock_window", "christmas_lights", "winter_watercolour"];
 // Painted borders that are drawn for light paper: only light colour sets and no painted background go with them, so the
 // words always read (owner, 9 Dec 2026). The others (marigold, Himalayan, the party borders) also have dark looks.
-export const LIGHT_ONLY_BORDERS: BorderKey[] = ["gold_filigree", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "christmas_bow", "woven_dhaka", "carved_window", "peacock_window"];
+export const LIGHT_ONLY_BORDERS: BorderKey[] = ["gold_filigree", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "christmas_bow", "woven_dhaka", "carved_window", "peacock_window", "winter_watercolour"];
 export const lightOnly = (border: string) => (LIGHT_ONLY_BORDERS as string[]).includes(border);
 // Drawn for deep colours (Dhaka ribbons, 16 Dec 2026): only dark colour sets go with it.
-export const DARK_ONLY_BORDERS: BorderKey[] = ["dhaka_ribbons"];
+export const DARK_ONLY_BORDERS: BorderKey[] = ["dhaka_ribbons", "christmas_lights"];
 export const darkOnly = (border: string) => (DARK_ONLY_BORDERS as string[]).includes(border);
 export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
@@ -725,6 +725,8 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "dhaka_frame", tag: "new", premium: true, name: "Dhaka frame", line: "Jewelled Dhaka corners and crests with a gold chain down each side: weddings, Pasni, ceremonies and community evenings; on light or deep colours" },
   { key: "carved_window", tag: "new", premium: true, name: "Carved window", line: "A carved walnut and gold window frame in a lighter modern style: a lotus-petal cornice, curling corner scrolls with rosettes and a lozenge base, with a faint carved lattice in the paper: charity days, dinners, reunions and cultural evenings" },
   { key: "peacock_window", tag: "new", premium: true, name: "Peacock window", line: "A Newari window frame with peacocks in the four corners, a lotus-petal beam and fine gold rails, in maroon, navy and gold: ceremonies, weddings and cultural evenings; shows well on cream" },
+  { key: "christmas_lights", tag: "new", premium: true, name: "Christmas lights", line: "Pine garlands with golden bells, baubles, warm lights, gifts and two lit lanterns on deep green: Christmas parties" },
+  { key: "winter_watercolour", tag: "new", premium: true, name: "Winter watercolour", line: "Hand-painted poinsettias, eucalyptus, bells, a red cardinal, a sledge of presents and skates: Christmas; shows on ivory" },
   { key: "golden_poinsettia", tag: "new", premium: true, name: "Golden poinsettia", line: "Rich red poinsettias, holly, gold scrolls, a gold bow and baubles: Christmas; best on deep red, deep green or navy" },
   { key: "christmas_bow", tag: "new", premium: true, name: "Christmas bow", line: "A red satin bow, pine garland and hanging baubles above, holly below, gold stars and a fine red frame: Christmas; best on ivory" },
   { key: "christmas_presents", tag: "new", premium: true, name: "Pine and presents", line: "Fir, holly and berries in one corner, a pile of presents in the other, with twinkling lights: Christmas" },
