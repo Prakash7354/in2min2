@@ -9,7 +9,7 @@ import { ARTICLES, HELP_UPDATED } from "@/lib/help";
 import { KIND_PAGES } from "@/lib/kind-pages";
 import { kindLangs, kindPath } from "@/lib/i18n/kinds";
 import { helpLangs } from "@/lib/i18n/help";
-import { helpPath, liveLangs, siteLang } from "@/lib/i18n/locales";
+import { helpPath, langsWith, liveLangs, siteLang } from "@/lib/i18n/locales";
 import { homePath, pagePath } from "@/lib/i18n/site";
 
 const SITE = "https://in2min2.com";
@@ -37,10 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/new`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/new/guide`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly", priority: 0.6 },
     // Contact in each live language (Nepali since 15 Dec 2026).
-    ...liveLangs().map((l) => ({
+    ...langsWith("contact").map((l) => ({
       url: `${SITE}${pagePath(l.code, "contact")}`, lastModified: day(l.code === "en" ? SITE_UPDATED : HOME_NE_UPDATED),
       changeFrequency: "yearly" as const, priority: 0.4,
-      alternates: { languages: Object.fromEntries(liveLangs().map((x) => [x.tag, `${SITE}${pagePath(x.code, "contact")}`])) },
+      alternates: { languages: Object.fromEntries(langsWith("contact").map((x) => [x.tag, `${SITE}${pagePath(x.code, "contact")}`])) },
     })),
     { url: `${SITE}/try`, lastModified: day(SITE_UPDATED), changeFrequency: "monthly", priority: 0.6 },
     // The help library (27 Nov 2026), and in Nepali (/ne/help, 15 Dec 2026).
@@ -59,10 +59,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   if (!DRAFT) {
     pages.push(
-      ...liveLangs().map((l) => ({
+      ...langsWith("pricing").map((l) => ({
         url: `${SITE}${pagePath(l.code, "pricing")}`, lastModified: day(l.code === "en" ? UPDATED : HOME_NE_UPDATED),
         changeFrequency: "monthly" as const, priority: l.code === "en" ? 0.6 : 0.5,
-        alternates: { languages: Object.fromEntries(liveLangs().map((x) => [x.tag, `${SITE}${pagePath(x.code, "pricing")}`])) },
+        alternates: { languages: Object.fromEntries(langsWith("pricing").map((x) => [x.tag, `${SITE}${pagePath(x.code, "pricing")}`])) },
       })),
       { url: `${SITE}/privacy`, lastModified: day(UPDATED), changeFrequency: "yearly", priority: 0.3 },
       { url: `${SITE}/terms`, lastModified: day(UPDATED), changeFrequency: "yearly", priority: 0.3 },

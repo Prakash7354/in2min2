@@ -22,26 +22,20 @@ import type { EventViewData } from "@/lib/event-view";
 import { Icon } from "@/components/icons";
 import type { Lang } from "@/lib/i18n/locales";
 import { familyName } from "@/lib/i18n/site";
+import { sharedWords, type SharedWords } from "@/lib/i18n/shared";
 import { hasKind, kindPath } from "@/lib/i18n/kinds";
 
 export type GalleryItem = { id: string; type: string; name: string; pill: string; line: string; tone: { glow: string; deep: string; accent: string; paper: string }; node: ReactNode; data: EventViewData };
 
 const PREFIX = "invitations-";
 
-// The gallery's own words in each website language (design names stay English, like the app).
-const EN = { kinds: "Kinds of invitation", more: "More designs", tryIt: "Try it free", whole: "See the whole page →", wholeEnglish: "See the whole page →", note: "Free until you publish. Nothing is sent until you press Publish.", replay: "Replay the envelope",
-  tags: { "New": "New", "Our pick": "Our pick", "Traditional": "Traditional" } as Record<string, string> };
-// "(in English)" is added to "whole" where that event page isn't translated.
-const NE: typeof EN = { kinds: "निमन्त्रणाका प्रकार", more: "थप डिजाइन", tryIt: "निःशुल्क चलाएर हेर्नुहोस्", whole: "पूरा पेज हेर्नुहोस् →", wholeEnglish: "पूरा पेज हेर्नुहोस् (अंग्रेजीमा) →", note: "Publish नगरेसम्म निःशुल्क। तपाईंले Publish नथिचेसम्म केही पनि पठाइँदैन।", replay: "खाम फेरि खोल्नुहोस्",
-  tags: { "New": "नयाँ", "Our pick": "हाम्रो छनोट", "Traditional": "परम्परागत" } };
-
 // The tabs. Every kind of event sits in exactly one family (owner, 9 Dec 2026).
 const toneVars = (t: GalleryItem["tone"]) => ({ "--g-glow": t.glow, "--g-deep": t.deep, "--g-accent": t.accent, "--g-paper": t.paper }) as CSSProperties;
 const familyOf = (type: string) => FAMILIES.find((f) => f.kinds.includes(type))?.id ?? FAMILIES[0]!.id;
 
 export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; madeAt: number; lang?: Lang }) {
-  const w = lang === "ne" ? NE : EN;
-  const tagOf = (id: string) => { const t = designTag(id); return t ? w.tags[t] ?? t : null; };
+  const w = sharedWords(lang).gallery;
+  const tagOf = (id: string) => { const t = designTag(id); return t ? { "New": w.tags.new, "Our pick": w.tags.pick, "Traditional": w.tags.traditional }[t] ?? t : null; };
   // Until the visitor picks a tab, Christmas time opens on the Christmas card.
   const season = useSeason(madeAt);
   const [chosen, setFamily] = useState<string | null>(null);
@@ -108,7 +102,7 @@ export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; 
   );
 }
 
-function Stage({ item, w, lang }: { item: GalleryItem; w: typeof EN; lang: Lang }) {
+function Stage({ item, w, lang }: { item: GalleryItem; w: SharedWords["gallery"]; lang: Lang }) {
   const { spot, envelope, replay } = useStageEnvelope(item.id, item.data, w.replay);
   return (
     <div className="s-stage2" style={toneVars(item.tone)} data-calm={item.type === "memorial" || undefined}>
@@ -122,7 +116,7 @@ function Stage({ item, w, lang }: { item: GalleryItem; w: typeof EN; lang: Lang 
       <div className="s-stagetext">
         {item.name !== item.pill && <p className="s-kicker">{item.pill}</p>}
         <h3>{item.name.includes(" · ") ? item.name.split(" · ")[1] : item.name}</h3>
-        {designLine(item.id) && <p className="s-stageline">{designLine(item.id)!.map((w) => <span key={w}>{w}</span>)}</p>}
+        {designLine(item.id) && <p className="s-stageline">{designLine(item.id)!.map((x) => <span key={x}>{x}</span>)}</p>}
         <p>{item.line}</p>
         <div className="s-gbtns">
           <AppLink href={`/new?design=${item.id}`} className="s-btn s-btn-go"><Icon name="next" className="s-i" />{w.tryIt}</AppLink>

@@ -17,6 +17,7 @@ import { WheelDemo } from "@/components/site/wheel-demo";
 import { DemoDashboard } from "@/components/site/demo-dashboard";
 import { daysUntil } from "@/lib/event-view";
 import type { Lang } from "@/lib/i18n/locales";
+import { fill, sharedWords } from "@/lib/i18n/shared";
 import { kindName } from "@/lib/i18n/site";
 import type { HeroShow } from "@/lib/site-samples";
 
@@ -25,8 +26,8 @@ import type { HeroShow } from "@/lib/site-samples";
 const EVERY = 8000;
 
 export function HeroDevices({ shows, now, tvVars, lang = "en", children }: { shows: HeroShow[]; now: number; tvVars: React.CSSProperties; lang?: Lang; children: React.ReactNode }) {
-  const ne = lang === "ne";
-  const labelOf = (s: HeroShow) => (ne ? kindName(s.key, lang) : s.label);
+  const w = sharedWords(lang).hero;
+  const labelOf = (s: HeroShow) => (lang === "en" ? s.label : kindName(s.key, lang));
   const [at, setAt] = useState(0);
   const [held, setHeld] = useState(false);
   // The wheel (and the changing examples) only move while the hero is on screen.
@@ -54,9 +55,9 @@ export function HeroDevices({ shows, now, tvVars, lang = "en", children }: { sho
     <div className="s-wrap s-herogrid">
       <div className="s-herotext">
         {children}
-        <div className="s-devdots" role="group" aria-label={ne ? "उदाहरणहरू" : "Examples"}>
+        <div className="s-devdots" role="group" aria-label={w.examples}>
           {shows.map((s, i) => (
-            <button key={s.key} type="button" aria-label={ne ? `${labelOf(s)} को उदाहरण` : `${s.label} example`} aria-pressed={i === at} data-on={i === at ? "" : undefined}
+            <button key={s.key} type="button" aria-label={fill(w.example, { name: labelOf(s) })} aria-pressed={i === at} data-on={i === at ? "" : undefined}
               onClick={() => { setAt(i); setHeld(true); }}>
               <span>{labelOf(s)}</span>
             </button>
@@ -94,11 +95,11 @@ export function HeroDevices({ shows, now, tvVars, lang = "en", children }: { sho
           </div>
           {/* Opening the invitation as a guest: tap the phone, or the button under it. It holds the examples still, so the invitation doesn't change underneath. */}
           <div className="s-heroopen" onClickCapture={() => setHeld(true)}>
-            <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-phonetap" lang={lang} label={ne ? "यो निमन्त्रणा पाहुनाका रूपमा खोल्नुहोस्" : "Open this invitation as a guest"}>
+            <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-phonetap" lang={lang} label={w.openAsGuest}>
               <span className="s-tapring" aria-hidden="true" />
             </GuestDemoButton>
             <GuestDemoButton data={shows[at].full} title={shows[at].full.copy.card_headline || shows[at].full.title} className="s-devopen s-devopen-under" lang={lang}>
-              <span aria-hidden="true">▶</span> {ne ? "निमन्त्रणा खोल्नुहोस्" : "Open the invitation"}
+              <span aria-hidden="true">▶</span> {w.open}
             </GuestDemoButton>
           </div>
         </div>

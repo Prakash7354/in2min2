@@ -11,19 +11,20 @@ import { PlanCards } from "@/components/site/plan-cards";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { HomeLangNote } from "@/components/site/lang-note";
+import { sharedWords } from "@/lib/i18n/shared";
 import { SAME_AGAIN_PERCENT, WELCOME_BACK_PERCENT, PLANS, formatPence, plan } from "@/lib/catalog";
 import { pricingJsonLd } from "@/lib/site-facts";
 import AppLink from "@/components/site/app-link";
 import { Icon, type IconName } from "@/components/icons";
 import { pricingWords, type PricingCtx } from "@/lib/i18n/pricing";
-import { liveLangs, siteLang, type Lang } from "@/lib/i18n/locales";
+import { langsWith, siteLang, type Lang } from "@/lib/i18n/locales";
 import { pagePath, pageLangLinks } from "@/lib/i18n/site";
 
 // The page's title, description and language links.
 export function pricingMetadata(lang: Lang): Metadata {
   const t = pricingWords(lang).meta;
   if (lang === "en") return legalMetadata(t.title, t.description, "/pricing");
-  const languages: Record<string, string> = Object.fromEntries(liveLangs().map((l) => [l.tag, pagePath(l.code, "pricing")]));
+  const languages: Record<string, string> = Object.fromEntries(langsWith("pricing").map((l) => [l.tag, pagePath(l.code, "pricing")]));
   languages["x-default"] = "/pricing";
   return {
     title: `${t.title} · in2min2`, description: t.description,
@@ -38,17 +39,12 @@ function madeAt(): number {
   return Date.now();
 }
 
-const MONTHS_NE: Record<string, string> = {
-  January: "जनवरी", February: "फेब्रुअरी", March: "मार्च", April: "अप्रिल", May: "मे", June: "जुन",
-  July: "जुलाई", August: "अगस्ट", September: "सेप्टेम्बर", October: "अक्टोबर", November: "नोभेम्बर", December: "डिसेम्बर",
-};
-const dateIn = (lang: Lang, s: string) => (lang === "ne" ? s.replace(/[A-Za-z]+/, (m) => MONTHS_NE[m] ?? m) : s);
+const dateIn = (lang: Lang, s: string) => s.replace(/[A-Za-z]+/, (m) => sharedWords(lang).pricing.months[m] ?? m);
 
 export function PricingPage({ lang }: { lang: Lang }) {
   const now = madeAt();
   const t = pricingWords(lang);
-  const ne = lang === "ne";
-  const community = plan("community");
+    const community = plan("community");
   const c: PricingCtx = {
     mail: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>,
     address: ADDRESS,
@@ -67,8 +63,8 @@ export function PricingPage({ lang }: { lang: Lang }) {
   const stepIcons: IconName[] = ["user", "calendar", "tag"];
   const laterIcons: IconName[] = ["calendar", "gift", "check"];
   return (
-    <div className="s-site" lang={ne ? siteLang(lang).tag : undefined}>
-      {!ne && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd(now)).replace(/</g, "\\u003c") }} />}
+    <div className="s-site" lang={lang === "en" ? undefined : siteLang(lang).tag}>
+      {lang === "en" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd(now)).replace(/</g, "\\u003c") }} />}
       <SiteHeader lang={lang} langs={pageLangLinks(lang, "pricing")} />
       <HomeLangNote lang={lang} english="/pricing" />
       <main>
@@ -147,7 +143,7 @@ export function PricingPage({ lang }: { lang: Lang }) {
 
             <h2 id="later" className="s-h3"><Icon name="hourglass" className="s-i" />{t.s4.laterH}</h2>
             <ul className="s-pr-ticks">{t.s4.later(c).map((line, i) => tick(laterIcons[i], line, i))}</ul>
-            <p className="s-pr-p">{t.s4.seeTerms(<Link href="/terms#prices" lang="en-GB">{ne ? "सर्तहरू (अंग्रेजीमा)" : "terms"}</Link>)}</p>
+            <p className="s-pr-p">{t.s4.seeTerms(<Link href="/terms#prices" lang="en-GB">{sharedWords(lang).pricing.terms}</Link>)}</p>
           </div>
         </section>
       </main>

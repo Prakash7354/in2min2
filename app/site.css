@@ -1111,3 +1111,36 @@ body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bo
    ("नि म न्त्र णा"), so the small spaced headings set them close on translated pages. */
 [lang="ne"] :is(.s-kicker, .s-stageline, .s-shelfname, .s-ribbon b, .s-menusub p, .s-foothead, .s-hnote b, .s-hgroup li a small, .s-hnextwords small, .s-pr-level, .s-legal-items dt) { letter-spacing: 0; }
 .s-langnote-top { padding-top: 14px; }
+
+/* The language menu in the top bar (16 Dec 2026): English first, then the others. */
+.s-langmenu { position: relative; flex: none; }
+.s-langmenu > .s-langsw { display: inline-flex; border: 0; font-family: inherit; cursor: pointer; min-height: 40px; }
+.s-langsw i { font-style: normal; font-size: 11px; opacity: 0.8; }
+.s-langlist { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; min-width: 170px; margin: 0; padding: 8px; list-style: none; border-radius: 14px; background: #12305a; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.s-langlist a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 12px; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; color: #fff; white-space: nowrap; }
+.s-langlist a:hover { background: rgba(255, 255, 255, 0.12); }
+.s-langlist a[aria-current] { background: rgba(255, 201, 74, 0.16); color: #ffd978; }
+.s-langlist svg { width: 16px; height: 16px; }
+/* Phones and tablets: the globe and arrow only, so the top bar still fits. */
+@media (max-width: 1099px) {
+  .s-langmenu > .s-langsw { gap: 4px; padding: 7px 8px; }
+  .s-langmenu > .s-langsw span { display: none; }
+}
+@media (max-width: 899px) { .s-langlist { right: auto; left: 0; } }
+/* Longer words than English (Nepali, Hindi): one line each, closer together on narrow laptops. */
+.s-headrow .s-nav a, .s-headrow .s-navdrop > button, .s-signin { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1099px) {
+  .s-headrow { gap: 6px; }
+  .s-logo img { height: 46px; }
+  .s-headrow .s-nav { gap: 0; }
+  .s-headrow .s-nav a, .s-headrow .s-navdrop > button { padding-left: 7px; padding-right: 7px; font-size: 15px; }
+  .s-headbtns { gap: 4px; }
+  .s-headbtns .s-btn-sm { padding: 0 12px; font-size: 15px; }
+}
+/* The smallest phones (320px): a smaller logo and tighter buttons, so the language menu fits. */
+@media (max-width: 359px) {
+  .s-headrow, .s-headbtns { gap: 4px; }
+  .s-logo img { height: 36px; }
+  .s-headbtns .s-btn-sm { padding: 0 9px; font-size: 14px; }
+  .s-langmenu > .s-langsw { padding: 7px 5px; }
+}

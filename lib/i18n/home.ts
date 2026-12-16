@@ -24,7 +24,7 @@ export type HomeWords = {
   bigger: { kicker: string; h2: string; lead: string; soon: string[]; soonPre: string; soonPost: string; photoAlt: string };
   prices: {
     kicker: string; h2: string; lead: string; offerTag: string; offerH: string; offerText: string; start: string; fromH3: string;
-    more: (pack: string) => string;
+    more: string;   // {pack} is the price of the extra pack
     payH: string; paySub: string; payLabel: string; stripePre: string; stripePost: string; payTicks: string[];
   };
   why: { kicker: string; h2: string; leads: string[]; logoAlt: string; logoH3: string; meanings: Bold[] };
@@ -150,7 +150,7 @@ const en: HomeWords = {
     offerTag: "Festive offer", offerH: "Completely free until 31 January 2027",
     offerText: "Every family event, for up to 300 people and 300 photos, online for 90 days after the day. No card needed.",
     start: "Start free", fromH3: "From 1 February 2027",
-    more: (pack) => `Run out on the day? Add 100 people for ${pack}, or move up a plan and pay only the difference. Memorials are always free. Community events: a free page, and a small fee only on online ticket sales (coming soon).`,
+    more: "Run out on the day? Add 100 people for {pack}, or move up a plan and pay only the difference. Memorials are always free. Community events: a free page, and a small fee only on online ticket sales (coming soon).",
     payH: "Safe, simple payments", paySub: "Paid plans open in February 2027", payLabel: "Ways to pay",
     stripePre: "Secure checkout by ", stripePost: ". Your card details go straight to Stripe: we never see them.",
     payTicks: ["Pay once per event, no subscription", "No card needed to start", "Cancel within 14 days, as UK law allows", "If we let you down, you may get your money back"],
@@ -297,7 +297,7 @@ const ne: HomeWords = {
     offerTag: "चाडपर्वको अफर", offerH: "31 जनवरी 2027 सम्म पूरै निःशुल्क",
     offerText: "हरेक पारिवारिक कार्यक्रम, 300 जनासम्म र 300 फोटोसम्म, कार्यक्रमको 90 दिनपछिसम्म अनलाइन। कार्ड चाहिँदैन।",
     start: "निःशुल्क सुरु गर्नुहोस्", fromH3: "1 फेब्रुअरी 2027 देखि",
-    more: (pack) => `कार्यक्रमकै दिन ठाउँ पुगेन? ${pack} मा 100 जना थप्नुहोस्, वा माथिल्लो प्लानमा जानुहोस् र फरक रकम मात्र तिर्नुहोस्। श्रद्धाञ्जली कार्यक्रम सधैँ निःशुल्क छन्। सामुदायिक कार्यक्रम: निःशुल्क पेज, र अनलाइन टिकट बिक्रीमा मात्र सानो शुल्क (छिट्टै आउँदैछ)।`,
+    more: "कार्यक्रमकै दिन ठाउँ पुगेन? {pack} मा 100 जना थप्नुहोस्, वा माथिल्लो प्लानमा जानुहोस् र फरक रकम मात्र तिर्नुहोस्। श्रद्धाञ्जली कार्यक्रम सधैँ निःशुल्क छन्। सामुदायिक कार्यक्रम: निःशुल्क पेज, र अनलाइन टिकट बिक्रीमा मात्र सानो शुल्क (छिट्टै आउँदैछ)।",
     payH: "सुरक्षित, सजिलो भुक्तानी", paySub: "सशुल्क प्लानहरू फेब्रुअरी 2027 मा खुल्छन्", payLabel: "भुक्तानीका तरिका",
     stripePre: "", stripePost: " मार्फत सुरक्षित भुक्तानी। तपाईंको कार्डको विवरण सिधै Stripe मा जान्छ: हामी कहिल्यै देख्दैनौँ।",
     payTicks: ["हरेक कार्यक्रमका लागि एक पटक तिर्नुहोस्, कुनै सब्सक्रिप्सन छैन", "सुरु गर्न कार्ड चाहिँदैन", "बेलायती कानुनअनुसार 14 दिनभित्र रद्द गर्न सकिन्छ", "हामीबाट कमी भयो भने, तपाईंले पैसा फिर्ता पाउन सक्नुहुन्छ"],

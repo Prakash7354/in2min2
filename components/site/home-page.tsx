@@ -341,7 +341,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
             <h3 className="s-h3">{t.prices.fromH3}</h3>
             <PlanCards now={now} lang={lang} />
-            <p className="s-small s-center-text">{t.prices.more(formatPence(PLANS[0].packPence ?? 300))}</p>
+            <p className="s-small s-center-text">{t.prices.more.replace("{pack}", formatPence(PLANS[0].packPence ?? 300))}</p>
             {/* Paying, with the same trust as sharing (owner, 23 Nov 2026). Payments open in February. */}
             <div className="s-paytrust">
               <div className="s-payhead">

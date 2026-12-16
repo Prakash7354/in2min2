@@ -11,7 +11,7 @@ function parse(text) {
   let page = null, key = null;
   for (const line of text.split(/\r?\n/)) {
     const p = line.match(/^\s*=== PAGE: (.+?) \(target:.*===\s*$/);
-    const k = line.match(/^\s*\\?\[([a-zA-Z0-9_.]+)\\?\]\s*$/);
+    const k = line.match(/^\s*\\?\[([a-zA-Z0-9_.-]+)\\?\]\s*$/);
     if (p) { page = p[1]; key = null; }
     else if (page && k) { key = `${page} › ${k[1]}`; map.set(key, ""); }
     else if (key && line.trim() && !line.startsWith("```")) map.set(key, `${map.get(key)} ${line.trim()}`.trim());
@@ -34,13 +34,14 @@ for (const key of got.keys()) if (!sent.has(key)) say(key, "extra piece that was
 for (const [key, en] of sent) {
   const tr = got.get(key);
   if (!tr) { say(key, "missing"); continue; }
+  if (tr === "-") continue;   // deliberately empty (a split sentence)
   for (const [what, re] of [["number", /\d+(?:[.,]\d+)*/g], ["bold name", /\*\*[^*]+\*\*/g], ["link or email", /https?:\/\/\S+|\S+@\S+\.\w+|\]\([^)]+\)/g], ["{variable}", /\{\w+\}/g]]) {
     for (const x of new Set(all(en, re))) if (!tr.includes(x)) say(key, `${what} ${x} is missing`);
   }
   for (const name of ["in2min2", "WhatsApp", "Viber"]) if (en.includes(name) && !tr.includes(name)) say(key, `"${name}" is missing or changed`);
-  if (/[०-९]/.test(tr)) say(key, "uses Nepali numerals instead of 0-9");
+  if (/[०-९]/.test(tr)) say(key, "uses Devanagari numerals instead of 0-9");
   if (/\s[।%]/.test(tr)) say(key, "stray space before । or %");
-  if (lang === "ne" && !/[ऀ-ॿ]/.test(tr)) say(key, "not translated (no Nepali letters)");
+  if ((lang === "ne" || lang === "hi") && !/[ऀ-ॿ]/.test(tr)) say(key, "not translated (no Devanagari letters)");
   for (const [bad, good] of forbidden) if (tr.includes(bad)) say(key, `uses ${bad}; the glossary says ${good}`);
 }
 

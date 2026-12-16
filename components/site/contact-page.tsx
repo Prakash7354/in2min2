@@ -7,12 +7,13 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { HomeLangNote } from "@/components/site/lang-note";
+import { sharedWords } from "@/lib/i18n/shared";
 import { SocialLinks } from "@/components/site/social";
 import { CONTACT } from "@/components/legal/legal-page";
 import { ContactForm } from "@/app/contact/form";
 import { Icon } from "@/components/icons";
 import { contactWords } from "@/lib/i18n/contact";
-import { liveLangs, siteLang, type Lang } from "@/lib/i18n/locales";
+import { langsWith, siteLang, type Lang } from "@/lib/i18n/locales";
 import { pageLangLinks, pagePath } from "@/lib/i18n/site";
 
 export function contactMetadata(lang: Lang): Metadata {
@@ -26,7 +27,7 @@ export function contactMetadata(lang: Lang): Metadata {
 }
 
 function contactLanguages(): Record<string, string> {
-  const languages: Record<string, string> = Object.fromEntries(liveLangs().map((l) => [l.tag, pagePath(l.code, "contact")]));
+  const languages: Record<string, string> = Object.fromEntries(langsWith("contact").map((l) => [l.tag, pagePath(l.code, "contact")]));
   languages["x-default"] = "/contact";
   return languages;
 }
@@ -42,7 +43,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
           <div className="s-wrap" style={{ maxWidth: 680 }}>
             <p className="s-kicker">{t.kicker}</p>
             <h1 className="s-h1">{t.h1}</h1>
-            <p className="s-lead">{t.lead}</p>
+            <p className="s-lead">{t.lead}{!siteLang(lang).weReply && <> <strong>{sharedWords(lang).contact.replyInEnglish}</strong></>}</p>
             <ContactForm lang={lang} />
             <p className="mt-6 text-[15px] text-muted">
               <Icon name="envelope" className="s-i" />{t.preferEmail} <a href={`mailto:${CONTACT}`} className="font-semibold underline underline-offset-4">{CONTACT}</a>.

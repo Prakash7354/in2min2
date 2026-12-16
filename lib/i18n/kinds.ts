@@ -7,7 +7,7 @@
 
 import { kindPage, type KindPage } from "@/lib/kind-pages";
 import { KIND_WORDS } from "./kind-page";
-import { siteLang, type Lang } from "./locales";
+import { SITE_LANGS, siteLang, type Lang } from "./locales";
 import NE from "./ne/kinds.json";
 
 export const TRANSLATED_KINDS = ["wedding", "birthday"];
@@ -16,7 +16,7 @@ const SETS: Partial<Record<Lang, typeof NE>> = { ne: NE };
 export const hasKind = (lang: Lang, type: string) => lang === "en" || (!!SETS[lang] && TRANSLATED_KINDS.includes(type));
 // The event page in a language, or the English one where there is no translation.
 export const kindPath = (lang: Lang, type: string) => `${hasKind(lang, type) ? siteLang(lang).path : ""}/${type}`;
-export const kindLangs = (type: string): Lang[] => (["en", "ne"] as Lang[]).filter((l) => hasKind(l, type));
+export const kindLangs = (type: string): Lang[] => SITE_LANGS.map((l) => l.code).filter((l) => hasKind(l, type));
 
 type Flat = Record<string, string>;
 const list = (flat: Flat, name: string, part = "") => {

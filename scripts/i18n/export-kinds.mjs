@@ -7,9 +7,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const LANGS = { ne: ["Nepali", "Devanagari", "left to right"] };
+const LANGS = { ne: ["Nepali", "Devanagari", "left to right"], hi: ["Hindi", "Devanagari", "left to right"] };
 const lang = process.argv[2];
-if (!LANGS[lang]) { console.error("Usage: node scripts/i18n/export-kinds.mjs ne"); process.exit(1); }
+if (!LANGS[lang]) { console.error("Usage: node scripts/i18n/export-kinds.mjs <ne|hi>"); process.exit(1); }
 const [name, script, dir] = LANGS[lang];
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));

@@ -5,17 +5,11 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { siteLang, type Lang } from "@/lib/i18n/locales";
-
-const NOTE: Partial<Record<Lang, { text: string; link: string }>> = {
-  ne: {
-    text: "यो पेज AI को सहायताले नेपालीमा अनुवाद गरिएको हो, र नेपाली भाषीले जाँच गर्दै हुनुहुन्छ। in2min2 एप अंग्रेजीमै छ, त्यसैले बटनका नामहरू अंग्रेजीमै राखिएका छन्।",
-    link: "अंग्रेजीमा पढ्नुहोस्",
-  },
-};
+import { sharedWords } from "@/lib/i18n/shared";
 
 export function HomeLangNote({ lang, english = "/" }: { lang: Lang; english?: string }) {
-  const note = NOTE[lang];
-  if (lang === "en" || !note || siteLang(lang).checked) return null;
+  if (lang === "en" || siteLang(lang).checked) return null;
+  const note = sharedWords(lang).langNote;
   return (
     <div className="s-wrap s-langnote-top">
       <p className="s-langnote" role="note">

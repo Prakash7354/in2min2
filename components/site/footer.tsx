@@ -9,19 +9,13 @@ import { KIND_PAGES } from "@/lib/kind-pages";
 import { SocialLinks } from "@/components/site/social";
 import AppLink from "@/components/site/app-link";
 import { HelpChat } from "@/components/site/help-chat";
-import type { Lang } from "@/lib/i18n/locales";
+import { liveLangs, type Lang } from "@/lib/i18n/locales";
+import { sharedWords } from "@/lib/i18n/shared";
 import { kindPath } from "@/lib/i18n/kinds";
 import { helpHome, homeAt, kindName, pagePath } from "@/lib/i18n/site";
 
-const EN = { tagline: "Beautiful invitations and event pages, from the invitation to the thank-you.", make: "Make an event", start: "Start free", how: "How it works", prices: "Prices",
-  questions: "Questions", guide: "Step-by-step guide", help: "Help library", install: "Install or add this app to your phone", contact: "Contact us", events: "Events",
-  low: "© 2026 in2min2 · A GoChuchuro product · Made in the UK" };
-const NE: typeof EN = { tagline: "निमन्त्रणादेखि धन्यवादसम्म, सुन्दर निमन्त्रणा र कार्यक्रम पेज।", make: "कार्यक्रम बनाउनुहोस्", start: "निःशुल्क सुरु गर्नुहोस्", how: "यसले कसरी काम गर्छ", prices: "मूल्य",
-  questions: "प्रश्नहरू", guide: "चरणबद्ध गाइड (अंग्रेजीमा)", help: "सहायता पुस्तकालय", install: "यो एप आफ्नो फोनमा थप्नुहोस्", contact: "सम्पर्क गर्नुहोस्", events: "कार्यक्रमहरू",
-  low: "© 2026 in2min2 · GoChuchuro को उत्पादन · बेलायतमा बनाइएको" };
-
 export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
-  const w = lang === "ne" ? NE : EN;
+  const w = sharedWords(lang).footer;
   return (
     <>
     <HelpChat />
@@ -41,9 +35,9 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
           <Link href={homeAt(lang, "questions")}>{w.questions}</Link>
           <Link href="/new/guide">{w.guide}</Link>
           <Link href={helpHome(lang)}>{w.help}</Link>
-          {lang === "ne"
-            ? <Link href="/" lang="en-GB" hrefLang="en-GB">English website (अंग्रेजी)</Link>
-            : <Link href="/ne" lang="ne" hrefLang="ne">नेपालीमा (in Nepali)</Link>}
+          {lang === "en"
+            ? liveLangs().filter((l) => l.code !== "en").map((l) => <Link key={l.code} href={l.path} lang={l.tag} hrefLang={l.tag}>{l.footerLink}</Link>)
+            : <Link href="/" lang="en-GB" hrefLang="en-GB">{w.english}</Link>}
           <Link href={`${helpHome(lang)}/add-to-home-screen`}>{w.install}</Link>
           <Link href={pagePath(lang, "contact")}>{w.contact}</Link>
           <a href="mailto:hello@in2min2.com">hello@in2min2.com</a>

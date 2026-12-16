@@ -11,33 +11,16 @@ import { usePathname } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import AppLink from "@/components/site/app-link";
+import { liveLangs } from "@/lib/i18n/locales";
+import { sharedWords } from "@/lib/i18n/shared";
+import { pagePath } from "@/lib/i18n/site";
 
 const MARK = "[[PERSON]]";
 export const HANDOVER_KEY = "in2min2.handover";
 type Turn = { role: "user" | "assistant"; text: string; person?: boolean };
 
-// The window's own words. On the Nepali pages (/ne...) the chat is in Nepali; the answers come from the Nepali help articles.
-const WORDS = {
-  en: {
-    starters: ["How do I send my invitation?", "How much does it cost?", "How do guests add photos?"],
-    nudge: "Questions? Ask me.", fab: "Ask AI", fabLabel: "Ask the in2min2 helper", dialog: "in2min2 helper", title: "in2min2 helper", close: "Close the helper", hideNudge: "Hide this",
-    hello: "Hello! I’m the in2min2 helper, an AI. Ask me how to do something. I can’t see your account.", thinking: "Thinking…", writing: "Writing",
-    person: "Talk to a person", placeholder: "Type your question", questionLabel: "Your question", send: "Send",
-    foot: "AI can be wrong. Please don’t type passwords or personal details.",
-    failed: "That didn’t send. Please check your signal and try again, or talk to a person.", stopped: "The answer stopped part-way. Please try again, or talk to a person.",
-    contact: "/contact",
-  },
-  ne: {
-    starters: ["निमन्त्रणा कसरी पठाउने?", "यसको मूल्य कति पर्छ?", "पाहुनाले फोटो कसरी थप्छन्?"],
-    nudge: "प्रश्न छ? मलाई सोध्नुहोस्।", fab: "AI लाई सोध्नुहोस्", fabLabel: "in2min2 सहयोगीलाई सोध्नुहोस्", dialog: "in2min2 सहयोगी", title: "in2min2 सहयोगी", close: "सहयोगी बन्द गर्नुहोस्", hideNudge: "यो लुकाउनुहोस्",
-    hello: "नमस्ते! म in2min2 सहयोगी हुँ, एक AI। कुनै काम कसरी गर्ने भनेर मलाई सोध्नुहोस्। म तपाईंको खाता देख्न सक्दिनँ।", thinking: "सोच्दै छु…", writing: "लेख्दै छु",
-    person: "व्यक्तिसँग कुरा गर्नुहोस्", placeholder: "आफ्नो प्रश्न लेख्नुहोस्", questionLabel: "तपाईंको प्रश्न", send: "पठाउनुहोस्",
-    foot: "AI ले गल्ती गर्न सक्छ। कृपया पासवर्ड वा व्यक्तिगत विवरण नलेख्नुहोस्।",
-    failed: "यो पठाइएन। कृपया सिग्नल जाँचेर फेरि प्रयास गर्नुहोस्, वा व्यक्तिसँग कुरा गर्नुहोस्।", stopped: "जवाफ बीचमै रोकियो। कृपया फेरि प्रयास गर्नुहोस्, वा व्यक्तिसँग कुरा गर्नुहोस्।",
-    contact: "/ne/contact",
-  },
-} as const;
-
+// The window's words are in lib/i18n/shared.ts (chat), chosen by the address (/ne..., /hi...).
+// The answers on /ne pages come from the Nepali help articles.
 // What the visitor sees: the marker taken out (also when only half of it has arrived).
 function clean(text: string): { text: string; person: boolean } {
   const person = text.includes(MARK);
@@ -72,8 +55,10 @@ function AiSpark({ size = 26 }: { size?: number }) {
 const NUDGE_KEY = "in2min2.chat.nudge";
 
 export function HelpChat() {
-  const lang = (usePathname() ?? "").startsWith("/ne") ? "ne" : "en";
-  const w = WORDS[lang];
+  const path = usePathname() ?? "";
+  const lang = liveLangs().find((l) => l.path && (path === l.path || path.startsWith(`${l.path}/`)))?.code ?? "en";
+  const w = sharedWords(lang).chat;
+  const contact = pagePath(lang, "contact");
   const [on, setOn] = useState(false);
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -186,7 +171,7 @@ export function HelpChat() {
               : (
                 <div key={i} className="s-chat-bot">
                   {t.text ? <p>{rich(t.text)}</p> : <p className="s-chat-dots" aria-label={w.writing}><AiSpark size={22} /> {w.thinking}</p>}
-                  {t.person && !busy && <AppLink className="s-chat-person" href={w.contact} onClick={saveHandover}><Icon name="user" className="s-i" /> {w.person}</AppLink>}
+                  {t.person && !busy && <AppLink className="s-chat-person" href={contact} onClick={saveHandover}><Icon name="user" className="s-i" /> {w.person}</AppLink>}
                 </div>
               ))}
             {problem && <p className="s-chat-problem" role="alert"><Icon name="alert" className="s-i" /> {problem}</p>}
@@ -200,7 +185,7 @@ export function HelpChat() {
           </form>
           <p className="s-chat-foot">
             {w.foot}{" "}
-            <AppLink href={w.contact} onClick={saveHandover}>{w.person}</AppLink>
+            <AppLink href={contact} onClick={saveHandover}>{w.person}</AppLink>
           </p>
         </section>
       )}

@@ -15,28 +15,48 @@ import { Icon, type IconName } from "@/components/icons";
 import AppLink from "@/components/site/app-link";
 import { OpeningSoonBar } from "@/components/site/opening-soon";
 import type { Lang } from "@/lib/i18n/locales";
+import { sharedWords } from "@/lib/i18n/shared";
 import { familyName, helpHome, homeAt, homePath, kindName, pagePath } from "@/lib/i18n/site";
 
-// The top bar's words in each website language.
-const EN = {
-  invitations: "Invitations", seeAll: "See all invitations", how: "How it works", prices: "Prices", questions: "Questions", help: "Help",
-  contact: "Contact us", signin: "Sign in", start: "Start free", menu: "Menu", main: "Main", open: "Open the menu", close: "Close the menu", home: "in2min2 home",
-};
-const NE: typeof EN = {
-  invitations: "निमन्त्रणाहरू", seeAll: "सबै निमन्त्रणा हेर्नुहोस्", how: "यसले कसरी काम गर्छ", prices: "मूल्य", questions: "प्रश्नहरू", help: "सहायता",
-  contact: "सम्पर्क गर्नुहोस्", signin: "साइन इन", start: "निःशुल्क सुरु", menu: "मेनु", main: "मुख्य", open: "मेनु खोल्नुहोस्", close: "मेनु बन्द गर्नुहोस्", home: "in2min2 गृहपृष्ठ",
-};
-const wordsFor = (lang: Lang) => (lang === "ne" ? NE : EN);
+const wordsFor = (lang: Lang) => sharedWords(lang).header;
 
 // The same page in another website language (lib/i18n/locales.ts). Only pages
 // that have a translation pass these, so the switch shows only where it leads somewhere.
 export type LangLink = { lang: string; name: string; href: string; here: boolean };
 
-// The other languages of this page, as small links.
-function LangSwitch({ langs, className, onClick }: { langs: LangLink[]; className: string; onClick?: () => void }) {
-  return langs.filter((l) => !l.here).map((l) => (
-    <Link key={l.lang} href={l.href} lang={l.lang} hrefLang={l.lang} className={className} onClick={onClick}><Icon name="globe" className="" />{l.name}</Link>
-  ));
+// This page's languages, in a menu (owner, 16 Dec 2026): English first, then
+// Nepali, Hindi and so on (the order of SITE_LANGS), with the current one ticked.
+function LangMenu({ langs }: { langs: LangLink[] }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", away);
+    window.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", away); window.removeEventListener("keydown", esc); };
+  }, [open]);
+  const here = langs.find((l) => l.here);
+  if (!here || langs.length < 2) return null;
+  return (
+    <div className="s-langmenu" ref={box}>
+      <button type="button" className="s-langsw" aria-expanded={open} aria-haspopup="true" aria-label={`Language: ${here.name}`} onClick={() => setOpen(!open)}>
+        <Icon name="globe" className="" /><span lang={here.lang}>{here.name}</span><i aria-hidden="true">▾</i>
+      </button>
+      {open && (
+        <ul className="s-langlist">
+          {langs.map((l) => (
+            <li key={l.lang}>
+              <Link href={l.href} lang={l.lang} hrefLang={l.lang} aria-current={l.here ? "true" : undefined} onClick={() => setOpen(false)}>
+                {l.name}{l.here && <Icon name="check" className="" />}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 // The gallery on the home page; a kind opens it on that kind (components/site/gallery.tsx reads the hash).
@@ -81,7 +101,7 @@ function InvitationsMenu({ lang }: { lang: Lang }) {
 }
 
 // The phone menu. Mounted only while open, so it always starts folded.
-function PhoneMenu({ close, langs, lang }: { close: () => void; langs: LangLink[]; lang: Lang }) {
+function PhoneMenu({ close, lang }: { close: () => void; lang: Lang }) {
   const w = wordsFor(lang);
   const [kinds, setKinds] = useState(false);
   useEffect(() => {
@@ -116,7 +136,6 @@ function PhoneMenu({ close, langs, lang }: { close: () => void; langs: LangLink[
         {linksFor(lang).map((l) => <a key={l.href} href={l.href} className="s-menurow" onClick={close}><Icon name={l.icon} className="" />{l.label}</a>)}
         <Link href={pagePath(lang, "contact")} className="s-menurow" onClick={close}><Icon name="message" className="" />{w.contact}</Link>
         <AppLink href="/new?signin=1" className="s-menurow" onClick={close}><Icon name="user" className="" />{w.signin}</AppLink>
-        <LangSwitch langs={langs} className="s-menurow" onClick={close} />
       </nav>
     </>
   );
@@ -141,7 +160,7 @@ export function SiteHeader({ langs = [], lang = "en" }: { langs?: LangLink[]; la
             {linksFor(lang).map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
           </nav>
           <div className="s-headbtns">
-            <LangSwitch langs={langs} className="s-langsw" />
+            <LangMenu langs={langs} />
             <AppLink href="/new?signin=1" className="s-signin">{w.signin}</AppLink>
             <AppLink href="/new" className="s-btn s-btn-go s-btn-sm">{w.start}</AppLink>
             <button type="button" className="s-menubtn" aria-expanded={open} aria-controls="s-menu" aria-label={open ? w.close : w.open}
@@ -150,7 +169,7 @@ export function SiteHeader({ langs = [], lang = "en" }: { langs?: LangLink[]; la
             </button>
           </div>
         </div>
-        {open && <PhoneMenu close={close} langs={langs} lang={lang} />}
+        {open && <PhoneMenu close={close} lang={lang} />}
       </header>
       <OpeningSoonBar lang={lang} />
     </>

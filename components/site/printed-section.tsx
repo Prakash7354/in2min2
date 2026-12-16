@@ -12,6 +12,7 @@ import { printStyle } from "@/lib/programme";
 import { designSample } from "@/lib/site-samples";
 import { Icon } from "@/components/icons";
 import type { Lang } from "@/lib/i18n/locales";
+import { sharedWords } from "@/lib/i18n/shared";
 
 function sampleDay(): EventViewData {
   const base = designSample("wedding-blush-rose")!;
@@ -41,22 +42,10 @@ function sampleDay(): EventViewData {
   };
 }
 
-const WORDS = {
-  en: { kicker: "On paper too", h2: "A printed programme, ready for your tables", lead: "Your day plan and menu become a four-page card. Print it at home or take it to a print shop.",
-    img: "A printed programme card on a linen table: the folded front with the names and date, the back with a code for photos, and the card open with the programme and menu inside",
-    frontBack: "Front and back", inside: "Inside: programme and menu", cap: "Folds from one sheet of A4.",
-    points: [{ b: "Nothing to type twice:", t: " names, date, programme and menu are already there." }, { b: "Three styles:", t: " Black tie, Gold line, or flowers to match some invitations." }, { b: "A code on the back:", t: " guests scan it and add their photos." }],
-    start: "Start free", foot: "in2min2 does not print or post the cards." },
-  ne: { kicker: "कागजमा पनि", h2: "टेबलमा राख्न तयार, छापिएको कार्यतालिका", lead: "तपाईंको दिनको कार्यतालिका र मेनु चार पेजको कार्ड बन्छ। घरमै छाप्नुहोस् वा प्रिन्ट पसलमा लैजानुहोस्।",
-    img: "लिनेनको टेबलमा छापिएको कार्यतालिका कार्ड: नाम र मितिसहितको पट्याइएको अगाडिको भाग, फोटोका लागि कोडसहितको पछाडिको भाग, र भित्र कार्यतालिका र मेनुसहित खुला कार्ड",
-    frontBack: "अगाडि र पछाडि", inside: "भित्र: कार्यतालिका र मेनु", cap: "A4 को एउटै पानाबाट पट्याइन्छ।",
-    points: [{ b: "दुई पटक टाइप गर्नु पर्दैन:", t: " नाम, मिति, कार्यतालिका र मेनु पहिल्यै भरिएका हुन्छन्।" }, { b: "तीन शैली:", t: " Black tie, Gold line, वा केही निमन्त्रणासँग मिल्ने फूल।" }, { b: "पछाडि एउटा कोड:", t: " पाहुनाले स्क्यान गरेर आफ्ना फोटो थप्छन्।" }],
-    start: "निःशुल्क सुरु गर्नुहोस्", foot: "in2min2 ले कार्ड छाप्दैन वा हुलाकबाट पठाउँदैन।" },
-};
 const POINT_ICONS = ["check", "palette", "qr"] as const;
 
 export function PrintedSection({ lang = "en" }: { lang?: Lang }) {
-  const w = lang === "ne" ? WORDS.ne : WORDS.en;
+  const w = sharedWords(lang).printed;
   const data = sampleDay();
   const style = printStyle(undefined, data.border);
   const { front, left, right, back } = programmePages(data, data.title.trim(), style, { live: "https://in2min2.com/e/demo", tv: null });

@@ -131,7 +131,7 @@ export function KindPageView({ lang, type }: { lang: Lang; type: string }) {
                 <li><Icon name="pin" className="s-i" /><b>{W.whenB}</b> {W.whenT}</li>
                 <li><Icon name="list" className="s-i" /><b>{W.planB}</b> {W.planT.replace("{plan}", planNames.join(", "))}</li>
                 {meal && k.type !== "memorial" && <li><Icon name="bowlfood" className="s-i" /><b>{W.menuB}</b> {W.menuT.replace("{dishes}", dishes.join(", "))}</li>}
-                <li><Icon name="check" className="s-i" /><b>{W.replyB}</b> {W.replyT}{food ? W.replyFood : ""}{lang === "ne" ? "।" : "."}</li>
+                <li><Icon name="check" className="s-i" /><b>{W.replyB}</b> {W.replyT}{food ? W.replyFood : ""}{siteLang(lang).stop}</li>
                 <li><Icon name="camera" className="s-i" /><b>{W.afterB}</b> {W.afterT}</li>
               </ul>
             </div>

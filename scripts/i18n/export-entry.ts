@@ -78,7 +78,7 @@ function homeText(lang: Lang): string {
   lines.push("## After the day", t.after.h2, t.after.lead, ...t.after.ticks.map(bold), "");
   lines.push("## Bigger events", t.bigger.h2, t.bigger.lead, ...t.bigger.soon, `${t.bigger.soonPre}${t.bigger.soonPost}`, "");
   lines.push("## Prices", t.prices.h2, t.prices.lead, t.prices.offerH, t.prices.offerText, t.prices.fromH3,
-    t.prices.more(formatPence(PLANS[0].packPence ?? 0)), t.prices.payH, t.prices.paySub, `${t.prices.stripePre}Stripe${t.prices.stripePost}`, ...t.prices.payTicks, "");
+    t.prices.more.replace("{pack}", formatPence(PLANS[0].packPence ?? 0)), t.prices.payH, t.prices.paySub, `${t.prices.stripePre}Stripe${t.prices.stripePost}`, ...t.prices.payTicks, "");
   lines.push("## Why we made in2min2", t.why.h2, ...t.why.leads, t.why.logoH3, ...t.why.meanings.map(bold), "");
   lines.push("## Questions", t.questions.h2, ...homeQuestions(lang).flatMap((q) => [q.q, q.a]), "");
   lines.push("## Final", t.final.h2, t.final.lead, t.final.start);

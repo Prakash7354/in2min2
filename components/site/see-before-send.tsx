@@ -18,6 +18,8 @@ import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import { PhoneChrome } from "@/components/site/phone-chrome";
 import type { EventViewData } from "@/lib/event-view";
+import type { Lang } from "@/lib/i18n/locales";
+import { sharedWords } from "@/lib/i18n/shared";
 
 // The phone's screen in the 600 x 628 photo: top left, top right, bottom right,
 // bottom left. Our 240 x 508 screen is bent to fit those four points.
@@ -35,13 +37,12 @@ function fit([p0, p1, p2, p3]: [number, number][]): string {
 }
 const BEND = fit(CORNERS);
 
-const STEPS: [IconName, string][] = [["message", "The message"], ["envelope", "The envelope"], ["image", "The invitation"]];
-const STEPS_NE = ["सन्देश", "खाम", "निमन्त्रणा"];
+const STEPS: IconName[] = ["message", "envelope", "image"];
 const QUERY = "(prefers-reduced-motion: reduce)";
 const watch = (cb: () => void) => { const m = window.matchMedia(QUERY); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
 
-export function SeeBeforeSend({ data, title, line, now, lang = "en" }: { data: EventViewData; title: string; line: string; now: number; lang?: "en" | "ne" | "hi" | "pa" }) {
-  const ne = lang === "ne";
+export function SeeBeforeSend({ data, title, line, now, lang = "en" }: { data: EventViewData; title: string; line: string; now: number; lang?: Lang }) {
+  const w = sharedWords(lang).see;
   const still = useSyncExternalStore(watch, () => window.matchMedia(QUERY).matches, () => true);
   const spot = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -76,16 +77,16 @@ export function SeeBeforeSend({ data, title, line, now, lang = "en" }: { data: E
   return (
     <>
       <ol className="s-seesteps">
-        {STEPS.map(([icon, label], i) => (
-          <li key={label}>
-            <button type="button" aria-pressed={step === i} onClick={() => show(i)}><Icon name={icon} className="" /><span>{i + 1}. {ne ? STEPS_NE[i] : label}</span></button>
+        {STEPS.map((icon, i) => (
+          <li key={icon}>
+            <button type="button" aria-pressed={step === i} onClick={() => show(i)}><Icon name={icon} className="" /><span>{i + 1}. {w.steps[i]}</span></button>
           </li>
         ))}
       </ol>
       <div ref={spot} className="s-seephoto">
         <div ref={sheet} className="s-seesheet">
           {/* eslint-disable-next-line @next/next/no-img-element -- a small saved picture, already sized */}
-          <img src="/site/see-before-send-photo.jpg" alt={ne ? "दुवै हातमा समातिएको फोनमा आइपुगेको in2min2 निमन्त्रणा" : "An in2min2 invitation arriving on a phone held in two hands"} width={600} height={628} loading="lazy" />
+          <img src="/site/see-before-send-photo.jpg" alt={w.alt} width={600} height={628} loading="lazy" />
           {scale > 0 && (
             <div className="s-seestage" style={{ transform: `scale(${scale})` }}>
               <div className="s-photoscreen" style={{ transform: BEND }}>
@@ -97,7 +98,7 @@ export function SeeBeforeSend({ data, title, line, now, lang = "en" }: { data: E
                       <span><b>{title}</b><small>{line}</small><small>in2min2.com</small></span>
                       <em>Please tap to open: <u>in2min2.com/birthday/priya</u></em>
                     </button>
-                    <p aria-hidden="true">{ne ? "सन्देशमा थिच्नुहोस्" : "Tap the message"}</p>
+                    <p aria-hidden="true">{w.tap}</p>
                   </div>
                 ) : near && (
                   <>
