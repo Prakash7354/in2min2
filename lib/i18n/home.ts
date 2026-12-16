@@ -8,6 +8,7 @@
 
 import type { Lang } from "./locales";
 import { META_DESCRIPTION } from "@/lib/site-facts";
+import HI from "./hi/home.json";   // Gemini's Hindi (16 Dec 2026), see scripts/i18n/import-site.mjs
 
 export type Bold = { b: string; t: string };
 
@@ -321,6 +322,6 @@ const ne: HomeWords = {
   final: { h2: "तपाईं तयार हुँदा, हामी तयार छौँ", lead: "तपाईंको पहिलो निमन्त्रणा बनाउन करिब 2 मिनेट लाग्छ। निःशुल्क छ।", start: "निःशुल्क सुरु गर्नुहोस्" },
 };
 
-const SETS: Partial<Record<Lang, HomeWords>> = { en, ne };
+const SETS: Partial<Record<Lang, HomeWords>> = { en, ne, hi: HI };
 
 export const homeWords = (lang: Lang): HomeWords => SETS[lang] ?? en;

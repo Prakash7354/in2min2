@@ -11,6 +11,7 @@ import { KIND_PAGES } from "@/lib/kind-pages";
 import { FAMILIES } from "@/lib/families";
 import type { Lang } from "./locales";
 import { SHARED_NE } from "./ne/shared";
+import SHARED_HI from "./hi/shared.json";
 
 const byName = <T extends { name: string }>(list: T[], key: (x: T) => string): Record<string, string> => Object.fromEntries(list.map((x) => [key(x), x.name]));
 
@@ -146,7 +147,7 @@ const en = {
 export type SharedWords = typeof en;
 export const SHARED_EN: SharedWords = en;
 
-const SETS: Partial<Record<Lang, SharedWords>> = { en, ne: SHARED_NE };
+const SETS: Partial<Record<Lang, SharedWords>> = { en, ne: SHARED_NE, hi: SHARED_HI };
 export const sharedWords = (lang: Lang): SharedWords => SETS[lang] ?? en;
 
 // "Online until {time} after the event" with its value put in.

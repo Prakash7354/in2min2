@@ -18,6 +18,7 @@ const SITE = "https://in2min2.com";
 const SITE_UPDATED = "14 December 2026";
 const HOME_NE_UPDATED = "15 December 2026";   // the Nepali home page (/ne)
 const KINDS_NE_UPDATED = "16 December 2026";  // the Nepali event pages (/ne/wedding, /ne/birthday)
+const HI_UPDATED = "16 December 2026";        // the Hindi home and event pages (/hi…)
 const day = (s: string) => new Date(`${s} 12:00 UTC`);
 // The help pages in every language that has them, each listing all its languages (hreflang).
 function helpPages(slug: string | undefined, priority: number): MetadataRoute.Sitemap {
@@ -30,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     // The home page in each live language (English at /, Nepali at /ne since 15 Dec 2026), each listing all of them.
     ...liveLangs().map((l) => ({
-      url: `${SITE}${homePath(l.code)}`, lastModified: day(l.code === "en" ? SITE_UPDATED : HOME_NE_UPDATED),
+      url: `${SITE}${homePath(l.code)}`, lastModified: day(l.code === "en" ? SITE_UPDATED : l.code === "hi" ? HI_UPDATED : HOME_NE_UPDATED),
       changeFrequency: "weekly" as const, priority: l.code === "en" ? 1 : 0.8,
       alternates: { languages: Object.fromEntries(liveLangs().map((x) => [x.tag, `${SITE}${homePath(x.code)}`])) },
     })),
@@ -52,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const langs = kindLangs(k.type);
       const languages = Object.fromEntries(langs.map((l) => [siteLang(l).tag, `${SITE}${kindPath(l, k.type)}`]));
       return langs.map((l) => ({
-        url: `${SITE}${kindPath(l, k.type)}`, lastModified: day(l === "en" ? SITE_UPDATED : KINDS_NE_UPDATED), changeFrequency: "monthly" as const,
+        url: `${SITE}${kindPath(l, k.type)}`, lastModified: day(l === "en" ? SITE_UPDATED : l === "hi" ? HI_UPDATED : KINDS_NE_UPDATED), changeFrequency: "monthly" as const,
         priority: l === "en" ? 0.7 : 0.6, ...(langs.length > 1 && { alternates: { languages } }),
       }));
     }),

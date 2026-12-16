@@ -5,6 +5,7 @@
 
 import { QUESTIONS } from "@/lib/site-facts";
 import type { Lang } from "./locales";
+import HI from "./hi/faq.json";
 
 type QA = { q: string; a: string };
 
@@ -32,7 +33,7 @@ const NE: QA[] = [
   { q: "म कसरी सहयोग पाउन सक्छु?", a: "hello@in2min2.com मा इमेल गर्नुहोस्: रोबोट होइन, वास्तविक व्यक्तिले नै जवाफ दिनुहुनेछ।" },
 ];
 
-const SETS: Partial<Record<Lang, QA[]>> = { ne: NE };
+const SETS: Partial<Record<Lang, QA[]>> = { ne: NE, hi: HI };
 
 export function homeQuestions(lang: Lang): QA[] {
   const set = SETS[lang];

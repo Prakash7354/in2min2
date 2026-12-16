@@ -27,6 +27,6 @@ const header = [
 const pages = execFileSync(process.execPath, [out, lang], { encoding: "utf8" });
 
 mkdirSync(join(ROOT, "i18n-batches"), { recursive: true });
-const file = `i18n-batches/${lang}-translate-wedding-birthday.txt`;
+const file = `i18n-batches/${lang}-3-wedding-birthday.txt`;
 writeFileSync(join(ROOT, file), `${prompt}\n${glossary}\n---\n\n${header}\n${pages}`);
 console.log(file);

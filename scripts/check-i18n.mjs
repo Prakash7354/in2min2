@@ -22,7 +22,9 @@ function parse(text) {
 const glossary = readFileSync(new URL(`../docs/i18n/glossary-${lang}.md`, import.meta.url), "utf8");
 const forbidden = (glossary.split("## Words not to use")[1] ?? "").split("\n")
   .filter((l) => l.startsWith("|") && !/^\|\s*(Do not use|---)/.test(l))
-  .map((l) => l.split("|").map((c) => c.trim()).slice(1, 3));
+  .map((l) => l.split("|").map((c) => c.trim().normalize("NFC")).slice(1, 3))
+  .flatMap(([bad, good]) => bad.split(" / ").map((b) => [b, good]));
+const uses = (text, word) => new RegExp(`(?<![\\u0900-\\u097F])${word}`).test(text.normalize("NFC"));
 
 const sent = parse(readFileSync(sentFile, "utf8"));
 const got = parse(readFileSync(replyFile, "utf8"));
@@ -42,7 +44,7 @@ for (const [key, en] of sent) {
   if (/[०-९]/.test(tr)) say(key, "uses Devanagari numerals instead of 0-9");
   if (/\s[।%]/.test(tr)) say(key, "stray space before । or %");
   if ((lang === "ne" || lang === "hi") && !/[ऀ-ॿ]/.test(tr)) say(key, "not translated (no Devanagari letters)");
-  for (const [bad, good] of forbidden) if (tr.includes(bad)) say(key, `uses ${bad}; the glossary says ${good}`);
+  for (const [bad, good] of forbidden) if (uses(tr, bad)) say(key, `uses ${bad}; the glossary says ${good}`);
 }
 
 console.log(`${sent.size} pieces sent, ${got.size} came back.`);

@@ -1,0 +1,451 @@
+=== PAGE: /(shared by all pages) (target: /hi/(shared by all pages)) ===
+[shared.header.invitations]
+इनविटेशन
+[shared.header.seeAll]
+सभी इनविटेशन देखें
+[shared.header.how]
+यह कैसे काम करता है
+[shared.header.prices]
+क़ीमतें
+[shared.header.questions]
+सवाल-जवाब
+[shared.header.help]
+मदद
+[shared.header.contact]
+हमसे संपर्क करें
+[shared.header.signin]
+साइन इन करें
+[shared.header.start]
+फ़्री शुरू करें
+[shared.header.menu]
+मेन्यू
+[shared.header.main]
+मुख्य
+[shared.header.open]
+मेन्यू खोलें
+[shared.header.close]
+मेन्यू बंद करें
+[shared.header.home]
+in2min2 होम
+[shared.footer.english]
+अंग्रेज़ी वेबसाइट
+[shared.footer.tagline]
+सुंदर इनविटेशन और इवेंट पेज — इनविटेशन से लेकर थैंक-यू तक।
+[shared.footer.make]
+इवेंट बनाएँ
+[shared.footer.start]
+फ़्री शुरू करें
+[shared.footer.how]
+यह कैसे काम करता है
+[shared.footer.prices]
+क़ीमतें
+[shared.footer.questions]
+सवाल-जवाब
+[shared.footer.guide]
+स्टेप-बाय-स्टेप गाइड
+[shared.footer.help]
+हेल्प लाइब्रेरी
+[shared.footer.install]
+इस ऐप को अपने फ़ोन में जोड़ें या इंस्टॉल करें
+[shared.footer.contact]
+हमसे संपर्क करें
+[shared.footer.events]
+इवेंट
+[shared.footer.low]
+© 2026 in2min2 · GoChuchuro का उत्पाद · UK में बनाया गया
+[shared.season.christmas.line]
+क्रिसमस का मिलन समारोह?
+[shared.season.christmas.button]
+अपना इनविटेशन फ़्री बनाएँ
+[shared.season.christmas.label]
+क्रिसमस
+[shared.season.newYear.line]
+नए साल की पार्टी?
+[shared.season.newYear.button]
+अपना इनविटेशन फ़्री बनाएँ
+[shared.season.newYear.label]
+नया साल
+[shared.opening.strong]
+हम जल्द ही खुल रहे हैं।
+[shared.opening.pre]
+किसी भी संदेश या पहले ऐक्सेस के लिए, कृपया
+[shared.opening.link]
+हमसे संपर्क करें
+[shared.opening.post]
+।
+[shared.see.steps.1]
+संदेश
+[shared.see.steps.2]
+लिफ़ाफ़ा
+[shared.see.steps.3]
+इनविटेशन
+[shared.see.alt]
+दो हाथों में पकड़े फ़ोन पर आता हुआ in2min2 का एक इनविटेशन
+[shared.see.tap]
+संदेश पर टैप करें
+[shared.hero.examples]
+उदाहरण
+[shared.hero.example]
+{name} का उदाहरण
+[shared.hero.openAsGuest]
+मेहमान की तरह यह इनविटेशन खोलें
+[shared.hero.open]
+इनविटेशन खोलें
+[shared.demo.title]
+आपके मेहमानों को क्या मिलेगा
+[shared.demo.close]
+बंद करें
+[shared.demo.make]
+अपना बनाएँ
+[shared.gallery.kinds]
+इनविटेशन के प्रकार
+[shared.gallery.more]
+और डिज़ाइन
+[shared.gallery.tryIt]
+फ़्री आज़माएँ
+[shared.gallery.whole]
+पूरा पेज देखें →
+[shared.gallery.wholeEnglish]
+पूरा पेज देखें →
+[shared.gallery.note]
+लाइव करने तक फ़्री। जब तक आप Publish न दबाएँ, कुछ भी नहीं भेजा जाता।
+[shared.gallery.replay]
+लिफ़ाफ़ा फिर से खोलकर देखें
+[shared.gallery.tags.new]
+नया
+[shared.gallery.tags.pick]
+हमारी पसंद
+[shared.gallery.tags.traditional]
+पारंपरिक
+[shared.why.kicker]
+in2min2 ही क्यों
+[shared.why.h2]
+सिर्फ़ WhatsApp मैसेज क्यों नहीं?
+[shared.why.lead]
+अपने पसंदीदा ऐप का इस्तेमाल करते रहें। अपना in2min2 लिंक WhatsApp, Viber, Messenger या Facebook पर भेजें, टेक्स्ट या ईमेल से शेयर करें, या कार्ड पर इसका QR कोड प्रिंट करें। उसके बाद in2min2 वह सब करता है जो कोई चैट नहीं कर सकती:
+[shared.why.seeH]
+भेजने से पहले खुद देखें
+[shared.why.seeP]
+देखें कि आपका संदेश कैसा दिखता है और लिफ़ाफ़ा खोलकर देखें — ठीक वैसे ही जैसे आपके मेहमान देखेंगे।
+[shared.why.cards.1.title]
+हर संस्कृति के लिए बनाया गया
+[shared.why.cards.1.line]
+मेहंदी और संगीत वाली शादी, पास्नी, नामकरण संस्कार, ल्होसार और रेजिमेंटल डे के साथ सही सवाल, दिन का प्रोग्राम, व्यंजन और डिज़ाइन आते हैं। दिवाली, ईद या लूनर न्यू ईयर? अपनी पार्टी को अपने हिसाब से नाम दें।
+[shared.why.cards.2.title]
+आपकी भाषाओं में
+[shared.why.cards.2.line]
+AI राइटर आपके शब्द अंग्रेज़ी और नेपाली में लिखता है, और हिंदी, पंजाबी, गुजराती, बंगाली, तमिल व अन्य भाषाएँ बीटा (टेस्टिंग में) हैं — ताकि दादा-दादी और पोते-पोतियाँ एक ही इनविटेशन पढ़ सकें।
+[shared.why.cards.3.title]
+हर मेहमान के लिए पर्सनल
+[shared.why.cards.3.line]
+हर मेहमान का अपना अलग लिंक हो सकता है, लिफ़ाफ़े पर उनके नाम के साथ। वे एक टैप से इसे असली कार्ड की तरह म्यूज़िक के साथ खोलते हैं।
+[shared.why.cards.4.title]
+आपके ख़ास दिन जितना ही सुंदर
+[shared.why.cards.4.line]
+एक ख़ूबसूरत इनविटेशन और पूरा इवेंट पेज, न कि चैट में खो जाने वाला कोई साधारण मैसेज। यह आपके मेहमानों के दिल में बस जाता है।
+[shared.why.cards.5.title]
+सभी जवाब एक ही जगह
+[shared.why.cards.5.line]
+हर कार्ड मेहमानों से एक तय तारीख़ तक जवाब देने को कहता है। कौन आ रहा है, कितने लोग हैं, खाने-पीने की ज़रूरतें और बची हुई जगह — सब एक नंबर वाली लिस्ट में। ग्रुप में मैसेज गिनने की ज़रूरत नहीं।
+[shared.why.cards.6.title]
+प्राइवेट और सुरक्षित
+[shared.why.cards.6.line]
+मेहमानों के फ़ोन नंबर एक-दूसरे को नहीं दिखते। जवाब और खाने-पीने की ज़रूरतें सिर्फ़ आप देखते हैं, जो UK डेटा सुरक्षा क़ानून के तहत UK और यूरोप में सुरक्षित रखे जाते हैं।
+[shared.why.cards.7.title]
+इवेंट के दिन सब साथ
+[shared.why.cards.7.line]
+सबके फ़ोटो एक ही वॉल पर और बड़ी स्क्रीन पर, संदेश और बधाइयाँ, और संजोकर रखने के लिए एक थैंक-यू पेज।
+[shared.why.cards.8.title]
+सही और सीधी क़ीमत
+[shared.why.cards.8.line]
+शुरुआत फ़्री। ज़्यादा लोग, फ़ोटो या समय चाहिए? पूरे इवेंट के लिए सिर्फ़ एक क़ीमत, £9 से शुरू। कोई विज्ञापन नहीं।
+[shared.replies.kicker]
+जवाब
+[shared.replies.h2]
+जवाबों की सही गिनती क्यों ज़रूरी है
+[shared.replies.points.1]
+एक लिंक, एक सटीक गिनती — WhatsApp या Viber ग्रुप में ऊपर-नीचे स्क्रॉल करके हाथ से “हाँ” गिनने की ज़रूरत नहीं।
+[shared.replies.points.2]
+न कुछ छूटता है, न किसी की गिनती दो बार होती है, और न ही चैट के बीच में कुछ खोता है।
+[shared.replies.points.3]
+हर कार्ड पर आपके लिए तय की गई तारीख़ के साथ “कृपया इस तारीख़ तक जवाब दें” लिखा होता है (जैसे 2 हफ़्ते पहले), ताकि तैयारी के लिए समय पर जवाब मिल जाएँ।
+[shared.replies.points.4]
+देखें कि किसने अभी तक जवाब नहीं दिया है, और एक टैप में रिमाइंडर भेजें — दिमाग़ पर ज़ोर डाले बिना।
+[shared.replies.points.5]
+कैटरर, जगह और बैठने के इंतज़ाम के लिए पक्की संख्या, न कि अंदाज़ा।
+[shared.replies.points.6]
+एक ही भरोसेमंद गिनती आपकी मदद करने वाले हर व्यक्ति के लिए: आप, आपके सह-मेज़बान और खाना बनाने वाले।
+[shared.replies.points.7]
+आपके मेहमान तब भी आपको बधाई या प्यारा-सा संदेश भेज सकते हैं — और साथ में आपको काम की पक्की गिनती भी मिल जाती है।
+[shared.replies.points.8]
+आपका इवेंट छोटा हो या बड़ा, वह किसी प्रोफ़ेशनल इवेंट जैसी ही देखभाल का हक़दार है।
+[shared.trust.kicker]
+कोई शर्त नहीं
+[shared.trust.h2]
+जब ज़रूरत हो इस्तेमाल करें। जब चाहें बंद करें।
+[shared.trust.gdprH]
+आपका डेटा, पूरी तरह सुरक्षित
+[shared.trust.privacy]
+हमारी प्राइवेसी नीति पढ़ें
+[shared.trust.ico]
+ICO के साथ पंजीकृत:
+[shared.trust.noStrings.1.title]
+कुछ भी डाउनलोड नहीं करना
+[shared.trust.noStrings.1.line]
+आपके और हर मेहमान के फ़ोन के वेब ब्राउज़र में आसानी से चलता है।
+[shared.trust.noStrings.2.title]
+कोई सब्सक्रिप्शन नहीं, कोई कॉन्ट्रैक्ट नहीं
+[shared.trust.noStrings.2.line]
+शुरुआत फ़्री। सिर्फ़ एक बार भुगतान करें, वह भी तभी जब आपको ज़्यादा चाहिए।
+[shared.trust.noStrings.3.title]
+जब चाहें रुकें
+[shared.trust.noStrings.3.line]
+बिना किसी से पूछे, कभी भी अपना पेज बंद कर दें।
+[shared.trust.data.1]
+हम सिर्फ़ वही जानकारी लेते हैं जो आपके इवेंट के लिए ज़रूरी है।
+[shared.trust.data.2]
+UK और यूरोप में सुरक्षित, UK डेटा सुरक्षा क़ानून (UK GDPR) के तहत।
+[shared.trust.data.3]
+जवाब, संदेश और खाने-पीने की ज़रूरतें सिर्फ़ आपके इवेंट के मेज़बान देख सकते हैं।
+[shared.trust.data.4]
+कभी बेचा नहीं जाता। कोई विज्ञापन नहीं। कोई ट्रैकिंग कुकी नहीं।
+[shared.trust.data.5]
+आपका पेज बंद होने के 30 दिन बाद मेहमानों की जानकारी और फ़ोटो हटा दिए जाते हैं।
+[shared.trust.data.6]
+अपना डेटा कभी भी देखें, सुधारें या हटवाएँ: बस hello@in2min2.com पर ईमेल करें।
+[shared.printed.kicker]
+काग़ज़ पर भी
+[shared.printed.h2]
+आपकी टेबलों के लिए तैयार, छपा हुआ प्रोग्राम
+[shared.printed.lead]
+आपका दिन का प्रोग्राम और मेन्यू चार पेज का कार्ड बन जाता है। इसे घर पर प्रिंट करें या प्रिंट की दुकान पर ले जाएँ।
+[shared.printed.img]
+लिनेन की टेबल पर रखा एक छपा हुआ प्रोग्राम कार्ड: मुड़े हुए आगे के हिस्से पर नाम और तारीख़, पीछे फ़ोटो के लिए एक कोड, और खुले हुए कार्ड के अंदर प्रोग्राम व मेन्यू
+[shared.printed.frontBack]
+आगे और पीछे
+[shared.printed.inside]
+अंदर: प्रोग्राम और मेन्यू
+[shared.printed.cap]
+एक A4 शीट को मोड़कर बन जाता है।
+[shared.printed.points.1.b]
+दोबारा टाइप करने की ज़रूरत नहीं:
+[shared.printed.points.1.t]
+नाम, तारीख़, प्रोग्राम और मेन्यू पहले से भरे होते हैं।
+[shared.printed.points.2.b]
+तीन स्टाइल:
+[shared.printed.points.2.t]
+ब्लैक टाई, सुनहरी लाइन, या कुछ इनविटेशन से मेल खाते फूल।
+[shared.printed.points.3.b]
+पीछे एक कोड:
+[shared.printed.points.3.t]
+आपके मेहमान इसे स्कैन करके अपने फ़ोटो जोड़ सकते हैं।
+[shared.printed.start]
+फ़्री शुरू करें
+[shared.printed.foot]
+in2min2 कार्ड प्रिंट या डाक से नहीं भेजता।
+[shared.tryTv.copy]
+कॉपी करें
+[shared.tryTv.copied]
+कॉपी हो गया ✓
+[shared.tryTv.copyLabel]
+{text} कॉपी करें
+[shared.tryTv.start]
+लाइव डेमो शुरू करें
+[shared.tryTv.s1]
+TV पर उसका Internet या Browser ऐप खोलें और लिखें
+[shared.tryTv.s2a]
+यह कोड डालें:
+[shared.tryTv.s2b]
+और फिर
+[shared.tryTv.or]
+या
+[shared.tryTv.s2end]
+दबाएँ।
+[shared.tryTv.s3a]
+अपने फ़ोन पर
+[shared.tryTv.s3b]
+खोलें या यह कोड स्कैन करें।
+[shared.tryTv.s4]
+किसी भी तस्वीर पर टैप करें। वह कुछ ही सेकंड में TV पर दिखने लगेगी।
+[shared.tryTv.s4b]
+इवेंट के दिन भी यह ठीक ऐसे ही काम करता है।
+[shared.tryTv.scan]
+फ़ोन डेमो खोलने के लिए स्कैन करें
+[shared.tryTv.tv]
+TV डेमो खोलें
+[shared.tryTv.phone]
+फ़ोन डेमो खोलें
+[shared.tryTv.wifi]
+TV और आपके फ़ोन का एक ही वाई-फ़ाई से जुड़ा होना ज़रूरी नहीं। दोनों में बस इंटरनेट होना चाहिए।
+[shared.tryTv.sample]
+यह सिर्फ़ सैंपल तस्वीरों के साथ है। आप जिस पर भी टैप करते हैं वह ज़्यादा देर तक नहीं रहता, और डेमो में कोई अपने शब्द या फ़ोटो नहीं जोड़ सकता।
+[shared.share.label]
+इस पर भेजें
+[shared.share.sms]
+टेक्स्ट
+[shared.share.email]
+ईमेल
+[shared.share.qr]
+QR कोड
+[shared.plans.pick]
+हमारी पसंद
+[shared.plans.freeUntil]
+31 जनवरी तक फ़्री
+[shared.plans.then]
+उसके बाद {price}
+[shared.plans.fromFeb]
+1 फ़रवरी से
+[shared.plans.always]
+हमेशा
+[shared.plans.bestFor]
+सबसे सही: {who}
+[shared.plans.onlineFromPublish]
+लाइव करने से {time} तक ऑनलाइन
+[shared.plans.onlineAfter]
+इवेंट के {time} बाद तक ऑनलाइन
+[shared.plans.people]
+{n} लोग
+[shared.plans.photos]
+{n} फ़ोटो
+[shared.plans.aiWrites]
+{n} AI ड्राफ़्ट
+[shared.plans.lastKeepsake]
+पूरी क्वालिटी में डाउनलोड, बिना in2min2 बैज के
+[shared.plans.lastPopup]
+हर डिज़ाइन, लिफ़ाफ़ा और म्यूज़िक
+[shared.plans.lastSeason]
+फ़्री प्लान की सभी चीज़ें
+[shared.plans.lastOther]
+सीज़न प्लान की सभी चीज़ें
+[shared.plans.durations.d14]
+14 दिन
+[shared.plans.durations.d90]
+90 दिन
+[shared.plans.durations.m6]
+6 महीने
+[shared.plans.durations.m12]
+12 महीने
+[shared.plans.best.popup]
+छोटी पार्टियाँ
+[shared.plans.best.season]
+सालगिरह, रीयूनियन
+[shared.plans.best.half_year]
+पहले से तय की गई शादियाँ
+[shared.plans.best.keepsake]
+संजोकर रखने वाली शादियाँ और ख़ास मौके
+[shared.pricing.terms]
+शर्तें
+[shared.pricing.months.January]
+जनवरी
+[shared.pricing.months.February]
+फ़रवरी
+[shared.pricing.months.March]
+मार्च
+[shared.pricing.months.April]
+अप्रैल
+[shared.pricing.months.May]
+मई
+[shared.pricing.months.June]
+जून
+[shared.pricing.months.July]
+जुलाई
+[shared.pricing.months.August]
+अगस्त
+[shared.pricing.months.September]
+सितंबर
+[shared.pricing.months.October]
+अक्टूबर
+[shared.pricing.months.November]
+नवंबर
+[shared.pricing.months.December]
+दिसंबर
+[shared.chat.starters.1]
+अपना इनविटेशन कैसे भेजें?
+[shared.chat.starters.2]
+इसकी क़ीमत कितनी है?
+[shared.chat.starters.3]
+मेहमान फ़ोटो कैसे जोड़ते हैं?
+[shared.chat.nudge]
+कोई सवाल है? मुझसे पूछें।
+[shared.chat.fab]
+AI से पूछें
+[shared.chat.fabLabel]
+in2min2 हेल्पर से पूछें
+[shared.chat.dialog]
+in2min2 हेल्पर
+[shared.chat.title]
+in2min2 हेल्पर
+[shared.chat.close]
+हेल्पर बंद करें
+[shared.chat.hideNudge]
+इसे छिपाएँ
+[shared.chat.hello]
+नमस्ते! मैं in2min2 हेल्पर हूँ, एक AI। कोई काम कैसे करना है, मुझसे पूछें। मैं आपका अकाउंट नहीं देख सकता।
+[shared.chat.thinking]
+सोच रहा हूँ…
+[shared.chat.writing]
+लिख रहा हूँ
+[shared.chat.person]
+किसी इंसान से बात करें
+[shared.chat.placeholder]
+अपना सवाल लिखें
+[shared.chat.questionLabel]
+आपका सवाल
+[shared.chat.send]
+भेजें
+[shared.chat.foot]
+AI से ग़लती हो सकती है। कृपया पासवर्ड या निजी जानकारी न लिखें।
+[shared.chat.failed]
+यह भेजा नहीं जा सका। कृपया अपना नेटवर्क जाँचें और फिर कोशिश करें, या किसी इंसान से बात करें।
+[shared.chat.stopped]
+जवाब बीच में ही रुक गया। कृपया फिर कोशिश करें, या किसी इंसान से बात करें।
+[shared.langNote.text]
+इस पेज का अनुवाद AI से किया गया है और इसकी जाँच चल रही है। in2min2 ऐप अंग्रेज़ी में है, इसलिए बटनों के नाम अंग्रेज़ी में ही हैं।
+[shared.langNote.link]
+अंग्रेज़ी में पढ़ें
+[shared.contact.replyInEnglish]
+हम अंग्रेज़ी में जवाब देते हैं।
+[shared.kinds.party]
+पार्टियाँ
+[shared.kinds.birthday]
+जन्मदिन
+[shared.kinds.pasni]
+पास्नी
+[shared.kinds.bratabandha]
+व्रतबन्ध
+[shared.kinds.ceremony]
+पारिवारिक रस्में
+[shared.kinds.wedding]
+शादियाँ
+[shared.kinds.engagement]
+सगाई
+[shared.kinds.anniversary]
+सालगिरह
+[shared.kinds.reunion]
+रीयूनियन
+[shared.kinds.corporate]
+ऑफ़िस की पार्टियाँ
+[shared.kinds.mela]
+मेले
+[shared.kinds.sport]
+टूर्नामेंट
+[shared.kinds.charity]
+चैरिटी डे
+[shared.kinds.community]
+कम्युनिटी इवेंट
+[shared.kinds.lhosar]
+ल्होसार
+[shared.kinds.memorial]
+श्रद्धांजलि सभा
+[shared.kinds.christmas]
+क्रिसमस
+[shared.kinds.new-year]
+नए साल की शाम
+[shared.families.love]
+शादियाँ और प्यार
+[shared.families.party]
+जन्मदिन और पार्टियाँ
+[shared.families.culture]
+परिवार और संस्कृति
+[shared.families.community]
+सीज़न और समुदाय

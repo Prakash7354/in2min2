@@ -1,4 +1,4 @@
-// The translated event pages (/ne/wedding, /ne/birthday). The words are
+// The translated event pages (/ne/wedding, /ne/birthday, and the same under /hi). The words are
 // Gemini's, with the owner's corrections (16 Dec 2026): lib/i18n/{lang}/kinds.reply.txt, turned into
 // kinds.json by scripts/i18n/import-kinds.mjs (never edit the JSON by hand).
 // When the English of an event page changes (lib/kind-pages.ts or
@@ -8,10 +8,11 @@
 import { kindPage, type KindPage } from "@/lib/kind-pages";
 import { KIND_WORDS } from "./kind-page";
 import { SITE_LANGS, siteLang, type Lang } from "./locales";
+import HI from "./hi/kinds.json";
 import NE from "./ne/kinds.json";
 
 export const TRANSLATED_KINDS = ["wedding", "birthday"];
-const SETS: Partial<Record<Lang, typeof NE>> = { ne: NE };
+const SETS: Partial<Record<Lang, typeof NE>> = { ne: NE, hi: HI };
 
 export const hasKind = (lang: Lang, type: string) => lang === "en" || (!!SETS[lang] && TRANSLATED_KINDS.includes(type));
 // The event page in a language, or the English one where there is no translation.
