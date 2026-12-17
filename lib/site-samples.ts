@@ -139,7 +139,7 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   "pasni-marigold": { cover: "/site/pt-pasni-s.jpg", moreCovers: [], coverFit: "fill" },
   "anniversary-own": { cover: "/site/pt-anniversary-walk-s.jpg", moreCovers: [], coverFit: "fill", photoRing: "sparkle" },   // floating hearts covered the couple
   "mela-own": { cover: "/site/pt-mela-stage-s.jpg", moreCovers: [], coverFit: "fill" },
-  "party-own": { title: "Sam’s graduation party", stars: { relation: "", names: "Sam" }, cover: "/site/pt-graduation-s.jpg", moreCovers: [], coverFit: "fill",
+  "party-own": { title: "Sam’s graduation party", stars: { relation: "", names: "Sam" }, cover: "/site/pt-graduation-close-s.jpg", moreCovers: [], coverFit: "fill",
     body: "Sam has graduated! Join us for food, drinks and a toast to what comes next." },
   "community-own": { title: "Tihar evening", cover: "/site/pt-tihar-s.jpg", moreCovers: [], coverFit: "fill",
     body: "Lights, marigolds and sel roti. Join the community for an evening of Tihar together." },

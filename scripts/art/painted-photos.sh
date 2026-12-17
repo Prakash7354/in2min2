@@ -18,6 +18,6 @@ make anniversary-couple-003 pt-anniversary-walk
 make birthda-child-asian-002 pt-pasni
 make birthday-child-close-001 pt-birthday-child-close
 make birthday-30-close-001 pt-birthday-30-close
-make graduation-001 pt-graduation
+make graduation-close-001 pt-graduation-close
 make musical-show-001 pt-mela-stage
 make tihar-festive-001 pt-tihar
