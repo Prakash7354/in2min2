@@ -57,7 +57,7 @@ export type EventType = {
 // Borders the owner retired (17 Dec 2026, from his 16 Dec review: thin, hand-sketched or not a complete design). They are never
 // offered, never a kind's starting border and never in a complete Look, but BORDERS still names them and the drawing code is kept,
 // so any page that already wears one looks the same. Bring one back by taking it off this list once it has been redone.
-export const RETIRED_BORDERS: string[] = ["woven_dhaka", "carved_window", "gold_line_blooms", "gold_branches", "art_deco", "stars", "floral"];
+export const RETIRED_BORDERS: string[] = ["woven_dhaka", "carved_window", "gold_line_blooms", "gold_branches", "art_deco", "stars", "floral", "gold_flower_frame"];
 export const isRetired = (border: string) => RETIRED_BORDERS.includes(border);
 
 export const EVENT_TYPES: EventType[] = [
