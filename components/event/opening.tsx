@@ -315,7 +315,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
             <span className="op-pgild"><i /><i /><i /><i /></span>
             <span className="op-pribbon"><span className="op-pband" /><span className="op-ptail" /><span className="op-ptail" data-r="" /></span>
             <span className="op-psheen" />
-            {scene && <span className="op-psprig" style={{ backgroundImage: `url(${scene.sprig})` }} />}
+            {scene?.sprig && <span className="op-psprig" style={{ backgroundImage: `url(${scene.sprig})` }} />}
             {/* A surprise as the seal breaks away (owner, 6 Dec 2026): sparks, a glow, petals or confetti, whichever the design has */}
             <Burst fx={fx} colours={scene?.fxColours} />
             <span className="op-seal op-pseal"><span data-two={seal.length > 2 ? "" : undefined}>{seal}</span></span>

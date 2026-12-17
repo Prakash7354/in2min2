@@ -1016,7 +1016,7 @@ export const STARTING_ENV_SHAPE: Record<string, EnvelopeShape> = { christmas: "p
 // A scene is found by the border first (a flagship design, such as Blush rose), then by the kind of event.
 export type EnvelopeEffect = "sparkle" | "glow" | "petals" | "confetti";
 export const ENVELOPE_EFFECTS: EnvelopeEffect[] = ["sparkle", "glow", "petals", "confetti"];
-export type EnvelopeScene = { file: string; sprig: string; dark: boolean; fx?: EnvelopeEffect[]; fxColours?: Partial<Record<"petals" | "confetti", string[]>> };
+export type EnvelopeScene = { file: string; sprig?: string; dark: boolean; fx?: EnvelopeEffect[]; fxColours?: Partial<Record<"petals" | "confetti", string[]>> };
 export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
   christmas: { file: "/art/scenes/christmas-table.webp", sprig: "/art/scenes/christmas-sprig.webp", dark: true, fx: ["sparkle"] },
   blush_rose: { file: "/art/scenes/blush-table.webp", sprig: "/art/scenes/blush-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
@@ -1042,6 +1042,17 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
   crimson_dahlia: { file: "/art/scenes/dahlia-table.webp", sprig: "/art/scenes/dahlia-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#C0283F", "#8E1426", "#E0485A", "#6E0C1C", "#D9B35F", "#A8172E"] } },
 };
+// Shared tables for designs and kinds that have no scene of their own (17 Dec 2026: before this, their portrait
+// envelope stood on a plain cream screen). The dinner table has champagne, so it is never given to the Nepali
+// family rites (Bratabandha, ceremonies), community evenings or melas: they get the marigold and diya table.
+const DINNER: EnvelopeScene = { file: "/art/scenes/dinner-table.webp", dark: true, fx: ["sparkle", "glow"] };
+Object.assign(ENVELOPE_SCENES, {
+  imperial_gold: DINNER,
+  corporate: DINNER, reunion: DINNER, "new-year": DINNER, sport: DINNER, engagement: DINNER, anniversary: DINNER,
+  ceremony: ENVELOPE_SCENES.marigold_cascade, bratabandha: ENVELOPE_SCENES.marigold_cascade,
+  community: ENVELOPE_SCENES.marigold_cascade, mela: ENVELOPE_SCENES.marigold_cascade,
+  charity: ENVELOPE_SCENES.gold_balloons,
+});
 export const envelopeSceneOf = (border: string | null | undefined, typeKey: string | null | undefined): EnvelopeScene | undefined =>
   (border && ENVELOPE_SCENES[border]) || (typeKey && ENVELOPE_SCENES[typeKey]) || undefined;
 
