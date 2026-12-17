@@ -67,3 +67,6 @@ for (const [name, src] of [["birthday", "birthday-table-wide-003"], ["lanterns",
     .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(`public/art/scenes/${name}-table-wide.webp`);
   console.log(`${name}-table-wide.webp`, o.width, o.height, Math.round(o.size / 1024) + " KB");
 }
+const linen = await sharp("images/photos/painted/ivory-linen-table-002.jpeg").resize(1080, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/ivory-linen-table.webp");
+console.log("ivory-linen-table.webp", linen.width, linen.height, Math.round(linen.size / 1024) + " KB");
