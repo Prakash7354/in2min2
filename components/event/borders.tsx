@@ -1928,6 +1928,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   eid_jali: gurungFrame("ejl"),
   eid_jasmine: gurungFrame("ejs"),
   mithila_band: gurungFrame("mtb"),
+  dhaka_weave: gurungFrame("dkw"),
   helping_hands: gurungFrame("hhd"),
   deco_fans: gurungFrame("dcf"),
   deco_arches: gurungFrame("dca"),

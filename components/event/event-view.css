@@ -3666,3 +3666,12 @@ button.ev-btn { cursor: pointer; }
 .ev-fbpRail { top: 44cqi; bottom: 30.7cqi; background-image: url(/art/frames/football-premium-rail.webp); }
 .ev-root[data-border="football_premium"] .ev-dateSide { letter-spacing: 0.05em; font-size: 0.76em; padding-inline: 0.55em; }
 .ev-root[data-border="football_premium"] .ev-dateSide small { letter-spacing: 0; }
+
+/* ── Dhaka weave (17 Dec 2026, scripts/art/dhaka-weave-frame.mjs): the owner's real woven-Dhaka picture as two runners (top and bottom,
+   1052 wide, tassel fringe on the inner edge) with the cloth's selvedge lines as a fine rail down the sides: not a closed photo frame. ── */
+.ev-root[data-border="dhaka_weave"] { --bt: 0.27; --bb: 0.27; --side: 9cqi; --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root[data-border="dhaka_weave"] .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root[data-border="dhaka_weave"] .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-dkwTop { top: 0; aspect-ratio: 1052 / 300; background-image: url(/art/frames/dhaka-weave-top.webp); }
+.ev-dkwBottom { bottom: 0; aspect-ratio: 1052 / 300; background-image: url(/art/frames/dhaka-weave-bottom.webp); }
+.ev-dkwRail { top: 20cqi; bottom: 20cqi; background-image: url(/art/frames/dhaka-weave-rail.webp); }
