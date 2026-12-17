@@ -73,3 +73,6 @@ console.log("ivory-linen-table.webp", linen.width, linen.height, Math.round(line
 const linenWide = await sharp("images/photos/painted/ivory-linen-table-wide-001.jpeg").resize(1920, null, { kernel: "lanczos3" })
   .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/ivory-linen-table-wide.webp");
 console.log("ivory-linen-table-wide.webp", linenWide.width, linenWide.height, Math.round(linenWide.size / 1024) + " KB");
+const nyWide = await sharp("images/photos/painted/newyear-table-wide-002.jpeg").resize(1920, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/newyear-table-wide.webp");
+console.log("newyear-table-wide.webp", nyWide.width, nyWide.height, Math.round(nyWide.size / 1024) + " KB");

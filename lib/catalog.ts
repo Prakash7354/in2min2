@@ -1048,7 +1048,7 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
 const DINNER: EnvelopeScene = { file: "/art/scenes/dinner-table.webp", wide: "/art/scenes/dinner-table-wide.webp", dark: true, fx: ["sparkle", "glow"] };
 Object.assign(ENVELOPE_SCENES, {
   corporate: DINNER,
-  "new-year": { file: "/art/scenes/newyear-table.webp", dark: true, fx: ["sparkle", "confetti", "glow"],
+  "new-year": { file: "/art/scenes/newyear-table.webp", wide: "/art/scenes/newyear-table-wide.webp", dark: true, fx: ["sparkle", "confetti", "glow"],
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#C9CED6", "#FFFFFF", "#B8862B", "#8FA3C7"] } },
   reunion: { file: "/art/scenes/reunion-table.webp", wide: "/art/scenes/reunion-table-wide.webp", dark: false, fx: ["glow", "sparkle"] },
   sport: { file: "/art/scenes/football-table.webp", wide: "/art/scenes/football-table-wide.webp", dark: true, fx: ["confetti", "sparkle"],
