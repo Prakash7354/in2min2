@@ -66,10 +66,10 @@ export function wordsSample(): EventViewData {
 // the envelope, then the whole page with the mehndi, sangeet, ceremony and
 // reception, each with its own day, time and place, and the dinner menu.
 export function bigDaySample(): EventViewData {
-  const d = draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Harpreet Gill\nMrs Jasleen Gill" }, { label: "Son of", names: "Mr Suresh Rai\nMrs Maya Rai" }],
-    title: "Simran & Dev", stars: { relation: "The couple", names: "Simran & Dev" }, venueName: "The Grand Hall", startTime: "11:00",
+  const d = draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Harpreet Gill\nMrs Jasleen Gill" }, { label: "Son of", names: "Mr Balwinder Sandhu\nMrs Kuldeep Sandhu" }],
+    title: "Harleen & Jaspreet", stars: { relation: "The couple", names: "Harleen & Jaspreet" }, venueName: "The Grand Hall", startTime: "11:00",
     cover: "/site/pt-wedding-panjabi-s.jpg", coverFit: "fill", photoStyle: "arch", palette: "emerald_gold", backdrop: "jali_emerald", border: "wedding_lines", envColour: "emerald",
-    copy: { card_headline: "Simran & Dev are getting married", card_invite_body: "Two families, one celebration. Join us for the mehndi, the sangeet, our wedding and the reception." },
+    copy: { card_headline: "Harleen & Jaspreet are getting married", card_invite_body: "Two families, one celebration. Join us for the mehndi, the sangeet, our wedding and the reception." },
   }, 7);
   const friday = new Date(`${d.date}T12:00:00Z`);
   friday.setUTCDate(friday.getUTCDate() - 1);
