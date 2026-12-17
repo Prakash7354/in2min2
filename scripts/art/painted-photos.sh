@@ -6,10 +6,10 @@
 set -e
 cd "$(dirname "$0")/../.."
 FF="${FFMPEG:-$HOME/in2min2-tools/ffmpeg}"
-# make <source> <name> [crop]: crop (ffmpeg crop=w:h:x:y on the 1752 x 2336 source) zooms in on the person first.
+# make <source> <name> [crop] [size]: size defaults to 675:900 (portrait); crop (ffmpeg crop=w:h:x:y on the 1752 x 2336 source) zooms in on the person first.
 make() {
   "$FF" -loglevel error -y -i "images/photos/painted/$1.jpeg" \
-    -vf "${3:+crop=$3,}scale=675:900:flags=lanczos,eq=contrast=1.08:brightness=0.02:saturation=1.15,unsharp=5:5:0.5" \
+    -vf "${3:+crop=$3,}scale=${4:-675:900}:flags=lanczos,eq=contrast=1.08:brightness=0.02:saturation=1.15,unsharp=5:5:0.5" \
     -q:v 4 "public/site/$2-s.jpg"
   echo "public/site/$2-s.jpg"
 }
@@ -31,3 +31,4 @@ make birthday-74-close-001 pt-birthday-74 1490:1987:131:150   # paper edge on th
 make birthday-50-close-001 pt-birthday-50 1300:1733:366:250   # he sat small in the oval
 make newyear-close-001 pt-newyear 1490:1987:131:150   # white paper edge showed on the navy card
 make charity-close-001 pt-charity
+make sport-close-001 pt-sport 1490:1118:131:330 900:675   # the sport card shows its photo wide
