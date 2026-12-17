@@ -24,6 +24,21 @@ const FRAMES = [
   ["deco-arches", "traditional/corporate-002.jpeg", "green", { top: [0, 380], rail: [380, 2310], bottom: [2310, 2720] }],
   ["baby-elephants", "traditional/baby-namin-002.jpeg", "magenta", { top: [0, 620], rail: [620, 2130], bottom: [2130, 2720] }],
   ["moon-blossoms", "traditional/baby-naming-001.jpeg", "magenta", { top: [0, 590], rail: [590, 2140], bottom: [2140, 2720] }],
+  // Second batch (17 Dec 2026, traditional/): anniversary-001, buddha-jayanti-001 (near-twins) and engagement-002 (words baked in) left out.
+  ["lovebirds", "traditional/anniversary-002.jpeg", "green", { top: [0, 730], rail: [730, 2270], bottom: [2270, 2720] }],
+  ["rocking-horses", "traditional/baby-shower-001.jpeg", "magenta", { top: [0, 590], rail: [590, 2210], bottom: [2210, 2720] }],
+  ["cloud-teddies", "traditional/baby-shower-002.jpeg", "magenta", { top: [0, 590], rail: [590, 2210], bottom: [2210, 2720] }],
+  ["phulkari", "traditional/baishaki-001.jpeg", "magenta", { top: [0, 500], rail: [500, 2225], bottom: [2225, 2720] }],
+  ["lotus-flags", "traditional/buddha-jayanti-002.jpeg", "magenta", { top: [0, 610], rail: [610, 2280], bottom: [2280, 2720] }],
+  ["dashain-toran", "traditional/dashain-001.jpeg", "magenta", { top: [0, 530], rail: [530, 2430], bottom: [2430, 2720] }],
+  ["rose-arch", "traditional/engagement-001.jpeg", "magenta", { top: [0, 610], rail: [610, 2375], bottom: [2375, 2720] }],
+  ["laurel-scroll", "traditional/graduation-001.jpeg", "green", { top: [0, 445], rail: [445, 2235], bottom: [2235, 2720] }],
+  ["house-toran", "traditional/house-warming-001.jpeg", "magenta", { top: [0, 985], rail: [985, 2445], bottom: [2445, 2720] }],
+  ["plum-lanterns", "traditional/lunar-newyear-001.jpeg", "green", { top: [0, 560], rail: [560, 2175], bottom: [2175, 2720] }],
+  ["mithila-pond", "traditional/mithila-wedding-004.jpeg", "magenta", { top: [0, 710], rail: [710, 2170], bottom: [2170, 2720] }],
+  ["newari-arch", "traditional/newari-paubha-001.jpeg", "green", { top: [0, 620], rail: [620, 2205], bottom: [2205, 2720] }],
+  ["sayapatri", "traditional/sayepatri-001.jpeg", "magenta", { top: [0, 460], rail: [460, 2225], bottom: [2225, 2720] }],
+  ["teej-bangles", "traditional/teej-001.jpeg", "magenta", { top: [0, 490], rail: [490, 2265], bottom: [2265, 2720] }],
 ];
 
 const only = process.argv.slice(2);

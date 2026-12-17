@@ -3591,3 +3591,65 @@ button.ev-btn { cursor: pointer; }
 .ev-mblTop { top: 0; aspect-ratio: 1248 / 481; background-image: url(/art/frames/moon-blossoms-top.webp); }
 .ev-mblBottom { bottom: 0; aspect-ratio: 1248 / 473; background-image: url(/art/frames/moon-blossoms-bottom.webp); }
 .ev-mblRail { top: 38.5cqi; bottom: 37.9cqi; background-image: url(/art/frames/moon-blossoms-rail.webp); }
+
+/* ── Second batch from the owner's pictures (17 Dec 2026, traditional/; scripts/art/picture-frames.mjs): top, a side rail
+   stretched between them (0.5cqi under each piece, so no seam shows on solid bands), bottom; pieces 1248 wide. ── */
+.ev-root:is([data-border="lovebirds"], [data-border="rocking_horses"], [data-border="cloud_teddies"], [data-border="phulkari"], [data-border="lotus_flags"], [data-border="dashain_toran"], [data-border="rose_arch"], [data-border="laurel_scroll"], [data-border="house_toran"], [data-border="plum_lanterns"], [data-border="mithila_pond"], [data-border="newari_arch"], [data-border="sayapatri"], [data-border="teej_bangles"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root:is([data-border="lovebirds"], [data-border="rocking_horses"], [data-border="cloud_teddies"], [data-border="phulkari"], [data-border="lotus_flags"], [data-border="dashain_toran"], [data-border="rose_arch"], [data-border="laurel_scroll"], [data-border="house_toran"], [data-border="plum_lanterns"], [data-border="mithila_pond"], [data-border="newari_arch"], [data-border="sayapatri"], [data-border="teej_bangles"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root:is([data-border="lovebirds"], [data-border="rocking_horses"], [data-border="cloud_teddies"], [data-border="phulkari"], [data-border="lotus_flags"], [data-border="dashain_toran"], [data-border="rose_arch"], [data-border="laurel_scroll"], [data-border="house_toran"], [data-border="plum_lanterns"], [data-border="mithila_pond"], [data-border="newari_arch"], [data-border="sayapatri"], [data-border="teej_bangles"]) .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root[data-border="lovebirds"] { --bt: 0.38; --bb: 0.2; --side: 8cqi; }
+.ev-lvbTop { top: 0; aspect-ratio: 1248 / 595; background-image: url(/art/frames/lovebirds-top.webp); }
+.ev-lvbBottom { bottom: 0; aspect-ratio: 1248 / 367; background-image: url(/art/frames/lovebirds-bottom.webp); }
+.ev-lvbRail { top: 47.2cqi; bottom: 28.9cqi; background-image: url(/art/frames/lovebirds-rail.webp); }
+.ev-root[data-border="rocking_horses"] { --bt: 0.3; --bb: 0.25; --side: 7cqi; }
+.ev-rkhTop { top: 0; aspect-ratio: 1248 / 481; background-image: url(/art/frames/rocking-horses-top.webp); }
+.ev-rkhBottom { bottom: 0; aspect-ratio: 1248 / 416; background-image: url(/art/frames/rocking-horses-bottom.webp); }
+.ev-rkhRail { top: 38.0cqi; bottom: 32.8cqi; background-image: url(/art/frames/rocking-horses-rail.webp); }
+.ev-root[data-border="cloud_teddies"] { --bt: 0.3; --bb: 0.25; --side: 7cqi; }
+.ev-ctdTop { top: 0; aspect-ratio: 1248 / 481; background-image: url(/art/frames/cloud-teddies-top.webp); }
+.ev-ctdBottom { bottom: 0; aspect-ratio: 1248 / 416; background-image: url(/art/frames/cloud-teddies-bottom.webp); }
+.ev-ctdRail { top: 38.0cqi; bottom: 32.8cqi; background-image: url(/art/frames/cloud-teddies-rail.webp); }
+.ev-root[data-border="phulkari"] { --bt: 0.25; --bb: 0.24; --side: 5cqi; }
+.ev-phkTop { top: 0; aspect-ratio: 1248 / 408; background-image: url(/art/frames/phulkari-top.webp); }
+.ev-phkBottom { bottom: 0; aspect-ratio: 1248 / 404; background-image: url(/art/frames/phulkari-bottom.webp); }
+.ev-phkRail { top: 32.2cqi; bottom: 31.9cqi; background-image: url(/art/frames/phulkari-rail.webp); }
+.ev-root[data-border="lotus_flags"] { --bt: 0.31; --bb: 0.2; --side: 7cqi; }
+.ev-lfgTop { top: 0; aspect-ratio: 1248 / 498; background-image: url(/art/frames/lotus-flags-top.webp); }
+.ev-lfgBottom { bottom: 0; aspect-ratio: 1248 / 359; background-image: url(/art/frames/lotus-flags-bottom.webp); }
+.ev-lfgRail { top: 39.4cqi; bottom: 28.3cqi; background-image: url(/art/frames/lotus-flags-rail.webp); }
+.ev-root[data-border="dashain_toran"] { --bt: 0.27; --bb: 0.13; --side: 5cqi; }
+.ev-dsnTop { top: 0; aspect-ratio: 1248 / 432; background-image: url(/art/frames/dashain-toran-top.webp); }
+.ev-dsnBottom { bottom: 0; aspect-ratio: 1248 / 237; background-image: url(/art/frames/dashain-toran-bottom.webp); }
+.ev-dsnRail { top: 34.1cqi; bottom: 18.5cqi; background-image: url(/art/frames/dashain-toran-rail.webp); }
+.ev-root[data-border="rose_arch"] { --bt: 0.31; --bb: 0.14; --side: 9cqi; }
+.ev-rsaTop { top: 0; aspect-ratio: 1248 / 498; background-image: url(/art/frames/rose-arch-top.webp); }
+.ev-rsaBottom { bottom: 0; aspect-ratio: 1248 / 281; background-image: url(/art/frames/rose-arch-bottom.webp); }
+.ev-rsaRail { top: 39.4cqi; bottom: 22.0cqi; background-image: url(/art/frames/rose-arch-rail.webp); }
+.ev-root[data-border="laurel_scroll"] { --bt: 0.21; --bb: 0.23; --side: 7cqi; }
+.ev-lscTop { top: 0; aspect-ratio: 1248 / 363; background-image: url(/art/frames/laurel-scroll-top.webp); }
+.ev-lscBottom { bottom: 0; aspect-ratio: 1248 / 396; background-image: url(/art/frames/laurel-scroll-bottom.webp); }
+.ev-lscRail { top: 28.6cqi; bottom: 31.2cqi; background-image: url(/art/frames/laurel-scroll-rail.webp); }
+.ev-root[data-border="house_toran"] { --bt: 0.5; --bb: 0.16; --side: 7cqi; }
+.ev-hwtTop { top: 0; aspect-ratio: 1248 / 803; background-image: url(/art/frames/house-toran-top.webp); }
+.ev-hwtBottom { bottom: 0; aspect-ratio: 1248 / 224; background-image: url(/art/frames/house-toran-bottom.webp); }
+.ev-hwtRail { top: 63.8cqi; bottom: 17.4cqi; background-image: url(/art/frames/house-toran-rail.webp); }
+.ev-root[data-border="plum_lanterns"] { --bt: 0.28; --bb: 0.27; --side: 7cqi; }
+.ev-plmTop { top: 0; aspect-ratio: 1248 / 457; background-image: url(/art/frames/plum-lanterns-top.webp); }
+.ev-plmBottom { bottom: 0; aspect-ratio: 1248 / 445; background-image: url(/art/frames/plum-lanterns-bottom.webp); }
+.ev-plmRail { top: 36.1cqi; bottom: 35.2cqi; background-image: url(/art/frames/plum-lanterns-rail.webp); }
+.ev-root[data-border="mithila_pond"] { --bt: 0.38; --bb: 0.27; --side: 8cqi; }
+.ev-mtpTop { top: 0; aspect-ratio: 1248 / 579; background-image: url(/art/frames/mithila-pond-top.webp); }
+.ev-mtpBottom { bottom: 0; aspect-ratio: 1248 / 449; background-image: url(/art/frames/mithila-pond-bottom.webp); }
+.ev-mtpRail { top: 45.9cqi; bottom: 35.5cqi; background-image: url(/art/frames/mithila-pond-rail.webp); }
+.ev-root[data-border="newari_arch"] { --bt: 0.31; --bb: 0.25; --side: 8cqi; }
+.ev-nwaTop { top: 0; aspect-ratio: 1248 / 506; background-image: url(/art/frames/newari-arch-top.webp); }
+.ev-nwaBottom { bottom: 0; aspect-ratio: 1248 / 420; background-image: url(/art/frames/newari-arch-bottom.webp); }
+.ev-nwaRail { top: 40.0cqi; bottom: 33.2cqi; background-image: url(/art/frames/newari-arch-rail.webp); }
+.ev-root[data-border="sayapatri"] { --bt: 0.22; --bb: 0.24; --side: 7cqi; }
+.ev-sypTop { top: 0; aspect-ratio: 1248 / 375; background-image: url(/art/frames/sayapatri-top.webp); }
+.ev-sypBottom { bottom: 0; aspect-ratio: 1248 / 404; background-image: url(/art/frames/sayapatri-bottom.webp); }
+.ev-sypRail { top: 29.5cqi; bottom: 31.9cqi; background-image: url(/art/frames/sayapatri-rail.webp); }
+.ev-root[data-border="teej_bangles"] { --bt: 0.24; --bb: 0.21; --side: 6cqi; }
+.ev-tejTop { top: 0; aspect-ratio: 1248 / 400; background-image: url(/art/frames/teej-bangles-top.webp); }
+.ev-tejBottom { bottom: 0; aspect-ratio: 1248 / 371; background-image: url(/art/frames/teej-bangles-bottom.webp); }
+.ev-tejRail { top: 31.6cqi; bottom: 29.2cqi; background-image: url(/art/frames/teej-bangles-rail.webp); }
