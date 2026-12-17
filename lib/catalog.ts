@@ -1044,14 +1044,18 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
 };
 // Shared tables for designs and kinds that have no scene of their own (17 Dec 2026: before this, their portrait
 // envelope stood on a plain cream screen). The dinner table has champagne, so it is never given to the Nepali
-// family rites (Bratabandha, ceremonies), community evenings or melas: they get the marigold and diya table.
+// family rites (Bratabandha, ceremonies), community evenings, melas, weddings, birthdays or parties.
 const DINNER: EnvelopeScene = { file: "/art/scenes/dinner-table.webp", dark: true, fx: ["sparkle", "glow"] };
 Object.assign(ENVELOPE_SCENES, {
-  imperial_gold: DINNER,
-  corporate: DINNER, reunion: DINNER, "new-year": DINNER, sport: DINNER, engagement: DINNER, anniversary: DINNER,
+  corporate: DINNER, reunion: DINNER, "new-year": DINNER, sport: DINNER,
+  // spread round so one table doesn't show everywhere (owner, 17 Dec 2026)
+  engagement: ENVELOPE_SCENES.blush_rose, anniversary: ENVELOPE_SCENES.blue_garden,
   ceremony: ENVELOPE_SCENES.marigold_cascade, bratabandha: ENVELOPE_SCENES.marigold_cascade,
   community: ENVELOPE_SCENES.marigold_cascade, mela: ENVELOPE_SCENES.marigold_cascade,
   charity: ENVELOPE_SCENES.gold_balloons,
+  // every other border of these kinds (owner, 17 Dec 2026), tables with no drink on them, so they suit any culture
+  wedding: ENVELOPE_SCENES.crimson_dahlia, birthday: ENVELOPE_SCENES.gold_balloons, party: ENVELOPE_SCENES.gold_balloons,
+  pasni: ENVELOPE_SCENES.marigold_cascade, lhosar: ENVELOPE_SCENES.himalayan_blooms,
 });
 export const envelopeSceneOf = (border: string | null | undefined, typeKey: string | null | undefined): EnvelopeScene | undefined =>
   (border && ENVELOPE_SCENES[border]) || (typeKey && ENVELOPE_SCENES[typeKey]) || undefined;
