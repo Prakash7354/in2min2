@@ -8,10 +8,10 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 // stays in the CSS only as the last resort. It looks at what really matters,
 // whether any word of the title is broken over two lines (measuring "does it
 // overflow its box" fails: a grid box just grows to fit the word). The size
-// is worked out again whenever the width changes, and the shrink stops at 58%
-// of the style's own size. A hyphen is a fair place to break, so "House-warming" may.
+// is worked out again whenever the width changes, and the shrink stops at 40%
+// of the style's own size (58% until 17 Dec 2026: "Bratabandh / a" still broke in the gallery's small shelf cards). A hyphen is a fair place to break, so "House-warming" may.
 const STEP = 0.94;
-const FLOOR = 0.58;
+const FLOOR = 0.4;
 
 // true when some word of the title sits on more than one line
 function wordIsBroken(el: HTMLElement): boolean {
@@ -43,7 +43,7 @@ export default function FitHeadline({ as: Tag, className, children }: { as: "h1"
       el.style.fontSize = "";
       const full = parseFloat(getComputedStyle(el).fontSize);
       let size = full;
-      for (let i = 0; i < 14 && wordIsBroken(el) && size * STEP >= full * FLOOR; i++) {
+      for (let i = 0; i < 16 && wordIsBroken(el) && size * STEP >= full * FLOOR; i++) {
         size *= STEP;
         el.style.fontSize = `${size}px`;
       }
