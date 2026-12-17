@@ -474,6 +474,8 @@
    and sprig lift away, the flap swings up, the real invitation card rises out of the pocket,
    then the page. On a scene for its kind of event (catalog ENVELOPE_SCENES) when there is one. */
 .op[data-scene] .op-sky { background: var(--op-scene) center / cover no-repeat, #1d140e; }
+/* a screen wider than tall (laptops, TVs) takes the wide picture of the table when the scene has one */
+@media (min-aspect-ratio: 5/4) { .op[data-scene] .op-sky { background-image: var(--op-scene-wide); } }
 .op[data-scene] .op-sky::after { background: radial-gradient(ellipse 55% 40% at 50% 50%, rgb(255 220 160 / 0.14), transparent 70%); }
 .op[data-shape="portrait"] .op-head { display: none; }
 .op[data-shape="portrait"] .op-tap { gap: 26px; }

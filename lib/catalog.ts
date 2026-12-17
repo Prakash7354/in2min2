@@ -1016,7 +1016,7 @@ export const STARTING_ENV_SHAPE: Record<string, EnvelopeShape> = { christmas: "p
 // A scene is found by the border first (a flagship design, such as Blush rose), then by the kind of event.
 export type EnvelopeEffect = "sparkle" | "glow" | "petals" | "confetti";
 export const ENVELOPE_EFFECTS: EnvelopeEffect[] = ["sparkle", "glow", "petals", "confetti"];
-export type EnvelopeScene = { file: string; sprig?: string; dark: boolean; fx?: EnvelopeEffect[]; fxColours?: Partial<Record<"petals" | "confetti", string[]>> };
+export type EnvelopeScene = { file: string; wide?: string; sprig?: string; dark: boolean; fx?: EnvelopeEffect[]; fxColours?: Partial<Record<"petals" | "confetti", string[]>> };
 export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
   christmas: { file: "/art/scenes/christmas-table.webp", sprig: "/art/scenes/christmas-sprig.webp", dark: true, fx: ["sparkle"] },
   blush_rose: { file: "/art/scenes/blush-table.webp", sprig: "/art/scenes/blush-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
@@ -1025,7 +1025,7 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
     fxColours: { confetti: ["#B0185A", "#F26B4F", "#F2B632", "#2BA5C4", "#E2487E", "#D9B35F", "#FFFFFF"] } },
   blue_garden: { file: "/art/scenes/bluegarden-table.webp", sprig: "/art/scenes/bluegarden-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#1B3F8F", "#3E6BC4", "#9DB9E3", "#F4F7FB", "#2A55B0", "#D9B35F"] } },
-  bubbly_blooms: { file: "/art/scenes/peony-table.webp", sprig: "/art/scenes/peony-sprig.webp", dark: true, fx: ["sparkle", "glow", "confetti"],
+  bubbly_blooms: { file: "/art/scenes/peony-table.webp", wide: "/art/scenes/peony-table-wide.webp", sprig: "/art/scenes/peony-sprig.webp", dark: true, fx: ["sparkle", "glow", "confetti"],
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#8E1426", "#C9A8E0", "#FFFFFF", "#B0185A"] } },
   bubbly_roses: { file: "/art/scenes/rosebub-table.webp", sprig: "/art/scenes/rosebub-sprig.webp", dark: true, fx: ["petals", "sparkle", "glow"],
     fxColours: { petals: ["#FFE9E4", "#F4C6C9", "#E8A3B0", "#F2DDA0", "#F8D9C4", "#D9B35F"] } },

@@ -258,7 +258,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
     ...eventVars(p, data.textStyle, data.wash),
     ...(own ? { "--op-deco": env.deco } : {}),
     "--op-sky": own ? `radial-gradient(ellipse 85% 55% at 50% 48%, color-mix(in srgb, ${env.sky} 72%, white), ${env.sky} 62%, color-mix(in srgb, ${env.sky} 84%, black))` : bd ? backdropImage(bd) : washCss(p, washOf(data.wash)) ?? (p.gradient ? `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}d9, ${p.bg}f2), ${p.gradient}` : `radial-gradient(ellipse 90% 70% at 50% 42%, ${p.soft}, ${p.bg})`),
-    ...(scene ? { "--op-scene": `url(${scene.file})` } : {}),
+    ...(scene ? { "--op-scene": `url(${scene.file})`, "--op-scene-wide": `url(${scene.wide ?? scene.file})` } : {}),
     "--op-text": scene ? (scene.dark ? "#FFFFFF" : "#2A1A12") : own ? (env.dark ? "#FFFFFF" : "#2A1A12") : bd ? (bd.dark ? "#FFFFFF" : p.ink) : p.ink,
     ...colours,
   } as CSSProperties;

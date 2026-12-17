@@ -27,3 +27,8 @@ for (const [src, name] of [["emerald-velvet-table-001", "emerald-table"], ["foot
 const reunion = await sharp("images/photos/painted/reunion-table-001.jpeg").resize(1080, null, { kernel: "lanczos3" })
   .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/reunion-table.webp");
 console.log("reunion-table.webp", reunion.width, reunion.height, Math.round(reunion.size / 1024) + " KB");
+
+// Wide version of the Peonies and bubbly table for laptops and TVs (owner's Nano Banana picture, 17 Dec 2026).
+const wide = await sharp("images/photos/painted/peony-table-wide-001.jpeg").resize(1920, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/peony-table-wide.webp");
+console.log("peony-table-wide.webp", wide.width, wide.height, Math.round(wide.size / 1024) + " KB");
