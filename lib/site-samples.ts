@@ -137,7 +137,7 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   // The owner's painted pictures (Nano Banana, 17 Dec 2026; scripts/art/painted-photos.sh) on the cards he chose:
   // atmospheric and drawn, so they sit with the painted borders. Each kind page keeps its own photo (PAGE_DESIGNS).
   "pasni-marigold": { cover: "/site/pt-pasni-s.jpg", moreCovers: [], coverFit: "fill" },
-  "anniversary-own": { cover: "/site/pt-anniversary-walk-s.jpg", moreCovers: [], coverFit: "fill" },
+  "anniversary-own": { cover: "/site/pt-anniversary-walk-s.jpg", moreCovers: [], coverFit: "fill", photoRing: "sparkle" },   // floating hearts covered the couple
   "mela-own": { cover: "/site/pt-mela-stage-s.jpg", moreCovers: [], coverFit: "fill" },
   "party-own": { title: "Sam’s graduation party", stars: { relation: "", names: "Sam" }, cover: "/site/pt-graduation-s.jpg", moreCovers: [], coverFit: "fill",
     body: "Sam has graduated! Join us for food, drinks and a toast to what comes next." },
