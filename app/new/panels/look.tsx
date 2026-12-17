@@ -10,7 +10,7 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, backdropOf, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, PHOTO_CHOICES, centredShape, isStationery, lightOnly, darkOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
+  BACKDROP_GROUPS, BACKDROPS, backdropFits, backdropFor, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, PHOTO_CHOICES, centredShape, isStationery, lightOnly, darkOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
@@ -217,7 +217,7 @@ function Colours() {
   const { d, update } = useB2();
   const [all, setAll] = useState(false);
   const t = eventType(d.eventType);
-  const bd = isStationery(d.border) ? undefined : backdropOf(d.backdrop);
+  const bd = backdropFor(d.border, d.backdrop);
   // Suggested: this kind's own colours, those in its looks, and the popular ones.
   const picks = [...new Set([t?.palette, ...looksFor(d.eventType).map((l) => l.palette), ...PALETTES.filter((p) => p.tag === "popular").map((p) => p.key), ...PALETTES.filter((p) => p.family === "Luxe").slice(0, 4).map((p) => p.key), d.palette])]
     .filter(Boolean).slice(0, 13) as string[];
@@ -282,25 +282,29 @@ function Backgrounds() {
   const { d, update, now, say } = useB2();
   const data = toViewData(d);
   const sensitive = !!eventType(d.eventType)?.sensitive;
-  if (isStationery(d.border)) return (
+  const picture = isStationery(d.border);
+  const fits = BACKDROPS.filter((b) => backdropFits(d.border, b));
+  if (picture && !fits.length) return (
     <Section icon="image" title="Background" line="This design is painted on its own paper, so it keeps its own background. To use a painted background, pick a simpler border first." >
       <Note>Painted designs bring their own background so the words always read well.</Note>
     </Section>
   );
   return (
-    <Section icon="image" title="Background" line="A painted background behind your words. The colours change to suit it; you can still change them after.">
+    <Section icon="image" title="Background" line={picture
+      ? "This design's picture sits on your background. Only the calm ones that suit it are shown, so the picture and the words stay clear."
+      : "A painted background behind your words. The colours change to suit it; you can still change them after."}>
       {sensitive && <Note>These are bright and festive. For a memorial, a plain background is usually kinder.</Note>}
       <div className="b2-cardgrid" role="radiogroup" aria-label="Background">
-        <button type="button" role="radio" aria-checked={!d.backdrop} className="b2-cardpick" onClick={() => update((x) => ({ ...x, backdrop: undefined }))}>
+        <button type="button" role="radio" aria-checked={!backdropFor(d.border, d.backdrop)} className="b2-cardpick" onClick={() => update((x) => ({ ...x, backdrop: undefined }))}>
           <span className="b2-cardpick-view" aria-hidden="true"><EventView data={{ ...data, backdrop: null }} view="card" now={now} thumb /></span>
           <span>None</span>
         </button>
       </div>
-      {BACKDROP_GROUPS.map((g) => (
+      {BACKDROP_GROUPS.filter((g) => fits.some((b) => b.group === g.key)).map((g) => (
       <div key={g.key} style={{ display: "grid", gap: 10 }}>
       <span className="b2-label">{g.name}</span>
       <div className="b2-cardgrid" role="radiogroup" aria-label={`${g.name} backgrounds`}>
-        {BACKDROPS.filter((b) => b.group === g.key).map((b) => (
+        {fits.filter((b) => b.group === g.key).map((b) => (
           <button key={b.key} type="button" role="radio" aria-checked={d.backdrop === b.key} className="b2-cardpick"
             onClick={() => {
               update((x) => ({ ...x, backdrop: b.key, palette: b.palette, border: b.frame ? "none" : x.border }));

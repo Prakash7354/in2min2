@@ -126,7 +126,25 @@ export const TAMU_LHOSAR = CREAM("tamu_lhosar", "Tamu Lhosar", "heirloom_ivory",
 export const GURUNG_LHOSAR = CREAM("gurung_lhosar", "Gurung dancers", "heirloom_ivory", "copperplate");
 export const GURUNG_FLAGS = CREAM("gurung_flags", "Rhododendrons and flags", "himalayan_blooms", "copperplate");
 export const TAMANG_LHOSAR = CREAM("tamang_lhosar", "Tamang Lhosar", "himalayan_blooms", "copperplate");
-const KIND_LOOKS: Record<string, Look[]> = { memorial: [WHITE_LILIES, LILY_ARCH, WHITE_LOTUS], party: [EID_LANTERNS, EID_LANTERNS_NIGHT, BIRTHDAY_CAKE, SPRING_GARDEN], birthday: [TEDDY_PARTY, BABY_MOON, BIRTHDAY_CAKE, SPRING_GARDEN], charity: [CARVED_WINDOW], community: [MITHILA_PEACOCKS, WOVEN_DHAKA, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, EID_LANTERNS, EID_LANTERNS_NIGHT, DHAKA_RIBBONS, DHAKA_FRAME, PEACOCK_WINDOW], mela: [MITHILA_PEACOCKS, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DHAKA_RIBBONS, PEACOCK_WINDOW], ceremony: [MITHILA_PEACOCKS, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, EID_LANTERNS, EID_LANTERNS_NIGHT, DHAKA_FRAME, PEACOCK_WINDOW, BABY_MOON, BOUGAINVILLEA, FRANGIPANI], bratabandha: [MITHILA_PEACOCKS, DHAKA_FRAME, PEACOCK_WINDOW], pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, DHAKA_FRAME, BABY_MOON], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, TAMU_LHOSAR, GURUNG_LHOSAR, GURUNG_FLAGS, TAMANG_LHOSAR], christmas: CHRISTMAS_LOOKS, "new-year": [...NEW_YEAR_LOOKS, DHAKA_RIBBONS], wedding: [MITHILA_PEACOCKS, PEACOCK_WINDOW, BOUGAINVILLEA, FRANGIPANI, SPRING_GARDEN], reunion: [PEACOCK_WINDOW], engagement: [BOUGAINVILLEA, FRANGIPANI, SPRING_GARDEN], anniversary: [FRANGIPANI, BOUGAINVILLEA, SPRING_GARDEN] };
+// From the owner's pictures (17 Dec 2026); no default changed.
+export const DIWALI_DIYAS = CREAM("diwali_diyas", "Diyas and marigolds", "marigold_cascade", "brush_script");
+export const DIWALI_NIGHT: Look = { ...CREAM("diwali_diyas", "Diwali night", "tihar_night", "brush_script"), key: "diwali_night" };
+export const PEACOCK_DIYAS = CREAM("peacock_diyas", "Peacocks and diyas", "heirloom_ivory", "heritage");
+export const EID_MOSAIC = CREAM("eid_mosaic", "Eid mosaic", "heirloom_ivory", "copperplate");
+export const EID_JALI = CREAM("eid_jali", "Eid jali arch", "heirloom_ivory", "copperplate");
+export const EID_JASMINE = CREAM("eid_jasmine", "Jasmine arch", "heirloom_ivory", "copperplate");
+export const EID_JASMINE_NIGHT: Look = { ...CREAM("eid_jasmine", "Jasmine night", "royal_navy_foil", "copperplate"), key: "eid_jasmine_night" };
+export const MITHILA_BAND = CREAM("mithila_band", "Mithila band", "heirloom_ivory", "heritage");
+export const HELPING_HANDS = CREAM("helping_hands", "Helping hands", "navy_gold", "executive");
+export const DECO_FANS = CREAM("deco_fans", "Deco fans", "heirloom_ivory", "executive");
+export const DECO_FANS_NIGHT: Look = { ...CREAM("deco_fans", "Deco night", "executive_midnight", "executive"), key: "deco_fans_night" };
+export const DECO_ARCHES = CREAM("deco_arches", "Deco arches", "heirloom_ivory", "executive");
+export const BABY_ELEPHANTS = CREAM("baby_elephants", "Baby elephants", "lilac_gold", "party_script");
+export const MOON_BLOSSOMS = CREAM("moon_blossoms", "Moon and blossoms", "lilac_gold", "party_script");
+export const MOON_BLOSSOMS_NIGHT: Look = { ...CREAM("moon_blossoms", "Moon and blossoms at night", "starlight_midnight", "party_script"), key: "moon_blossoms_night" };
+const KIND_LOOKS: Record<string, Look[]> = { memorial: [WHITE_LILIES, LILY_ARCH, WHITE_LOTUS], party: [EID_LANTERNS, EID_LANTERNS_NIGHT, DIWALI_DIYAS, EID_JASMINE, BIRTHDAY_CAKE, SPRING_GARDEN], birthday: [TEDDY_PARTY, BABY_MOON, BABY_ELEPHANTS, MOON_BLOSSOMS, BIRTHDAY_CAKE, SPRING_GARDEN], charity: [CARVED_WINDOW, HELPING_HANDS], community: [MITHILA_PEACOCKS, MITHILA_BAND, WOVEN_DHAKA, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DIWALI_DIYAS, DIWALI_NIGHT, PEACOCK_DIYAS, EID_LANTERNS, EID_LANTERNS_NIGHT, EID_MOSAIC, EID_JALI, EID_JASMINE, EID_JASMINE_NIGHT, DHAKA_RIBBONS, DHAKA_FRAME, PEACOCK_WINDOW], mela: [MITHILA_PEACOCKS, MITHILA_BAND, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DIWALI_DIYAS, DIWALI_NIGHT, PEACOCK_DIYAS, DHAKA_RIBBONS, PEACOCK_WINDOW], ceremony: [MITHILA_PEACOCKS, MITHILA_BAND, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DIWALI_DIYAS, PEACOCK_DIYAS, EID_LANTERNS, EID_LANTERNS_NIGHT, EID_MOSAIC, EID_JALI, EID_JASMINE, DHAKA_FRAME, PEACOCK_WINDOW, BABY_MOON, BABY_ELEPHANTS, MOON_BLOSSOMS, MOON_BLOSSOMS_NIGHT, BOUGAINVILLEA, FRANGIPANI], bratabandha: [MITHILA_PEACOCKS, MITHILA_BAND, DHAKA_FRAME, PEACOCK_WINDOW], pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, DHAKA_FRAME, BABY_MOON, BABY_ELEPHANTS, MOON_BLOSSOMS, MOON_BLOSSOMS_NIGHT], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, TAMU_LHOSAR, GURUNG_LHOSAR, GURUNG_FLAGS, TAMANG_LHOSAR], christmas: CHRISTMAS_LOOKS, "new-year": [...NEW_YEAR_LOOKS, DHAKA_RIBBONS], wedding: [MITHILA_PEACOCKS, MITHILA_BAND, PEACOCK_WINDOW, BOUGAINVILLEA, FRANGIPANI, SPRING_GARDEN, EID_JASMINE, DECO_ARCHES], reunion: [PEACOCK_WINDOW, DECO_FANS], engagement: [BOUGAINVILLEA, FRANGIPANI, SPRING_GARDEN, DECO_ARCHES], anniversary: [FRANGIPANI, BOUGAINVILLEA, SPRING_GARDEN, DECO_FANS, DECO_ARCHES] };
+// Looks offered after a kind's own starting look (so the default stays the same).
+const KIND_LOOKS_AFTER: Record<string, Look[]> = { corporate: [DECO_FANS, DECO_FANS_NIGHT, DECO_ARCHES, HELPING_HANDS] };
 // Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
 const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
 export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");
@@ -193,7 +211,8 @@ export function looksFor(typeKey: string | null): Look[] {
   // a kind's own premium looks come first, and stand in for the plain "Made for" look when they start the same way
   const mine = (typeKey && KIND_LOOKS[typeKey]) || [];
   const ownIsMine = own && mine[0] && own.palette === mine[0].palette && own.border === mine[0].border;
-  return [...mine, ...(own && !ownIsMine ? [own] : []), ...pool.filter((l) => l.palette !== own?.palette && !mine.some((m) => m.key === l.key))];
+  const after = (typeKey && KIND_LOOKS_AFTER[typeKey]) || [];
+  return [...mine, ...(own && !ownIsMine ? [own] : []), ...after, ...pool.filter((l) => l.palette !== own?.palette && !mine.some((m) => m.key === l.key))];
 }
 
 export function applyLook(d: Draft, l: Look): Draft {

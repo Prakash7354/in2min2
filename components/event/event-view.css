@@ -3542,3 +3542,52 @@ button.ev-btn { cursor: pointer; }
 .ev-root:is([data-border="gurung_lhosar"], [data-border="gurung_flags"]) .ev-dateSide small { letter-spacing: 0.08em; }
 .ev-root:is([data-border="gurung_lhosar"], [data-border="gurung_flags"]) .ev-kicker { letter-spacing: 0.1em; white-space: nowrap; }
 .ev-root[data-border="tamu_lhosar"] .ev-kicker, .ev-root[data-border="tamang_lhosar"] .ev-kicker { letter-spacing: 0.1em; white-space: nowrap; }
+
+/* ── From the owner's Nano Banana pictures (17 Dec 2026, scripts/art/picture-frames.mjs): top, a side rail
+   stretched between them, bottom; pieces 1248 wide. Peacocks and diyas has no rail on purpose (open sides). ── */
+.ev-root:is([data-border="diwali_diyas"], [data-border="peacock_diyas"], [data-border="eid_mosaic"], [data-border="eid_jali"], [data-border="eid_jasmine"], [data-border="mithila_band"], [data-border="helping_hands"], [data-border="deco_fans"], [data-border="deco_arches"], [data-border="baby_elephants"], [data-border="moon_blossoms"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root:is([data-border="diwali_diyas"], [data-border="peacock_diyas"], [data-border="eid_mosaic"], [data-border="eid_jali"], [data-border="eid_jasmine"], [data-border="mithila_band"], [data-border="helping_hands"], [data-border="deco_fans"], [data-border="deco_arches"], [data-border="baby_elephants"], [data-border="moon_blossoms"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root:is([data-border="diwali_diyas"], [data-border="peacock_diyas"], [data-border="eid_mosaic"], [data-border="eid_jali"], [data-border="eid_jasmine"], [data-border="mithila_band"], [data-border="helping_hands"], [data-border="deco_fans"], [data-border="deco_arches"], [data-border="baby_elephants"], [data-border="moon_blossoms"]) .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root[data-border="diwali_diyas"] { --bt: 0.26; --bb: 0.17; --side: 9cqi; }
+.ev-dwdTop { top: 0; aspect-ratio: 1248 / 424; background-image: url(/art/frames/diwali-diyas-top.webp); }
+.ev-dwdBottom { bottom: 0; aspect-ratio: 1248 / 318; background-image: url(/art/frames/diwali-diyas-bottom.webp); }
+.ev-dwdRail { top: 34.0cqi; bottom: 25.5cqi; background-image: url(/art/frames/diwali-diyas-rail.webp); }
+.ev-root[data-border="peacock_diyas"] { --bt: 0.45; --bb: 0.23; --side: 6cqi; }
+.ev-pdyTop { top: 0; aspect-ratio: 1248 / 734; background-image: url(/art/frames/peacock-diyas-top.webp); }
+.ev-pdyBottom { bottom: 0; aspect-ratio: 1248 / 400; background-image: url(/art/frames/peacock-diyas-bottom.webp); }
+.ev-root[data-border="eid_mosaic"] { --bt: 0.52; --bb: 0.28; --side: 14cqi; }
+.ev-emoTop { top: 0; aspect-ratio: 1248 / 848; background-image: url(/art/frames/eid-mosaic-top.webp); }
+.ev-emoBottom { bottom: 0; aspect-ratio: 1248 / 424; background-image: url(/art/frames/eid-mosaic-bottom.webp); }
+.ev-emoRail { top: 67.9cqi; bottom: 34.0cqi; background-image: url(/art/frames/eid-mosaic-rail.webp); }
+.ev-root[data-border="eid_jali"] { --bt: 0.47; --bb: 0.22; --side: 11cqi; }
+.ev-ejlTop { top: 0; aspect-ratio: 1248 / 693; background-image: url(/art/frames/eid-jali-top.webp); }
+.ev-ejlBottom { bottom: 0; aspect-ratio: 1248 / 359; background-image: url(/art/frames/eid-jali-bottom.webp); }
+.ev-ejlRail { top: 55.5cqi; bottom: 28.8cqi; background-image: url(/art/frames/eid-jali-rail.webp); }
+.ev-root[data-border="eid_jasmine"] { --bt: 0.52; --bb: 0.31; --side: 13cqi; }
+.ev-ejsTop { top: 0; aspect-ratio: 1248 / 775; background-image: url(/art/frames/eid-jasmine-top.webp); }
+.ev-ejsBottom { bottom: 0; aspect-ratio: 1248 / 489; background-image: url(/art/frames/eid-jasmine-bottom.webp); }
+.ev-ejsRail { top: 62.1cqi; bottom: 39.2cqi; background-image: url(/art/frames/eid-jasmine-rail.webp); }
+.ev-root[data-border="mithila_band"] { --bt: 0.27; --bb: 0.26; --side: 10cqi; }
+.ev-mtbTop { top: 0; aspect-ratio: 1248 / 424; background-image: url(/art/frames/mithila-band-top.webp); }
+.ev-mtbBottom { bottom: 0; aspect-ratio: 1248 / 408; background-image: url(/art/frames/mithila-band-bottom.webp); }
+.ev-mtbRail { top: 34.0cqi; bottom: 32.7cqi; background-image: url(/art/frames/mithila-band-rail.webp); }
+.ev-root[data-border="helping_hands"] { --bt: 0.36; --bb: 0.33; --side: 9cqi; }
+.ev-hhdTop { top: 0; aspect-ratio: 1248 / 555; background-image: url(/art/frames/helping-hands-top.webp); }
+.ev-hhdBottom { bottom: 0; aspect-ratio: 1248 / 506; background-image: url(/art/frames/helping-hands-bottom.webp); }
+.ev-hhdRail { top: 44.5cqi; bottom: 40.5cqi; background-image: url(/art/frames/helping-hands-rail.webp); }
+.ev-root[data-border="deco_fans"] { --bt: 0.13; --bb: 0.13; --side: 9cqi; }
+.ev-dcfTop { top: 0; aspect-ratio: 1248 / 245; background-image: url(/art/frames/deco-fans-top.webp); }
+.ev-dcfBottom { bottom: 0; aspect-ratio: 1248 / 245; background-image: url(/art/frames/deco-fans-bottom.webp); }
+.ev-dcfRail { top: 19.6cqi; bottom: 19.6cqi; background-image: url(/art/frames/deco-fans-rail.webp); }
+.ev-root[data-border="deco_arches"] { --bt: 0.18; --bb: 0.2; --side: 10cqi; }
+.ev-dcaTop { top: 0; aspect-ratio: 1248 / 310; background-image: url(/art/frames/deco-arches-top.webp); }
+.ev-dcaBottom { bottom: 0; aspect-ratio: 1248 / 334; background-image: url(/art/frames/deco-arches-bottom.webp); }
+.ev-dcaRail { top: 24.8cqi; bottom: 26.8cqi; background-image: url(/art/frames/deco-arches-rail.webp); }
+.ev-root[data-border="baby_elephants"] { --bt: 0.32; --bb: 0.3; --side: 10cqi; }
+.ev-belTop { top: 0; aspect-ratio: 1248 / 506; background-image: url(/art/frames/baby-elephants-top.webp); }
+.ev-belBottom { bottom: 0; aspect-ratio: 1248 / 481; background-image: url(/art/frames/baby-elephants-bottom.webp); }
+.ev-belRail { top: 40.5cqi; bottom: 38.5cqi; background-image: url(/art/frames/baby-elephants-rail.webp); }
+.ev-root[data-border="moon_blossoms"] { --bt: 0.3; --bb: 0.3; --side: 10cqi; }
+.ev-mblTop { top: 0; aspect-ratio: 1248 / 481; background-image: url(/art/frames/moon-blossoms-top.webp); }
+.ev-mblBottom { bottom: 0; aspect-ratio: 1248 / 473; background-image: url(/art/frames/moon-blossoms-bottom.webp); }
+.ev-mblRail { top: 38.5cqi; bottom: 37.9cqi; background-image: url(/art/frames/moon-blossoms-rail.webp); }

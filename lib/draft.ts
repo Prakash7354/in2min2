@@ -5,7 +5,7 @@
 
 import { COPY_KEYS, type CopyKey, type EventCopy } from "@/lib/ai/copy";
 import {
-  backdropOf,
+  backdropFor,
   washOf,
   envelopeDecoOf,
   envelopeSealOf,
@@ -376,7 +376,7 @@ export function people(d: Draft): number {
 // lettering and a light one dark lettering. If the colour set doesn't match, the background's own set is used instead.
 function readablePalette(d: Draft) {
   const pal = paletteFor(d.palette, d.customColor);
-  const bd = isStationery(d.border) ? undefined : backdropOf(d.backdrop);   // a painted design brings its own background
+  const bd = backdropFor(d.border, d.backdrop);   // a picture border takes only the calm backgrounds that suit it
   if (lightOnly(d.border) && pal.dark) return paletteFor(eventType(d.eventType)?.palette ?? "heirloom_ivory", d.customColor);
   if (darkOnly(d.border) && !pal.dark) return paletteFor("dhaka_slate", d.customColor);
   return bd && !!pal.dark !== bd.dark ? paletteFor(bd.palette, d.customColor) : pal;
@@ -434,7 +434,7 @@ export function toViewData(d: Draft): EventViewData {
     hideBranding: plan(d.plan).hideBranding,
     credit: creditFor(d.credit, defaultCredit({ scale: d.scale, sensitive: t?.sensitive ?? false, organiserName: d.organiserName, family: d.family })),
     topLine: (d.topLine ?? "").trim().slice(0, 40),
-    backdrop: isStationery(d.border) ? null : (backdropOf(d.backdrop)?.key ?? null),
+    backdrop: backdropFor(d.border, d.backdrop)?.key ?? null,
     music: musicOf(d.music)?.key ?? null,
     envelope: !!d.envelope,
     photoRing: photoRingOf(d.photoRing),

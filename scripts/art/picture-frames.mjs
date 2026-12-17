@@ -1,0 +1,72 @@
+// Picture borders from the owner's Nano Banana pictures (17 Dec 2026), on flat green or magenta.
+// The flat colour is made see-through and each picture is cut into a top, a side rail (stretched
+// between them on the card) and a bottom. "fade" softens the cut edge of the top and bottom pieces
+// when there is no rail (the side vines then fade away instead of stopping in a straight line).
+//   node scripts/art/picture-frames.mjs            (all)
+//   node scripts/art/picture-frames.mjs eid-arch   (only the frames named)
+import sharp from "sharp";
+
+const ramp = (v, from, to) => Math.max(0, Math.min(1, (v - from) / (to - from)));
+// name, picture (in images/borders), flat colour, rows [from, to] of each piece, options:
+//   fade: rows to fade out at the cut edge when there is no rail
+//   lo, hi: how strong the flat colour must be to start, and to finish, being see-through
+//   despill: fine gold lines and chains drawn over magenta keep no pink cast (a pink or salmon edge
+//            pixel is turned back to gold at its own brightness)
+const FRAMES = [
+  ["diwali-diyas", "festive/diwali-001.jpeg", "magenta", { top: [0, 520], rail: [520, 2330], bottom: [2330, 2720] }],
+  ["peacock-diyas", "festive/tihar-002.jpeg", "green", { top: [0, 900], bottom: [2230, 2720] }, { fade: 220 }],
+  ["eid-mosaic", "festive/eid-002.jpeg", "green", { top: [0, 1040], rail: [1040, 2200], bottom: [2200, 2720] }],
+  ["eid-jali", "festive/eid-003.jpeg", "magenta", { top: [0, 850], rail: [850, 2280], bottom: [2280, 2720] }, { lo: 25, hi: 230, despill: true }],
+  ["eid-jasmine", "festive/eid-004.jpeg", "magenta", { top: [0, 950], rail: [950, 2120], bottom: [2120, 2720] }],
+  ["mithila-band", "traditional/mithila-003.jpeg", "magenta", { top: [0, 520], rail: [520, 2220], bottom: [2220, 2720] }],
+  ["helping-hands", "traditional/charity-001.jpeg", "magenta", { top: [0, 680], rail: [680, 2100], bottom: [2100, 2720] }],
+  ["deco-fans", "traditional/corporate-001.jpeg", "green", { top: [0, 300], rail: [300, 2420], bottom: [2420, 2720] }],
+  ["deco-arches", "traditional/corporate-002.jpeg", "green", { top: [0, 380], rail: [380, 2310], bottom: [2310, 2720] }],
+  ["baby-elephants", "traditional/baby-namin-002.jpeg", "magenta", { top: [0, 620], rail: [620, 2130], bottom: [2130, 2720] }],
+  ["moon-blossoms", "traditional/baby-naming-001.jpeg", "magenta", { top: [0, 590], rail: [590, 2140], bottom: [2140, 2720] }],
+];
+
+const only = process.argv.slice(2);
+for (const [name, file, key, pieces, opts = {}] of FRAMES) {
+  const { fade = 0, despill = false } = opts;
+  if (only.length && !only.includes(name)) continue;
+  const { data, info } = await sharp("images/borders/" + file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  // how much like the flat colour a pixel is (white, grey and gold score 0)
+  const excess = key === "green"
+    ? (i) => data[i * 3 + 1] - Math.max(data[i * 3], data[i * 3 + 2])
+    : (i) => Math.min(data[i * 3], data[i * 3 + 2]) - data[i * 3 + 1];
+  const [lo, hi, edgeAt] = key === "green" ? [opts.lo ?? 50, opts.hi ?? 160, 150] : [opts.lo ?? 70, opts.hi ?? 190, 170];
+  const K = key === "green" ? [0, 255, 0] : [255, 0, 255];
+  const rgba = Buffer.alloc(W * H * 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x;
+    let edge = false;   // beside the background: take its colour cast out
+    for (let dy = -2; dy <= 2 && !edge; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const xx = x + dx, yy = y + dy;
+      if (xx >= 0 && xx < W && yy >= 0 && yy < H && excess(yy * W + xx) > edgeAt) { edge = true; break; }
+    }
+    let r = data[i * 3], g = data[i * 3 + 1], b = data[i * 3 + 2];
+    const a = 1 - ramp(excess(i), lo, hi);
+    if (a > 0.02 && a < 1) {   // part see-through: take the flat colour back out of the mix
+      const un = (v, k) => Math.max(0, Math.min(255, (v - (1 - a) * k) / a));
+      r = un(r, K[0]); g = un(g, K[1]); b = un(b, K[2]);
+    }
+    if (edge) { if (key === "green") g = Math.min(g, Math.max(r, b) + 10); else { r = Math.min(r, g + 10); b = Math.min(b, g + 10); } }
+    if (despill && key === "magenta" && (a < 1 || edge) && (Math.min(r, b) - g > -40 || r - g > 65)) { r = Math.min(255, g + 45); b = Math.max(0, g - 60); }
+    rgba[i * 4] = r; rgba[i * 4 + 1] = g; rgba[i * 4 + 2] = b;
+    rgba[i * 4 + 3] = Math.round(255 * a);
+  }
+  if (fade && !pieces.rail) {
+    const [, topEnd] = pieces.top, [botStart] = pieces.bottom;
+    for (let y = 0; y < H; y++) {
+      const k = y < H / 2 ? ramp(topEnd - y, 0, fade) : ramp(y - botStart, 0, fade);
+      if (k < 1) for (let x = 0; x < W; x++) rgba[(y * W + x) * 4 + 3] = Math.round(rgba[(y * W + x) * 4 + 3] * k);
+    }
+  }
+  for (const [piece, [y0, y1]] of Object.entries(pieces)) {
+    const cut = await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).extract({ left: 0, top: y0, width: W, height: y1 - y0 }).png().toBuffer();
+    const r = await sharp(cut).resize(1248).webp({ quality: 84, alphaQuality: 90, effort: 6 }).toFile(`public/art/frames/${name}-${piece}.webp`);
+    console.log(name, piece, r.width, r.height, Math.round(r.size / 1024) + " KB");
+  }
+}

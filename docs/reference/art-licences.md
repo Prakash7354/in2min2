@@ -19,3 +19,5 @@ Older borders in `images/borders/gold/` and `watercolour/` (owner, 16 Dec 2026):
 Gurung dancers and Rhododendrons and flags (`traditional/gurung-lhosar-005.jpeg`, `lhosar-006.jpeg`): Nano Banana in the owner's paid Gemini Pro, 17 Dec 2026, owner. Both are Tamu (Gurung) Lhosar; never mix with Tamang art.
 
 Lily arch and White lotus (`memorial/memorial-001.jpeg`, `memorial-002jpeg.jpeg`): Nano Banana in the owner's paid Gemini Pro, 17 Dec 2026, owner.
+
+Diyas and marigolds, Peacocks and diyas, Eid mosaic, Eid jali arch, Jasmine arch (`festive/diwali-001.jpeg`, `tihar-002.jpeg`, `eid-002.jpeg`, `eid-003.jpeg`, `eid-004.jpeg`), Mithila band, Helping hands, Deco fans, Deco arches, Baby elephants, Moon and blossoms (`traditional/mithila-003.jpeg`, `charity-001.jpeg`, `corporate-001.jpeg`, `corporate-002.jpeg`, `baby-namin-002.jpeg`, `baby-naming-001.jpeg`): Nano Banana in the owner's paid Gemini Pro, 17 Dec 2026, owner.
