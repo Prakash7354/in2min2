@@ -1,0 +1,23 @@
+#!/bin/bash
+# The owner's painted example pictures (Nano Banana, images/photos/painted/, not in git) made into the website's card
+# photos (public/site/pt-*-s.jpg, 675 x 900): a little more contrast, brightness and colour so they hold up beside the
+# borders at small size, then lightly sharpened (owner, 17 Dec 2026).
+#   bash scripts/art/painted-photos.sh
+set -e
+cd "$(dirname "$0")/../.."
+FF="${FFMPEG:-$HOME/in2min2-tools/ffmpeg}"
+make() {
+  "$FF" -loglevel error -y -i "images/photos/painted/$1.jpeg" \
+    -vf "scale=675:900:flags=lanczos,eq=contrast=1.08:brightness=0.02:saturation=1.15,unsharp=5:5:0.5" \
+    -q:v 4 "public/site/$2-s.jpg"
+  echo "public/site/$2-s.jpg"
+}
+make bride-groom-003 pt-wedding-arch
+make wedding-south-indian-couple-001 pt-wedding-marigold
+make anniversary-couple-003 pt-anniversary-walk
+make birthda-child-asian-002 pt-pasni
+make "birthday-child=001" pt-birthday-child
+make birthday-party-001 pt-birthday-garden
+make graduation-001 pt-graduation
+make musical-show-001 pt-mela-stage
+make tihar-festive-001 pt-tihar

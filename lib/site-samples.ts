@@ -124,16 +124,25 @@ const wedding = (names: string, cover: string, venueName: string, body: string, 
   photoRing: "sparkle", body, ...more,
 });
 const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
-  "wedding-heirloom": wedding("Emma & James", "/site/wd-forehead-kiss-s.jpg", "Hartwell House, Aylesbury", "With joy in our hearts, we invite you to celebrate our wedding with us."),
+  "wedding-heirloom": wedding("Emma & James", "/site/pt-wedding-arch-s.jpg", "Hartwell House, Aylesbury", "With joy in our hearts, we invite you to celebrate our wedding with us."),
   "wedding-blush-rose": wedding("Olivia & Ethan", "/site/wd-wheat-embrace-s.jpg", "The Walled Garden, Hartley Park", "Please join us as we say “I do”. Dinner, dancing and a day to remember."),
-  "wedding-crimson-dahlia": wedding("Mei & Daniel", "/site/wd-sofa-couple-s.jpg", "Ashdown Manor", "We are getting married, and we would love you to be there with us."),
+  "wedding-crimson-dahlia": wedding("Anjali & Arjun", "/site/pt-wedding-marigold-s.jpg", "Ashdown Manor", "We are getting married, and we would love you to be there with us."),
   "wedding-blue-garden": wedding("Hannah & Leo", "/site/wd-field-asian-s.jpg", "The Orchard Barn", "Together with our families, we invite you to celebrate our wedding."),
   "wedding-emerald": wedding("Isabella & Marco", "/site/wd-cornfield-couple-s.jpg", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
-  "birthday-peonies": birthday("Priya’s 30th birthday", "Priya", "30th", "/site/bd-friends-hats-s.jpg", "The Rooftop Room", "Join us for dinner, drinks and a toast to Priya turning 30. Say yes and bring your dancing shoes."),
+  "birthday-peonies": birthday("Priya’s 30th birthday", "Priya", "30th", "/site/pt-birthday-garden-s.jpg", "The Rooftop Room", "Join us for dinner, drinks and a toast to Priya turning 30. Say yes and bring your dancing shoes."),
   "birthday-roses": birthday("Margaret’s 65th birthday", "Margaret", "65th", "/site/bd-gran65-s.jpg", "Ashford Garden Room", "Come and celebrate Margaret’s 65th with a family lunch, cake and lots of stories."),
-  "birthday-balloons": birthday("Amara’s 5th birthday", "Amara", "5th", "/site/bd-girl-garden-s.jpg", "The Village Hall", "Amara is turning 5! Come for games, cake and lots of balloons."),
+  "birthday-balloons": birthday("Oliver’s 5th birthday", "Oliver", "5th", "/site/pt-birthday-child-s.jpg", "The Village Hall", "Oliver is turning 5! Come for games, cake and lots of balloons."),
   "birthday-lanterns": birthday("Grandad’s 74th birthday", "Grandad", "74th", "/site/bd-grandpa-cake-s.jpg", "Home, with the family", "The whole family is coming to celebrate Grandad’s 74th. Tea, cake and a few speeches."),
   "birthday-oval": birthday("Mark’s 50th birthday", "Mark", "50th", "/site/bd-grandad-s.jpg", "Hartwell House, Aylesbury", "Fifty years young! Join the family for a long lunch and a very big cake.", { photoStyle: "oval" }),
+  // The owner's painted pictures (Nano Banana, 17 Dec 2026; scripts/art/painted-photos.sh) on the cards he chose:
+  // atmospheric and drawn, so they sit with the painted borders. Each kind page keeps its own photo (PAGE_DESIGNS).
+  "pasni-marigold": { cover: "/site/pt-pasni-s.jpg", moreCovers: [], coverFit: "fill" },
+  "anniversary-own": { cover: "/site/pt-anniversary-walk-s.jpg", moreCovers: [], coverFit: "fill" },
+  "mela-own": { cover: "/site/pt-mela-stage-s.jpg", moreCovers: [], coverFit: "fill" },
+  "party-own": { title: "Sam’s graduation party", stars: { relation: "", names: "Sam" }, cover: "/site/pt-graduation-s.jpg", moreCovers: [], coverFit: "fill",
+    body: "Sam has graduated! Join us for food, drinks and a toast to what comes next." },
+  "community-own": { title: "Tihar evening", cover: "/site/pt-tihar-s.jpg", moreCovers: [], coverFit: "fill",
+    body: "Lights, marigolds and sel roti. Join the community for an evening of Tihar together." },
 };
 
 // A gallery card (app/new/kinds.ts `Design`): the kind's sample wearing that design's complete look, as the builder starts it.

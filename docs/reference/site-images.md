@@ -133,3 +133,7 @@ Canva's Content License Agreement (read 13 Dec 2026, section 5A): Pro pictures o
 ## paper-linen.jpg (13 Dec 2026)
 
 The linen table under the printed programme on the home page. Cut from the plain top strip of the owner's picture `images/reference-images/a4-folded.png`, which he made with Gemini Pro (paid), then mirrored into a taller tile.
+
+## Painted pictures on the gallery cards (17 Dec 2026)
+
+`pt-*-s.jpg` (675 × 900) are the owner's own Nano Banana paintings, not stock photos: see `docs/reference/art-licences.md`. Remade by `bash scripts/art/painted-photos.sh` (a little more contrast, brightness and colour, lightly sharpened). Used in `BIRTHDAY_CARDS` in `lib/site-samples.ts` for the gallery only; the kind pages keep their own photos.
