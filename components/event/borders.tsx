@@ -1919,6 +1919,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   eid_lanterns: EidLanterns,
   mithila_peacocks: MithilaPeacocks,
   white_lilies: WhiteLilies,
+  lily_arch: gurungFrame("lar"),
+  white_lotus: gurungFrame("wlt"),
   baby_moon: BabyMoon,
   birthday_cake: creamFrame("cak"),
   spring_garden: creamFrame("spg"),

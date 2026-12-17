@@ -3469,6 +3469,20 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border="white_lilies"] .ev-headline { font-size: min(calc(var(--u) * 9.5), 50px); letter-spacing: 0.02em; }
 .ev-root[data-border="white_lilies"] .ev-card .ev-headline { font-size: min(10cqi, 52px); }
 
+/* ── Lily arch and White lotus, for memorials (17 Dec 2026): top, side rail between, bottom. ── */
+.ev-root:is([data-border="lily_arch"], [data-border="white_lotus"]) { --s1: var(--slim-hair); --s2: var(--slim-twin); --s3: var(--slim-hair); --side: 11cqi; font-variant-numeric: lining-nums; }
+.ev-root[data-border="lily_arch"] { --bt: 0.42; --bb: 0.2; }
+.ev-larTop { top: 0; aspect-ratio: 1248 / 1142; background-image: url(/art/frames/lily-arch-top.webp); }
+.ev-larBottom { bottom: 0; aspect-ratio: 1248 / 277; background-image: url(/art/frames/lily-arch-bottom.webp); }
+.ev-larRail { top: 90.9cqi; bottom: 21.6cqi; background-image: url(/art/frames/lily-arch-rail.webp); }
+.ev-root[data-border="white_lotus"] { --bt: 0.34; --bb: 0.33; }
+.ev-wltTop { top: 0; aspect-ratio: 1248 / 653; background-image: url(/art/frames/white-lotus-top.webp); }
+.ev-wltBottom { bottom: 0; aspect-ratio: 1248 / 644; background-image: url(/art/frames/white-lotus-bottom.webp); }
+.ev-wltRail { top: 51.8cqi; bottom: 51.1cqi; background-image: url(/art/frames/white-lotus-rail.webp); }
+.ev-root:is([data-border="lily_arch"], [data-border="white_lotus"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root:is([data-border="lily_arch"], [data-border="white_lotus"]) .ev-headline { font-size: min(calc(var(--u) * 9.5), 50px); letter-spacing: 0.02em; }
+.ev-root:is([data-border="lily_arch"], [data-border="white_lotus"]) .ev-card .ev-headline { font-size: min(10cqi, 52px); }
+
 /* ── Painted on cream: Birthday cake, Spring garden, Bougainvillea, Frangipani (16 Dec 2026). ── */
 .ev-root[data-border="birthday_cake"] { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --bt: 0.3; --bb: 0.37; --side: 15cqi; font-variant-numeric: lining-nums; }
 .ev-cakTop, .ev-cakBottom { left: 0; right: 0; }
