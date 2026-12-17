@@ -1050,7 +1050,7 @@ Object.assign(ENVELOPE_SCENES, {
   corporate: DINNER, reunion: DINNER, "new-year": DINNER, sport: DINNER,
   // spread round so one table doesn't show everywhere (owner, 17 Dec 2026)
   engagement: ENVELOPE_SCENES.blush_rose, anniversary: ENVELOPE_SCENES.blue_garden,
-  ceremony: ENVELOPE_SCENES.marigold_cascade, bratabandha: ENVELOPE_SCENES.marigold_cascade,
+  ceremony: ENVELOPE_SCENES.marigold_toran, bratabandha: ENVELOPE_SCENES.marigold_toran,
   community: ENVELOPE_SCENES.marigold_cascade, mela: ENVELOPE_SCENES.marigold_cascade,
   charity: ENVELOPE_SCENES.gold_balloons,
   // every other border of these kinds (owner, 17 Dec 2026), tables with no drink on them, so they suit any culture
