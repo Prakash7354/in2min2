@@ -31,4 +31,4 @@ make birthday-74-close-001 pt-birthday-74 1490:1987:131:150   # paper edge on th
 make birthday-50-close-001 pt-birthday-50 1300:1733:366:250   # he sat small in the oval
 make newyear-close-001 pt-newyear 1490:1987:131:150   # white paper edge showed on the navy card
 make charity-close-001 pt-charity
-make sport-close-001 pt-sport 1490:1118:131:330 900:675   # the sport card shows its photo wide
+make sport-close-001 pt-sport-arch 1490:1987:131:150   # the Gold trophy border keeps photos in the arch (17 Dec 2026)

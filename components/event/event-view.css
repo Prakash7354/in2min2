@@ -3657,3 +3657,12 @@ button.ev-btn { cursor: pointer; }
 .ev-egrTop { top: 0; aspect-ratio: 1248 / 677; background-image: url(/art/frames/engagement-rings-top.webp); }
 .ev-egrBottom { bottom: 0; aspect-ratio: 1248 / 530; background-image: url(/art/frames/engagement-rings-bottom.webp); }
 .ev-egrRail { top: 53.7cqi; bottom: 42.0cqi; background-image: url(/art/frames/engagement-rings-rail.webp); }
+
+/* Gold trophy (football_premium, 17 Dec 2026): the owner's Nano Banana picture on navy, navy made see-through
+   (scripts/art/football-frame.mjs); top laurel and ball, a stretched rail of fine gold lines, trophy on the pitch. */
+.ev-root[data-border="football_premium"] { --bt: 0.3; --bb: 0.24; --side: 11cqi; --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-fbpTop { top: 0; aspect-ratio: 1248 / 556; background-image: url(/art/frames/football-premium-top.webp); }
+.ev-fbpBottom { bottom: 0; aspect-ratio: 1248 / 389; background-image: url(/art/frames/football-premium-bottom.webp); }
+.ev-fbpRail { top: 44cqi; bottom: 30.7cqi; background-image: url(/art/frames/football-premium-rail.webp); }
+.ev-root[data-border="football_premium"] .ev-dateSide { letter-spacing: 0.05em; font-size: 0.76em; padding-inline: 0.55em; }
+.ev-root[data-border="football_premium"] .ev-dateSide small { letter-spacing: 0; }

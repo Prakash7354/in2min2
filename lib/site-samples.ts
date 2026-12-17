@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, designOf, WOVEN_DHAKA, HELPING_HANDS, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, designOf, WOVEN_DHAKA, HELPING_HANDS, FOOTBALL_TROPHY, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -143,7 +143,7 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
     body: "Sam has graduated! Join us for food, drinks and a toast to what comes next." },
   "new-year-own": { cover: "/site/pt-newyear-s.jpg", moreCovers: [], coverFit: "fill" },
   "charity-own": { cover: "/site/pt-charity-s.jpg", moreCovers: [], coverFit: "fill" },
-  "sport-own": { cover: "/site/pt-sport-s.jpg", moreCovers: [], coverFit: "fill" },
+  "sport-own": { cover: "/site/pt-sport-arch-s.jpg", moreCovers: [], coverFit: "fill" },
   "corporate-own": { cover: "/site/pt-dinner-hall-s.jpg", moreCovers: [], coverFit: "fill" },
   "community-own": { title: "Tihar evening", cover: "/site/pt-tihar-community-s.jpg", moreCovers: [], coverFit: "fill",
     body: "Lights, marigolds and sel roti. Join the community for an evening of Tihar together." },
@@ -201,7 +201,7 @@ export function kindDraft(kind: string): Draft {
       cover: "/site/lhosar-s.jpg",
       copy: { card_invite_body: "Join us to welcome the Tamu new year with music, dance and a shared feast for all the family." } }, 5), HIMALAYAN_BLOOMS);
     case "memorial": return draftOf("memorial", { stars: { relation: "", names: "" }, title: "Remembering with love", venueName: "Community hall", startTime: "14:00",
-      cover: "/site/memorial-s.jpg", palette: "emerald_gold", border: "fine_line",
+      cover: "/site/memorial-s.jpg",   // on the kind's own White lotus look (owner, 17 Dec 2026)
       copy: { card_headline: "Remembering with love", card_invite_body: MEMORIAL_WORDS, landing_page_story: MEMORIAL_WORDS, guest_note_box: "",
         post_event_thank_you: "Thank you for being with us, and for your kind words and support." } });
     case "reunion": return draftOf("reunion", { title: "25th Year Reunion 2027", venueName: "The Regimental Club", startTime: "12:00",
@@ -297,10 +297,9 @@ export function kindDraft(kind: string): Draft {
       copy: { card_invite_body: "You are warmly invited to our annual dinner: an evening to celebrate the year, recognise our people and look ahead together." } });
     case "mela": return draftOf("mela", { ...community, title: "Summer Mela", cover: "/site/festival-s.jpg", venueName: "Town park", startTime: "11:00",
       copy: { card_invite_body: "A day of music, food and dance for the whole community. Bring the family and join the celebration." } }, 8);
-    case "sport": return draftOf("sport", { ...community, title: "Football tournament", cover: "/site/sport-s.jpg", venueName: "Sports ground", startTime: "09:00",
-      // the Floodlight stadium border on the site's own navy, gold and cream (owner, 1 Dec 2026)
-      border: "stadium_lights", palette: "navy_gold",
-      copy: { card_invite_body: "Teams from across the community come together for a day of football, cheering and friendly rivalry." } }, 8);
+    // the Gold trophy border on royal navy (17 Dec 2026; before: Floodlight stadium on Navy & Gold, 1 Dec 2026)
+    case "sport": return applyLook(draftOf("sport", { ...community, title: "Football tournament", cover: "/site/sport-s.jpg", venueName: "Sports ground", startTime: "09:00",
+      copy: { card_invite_body: "Teams from across the community come together for a day of football, cheering and friendly rivalry." } }, 8), FOOTBALL_TROPHY);
     case "charity": return applyLook(draftOf("charity", { ...community, title: "Charity fun day", cover: "/site/marquee-s.jpg", venueName: "Village green", startTime: "11:00",
       copy: { card_invite_body: "Games, stalls and good company for a good cause. Every penny raised goes straight to the charity." } }, 6), HELPING_HANDS);
     case "community": return applyLook(draftOf("community", { ...community, title: "Cultural evening", cover: "/site/show-concert-s.jpg", startTime: "18:00",

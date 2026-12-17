@@ -1194,3 +1194,72 @@ body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bo
   .s-jdemo { grid-template-columns: 1fr 1fr; align-items: center; padding: 34px 60px; }
   .s-jcmp li { grid-template-columns: 1fr 1fr 1fr; align-items: center; }
 }
+
+/* Painted, luxury-stationery restyle (owner, 17 Dec 2026; mock-ups docs/mockups/website-restyle-1-*.jpg): warm ivory paper
+   instead of mint, serif (Playfair) headlines, gold instead of orange and teal accents, navy buttons with a gold edge
+   on light sections and gold buttons on dark ones. Kept last so it wins over the older rules above. */
+.s-site {
+  --s-cream: #fbf7ee;
+  --s-mint: #f4ecdc;          /* warm paper instead of mint */
+  --s-peach: #f6efe2;
+  --s-gold: #c9a23f;
+  --s-gold-deep: #8f6b1e;
+  --s-gold-soft: #e8d39a;
+  --s-line: #e6d8b8;
+  --s-orange: #c9a23f;        /* every orange accent becomes gold */
+  --s-orange-deep: #8f6b1e;
+  --s-teal: #c9a23f;
+  --s-teal-deep: #8f6b1e;
+  --s-card: #fffdf8;
+  --s-shadow: 0 22px 44px -26px rgba(15, 42, 79, 0.35);
+  background:
+    radial-gradient(1200px 600px at 10% 0%, rgba(201, 162, 63, 0.06), transparent 60%),
+    var(--s-cream);
+}
+/* Serif headlines, like printed stationery */
+.s-site :is(.s-h1, .s-h2, .s-h3, .s-stagetext h3, .s-galvalue b, .s-striplist b) {
+  font-family: var(--f-playfair), Georgia, serif; font-weight: 700; letter-spacing: -0.01em;
+}
+.s-site .s-h1 { font-weight: 600; line-height: 1.06; }
+.s-site .s-h1 span { background: linear-gradient(90deg, #e9cf86, #c9a23f 55%, #f3e1a6); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; }
+.s-site .s-h2 { font-weight: 600; }
+.s-site .s-kicker { color: var(--s-gold-deep); letter-spacing: 0.22em; font-weight: 700; display: flex; align-items: center; gap: 12px; }
+.s-site .s-kicker::before { content: ""; width: 28px; height: 1px; background: var(--s-gold); }
+.s-site .s-night .s-kicker, .s-site .s-hero .s-kicker { color: var(--s-gold-soft); }
+
+/* Buttons: navy with a gold edge; gold on the dark sections */
+.s-site .s-btn { border-radius: 14px; letter-spacing: 0.01em; }
+.s-site .s-btn-go {
+  background: linear-gradient(180deg, #17365f, #0f2a4f); color: #f6e7b8;
+  box-shadow: inset 0 0 0 1.5px #c9a23f, 0 16px 30px -18px rgba(15, 42, 79, 0.8);
+}
+.s-site .s-btn-go:hover { box-shadow: inset 0 0 0 1.5px #e3c26b, 0 20px 34px -18px rgba(15, 42, 79, 0.9); }
+.s-site :is(.s-hero, .s-night, .s-strip) .s-btn-go,
+.s-site .s-header .s-btn-go {
+  background: linear-gradient(180deg, #f1d98f, #c9a23f); color: #0f2a4f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 16px 30px -18px rgba(0, 0, 0, 0.7);
+}
+.s-site .s-btn-line { background: transparent; box-shadow: inset 0 0 0 1.5px var(--s-gold); color: var(--s-navy); }
+.s-site .s-btn-ghost-light { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(233, 207, 134, 0.75); color: #f6e7b8; }
+.s-site .s-play { background: var(--s-gold); }
+
+/* Header: one fine gold line instead of the teal-to-orange stripe */
+.s-site .s-header::after { height: 1px; background: linear-gradient(90deg, transparent, #c9a23f 20%, #e9cf86 50%, #c9a23f 80%, transparent); }
+
+/* Hero badge and guest-list pill: gold outline, not yellow and teal blocks */
+.s-site .s-pill { background: transparent; color: #f1dc9e; box-shadow: inset 0 0 0 1px rgba(233, 207, 134, 0.7); font-weight: 600; letter-spacing: 0.04em; }
+.s-site .s-herolist-pill { background: rgba(255, 255, 255, 0.04); color: #f6e7b8; box-shadow: inset 0 0 0 1px rgba(233, 207, 134, 0.55); }
+.s-site .s-herolist-pill b { text-decoration-color: rgba(233, 207, 134, 0.6); }
+
+/* Sections: warm paper and navy, no mint; soft gold hairlines between */
+.s-site .s-tint { background: radial-gradient(900px 400px at 85% 10%, rgba(201, 162, 63, 0.08), transparent 70%), var(--s-mint); }
+.s-site .s-night { background: radial-gradient(70% 60% at 80% 20%, rgba(201, 162, 63, 0.14), transparent 70%), var(--s-navy); }
+.s-site .s-section + .s-section { border-top: 1px solid rgba(201, 162, 63, 0.25); }
+
+/* Lists and small icons in gold, quieter */
+.s-site :is(.s-ticks, .s-whyreplies, .s-pr-ticks, .s-payticks, .s-gdpr-list) li > .s-i { color: var(--s-gold); opacity: 0.9; }
+.s-site .s-galvalue li, .s-site .s-striplist li, .s-site .s-striplist li:nth-child(2n) { border-left: 1px solid var(--s-gold); }
+.s-site .s-small a { color: var(--s-navy); text-decoration: underline; text-decoration-color: var(--s-gold); text-underline-offset: 3px; }
+.s-site .s-galpills button { box-shadow: inset 0 0 0 1px var(--s-line); background: transparent; font-weight: 600; }
+.s-site .s-galpills button[aria-pressed="true"] { background: var(--s-navy); color: #f6e7b8; box-shadow: inset 0 0 0 1px #c9a23f; }
+.s-site :focus-visible { outline-color: var(--s-gold); }

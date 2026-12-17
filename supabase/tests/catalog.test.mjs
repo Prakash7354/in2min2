@@ -73,7 +73,7 @@ ok("every switch in a type's defaults exists", cat.EVENT_TYPES.every((t) => Obje
 const shape = /^[a-z][a-z_]{2,29}$/;
 ok("the database accepts any well-formed text style and border", /text_style\s+text not null default 'classic' check \(text_style ~ '\^\[a-z\]\[a-z_\]\{2,29\}\$'\)/.test(sql) && /border\s+text not null default 'none' check \(border ~/.test(sql));
 ok("every text style name fits the database check", cat.TEXT_STYLES.every((t) => shape.test(t.key)) && cat.TEXT_STYLES.length === 17);
-ok("every border name fits the database check", cat.BORDERS.every((b) => shape.test(b.key)) && cat.BORDERS.length === 111);
+ok("every border name fits the database check", cat.BORDERS.every((b) => shape.test(b.key)) && cat.BORDERS.length === 112);
 const dbEffects = later.match(/effect in \(([^)]+)\)/)?.[1].replace(/'|\s/g, "").split(",");
 ok("moving effects match (0004)", JSON.stringify(dbEffects) === JSON.stringify(cat.EFFECTS.map((f) => f.key)), JSON.stringify(dbEffects));
 ok("every palette name fits the database check", cat.PALETTES.every((p) => shape.test(p.key)));
@@ -92,7 +92,7 @@ ok("every event type's starting palette, text style and borders exist", cat.EVEN
 ok("pinks are a small minority (owner, 13 Nov)", cat.PALETTES.filter((p) => /pastel|lali/.test(p.key)).length <= 2);
 ok("every palette family has at least two choices", cat.PALETTE_FAMILIES.every((f) => cat.PALETTES.filter((p) => p.family === f).length >= 2));
 ok("formal palettes exist for regiments, memorials and corporate events", ["navy_gold", "regimental", "black_gold", "charcoal_silver"].every((k) => cat.PALETTES.some((p) => p.key === k)));
-ok("memorials start calm and formal", cat.eventType("memorial").palette === "calm" && cat.eventType("memorial").textStyle === "formal" && cat.eventType("memorial").borders[0] === "fine_line");
+ok("memorials start calm and formal", cat.eventType("memorial").palette === "calm" && cat.eventType("memorial").textStyle === "formal" && cat.eventType("memorial").borders[0] === "white_lotus");
 ok("every background has letter colours that exist, and a picture or drawing", cat.BACKDROPS.every((b) => cat.PALETTES.some((p) => p.key === b.palette) && (b.file || b.css))
   && new Set(cat.BACKDROPS.map((b) => b.key)).size === cat.BACKDROPS.length);
 ok("every palette has at least five colours for confetti and bunting", cat.PALETTES.every((p) => cat.partyColours(p).length >= 5));

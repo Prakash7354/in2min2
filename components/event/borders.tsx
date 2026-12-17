@@ -1942,6 +1942,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   dashain_toran: gurungFrame("dsn"),
   rose_arch: gurungFrame("rsa"),
   laurel_scroll: gurungFrame("lsc"),
+  football_premium: gurungFrame("fbp"),   // Gold trophy (owner's Nano Banana picture, 17 Dec 2026; scripts/art/football-frame.mjs)
   house_toran: gurungFrame("hwt"),
   plum_lanterns: gurungFrame("plm"),
   mithila_pond: gurungFrame("mtp"),
