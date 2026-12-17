@@ -25,3 +25,4 @@ make dinner-party-001 pt-dinner-hall
 make wedding-blush-close-001 pt-wedding-blush
 make wedding-blue-close-001 pt-wedding-blue
 make wedding-emerald-close-001 pt-wedding-emerald
+make birthday-65-close-001 pt-birthday-65
