@@ -132,7 +132,7 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   "birthday-peonies": birthday("Sophie’s 30th birthday", "Sophie", "30th", "/site/pt-birthday-30-close-s.jpg", "The Rooftop Room", "Join us for dinner, drinks and a toast to Sophie turning 30. Say yes and bring your dancing shoes."),
   "birthday-roses": birthday("Margaret’s 65th birthday", "Margaret", "65th", "/site/pt-birthday-65-s.jpg", "Ashford Garden Room", "Come and celebrate Margaret’s 65th with a family lunch, cake and lots of stories."),
   "birthday-balloons": birthday("Oliver’s 5th birthday", "Oliver", "5th", "/site/pt-birthday-child-close-s.jpg", "The Village Hall", "Oliver is turning 5! Come for games, cake and lots of balloons."),
-  "birthday-lanterns": birthday("Grandad’s 74th birthday", "Grandad", "74th", "/site/bd-grandpa-cake-s.jpg", "Home, with the family", "The whole family is coming to celebrate Grandad’s 74th. Tea, cake and a few speeches."),
+  "birthday-lanterns": birthday("Grandad’s 74th birthday", "Grandad", "74th", "/site/pt-birthday-74-s.jpg", "Home, with the family", "The whole family is coming to celebrate Grandad’s 74th. Tea, cake and a few speeches."),
   "birthday-oval": birthday("Mark’s 50th birthday", "Mark", "50th", "/site/bd-grandad-s.jpg", "Hartwell House, Aylesbury", "Fifty years young! Join the family for a long lunch and a very big cake.", { photoStyle: "oval" }),
   // The owner's painted pictures (Nano Banana, 17 Dec 2026; scripts/art/painted-photos.sh) on the cards he chose:
   // atmospheric and drawn, so they sit with the painted borders. Each kind page keeps its own photo (PAGE_DESIGNS).
