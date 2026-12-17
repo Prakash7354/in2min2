@@ -132,3 +132,8 @@ The first child's birthday and 30th birthday pictures were too busy in the small
 
 35. **Birthday, child (closer).** A little child of about five seen from the side, leaning towards a small cake with five lit candles, cheeks puffed to blow, eyes on the flames. A party hat, two or three gold and cream balloons softly blurred behind. Cream and gold colours, warm candlelight on the child's face.
 36. **Birthday, grown-up (closer).** A woman of about thirty seen from the side and a little behind, laughing, raising a glass of champagne, a small cake with lit candles on the table in front of her. Behind her, softly blurred, string lights and one or two friends' shoulders. Champagne, blush and gold colours, golden evening light.
+
+**More closer redos (17 Dec 2026):** same opening, then the prompt, then the "The person fills the middle…" line above.
+
+37. **Graduation (closer)** → save as `graduation-close-001.jpeg`. A young graduate seen from the side and a little behind, in a navy gown and mortarboard with a gold tassel, smiling and holding a rolled diploma tied with a ribbon up to the sky. Behind, softly blurred, an old stone university building, green trees and one or two caps in the air. Blue sky, navy, cream and gold colours, bright morning light.
+38. **Tihar (closer)** → save as `tihar-close-001.jpeg`. A young woman in a red and gold sari seen from the side, kneeling on a doorstep, gently lighting a row of clay diyas with a small flame, a marigold garland over the doorway above her. Warm diya light on her face and hands. Behind, softly blurred, a dusk-blue evening and a few more lit lamps. Deep red, marigold orange, gold and soft blue colours, glowing but bright, not dark. Every diya lit.
