@@ -16,8 +16,8 @@ make bride-groom-003 pt-wedding-arch
 make wedding-south-indian-couple-001 pt-wedding-marigold
 make anniversary-couple-003 pt-anniversary-walk
 make birthda-child-asian-002 pt-pasni
-make "birthday-child=001" pt-birthday-child
-make birthday-party-001 pt-birthday-garden
+make birthday-child-close-001 pt-birthday-child-close
+make birthday-30-close-001 pt-birthday-30-close
 make graduation-001 pt-graduation
 make musical-show-001 pt-mela-stage
 make tihar-festive-001 pt-tihar

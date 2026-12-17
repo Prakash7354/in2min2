@@ -129,9 +129,9 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   "wedding-crimson-dahlia": wedding("Anjali & Arjun", "/site/pt-wedding-marigold-s.jpg", "Ashdown Manor", "We are getting married, and we would love you to be there with us."),
   "wedding-blue-garden": wedding("Hannah & Leo", "/site/wd-field-asian-s.jpg", "The Orchard Barn", "Together with our families, we invite you to celebrate our wedding."),
   "wedding-emerald": wedding("Isabella & Marco", "/site/wd-cornfield-couple-s.jpg", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
-  "birthday-peonies": birthday("Priya’s 30th birthday", "Priya", "30th", "/site/pt-birthday-garden-s.jpg", "The Rooftop Room", "Join us for dinner, drinks and a toast to Priya turning 30. Say yes and bring your dancing shoes."),
+  "birthday-peonies": birthday("Sophie’s 30th birthday", "Sophie", "30th", "/site/pt-birthday-30-close-s.jpg", "The Rooftop Room", "Join us for dinner, drinks and a toast to Sophie turning 30. Say yes and bring your dancing shoes."),
   "birthday-roses": birthday("Margaret’s 65th birthday", "Margaret", "65th", "/site/bd-gran65-s.jpg", "Ashford Garden Room", "Come and celebrate Margaret’s 65th with a family lunch, cake and lots of stories."),
-  "birthday-balloons": birthday("Oliver’s 5th birthday", "Oliver", "5th", "/site/pt-birthday-child-s.jpg", "The Village Hall", "Oliver is turning 5! Come for games, cake and lots of balloons."),
+  "birthday-balloons": birthday("Oliver’s 5th birthday", "Oliver", "5th", "/site/pt-birthday-child-close-s.jpg", "The Village Hall", "Oliver is turning 5! Come for games, cake and lots of balloons."),
   "birthday-lanterns": birthday("Grandad’s 74th birthday", "Grandad", "74th", "/site/bd-grandpa-cake-s.jpg", "Home, with the family", "The whole family is coming to celebrate Grandad’s 74th. Tea, cake and a few speeches."),
   "birthday-oval": birthday("Mark’s 50th birthday", "Mark", "50th", "/site/bd-grandad-s.jpg", "Hartwell House, Aylesbury", "Fifty years young! Join the family for a long lunch and a very big cake.", { photoStyle: "oval" }),
   // The owner's painted pictures (Nano Banana, 17 Dec 2026; scripts/art/painted-photos.sh) on the cards he chose:
