@@ -1047,7 +1047,9 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
 // family rites (Bratabandha, ceremonies), community evenings, melas, weddings, birthdays or parties.
 const DINNER: EnvelopeScene = { file: "/art/scenes/dinner-table.webp", dark: true, fx: ["sparkle", "glow"] };
 Object.assign(ENVELOPE_SCENES, {
-  corporate: DINNER, reunion: DINNER, "new-year": DINNER, sport: DINNER,
+  corporate: DINNER, reunion: DINNER, "new-year": DINNER,
+  sport: { file: "/art/scenes/football-table.webp", dark: true, fx: ["confetti", "sparkle"],
+    fxColours: { confetti: ["#D9B35F", "#F2D58A", "#1B2A4A", "#FFFFFF", "#B8862B", "#2C3E66"] } },
   // spread round so one table doesn't show everywhere (owner, 17 Dec 2026)
   engagement: ENVELOPE_SCENES.blush_rose, anniversary: ENVELOPE_SCENES.blue_garden,
   ceremony: ENVELOPE_SCENES.marigold_toran, bratabandha: ENVELOPE_SCENES.marigold_toran,
@@ -1057,8 +1059,13 @@ Object.assign(ENVELOPE_SCENES, {
   wedding: ENVELOPE_SCENES.crimson_dahlia, birthday: ENVELOPE_SCENES.gold_balloons, party: ENVELOPE_SCENES.gold_balloons,
   pasni: ENVELOPE_SCENES.marigold_cascade, lhosar: ENVELOPE_SCENES.himalayan_blooms,
 });
-export const envelopeSceneOf = (border: string | null | undefined, typeKey: string | null | undefined): EnvelopeScene | undefined =>
-  (border && ENVELOPE_SCENES[border]) || (typeKey && ENVELOPE_SCENES[typeKey]) || undefined;
+// Tables chosen by the colour set, between the border's and the kind's (17 Dec 2026): the Emerald & gold
+// wedding shares its Imperial gold frame with Heirloom ivory, so its colours pick the table.
+const EMERALD_TABLE: EnvelopeScene = { file: "/art/scenes/emerald-table.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+  fxColours: { petals: ["#FFFFFF", "#F4F1E6", "#E9E2CC", "#D9B35F", "#F8F4EA", "#CFE3D4"] } };
+const PALETTE_SCENES: Record<string, EnvelopeScene> = { emerald_foil: EMERALD_TABLE };
+export const envelopeSceneOf = (border: string | null | undefined, typeKey: string | null | undefined, palette?: string | null): EnvelopeScene | undefined =>
+  (border && ENVELOPE_SCENES[border]) || (palette && PALETTE_SCENES[palette]) || (typeKey && ENVELOPE_SCENES[typeKey]) || undefined;
 
 export const MUSIC: Track[] = [
   { key: "happy_birthday", name: "Happy Birthday", line: "A cheerful party tune", file: "/music/happy-birthday-1.m4a", seconds: 69, loop: [0, 67.4],

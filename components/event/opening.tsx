@@ -206,7 +206,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
   // Its shape: the tall portrait envelope (flagship designs, 6 Dec 2026) always has the wax
   // seal with a sprig, and the real card rises out of it. Not for memorials.
   const portrait = isPortrait(data);
-  const scene = portrait ? envelopeSceneOf(data.border, data.typeKey) : undefined;
+  const scene = portrait ? envelopeSceneOf(data.border, data.typeKey, data.palette.key) : undefined;
   const fx: EnvelopeEffect[] = fxChoice ?? scene?.fx ?? ["sparkle"];
   const tie = data.sensitive || portrait ? null : envelopeSealOf(data.envSeal);
   const [now] = useState(() => Date.now());

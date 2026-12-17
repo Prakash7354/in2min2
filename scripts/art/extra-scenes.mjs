@@ -2,7 +2,7 @@
 // (17 Dec 2026): walnut, champagne, a navy napkin and gold-rimmed plate, gold cutlery and orchids,
 // two lit candles. The owner's Nano Banana picture (images/photos/painted/top-down-stationary-001.jpeg,
 // 1080 x 1920, the middle left clear for the envelope).
-//   node scripts/art/dinner-scene.mjs
+//   node scripts/art/extra-scenes.mjs   (every table from the owner's own pictures)
 import sharp from "sharp";
 
 const out = await sharp("images/photos/painted/top-down-stationary-001.jpeg").resize(1080, null, { kernel: "lanczos3" })
@@ -14,3 +14,11 @@ console.log("dinner-table.webp", out.width, out.height, Math.round(out.size / 10
 const toran = await sharp("images/photos/painted/pasni-toran-table-to-edit.jpeg").resize(1080, null, { kernel: "lanczos3" })
   .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/mgtoran-table.webp");
 console.log("mgtoran-table.webp", toran.width, toran.height, Math.round(toran.size / 1024) + " KB");
+
+// Emerald velvet (white roses, orchids, gold plates, two lit candles) and the football table
+// (trophy, ball, scarves, medals, whistle; no drink), the owner's Nano Banana pictures, 17 Dec 2026.
+for (const [src, name] of [["emerald-velvet-table-001", "emerald-table"], ["football-table-001", "football-table"]]) {
+  const o = await sharp(`images/photos/painted/${src}.jpeg`).resize(1080, null, { kernel: "lanczos3" })
+    .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(`public/art/scenes/${name}.webp`);
+  console.log(`${name}.webp`, o.width, o.height, Math.round(o.size / 1024) + " KB");
+}
