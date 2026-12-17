@@ -1948,6 +1948,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   newari_arch: gurungFrame("nwa"),
   sayapatri: gurungFrame("syp"),
   teej_bangles: gurungFrame("tej"),
+  engagement_rings: gurungFrame("egr"),
   baby_moon: BabyMoon,
   birthday_cake: creamFrame("cak"),
   spring_garden: creamFrame("spg"),

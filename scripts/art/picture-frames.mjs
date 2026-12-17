@@ -38,6 +38,7 @@ const FRAMES = [
   ["mithila-pond", "traditional/mithila-wedding-004.jpeg", "magenta", { top: [0, 710], rail: [710, 2170], bottom: [2170, 2720] }],
   ["newari-arch", "traditional/newari-paubha-001.jpeg", "green", { top: [0, 620], rail: [620, 2205], bottom: [2205, 2720] }],
   ["sayapatri", "traditional/sayepatri-001.jpeg", "magenta", { top: [0, 460], rail: [460, 2225], bottom: [2225, 2720] }],
+  ["engagement-rings", "traditional/engagement-ring-003.jpeg", "magenta", { top: [0, 830], rail: [830, 2070], bottom: [2070, 2720] }],
   ["teej-bangles", "traditional/teej-001.jpeg", "magenta", { top: [0, 490], rail: [490, 2265], bottom: [2265, 2720] }],
 ];
 

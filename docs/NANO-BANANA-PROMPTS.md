@@ -82,3 +82,44 @@ For the photo space on cards (website samples and the builder's example card onl
 **Never for memorials:** a memorial keeps flowers, a lit candle or a landscape, never people.
 
 Mix ages, skin tones and dress across the set, and make a second version of 1, 5 and 6 with a different couple or family, so no one culture is the default.
+
+### Done (17 Dec 2026): 1 to 11 are in `images/photos/painted/`, all good, watercolour on cream, portrait 3:4.
+
+## More painted people, second batch (17 Dec 2026)
+
+Same opening as above (the paragraph that starts "Portrait 3:4"). Then add **one** of these. Every lamp, candle and diya lit. Save in `images/photos/painted/`, named by occasion (e.g. `eid-family-001.jpeg`).
+
+**Kinds of event with no picture yet**
+
+12. **Christmas party.** Friends at a distance round a long table with crackers and paper crowns, a decorated tree with warm lights behind, snow at the window.
+13. **New Year's Eve.** A small group seen from behind on a balcony at midnight, glasses raised, gold fireworks over a city skyline.
+14. **Reunion.** Older friends seen from the side laughing together round a pub table with old photographs spread out, warm evening light.
+15. **Charity.** A line of people seen from behind on a sunny fun-run, colourful T-shirts, a finish-line banner with no words, bunting.
+16. **Sports tournament.** A children's football match seen from the touchline, players at a distance, parents cheering, a bright green pitch.
+17. **Mela.** A busy outdoor festival seen from above at a distance, food stalls with striped awnings, bunting, families walking between them.
+18. **Baby shower.** A mother-to-be seen from behind in a flowing dress, friends' hands giving her wrapped gifts, pastel balloons, a garden.
+19. **House-warming.** A couple seen from behind carrying a potted plant through an open front door, a marigold toran above the door, boxes inside.
+20. **Engagement, South Asian.** A couple seen from the side at a tika ceremony, the woman in a red sari, elders' hands blessing them with rice and flowers.
+21. **Mehndi.** Close-up of two hands covered in fine henna patterns, holding a small bowl of marigolds, bangles on the wrists, no faces.
+
+**Festivals**
+
+22. **Dashain.** A grandmother seen from the side placing red tika on a young man's forehead, jamara in a brass plate, family around, warm daylight.
+23. **Dashain kites.** Children seen from behind on a rooftop flying colourful kites over a Kathmandu-style skyline at sunset.
+24. **Teej.** Women seen from behind in red saris and green bangles dancing in a circle, marigold garlands, soft late sunlight.
+25. **Eid.** A family seen from the side sharing a meal on a low table with dates and sweets, lit lanterns, a crescent moon in the window.
+26. **Vaisakhi.** Bhangra dancers seen at a distance in bright turbans and kurtas, a field of golden wheat behind, a dhol drum.
+27. **Lunar New Year.** A family seen from behind walking under rows of lit red lanterns in a street at dusk, a child holding a lantern.
+28. **Lhosar.** Families at a distance dancing in a circle in traditional dress, prayer flags high above, snowy peaks far behind. (Keep the dress neutral, not one community, unless you name Tamu or Tamang.)
+
+**Second versions, so no one culture is the default**
+
+29. **Wedding, East Asian couple.** A bride and groom seen from behind under a cherry-blossom arch.
+30. **Wedding, Black British couple.** A bride and groom seen from the side, dancing in a garden with string lights.
+31. **Birthday, grown-up, mixed friends.** Friends of different backgrounds at a distance on a rooftop, a cake with lit candles, string lights.
+32. **Anniversary, South Asian couple.** An older couple seen from behind sitting on a garden bench, her in a soft sari, his hand on hers.
+
+**Wide versions for the website** (start with the same opening but write **Landscape 16:9** instead of Portrait 3:4, and "the picture is cut into a wide banner" instead of "an arch"):
+
+33. A long garden party at golden hour, guests at a distance, string lights, a table of food, so the middle third is calm for words.
+34. An evening hall at a distance with a big TV screen showing photos, guests looking up and laughing, warm light.
