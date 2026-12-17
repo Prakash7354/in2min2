@@ -128,7 +128,7 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   "wedding-blush-rose": wedding("Olivia & Ethan", "/site/pt-wedding-blush-s.jpg", "The Walled Garden, Hartley Park", "Please join us as we say “I do”. Dinner, dancing and a day to remember."),
   "wedding-crimson-dahlia": wedding("Anjali & Arjun", "/site/pt-wedding-marigold-s.jpg", "Ashdown Manor", "We are getting married, and we would love you to be there with us."),
   "wedding-blue-garden": wedding("Hannah & Leo", "/site/pt-wedding-blue-s.jpg", "The Orchard Barn", "Together with our families, we invite you to celebrate our wedding."),
-  "wedding-emerald": wedding("Isabella & Marco", "/site/wd-cornfield-couple-s.jpg", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
+  "wedding-emerald": wedding("Isabella & Marco", "/site/pt-wedding-emerald-s.jpg", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
   "birthday-peonies": birthday("Sophie’s 30th birthday", "Sophie", "30th", "/site/pt-birthday-30-close-s.jpg", "The Rooftop Room", "Join us for dinner, drinks and a toast to Sophie turning 30. Say yes and bring your dancing shoes."),
   "birthday-roses": birthday("Margaret’s 65th birthday", "Margaret", "65th", "/site/bd-gran65-s.jpg", "Ashford Garden Room", "Come and celebrate Margaret’s 65th with a family lunch, cake and lots of stories."),
   "birthday-balloons": birthday("Oliver’s 5th birthday", "Oliver", "5th", "/site/pt-birthday-child-close-s.jpg", "The Village Hall", "Oliver is turning 5! Come for games, cake and lots of balloons."),
