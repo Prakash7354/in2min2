@@ -1018,7 +1018,7 @@ export type EnvelopeEffect = "sparkle" | "glow" | "petals" | "confetti";
 export const ENVELOPE_EFFECTS: EnvelopeEffect[] = ["sparkle", "glow", "petals", "confetti"];
 export type EnvelopeScene = { file: string; wide?: string; sprig?: string; dark: boolean; fx?: EnvelopeEffect[]; fxColours?: Partial<Record<"petals" | "confetti", string[]>> };
 export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
-  christmas: { file: "/art/scenes/christmas-table.webp", sprig: "/art/scenes/christmas-sprig.webp", dark: true, fx: ["sparkle"] },
+  christmas: { file: "/art/scenes/christmas-table.webp", wide: "/art/scenes/christmas-table-wide.webp", sprig: "/art/scenes/christmas-sprig.webp", dark: true, fx: ["sparkle"] },
   blush_rose: { file: "/art/scenes/blush-table.webp", sprig: "/art/scenes/blush-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#FFD9DF", "#F4A3B5", "#E0617F", "#C23B5E", "#F8C1CB", "#9E2748"] } },
   birthday_blooms: { file: "/art/scenes/birthday-table.webp", sprig: "/art/scenes/birthday-sprig.webp", dark: true, fx: ["confetti", "sparkle", "glow"],
@@ -1033,13 +1033,13 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#FFFFFF", "#B8862B", "#1B3F8F", "#E8C468"] } },
   lantern_gifts: { file: "/art/scenes/lanterns-table.webp", sprig: "/art/scenes/lanterns-sprig.webp", dark: true, fx: ["glow", "petals", "sparkle"],
     fxColours: { petals: ["#F28A1E", "#E8650F", "#F7B33C", "#C0283F", "#D9B35F", "#FFD27A"] } },
-  himalayan_blooms: { file: "/art/scenes/hmb-table.webp", sprig: "/art/scenes/hmb-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+  himalayan_blooms: { file: "/art/scenes/hmb-table.webp", wide: "/art/scenes/hmb-table-wide.webp", sprig: "/art/scenes/hmb-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#2F6FC4", "#5C93DB", "#A31F3F", "#7E1230", "#F4F7FB", "#D9B35F"] } },
-  marigold_cascade: { file: "/art/scenes/mgcascade-table.webp", sprig: "/art/scenes/mgcascade-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+  marigold_cascade: { file: "/art/scenes/mgcascade-table.webp", wide: "/art/scenes/mgcascade-table-wide.webp", sprig: "/art/scenes/mgcascade-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#F28A1E", "#E8650F", "#F7B33C", "#C0283F", "#F4A3B5", "#D9B35F"] } },
-  marigold_toran: { file: "/art/scenes/mgtoran-table.webp", sprig: "/art/scenes/mgtoran-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+  marigold_toran: { file: "/art/scenes/mgtoran-table.webp", wide: "/art/scenes/mgtoran-table-wide.webp", sprig: "/art/scenes/mgtoran-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#F28A1E", "#F7B33C", "#E8650F", "#C0283F", "#F4A3B5", "#D9B35F"] } },
-  crimson_dahlia: { file: "/art/scenes/dahlia-table.webp", sprig: "/art/scenes/dahlia-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+  crimson_dahlia: { file: "/art/scenes/dahlia-table.webp", wide: "/art/scenes/dahlia-table-wide.webp", sprig: "/art/scenes/dahlia-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#C0283F", "#8E1426", "#E0485A", "#6E0C1C", "#D9B35F", "#A8172E"] } },
 };
 // Shared tables for designs and kinds that have no scene of their own (17 Dec 2026: before this, their portrait

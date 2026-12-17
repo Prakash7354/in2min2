@@ -32,3 +32,11 @@ console.log("reunion-table.webp", reunion.width, reunion.height, Math.round(reun
 const wide = await sharp("images/photos/painted/peony-table-wide-001.jpeg").resize(1920, null, { kernel: "lanczos3" })
   .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/peony-table-wide.webp");
 console.log("peony-table-wide.webp", wide.width, wide.height, Math.round(wide.size / 1024) + " KB");
+
+// Wide versions of five more tables for laptops and TVs (owner's Nano Banana pictures, 17 Dec 2026,
+// each made from its tall table with the surface named in the prompt).
+for (const [src, name] of [["dahlia", "dahlia"], ["mgcascade", "mgcascade"], ["mgtoran", "mgtoran"], ["hmb", "hmb"], ["christmas", "christmas"]]) {
+  const o = await sharp(`images/photos/painted/${src}-table-wide-002.jpeg`).resize(1920, null, { kernel: "lanczos3" })
+    .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(`public/art/scenes/${name}-table-wide.webp`);
+  console.log(`${name}-table-wide.webp`, o.width, o.height, Math.round(o.size / 1024) + " KB");
+}
