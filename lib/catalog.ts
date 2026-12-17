@@ -1019,7 +1019,7 @@ export const ENVELOPE_EFFECTS: EnvelopeEffect[] = ["sparkle", "glow", "petals", 
 export type EnvelopeScene = { file: string; wide?: string; sprig?: string; dark: boolean; fx?: EnvelopeEffect[]; fxColours?: Partial<Record<"petals" | "confetti", string[]>> };
 export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
   christmas: { file: "/art/scenes/christmas-table.webp", wide: "/art/scenes/christmas-table-wide.webp", sprig: "/art/scenes/christmas-sprig.webp", dark: true, fx: ["sparkle"] },
-  blush_rose: { file: "/art/scenes/blush-table.webp", sprig: "/art/scenes/blush-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+  blush_rose: { file: "/art/scenes/blush-table.webp", wide: "/art/scenes/blush-table-wide.webp", sprig: "/art/scenes/blush-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#FFD9DF", "#F4A3B5", "#E0617F", "#C23B5E", "#F8C1CB", "#9E2748"] } },
   birthday_blooms: { file: "/art/scenes/birthday-table.webp", sprig: "/art/scenes/birthday-sprig.webp", dark: true, fx: ["confetti", "sparkle", "glow"],
     fxColours: { confetti: ["#B0185A", "#F26B4F", "#F2B632", "#2BA5C4", "#E2487E", "#D9B35F", "#FFFFFF"] } },
@@ -1027,7 +1027,7 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
     fxColours: { petals: ["#1B3F8F", "#3E6BC4", "#9DB9E3", "#F4F7FB", "#2A55B0", "#D9B35F"] } },
   bubbly_blooms: { file: "/art/scenes/peony-table.webp", wide: "/art/scenes/peony-table-wide.webp", sprig: "/art/scenes/peony-sprig.webp", dark: true, fx: ["sparkle", "glow", "confetti"],
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#8E1426", "#C9A8E0", "#FFFFFF", "#B0185A"] } },
-  bubbly_roses: { file: "/art/scenes/rosebub-table.webp", sprig: "/art/scenes/rosebub-sprig.webp", dark: true, fx: ["petals", "sparkle", "glow"],
+  bubbly_roses: { file: "/art/scenes/rosebub-table.webp", wide: "/art/scenes/rosebub-table-wide.webp", sprig: "/art/scenes/rosebub-sprig.webp", dark: true, fx: ["petals", "sparkle", "glow"],
     fxColours: { petals: ["#FFE9E4", "#F4C6C9", "#E8A3B0", "#F2DDA0", "#F8D9C4", "#D9B35F"] } },
   gold_balloons: { file: "/art/scenes/balloons-table.webp", wide: "/art/scenes/balloons-table-wide.webp", sprig: "/art/scenes/balloons-sprig.webp", dark: true, fx: ["confetti", "sparkle", "glow"],
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#FFFFFF", "#B8862B", "#1B3F8F", "#E8C468"] } },
