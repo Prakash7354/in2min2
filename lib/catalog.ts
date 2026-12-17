@@ -1068,7 +1068,7 @@ const EMERALD_TABLE: EnvelopeScene = { file: "/art/scenes/emerald-table.webp", w
   fxColours: { petals: ["#FFFFFF", "#F4F1E6", "#E9E2CC", "#D9B35F", "#F8F4EA", "#CFE3D4"] } };
 const PALETTE_SCENES: Record<string, EnvelopeScene> = { emerald_foil: EMERALD_TABLE };
 // Heirloom ivory (gold ornament on ivory) sits on a pale linen table with pearls and lit candles (owner, 17 Dec 2026).
-const IVORY_LINEN: EnvelopeScene = { file: "/art/scenes/ivory-linen-table.webp", dark: false, fx: ["sparkle", "glow"] };
+const IVORY_LINEN: EnvelopeScene = { file: "/art/scenes/ivory-linen-table.webp", wide: "/art/scenes/ivory-linen-table-wide.webp", dark: false, fx: ["sparkle", "glow"] };
 export const envelopeSceneOf = (border: string | null | undefined, typeKey: string | null | undefined, palette?: string | null): EnvelopeScene | undefined =>
   (border === "imperial_gold" && palette === "heirloom_ivory" && IVORY_LINEN) || (border && ENVELOPE_SCENES[border]) || (palette && PALETTE_SCENES[palette]) || (typeKey && ENVELOPE_SCENES[typeKey]) || undefined;
 

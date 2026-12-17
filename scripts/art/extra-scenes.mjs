@@ -70,3 +70,6 @@ for (const [name, src] of [["birthday", "birthday-table-wide-003"], ["lanterns",
 const linen = await sharp("images/photos/painted/ivory-linen-table-002.jpeg").resize(1080, null, { kernel: "lanczos3" })
   .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/ivory-linen-table.webp");
 console.log("ivory-linen-table.webp", linen.width, linen.height, Math.round(linen.size / 1024) + " KB");
+const linenWide = await sharp("images/photos/painted/ivory-linen-table-wide-001.jpeg").resize(1920, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/ivory-linen-table-wide.webp");
+console.log("ivory-linen-table-wide.webp", linenWide.width, linenWide.height, Math.round(linenWide.size / 1024) + " KB");
