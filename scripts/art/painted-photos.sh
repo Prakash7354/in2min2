@@ -6,9 +6,10 @@
 set -e
 cd "$(dirname "$0")/../.."
 FF="${FFMPEG:-$HOME/in2min2-tools/ffmpeg}"
+# make <source> <name> [crop]: crop (ffmpeg crop=w:h:x:y on the 1752 x 2336 source) zooms in on the person first.
 make() {
   "$FF" -loglevel error -y -i "images/photos/painted/$1.jpeg" \
-    -vf "scale=675:900:flags=lanczos,eq=contrast=1.08:brightness=0.02:saturation=1.15,unsharp=5:5:0.5" \
+    -vf "${3:+crop=$3,}scale=675:900:flags=lanczos,eq=contrast=1.08:brightness=0.02:saturation=1.15,unsharp=5:5:0.5" \
     -q:v 4 "public/site/$2-s.jpg"
   echo "public/site/$2-s.jpg"
 }
@@ -27,3 +28,4 @@ make wedding-blue-close-001 pt-wedding-blue
 make wedding-emerald-close-001 pt-wedding-emerald
 make birthday-65-close-001 pt-birthday-65
 make birthday-74-close-001 pt-birthday-74
+make birthday-50-close-001 pt-birthday-50 1300:1733:366:250   # he sat small in the oval
