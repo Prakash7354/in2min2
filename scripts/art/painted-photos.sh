@@ -27,5 +27,6 @@ make wedding-blush-close-001 pt-wedding-blush
 make wedding-blue-close-001 pt-wedding-blue
 make wedding-emerald-close-001 pt-wedding-emerald
 make birthday-65-close-001 pt-birthday-65
-make birthday-74-close-001 pt-birthday-74
+make birthday-74-close-001 pt-birthday-74 1490:1987:131:150   # paper edge on the dark green card
 make birthday-50-close-001 pt-birthday-50 1300:1733:366:250   # he sat small in the oval
+make newyear-close-001 pt-newyear 1490:1987:131:150   # white paper edge showed on the navy card
