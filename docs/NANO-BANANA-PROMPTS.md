@@ -123,3 +123,12 @@ Same opening as above (the paragraph that starts "Portrait 3:4"). Then add **one
 
 33. A long garden party at golden hour, guests at a distance, string lights, a table of food, so the middle third is calm for words.
 34. An evening hall at a distance with a big TV screen showing photos, guests looking up and laughing, warm light.
+
+## Closer redos for two cards (17 Dec 2026)
+
+The first child's birthday and 30th birthday pictures were too busy in the small arch on the card (people small, balloons and garden filling it). These are closer: one or two people, big in the picture, a calm background. Same opening as above, then add one of these, then this line:
+
+> The person fills the middle of the picture, from the waist up, with soft plain space around them. Few details in the background, softly blurred. Every candle lit.
+
+35. **Birthday, child (closer).** A little child of about five seen from the side, leaning towards a small cake with five lit candles, cheeks puffed to blow, eyes on the flames. A party hat, two or three gold and cream balloons softly blurred behind. Cream and gold colours, warm candlelight on the child's face.
+36. **Birthday, grown-up (closer).** A woman of about thirty seen from the side and a little behind, laughing, raising a glass of champagne, a small cake with lit candles on the table in front of her. Behind her, softly blurred, string lights and one or two friends' shoulders. Champagne, blush and gold colours, golden evening light.
