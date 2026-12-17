@@ -10,7 +10,7 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, backdropFits, backdropFor, BORDERS, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, PHOTO_CHOICES, centredShape, isStationery, lightOnly, darkOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
+  BACKDROP_GROUPS, BACKDROPS, backdropFits, backdropFor, BORDERS, pickableBorders, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, PHOTO_CHOICES, centredShape, isStationery, lightOnly, darkOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
@@ -328,10 +328,10 @@ function Borders() {
   const [all, setAll] = useState(false);
   const t = eventType(d.eventType);
   const suggested = t?.borders ?? ["none"];
-  const first = BORDERS.filter((b) => suggested.includes(b.key) || b.key === d.border)
+  const first = pickableBorders(d.border).filter((b) => suggested.includes(b.key) || b.key === d.border)
     .sort((a, b) => suggested.indexOf(a.key) - suggested.indexOf(b.key));
   // "Show all" adds the rest underneath, so you don't lose your place.
-  const shown = all ? [...first, ...BORDERS.filter((b) => !first.includes(b))] : first;
+  const shown = all ? [...first, ...pickableBorders(d.border).filter((b) => !first.includes(b))] : first;
   const data = toViewData(d);
   return (
     <Section icon="frame" title="Border" line={all ? "Every border takes your colours." : `Suggested for ${t ? t.label.toLowerCase() : "your event"}. Each takes your colours.`}>

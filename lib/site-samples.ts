@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, designOf, WOVEN_DHAKA, HELPING_HANDS, FOOTBALL_TROPHY, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, designOf, MITHILA_PEACOCKS, HELPING_HANDS, FOOTBALL_TROPHY, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -303,7 +303,7 @@ export function kindDraft(kind: string): Draft {
     case "charity": return applyLook(draftOf("charity", { ...community, title: "Charity fun day", cover: "/site/pt-charity-s.jpg", coverFit: "fill", venueName: "Village green", startTime: "11:00",
       copy: { card_invite_body: "Games, stalls and good company for a good cause. Every penny raised goes straight to the charity." } }, 6), HELPING_HANDS);
     case "community": return applyLook(draftOf("community", { ...community, title: "Cultural evening", cover: "/site/pt-cultural-evening-s.jpg", coverFit: "fill", startTime: "18:00",
-      copy: { card_invite_body: "An evening of music, dance and food celebrating our community's culture. All are warmly welcome." } }, 5), WOVEN_DHAKA);
+      copy: { card_invite_body: "An evening of music, dance and food celebrating our community's culture. All are warmly welcome." } }, 5), MITHILA_PEACOCKS);
     default: return draftOf(kind, {});
   }
 }

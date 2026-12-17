@@ -54,6 +54,12 @@ export type EventType = {
   effect?: EffectKey;    // a moving effect it starts with (EFFECTS); none if not set
 };
 
+// Borders the owner retired (17 Dec 2026, from his 16 Dec review: thin, hand-sketched or not a complete design). They are never
+// offered, never a kind's starting border and never in a complete Look, but BORDERS still names them and the drawing code is kept,
+// so any page that already wears one looks the same. Bring one back by taking it off this list once it has been redone.
+export const RETIRED_BORDERS: string[] = ["woven_dhaka", "carved_window", "gold_line_blooms", "gold_branches", "art_deco", "stars", "floral"];
+export const isRetired = (border: string) => RETIRED_BORDERS.includes(border);
+
 export const EVENT_TYPES: EventType[] = [
   { key: "birthday", tag: "popular", label: "Birthday", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: true, sensitive: false,
     line: "Any age, any size", starLabel: "The birthday person", palette: "birthday_blooms", textStyle: "party_script", borders: ["birthday_blooms", "teddy_party", "gold_flower_frame", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves", "baby_moon", "baby_elephants", "moon_blossoms", "birthday_cake", "spring_garden", "rose_arch", "rocking_horses", "cloud_teddies"], photoStyle: "arch", tone: "Formal and elegant" },
@@ -95,6 +101,8 @@ export const EVENT_TYPES: EventType[] = [
   { key: "lhosar", tag: "new", label: "Lhosar celebration", scale: "community", theme: "festive", toggles: { tickets: true, sponsors: true }, repeatsYearly: true, sensitive: false,
     line: "Tamu, Sonam or Gyalpo Lhosar", starLabel: "The celebration", palette: "himalayan_blooms", textStyle: "copperplate", borders: ["himalayan_blooms", "tamu_lhosar", "gurung_lhosar", "gurung_flags", "tamang_lhosar", "prayer_flags", "lali_gurans", "dhaka", "bunting", "marigold"], photoStyle: "hero", tone: "Formal and elegant", effect: "petals" },
 ];
+// Retired borders are taken out of every kind's list, so the next one in the list becomes its starting border.
+for (const t of EVENT_TYPES) { const kept = t.borders.filter((b) => !isRetired(b)); t.borders = kept.length ? kept : ["none"]; }
 
 export const REPEAT_AS: Record<string, string> = { wedding: "anniversary" };
 
@@ -702,6 +710,8 @@ export const DARK_ONLY_BORDERS: BorderKey[] = ["football_premium", "dhaka_ribbon
 export const darkOnly = (border: string) => (DARK_ONLY_BORDERS as string[]).includes(border);
 export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
+// What the border pickers list: retired borders only show on a page that is already wearing one.
+export const pickableBorders = (current?: string) => BORDERS.filter((b) => !isRetired(b.key) || b.key === current);
 export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; premium?: boolean }[] = [
   { key: "none", name: "Plain", line: "No border: let the words speak" },
   { key: "fine_line", name: "Fine lines", line: "A thin double frame: formal and quiet" },

@@ -9,7 +9,7 @@
 
 import type { IconName } from "@/components/icons";
 import { clampText, COPY_FIELDS, COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { EVENT_TYPES, eventType, type BorderKey, type PhotoStyle, type Template, type TextStyle } from "@/lib/catalog";
+import { EVENT_TYPES, eventType, isRetired, type BorderKey, type PhotoStyle, type Template, type TextStyle } from "@/lib/catalog";
 import { slugify, type Draft } from "@/lib/draft";
 
 // ─────────────── The event-type tiles ───────────────
@@ -235,7 +235,8 @@ export function looksFor(typeKey: string | null): Look[] {
   const mine = (typeKey && KIND_LOOKS[typeKey]) || [];
   const ownIsMine = own && mine[0] && own.palette === mine[0].palette && own.border === mine[0].border;
   const after = (typeKey && KIND_LOOKS_AFTER[typeKey]) || [];
-  return [...mine, ...(own && !ownIsMine ? [own] : []), ...after, ...pool.filter((l) => l.palette !== own?.palette && !mine.some((m) => m.key === l.key))];
+  return [...mine, ...(own && !ownIsMine ? [own] : []), ...after, ...pool.filter((l) => l.palette !== own?.palette && !mine.some((m) => m.key === l.key))]
+    .filter((l) => !isRetired(l.border));   // retired borders are not offered, not even inside a complete Look
 }
 
 export function applyLook(d: Draft, l: Look): Draft {

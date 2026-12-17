@@ -9,7 +9,7 @@ import { COPY_FIELDS, COPY_KEYS, charCount, type CopyKey, type CopyResponse } fr
 import { copyRequest } from "@/lib/ai/request";
 import { COURSES, DEFAULT_RUN, MEAL_WORDS, RUN_SUGGESTIONS, nextTime } from "@/lib/running-order";
 import {
-  BORDERS, COVER_FITS, EFFECTS, EVENT_TYPES, HERO_MOTIONS, LANGUAGES, MAX_SHOWCASE, ORGANISER_TYPES, PALETTE_FAMILIES, PALETTES, PARKING_OPTIONS, PHOTO_CHOICES, centredShape, SCALES,
+  BORDERS, pickableBorders, COVER_FITS, EFFECTS, EVENT_TYPES, HERO_MOTIONS, LANGUAGES, MAX_SHOWCASE, ORGANISER_TYPES, PALETTE_FAMILIES, PALETTES, PARKING_OPTIONS, PHOTO_CHOICES, centredShape, SCALES,
   TEMPLATES, TEXT_STYLES, TOGGLES, TONES, eventType, formatPence, language, onlineWords, paletteFor, plan, plansFor, quote,
   type CoverFit, type EffectKey, type HeroMotion, type Palette, type PhotoStyle, type Scale, type Tag,
 } from "@/lib/catalog";
@@ -590,7 +590,7 @@ export function StepLook({ d, update, now }: StepProps) {
   const data = toViewData(d);
   const t = eventType(d.eventType);
   const suggested = t?.borders ?? ["none"];
-  const shownBorders = allBorders ? BORDERS : BORDERS.filter((b) => suggested.includes(b.key) || b.key === d.border)
+  const shownBorders = allBorders ? pickableBorders(d.border) : pickableBorders(d.border).filter((b) => suggested.includes(b.key) || b.key === d.border)
     .sort((a, b) => suggested.indexOf(a.key) - suggested.indexOf(b.key));
   const scriptSample = d.languages.map((c) => language(c)?.sample).find((x) => x && x !== "Aa" && x !== "Ąa");
 
