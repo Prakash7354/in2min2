@@ -32,3 +32,6 @@ make birthday-50-close-001 pt-birthday-50 1300:1733:366:250   # he sat small in 
 make newyear-close-001 pt-newyear 1490:1987:131:150   # white paper edge showed on the navy card
 make charity-close-001 pt-charity
 make sport-close-001 pt-sport-arch 1490:1987:131:150   # the Gold trophy border keeps photos in the arch (17 Dec 2026)
+make cultural-evening-001 pt-cultural-evening   # the /community page (17 Dec 2026)
+make house-warming-001 pt-house-warming         # the /party page
+make panjabi-wedding-001 pt-wedding-panjabi 1490:1987:131:150   # "The big days" (dark emerald card, so no paper edge)

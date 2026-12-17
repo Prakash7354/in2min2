@@ -52,7 +52,7 @@ export function heroWedding(): EventViewData {
 // Hindi under the English, as the site is for every culture.
 export function wordsSample(): EventViewData {
   return toViewData(draftOf("wedding", { title: "Priya & Arjun", stars: { relation: "The couple", names: "Priya & Arjun" }, venueName: "The Manor House", startTime: "12:00",
-    cover: "/site/show-bride-s.jpg", photoStyle: "arch", palette: "heirloom_ivory", textStyle: "gold_foil", border: "watercolour_frame", envColour: "ivory",
+    cover: "/site/pt-wedding-marigold-s.jpg", coverFit: "fill", photoStyle: "arch", palette: "heirloom_ivory", textStyle: "gold_foil", border: "watercolour_frame", envColour: "ivory",
     languages: ["en", "hi"],
     copy: { card_headline: "Priya & Arjun", card_invite_body: "You are warmly invited.",
       landing_page_story: "", guest_note_box: "", post_event_thank_you: "" },
@@ -68,7 +68,7 @@ export function wordsSample(): EventViewData {
 export function bigDaySample(): EventViewData {
   const d = draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Harpreet Gill\nMrs Jasleen Gill" }, { label: "Son of", names: "Mr Suresh Rai\nMrs Maya Rai" }],
     title: "Simran & Dev", stars: { relation: "The couple", names: "Simran & Dev" }, venueName: "The Grand Hall", startTime: "11:00",
-    cover: "/site/w-heart-s.jpg", photoStyle: "arch", palette: "emerald_gold", backdrop: "jali_emerald", border: "wedding_lines", envColour: "emerald",
+    cover: "/site/pt-wedding-panjabi-s.jpg", coverFit: "fill", photoStyle: "arch", palette: "emerald_gold", backdrop: "jali_emerald", border: "wedding_lines", envColour: "emerald",
     copy: { card_headline: "Simran & Dev are getting married", card_invite_body: "Two families, one celebration. Join us for the mehndi, the sangeet, our wedding and the reception." },
   }, 7);
   const friday = new Date(`${d.date}T12:00:00Z`);
@@ -220,7 +220,7 @@ export function kindDraft(kind: string): Draft {
     case "engagement": return draftOf("engagement", { parents: [{ label: "Daughter of", names: "Mr John Fernandes\nMrs Maria Fernandes" }, { label: "Son of", names: "Mr Anil Mehta\nMrs Kavita Mehta" }], stars: { relation: "", names: "Asha & Rohit" }, title: "Asha & Rohit’s engagement", startTime: "17:00",
       cover: "/site/w-heart-s.jpg", photoStyle: "heart",
       copy: { card_invite_body: "Asha and Rohit are engaged! Join us for an evening of celebration as we look ahead to the big day." } }, 5);
-    case "party": return draftOf("party", { title: "House-warming party", cover: "/site/party-s.jpg", startTime: "19:00",
+    case "party": return draftOf("party", { title: "House-warming party", cover: "/site/pt-house-warming-s.jpg", coverFit: "fill", startTime: "19:00",
       copy: { card_invite_body: "Come and see the new place! Food, drinks and good company, no need to bring a thing but yourself." } });
     // The first flagship design, Christmas bow (owner, 6 Dec 2026): stationery look, no photo.
     case "christmas": return draftOf("christmas", { title: "Christmas party", venueName: "The Old Barn, Mill Lane", startTime: "19:00",
@@ -291,18 +291,18 @@ export function kindDraft(kind: string): Draft {
     case "himalayan-night": return applyLook(draftOf("lhosar", { title: "Sonam Lhosar", organiserName: "Tamang community", organiserType: "community_group", forProfit: false, startTime: "18:00",
       venueName: "Community hall", cover: null, moreCovers: [],
       copy: { card_headline: "Sonam Lhosar", card_invite_body: "Come and welcome the new year together with music, dance and good food." } }, 6), HIMALAYAN_NIGHT);
-    case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/newyear-s.jpg", startTime: "19:30",
+    case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/pt-newyear-s.jpg", coverFit: "fill", startTime: "19:30",
       copy: { card_invite_body: "See out the old year and welcome the new one with us: music, dancing and a midnight countdown together." } }, 4);
-    case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/office-s.jpg", venueName: "The Grand Hotel", startTime: "19:00",
+    case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/pt-dinner-hall-s.jpg", coverFit: "fill", venueName: "The Grand Hotel", startTime: "19:00",
       copy: { card_invite_body: "You are warmly invited to our annual dinner: an evening to celebrate the year, recognise our people and look ahead together." } });
-    case "mela": return draftOf("mela", { ...community, title: "Summer Mela", cover: "/site/festival-s.jpg", venueName: "Town park", startTime: "11:00",
+    case "mela": return draftOf("mela", { ...community, title: "Summer Mela", cover: "/site/pt-mela-stage-s.jpg", coverFit: "fill", venueName: "Town park", startTime: "11:00",
       copy: { card_invite_body: "A day of music, food and dance for the whole community. Bring the family and join the celebration." } }, 8);
     // the Gold trophy border on royal navy (17 Dec 2026; before: Floodlight stadium on Navy & Gold, 1 Dec 2026)
     case "sport": return applyLook(draftOf("sport", { ...community, title: "Football tournament", cover: "/site/sport-s.jpg", venueName: "Sports ground", startTime: "09:00",
       copy: { card_invite_body: "Teams from across the community come together for a day of football, cheering and friendly rivalry." } }, 8), FOOTBALL_TROPHY);
-    case "charity": return applyLook(draftOf("charity", { ...community, title: "Charity fun day", cover: "/site/marquee-s.jpg", venueName: "Village green", startTime: "11:00",
+    case "charity": return applyLook(draftOf("charity", { ...community, title: "Charity fun day", cover: "/site/pt-charity-s.jpg", coverFit: "fill", venueName: "Village green", startTime: "11:00",
       copy: { card_invite_body: "Games, stalls and good company for a good cause. Every penny raised goes straight to the charity." } }, 6), HELPING_HANDS);
-    case "community": return applyLook(draftOf("community", { ...community, title: "Cultural evening", cover: "/site/show-concert-s.jpg", startTime: "18:00",
+    case "community": return applyLook(draftOf("community", { ...community, title: "Cultural evening", cover: "/site/pt-cultural-evening-s.jpg", coverFit: "fill", startTime: "18:00",
       copy: { card_invite_body: "An evening of music, dance and food celebrating our community's culture. All are warmly welcome." } }, 5), WOVEN_DHAKA);
     default: return draftOf(kind, {});
   }
