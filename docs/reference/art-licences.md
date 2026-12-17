@@ -15,3 +15,5 @@
 | Recraft borders | Recraft API with paid units (commercial use) | see `docs/ART-SOP.md` |
 
 Older borders in `images/borders/gold/` and `watercolour/` (owner, 16 Dec 2026): most are Gemini image generation (before Nano Banana), with Canva used only to turn them into vectors or PNGs. Canva Pro library art is therefore not the source of those.
+
+Gurung dancers and Rhododendrons and flags (`traditional/gurung-lhosar-005.jpeg`, `lhosar-006.jpeg`): Nano Banana in the owner's paid Gemini Pro, 17 Dec 2026, owner. Both are Tamu (Gurung) Lhosar; never mix with Tamang art.

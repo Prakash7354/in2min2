@@ -9,9 +9,16 @@ const ramp = (v, from, to) => Math.max(0, Math.min(1, (v - from) / (to - from)))
 const FRAMES = [
   ["tamang-lhosar", "tamang-lhosar-004.jpeg", 0, "green", { top: [0, 880], rail: [900, 1000], mid: [1160, 1545], bottom: [1930, 2720] }],
   ["tamu-lhosar", "tamu-lhosar-002 copy.jpeg", 40, "cream", { top: [40, 1050], rail: [962, 970], mid: [1085, 1940], bottom: [1940, 2680] }],
+  // Gurung (Tamu) Lhosar, more pictures (17 Dec 2026): dancers and drummers, and rhododendrons with prayer flags.
+  // The middle of each picture is empty, so the side rail is simply the rows between the top and bottom.
+  ["gurung-lhosar", "gurung-lhosar-005.jpeg", 0, "green", { top: [0, 810], rail: [810, 1920], bottom: [1920, 2720] }],
+  ["gurung-flags", "lhosar-006.jpeg", 0, "green", { top: [0, 1090], rail: [1090, 1690], bottom: [1690, 2720] }],
 ];
 
+// name the frames to cut as arguments; with none, every frame is cut
+const ONLY = process.argv.slice(2);
 for (const [name, file, trim, key, pieces] of FRAMES) {
+  if (ONLY.length && !ONLY.includes(name)) continue;
   const { data, info } = await sharp("images/borders/traditional/" + file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: W, height: H } = info;
   const rgba = Buffer.alloc(W * H * 4, 255);

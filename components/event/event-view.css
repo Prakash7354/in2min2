@@ -3514,4 +3514,17 @@ button.ev-btn { cursor: pointer; }
 .ev-tmuRailB { top: calc(50% + 29.29cqi); bottom: 50.84cqi; }
 .ev-root[data-border="tamu_lhosar"] .ev-dateSide { letter-spacing: 0; font-size: 0.68em; padding-inline: 0.4em; }
 .ev-root[data-border="tamu_lhosar"] .ev-dateSide small { letter-spacing: 0.08em; }
+/* Gurung dancers and Rhododendrons and flags (17 Dec 2026): top, a side rail between, bottom (widths 1248). */
+.ev-root:is([data-border="gurung_lhosar"], [data-border="gurung_flags"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); --side: 11cqi; font-variant-numeric: lining-nums; }
+.ev-root[data-border="gurung_lhosar"] { --bt: 0.34; --bb: 0.34; }
+.ev-gdnTop { top: 0; aspect-ratio: 1248 / 661; background-image: url(/art/frames/gurung-lhosar-top.webp); }
+.ev-gdnBottom { bottom: 0; aspect-ratio: 1248 / 653; background-image: url(/art/frames/gurung-lhosar-bottom.webp); }
+.ev-gdnRail { top: 52.4cqi; bottom: 51.7cqi; background-image: url(/art/frames/gurung-lhosar-rail.webp); }
+.ev-root[data-border="gurung_flags"] { --bt: 0.42; --bb: 0.4; --side: 13cqi; }
+.ev-gfgTop { top: 0; aspect-ratio: 1248 / 889; background-image: url(/art/frames/gurung-flags-top.webp); }
+.ev-gfgBottom { bottom: 0; aspect-ratio: 1248 / 840; background-image: url(/art/frames/gurung-flags-bottom.webp); }
+.ev-gfgRail { top: 70.6cqi; bottom: 66.7cqi; background-image: url(/art/frames/gurung-flags-rail.webp); }
+.ev-root:is([data-border="gurung_lhosar"], [data-border="gurung_flags"]) .ev-dateSide { letter-spacing: 0; font-size: 0.68em; padding-inline: 0.4em; }
+.ev-root:is([data-border="gurung_lhosar"], [data-border="gurung_flags"]) .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root:is([data-border="gurung_lhosar"], [data-border="gurung_flags"]) .ev-kicker { letter-spacing: 0.1em; white-space: nowrap; }
 .ev-root[data-border="tamu_lhosar"] .ev-kicker, .ev-root[data-border="tamang_lhosar"] .ev-kicker { letter-spacing: 0.1em; white-space: nowrap; }

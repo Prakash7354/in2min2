@@ -691,6 +691,19 @@ function lhosarFrame(p: string) {
   };
 }
 
+// Gurung (Tamu) Lhosar, two more pictures (17 Dec 2026): top, one side rail on each side, bottom.
+function gurungFrame(p: string) {
+  return function GurungFrame() {
+    return (
+      <>
+        <span className={`ev-pck ev-${p}Rail`} />
+        <span className={`ev-pck ev-${p}Top`} />
+        <span className={`ev-pck ev-${p}Bottom`} />
+      </>
+    );
+  };
+}
+
 // Dhaka frame (16 Dec 2026): jewelled corners, crests and a side chain drawn in code
 // (scripts/art/dhaka-jewel-frame.mjs), over a fine gold frame.
 function DhakaFrame() {
@@ -1913,6 +1926,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   frangipani: creamFrame("frg"),
   tamang_lhosar: lhosarFrame("tmg"),
   tamu_lhosar: lhosarFrame("tmu"),
+  gurung_lhosar: gurungFrame("gdn"),
+  gurung_flags: gurungFrame("gfg"),
   champagne_fireworks: ChampagneFireworks,
   colour_fireworks: ColourFireworks,
   carved_window: CarvedWindow,

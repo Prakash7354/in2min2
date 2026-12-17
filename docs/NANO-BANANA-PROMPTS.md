@@ -43,3 +43,16 @@ For pictures with a lot of green leaves, change "bright green (#00FF00)" to "bri
 15. Mithila wedding frame: pair of peacocks, lotus pond, bamboo, fine black outline, rich red and yellow. **Use magenta.**
 16. Newari paubha-inspired frame: fine gold line on deep maroon, lotus petal borders and curling vines, no deities or people.
 17. Sayapatri (marigold) and lali gurans (rhododendron) painted in bold gouache, with Himalayan peaks as a thin line at the bottom. **Use magenta.**
+
+## 8. Next batch (17 Dec 2026): kinds that still have no picture border
+Already built from your pictures, so skip: Mithila peacocks, Tihar, Eid lanterns, white lilies, baby moon, birthday cake, spring garden, bougainvillea, frangipani, Tamu (Gurung) Lhosar x3, Tamang Lhosar. Numbers 1-17 above that are not yet done still stand. Every lamp and candle must be lit.
+
+18. **Dashain** (folder: festive). Flat gouache: a red and gold frame with marigold garlands and mango leaves across the top, a small bunch of yellow jamara (barley shoots) and a lit brass lamp in each bottom corner, a thin line of Himalayan peaks at the very bottom. Deep vermilion, saffron and leaf green. No deities, no people. **Use magenta.**
+19. **Teej** (folder: festive). Flat gouache: red and green bangles, a fine mehndi (henna) pattern and red lotus flowers in the top corners, a swing of marigold garlands across the top, tiny gold bells. Deep red, bottle green and gold. No people. **Use magenta.**
+20. **Graduation** (folder: corporate). Restrained fine engraving: a laurel wreath arch across the top and a small scroll with ribbon at the bottom, no caps or faces, deep navy and gold. No flowers.
+21. **Baby shower** (folder: baby). Soft watercolour: small balloons, a stork-free sky of clouds and stars, a tiny wooden rocking horse in each bottom corner, butter yellow, sage, blush and powder blue. **Use magenta.**
+22. **Engagement** (folder: floral). Hand-painted watercolour: two intertwined sprigs of garden roses and eucalyptus meeting at the top, a small spray at the bottom, ivory, dusty rose and sage, a single thin gold line frame. **Use magenta.**
+23. **Anniversary** (folder: floral). Flat gold line art: a pair of lovebirds on a branch with olive leaves at the top, small hanging hearts and tiny stars, deep burgundy and gold, lots of space.
+24. **Buddha Jayanti** (folder: festive). Soft watercolour: lotus flowers, a thin line of prayer flags high on the top, a few lit butter lamps in the bottom corners, saffron, maroon and white. No Buddha figure or face. **Use magenta.**
+
+Gurung (Tamu) Lhosar pictures: no stupas (owner, 17 Dec 2026: they read as Tamang). Keep them neutral.
