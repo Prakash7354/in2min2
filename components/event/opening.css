@@ -476,6 +476,8 @@
 .op[data-scene] .op-sky { background: var(--op-scene) center / cover no-repeat, #1d140e; }
 /* a screen wider than tall (laptops, TVs) takes the wide picture of the table when the scene has one */
 @media (min-aspect-ratio: 5/4) { .op[data-scene] .op-sky { background-image: var(--op-scene-wide); } }
+/* A phone picture on the website is tall whatever the window is: it keeps the tall table (17 Dec 2026). */
+.op[data-scene][data-embedded] .op-sky { background-image: var(--op-scene); }
 .op[data-scene] .op-sky::after { background: radial-gradient(ellipse 55% 40% at 50% 50%, rgb(255 220 160 / 0.14), transparent 70%); }
 .op[data-shape="portrait"] .op-head { display: none; }
 .op[data-shape="portrait"] .op-tap { gap: 26px; }
