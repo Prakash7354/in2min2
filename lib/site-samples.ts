@@ -142,6 +142,7 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   "party-own": { title: "Sam’s graduation party", stars: { relation: "", names: "Sam" }, cover: "/site/pt-graduation-close-s.jpg", moreCovers: [], coverFit: "fill",
     body: "Sam has graduated! Join us for food, drinks and a toast to what comes next." },
   "new-year-own": { cover: "/site/pt-newyear-s.jpg", moreCovers: [], coverFit: "fill" },
+  "charity-own": { cover: "/site/pt-charity-s.jpg", moreCovers: [], coverFit: "fill" },
   "corporate-own": { cover: "/site/pt-dinner-hall-s.jpg", moreCovers: [], coverFit: "fill" },
   "community-own": { title: "Tihar evening", cover: "/site/pt-tihar-community-s.jpg", moreCovers: [], coverFit: "fill",
     body: "Lights, marigolds and sel roti. Join the community for an evening of Tihar together." },
