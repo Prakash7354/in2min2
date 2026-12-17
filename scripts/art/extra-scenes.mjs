@@ -40,3 +40,8 @@ for (const [src, name] of [["dahlia", "dahlia"], ["mgcascade", "mgcascade"], ["m
     .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(`public/art/scenes/${name}-table-wide.webp`);
   console.log(`${name}-table-wide.webp`, o.width, o.height, Math.round(o.size / 1024) + " KB");
 }
+
+// Wide Gold balloons table (navy cloth, gold balloons, gifts, cake; owner's picture, 17 Dec 2026).
+const balloonsWide = await sharp("images/photos/painted/balloons-table-wide-002.jpeg").resize(1920, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/balloons-table-wide.webp");
+console.log("balloons-table-wide.webp", balloonsWide.width, balloonsWide.height, Math.round(balloonsWide.size / 1024) + " KB");
