@@ -1023,7 +1023,7 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
     fxColours: { petals: ["#FFD9DF", "#F4A3B5", "#E0617F", "#C23B5E", "#F8C1CB", "#9E2748"] } },
   birthday_blooms: { file: "/art/scenes/birthday-table.webp", sprig: "/art/scenes/birthday-sprig.webp", dark: true, fx: ["confetti", "sparkle", "glow"],
     fxColours: { confetti: ["#B0185A", "#F26B4F", "#F2B632", "#2BA5C4", "#E2487E", "#D9B35F", "#FFFFFF"] } },
-  blue_garden: { file: "/art/scenes/bluegarden-table.webp", sprig: "/art/scenes/bluegarden-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+  blue_garden: { file: "/art/scenes/bluegarden-table.webp", wide: "/art/scenes/bluegarden-table-wide.webp", sprig: "/art/scenes/bluegarden-sprig.webp", dark: true, fx: ["petals", "glow", "sparkle"],
     fxColours: { petals: ["#1B3F8F", "#3E6BC4", "#9DB9E3", "#F4F7FB", "#2A55B0", "#D9B35F"] } },
   bubbly_blooms: { file: "/art/scenes/peony-table.webp", wide: "/art/scenes/peony-table-wide.webp", sprig: "/art/scenes/peony-sprig.webp", dark: true, fx: ["sparkle", "glow", "confetti"],
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#8E1426", "#C9A8E0", "#FFFFFF", "#B0185A"] } },
@@ -1045,11 +1045,13 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
 // Shared tables for designs and kinds that have no scene of their own (17 Dec 2026: before this, their portrait
 // envelope stood on a plain cream screen). The dinner table has champagne, so it is never given to the Nepali
 // family rites (Bratabandha, ceremonies), community evenings, melas, weddings, birthdays or parties.
-const DINNER: EnvelopeScene = { file: "/art/scenes/dinner-table.webp", dark: true, fx: ["sparkle", "glow"] };
+const DINNER: EnvelopeScene = { file: "/art/scenes/dinner-table.webp", wide: "/art/scenes/dinner-table-wide.webp", dark: true, fx: ["sparkle", "glow"] };
 Object.assign(ENVELOPE_SCENES, {
-  corporate: DINNER, "new-year": DINNER,
-  reunion: { file: "/art/scenes/reunion-table.webp", dark: false, fx: ["glow", "sparkle"] },
-  sport: { file: "/art/scenes/football-table.webp", dark: true, fx: ["confetti", "sparkle"],
+  corporate: DINNER,
+  "new-year": { file: "/art/scenes/newyear-table.webp", dark: true, fx: ["sparkle", "confetti", "glow"],
+    fxColours: { confetti: ["#D9B35F", "#F2D58A", "#C9CED6", "#FFFFFF", "#B8862B", "#8FA3C7"] } },
+  reunion: { file: "/art/scenes/reunion-table.webp", wide: "/art/scenes/reunion-table-wide.webp", dark: false, fx: ["glow", "sparkle"] },
+  sport: { file: "/art/scenes/football-table.webp", wide: "/art/scenes/football-table-wide.webp", dark: true, fx: ["confetti", "sparkle"],
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#1B2A4A", "#FFFFFF", "#B8862B", "#2C3E66"] } },
   // spread round so one table doesn't show everywhere (owner, 17 Dec 2026)
   engagement: ENVELOPE_SCENES.blush_rose, anniversary: ENVELOPE_SCENES.blue_garden,
@@ -1062,7 +1064,7 @@ Object.assign(ENVELOPE_SCENES, {
 });
 // Tables chosen by the colour set, between the border's and the kind's (17 Dec 2026): the Emerald & gold
 // wedding shares its Imperial gold frame with Heirloom ivory, so its colours pick the table.
-const EMERALD_TABLE: EnvelopeScene = { file: "/art/scenes/emerald-table.webp", dark: true, fx: ["petals", "glow", "sparkle"],
+const EMERALD_TABLE: EnvelopeScene = { file: "/art/scenes/emerald-table.webp", wide: "/art/scenes/emerald-table-wide.webp", dark: true, fx: ["petals", "glow", "sparkle"],
   fxColours: { petals: ["#FFFFFF", "#F4F1E6", "#E9E2CC", "#D9B35F", "#F8F4EA", "#CFE3D4"] } };
 const PALETTE_SCENES: Record<string, EnvelopeScene> = { emerald_foil: EMERALD_TABLE };
 export const envelopeSceneOf = (border: string | null | undefined, typeKey: string | null | undefined, palette?: string | null): EnvelopeScene | undefined =>

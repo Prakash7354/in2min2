@@ -52,3 +52,13 @@ for (const name of ["rosebub", "blush"]) {
     .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(`public/art/scenes/${name}-table-wide.webp`);
   console.log(`${name}-table-wide.webp`, o.width, o.height, Math.round(o.size / 1024) + " KB");
 }
+
+// Wide Blue garden, dinner, emerald, football and reunion tables, and the tall New Year table (owner's pictures, 17 Dec 2026).
+for (const name of ["bluegarden", "dinner", "emerald", "football", "reunion"]) {
+  const o = await sharp(`images/photos/painted/${name}-table-wide-002.jpeg`).resize(1920, null, { kernel: "lanczos3" })
+    .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(`public/art/scenes/${name}-table-wide.webp`);
+  console.log(`${name}-table-wide.webp`, o.width, o.height, Math.round(o.size / 1024) + " KB");
+}
+const ny = await sharp("images/photos/painted/newyear-table-001.jpeg").resize(1080, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/newyear-table.webp");
+console.log("newyear-table.webp", ny.width, ny.height, Math.round(ny.size / 1024) + " KB");
