@@ -22,3 +22,8 @@ for (const [src, name] of [["emerald-velvet-table-001", "emerald-table"], ["foot
     .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(`public/art/scenes/${name}.webp`);
   console.log(`${name}.webp`, o.width, o.height, Math.round(o.size / 1024) + " KB");
 }
+
+// Reunion: warm teak, old photographs, letters, a camera, tea and a lit lantern (owner's picture, 17 Dec 2026).
+const reunion = await sharp("images/photos/painted/reunion-table-001.jpeg").resize(1080, null, { kernel: "lanczos3" })
+  .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/reunion-table.webp");
+console.log("reunion-table.webp", reunion.width, reunion.height, Math.round(reunion.size / 1024) + " KB");

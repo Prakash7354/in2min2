@@ -1047,7 +1047,8 @@ export const ENVELOPE_SCENES: Record<string, EnvelopeScene> = {
 // family rites (Bratabandha, ceremonies), community evenings, melas, weddings, birthdays or parties.
 const DINNER: EnvelopeScene = { file: "/art/scenes/dinner-table.webp", dark: true, fx: ["sparkle", "glow"] };
 Object.assign(ENVELOPE_SCENES, {
-  corporate: DINNER, reunion: DINNER, "new-year": DINNER,
+  corporate: DINNER, "new-year": DINNER,
+  reunion: { file: "/art/scenes/reunion-table.webp", dark: false, fx: ["glow", "sparkle"] },
   sport: { file: "/art/scenes/football-table.webp", dark: true, fx: ["confetti", "sparkle"],
     fxColours: { confetti: ["#D9B35F", "#F2D58A", "#1B2A4A", "#FFFFFF", "#B8862B", "#2C3E66"] } },
   // spread round so one table doesn't show everywhere (owner, 17 Dec 2026)
