@@ -163,7 +163,7 @@ function designDraft(id: string): Draft | null {
   // the words are made from the person's own name and age (not Sagar's), then the card's own invitation line
   const base: Draft = body ? { ...mine, copy: { ...suggestedWords(mine), card_invite_body: body } } : mine;
   // kinds whose own look is a new rich design wear it in the gallery; the others keep their hand-made sample
-  const fresh = ["ceremony", "bratabandha", "community", "charity"].includes(dsg.kind);
+  const fresh = ["ceremony", "bratabandha", "community", "charity", "mela"].includes(dsg.kind);
   return id.endsWith("-own") && !fresh ? base : { ...applyLook(base, dsg.look), backdrop: undefined, ...(card.photoStyle ? { photoStyle: card.photoStyle } : {}) };
 }
 
