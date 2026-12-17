@@ -40,7 +40,9 @@ export function GuestDemoButton({ data, title, className, label, lang = "en", ch
             </div>
           )}
           {step === "envelope" && (
-            <Opening data={{ ...data, envelope: true }} title={title} to="Maya & family" id="site-demo" preview={() => setStep("page")} />
+            // the tall envelope on the design's own table, as in the gallery (owner, 17 Dec 2026: the landscape one sat on a
+            // plain cream screen in the hero's "See what your guests get"); memorials keep their calm envelope
+            <Opening data={{ ...data, envelope: true, envShape: data.envShape || "portrait" }} title={title} to="Maya & family" id="site-demo" preview={() => setStep("page")} />
           )}
         </div>
       )}
