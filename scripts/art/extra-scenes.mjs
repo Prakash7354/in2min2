@@ -62,3 +62,8 @@ for (const name of ["bluegarden", "dinner", "emerald", "football", "reunion"]) {
 const ny = await sharp("images/photos/painted/newyear-table-001.jpeg").resize(1080, null, { kernel: "lanczos3" })
   .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile("public/art/scenes/newyear-table.webp");
 console.log("newyear-table.webp", ny.width, ny.height, Math.round(ny.size / 1024) + " KB");
+for (const [name, src] of [["birthday", "birthday-table-wide-003"], ["lanterns", "lanterns-table-wide-004"]]) {
+  const o = await sharp(`images/photos/painted/${src}.jpeg`).resize(1920, null, { kernel: "lanczos3" })
+    .webp({ quality: 62, effort: 6, smartSubsample: true }).toFile(`public/art/scenes/${name}-table-wide.webp`);
+  console.log(`${name}-table-wide.webp`, o.width, o.height, Math.round(o.size / 1024) + " KB");
+}
