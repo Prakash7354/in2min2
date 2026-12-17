@@ -137,3 +137,9 @@ The first child's birthday and 30th birthday pictures were too busy in the small
 
 37. **Graduation (closer)** → save as `graduation-close-001.jpeg`. A young graduate seen from the side and a little behind, in a navy gown and mortarboard with a gold tassel, smiling and holding a rolled diploma tied with a ribbon up to the sky. Behind, softly blurred, an old stone university building, green trees and one or two caps in the air. Blue sky, navy, cream and gold colours, bright morning light.
 38. **Tihar (closer)** → save as `tihar-close-001.jpeg`. A young woman in a red and gold sari seen from the side, kneeling on a doorstep, gently lighting a row of clay diyas with a small flame, a marigold garland over the doorway above her. Warm diya light on her face and hands. Behind, softly blurred, a dusk-blue evening and a few more lit lamps. Deep red, marigold orange, gold and soft blue colours, glowing but bright, not dark. Every diya lit.
+
+## Football border, premium (17 Dec 2026; folder: sport)
+
+The football card had empty space top and bottom beside the painted borders. Use **magenta** (#FF00FF), not green, because the art has a green pitch. Save as `images/borders/sport/football-premium-001.jpeg`.
+
+39. A premium sports invitation border in navy, white and gold. At the top: an elegant gold laurel wreath arching across, with a classic leather football at its centre, two crossed gold pennant flags and three small gold stars. At the bottom: a strip of striped green pitch curving gently, a gold trophy cup in the middle with laurel sprigs either side, and a few white chalk-line curves. Fine gold lines run down each side. Painted like luxury illustrated stationery, crisp and rich, deep navy and warm gold, not cartoon.
