@@ -56,3 +56,29 @@ Already built from your pictures, so skip: Mithila peacocks, Tihar, Eid lanterns
 24. **Buddha Jayanti** (folder: festive). Soft watercolour: lotus flowers, a thin line of prayer flags high on the top, a few lit butter lamps in the bottom corners, saffron, maroon and white. No Buddha figure or face. **Use magenta.**
 
 Gurung (Tamu) Lhosar pictures: no stupas (owner, 17 Dec 2026: they read as Tamang). Keep them neutral.
+
+## Example photos with painted people (17 Dec 2026)
+
+For the photo space on cards (website samples and the builder's example card only, until a host adds their own). These are **paintings, not photographs**: nobody can mistake them for a real guest, and they match the painted borders. One picture per prompt; save in `images/photos/painted/`, named by occasion.
+
+**Start every prompt with this:**
+
+> Portrait 3:4, highest resolution. A soft watercolour and gouache painting, the style of a luxury illustrated wedding stationery card. Clearly a painting, not a photograph. Warm, gentle light. No words, letters, numbers, logos, signature or watermark. Keep faces soft and simple, seen from the side, from behind or at a distance, so no one looks like a real person. Nothing important near the edges (the picture is cut into an arch). Background a soft painted scene, not a flat colour.
+
+**Then add one of these:**
+
+1. **Wedding.** A bride and groom seen from behind, walking hand in hand under a floral arch towards a garden, her veil and his suit catching the light.
+2. **Wedding, South Asian.** A bride in a red lehenga and a groom in an ivory sherwani, seen from the side, holding hands among marigold garlands, faces turned towards each other.
+3. **Engagement.** Close-up of two hands, one placing a ring on the other, a few rose petals around, no faces.
+4. **Anniversary.** An older couple seen from behind, walking arm in arm along a path lined with trees in autumn colours.
+5. **Birthday, grown-up.** A table with a cake and lit candles, champagne glasses, balloons, and friends at a distance raising their glasses, faces blurred by the light.
+6. **Birthday, child.** A small child seen from behind blowing out lit candles on a cake, balloons and bunting, parents' hands clapping at the edges.
+7. **Pasni / naming.** A baby seen from behind sitting on a soft cushion among marigolds and a brass plate, a parent's hands nearby.
+8. **Family festival.** A family at a distance lighting rows of lit diyas on a doorstep at dusk, silhouettes against warm lamplight.
+9. **Community.** A crowd at a distance at an evening cultural show, silhouettes, a lit stage, strings of lights.
+10. **Graduation.** Graduates seen from behind tossing their caps into a blue sky.
+11. **Corporate.** A long dinner table at a distance, candles and glasses, guests as soft silhouettes in an elegant hall.
+
+**Never for memorials:** a memorial keeps flowers, a lit candle or a landscape, never people.
+
+Mix ages, skin tones and dress across the set, and make a second version of 1, 5 and 6 with a different couple or family, so no one culture is the default.
