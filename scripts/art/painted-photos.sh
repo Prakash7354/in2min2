@@ -21,3 +21,4 @@ make birthday-30-close-001 pt-birthday-30-close
 make graduation-close-001 pt-graduation-close
 make musical-show-001 pt-mela-stage
 make tihar-community-close-001 pt-tihar-community
+make dinner-party-001 pt-dinner-hall
