@@ -125,7 +125,7 @@ const wedding = (names: string, cover: string, venueName: string, body: string, 
 });
 const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   "wedding-heirloom": wedding("Emma & James", "/site/pt-wedding-arch-s.jpg", "Hartwell House, Aylesbury", "With joy in our hearts, we invite you to celebrate our wedding with us."),
-  "wedding-blush-rose": wedding("Olivia & Ethan", "/site/wd-wheat-embrace-s.jpg", "The Walled Garden, Hartley Park", "Please join us as we say “I do”. Dinner, dancing and a day to remember."),
+  "wedding-blush-rose": wedding("Olivia & Ethan", "/site/pt-wedding-blush-s.jpg", "The Walled Garden, Hartley Park", "Please join us as we say “I do”. Dinner, dancing and a day to remember."),
   "wedding-crimson-dahlia": wedding("Anjali & Arjun", "/site/pt-wedding-marigold-s.jpg", "Ashdown Manor", "We are getting married, and we would love you to be there with us."),
   "wedding-blue-garden": wedding("Hannah & Leo", "/site/wd-field-asian-s.jpg", "The Orchard Barn", "Together with our families, we invite you to celebrate our wedding."),
   "wedding-emerald": wedding("Isabella & Marco", "/site/wd-cornfield-couple-s.jpg", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
