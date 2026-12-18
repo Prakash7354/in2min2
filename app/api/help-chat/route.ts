@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   if (typeof turns === "string") return reply(turns, 400);
 
   const allowed = await takeQuestion(request);
-  if (allowed === "slow") return reply(`You've asked a lot just now. Please wait a few minutes, or ${CONTACT.toLowerCase()}`, 429);
+  if (allowed === "slow") return reply(`You've asked a lot just now. Please wait a few minutes, or use Talk to a person to write to us.`, 429);
   if (allowed === "busy") return reply(`The helper is very busy today. ${CONTACT}`, 429);
   if (allowed === "error") return reply(`The helper isn't available just now. ${CONTACT}`, 503);
 

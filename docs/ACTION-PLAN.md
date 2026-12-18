@@ -1,8 +1,50 @@
 # Your action plan
 
-*For Prakash. Updated 16 November 2026. The full plan is `docs/CONCEPT.md`.*
+*For Prakash. Updated 18 December 2026. The full plan is `docs/CONCEPT.md`.*
 
 Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks different from the steps, describe what you see. **Never paste a secret key into the chat or any file.**
+
+---
+
+## Now (18 December 2026)
+
+This is the current list. Everything under "Earlier notes" further down is kept for reference.
+
+### 1. Check on your phone and TV
+
+- [ ] **One full test event:** publish, reply, add photos, show on a real TV, then the thank-you page.
+- [ ] **WhatsApp previews:** send yourself an invitation, an announcement and the photo link.
+- [ ] **Newer card borders:** try a few in the border picker on your phone.
+- [ ] **Help chat:** in2min2.com/help › **Ask AI**: a how-to question, then a refund question (it should offer **Talk to a person**).
+- [ ] **Test with 5 people** who haven't seen the app (steps in "Earlier notes", item 1).
+
+### 2. Before 31 January 2027
+
+- [ ] **Decide what happens after the free festive offer ends:** the website and sharing picture wording must change.
+- [ ] **Decide on payments:** build Stripe, or stay free for longer. It needs the "start my page now" tick box, and a solicitor should check the refund wording.
+
+### 3. Before opening sign-ups
+
+- [ ] **ICO:** pay the fee and send the registration number (you have a plan for this).
+- [ ] **Business address** to show on the privacy page.
+- [ ] **Practise restoring a backup** (Claude Code; no record it was ever done).
+- [ ] **Google budget alert** of about £5 a month (Google Cloud › Billing › Budgets & alerts), if not set.
+- [ ] **Replace the Anthropic key by 15 March 2027.**
+- [ ] Then switch Supabase's **Allow new users to sign up** back on.
+
+### 4. Speed (Claude Code)
+
+- [ ] Measure page speed and accessibility; make the website pictures smaller (WebP).
+
+### 5. Later
+
+- [ ] Inviting a co-host.
+- [ ] Diet labels on dishes; captions under the Welcome photos.
+- [ ] Gifts (in2min2 never holds money), account deletion, door check-in.
+- [ ] Home page extras in `docs/PLAN-messaging.md`, and more languages.
+- [ ] Printing from Safari (not solved; hosts are told to use Chrome).
+
+**Already working (checked 18 December):** nightly backups, alert emails, automatic deletion, host emails, the AI writer and the database.
 
 ---
 
@@ -20,7 +62,7 @@ Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks diff
 - [x] First phone test, and your notes from it built (14 Nov).
 - [x] Festive launch confirmed; fee rules, memorial rule and your details given for the drafts; the 3 yellow boxes answered (refunds, booking fee back on cancellation, accounts deleted after 2 years unused) (14 Nov).
 
-## Now
+## Earlier notes (kept for reference; the list at the top is current)
 
 - [ ] **Help chat (15 Dec 2026): LIVE (0031 run, switched on).** Check on your phone: in2min2.com/help › orange **Ask AI** button: a how-to question, then a refund question (it should offer **Talk to a person**, which opens the contact form already filled in). To give the chat its own spending limit: Anthropic console › Settings › Workspaces › add workspace "in2min2-help-chat" › set its monthly limit (about £3) › in that workspace create an API key › tell Claude Code "help key created" and run `npx wrangler secret put ANTHROPIC_HELP_KEY` (paste the key). Replace that key by the same 90-day date as the writer's.
 
@@ -28,7 +70,7 @@ Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks diff
 
 - [ ] **Anthropic key (created 15 Dec 2026): replace it by 15 March 2027** (every 90 days). 1. console.anthropic.com › Settings › API keys › create a new key. 2. Tell Claude Code "new key made"; it gives you the one `wrangler secret put` command. 3. Test the writer. 4. Delete the old key in the console. Credit limit £10 a month, auto-reload off. The key is **not yet stored in the Worker**: that is the next step.
 
-- [ ] **Automatic deletion (14 Dec 2026): practice mode.** 1. Run [0027_data_cleanup.sql](../supabase/migrations/0027_data_cleanup.sql): open it on your Mac, select everything (Cmd+A), copy (Cmd+C). Supabase › your project › **SQL Editor** › **New query** › paste › **Run** ("Success. No rows returned"). 2. Tell Claude Code to push. 3. Next morning, read the email "in2min2: data clean-up". 4. If the list looks right, say "switch deletion on" (before 23 December).
+- [x] **✓ Done 14 Dec (switched on). Automatic deletion.** 1. Run [0027_data_cleanup.sql](../supabase/migrations/0027_data_cleanup.sql): open it on your Mac, select everything (Cmd+A), copy (Cmd+C). Supabase › your project › **SQL Editor** › **New query** › paste › **Run** ("Success. No rows returned"). 2. Tell Claude Code to push. 3. Next morning, read the email "in2min2: data clean-up". 4. If the list looks right, say "switch deletion on" (before 23 December).
 
 - [x] **✓ Done 22 Nov (0014 run).** **Food needs on the reply form (22 Nov).** Built: guests can tick Vegetarian, Vegan, Halal, Gluten-free, Nut allergy or Dairy-free when they reply (optional; only the hosts see them). Replies shows the totals for the caterer, and "Copy the list" includes them. Hosts can switch it off in Settings (it starts off for memorials). **To make it save, run the database file [0014_food_needs.sql](../supabase/migrations/0014_food_needs.sql):** open it on your Mac, select everything (Cmd+A), copy (Cmd+C). Supabase › your project › **SQL Editor** › **New query** › paste › **Run**. You should see "Success. No rows returned." Tell Claude Code. Until then the question shows but the ticks aren't kept.
 
@@ -70,7 +112,7 @@ Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks diff
 
 **You (in this order):**
 1. [x] **✓ Done 20 Nov (checked live: the festive plan is there, until 1 February).** Run the database file [0013_festive_launch.sql](../supabase/migrations/0013_festive_launch.sql): open it on your Mac, select everything (Cmd+A), copy (Cmd+C). Supabase › your project › **SQL Editor** › **New query** › paste › **Run**. You should see "Success. No rows returned." Tell Claude Code.
-2. [ ] **Backups and alert emails (found 20 Nov: the Worker can't see its two secrets, so no backup has run and no alert could be sent).** Add them again, as *runtime* secrets:
+2. [x] **✓ Done (backups running, checked 18 Dec). Backups and alert emails (found 20 Nov: the Worker can't see its two secrets, so no backup has run and no alert could be sent).** Add them again, as *runtime* secrets:
    1. Cloudflare dashboard › **Workers & Pages** › **in2min2** › **Settings**.
    2. Find the section called **Variables and Secrets** (not "Build" › "Variables and secrets", which is a different place used only while building).
    3. If `SUPABASE_SECRET_KEY` or `ALERT_EMAIL` is listed there as **Text**, delete it.
@@ -80,7 +122,7 @@ Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks diff
 3. [x] **Approved 20 Nov, subject to the ICO number and address.** Approve the three drafts ([Privacy](https://in2min2.com/privacy), [Terms](https://in2min2.com/terms), [Prices](https://in2min2.com/pricing)): read them, then tell Claude Code "approve the drafts".
 4. [ ] **ICO:** pay the data protection fee (ico.org.uk › "pay the data protection fee" › Tier 1, £47) and send Claude Code the registration number.
 5. [ ] **Business address:** send Claude Code the address to show (a virtual address keeps your home off the public register).
-6. [ ] **Gemini paid tier:** Google AI Studio › your project › **Billing** › set up billing, so guests' details are covered by Google's paid terms (the free tier may use what's sent to improve their models).
+6. [x] **✓ Done 15 Dec. Gemini paid tier:** Google AI Studio › your project › **Billing** › set up billing, so guests' details are covered by Google's paid terms (the free tier may use what's sent to improve their models).
 7. [ ] Then Claude Code removes "Draft", puts in the ICO number and address, and the site is ready to share.
 
 
@@ -216,7 +258,7 @@ The classic builder stays at **in2min2.com/builder** until you're happy with the
 15. Optional, on a laptop: open the **TV wheel** (or the **TV slideshow**) from the same window, press **Full screen**, then add a photo from her phone. Within 15 seconds it arrives with **New**. In the Photos window, tap a photo › **Make it a favourite**: it comes round more often, marked **Host's pick**.
 16. Tell Claude Code what worked and what didn't. If a screen shows **"Details for Claude Code:"**, copy that line.
 
-### [ ] 3. Approve the three drafts (10 minutes)
+### [x] 3. Approve the three drafts (10 minutes)
 
 Everything you decided is now in them, and the yellow boxes are gone. The ICO number says "to be provided at launch".
 - [Privacy notice](https://in2min2.com/privacy)
@@ -254,8 +296,8 @@ When you're happy, tell Claude Code **"approve the drafts"**. It removes the "Dr
 
 **Claude Code will remind you when we reach testing with real people (owner, 17 Nov):**
 - [ ] Register with the ICO (data protection fee) and add a business address for the privacy page.
-- [ ] Turn on Google AI (Gemini) billing, so guests' details are covered by the paid terms.
-- [ ] Approve the legal drafts.
+- [x] Turn on Google AI (Gemini) billing, so guests' details are covered by the paid terms.
+- [x] Approve the legal drafts.
 - [ ] Then watch Supabase and Cloudflare R2 use against user numbers, and move to paid plans only when the numbers say so.
 
 - [ ] **4. A virtual business address for GoChuchuro.** For now your home address is on the drafts, as you chose. When you have a virtual address, send it to Claude Code and it's swapped in everywhere. It also keeps your home off the ICO's public register.

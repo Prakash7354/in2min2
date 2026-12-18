@@ -140,18 +140,24 @@ async function hourly(env, at, ctx) {
   if (at.getUTCHours() >= 8 && state.noticeDay !== day) {
     const r = await sendNotices(env, at, state).catch((e) => ({ failed: `Host emails FAILED: ${e?.message ?? e}` }));
     if (r.failed) { if (state.noticeAlertDay !== day) { lines.push(r.failed); state.noticeAlertDay = day; } }
-    else { state.noticeDay = day; state.lastNotices = { at: at.toISOString(), mode: r.mode, sent: r.sent }; }
+    else {
+      state.noticeDay = day; state.lastNotices = { at: at.toISOString(), mode: r.mode, sent: r.sent };
+      if (r.problems) lines.push(`Some host emails were refused:\n${r.problems.join("\n")}`);
+    }
   }
 
   // 2d. Welcome email to anyone new, every hour (so it arrives soon after signing in).
   {
     const r = await sendWelcomes(env, at, state).catch((e) => ({ failed: `Welcome emails FAILED: ${e?.message ?? e}` }));
-    if (r.failed && state.welcomeAlertDay !== day) { lines.push(r.failed); state.welcomeAlertDay = day; }
+    const said = r.failed ?? (r.problems && `Some welcome emails were refused:\n${r.problems.join("\n")}`);
+    if (said && state.welcomeAlertDay !== day) { lines.push(said); state.welcomeAlertDay = day; }
   }
 
   // 2e. Tell search engines about new, changed or removed public pages (worker/indexnow.js).
   // Nothing is sent unless the sitemap differs from what was last accepted.
-  try {
+  // Once a day at most: sending the same list every hour after a refusal only earns more refusals.
+  if (state.indexDay !== day) try {
+    state.indexDay = day;
     const res = await app.fetch(new Request("https://in2min2.com/sitemap.xml"), env, ctx);
     if (!res.ok) throw new Error(`the sitemap said ${res.status}`);
     const r = await indexNow(await res.text(), state.indexPages ?? {});
@@ -307,6 +313,9 @@ async function resend(env, to, subject, text) {
   return r ? `${r.status} ${(await r.text()).slice(0, 160)}` : "no answer from Resend";
 }
 
+// Resend says 400 or 422 when it won't take this one email; anything else (limits, outage) affects them all.
+const onlyThisOne = (res) => /^(400|422) /.test(res);
+
 // Which hosts are due an email (worker/notices.js), and sending it.
 async function sendNotices(env, at, state) {
   const mode = env.NOTICE_EMAILS === "on" ? "on" : env.NOTICE_EMAILS === "off" ? "off" : "test";
@@ -316,11 +325,18 @@ async function sendNotices(env, at, state) {
   if (mode === "test" && !env.ALERT_EMAIL) return { failed: "Host emails (test) skipped: ALERT_EMAIL isn't set. FAILED" };
   const headers = { apikey: key, "content-type": "application/json", ...(key.startsWith("eyJ") ? { authorization: `Bearer ${key}` } : {}) };
   const cols = "id,owner_id,title,short_code,is_private,timezone,published_at,hosting_until,closed_at,status,is_demo,live_email_at,end_email_at";
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/events?select=${cols}&status=eq.published&is_demo=eq.false&closed_at=is.null&hosting_until=gt.${encodeURIComponent(at.toISOString())}&or=(live_email_at.is.null,end_email_at.is.null)&order=hosting_until&limit=200`, { headers });
-  if (!r.ok) return { failed: `Host emails FAILED: the database said ${r.status} when listing events.${r.status === 400 ? " Has supabase/migrations/0021_host_notices.sql been run?" : ""}` };
-  const due = dueNotices(await r.json(), at.getTime()).slice(0, 30);   // a day's cap, well inside Resend's free limit
+  const rows = [];
+  for (let from = 0; from < 10_000; from += 1000) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/events?select=${cols}&status=eq.published&is_demo=eq.false&closed_at=is.null&hosting_until=gt.${encodeURIComponent(at.toISOString())}&or=(live_email_at.is.null,end_email_at.is.null)&order=hosting_until,id&limit=1000&offset=${from}`, { headers });
+    if (!r.ok) return { failed: `Host emails FAILED: the database said ${r.status} when listing events.${r.status === 400 ? " Has supabase/migrations/0021_host_notices.sql been run?" : ""}` };
+    const page = await r.json();
+    rows.push(...page);
+    if (page.length < 1000) break;
+  }
+  const due = dueNotices(rows, at.getTime()).slice(0, 30);   // a day's cap, well inside Resend's free limit
   state.noticeTest ??= {};
   let sent = 0;
+  const problems = [];
   for (const { event: e, kind } of due) {
     const tag = `${e.id}:${kind}`;
     if (mode === "test" && state.noticeTest[tag]) continue;
@@ -331,16 +347,22 @@ async function sendNotices(env, at, state) {
     const res = mode === "on"
       ? await resend(env, to, m.subject, m.text)
       : await resend(env, env.ALERT_EMAIL, `[TEST: would go to ${to}] ${m.subject}`, m.text);
-    if (res !== true) return { failed: `Host emails FAILED after ${sent} sent: Resend said ${res}` };
+    if (res !== true) {
+      if (!onlyThisOne(res)) return { failed: `Host emails FAILED after ${sent} sent: Resend said ${res}` };
+      problems.push(`event ${e.id}: ${res}`);
+      continue;
+    }
     sent++;
     if (mode === "test") { state.noticeTest[tag] = at.toISOString().slice(0, 10); continue; }
     // Recorded only once the email has gone, so a failure is tried again tomorrow.
-    await fetch(`${SUPABASE_URL}/rest/v1/events?id=eq.${e.id}`, {
+    const noted = await fetch(`${SUPABASE_URL}/rest/v1/events?id=eq.${e.id}`, {
       method: "PATCH", headers: { ...headers, prefer: "return=minimal" },
       body: JSON.stringify(kind === "live" ? { live_email_at: at.toISOString() } : { end_email_at: at.toISOString() }),
     });
+    // Not recorded would mean the same email again, so stop and say so.
+    if (!noted.ok) return { failed: `Host emails FAILED: an email went but couldn't be recorded (database said ${noted.status}).` };
   }
-  return { mode, sent };
+  return { mode, sent, ...(problems.length ? { problems } : {}) };
 }
 
 // A welcome to each account made in the last 3 days that hasn't had one. "Had one" is
@@ -362,6 +384,7 @@ async function sendWelcomes(env, at, state) {
   }
   state.welcomeTest ??= {};
   const m = composeWelcome();
+  const problems = [];
   for (const u of fresh.slice(0, 20)) {
     if (mode === "test") {
       if (state.welcomeTest[u.id]) continue;
@@ -371,12 +394,17 @@ async function sendWelcomes(env, at, state) {
       continue;
     }
     const res = await resend(env, u.email, m.subject, m.text);
-    if (res !== true) return { failed: `Welcome emails FAILED: Resend said ${res}` };
-    await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${u.id}`, {
+    if (res !== true) {
+      if (!onlyThisOne(res)) return { failed: `Welcome emails FAILED: Resend said ${res}` };
+      problems.push(`account ${u.id}: ${res}`);
+    }
+    // Recorded for a refused address too, so it isn't tried every hour.
+    const noted = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${u.id}`, {
       method: "PUT", headers, body: JSON.stringify({ user_metadata: { ...(u.user_metadata ?? {}), welcomed_at: at.toISOString() } }),
     });
+    if (!noted.ok) return { failed: `Welcome emails FAILED: an email went but couldn't be recorded (accounts said ${noted.status}).` };
   }
-  return {};
+  return problems.length ? { problems } : {};
 }
 
 async function listErrors(env) {

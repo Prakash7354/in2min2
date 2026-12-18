@@ -3063,6 +3063,8 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border="crimson_dahlia"] .ev-heroBody { --bt: 0.6; --bb: 0.42; padding-inline: 14cqi; } /* the page has room: the words start below the ferns */
 /* the column is narrower than Blush rose's (the ferns), so the day and month are set a little tighter */
 .ev-root[data-border="crimson_dahlia"] .ev-dateSide { letter-spacing: 0.07em; padding-inline: 0.6em; }
+/* Blush rose: the same, so WEDNESDAY doesn't run into the day number (18 Dec 2026). */
+.ev-root[data-border="blush_rose"] .ev-dateSide { letter-spacing: 0.04em; padding-inline: 0.4em; font-size: 0.78em; }
 .ev-root[data-border="crimson_dahlia"] .ev-cdhBottom { left: auto; width: 94%; }
 
 /* Small notes (the host's note, "coming soon") sit with the section above them instead of getting

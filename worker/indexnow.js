@@ -9,7 +9,10 @@
 
 export const INDEXNOW_KEY = "3322de28c77f131c38c3cca90ab62870";
 const SITE = "https://in2min2.com";
-const ENDPOINT = "https://api.indexnow.org/indexnow";
+// The same list reaches the same search engines through either address. The
+// second is tried when the first refuses (it often answers 429 to Cloudflare's
+// shared addresses).
+const ENDPOINTS = ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"];
 
 // { address: lastmod } from the sitemap's XML.
 export function sitemapPages(xml) {
@@ -36,13 +39,15 @@ export async function indexNow(sitemap, before, send = fetch) {
   if (!Object.keys(pages).length) throw new Error("the sitemap listed no pages");
   const urls = changedPages(before, pages);
   if (urls.length) {
-    const r = await send(ENDPOINT, {
-      method: "POST",
-      headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ host: "in2min2.com", key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: urls }),
-    });
-    // 200 received; 202 received, key still being checked.
-    if (r.status !== 200 && r.status !== 202) throw new Error(`IndexNow said ${r.status}`);
+    const body = JSON.stringify({ host: "in2min2.com", key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: urls });
+    const said = [];
+    for (const endpoint of ENDPOINTS) {
+      const r = await send(endpoint, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body });
+      // 200 received; 202 received, key still being checked.
+      if (r.status === 200 || r.status === 202) return { pages, sent: urls.length };
+      said.push(`${new URL(endpoint).hostname} said ${r.status}`);
+    }
+    throw new Error(said.join(", "));
   }
   return { pages, sent: urls.length };
 }
