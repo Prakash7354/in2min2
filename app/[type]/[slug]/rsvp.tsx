@@ -13,6 +13,7 @@ import { Icon } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { FOOD_NEEDS, foodLabel, foodNeedsOf, type FoodNeed } from "@/lib/catalog";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
+import { problem } from "@/lib/page-crash";
 
 type Status = "attending" | "maybe" | "declined";
 type Saved = { token: string; name: string; status: Status | "waitlist"; partySize: number; note: string; food?: FoodNeed[]; gift?: boolean };
@@ -103,7 +104,7 @@ export function Rsvp({ type, slug, token, guestName, guestReply, sensitive, host
       });
       const body = await res.json().catch(() => null) as { ok?: boolean; reason?: string; status?: Saved["status"]; token?: string; name?: string; party_size?: number; message?: string; code?: string } | null;
       if (!res.ok || !body) {
-        setError(`Replies aren't open just yet. Please try again later. (Details for Claude Code: ${res.status} ${body?.code ?? ""} ${body?.message ?? ""})`);
+        setError(problem("Your reply couldn’t be sent. Please try again in a minute.", `reply ${res.status} ${body?.code ?? ""} ${body?.message ?? ""}`));
         return;
       }
       if (!body.ok) { setError(MESSAGES[body.reason ?? ""] ?? "Something went wrong. Please try again."); return; }

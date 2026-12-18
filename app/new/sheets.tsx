@@ -36,6 +36,7 @@ import { ProgrammePreview } from "./programme-preview";
 import { InstallRow } from "./install";
 import { Hint, markHint, RoundButton, Sheet, Toggle, useTheme } from "./ui";
 import { CAPTCHA_FAILED, useCaptcha } from "@/components/captcha";
+import { problem } from "@/lib/page-crash";
 
 export function eventLink(d: Draft): string | null {
   return d.publishedPath ? `${window.location.origin}${d.publishedPath}` : null;
@@ -467,6 +468,12 @@ function AccountBody() {
 
 // ─────────────── Sign in: your email, then the 6-digit code we email ───────────────
 
+/** Only the faults we can't explain are reported; a wrong code or too many tries are ordinary. */
+function signInProblem(e: { message: string; status?: number }): string {
+  const plain = friendly(e.message);
+  return plain.startsWith("Something went wrong") || plain.startsWith("The email with your code") ? problem(plain, `sign-in ${e.status ?? ""} ${e.message}`) : plain;
+}
+
 function friendly(message: string): string {
   const m = message.toLowerCase();
   if (m.includes("captcha")) return CAPTCHA_FAILED;
@@ -483,15 +490,15 @@ function SignInBody({ why, onDone }: { why: string; onDone: () => void }) {
   const [code, setCode] = useState("");
   const [stage, setStage] = useState<"email" | "code">("email");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<{ text: string; detail: string } | null>(null);
-  const fail = (e: { message: string; status?: number }) => setError({ text: friendly(e.message), detail: `${e.message}${e.status ? ` (${e.status})` : ""}` });
+  const [error, setError] = useState<{ text: string } | null>(null);
+  const fail = (e: { message: string; status?: number }) => setError({ text: signInProblem(e) });
   const { box: captchaBox, token: captchaToken, used: captchaUsed } = useCaptcha();
   const closed = useSignupsClosed();
   const [refused, setRefused] = useState(false);   // a new email while sign-ups are off
 
   async function sendCode() {
     const clean = email.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) { setError({ text: "Please check the email address.", detail: "" }); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) { setError({ text: "Please check the email address." }); return; }
     setBusy(true); setError(null); setRefused(false);
     // Waits for the "are you a person?" check (components/captcha.tsx).
     const captcha = await captchaToken();
@@ -539,7 +546,6 @@ function SignInBody({ why, onDone }: { why: string; onDone: () => void }) {
       )}
       <div ref={captchaBox} />
       {error && <p className="b2-note" data-tone="warn">{error.text}</p>}
-      {error?.detail && <p className="b2-small">Details for Claude Code: {error.detail}</p>}
       <p className="b2-small">Free. Your event is kept safe in your account, and you can sign in on any phone.
         {!DRAFT && <> By signing in you agree to the <Link className="b2-link" href="/terms" target="_blank">terms</Link>; here’s our <Link className="b2-link" href="/privacy" target="_blank">privacy notice</Link>.</>}</p>
     </div>

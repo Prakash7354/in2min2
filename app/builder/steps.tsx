@@ -27,6 +27,7 @@ import { totals, type RepliesState } from "./replies";
 import { ShareLinks } from "./share-links";
 import { eventLink } from "./topbar";
 import { Badge, Button, Choices, Field, Group, Notice, Soon, Switch, Tick, inputClass } from "./ui";
+import { problem } from "@/lib/page-crash";
 
 export type StepProps = {
   d: Draft; update: (fn: (d: Draft) => Draft) => void; now: number; session?: Session | null;
@@ -904,8 +905,8 @@ export function StepPublish({ d, update, session, askSignIn, say, onPreview, onS
       return { ...next, publishedHash: fingerprint(next) };
     });
     const photoNote = !m.ok
-      ? `Your page is published, but the photo and the WhatsApp preview picture couldn't be saved yet. Press "Update my page" to try again. (Details for Claude Code: ${m.message})`
-      : m.heroNote ? `Your page is published, but the extra photos at the top couldn't be saved yet. Press "Update my page" to try again. (Details for Claude Code: ${m.heroNote})` : null;
+      ? problem('Your page is published, but the photo and the WhatsApp preview picture couldn\'t be saved yet. Press "Update my page" to try again.', m.message)
+      : m.heroNote ? problem('Your page is published, but the extra photos at the top couldn\'t be saved yet. Press "Update my page" to try again.', m.heroNote) : null;
     setPub({ busy: false, error: null, offer: [r.offer?.message, photoNote].filter(Boolean).join(" ") || null, done: true });
   }
 

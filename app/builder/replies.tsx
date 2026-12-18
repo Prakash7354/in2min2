@@ -16,6 +16,7 @@ import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { lockScroll } from "@/lib/scroll-lock";
 import { copyText, foodOf, foodTotals, isGroupLink, replyName, replyNo, totals, type Reply, type Usage } from "@/lib/replies";
+import { problem } from "@/lib/page-crash";
 
 export * from "@/lib/replies";
 
@@ -68,7 +69,7 @@ export function useReplies(eventId: string | undefined, session: Session | null)
     if (current.current !== eventId) return;   // the host has moved to another event meanwhile
     setData((old) => {
       const kept = old?.id === eventId ? old : { id: eventId, rows: null, listed: 0, usage: null, error: null };
-      if (r.error) return { ...kept, error: `Couldn't load replies. (Details for Claude Code: ${r.error.code ?? ""} ${r.error.message})` };
+      if (r.error) return { ...kept, error: problem("Couldn't load replies. Check your signal and try again.", `${r.error.code ?? ""} ${r.error.message}`) };
       return { id: eventId, rows: r.data, groups: r.groups, listed: r.listed, usage: u.error ? kept.usage : (u.data as Usage), error: null };
     });
   }, [eventId, session]);

@@ -40,6 +40,7 @@ import { DesignChoice } from "./design-choice";
 import { SidePreview } from "./side";
 import { hintDone, spring, useToast } from "./ui";
 import { WELCOMED } from "./welcome";
+import { problem } from "@/lib/page-crash";
 
 // Screens slide in from the side you're going towards. The old screen
 // leaves quickly, so the next one is there in a moment.
@@ -335,7 +336,7 @@ export default function Builder2() {
     const l = latest.current.guestList;
     if (!l) return null;
     const r = await moveListToEvent(supabase(), l, eventId);
-    if (!r.ok) return `Your guest list couldn't be added to Who's invited yet. It is still saved. (Details for Claude Code: ${r.message})`;
+    if (!r.ok) return problem("Your guest list couldn't be added to Who's invited yet. It is still saved.", r.message);
     update((x) => ({ ...x, guestList: undefined }));
     setListMoved(r.added);
     refreshReplies();
@@ -387,8 +388,8 @@ export default function Builder2() {
       else if (await saveList()) await keepListWithEvent(supabase(), list.id, r.eventId);
     }
     const photoNote = !m.ok
-      ? `Your page is published, but the photo and the WhatsApp picture couldn't be saved yet. Press "Update my page" to try again. (Details for Claude Code: ${m.message})`
-      : m.heroNote || m.dayNote ? `Your page is published, but some of the extra photos couldn't be saved yet. Press "Update my page" to try again. (Details for Claude Code: ${m.heroNote ?? m.dayNote})` : null;
+      ? problem('Your page is published, but the photo and the WhatsApp picture couldn\'t be saved yet. Press "Update my page" to try again.', m.message)
+      : m.heroNote || m.dayNote ? problem('Your page is published, but some of the extra photos couldn\'t be saved yet. Press "Update my page" to try again.', m.heroNote ?? m.dayNote ?? "") : null;
     setPub({ busy: false, error: null, note: [r.offer?.message, photoNote, listNote].filter(Boolean).join(" ") || null, done: true, first: !d0.eventId });
     say(d0.eventId ? "Your page is updated." : "Published! Now share it.");
     // The first time: close this panel, land on the event Home, and open Share.
@@ -422,7 +423,7 @@ export default function Builder2() {
     if (!userId) { setMine({ list: null, error: null }); setLists([]); return; }
     setLists(await listsInAccount(supabase()));
     const r = await listMyEvents(supabase(), userId);
-    setMine(r.ok ? { list: r.events, error: null } : { list: null, error: r.message });
+    setMine(r.ok ? { list: r.events, error: null } : { list: null, error: problem("Your events couldn’t be fetched.", r.message) });
   }, [userId]);
   useEffect(() => { const t = window.setTimeout(() => void refreshMine(), 0); return () => window.clearTimeout(t); }, [refreshMine]);
   // After publishing, the list shows the new or changed event.
@@ -468,7 +469,7 @@ export default function Builder2() {
       setOpening(key);
       const r = await loadEvent(supabase(), key);
       setOpening(null);
-      if (!r.ok) { say(`That event couldn't be opened. Check your signal and try again. (Details for Claude Code: ${r.message})`); return; }
+      if (!r.ok) { say(problem("That event couldn't be opened. Check your signal and try again.", r.message)); return; }
       next = r.draft;
     }
     if (!next || !keepCurrent()) return;
@@ -568,7 +569,7 @@ export default function Builder2() {
 
   const cancelEvent = useCallback(async (key: string) => {
     const r = await cancelEventRow(supabase(), key);
-    if (!r.ok) { say(`It couldn't be cancelled. ${r.message}`); return false; }
+    if (!r.ok) { say(problem("It couldn't be cancelled. Check your signal and try again.", r.message)); return false; }
     say("Cancelled. Guests who open the link will see the page has closed.");
     await refreshMine();
     return true;
@@ -577,7 +578,7 @@ export default function Builder2() {
   const deleteEvent = useCallback(async (key: string, fromAccount: boolean) => {
     if (fromAccount) {
       const r = await deleteEventRow(supabase(), key);
-      if (!r.ok) { say(`It couldn't be deleted. ${r.message}`); return false; }
+      if (!r.ok) { say(problem("It couldn't be deleted. Check your signal and try again.", r.message)); return false; }
     }
     dropOpen(key);
     say("Deleted.");

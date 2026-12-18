@@ -34,6 +34,7 @@ import { exampleDraft } from "../kinds";
 import { moments } from "@/app/builder/share-links";
 import { eventLink } from "../sheets";
 import { Note, Section } from "../ui";
+import { problem as report } from "@/lib/page-crash";
 
 type Guest = {
   id: string; full_name: string; party_size: number; rsvp_status: string; invite_token: string; invited_at: string | null;
@@ -187,7 +188,7 @@ function Personal({ name, group, onTyping }: { name: string; group: string; onTy
     for (let from = 0; from < 10000; from += 1000) {
       const r = await supabase().from("guest_crm").select("id, full_name, party_size, rsvp_status, invite_token, invited_at, team_name, guest_metadata")
         .eq("event_id", d.eventId).eq("source", "host").order("created_at", { ascending: true }).order("id").range(from, from + 999);
-      if (r.error) { setProblem(`Couldn't load your guests. (Details for Claude Code: ${r.error.code ?? ""} ${r.error.message})`); return; }
+      if (r.error) { setProblem(report("Couldn't load your guests. Check your signal and try again.", `${r.error.code ?? ""} ${r.error.message}`)); return; }
       all.push(...(r.data as Guest[]));
       if (r.data.length < 1000) break;
     }
@@ -238,7 +239,7 @@ function Personal({ name, group, onTyping }: { name: string; group: string; onTy
     if (r.error) {
       setProblem(r.error.code === "42501"
         ? "This account can't add guests to this event. You're probably signed in with a different email from the one that made it. Sign out, then sign in with the email you used to publish."
-        : `Couldn't add ${list.length === 1 ? "that guest" : "those guests"}. (Details for Claude Code: ${r.error.code ?? ""} ${r.error.message})`);
+        : report(`Couldn't add ${list.length === 1 ? "that guest" : "those guests"}. Please try again.`, `${r.error.code ?? ""} ${r.error.message}`));
       return false;
     }
     say(list.length === 1 ? `${list[0].name} added.` : `${list.length} guests added.`);

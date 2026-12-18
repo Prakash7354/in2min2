@@ -26,3 +26,14 @@ export function sendReport(message: string) {
     void fetch("/api/report-error", { method: "POST", body, keepalive: true }).catch(() => {});
   }
 }
+
+let reported = 0;
+/** Plain words for the person; the technical detail goes to the owner's daily email, never the screen. */
+export function problem(plain: string, detail: string): string {
+  // A lost signal isn't a fault of ours, so it isn't reported.
+  if (typeof window !== "undefined" && !/failed to fetch|load failed|networkerror/i.test(detail) && reported < 3) {
+    reported++;
+    sendReport(`${plain} | ${detail}`);
+  }
+  return plain;
+}

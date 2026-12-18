@@ -10,6 +10,7 @@ import { CHEER_EMOJI, timeAgo, type CheerEmoji } from "@/lib/live";
 import { supabase } from "@/lib/supabase/client";
 import { useB2 } from "../context";
 import { Chips, Note, Section, Toggle } from "../ui";
+import { problem } from "@/lib/page-crash";
 
 type Row = { id: string; name: string | null; body: string | null; emoji: CheerEmoji | null; status: "shown" | "waiting" | "hidden"; created_at: string };
 type Settings = Record<string, unknown> & { cheers?: { on?: boolean; approve_first?: boolean; tv?: "right" | "bottom" | "off" } };
@@ -30,7 +31,7 @@ export function CheersSection({ eventId, checkByDefault }: { eventId: string; ch
       supabase().from("event_cheers").select("id, name, body, emoji, status, created_at").eq("event_id", eventId).order("created_at", { ascending: false }).limit(100),
       supabase().from("feature_toggles").select("settings").eq("event_id", eventId).maybeSingle(),
     ]);
-    if (c.error) { setError(c.error.message.includes("event_cheers") ? "Live comments switch on once the database file 0011 has been run." : `Couldn't load comments. (Details for Claude Code: ${c.error.message})`); return; }
+    if (c.error) { setError(problem("Couldn't load comments. Check your signal and try again.", c.error.message)); return; }
     setRows(c.data as Row[]);
     setSettings(((f.data?.settings as Settings | null) ?? {}));
     setNow(Date.now());

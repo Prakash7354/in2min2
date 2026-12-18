@@ -9,6 +9,7 @@ import type { Session } from "@supabase/supabase-js";
 import type { Draft } from "@/lib/draft";
 import { afterPush, merge, pullList, pushList } from "@/lib/guest-list";
 import { supabase } from "@/lib/supabase/client";
+import { problem } from "@/lib/page-crash";
 
 export type ListSave = { state: "phone" | "saving" | "saved" | "error"; error: string | null; save: () => Promise<boolean> };
 
@@ -31,7 +32,7 @@ export function useGuestListSave(d: Draft, update: (fn: (d: Draft) => Draft) => 
     const job = (async () => {
       setStatus({ busy: true, error: null });
       const r = await pushList(supabase(), l, { eventType: x.eventType, title: x.title });
-      setStatus({ busy: false, error: r.ok ? null : r.message });
+      setStatus({ busy: false, error: r.ok ? null : problem("Your list couldn’t be saved to your account.", r.message) });
       if (r.ok) update((now) => (now.guestList?.id === l.id ? { ...now, guestList: afterPush(now.guestList, r.sent, r.removed) } : now));
       return r.ok;
     })();

@@ -82,7 +82,7 @@ export function ListPanel() {
       {!b.session && (
         <Note tone="warn"><span><strong>Only on this phone.</strong> <button type="button" className="b2-link" onClick={signIn}><Icon name="lock" className="" />Sign in to keep your list safe</button></span></Note>
       )}
-      {b.listSave.state === "error" && <Note tone="warn">Your list couldn’t be saved to your account. It is still on this phone. (Details for Claude Code: {b.listSave.error})</Note>}
+      {b.listSave.state === "error" && <Note tone="warn">Your list couldn’t be saved to your account. It is still on this phone.</Note>}
       {entries.length === 0 ? (
         <p className="b2-small b2-tip"><Icon name="plus" className="" />No names yet. Add the first one above.</p>
       ) : (

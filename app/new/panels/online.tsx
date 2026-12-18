@@ -13,6 +13,7 @@ import { Icon } from "@/components/icons";
 import { supabase } from "@/lib/supabase/client";
 import { useB2 } from "../context";
 import { Note, Section } from "../ui";
+import { problem as report } from "@/lib/page-crash";
 
 const DAY = 86_400_000;
 type Row = { closed_at: string | null; hosting_until: string | null };
@@ -31,7 +32,7 @@ export function PageOnline() {
     const r = await supabase().from("events").select("closed_at, hosting_until").eq("id", d.eventId).maybeSingle();
     if (r.error) {
       // 42703: the column isn't there yet (0015 not run on this database).
-      setProblem(r.error.code === "42703" ? "Closing early needs a database update first (0015)." : `Couldn't check your page. (Details for Claude Code: ${r.error.code ?? ""} ${r.error.message})`);
+      setProblem(report("Couldn't check your page. Check your signal and try again.", `${r.error.code ?? ""} ${r.error.message}`));
       return;
     }
     setProblem(null);

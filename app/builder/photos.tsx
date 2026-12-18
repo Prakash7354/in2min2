@@ -16,6 +16,7 @@ import { PHOTO_MESSAGES, photoUrl, wallPath, perPhoneChoice, bestChoice } from "
 import { copyLink, whatsappUrl } from "@/lib/share";
 import { supabase } from "@/lib/supabase/client";
 import { lockScroll } from "@/lib/scroll-lock";
+import { problem } from "@/lib/page-crash";
 
 export type HostPhoto = {
   id: string; status: "waiting" | "shown" | "hidden"; width: number; height: number; added_by: string | null;
@@ -82,7 +83,7 @@ export function usePhotos(eventId: string | undefined, session: Session | null, 
     if (p.error) {
       const missing = p.error.code === "42P01" || p.error.code === "PGRST205" || /event_photos/.test(p.error.message);
       setNotReady(missing);
-      setError(missing ? null : `Couldn't load photos. (Details for Claude Code: ${p.error.code ?? ""} ${p.error.message})`);
+      setError(missing ? null : problem("Couldn't load photos. Check your signal and try again.", `${p.error.code ?? ""} ${p.error.message}`));
       return;
     }
     setNotReady(false);

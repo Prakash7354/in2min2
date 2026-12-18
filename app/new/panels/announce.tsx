@@ -20,6 +20,7 @@ import { SendPreview } from "../send-preview";
 import { PanelShell } from "../panels";
 import { eventLink } from "../sheets";
 import { Chips, Note, Section } from "../ui";
+import { problem } from "@/lib/page-crash";
 
 type Quick = { kind: AnnouncementKind; icon: IconName; label: string; text: string; gentle?: boolean };
 const QUICK: Quick[] = [
@@ -55,7 +56,7 @@ export function AnnouncePanel() {
     if (!d.eventId) return;
     const r = await supabase().from("event_announcements").select("id, kind, body, created_at").eq("event_id", d.eventId)
       .order("created_at", { ascending: false }).limit(20);
-    if (r.error) { setError(r.error.message.includes("event_announcements") ? "Announcements switch on once the database file 0011 has been run." : `Couldn't load them. (Details for Claude Code: ${r.error.message})`); return; }
+    if (r.error) { setError(problem("Couldn't load your announcements. Check your signal and try again.", r.error.message)); return; }
     setRows(r.data as Row[]);
   }, [d.eventId]);
   useEffect(() => { if (b.session) { const t = window.setTimeout(() => void load(), 0); return () => window.clearTimeout(t); } }, [b.session, load]);
@@ -68,7 +69,7 @@ export function AnnouncePanel() {
     setBusy(false);
     if (r.error) {
       setError(r.error.message.includes("row-level security") ? "You've posted 10 updates today, the most for one day. Remove an old one, or try tomorrow."
-        : `It couldn't be posted. (Details for Claude Code: ${r.error.message})`);
+        : problem("It couldn't be posted. Please try again.", r.error.message));
       return;
     }
     setText("");

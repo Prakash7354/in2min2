@@ -101,7 +101,7 @@ export function EventsBody() {
         </div>
       )}
       {signedIn && b.mine.list === null && !b.mine.error && <p className="b2-small" role="status">Fetching your events…</p>}
-      {b.mine.error && <p className="b2-note" data-tone="warn">Your events couldn’t be fetched. Check your signal, then close this and open it again. (Details for Claude Code: {b.mine.error})</p>}
+      {b.mine.error && <p className="b2-note" data-tone="warn">Your events couldn’t be fetched. Check your signal, then close this and open it again.</p>}
 
       {items.length > 0 && (
         <ul className="b2-events" aria-label="Your events">

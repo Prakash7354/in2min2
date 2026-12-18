@@ -11,6 +11,7 @@ import { supabase } from "@/lib/supabase/client";
 import { Button, Field, Notice, inputClass } from "./ui";
 import { CAPTCHA_FAILED, useCaptcha } from "@/components/captcha";
 import { lockScroll } from "@/lib/scroll-lock";
+import { problem } from "@/lib/page-crash";
 
 export function useSession(): { session: Session | null; ready: boolean } {
   const [state, setState] = useState<{ session: Session | null; ready: boolean }>({ session: null, ready: false });
@@ -88,10 +89,9 @@ function SignInForm({ onDone }: { onDone: () => void }) {
   const [stage, setStage] = useState<"email" | "code">("email");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [detail, setDetail] = useState<string | null>(null);
   const fail = (e: { message: string; status?: number }) => {
-    setError(friendly(e.message));
-    setDetail(`${e.message}${e.status ? ` (${e.status})` : ""}`);
+    const plain = friendly(e.message);
+    setError(plain.startsWith("Something went wrong") ? problem(plain, `sign-in ${e.status ?? ""} ${e.message}`) : plain);
   };
   const { box: captchaBox, token: captchaToken, used: captchaUsed } = useCaptcha();
   const closed = useSignupsClosed();
@@ -99,7 +99,7 @@ function SignInForm({ onDone }: { onDone: () => void }) {
   async function sendCode() {
     const clean = email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) { setError("Please check the email address."); return; }
-    setBusy(true); setError(null); setDetail(null);
+    setBusy(true); setError(null);
     // Waits for the "are you a person?" check (components/captcha.tsx).
     const captcha = await captchaToken();
     const { error: e } = await supabase().auth.signInWithOtp({ email: clean, options: { shouldCreateUser: true, captchaToken: captcha ?? undefined } });
@@ -111,7 +111,7 @@ function SignInForm({ onDone }: { onDone: () => void }) {
   }
 
   async function checkCode() {
-    setBusy(true); setError(null); setDetail(null);
+    setBusy(true); setError(null);
     const { error: e } = await supabase().auth.verifyOtp({ email, token: code.trim(), type: "email" });
     setBusy(false);
     if (e) { fail(e); return; }
@@ -153,7 +153,6 @@ function SignInForm({ onDone }: { onDone: () => void }) {
       )}
       <div ref={captchaBox} />
       {error && <Notice tone="warn">{error}</Notice>}
-      {detail && <p className="text-xs text-muted">Details for Claude Code: {detail}</p>}
       <p className="text-sm text-muted">Free. Your event is kept safe in your account, and you can sign in on any phone.</p>
     </div>
   );
