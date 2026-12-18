@@ -291,12 +291,19 @@ export function directionsUrl(d: Pick<EventViewData, "venueName" | "venueAddress
   return q ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}` : null;
 }
 
-// The small heading above the names on the page. Until 18 Dec 2026, parties, family ceremonies, Christmas and
-// New Year started with the builder's own box label ("Who it's for") as that heading; pages saved with it are
-// shown with "With love from" instead, so nobody has to do anything. An empty heading shows nothing.
+// The small heading above the names. The builder's own labels for "who is it for" ("Who it's for",
+// "The birthday person", "The child") are not words for a card, so each prints as guest words, on pages
+// already published too. A host's own heading is printed as typed; an empty one shows nothing.
+const BUILDER_LABELS: Record<string, string> = {
+  "who it's for": "With love from",
+  "the birthday person": "The birthday star",
+  "the child": "Our little one",
+  "the organisation": "Hosted by",
+  "who's coming together": "",
+};
 export function headingAbove(relation: string): string {
   const t = relation.trim();
-  return /^who it['’]s for$/i.test(t) ? "With love from" : t;
+  return BUILDER_LABELS[t.toLowerCase().replace("’", "'")] ?? t;
 }
 export const HEADING_CHOICES = ["With love from", "Hosted by", "Join us"];
 

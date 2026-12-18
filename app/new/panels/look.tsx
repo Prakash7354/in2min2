@@ -20,7 +20,7 @@ import { envelopeFrom, envelopeTo, monogram } from "@/lib/event-view";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "../context";
 import { PhotoSlots } from "../photo-slots";
-import { applyLook, currentLook, looksFor } from "../kinds";
+import { applyLook, currentLook, looksFor, looksFromWorn } from "../kinds";
 import { PanelShell } from "../panels";
 import { Chips, Note, Row, Section, Toggle } from "../ui";
 
@@ -155,9 +155,9 @@ const RING_ICON: Record<string, IconName> = { glow: "sun", ripple: "ripple", bal
 
 function Looks() {
   const { d, update, now, say } = useB2();
-  const looks = looksFor(d.eventType);
-  const on = currentLook(d);
-  const [active, setActive] = useState(() => Math.max(0, looks.findIndex((l) => l.key === on)));
+  const [looks] = useState(() => looksFromWorn(d));   // fixed while choosing, so no card jumps
+  const on = currentLook(d) ?? (looks[0].key === "yours" && looks[0].palette === d.palette && looks[0].border === d.border ? "yours" : null);
+  const [active, setActive] = useState(0);
   const deck = useRef<HTMLDivElement>(null);
   const onScroll = () => {
     const el = deck.current;

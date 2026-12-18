@@ -17,7 +17,7 @@ import { formatDate, formatTime } from "@/lib/event-view";
 import { listCount, listPeople, listWords } from "@/lib/guest-list";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "./context";
-import { applyLook, currentLook, dateChips, dateLine, FIRST_TYPES, kindOf, looksFor, MEMORIAL_KINDS, MORE_TYPES, previewDraft, TYPE_ART } from "./kinds";
+import { applyLook, dateChips, dateLine, FIRST_TYPES, kindOf, looksFromWorn, MEMORIAL_KINDS, MORE_TYPES, previewDraft, TYPE_ART } from "./kinds";
 import type { Screen } from "./nav";
 import { Peek } from "./peek";
 import { MilestonePicker, TitleLine } from "./pickers";
@@ -358,8 +358,8 @@ function ParkingScreen() {
 // ── Pick a look: swipe through complete designs ──
 function LookScreen() {
   const { d, update, next, now } = useQuick();
-  const looks = looksFor(d.eventType);
-  const [active, setActive] = useState(() => Math.max(0, looks.findIndex((l) => l.key === currentLook(d))));
+  const [looks] = useState(() => looksFromWorn(d));   // fixed while choosing, so no card jumps
+  const [active, setActive] = useState(0);
   const deck = useRef<HTMLDivElement>(null);
   const onScroll = () => {
     const el = deck.current;

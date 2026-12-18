@@ -9,7 +9,7 @@
 
 import type { IconName } from "@/components/icons";
 import { clampText, COPY_FIELDS, COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { EVENT_TYPES, eventType, isRetired, type BorderKey, type PhotoStyle, type Template, type TextStyle } from "@/lib/catalog";
+import { EVENT_TYPES, eventType, isRetired, type BorderKey, type PhotoStyle, type Template, type TextStyle, isStationery } from "@/lib/catalog";
 import { slugify, type Draft } from "@/lib/draft";
 
 // ─────────────── The event-type tiles ───────────────
@@ -229,7 +229,7 @@ export function looksFor(typeKey: string | null): Look[] {
   const t = eventType(typeKey);
   const own: Look | null = t ? {
     key: "own", name: `Made for ${t.label.toLowerCase()}`, palette: t.palette, border: (t.borders?.[0] ?? "none") as BorderKey,
-    textStyle: t.textStyle, template: t.theme as Template, photoStyle: t.photoStyle,
+    textStyle: t.textStyle, template: (isStationery(t.borders?.[0] ?? "none") ? "classic" : t.theme) as Template, photoStyle: t.photoStyle,
   } : null;
   const pool = t?.sensitive ? CALM : t?.scale === "community" ? [...COMMUNITY_LOOKS, HEIRLOOM, RUBY, EMERALD] : GENERAL;
   // a kind's own premium looks come first, and stand in for the plain "Made for" look when they start the same way
@@ -249,6 +249,17 @@ export function applyLook(d: Draft, l: Look): Draft {
 export function currentLook(d: Draft): string | null {
   return looksFor(d.eventType).find((l) => l.palette === d.palette && l.border === d.border && l.textStyle === d.textStyle
     && l.template === d.template && l.photoStyle === d.photoStyle)?.key ?? null;
+}
+
+// The pickers open on what the host is wearing (18 Dec 2026): that look goes
+// first, and a design that is none of the complete looks is offered as "Your
+// design", so the big button never changes a page by surprise.
+export function looksFromWorn(d: Draft): Look[] {
+  const all = looksFor(d.eventType);
+  const on = currentLook(d);
+  const i = all.findIndex((l) => l.key === on);
+  if (i >= 0) return [all[i], ...all.slice(0, i), ...all.slice(i + 1)];
+  return [{ key: "yours", name: "Your design", palette: d.palette, border: d.border as BorderKey, textStyle: d.textStyle, template: d.template, photoStyle: d.photoStyle }, ...all];
 }
 
 // ─────────────── What each kind asks ───────────────
@@ -828,8 +839,20 @@ const FIRST_DESIGNS: Design[] = [
   D("pasni-marigold", "pasni", MARIGOLD_CASCADE),
   D("lhosar-himalayan", "lhosar", HIMALAYAN_BLOOMS),
 ];
+// The website's cards for these kinds are hand-made samples (lib/site-samples.ts),
+// so "Try it free" opens the design the card shows: change the two together.
+const card = (name: string, palette: string, border: BorderKey, textStyle: Look["textStyle"], photoStyle: Look["photoStyle"]): Look =>
+  ({ key: "card", name, palette, border, textStyle, template: "classic", photoStyle });
+const CARD_LOOKS: Record<string, Look> = {
+  party: card("Birthday blooms", "citrus", "birthday_blooms", "playful", "arch"),
+  engagement: card("Imperial gold", "heirloom_ivory", "imperial_gold", "gold_foil", "heart"),
+  anniversary: card("Golden lotus", "royal_navy_foil", "golden_lotus", "gold_foil", "heart"),
+  reunion: card("Khukuri", "royal_blue_gold", "khukuri", "formal", "hero"),
+};
+const ownLook = (kind: string): Look | undefined => CARD_LOOKS[kind] ?? looksFor(kind)[0];
+
 export function designsFor(kinds: string[]): Design[] {
-  const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k) || k === "christmas").map((k) => D(`${k}-own`, k, looksFor(k)[0]!, looksFor(k)[0]?.name));
+  const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k) || k === "christmas").map((k) => D(`${k}-own`, k, ownLook(k)!, ownLook(k)?.name));
   return [...FIRST_DESIGNS, ...own];
 }
 export function designOf(id: string | null | undefined): Design | null {
@@ -837,6 +860,6 @@ export function designOf(id: string | null | undefined): Design | null {
   const first = FIRST_DESIGNS.find((d) => d.id === id);
   if (first) return first;
   const m = /^(.+)-own$/.exec(id);
-  const look = m ? looksFor(m[1])[0] : null;
+  const look = m ? ownLook(m[1]) : null;
   return m && look && eventType(m[1]) ? D(id, m[1], look) : null;
 }
