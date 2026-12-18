@@ -292,7 +292,7 @@ export function directionsUrl(d: Pick<EventViewData, "venueName" | "venueAddress
 }
 
 // The small heading above the names. The builder's own labels for "who is it for" ("Who it's for",
-// "The birthday person", "The child") are not words for a card, so each prints as guest words, on pages
+// "The birthday person", "The child", "The boy") are not words for a card, so each prints as guest words, on pages
 // already published too. A host's own heading is printed as typed; an empty one shows nothing.
 const BUILDER_LABELS: Record<string, string> = {
   "who it's for": "With love from",
@@ -300,6 +300,7 @@ const BUILDER_LABELS: Record<string, string> = {
   "the child": "Our little one",
   "the organisation": "Hosted by",
   "who's coming together": "",
+  "the boy": "Our son",
 };
 export function headingAbove(relation: string): string {
   const t = relation.trim();

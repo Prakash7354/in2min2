@@ -9,7 +9,7 @@
 
 import type { IconName } from "@/components/icons";
 import { clampText, COPY_FIELDS, COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { EVENT_TYPES, eventType, isRetired, type BorderKey, type PhotoStyle, type Template, type TextStyle, isStationery } from "@/lib/catalog";
+import { EVENT_TYPES, eventType, isRetired, type BorderKey, type PhotoStyle, type Template, type TextStyle, isStationery, type PhotoRing } from "@/lib/catalog";
 import { slugify, type Draft } from "@/lib/draft";
 
 // ─────────────── The event-type tiles ───────────────
@@ -43,7 +43,7 @@ export const MORE_TYPES = EVENT_TYPES.map((t) => t.key).filter((k) => !FIRST_TYP
 // host chooses once instead of six times.
 
 // `envelope`: a flagship look also brings its own envelope (the tall one, in its own colour) and, through its border, its own scene and opening effects.
-export type Look = { key: string; name: string; palette: string; border: BorderKey; textStyle: TextStyle; template: Template; photoStyle: PhotoStyle; envelope?: { shape: string; colour: string } };
+export type Look = { key: string; name: string; palette: string; border: BorderKey; textStyle: TextStyle; template: Template; photoStyle: PhotoStyle; envelope?: { shape: string; colour: string }; ring?: PhotoRing };
 // Royal red & gold and Regimental (owner, 16 Nov 2026): in the style of the
 // community's favourite printed cards, and for regimental days.
 const ROYAL: Look = { key: "sindoor", name: "Royal red & gold", palette: "sindoor", border: "royal", textStyle: "heritage", template: "classic", photoStyle: "heart" };
@@ -168,7 +168,9 @@ export const LAUREL_SCROLL = CREAM("laurel_scroll", "Laurel and scroll", "heirlo
 export const LAUREL_SCROLL_NIGHT: Look = { ...CREAM("laurel_scroll", "Laurel at night", "executive_midnight", "executive"), key: "laurel_scroll_night" };
 const KIND_LOOKS: Record<string, Look[]> = { memorial: [WHITE_LOTUS, WHITE_LILIES, LILY_ARCH] /* White lotus first (owner, 17 Dec 2026) */, corporate: [DECO_FANS_NIGHT] /* Deco night first (owner, 17 Dec 2026) */, sport: [FOOTBALL_TROPHY] /* Gold trophy first (17 Dec 2026) */, party: [EID_LANTERNS, EID_LANTERNS_NIGHT, DIWALI_DIYAS, EID_JASMINE, BIRTHDAY_CAKE, SPRING_GARDEN, HOUSE_TORAN, TEEJ_BANGLES, SAYAPATRI, DASHAIN_TORAN, PHULKARI, PLUM_LANTERNS, LAUREL_SCROLL, ROCKING_HORSES, CLOUD_TEDDIES], birthday: [TEDDY_PARTY, BABY_MOON, BABY_ELEPHANTS, MOON_BLOSSOMS, BIRTHDAY_CAKE, SPRING_GARDEN, ROSE_ARCH, ROCKING_HORSES, CLOUD_TEDDIES], charity: [HELPING_HANDS, CARVED_WINDOW, LAUREL_SCROLL]   /* Helping hands first (owner, 17 Dec 2026): the Carved window's top and bottom looked hung, not joined */, community: [DHAKA_WEAVE, MITHILA_PEACOCKS, MITHILA_BAND, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DIWALI_DIYAS, DIWALI_NIGHT, PEACOCK_DIYAS, EID_LANTERNS, EID_LANTERNS_NIGHT, EID_MOSAIC, EID_JALI, EID_JASMINE, EID_JASMINE_NIGHT, DHAKA_RIBBONS, DHAKA_FRAME, PEACOCK_WINDOW, DASHAIN_TORAN, TEEJ_BANGLES, SAYAPATRI, SAYAPATRI_NIGHT, PHULKARI, PHULKARI_NIGHT, LOTUS_FLAGS, PLUM_LANTERNS, MITHILA_POND, MITHILA_POND_NIGHT, NEWARI_ARCH], mela: [PHULKARI /* first (owner, 17 Dec 2026): Mithila peacocks was also the ceremony card beside it, and the plain sample left gaps */, MITHILA_PEACOCKS, MITHILA_BAND, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DIWALI_DIYAS, DIWALI_NIGHT, PEACOCK_DIYAS, DHAKA_RIBBONS, PEACOCK_WINDOW, DASHAIN_TORAN, SAYAPATRI, TEEJ_BANGLES, PHULKARI_NIGHT, LOTUS_FLAGS, PLUM_LANTERNS, MITHILA_POND], ceremony: [MITHILA_PEACOCKS, MITHILA_BAND, TIHAR_LAMPS, TIHAR_LAMPS_NIGHT, DIWALI_DIYAS, PEACOCK_DIYAS, EID_LANTERNS, EID_LANTERNS_NIGHT, EID_MOSAIC, EID_JALI, EID_JASMINE, DHAKA_FRAME, PEACOCK_WINDOW, BABY_MOON, BABY_ELEPHANTS, MOON_BLOSSOMS, MOON_BLOSSOMS_NIGHT, BOUGAINVILLEA, FRANGIPANI, HOUSE_TORAN, DASHAIN_TORAN, LOTUS_FLAGS, SAYAPATRI, TEEJ_BANGLES, MITHILA_POND, NEWARI_ARCH, ROCKING_HORSES, CLOUD_TEDDIES], bratabandha: [MITHILA_PEACOCKS, MITHILA_BAND, DHAKA_WEAVE, DHAKA_FRAME, PEACOCK_WINDOW, NEWARI_ARCH, MITHILA_POND], pasni: [MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, DHAKA_FRAME, BABY_MOON, BABY_ELEPHANTS, MOON_BLOSSOMS, MOON_BLOSSOMS_NIGHT, ROCKING_HORSES, CLOUD_TEDDIES, SAYAPATRI, NEWARI_ARCH], lhosar: [HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, TAMU_LHOSAR, GURUNG_LHOSAR, GURUNG_FLAGS, TAMANG_LHOSAR], christmas: CHRISTMAS_LOOKS, "new-year": [...NEW_YEAR_LOOKS, DHAKA_RIBBONS], wedding: [MITHILA_PEACOCKS, MITHILA_BAND, PEACOCK_WINDOW, BOUGAINVILLEA, FRANGIPANI, SPRING_GARDEN, EID_JASMINE, DECO_ARCHES, LOVEBIRDS, LOVEBIRDS_NIGHT, ROSE_ARCH, ENGAGEMENT_RINGS, MITHILA_POND, MITHILA_POND_NIGHT, NEWARI_ARCH, PHULKARI], reunion: [PEACOCK_WINDOW, DECO_FANS, LAUREL_SCROLL, LAUREL_SCROLL_NIGHT], engagement: [BOUGAINVILLEA, FRANGIPANI, SPRING_GARDEN, DECO_ARCHES, ENGAGEMENT_RINGS, ENGAGEMENT_RINGS_NIGHT, LOVEBIRDS, LOVEBIRDS_NIGHT, ROSE_ARCH], anniversary: [FRANGIPANI, BOUGAINVILLEA, SPRING_GARDEN, DECO_FANS, DECO_ARCHES, LOVEBIRDS, LOVEBIRDS_NIGHT, ROSE_ARCH, ENGAGEMENT_RINGS] };
 // Looks offered after a kind's own starting look (so the default stays the same).
-const KIND_LOOKS_AFTER: Record<string, Look[]> = { corporate: [DECO_FANS, DECO_ARCHES, HELPING_HANDS, LAUREL_SCROLL, LAUREL_SCROLL_NIGHT] };
+// A round photo in a painted wreath (18 Dec 2026), on the website and in the engagement pickers; plain border, as a wreath never goes on a painted one.
+const WREATH: Look = { key: "marigold_wreath", name: "Marigold wreath", palette: "emerald_foil", border: "fine_line", textStyle: "gold_foil", template: "classic", photoStyle: "circle", ring: "wreath_marigold" };
+const KIND_LOOKS_AFTER: Record<string, Look[]> = { corporate: [DECO_FANS, DECO_ARCHES, HELPING_HANDS, LAUREL_SCROLL, LAUREL_SCROLL_NIGHT], engagement: [WREATH] };
 // Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
 const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
 export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");
@@ -242,7 +244,8 @@ export function looksFor(typeKey: string | null): Look[] {
 
 export function applyLook(d: Draft, l: Look): Draft {
   return { ...d, palette: l.palette, border: l.border, textStyle: l.textStyle, template: l.template, photoStyle: l.photoStyle,
-    ...(l.envelope ? { envShape: l.envelope.shape, envColour: l.envelope.colour } : {}) };
+    ...(l.envelope ? { envShape: l.envelope.shape, envColour: l.envelope.colour } : {}),
+    ...(l.ring ? { photoRing: l.ring } : {}) };
 }
 
 // Which look a draft is wearing, if it's one of the complete looks.
@@ -349,7 +352,7 @@ export const KINDS: Record<string, Kind> = {
   bratabandha: {
   parents: { sides: ["Son of"] },
     who: "Whose Bratabandha is it?", label: "His name", example: "Kiran",
-    relations: ["Our son", "Our sons", "The boy"],
+    relations: ["Our son", "Our sons"],
     times: ["08:00", "09:00", "10:00"], hours: [5, 6],
     venues: NEPALI_VENUES,
     plan: [["Puja", 0], ["Bratabandha ceremony", 60], ["Lunch", 240, true], ["Tika and blessings", 300]], dishes: "nepali",
@@ -836,6 +839,7 @@ const FIRST_DESIGNS: Design[] = [
   D("birthday-balloons", "birthday", BALLOONS_CHAMPAGNE),
   D("birthday-lanterns", "birthday", LANTERNS_EMERALD),
   D("birthday-oval", "birthday", HEIRLOOM, "Heirloom portrait"),
+  D("engagement-wreath", "engagement", WREATH),
   D("pasni-marigold", "pasni", MARIGOLD_CASCADE),
   D("lhosar-himalayan", "lhosar", HIMALAYAN_BLOOMS),
 ];
@@ -852,7 +856,7 @@ const CARD_LOOKS: Record<string, Look> = {
 const ownLook = (kind: string): Look | undefined => CARD_LOOKS[kind] ?? looksFor(kind)[0];
 
 export function designsFor(kinds: string[]): Design[] {
-  const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k) || k === "christmas").map((k) => D(`${k}-own`, k, ownLook(k)!, ownLook(k)?.name));
+  const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k) || k === "christmas" || k === "engagement").map((k) => D(`${k}-own`, k, ownLook(k)!, ownLook(k)?.name));
   return [...FIRST_DESIGNS, ...own];
 }
 export function designOf(id: string | null | undefined): Design | null {

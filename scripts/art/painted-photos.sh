@@ -14,6 +14,7 @@ make() {
   echo "public/site/$2-s.jpg"
 }
 make bride-groom-003 pt-wedding-arch
+make anniversary-couple-002 pt-engagement-rings 1752:1752:0:420 800:800   # square: it sits in a round photo
 make wedding-south-indian-couple-001 pt-wedding-marigold
 make anniversary-couple-003 pt-anniversary-walk
 make birthda-child-asian-002 pt-pasni
