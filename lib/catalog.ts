@@ -9,7 +9,7 @@
 export type Scale = "personal" | "celebration" | "community";
 export type Template = "classic" | "modern" | "festive" | "sport";
 export type TextStyle = "classic" | "formal" | "executive" | "elegant" | "calligraphy" | "brush_script" | "copperplate" | "garden_script" | "party_script" | "name_script" | "gold_foil" | "heritage" | "contemporary" | "clean" | "bold" | "playful" | "handwritten";
-export type PhotoStyle = "hero" | "arch" | "polaroid" | "split" | "heart" | "oval" | "fade" | "curve" | "scatter";
+export type PhotoStyle = "hero" | "arch" | "polaroid" | "split" | "heart" | "oval" | "fade" | "curve" | "scatter" | "circle";
 export type Parking = "unknown" | "none" | "free" | "paid" | "street";
 export type PlanKey = "popup" | "season" | "half_year" | "keepsake" | "community" | "festive" | "memorial";
 
@@ -676,6 +676,8 @@ export const PHOTO_STYLES: { key: PhotoStyle; name: string; line: string }[] = [
   // allows it; pages saved with it are drawn with the wide photo, or the arch inside a painted border.
   { key: "split", name: "Split", line: "Photo on one side, words on the other" },
   { key: "arch", name: "Arch", line: "The photo in an arch, for a child or a couple" },
+  // Round (0032, 18 Dec 2026): a circle, alone or with a wreath round it (WREATHS below).
+  { key: "circle", name: "Round", line: "A round photo in a fine gold ring. With no photo, your initials" },
   // The Heirloom photo shapes (0020, 1 Dec 2026).
   { key: "oval", name: "Oval, gold ring", line: "An oval photo in a double gold ring, like a framed portrait" },
   { key: "fade", name: "Fade", line: "The photo fills the top and melts softly into the page" },
@@ -1095,16 +1097,28 @@ export const musicOf = (key: string | null | undefined) => MUSIC.find((m) => m.k
 // floating ones (balloons, stars, hearts, confetti) drift over any shape.
 // Memorials keep only the quiet ones (`quiet`). An older "bubbles" is read as
 // balloons, so nothing already saved needs changing.
-export type PhotoRing = "glow" | "ripple" | "balloons" | "sparkle" | "hearts" | "confetti";
-const OUTLINE_SHAPES: PhotoStyle[] = ["arch", "heart", "polaroid", "oval", "scatter"];
-const ALL_SHAPES: PhotoStyle[] = ["hero", "polaroid", "heart", "split", "arch", "oval", "fade", "curve", "scatter"];
+export type Wreath = "wreath_rose" | "wreath_marigold" | "wreath_holly" | "wreath_forgetmenot";
+export type PhotoRing = "glow" | "ripple" | "balloons" | "sparkle" | "hearts" | "confetti" | Wreath;
+const OUTLINE_SHAPES: PhotoStyle[] = ["arch", "heart", "polaroid", "oval", "scatter", "circle"];
+const ALL_SHAPES: PhotoStyle[] = ["hero", "polaroid", "heart", "split", "arch", "oval", "fade", "curve", "scatter", "circle"];
+// Wreaths (18 Dec 2026, the owner's painted branches, scripts/art/wreath-branches.mjs): still pictures round
+// a round photo, stored like the moving decorations. Only on a round photo, and only with a calm border: on a
+// painted design they would fight the painting, so they aren't drawn there.
+export const WREATHS: { key: Wreath; name: string; art: string; quiet: boolean }[] = [
+  { key: "wreath_rose", name: "Roses", art: "/art/wreath/rose.webp", quiet: true },
+  { key: "wreath_marigold", name: "Marigold", art: "/art/wreath/marigold.webp", quiet: true },
+  { key: "wreath_holly", name: "Holly", art: "/art/wreath/holly.webp", quiet: false },
+  { key: "wreath_forgetmenot", name: "Forget-me-not", art: "/art/wreath/forgetmenot.webp", quiet: true },
+];
+export const wreathOf = (key: unknown) => WREATHS.find((w) => w.key === key) ?? null;
 export const PHOTO_RINGS: { key: PhotoRing; name: string; line: string; shapes: PhotoStyle[]; quiet: boolean }[] = [
   { key: "glow", name: "Glow", line: "A soft halo in the event's colours, slowly turning", shapes: OUTLINE_SHAPES, quiet: true },
-  { key: "ripple", name: "Ripples", line: "Gentle waves spreading out from the photo", shapes: ["arch", "heart", "polaroid", "oval"], quiet: false },
+  { key: "ripple", name: "Ripples", line: "Gentle waves spreading out from the photo", shapes: ["arch", "heart", "polaroid", "oval", "circle"], quiet: false },
   { key: "balloons", name: "Balloons", line: "Little balloons in your colours, floating up", shapes: ALL_SHAPES, quiet: false },
   { key: "sparkle", name: "Shining stars", line: "Tiny stars twinkling over the photo", shapes: ALL_SHAPES, quiet: true },
   { key: "hearts", name: "Hearts", line: "Pink and red hearts floating up", shapes: ALL_SHAPES, quiet: false },
   { key: "confetti", name: "Confetti", line: "Bits of confetti in your colours, drifting down", shapes: ALL_SHAPES, quiet: false },
+  ...WREATHS.map((w) => ({ key: w.key, name: `${w.name} wreath`, line: "A painted wreath round your round photo", shapes: ["circle"] as PhotoStyle[], quiet: w.quiet })),
 ];
 export const photoRingOf = (key: unknown): PhotoRing | null => {
   const k = key === "bubbles" ? "balloons" : key;

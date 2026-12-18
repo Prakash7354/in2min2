@@ -135,6 +135,8 @@ for (const shape of ["oval", "fade", "curve", "scatter"]) {
   await q(`update events set photo_style = $2 where id = $1`, [ev.id, shape]);
   ok(`host picks the ${shape} photo shape (0020)`, (await q(`select photo_style from events where id = $1`, [ev.id]))[0].photo_style === shape);
 }
+await q(`update events set photo_style = 'circle' where id = $1`, [ev.id]);
+ok("host picks the round photo shape (0032)", (await q(`select photo_style from events where id = $1`, [ev.id]))[0].photo_style === "circle");
 await expectError("an unknown photo shape is rejected", `update events set photo_style = 'star' where id = '${ev.id}'`, /check constraint/);
 await q(`update events set text_style = 'calligraphy', photo_style = 'arch' where id = $1`, [ev.id]);
 const [st2] = await q(`select event_settings($1) as s`, [ev.id]);

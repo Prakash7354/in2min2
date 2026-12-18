@@ -44,6 +44,9 @@ function sentStamps(): Record<string, string> {
   try { return JSON.parse(window.localStorage.getItem(KEY) ?? "{}") as Record<string, string>; } catch { return {}; }
 }
 
+// Has this phone sent or copied this invitation?
+export const wasSent = (d: Draft) => !!d.eventId && !!sentStamps()[d.eventId];
+
 // Call when an invitation is sent or copied.
 export function markSent(d: Draft) {
   if (!d.eventId) return;

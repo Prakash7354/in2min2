@@ -142,7 +142,8 @@ console.log("Music:");
   ok("every kind's starting decoration suits the arch, the shape most kinds start on", Object.values(cat.STARTING_RING).every((r) => cat.ringFits(r, "arch")));
   ok("the floating decorations suit every photo shape; glow and ripples only shapes with an outline",
     ["balloons", "sparkle", "hearts", "confetti"].every((r) => cat.PHOTO_STYLES.every((p) => cat.ringFits(r, p.key))) && !cat.ringFits("ripple", "hero") && !cat.ringFits("glow", "fade") && cat.ringFits("glow", "oval") && cat.ringFits("ripple", "oval"));
-  ok("memorials may only have the quiet decorations (glow, shining stars)", cat.PHOTO_RINGS.filter((r) => cat.ringForMemorial(r.key)).map((r) => r.key).sort().join() === "glow,sparkle");
+  ok("memorials may only have the quiet decorations (glow, shining stars, and the still wreaths without holly)", cat.PHOTO_RINGS.filter((r) => cat.ringForMemorial(r.key)).map((r) => r.key).sort().join() === "glow,sparkle,wreath_forgetmenot,wreath_marigold,wreath_rose");
+  ok("every wreath has its picture, and goes only with the round photo", cat.WREATHS.every((w) => fs.existsSync(new URL(`../../public${w.art}`, import.meta.url)) && cat.ringFits(w.key, "circle") && !cat.ringFits(w.key, "arch")));
   const notes = fs.readFileSync(new URL("../../docs/reference/music.md", import.meta.url), "utf8");
   ok("each tune's source is written down (docs/reference/music.md)", cat.MUSIC.every((m) => notes.includes(m.file.split("/").pop())));
 }

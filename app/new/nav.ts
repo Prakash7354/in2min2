@@ -14,7 +14,8 @@ export type Panel = "words" | "details" | "people" | "plan" | "look" | "settings
 export type SheetKey = "share" | "bell" | "account" | "signin" | "preview" | "events" | "card";
 // `fix`: this screen was opened from Check and publish to fill something in,
 // so its button says "Save and continue" and goes back there.
-export type Nav = { n: number; screen: Screen; panel: Panel | null; sheet: SheetKey | null; fix?: boolean };
+// `direct`: this panel was opened straight from Home, so its Home button is the same as Back.
+export type Nav = { n: number; screen: Screen; panel: Panel | null; sheet: SheetKey | null; fix?: boolean; direct?: boolean };
 type Place = Omit<Nav, "n">;
 
 const read = (): Nav | null => {
@@ -46,7 +47,7 @@ export function useNav(start: () => Place) {
 
   // Forward: a new history entry.
   const go = useCallback((patch: Partial<Place>) => {
-    const next = { ...ref.current, fix: false, ...patch, n: ref.current.n + 1 };
+    const next = { ...ref.current, fix: false, direct: false, ...patch, n: ref.current.n + 1 };
     window.history.pushState({ b2: next }, "");
     setNav(next);
   }, [setNav]);

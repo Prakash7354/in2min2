@@ -1,8 +1,9 @@
 "use client";
 
 // The event Home (CONCEPT 7e): the event at the top, floating, with what
-// state it's in; then big tiles with live numbers, each opening one simple
-// panel. One bright button at the bottom: Publish, Update or Share.
+// state it's in; then the one next step (Made, Words, Publish, Send; owner,
+// 18 Dec 2026), and big tiles with live numbers, each opening one simple
+// panel. Once it's sent, one bright button at the bottom: Update or Share.
 
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
@@ -20,9 +21,10 @@ import type { Panel } from "./nav";
 import { YourEventsChip } from "./events";
 import { InstallNudge } from "./install";
 import { previewAt } from "./panels/preview";
+import { wasSent } from "./send-check";
 import { setStage } from "./day-focus";
 import { TopButtons } from "./sheets";
-import { BottomBar, Brand, Hint, markHint, spring, type Tone, toneStyle, useHint } from "./ui";
+import { BottomBar, Brand, Hint, markHint, spring, type Tone, toneStyle } from "./ui";
 
 export function Home() {
   const b = useB2();
@@ -42,12 +44,13 @@ export function Home() {
   const plan = [...d.functions].filter((f) => f.title.trim()).sort((a, c) => `${a.date || d.date}${a.time}`.localeCompare(`${c.date || d.date}${c.time}`));
   const on = TOGGLES.filter((x) => !x.hidden && x.scales.includes(d.scale) && d.toggles[x.key]).length;
   const people = [d.stars.names, ...d.family.map((f) => f.names)].filter((x) => x.trim()).length;
-  // One hand at a time: the words first, then Publish.
-  const wordsSeen = !useHint("home-words");
+  // The one next step: the words, then publish, then send. Everything else is optional.
+  const wordsDone = live || !!d.wordsSeen || d.wordsBy === "host";
+  const sent = live && (wasSent(d) || !!r?.replies);
+  const past = toGo !== null && toGo < 0;
+  const next: Step | null = !wordsDone ? "words" : !live ? "publish" : !changed && !sent && !past ? "send" : null;
 
-  const primary = !live
-    ? { label: "Publish", icon: "check" as IconName, run: () => b.open("publish") }
-    : changed
+  const primary = changed
       ? { label: b.pub.busy ? "Updating…" : "Update my page", icon: "check" as IconName, run: () => (missing.length || !d.checked ? b.open("publish") : void b.publish()) }
       : { label: "Share", icon: "share" as IconName, run: () => b.openSheet("share") };
 
@@ -81,39 +84,35 @@ export function Home() {
           </button>
         </motion.section>
 
+        {next && <NextStep step={next} done={{ words: wordsDone, publish: live, send: sent }} />}
         {repliesOnTop && <ReplyCard totals={r} />}
         {!live && listCount(d.guestList) > 0 && <ListCard />}
 
         {b.pub.note && <p className="b2-note">{b.pub.note}</p>}
         <InstallNudge />
-        {!live && missing.length > 0 && (
-          <button type="button" className="b2-note b2-notebtn" data-tone="warn" onClick={() => b.goToMissing()}>
-            <span><strong>Still needed to publish:</strong> {missing.map((m) => m.text.toLowerCase()).join(", ")}.</span>
-            <Icon name="next" className="size-5" />
-          </button>
-        )}
-
         {/* Three stages, in the order they happen (owner, 10 Dec 2026). */}
         <div className="b2-groups">
-          <Stage no={1} tone="plum" title="Invitation" when="Before the day: invite and collect replies">
-            <Tile tone="plum" span icon="pen" label="Invitation words" delay={0.04} panel="words" hint={!live ? { id: "home-words", label: "Check your words" } : undefined}
-              line={b.ai.busy === "all" ? "Generating text…" : d.wordsBy === "ai" ? "AI-generated. Tap to review and edit." : d.wordsBy === "host" ? "Written by you. Tap to edit." : "Default text. Generate better wording with AI."}>
-              {d.wordsBy !== "ai" && d.wordsBy !== "host" && <span className="b2-tagline"><Icon name="sparkle" className="" />AI assistant</span>}
-            </Tile>
-            <Tile tone="plum" icon="palette" label="Look" delay={0.06} panel="look">
+          <Stage no={1} tone="plum" title="Invitation" when={live ? "Before the day: invite and collect replies" : "If you like (optional)"}>
+            {/* Before publishing, the words are the next step's own button until they've been checked. */}
+            {wordsDone && (
+              <Tile tone="plum" span icon="pen" label="Invitation words" delay={0.04} panel="words"
+                line={b.ai.busy === "all" ? "Generating text…" : d.wordsBy === "ai" ? "AI-generated. Tap to review and edit." : d.wordsBy === "host" ? "Written by you. Tap to edit." : "Default text. Generate better wording with AI."}>
+                {d.wordsBy !== "ai" && d.wordsBy !== "host" && <span className="b2-tagline"><Icon name="sparkle" className="" />AI assistant</span>}
+              </Tile>
+            )}
+            <Tile tone="plum" span={!live} icon="palette" label="Look" delay={0.06} panel="look">
               <span style={{ display: "flex", gap: 6 }} aria-hidden="true">
                 {[p.main, p.accent, p.soft].map((c, i) => <i key={i} className="b2-swatch" style={{ background: c }} />)}
               </span>
             </Tile>
-            <Tile tone="plum" icon="people" label={d.scale === "community" ? "Organiser" : "People"} delay={0.08} panel="people"
+            <Tile tone="plum" span={!live} icon="people" label={d.scale === "community" ? "Organiser" : "People"} delay={0.08} panel="people"
               line={d.scale === "community" ? (d.organiserName || "Who's organising") : people ? `${people} ${people === 1 ? "name" : "names"} on the page` : "Names and family"} />
-            <Tile tone="plum" icon="calendar" label="When and where" delay={0.1} panel="details"
+            <Tile tone="plum" span={!live} icon="calendar" label="When and where" delay={0.1} panel="details"
               line={[when || "Add the date", d.venueName || "Add the place"].join(" · ")} />
-            <Tile tone="plum" icon="envelope" label="Who's invited" delay={0.12} panel="guests"
+            <Tile tone="plum" span={!live} icon="envelope" label="Who's invited" delay={0.12} panel="guests"
               line={(d.inviteWay ?? (d.scale === "community" ? "open" : "personal")) === "personal" ? "Personal: each guest's name on their envelope"
                 : d.inviteWay === "shared" ? "One shared link for family and friends" : "An open invitation for anyone"} />
-            {!repliesOnTop && <Tile tone="plum" span icon="message" label="Reply dashboard" delay={0.14} panel="replies"
-              line={!d.toggles.rsvp ? "Switched off" : "Open once published"} />}
+            {live && !repliesOnTop && <Tile tone="plum" span icon="message" label="Reply dashboard" delay={0.14} panel="replies" line="Switched off" />}
           </Stage>
           {!live && !listCount(d.guestList) && (
             <button type="button" className="b2-link" style={{ justifySelf: "center" }} onClick={() => b.open("list")}>
@@ -142,17 +141,60 @@ export function Home() {
           </div>
         </div>
       </main>
-      <BottomBar>
-        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => { markHint("home-publish"); primary.run(); }} disabled={b.pub.busy}
-          style={{ position: "relative" }}>
-          <Icon name={primary.icon} className="" />{primary.label}
-          {!live && wordsSeen && <Hint id="home-publish" label="When you’re happy" style={{ right: 18, bottom: 6 }} />}
-        </button>
-      </BottomBar>
+      {/* While there's a next step, its button is the only bright one. */}
+      {!next && (
+        <BottomBar>
+          <button type="button" className="b2-btn b2-primary b2-block" onClick={primary.run} disabled={b.pub.busy}>
+            <Icon name={primary.icon} className="" />{primary.label}
+          </button>
+        </BottomBar>
+      )}
     </>
   );
 }
 
+type Step = "words" | "publish" | "send";
+
+// Where the host is, and the one thing to do next (18 Dec 2026). The four dots can be tapped too.
+function NextStep({ step, done }: { step: Step; done: Record<Step, boolean> }) {
+  const b = useB2();
+  const missing = missingForPublish(b.d);
+  const live = !!b.d.eventId;
+  const words = () => { markHint("home-words"); setStage("page"); b.open("words"); };
+  const publish = () => { markHint("home-publish"); if (!live && missing.length) b.goToMissing(); else b.open("publish"); };
+  const send = () => (live ? b.openSheet("share") : publish());
+  const now = step === "words" ? { title: "Next: check your words", line: "About 1 minute. Then you can publish.", button: "Check my words", icon: "pen" as IconName, run: words }
+    : step === "send" ? { title: "Next: send your invitation", line: "Your page is live.", button: "Share", icon: "share" as IconName, run: send }
+    : missing.length ? { title: "Next: fill in what’s missing", line: `Still needed to publish: ${missing.map((m) => m.text.toLowerCase()).join(", ")}.`, button: "Add it now", icon: "plus" as IconName, run: publish }
+    : { title: "Next: publish your page", line: "Then you get a link to send to your guests.", button: "Publish", icon: "check" as IconName, run: publish };
+  const dots = [
+    { key: "made", label: "Made", done: true, run: () => { setStage("page"); b.open("preview"); } },
+    { key: "words", label: "Words", done: done.words, run: words },
+    { key: "publish", label: "Publish", done: done.publish, run: publish },
+    { key: "send", label: "Send", done: done.send, run: send },
+  ];
+  return (
+    <motion.section className="b2-card b2-next" aria-label="Your next step" initial={{ y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring}>
+      <ol className="b2-way">
+        {dots.map((x, i) => (
+          <li key={x.key}>
+            <button type="button" onClick={x.run} data-done={x.done ? "" : undefined} aria-current={x.key === step ? "step" : undefined}
+              aria-label={`${x.label}: ${x.done ? "done" : x.key === step ? "next" : "to do"}`}>
+              <i aria-hidden="true">{x.done ? <Icon name="check" className="" /> : i + 1}</i>
+              <span>{x.label}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <h2 className="b2-h2">{now.title}</h2>
+      <p className="b2-small">{now.line}</p>
+      {/* The card says what to do, so no tapping hand on it (it covered the words). */}
+      <button type="button" className="b2-btn b2-primary b2-block" onClick={now.run} disabled={b.pub.busy}>
+        <Icon name={now.icon} className="" />{now.button}
+      </button>
+    </motion.section>
+  );
+}
 
 // The host's own list, before publishing: shown only if they have one.
 function ListCard() {

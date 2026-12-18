@@ -291,6 +291,15 @@ export function directionsUrl(d: Pick<EventViewData, "venueName" | "venueAddress
   return q ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}` : null;
 }
 
+// The small heading above the names on the page. Until 18 Dec 2026, parties, family ceremonies, Christmas and
+// New Year started with the builder's own box label ("Who it's for") as that heading; pages saved with it are
+// shown with "With love from" instead, so nobody has to do anything. An empty heading shows nothing.
+export function headingAbove(relation: string): string {
+  const t = relation.trim();
+  return /^who it['’]s for$/i.test(t) ? "With love from" : t;
+}
+export const HEADING_CHOICES = ["With love from", "Hosted by", "Join us"];
+
 // Up to two initials for the photo placeholder: "Meenu & Jose" → "MJ".
 export function monogram(text: string): string {
   const words = text.split(/[\s&+,]+|\band\b/i).map((w) => w.trim()).filter(Boolean);

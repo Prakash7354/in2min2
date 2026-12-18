@@ -10,6 +10,7 @@ import { Icon } from "@/components/icons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { IconName } from "@/components/icons";
 import { useB2 } from "./context";
+import { useStage } from "./day-focus";
 import type { Panel } from "./nav";
 import { AfterPanel } from "./panels/after";
 import { AnnouncePanel } from "./panels/announce";
@@ -26,7 +27,7 @@ import { RepliesPanel } from "./panels/replies";
 import { SettingsPanel } from "./panels/settings";
 import { WordsPanel } from "./panels/words";
 import { Peek } from "./peek";
-import { BottomBar, PANEL_TONE, PanelHead, TONE_GROUP, toneStyle, TopBar, type Tone } from "./ui";
+import { BottomBar, PANEL_TONE, PanelHead, TONE_GROUP, toneStyle, type Tone } from "./ui";
 import { missingForPublish, unpublishedChanges } from "@/lib/draft";
 
 export function PanelView({ panel }: { panel: Panel }) {
@@ -48,12 +49,39 @@ export function PanelView({ panel }: { panel: Panel }) {
   }
 }
 
+// The short name at the top of each screen, between Home and Preview.
+const SHORT: Record<Panel, string> = {
+  words: "Words", details: "When and where", people: "People", plan: "On the day", look: "Look", settings: "Settings",
+  publish: "Publish", preview: "Preview", replies: "Replies", photos: "Photos", announce: "Announce",
+  guests: "Invited", after: "After", list: "Guest list",
+};
+// Nothing to preview from these: they aren't about what the page looks like.
+const NO_PREVIEW: Panel[] = ["preview", "replies", "list"];
+
+// Home and Preview in words, not only an arrow (18 Dec 2026).
+function PanelTop() {
+  const b = useB2();
+  const panel = b.nav.panel;
+  const home = b.nav.screen === "home";   // during the first questions there is no Home yet
+  return (
+    <header className="b2-top b2-top-panel">
+      <button type="button" className="b2-topbtn" onClick={() => (!home || b.nav.direct ? void b.back() : b.go({ screen: "home", panel: null, sheet: null }))}>
+        <Icon name={home ? "home" : "back"} className="" />{home ? "Home" : "Back"}
+      </button>
+      <p className="b2-toptitle">{panel ? SHORT[panel] : ""}</p>
+      {panel && !NO_PREVIEW.includes(panel)
+        ? <button type="button" className="b2-topbtn" onClick={() => b.openSheet("preview")}><Icon name="eye" className="" />Preview</button>
+        : <span />}
+    </header>
+  );
+}
+
 // Screens whose changes are kept in the draft until the page is published.
 const IN_DRAFT: Panel[] = ["words", "details", "people", "plan", "look", "settings", "guests", "after"];
 
 // `peek`: the live little card beside Save, for panels that change what guests see.
-export function PanelShell({ icon, title, line, children, footer, wide, peek, tone: toneAsked }: {
-  icon: IconName; title: string; line?: ReactNode; children: ReactNode; footer?: ReactNode; wide?: boolean; peek?: boolean; tone?: Tone;
+export function PanelShell({ icon, title, line, children, footer, wide, peek, tone: toneAsked, bare }: {
+  icon: IconName; title: string; line?: ReactNode; children: ReactNode; footer?: ReactNode; wide?: boolean; peek?: boolean; tone?: Tone; bare?: boolean;   // bare: no coloured band (the top bar names it)
 }) {
   const b = useB2();
   const panel = b.nav.panel;
@@ -70,9 +98,9 @@ export function PanelShell({ icon, title, line, children, footer, wide, peek, to
   }, [b.flagMissing]);
   return (
     <>
-      <TopBar title={b.d.title || undefined} onBack={() => void b.back()} right={<span />} />
+      <PanelTop />
       <main className="b2-screen" data-save={panel && (IN_DRAFT.includes(panel) || panel === "photos") ? "" : undefined} data-wide={wide ? "" : undefined} data-tone={tone} style={tone ? toneStyle(tone) : undefined}>
-        <PanelHead icon={icon} title={title} line={line} group={tone ? TONE_GROUP[tone] : undefined} />
+        {!bare && <PanelHead icon={icon} title={title} line={line} group={tone ? TONE_GROUP[tone] : undefined} />}
         {children}
       </main>
       <BottomBar aside={peek ? <Peek /> : undefined}>
@@ -89,6 +117,7 @@ export function PanelShell({ icon, title, line, children, footer, wide, peek, to
 // the screen's changes go live by themselves (photos), so there's no updating.
 function SaveBar({ saved = false }: { saved?: boolean }) {
   const b = useB2();
+  const stage = useStage();
   const published = !!b.d.eventId;
   const stale = !saved && published && unpublishedChanges(b.d);
   // The button answers for a moment ("Saved ✓"), then goes back to its name.
@@ -102,8 +131,20 @@ function SaveBar({ saved = false }: { saved?: boolean }) {
   }
   // Sent here from Check and publish to fill something in: save and go back there.
   const fixing = !!b.nav.fix && !stale;
+  // Before publishing, the screens on the way to the invitation lead on to the next one.
+  const wordsDone = !!b.d.wordsSeen || b.d.wordsBy === "host";
+  const last = wordsDone ? { panel: "publish" as const, name: "Publish" } : { panel: "words" as const, name: "Words" };
+  const panel = b.nav.panel;
+  const next = published || saved || fixing || b.nav.screen !== "home" ? null
+    : panel === "people" ? { panel: "look" as const, name: "Look" }
+    : panel === "words" ? (stage === "after" ? null : { panel: "publish" as const, name: "Publish" })
+    : panel === "look" || panel === "details" || panel === "guests" ? last
+    : null;
+  // Once an update has gone through, offer the way back.
+  const [updated, setUpdated] = useState(false);
   async function press() {
     if (fixing) { b.say("Saved."); void b.back(); return; }
+    if (next) { b.say("Saved."); b.open(next.panel); return; }
     if (!stale) { answer("Saved"); return; }
     // Something missing: it's still saved here. Say what, and leave them where
     // they are; "Add it now" underneath is theirs to tap.
@@ -111,6 +152,7 @@ function SaveBar({ saved = false }: { saved?: boolean }) {
     if (!b.d.checked) { b.say("Saved on this phone. To update your page, turn on “I've checked it” under Check and publish."); return; }
     await b.publish();
     answer("Updated");
+    setUpdated(true);
   }
   const missing = stale ? missingForPublish(b.d) : [];
   // "Updated" only if it really went: after a failure or a sign-in, the page is still stale.
@@ -120,10 +162,15 @@ function SaveBar({ saved = false }: { saved?: boolean }) {
       <p role="status"><Icon name={!saved && (stale || !published) ? "info" : "check"} className="" />{saved ? "Photos and their rules save as you change them."
         : !published ? "Saved on this phone. Guests see it once you publish."
         : missing.length ? <>Saved here. Your page needs {missing[0].text.toLowerCase()} first. <button type="button" className="b2-link" onClick={() => b.goToMissing(missing[0].step)}><Icon name="plus" className="" />Add it now</button></>
-        : stale ? "Not on your page yet: guests and printing show the old one." : "Saved. This is on your page now."}</p>
+        : stale ? "Not on your page yet: guests and printing show the old one." : updated && !b.pub.error ? "Updated ✓ Guests can see it now." : "Saved. This is on your page now."}</p>
       <button type="button" className="b2-btn b2-primary b2-block" disabled={b.pub.busy} onClick={() => void press()}><Icon name="check" className="" />
-        {b.pub.busy ? "Saving…" : done ?? (stale ? "Save and update my page" : fixing ? "Save and continue" : "Save")}
+        {b.pub.busy ? "Saving…" : done ?? (stale ? "Save and update my page" : fixing ? "Save and continue" : next ? `Save and next: ${next.name}` : "Save")}
       </button>
+      {updated && !stale && !b.pub.error && b.nav.screen === "home" && (
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => (b.nav.direct ? void b.back() : b.go({ screen: "home", panel: null, sheet: null }))}>
+          <Icon name="home" className="" />Back to Home
+        </button>
+      )}
       {b.pub.error && !saved && <p role="alert">{b.pub.error}</p>}
     </div>
   );

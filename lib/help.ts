@@ -14,7 +14,7 @@ import type { IconName } from "@/components/icons";
 import type { DoKey } from "@/lib/do-now";
 import type { StepIconKey } from "@/components/site/step-icon";
 
-export const HELP_UPDATED = "15 December 2026";
+export const HELP_UPDATED = "18 December 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -94,9 +94,9 @@ export const ARTICLES: Article[] = [
       { steps: [
         "Open [in2min2.com/new](/new) and tap what you are celebrating, for example **Birthday** or **Wedding**.",
         "Answer the quick questions. Most are taps: who it is for, the date (with a reply-by date set for you), the place.",
-        "Tap **Invitation words**. The words are written for you. Read them, and change anything you like. The thank-you message is separate, under **3 · After the day**.",
+        "On Home, the next step is shown at the top. Tap **Check my words**, read them, and change anything you like. The thank-you message is separate, under **3 · After the day**.",
         "Tap **Look** to choose colours, a border and your photo.",
-        "Tap **Preview** (the little card at the bottom) to see exactly what guests will see.",
+        "Tap **Preview**, at the top of a screen, to see exactly what guests will see.",
         "When you are happy, tap **Publish**, then **Share**.",
       ] },
       { tip: "You do not need an account to start or to preview. You sign in when you publish or use the AI writer." },
@@ -213,7 +213,8 @@ export const ARTICLES: Article[] = [
     body: [
       { p: "Many printed invitations say “Daughter of Mr and Mrs …” and “Son of Mr and Mrs …”. You can do the same. It shows under the names, on the card and on the page." },
       { steps: [
-        "On Home, tap **Who it’s for**.",
+        "On Home, tap **People**.",
+        "To change the small heading above the names, such as **With love from**, tap a choice under **Small heading above the names**, or type your own. **No heading** leaves it off.",
         "Find **Families**. For a wedding or engagement it is already switched on. For a Pasni, Bratabandha or birthday, switch on **Add the parents’ names**.",
         "A wedding or engagement has two sides: **Daughter of** and **Son of**. Pasni, Bratabandha and birthdays have one: **Son of**. Change the words if you like, for example to **Daughter of** or **Grandson of**.",
         "Type the parents’ names, one on each line. We put an “&” between them.",
@@ -281,16 +282,17 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "add-photo", group: "look", title: "Add your photo and choose its shape",
-    summary: "Add a photo in Look, then pick a shape such as arch, heart, polaroid, oval, fade, curve or scattered.",
-    also: "picture image upload frame",
+    summary: "Add a photo in Look, then tap a picture of the shape you want, such as arch, round, wreath, heart or oval.",
+    also: "picture image upload frame round circle wreath flowers shape",
     doNow: "look-photos",
     next: { do: "Set up the envelope", to: "envelope-settings", icon: "envelope" },
     body: [
       { steps: [
-        "Tap **Look**, then **Photos at the top**.",
-        "Add a photo from your phone. You can add more than one.",
-        "Choose how the photos change and how the photo fits.",
-        "Under **Photo style**, choose a shape, for example arch, heart, polaroid, oval with a gold ring, fade, curve or scattered.",
+        "Tap **Look**, then **Photos**.",
+        "Under **Photo shape**, tap a picture: Arch, Round, Wreath, Oval, Heart, Polaroid, Wide, Fade, Curve or Scattered. Some painted borders keep to fewer shapes.",
+        "For **Wreath**, pick the flowers under **Which flowers**. A painted border has no room for a wreath, so tap **Use a plain border and a wreath**.",
+        "Under **Your photos**, tap **Upload** and choose a photo from your phone. You can add up to 5.",
+        "Choose how the photos change and how they fit. A round photo always fills the circle.",
         "Under **Around the photo**, choose a gentle moving touch if you like: Glow, Ripples, Balloons, Shining stars, Hearts or Confetti. Some suit only certain shapes, so a greyed one is not for the shape you chose. Memorials offer only Glow and Shining stars.",
       ] },
       { tip: "If you add no photo, the invitation shows a monogram of your initials on your colours." },
@@ -341,8 +343,8 @@ export const ARTICLES: Article[] = [
     next: { do: "Publish your invitation", to: "publish-your-invitation", icon: "link" },
     body: [
       { steps: [
-        "Tap the little card at the bottom, marked **Preview**.",
-        "You see **What guests see**: the full page, then **Card only** for just the invitation.",
+        "Tap **Preview** at the top of the screen, or the little card at the bottom.",
+        "Choose **1 · Invitation**, **2 · On the day** or **3 · After** to see each one as a guest does.",
         "Scroll to check the time, place, day plan and the reply form.",
       ] },
       { p: "On a laptop the preview sits beside the builder and changes as you type." },

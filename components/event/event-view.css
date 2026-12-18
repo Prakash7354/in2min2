@@ -485,6 +485,28 @@
   mask-clip: padding-box, border-box;
 }
 .ev-photoOval { z-index: 0; width: 100%; height: 100%; border-radius: 50%; }
+/* Round (0032, 18 Dec 2026), in a fine double gold ring. With no photo, the initials on paper. */
+.ev-circleWrap {
+  position: relative;
+  width: 54%;
+  aspect-ratio: 1;
+  margin-block: min(calc(var(--u) * 3), 14px) min(calc(var(--u) * 2.4), 12px);
+  display: grid;
+}
+.ev-circleWrap::before,
+.ev-circleWrap::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+.ev-circleWrap::before { inset: -1px; border: 1.5px solid #b8933f; }
+.ev-circleWrap::after { inset: calc(var(--u) * -1.7); border: 1px solid color-mix(in srgb, #b8933f 75%, transparent); }
+.ev-photoCircle { z-index: 0; width: 100%; height: 100%; border-radius: 50%; }
+.ev-root .ev-photoCircle[data-empty] { background: color-mix(in srgb, var(--ev-accent) 6%, transparent); }
+.ev-root .ev-photoCircle[data-empty]::after { display: none; }
+.ev-root .ev-photoCircle[data-empty] .ev-mono { color: var(--ev-ink); text-shadow: none; letter-spacing: 0.12em; white-space: pre; }
 /* Fade: the photo fills the top and melts into the page's colour. */
 .ev-photoFade {
   width: 100%;
@@ -2566,6 +2588,12 @@ button.ev-btn { cursor: pointer; }
 .ev-ring { position: relative; display: grid; justify-items: center; isolation: isolate; }
 .ev-ring[data-shape="arch"] { width: 58%; }
 .ev-ring[data-shape="heart"], .ev-ring[data-shape="polaroid"] { width: 62%; }
+.ev-ring[data-shape="circle"] { width: 54%; margin-block: min(calc(var(--u) * 3), 14px) min(calc(var(--u) * 2.4), 12px); }
+.ev-ring > .ev-circleWrap { width: 100%; margin-block: 0; }
+/* A wreath (18 Dec 2026): its picture reaches past the photo, which sits 14% in from each edge of it. */
+.ev-ring[data-ring="wreath"] { width: 72%; margin-block: 0; }
+.ev-ring[data-ring="wreath"] > .ev-circleWrap { width: 72%; margin-block: 14%; }
+.ev-wreath { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 .ev-ring[data-shape="oval"] { width: 56%; margin-block: min(calc(var(--u) * 3), 14px) min(calc(var(--u) * 2.4), 12px); }
 .ev-ring[data-shape="scatter"] { width: 74%; margin-block: min(calc(var(--u) * 2), 10px) 5cqi; }
 .ev-ring > .ev-photoArch, .ev-ring > .ev-heartWrap, .ev-ring > .ev-polaroids, .ev-ring > .ev-ovalWrap, .ev-ring > .ev-scatter { width: 100%; margin-block: 0; }
@@ -2589,7 +2617,7 @@ button.ev-btn { cursor: pointer; }
   animation: ev-ripple 4.5s ease-out infinite; animation-delay: calc(var(--i) * 1.5s);
 }
 .ev-ring[data-ring="ripple"][data-shape="arch"] .ev-ringFx i { border-radius: 999px 999px min(calc(var(--u) * 2), 10px) min(calc(var(--u) * 2), 10px); }
-.ev-ring[data-ring="ripple"][data-shape="oval"] .ev-ringFx i { border-radius: 50%; }
+.ev-ring[data-ring="ripple"]:is([data-shape="oval"], [data-shape="circle"]) .ev-ringFx i { border-radius: 50%; }
 .ev-ring[data-ring="ripple"][data-shape="polaroid"] .ev-ringFx i { inset: 4% 2%; border-radius: 6px; }
 .ev-ring[data-ring="ripple"][data-shape="heart"] .ev-ringFx i {
   border: 0; background: var(--ev-accent); transform-origin: 50% 46%;

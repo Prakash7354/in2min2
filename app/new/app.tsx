@@ -186,9 +186,9 @@ export default function Builder2() {
   const homeY = useRef(0);
   const open = useCallback((panel: NonNullable<Nav["panel"]>) => {
     if (!latest.current.eventType && panel !== "settings" && panel !== "list") return;
-    homeY.current = window.scrollY;
-    go({ panel, sheet: null });
-  }, [go]);
+    if (!nav.panel) homeY.current = window.scrollY;
+    go({ panel, sheet: null, direct: !nav.panel && nav.screen === "home" });
+  }, [go, nav.panel, nav.screen]);
   const openSheet = useCallback((sheet: NonNullable<Nav["sheet"]>) => go({ sheet }), [go]);
   const placeKey = nav.panel ? `p:${nav.panel}` : `s:${nav.screen}`;
   // Laptops: the live preview beside the builder, once there's an event to

@@ -4,10 +4,11 @@
 // honour; or, for a public event, who's organising it. Quick chips for the
 // usual words ("The couple", "Grandparents"…), and boxes for anything else.
 
+import { useState } from "react";
 import { charCount } from "@/lib/ai/copy";
 import { Icon } from "@/components/icons";
 import { eventType, ORGANISER_TYPES } from "@/lib/catalog";
-import { CREDIT_LABELS, creditFor, defaultCredit } from "@/lib/event-view";
+import { CREDIT_LABELS, creditFor, defaultCredit, HEADING_CHOICES, headingAbove } from "@/lib/event-view";
 import { useB2 } from "../context";
 import { kindOf, MEMORIAL_KINDS, PARENT_LABELS, titleFor } from "../kinds";
 import { PanelShell } from "../panels";
@@ -25,7 +26,6 @@ export function PeoplePanel() {
   const community = d.scale === "community";
   const auto = titleFor(d);
   const titleIdeas = [...new Set([auto !== d.title ? auto : "", ...(k.titleChips ?? [])].filter((x) => x && x !== d.title))].slice(0, 5);
-  const relations = [...new Set([...(k.relations ?? []), t?.starLabel ?? ""].filter(Boolean))];
   const usedFamily = new Set(d.family.map((f) => f.relation.trim().toLowerCase()));
   const editFamily = (i: number, key: "relation" | "names", value: string) =>
     update((x) => ({ ...x, family: x.family.map((f, j) => (j === i ? { ...f, [key]: value } : f)) }));
@@ -46,18 +46,12 @@ export function PeoplePanel() {
       </Section>
 
       {!community && (
-        <Section icon="heart" title={t?.starLabel ?? "Whose day"}>
+        <Section icon="heart" title="Names">
           <Field label="Names" aside={`${charCount(d.stars.names)}/120`}>
             <input className="b2-input b2-input-sm" value={d.stars.names} maxLength={120} placeholder={k.couple ? "e.g. Hana & Daniel" : `e.g. ${k.example}`}
               onChange={(e) => update((x) => ({ ...x, stars: { ...x.stars, names: e.target.value } }))} />
           </Field>
-          <div className="b2-field">
-            <span className="b2-label">Shown above the names</span>
-            <Chips label="Shown above the names" small value={relations.includes(d.stars.relation) ? d.stars.relation : null}
-              options={relations.map((r) => ({ key: r, label: r }))} onChange={(v) => v && update((x) => ({ ...x, stars: { ...x.stars, relation: v } }))} />
-            <input className="b2-input b2-input-sm" value={d.stars.relation} maxLength={40} aria-label="Shown above the names" placeholder="Or type your own"
-              onChange={(e) => update((x) => ({ ...x, stars: { ...x.stars, relation: e.target.value } }))} />
-          </div>
+          <HeadingAbove key={d.eventType ?? ""} />
           {k.milestone && <MilestonePicker m={k.milestone} small />}
           {k.memorialKinds && (
             <div className="b2-field">
@@ -97,6 +91,35 @@ export function PeoplePanel() {
       {community && <OrganiserSection />}
       <CreditSection />
     </PanelShell>
+  );
+}
+
+// The small heading above the names on the page (18 Dec 2026): ready choices, your own words or none,
+// with a little picture of where it shows. Kinds with no words of their own get "With love from" and so on.
+function HeadingAbove() {
+  const { d, update } = useB2();
+  const k = kindOf(d.eventType);
+  const t = eventType(d.eventType);
+  const starting = headingAbove(t?.starLabel ?? "");
+  const choices = [...new Set(k.relations?.length ? [...k.relations, starting] : [...HEADING_CHOICES, starting])].filter(Boolean);
+  const heading = headingAbove(d.stars.relation);
+  const set = (relation: string) => update((x) => ({ ...x, stars: { ...x.stars, relation } }));
+  // The box holds only the host's own words, never a ready choice (which would vanish as they typed past it).
+  const [own, setOwn] = useState(() => (choices.includes(heading) ? "" : heading));
+  return (
+    <div className="b2-field">
+      <span className="b2-label">Small heading above the names <span className="b2-optional">(optional)</span></span>
+      <Chips label="Small heading above the names" small value={own ? null : heading || "none"}
+        options={[...choices.map((r) => ({ key: r, label: r })), { key: "none", label: "No heading" }]}
+        onChange={(v) => { if (v) { setOwn(""); set(v === "none" ? "" : v); } }} />
+      <input className="b2-input b2-input-sm" value={own} maxLength={40} aria-label="Your own heading above the names" placeholder="Or type your own"
+        onChange={(e) => { setOwn(e.target.value); set(e.target.value); }} />
+      <div className="b2-onpage">
+        <small><Icon name="eye" className="" />On the guest page</small>
+        {heading && <span>{heading}</span>}
+        <strong>{d.stars.names.trim() || "Your names"}</strong>
+      </div>
+    </div>
   );
 }
 

@@ -10,13 +10,13 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, backdropFits, backdropFor, BORDERS, pickableBorders, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, PHOTO_CHOICES, centredShape, isStationery, lightOnly, darkOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits,
+  BACKDROP_GROUPS, BACKDROPS, backdropFits, backdropFor, BORDERS, pickableBorders, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, centredShape, isStationery, lightOnly, darkOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits, WREATHS, wreathOf, type PhotoRing,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
 } from "@/lib/catalog";
 import { EDGE_PHOTO_STYLES, toViewData } from "@/lib/draft";
-import { envelopeFrom, envelopeTo } from "@/lib/event-view";
+import { envelopeFrom, envelopeTo, monogram } from "@/lib/event-view";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "../context";
 import { PhotoSlots } from "../photo-slots";
@@ -27,7 +27,7 @@ import { Chips, Note, Row, Section, Toggle } from "../ui";
 type Tab = "looks" | "photos" | "colours" | "background" | "border" | "letters" | "envelope" | "more";
 const TABS: { key: Tab; label: string; icon: IconName }[] = [
   { key: "looks", label: "Looks", icon: "layout" }, { key: "photos", label: "Photos", icon: "image" }, { key: "colours", label: "Colours", icon: "palette" },
-  { key: "background", label: "Background", icon: "frame" }, { key: "border", label: "Border", icon: "frame" }, { key: "letters", label: "Letters", icon: "type" },
+  { key: "background", label: "Background", icon: "images" }, { key: "border", label: "Border", icon: "frame" }, { key: "letters", label: "Letters", icon: "type" },
   { key: "envelope", label: "Envelope & music", icon: "envelope" }, { key: "more", label: "More", icon: "plus" },
 ];
 
@@ -37,22 +37,14 @@ export function lookAtPhotos() { startTab = "photos"; }
 export function lookAt(tab: "photos" | "envelope") { startTab = tab; }
 
 export function LookPanel() {
-  const { d, now } = useB2();
   const [tab, setTab] = useState<Tab>(() => { const t = startTab; startTab = "looks"; return t; });
-  const tabs = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    tabs.current?.querySelector('[aria-checked="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-  }, [tab]);
   return (
-    <PanelShell icon="palette" title="The look" line="Swipe a complete look, or change one thing at a time.">
-      <div className="b2-tabs" ref={tabs}>
+    <PanelShell icon="palette" title="The look" bare>
+      {/* Every part in view; then a small card that stays at the top and changes as you tap (18 Dec 2026). */}
+      <div className="b2-tabs">
         <Chips label="Which part" small value={tab} options={TABS} onChange={(t) => t && setTab(t)} />
       </div>
-      {tab !== "looks" && tab !== "envelope" && (
-        <div className="b2-stage" style={{ padding: 0 }}>
-          <div className="b2-float b2-mini" style={{ animation: "none" }}><EventView data={toViewData(d)} view="card" now={now} thumb /></div>
-        </div>
-      )}
+      {tab !== "looks" && tab !== "envelope" && <div className="b2-lookpin"><Pinned photo={tab === "photos"} /></div>}
       {tab === "looks" && <Looks />}
       {tab === "photos" && <Photos />}
       {tab === "colours" && <><Colours /><Shading /></>}
@@ -64,6 +56,102 @@ export function LookPanel() {
     </PanelShell>
   );
 }
+
+// The host's card in a small window. On Photos it looks at the photo; elsewhere at the top of the card.
+function Pinned({ photo }: { photo: boolean }) {
+  const { d, now, openSheet } = useB2();
+  const view = useRef<HTMLButtonElement>(null);
+  const card = useRef<HTMLSpanElement>(null);
+  const [shift, setShift] = useState(0);
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      const box = card.current, frame = view.current;
+      const at = photo ? box?.querySelector<HTMLElement>(".ev-ring, .ev-circleWrap, .ev-arch, .ev-heartWrap, .ev-ovalWrap, .ev-polaroids, .ev-scatter, .ev-photo") : null;
+      if (!box || !frame) return;
+      const top = at ? at.getBoundingClientRect().top - box.getBoundingClientRect().top - 14 : 0;
+      setShift(Math.max(0, Math.min(top, box.offsetHeight - frame.clientHeight)));
+    }, 60);
+    return () => window.clearTimeout(t);
+  }, [d, photo]);
+  return (
+    <button type="button" ref={view} className="b2-pinview" data-photo={photo ? "" : undefined} onClick={() => openSheet("preview")} aria-label="See the whole invitation">
+      <span ref={card} className="b2-pincard" style={{ translate: `0 ${-shift}px` }} aria-hidden="true"><EventView data={toViewData(d)} view="card" now={now} thumb /></span>
+    </button>
+  );
+}
+
+// ── Photo shape, as pictures (18 Dec 2026) ──
+type Shape = PhotoStyle | "wreath";
+const SHAPE_TILES: { key: Shape; name: string }[] = [
+  { key: "arch", name: "Arch" }, { key: "circle", name: "Round" }, { key: "wreath", name: "Wreath" },
+  { key: "oval", name: "Oval" }, { key: "heart", name: "Heart" }, { key: "polaroid", name: "Polaroid" },
+  { key: "hero", name: "Wide" }, { key: "fade", name: "Fade" }, { key: "curve", name: "Curve" }, { key: "scatter", name: "Scattered" },
+];
+
+// One shape, filled with the host's photo, or their initials until there is one.
+function ShapePicture({ shape, cover, initials, wreath }: { shape: Shape; cover: string | null; initials: string; wreath?: string }) {
+  return (
+    <span className="b2-shape" data-shape={shape} aria-hidden="true">
+      <i style={cover ? { backgroundImage: `url("${cover}")` } : undefined}>{cover ? null : initials}</i>
+      {/* eslint-disable-next-line @next/next/no-img-element -- our own art, already sized */}
+      {wreath && <img src={wreath} alt="" loading="lazy" />}
+    </span>
+  );
+}
+
+function PhotoShapes() {
+  const { d, update } = useB2();
+  const memorial = !!eventType(d.eventType)?.sensitive;
+  const painted = isStationery(d.border);
+  const flowers = WREATHS.filter((w) => !memorial || w.quiet);
+  const worn = wreathOf(d.photoRing);
+  const style = centredShape(d.photoStyle, d.border);
+  const current: Shape = style === "circle" && worn && !painted ? "wreath" : style;
+  const initials = monogram((d.scale === "community" ? d.title : d.stars.names) || d.title || "Your event").replace("·", " ");
+  const pick = (k: Shape, ring?: PhotoRing) => update((x) => (k === "wreath"
+    ? { ...x, photoStyle: "circle", photoRing: ring ?? wreathOf(x.photoRing)?.key ?? "wreath_rose" }
+    // A wreath only goes with its own shape, so another shape takes it off.
+    : { ...x, photoStyle: k, photoRing: wreathOf(x.photoRing) ? "" : x.photoRing }));
+  const tiles = SHAPE_TILES.filter((t) => !painted || !EDGE_PHOTO_STYLES.includes(t.key));
+  return (
+    <Section icon="image" title="Photo shape">
+      <div className="b2-shapes" role="radiogroup" aria-label="Photo shape">
+        {tiles.map((t) => (
+          <button key={t.key} type="button" role="radio" aria-checked={current === t.key} className="b2-shapepick"
+            disabled={t.key === "wreath" && painted} onClick={() => pick(t.key)}>
+            <ShapePicture shape={t.key} cover={d.cover} initials={initials} wreath={t.key === "wreath" ? (worn ?? flowers[0]).art : undefined} />
+            <span>{t.name}</span>
+          </button>
+        ))}
+      </div>
+      {painted && (
+        <>
+          <p className="b2-small b2-tip"><Icon name="info" className="" />Your painted border has its own flowers, so there’s no room for a wreath.</p>
+          <button type="button" className="b2-btn b2-secondary b2-block b2-btn-sm"
+            onClick={() => update((x) => ({ ...x, border: "fine_line", photoStyle: "circle", photoRing: wreathOf(x.photoRing)?.key ?? "wreath_rose" }))}>
+            <Icon name="flower" className="" />Use a plain border and a wreath
+          </button>
+        </>
+      )}
+      {current === "wreath" && (
+        <div className="b2-field">
+          <span className="b2-label">Which flowers</span>
+          <div className="b2-shapes" data-four="" role="radiogroup" aria-label="Which flowers">
+            {flowers.map((w) => (
+              <button key={w.key} type="button" role="radio" aria-checked={worn?.key === w.key} className="b2-shapepick" onClick={() => pick("wreath", w.key)}>
+                <ShapePicture shape="wreath" cover={d.cover} initials={initials} wreath={w.art} />
+                <span>{w.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <p className="b2-small">{current === "wreath" ? "A painted wreath round your round photo. With no photo, your initials." : PHOTO_STYLES.find((p) => p.key === style)?.line}</p>
+    </Section>
+  );
+}
+
+const RING_ICON: Record<string, IconName> = { glow: "sun", ripple: "ripple", balloons: "balloon", sparkle: "star", hearts: "heart", confetti: "sparkle" };
 
 function Looks() {
   const { d, update, now, say } = useB2();
@@ -156,8 +244,9 @@ function Photos() {
   });
   return (
     <>
-      <Section icon="camera" title="Photos at the top" line="Your main photo, and up to four more of family or the venue: they take turns at the top, and on the day they also show under Welcome. Made smaller on your phone, with the hidden location removed.">
-        <p className="b2-small b2-tip"><Icon name="image" className="" />{d.cover ? "Tap a photo to see it big, replace it or remove it." : "Upload your main photo first."}</p>
+      <PhotoShapes />
+      <Section icon="camera" title="Your photos" line="Up to 5, taking turns at the top. Made smaller on your phone, with the hidden location removed.">
+        <p className="b2-small b2-tip"><Icon name="image" className="" />{d.cover ? "Tap a photo to replace or remove it." : "Upload your main photo first."}</p>
         <PhotoSlots busy={busy} max={MAX_SHOWCASE}
           items={all.map((src, i) => ({ id: `${i}-${src.slice(-24)}`, src, badge: i === 0 ? "Main" : undefined }))}
           onUpload={(f) => void upload(f)} onReplace={(i, f) => void (i === 0 ? pickMain(f) : swap(i - 1, f))} onRemove={removeAt}
@@ -174,33 +263,31 @@ function Photos() {
                 {!d.motion && <Note tone="warn">Turn on <strong>Gentle movement</strong> (under More) to show them all. Until then, only the main photo shows.</Note>}
               </div>
             )}
-            <div className="b2-field">
-              <span className="b2-label">How they fit</span>
-              <Chips label="How the photo fits" small value={d.coverFit} options={COVER_FITS.map((f) => ({ key: f.key, label: f.name }))}
-                onChange={(k) => k && update((x) => ({ ...x, coverFit: k as CoverFit }))} />
-            </div>
+            {/* A round photo is always filled, so there's nothing to choose. */}
+            {centredShape(d.photoStyle, d.border) !== "circle" && (
+              <div className="b2-field">
+                <span className="b2-label">How they fit</span>
+                <Chips label="How the photo fits" small value={d.coverFit} options={COVER_FITS.map((f) => ({ key: f.key, label: f.name, icon: (f.key === "fill" ? "image" : "frame") as IconName }))}
+                  onChange={(k) => k && update((x) => ({ ...x, coverFit: k as CoverFit }))} />
+              </div>
+            )}
           </>
         )}
       </Section>
-      <Section icon="image" title="Photo style">
-        <Chips label="Photo style" small value={centredShape(d.photoStyle, d.border)} options={PHOTO_CHOICES.filter((p) => !isStationery(d.border) || !EDGE_PHOTO_STYLES.includes(p.key)).map((p) => ({ key: p.key, label: p.name }))}
-          onChange={(k) => k && update((x) => ({ ...x, photoStyle: k as PhotoStyle }))} />
-        <p className="b2-small">{PHOTO_STYLES.find((p) => p.key === centredShape(d.photoStyle, d.border))?.line}</p>
-      </Section>
-      <Section icon="sparkle" title="Around the photo" line="A gentle moving touch, in your event's colours.">
+      {!(wreathOf(d.photoRing) && centredShape(d.photoStyle, d.border) === "circle" && !isStationery(d.border)) && <Section icon="sparkle" title="Around the photo" line="A gentle moving touch, in your event's colours.">
         {(() => {
           // A memorial keeps only the quiet ones. A choice that doesn't suit the
           // shape is greyed, never swapped for another shape (1 Dec 2026).
           const memorial = !!eventType(d.eventType)?.sensitive;
-          const rings = PHOTO_RINGS.filter((r) => !memorial || r.quiet);
-          const cur = photoRingOf(d.photoRing);
+          const rings = PHOTO_RINGS.filter((r) => !wreathOf(r.key) && (!memorial || r.quiet));
+          const cur = wreathOf(d.photoRing) ? null : photoRingOf(d.photoRing);
           const curInfo = PHOTO_RINGS.find((r) => r.key === cur);
           const shape = PHOTO_STYLES.find((p) => p.key === centredShape(d.photoStyle, d.border))?.name ?? "this";
           const someGrey = rings.some((r) => !ringFits(r.key, centredShape(d.photoStyle, d.border)));
           return (
             <>
               <Chips label="Around the photo" small value={cur && rings.some((r) => r.key === cur) ? cur : ""}
-                options={[{ key: "", label: "None" }, ...rings.map((r) => ({ key: r.key, label: r.name, disabled: !ringFits(r.key, centredShape(d.photoStyle, d.border)) }))]}
+                options={[{ key: "", label: "None", icon: "close" as IconName }, ...rings.map((r) => ({ key: r.key, label: r.name, icon: RING_ICON[r.key], disabled: !ringFits(r.key, centredShape(d.photoStyle, d.border)) }))]}
                 onChange={(k) => update((x) => ({ ...x, photoRing: k ?? "" }))} />
               <p className="b2-small">{curInfo ? curInfo.line : "Nothing moving round the photo."}
                 {curInfo && !ringFits(curInfo.key, centredShape(d.photoStyle, d.border)) && ` It isn't shown with the ${shape} shape: pick another photo style (${curInfo.shapes.map((k) => PHOTO_STYLES.find((p) => p.key === k)?.name).join(", ")}) or another effect.`}
@@ -208,7 +295,7 @@ function Photos() {
             </>
           );
         })()}
-      </Section>
+      </Section>}
     </>
   );
 }
@@ -445,7 +532,7 @@ function Music() {
             <div className="b2-chips" role="radiogroup" aria-label="The envelope's shape">
               {ENVELOPE_SHAPES.map((o) => (
                 <button key={o.key || "landscape"} type="button" role="radio" aria-checked={(envelopeShapeOf(d.envShape) ?? "") === o.key} className="b2-chip b2-chip-sm"
-                  onClick={() => update((x) => ({ ...x, envShape: o.key }))}>{o.label}</button>
+                  onClick={() => update((x) => ({ ...x, envShape: o.key }))}><i className="b2-envshape" data-tall={o.key ? "" : undefined} aria-hidden="true" />{o.label}</button>
               ))}
             </div>
             <p className="b2-small b2-tip"><Icon name="envelope" className="" />{ENVELOPE_SHAPES.find((o) => o.key === (envelopeShapeOf(d.envShape) ?? ""))?.line}.</p>

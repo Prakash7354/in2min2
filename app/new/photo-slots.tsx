@@ -31,7 +31,7 @@ export function PhotoSlots({ items, max, busy, disabled, onUpload, onReplace, on
               <span aria-hidden="true"><Icon name="close" className="" /></span>
             </button>
             {p.caption && <p className="b2-small">{p.caption}</p>}
-            <div className="b2-chips">
+            <div className="b2-chips b2-slotacts">
               {onReplace && (
                 <label className="b2-chip b2-chip-sm b2-chip-strong" style={{ cursor: "pointer" }}>
                   <Icon name="image" className="" />Replace

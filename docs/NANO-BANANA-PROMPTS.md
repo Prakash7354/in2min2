@@ -147,3 +147,19 @@ The football card had empty space top and bottom beside the painted borders. Use
 ## Woven Dhaka, rebuilt (17 Dec 2026; folder: nepali, save as `woven-dhaka-001.jpeg`)
 40. A continuous woven Nepali Dhaka cloth border running all the way round the picture on all four sides as one unbroken band, about 12% of the width on every side, with neat mitred corners. The band is a dense, tightly packed weave of interlocking stepped diamonds and zigzag rows, like the real Dhaka cloth woven on a loom: crisp stepped edges, small repeating motifs, no gaps between motifs, no isolated triangles or trees. Rich colours: deep red, black, mustard yellow, royal blue, forest green and white, with a thin fine gold line along the inner and outer edge of the band. Flat woven textile look, perfectly symmetrical, left and right mirror each other, top and bottom match. The inside of the frame is completely empty. **Use magenta** for the empty middle and everything outside the band (the band contains green).
    Ask for 3 versions. If the pattern comes out as scattered triangles, add: "Fill the band edge to edge with a repeating diamond lattice, three motif rows deep, like a tightly woven carpet border."
+
+## Wreath branch (one little sprig, reusable)
+
+The website draws the fine gold ring itself and places this sprig on it, so ask for one branch only.
+Start a new chat. Save as `images/photos/painted/wreath-branch-001.jpeg`.
+
+> A single small, delicate botanical sprig in soft watercolour: one thin, gently curved stem shaped like
+> a quarter of a circle, with 7 to 9 small slender sage-green olive and eucalyptus leaves, well spaced,
+> one tiny white rose bud and a few very small seed berries. Light and airy, with plenty of gaps between
+> the leaves. Both ends of the branch taper to a fine point and are complete, nothing cut off.
+> One sprig only: no wreath, no circle, no ring, no frame, no gold line, no text, no shadow.
+> Flat plain pure magenta background (#FF00FF), the same all over. Square picture, the sprig centred
+> with a wide empty margin on all sides.
+
+Change the leaves and flower for other occasions (marigold buds, holly, tiny blue blossom), one per picture.
+No pink or purple flowers on magenta: ask for a plain pure green background (#00FF00) instead.

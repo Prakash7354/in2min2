@@ -838,6 +838,7 @@ function PhotoShape({ kind }: { kind: PhotoStyle }) {
           <span className="absolute inset-0 rotate-6 rounded-sm bg-white p-1 pb-3 shadow"><span className={`block size-full ${box}`} /></span>
         </span>
       )}
+      {kind === "circle" && <span className={`size-11 rounded-full ring-2 ring-offset-2 ring-brand/40 ${box}`} />}
       {kind === "oval" && <span className={`h-12 w-9 rounded-[50%] ring-2 ring-offset-2 ring-brand/40 ${box}`} />}
       {kind === "fade" && <span className="h-10 w-24 rounded-md bg-gradient-to-b from-brand/30 to-transparent" />}
       {kind === "curve" && <span className={`h-10 w-24 rounded-b-[50%] ${box}`} />}

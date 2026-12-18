@@ -23,7 +23,7 @@ import { replyByOf, shortDate } from "@/lib/reply-by";
 import { todayFor } from "@/lib/time";
 import type { PaperChoice } from "@/lib/programme";
 import type { GuestList } from "@/lib/guest-list";
-import { asksFood, parentsOf, creditFor, defaultCredit, type CreditChoice, type EventViewData, type InviteWay, type ViewFunction, type ViewPerson, type DayWelcome, type SignOff } from "@/lib/event-view";
+import { asksFood, headingAbove, parentsOf, creditFor, defaultCredit, type CreditChoice, type EventViewData, type InviteWay, type ViewFunction, type ViewPerson, type DayWelcome, type SignOff } from "@/lib/event-view";
 
 export type Draft = {
   v: 1;
@@ -93,6 +93,7 @@ export type Draft = {
   // to, whether it's finished, who wrote the words (the AI, ready-made
   // suggestions, or the host), and a milestone such as "50th" for the title.
   quickAt?: string;
+  wordsSeen?: boolean;   // the host has opened the invitation words (Home's "Next step"); kept on this phone only
   quickDone?: boolean;
   // An event not yet published, kept on this phone's shelf while another is
   // open (lib/my-events.ts): its name there.
@@ -242,7 +243,7 @@ export function applyType(d: Draft, key: string): Draft {
     photoRing,
     eventType: key,
     scale,
-    stars: { ...d.stars, relation: t.starLabel },
+    stars: { ...d.stars, relation: headingAbove(t.starLabel) },
     template: isStationery(t.borders[0] ?? "none") ? "classic" : t.theme,   // painted designs use the classic layout (the database keeps each kind's own theme)
     palette: t.palette,
     textStyle: t.textStyle,
@@ -329,7 +330,7 @@ export function slugOk(slug: string): boolean {
 // say "you have changes that aren't live yet". The photo isn't sent yet
 // (photo storage comes later), so it's left out.
 const LOCAL_ONLY = ["step", "checked", "eventId", "publishedPath", "shortPath", "offerClaimed", "publishedHash", "cover", "offerCode",
-  "coverKey", "shareKey", "mediaHash", "moreCovers", "dayKeys", "dayHash", "heroKeys", "heroHash", "quickAt", "quickDone", "wordsBy", "copyBy", "milestone", "inviteWay", "localId", "guestList"] as const;
+  "coverKey", "shareKey", "mediaHash", "moreCovers", "dayKeys", "dayHash", "heroKeys", "heroHash", "quickAt", "quickDone", "wordsBy", "copyBy", "milestone", "inviteWay", "localId", "guestList", "wordsSeen"] as const;
 export function fingerprint(d: Draft): string {
   const rest: Record<string, unknown> = { ...d };
   for (const k of LOCAL_ONLY) delete rest[k];

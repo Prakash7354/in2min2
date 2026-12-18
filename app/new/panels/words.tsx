@@ -6,7 +6,7 @@
 // Nothing goes live until the host publishes (CONCEPT 7: AI suggests → host
 // edits → host approves → publish).
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ADJUSTMENTS, COPY_FIELDS, COPY_KEYS, charCount, type Adjustment, type CopyKey } from "@/lib/ai/copy";
 import { Icon, type IconName } from "@/components/icons";
 import { LANGUAGES, TONES, language } from "@/lib/catalog";
@@ -44,6 +44,8 @@ export function WordsPanel() {
   const [after] = useState(() => stage === "after" && !b.flagMissing);
   const keys: CopyKey[] = after ? ["post_event_thank_you"] : COPY_KEYS.filter((k) => k !== "post_event_thank_you");
   const thanking = ai.busy === "post_event_thank_you";
+  // Home's "Next step" counts the words as checked once this screen has been open.
+  useEffect(() => { if (!after && !d.wordsSeen) update((x) => ({ ...x, wordsSeen: true })); }, [after, d.wordsSeen, update]);
   // Three ways to write: English only, your language only, or both together. A mix always
   // pairs English with one other language; whichever was the host's single language stays
   // first when they switch to a mix, so the AI keeps writing that one as the lead text.

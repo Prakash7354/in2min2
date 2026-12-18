@@ -7,9 +7,9 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { centredShape, isStationery, partyColours, photoRingOf, ringFits, RING_WRAPPED, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf, isBuilt } from "@/lib/catalog";
+import { centredShape, isStationery, partyColours, photoRingOf, ringFits, RING_WRAPPED, wreathOf, type PhotoRing, skyFor, textStyle, type HeroMotion, type Palette, backdropImage, backdropOf, washCss, washOf, isBuilt } from "@/lib/catalog";
 import {
-  daysUntil, directionsUrl, formatDate, formatTime, monogram, runningOrder, signParts,
+  daysUntil, directionsUrl, formatDate, formatTime, headingAbove, monogram, runningOrder, signParts,
   type EventStageView, type EventViewData, type MenuItem, dayPhotos, DAY_WORDS, DAY_WORDS_MEMORIAL } from "@/lib/event-view";
 import { courseGroups } from "@/lib/running-order";
 import { Icon, type IconName } from "@/components/icons";
@@ -347,7 +347,9 @@ function Title({ icon, children }: { icon: IconName; children: ReactNode }) {
 const SHOW_SECONDS: Record<HeroMotion, number> = { zoomin: 6, zoomout: 6, slide: 5 };
 
 function PhotoBox({ d, className, fx }: { d: EventViewData; className: string; fx?: PhotoRing | null }) {
-  const whole = d.coverFit === "whole";
+  // A circle is always filled: a whole tall photo would sit small inside it.
+  const fit = className === s.photoCircle ? "fill" : d.coverFit;
+  const whole = fit === "whole";
   const all = d.cover ? [d.cover, ...d.moreCovers].slice(0, 5) : [];
   const n = all.length;
   const layer = (src: string) => (
@@ -360,7 +362,7 @@ function PhotoBox({ d, className, fx }: { d: EventViewData; className: string; f
   );
   const vars = { "--cycle": `${n * SHOW_SECONDS[d.heroMotion]}s`, "--base": `ev-${d.heroMotion}base-${n}` } as CSSProperties;
   return (
-    <div className={`${s.photo} ${className}`} data-fit={d.cover ? d.coverFit : undefined} data-empty={d.cover ? undefined : ""}
+    <div className={`${s.photo} ${className}`} data-fit={d.cover ? fit : undefined} data-empty={d.cover ? undefined : ""}
       data-show={n > 1 ? d.heroMotion : undefined} style={n > 1 ? vars : undefined}>
       {d.cover ? (
         <>
@@ -372,7 +374,8 @@ function PhotoBox({ d, className, fx }: { d: EventViewData; className: string; f
           ))}
         </>
       ) : (
-        <span className={s.mono} aria-hidden="true">{monogram((d.scale === "community" ? d.title : d.stars?.names) || d.title || d.typeLabel)}</span>
+        // In a round frame the initials stand side by side, as on a printed card ("S O").
+        <span className={s.mono} aria-hidden="true">{monogram((d.scale === "community" ? d.title : d.stars?.names) || d.title || d.typeLabel).replace("·", className === s.photoCircle ? " " : "·")}</span>
       )}
       {fx && <RingFx ring={fx} inside />}
     </div>
@@ -394,7 +397,7 @@ function Still({ src }: { src?: string }) {
 // ripples and floating things can sit round them; the full-width shapes carry
 // the floating things inside the photo itself (PhotoBox `fx`). A choice that
 // doesn't suit the shape shows nothing: the shape is never changed for it.
-const RING_COUNT: Record<PhotoRing, number> = { glow: 0, ripple: 3, balloons: 9, sparkle: 10, hearts: 10, confetti: 20 };
+const RING_COUNT: Record<PhotoRing, number> = { glow: 0, ripple: 3, balloons: 9, sparkle: 10, hearts: 10, confetti: 20, wreath_rose: 0, wreath_marigold: 0, wreath_holly: 0, wreath_forgetmenot: 0 };
 const HEART_COLOURS = ["#ff4d6d", "#ff8fa3", "#e5383b", "#ffb3c1", "#d90429", "#ff758f"];
 function RingFx({ ring, inside }: { ring: PhotoRing; inside?: boolean }) {
   const n = RING_COUNT[ring];
@@ -418,16 +421,20 @@ function RingFx({ ring, inside }: { ring: PhotoRing; inside?: boolean }) {
 
 function activeRing(d: EventViewData): PhotoRing | null {
   const ring = photoRingOf(d.photoRing);
-  return ring && ringFits(ring, d.photoStyle) ? ring : null;
+  if (!ring || !ringFits(ring, d.photoStyle)) return null;
+  return wreathOf(ring) && isStationery(d.border) ? null : ring;   // no wreath over a painted design
 }
 
 function Ring({ d, children }: { d: EventViewData; children: ReactNode }) {
   const ring = activeRing(d);
   if (!ring || !RING_WRAPPED.includes(d.photoStyle)) return <>{children}</>;
+  const wreath = wreathOf(ring);
   return (
-    <div className={s.ring} data-ring={ring} data-shape={d.photoStyle}>
-      <RingFx ring={ring} />
+    <div className={s.ring} data-ring={wreath ? "wreath" : ring} data-shape={d.photoStyle}>
+      {!wreath && <RingFx ring={ring} />}
       {children}
+      {/* eslint-disable-next-line @next/next/no-img-element -- our own art, already sized */}
+      {wreath && <img src={wreath.art} alt="" className={s.wreath} />}
     </div>
   );
 }
@@ -449,6 +456,9 @@ function PhotoShape({ d }: { d: EventViewData }) {
           <div className={s.polaroid}><PhotoBox d={{ ...d, moreCovers: [] }} className="" /></div>
         </div>
       );
+    case "circle":
+      // Round, in a fine double gold ring (0032).
+      return <div className={s.circleWrap}><PhotoBox d={d} className={s.photoCircle} /></div>;
     case "oval":
       // An oval in a double gold ring (0020).
       return <div className={s.ovalWrap}><PhotoBox d={d} className={s.photoOval} /></div>;
@@ -492,7 +502,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
         <BorderArt kind={d.border} />
         <div className={s.cardInner}>
         {d.topLine && <p className={s.topLine} lang="ne">{d.topLine}</p>}
-        {(d.cover || !stationery) && <Photo d={d} />}
+        {(d.cover || !stationery || d.photoStyle === "circle") && <Photo d={d} />}
         <Kicker>{d.sensitive ? "In loving memory" : d.scale === "community" ? d.typeLabel : "You’re invited"}</Kicker>
         <Headline d={d} />
         <p className={s.body}>
@@ -515,7 +525,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
 function Hero({ d, children, h = "h1", over }: { d: EventViewData; children?: ReactNode; h?: "h1" | "h2"; over?: string }) {
   const kicker = over ? over : d.sensitive ? "In loving memory" : isStationery(d.border) && d.scale !== "community" ? "You’re invited" : d.typeLabel;
   const top = d.photoStyle === "hero" || d.photoStyle === "fade" || d.photoStyle === "curve";
-  if (!d.cover && isStationery(d.border)) {
+  if (!d.cover && isStationery(d.border) && d.photoStyle !== "circle") {
     return (
       <header className={s.hero} data-photo="none">
         <div className={`${s.heroBody} ${s.heroBand}`}>
@@ -648,12 +658,13 @@ function Page({ d, now, a, reply, photos, h, dayHref, builder }: { builder: bool
 function People({ d }: { d: EventViewData }) {
   const fam = d.family.filter((f) => f.names.trim());
   if (!d.stars?.names.trim() && !fam.length) return null;
+  const heading = headingAbove(d.stars?.relation ?? "");
   return (
     <section className={s.section}>
       <div className={s.people}>
         {d.stars?.names.trim() && (
           <div className={s.person}>
-            <span className={s.relation}>{d.stars.relation || "For"}</span>
+            {heading && <span className={s.relation}>{heading}</span>}
             <span className={s.names}>{d.stars.names}</span>
           </div>
         )}
