@@ -15,7 +15,7 @@
 // glance it's genuine and not spam. The guest list, links and permissions are
 // in 0001 (Row Level Security: owner and co-hosts).
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { AppIcon } from "@/components/app-icons";
 import { replyByWords, toViewData, unpublishedChanges, type Draft } from "@/lib/draft";
@@ -27,6 +27,8 @@ import { useB2 } from "../context";
 import { GuestForm } from "../guest-form";
 import { PanelShell } from "../panels";
 import { StageShare } from "../share-stage";
+import { sendTo } from "../panels/send";
+import { isGroup, toSend, useGuests, type Guest, type Guests } from "../use-guests";
 import { markSent, SendCheck } from "../send-check";
 import { SendPreview } from "../send-preview";
 import { exampleLink } from "../envelope-peek";
@@ -36,12 +38,6 @@ import { eventLink } from "../sheets";
 import { Note, Section } from "../ui";
 import { problem as report } from "@/lib/page-crash";
 
-type Guest = {
-  id: string; full_name: string; party_size: number; rsvp_status: string; invite_token: string; invited_at: string | null;
-  team_name: string | null; guest_metadata: { group_link?: boolean; note?: string } | null;
-};
-type GroupReply = { party_size: number; rsvp_status: string; group_id: string | null };
-const isGroup = (g: Guest) => g.guest_metadata?.group_link === true;
 const PAGE = 50;
 
 const WAYS: { key: InviteWay; title: string; line: string; icon: "user" | "people" | "megaphone" }[] = [
@@ -59,10 +55,12 @@ export function GuestsPanel() {
   const way: InviteWay = d.inviteWay ?? (d.scale === "community" ? "open" : "personal");
   const [typed, setTyped] = useState({ name: "", group: "" });
   const fromAuto = envelopeFrom({ ...data, envFrom: "" });
+  const guests = useGuests();
   const fromChoices = [...new Set([data.credit?.name, d.stars.names, ...d.family.map((f) => f.names), d.organiserName].map((s) => s?.trim()).filter((s): s is string => !!s))].slice(0, 4);
 
   return (
     <PanelShell icon="envelope" title="Who's invited" line="Choose how you're inviting. Your envelope says who it's from and who it's to, like real post." peek>
+      {way === "personal" && <Progress rows={guests.rows} />}
       <div className="b2-choices b2-ways" role="radiogroup" aria-label="How you're inviting">
         {WAYS.map((w) => (
           <button key={w.key} type="button" role="radio" aria-checked={way === w.key} className="b2-choice"
@@ -94,7 +92,7 @@ export function GuestsPanel() {
         )}
       </Section>
 
-      {way === "personal" ? <Personal name={typed.name} group={typed.group} onTyping={(name, group) => setTyped({ name, group })} /> : <ToLine way={way} />}
+      {way === "personal" ? <Personal guests={guests} name={typed.name} group={typed.group} onTyping={(name, group) => setTyped({ name, group })} /> : <ToLine way={way} />}
       <StageShare k="reminder" />
 
       {d.eventId && unpublishedChanges(d) && <p className="b2-small b2-tip"><Icon name="info" className="" />Changes to From and To reach guests when you tap <strong>Update my page</strong> on Home.</p>}
@@ -167,44 +165,40 @@ function PersonalPreview({ name, group }: { name: string; group?: string }) {
   );
 }
 
+// How far the sending has got, and the one button to carry on (owner, 19 Dec 2026).
+function Progress({ rows }: { rows: Guest[] | null }) {
+  const b = useB2();
+  if (!rows?.length || !b.session) return null;
+  const left = rows.filter(toSend);
+  const done = rows.length - left.length;
+  return (
+    <div className="b2-card b2-sendcard">
+      <p className="b2-sendcount"><strong>{done} of {rows.length} sent</strong><span>{left.length ? `${left.length} to go` : "All sent"}</span></p>
+      <span className="b2-sendbar" aria-hidden="true"><i style={{ width: `${(done / rows.length) * 100}%` }} /></span>
+      {left.length ? (
+        <>
+          <button type="button" className="b2-btn b2-primary b2-block" onClick={() => { sendTo(null); b.open("send"); }}>
+            <Icon name="envelope" className="" />Send next: {left[0].full_name}
+          </button>
+          <p className="b2-small b2-tip"><Icon name="info" className="" />One guest at a time. Stop whenever you like; we keep your place.</p>
+        </>
+      ) : (
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("replies")}><Icon name="message" className="" />Reply dashboard</button>
+      )}
+    </div>
+  );
+}
+
 // Personal invitations: add names, send each guest their own link.
-function Personal({ name, group, onTyping }: { name: string; group: string; onTyping: (name: string, group: string) => void }) {
+function Personal({ guests, name, group, onTyping }: { guests: Guests; name: string; group: string; onTyping: (name: string, group: string) => void }) {
   const b = useB2();
   const { d, say, listMoved } = b;
-  const [rows, setRows] = useState<Guest[] | null>(null);
-  const [replies, setReplies] = useState<GroupReply[]>([]);
-  const [problem, setProblem] = useState<string | null>(null);
+  const { rows, replies, problem, setProblem, load, mark } = guests;
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState<string | null>(null);
   const [find, setFind] = useState("");
   const [limit, setLimit] = useState(PAGE);
-  const live = !!d.eventId && !!b.session;
   const waiting = listCount(d.guestList);
-
-  // A thousand at a time: the most the database hands over in one go.
-  const load = useCallback(async () => {
-    if (!d.eventId) return;
-    const all: Guest[] = [];
-    for (let from = 0; from < 10000; from += 1000) {
-      const r = await supabase().from("guest_crm").select("id, full_name, party_size, rsvp_status, invite_token, invited_at, team_name, guest_metadata")
-        .eq("event_id", d.eventId).eq("source", "host").order("created_at", { ascending: true }).order("id").range(from, from + 999);
-      if (r.error) { setProblem(report("Couldn't load your guests. Check your signal and try again.", `${r.error.code ?? ""} ${r.error.message}`)); return; }
-      all.push(...(r.data as Guest[]));
-      if (r.data.length < 1000) break;
-    }
-    setProblem(null);
-    setRows(all);
-    if (all.some(isGroup)) {
-      const g = await supabase().from("guest_crm").select("party_size, rsvp_status, group_id:guest_metadata->>group_id")
-        .eq("event_id", d.eventId).eq("source", "rsvp_form").not("team_name", "is", null).limit(1000);
-      if (!g.error) setReplies(g.data as GroupReply[]);
-    }
-  }, [d.eventId]);
-  useEffect(() => {
-    if (!live) return;
-    const t = window.setTimeout(() => void load(), 0);
-    return () => window.clearTimeout(t);
-  }, [live, load, listMoved]);
 
   if (!d.eventId || !b.session) {
     return (
@@ -251,12 +245,6 @@ function Personal({ name, group, onTyping }: { name: string; group: string; onTy
   const base = `${window.location.origin}${d.shortPath ?? d.publishedPath ?? ""}`;
   const linkFor = (g: Guest) => `${base}?g=${g.invite_token}`;
   const message = (g: Guest) => (isGroup(g) ? groupMessage(d, g.full_name, g.team_name ?? "your group") : personalMessage(d, g.full_name));
-  async function sent(g: Guest) {
-    markSent(d);
-    if (g.invited_at) return;
-    await supabase().from("guest_crm").update({ invited_at: new Date().toISOString() }).eq("id", g.id);
-    setRows((rs) => rs?.map((x) => (x.id === g.id ? { ...x, invited_at: new Date().toISOString() } : x)) ?? rs);
-  }
   async function remove(g: Guest) {
     const r = await supabase().from("guest_crm").delete().eq("id", g.id);
     setConfirm(null);
@@ -280,6 +268,7 @@ function Personal({ name, group, onTyping }: { name: string; group: string; onTy
   const wanted = find.trim().toLowerCase();
   const shown = (rows ?? []).map((g, i) => ({ g, no: i + 1 })).filter(({ g }) => !wanted || `${g.full_name} ${g.team_name ?? ""}`.toLowerCase().includes(wanted));
   const first = rows?.[0];
+  const next = rows?.find(toSend);
   const form = <GuestForm names={(rows ?? []).map((g) => g.full_name)} busy={busy} onDone={add} onTyping={onTyping} />;
   return (
     <Section icon="user" title="Personal invitations"
@@ -296,7 +285,7 @@ function Personal({ name, group, onTyping }: { name: string; group: string; onTy
       {rows && rows.length > 0 && (
         <>
           <p className="b2-small">
-            {rows.length} {rows.length === 1 ? "invitation" : "invitations"} · {people} {people === 1 ? "person" : "people"} · {rows.filter((g) => g.invited_at).length} sent
+            {rows.length} {rows.length === 1 ? "invitation" : "invitations"} · {people} {people === 1 ? "person" : "people"}
             {u?.guest_limit != null && <> · {u.people} of {u.guest_limit} coming or maybe on your plan</>}
           </p>
           {rows.length >= 10 && (
@@ -304,15 +293,18 @@ function Personal({ name, group, onTyping }: { name: string; group: string; onTy
               <input className="b2-input b2-input-sm" type="search" value={find} placeholder="Find a name" aria-label="Find a name" autoComplete="off" onChange={(e) => setFind(e.target.value)} />
             </label>
           )}
+          <p className="b2-small b2-tip"><Icon name="envelope" className="" />Tap a name to see their envelope.</p>
           <ul className="b2-guests">
             {shown.slice(0, limit).map(({ g, no }) => (
               <li key={g.id} className="b2-row b2-guest">
-                <span className="b2-grow">
-                  <strong><span className="b2-gno">{no}.</span> {g.full_name}{isGroup(g) && <span className="b2-gtag">Group link</span>}</strong>
+                <button type="button" className="b2-grow b2-gopen" aria-label={`Open ${g.full_name}'s invitation`} onClick={() => { sendTo(g.id); b.open("send"); }}>
+                  <strong><span className="b2-gno">{no}.</span> {g.full_name}{isGroup(g) && <span className="b2-gtag">Group link</span>}
+                    {g.invited_at ? <span className="b2-gsent"><Icon name="check" className="" />Sent</span> : g.id === next?.id && <span className="b2-gnext">Next</span>}
+                  </strong>
                   <small>{about(g)}</small>
                   {isGroup(g) && <small><b>{answered(g)}</b></small>}
                   {g.guest_metadata?.note && <small>Note: {g.guest_metadata.note}</small>}
-                </span>
+                </button>
                 {confirm === g.id ? (
                   <span style={{ display: "flex", gap: 6 }}>
                     <button type="button" className="b2-chip b2-chip-sm" onClick={() => void remove(g)}>Remove</button>
@@ -321,9 +313,9 @@ function Personal({ name, group, onTyping }: { name: string; group: string; onTy
                 ) : (
                   <span style={{ display: "flex", gap: 6 }}>
                     <a className="b2-round b2-round-sm b2-wa" href={whatsappUrl(linkFor(g), message(g))} target="_blank" rel="noreferrer"
-                      aria-label={`Send ${g.full_name}'s invitation on WhatsApp`} onClick={() => void sent(g)}><AppIcon app="whatsapp" bare size={20} /></a>
+                      aria-label={`Send ${g.full_name}'s invitation on WhatsApp`} onClick={() => void mark(g, true)}><AppIcon app="whatsapp" bare size={20} /></a>
                     <button type="button" className="b2-round b2-round-sm" aria-label={`Copy ${g.full_name}'s link`}
-                      onClick={async () => { const r = await copyLink(linkFor(g)); if (r === "copied") { say(`${g.full_name}'s link copied.`); void sent(g); } }}>
+                      onClick={async () => { const r = await copyLink(linkFor(g)); if (r === "copied") { say(`${g.full_name}'s link copied.`); void mark(g, true); } }}>
                       <Icon name="copy" className="" />
                     </button>
                     <button type="button" className="b2-round b2-round-sm" aria-label={`Remove ${g.full_name}`} onClick={() => setConfirm(g.id)}><Icon name="trash" className="" /></button>

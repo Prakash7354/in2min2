@@ -579,6 +579,7 @@ export const ARTICLES: Article[] = [
       { steps: [
         "Tap **Start with my guest list** on the first screen. Later, it is under **Who’s invited**, or on Home before you publish.",
         "Type a name and how many people, then tap **Add**. Or tap **Paste several** and paste one name per line, such as “Maya & family, 4”.",
+        "For one person, you can tap a title first: **Mr**, **Mrs**, **Ms**, **Miss**, **Dr** or **Mr & Mrs**. It goes on their envelope and message.",
         "Tap **Add a note** to write something only you can see.",
         "Tap the pencil beside a name to change or remove it.",
         "Sign in to keep the list safe and open it on another phone or a laptop. Signed out, it stays on that phone only.",
@@ -594,6 +595,13 @@ export const ARTICLES: Article[] = [
       { warn: "If your event is private, anyone the group link is passed to can open the page." },
       { h: "When you publish" },
       { p: "With **Personal** invitations your list moves into **Who’s invited**. Nothing is sent until you send it. With a **Shared** or **Open** link the list waits; if you choose Personal later, tap **Use my list**." },
+      { h: "Send them one at a time" },
+      { steps: [
+        "In **Who’s invited**, tap **Send next**. You see that guest’s envelope and message.",
+        "Tap **Send on WhatsApp**, pick their chat, press Send, then come back.",
+        "Tap **Next** for the next guest. If you did not press Send in WhatsApp, tap **I didn’t send it**.",
+      ] },
+      { p: "You can stop at any time: we keep your place. Tap any name in the list to see that guest’s envelope." },
       { p: "A list you never use is deleted 12 months after you last changed it." },
     ],
     related: ["how-guests-reply", "see-replies", "private-or-google"],

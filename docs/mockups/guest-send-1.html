@@ -1,0 +1,86 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Mock-up: send invitations one guest at a time</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; background: #ece6d8; color: #1b1a2e; font: 16px/1.4 Mukta, system-ui; padding: 28px; }
+  h1 { font: 700 30px "Playfair Display", serif; }
+  .sub { color: #4e4a5e; margin-bottom: 20px; }
+  .board { display: grid; grid-template-columns: repeat(4, 370px); gap: 21px; align-items: start; }
+  .cap { font-weight: 700; font-size: 18px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .cap b { background: #552e72; color: #fff; border-radius: 50%; width: 28px; height: 28px; display: grid; place-items: center; font-size: 15px; }
+  .screen { background: #fbf7ee; border-radius: 28px; padding: 14px; box-shadow: 0 12px 30px rgba(27,26,46,.16); display: grid; gap: 12px; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+  .pill { background: #fff; border-radius: 14px; padding: 6px 14px; box-shadow: inset 0 0 0 1px #e3d9be; }
+  .band { background: linear-gradient(150deg,#552e72,#341c45); color: #fff; border-radius: 22px; padding: 16px 18px; border-bottom: 3px solid #c9a24b; }
+  .band h2 { font: 700 27px "Playfair Display", serif; }
+  .band p { font-size: 15px; opacity: .9; }
+  .box { background: #fff; border-radius: 22px; padding: 16px; box-shadow: inset 0 0 0 1px #e8dfc6; display: grid; gap: 10px; }
+  .box h3 { font: 700 20px "Playfair Display", serif; }
+  .label { font-weight: 700; display: flex; justify-content: space-between; }
+  .label span { color: #6b6577; font-weight: 400; }
+  .field { border-radius: 16px; padding: 13px 14px; box-shadow: inset 0 0 0 2px #e3d9be; font-weight: 700; }
+  .field.mine { box-shadow: inset 4px 0 0 #3f7d55, inset 0 0 0 2px #e3d9be; }
+  .field.typing { box-shadow: inset 0 0 0 3px #c9a24b; }
+  .field.ghost { font-weight: 400; color: #6b6577; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border-radius: 14px; padding: 8px 14px; font-weight: 600; background: #efe7f1; box-shadow: inset 0 0 0 1.5px #a58bb5; }
+  .chip.on { background: linear-gradient(180deg,#e0be68,#c9a24b); box-shadow: none; }
+  .tip { display: flex; gap: 8px; color: #4e4a5e; font-size: 14.5px; line-height: 1.35; }
+  .tip svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+  .new { display: inline-block; background: #1f6b45; color: #fff; border-radius: 8px; font: 700 12px Mukta; padding: 1px 8px; vertical-align: middle; margin-left: 6px; }
+  .wa { background: #e7f6dc; border-radius: 14px; padding: 10px 12px; font-size: 14.5px; }
+  .wa strong { display: block; }
+  .fold { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+  .btn { background: linear-gradient(180deg,#e0be68,#c9a24b); border-radius: 18px; padding: 15px; text-align: center; font-weight: 700; font-size: 17px; }
+
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #eee6d0; }
+  .row small { display: block; color: #6b6577; }
+  .mk { display: flex; align-items: center; gap: 5px; border-radius: 12px; padding: 7px 11px; font-weight: 700; font-size: 14px; background: #efe7f1; box-shadow: inset 0 0 0 1.5px #a58bb5; white-space: nowrap; }
+  .mk svg, .btn svg, .btn2 svg { width: 17px; height: 17px; }
+  .mk.done { background: #e3f1e7; box-shadow: none; color: #1f6b45; }
+  .mk.next { background: #e0be68; box-shadow: none; }
+  .btn, .btn2 { display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .btn2 { border-radius: 18px; padding: 13px; font-weight: 700; background: #fff; box-shadow: inset 0 0 0 2px #e3d9be; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bar { height: 9px; border-radius: 9px; background: #e8dfc6; overflow: hidden; } .bar i { display: block; height: 100%; background: #1f6b45; }
+  .count { display: flex; justify-content: space-between; font-weight: 700; }
+  .env { position: relative; height: 196px; border-radius: 14px; background: linear-gradient(150deg,#a3122e,#700a1e); color: #f7e3ac; font-family: "Cormorant Garamond", serif; box-shadow: inset 0 0 0 5px #700a1e, inset 0 0 0 6.5px #d9b45c, 0 8px 18px rgba(80,10,25,.3); }
+  .env small { display: block; font: 700 10px "Cormorant Garamond"; letter-spacing: .25em; opacity: .85; }
+  .from { position: absolute; left: 18px; top: 16px; font-size: 16px; font-weight: 700; line-height: 1.2; }
+  .stamp { position: absolute; right: 18px; top: 16px; width: 44px; height: 52px; border: 3px dotted #f7e3ac; display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+  .post { position: absolute; right: 56px; top: 34px; width: 52px; height: 52px; border: 1.5px solid rgba(247,227,172,.6); border-radius: 50%; display: grid; place-items: center; font-size: 11px; transform: rotate(-12deg); }
+  .kind { position: absolute; left: 0; right: 0; top: 88px; text-align: center; letter-spacing: .25em; font-size: 11px; font-weight: 700; }
+  .to { position: absolute; left: 30px; right: 30px; bottom: 20px; text-align: center; font: 400 33px/1.15 "Great Vibes", cursive; }
+  .hl { box-shadow: inset 0 0 0 3px #c9a24b; }
+  .wa span { color: #1467a8; }
+  .notes { margin-top: 24px; background: #fff; border-radius: 22px; padding: 18px 22px; max-width: 1543px; }
+  .notes h3 { font: 700 20px "Playfair Display", serif; margin-bottom: 6px; } .notes li { margin-left: 20px; }
+</style>
+<h1>Send invitations, one guest at a time</h1>
+<p class="sub">Mock-up only, nothing is built yet. Made-up guests for Sagar’s 23rd.</p>
+<div class="board"><section><p class="cap"><b>1</b>Home</p><div class="screen"><div class="top"><span class="pill">Menu</span><span>Home</span><span class="pill">Preview</span></div>
+<div class="box"><h3>My guest list <span class="new">new line</span></h3><p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><strong>Type each name once.</strong> It goes on that guest’s envelope.</span></p><p class="tip"><span>8 entries · 23 people</span></p></div>
+<div class="box hl"><h3>Who’s invited <span class="new">new count</span></h3><div class="count"><span>3 of 8 sent</span><span>2 replied</span></div><div class="bar"><i style="width:37%"></i></div></div>
+<div class="box fold">Invitation words<span>›</span></div><div class="box fold">Look<span>›</span></div><div class="box fold">When and where<span>›</span></div></div></section><section><p class="cap"><b>2</b>The list</p><div class="screen"><div class="top"><span class="pill">Home</span><span>Who’s invited</span><span class="pill">Preview</span></div>
+<div class="band"><h2>Who’s invited</h2><p>Each guest gets their own envelope and link.</p></div>
+<div class="box"><div class="count"><span>3 of 8 sent</span><span>5 to go</span></div><div class="bar"><i style="width:37%"></i></div>
+<div class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send next: Maya &amp; family</div><p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>One guest at a time. Stop whenever you like; we keep your place.</span></p></div>
+<div class="box"><h3>Your guests</h3><div class="row"><div><strong>1. Asha Rai</strong><small>1 person · Coming</small></div><span class="mk done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Sent</span></div><div class="row"><div><strong>2. The Lama family</strong><small>4 people · Coming</small></div><span class="mk done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Sent</span></div><div class="row"><div><strong>3. Mr Hari Thapa</strong><small>2 people · Not replied</small></div><span class="mk done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Sent</span></div><div class="row"><div><strong>4. Maya &amp; family</strong><small>5 people · Not sent</small></div><span class="mk next">Next</span></div><div class="row"><div><strong>5. Ram Gurung</strong><small>1 person · Not sent</small></div><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>Send</span></div><div class="row"><div><strong>6. Ana Cruz</strong><small>2 people · Not sent</small></div><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>Send</span></div></div></div></section><section><p class="cap"><b>3</b>One guest</p><div class="screen"><div class="top"><span class="pill">Back</span><span>4 of 8</span><span class="pill">Preview</span></div>
+<div class="box"><h3>Maya &amp; family</h3><p class="tip"><span>5 people · not sent yet</span></p>
+<p class="mini">Their envelope</p><div class="env"><div class="from"><small>FROM</small>Sagar &amp; family</div><div class="stamp">SG</div><div class="post">19 DEC</div>
+<div class="kind">BIRTHDAY INVITATION</div><div class="to"><small>TO</small>Maya &amp; family</div></div><p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Tap the envelope to watch it open, as Maya will.</span></p>
+<p class="mini">Your message</p><div class="wa">Dear Maya &amp; family,<br>You’re invited: Sagar’s 23rd, 9 January. This is your own invitation, with your name on it. Please tap to open it and let us know if you can come:<br><span>in2min2.com/…?g=maya’s-code</span></div></div>
+<div class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>Send on WhatsApp</div>
+<div class="pair"><div class="btn2">Copy link</div><div class="btn2">Skip for now</div></div>
+<p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>WhatsApp opens. Pick Maya’s chat, press Send, then come back here.</span></p></div></section><section><p class="cap"><b>4</b>Back from WhatsApp</p><div class="screen"><div class="top"><span class="pill">Back</span><span>4 of 8</span><span class="pill">Preview</span></div>
+<div class="box"><h3 style="color:#1f6b45">✓ Marked as sent</h3><p class="tip"><span>Maya &amp; family</span></p><div class="btn2">I didn’t send it</div></div>
+<div class="box hl"><p class="mini">Next guest</p><h3>Ram Gurung</h3><div class="env"><div class="from"><small>FROM</small>Sagar &amp; family</div><div class="stamp">SG</div><div class="post">19 DEC</div>
+<div class="kind">BIRTHDAY INVITATION</div><div class="to"><small>TO</small>Ram Gurung</div></div><div class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Next: Ram’s invitation</div></div>
+<div class="btn2">Back to the list</div>
+<p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>After the last one: “All 8 sent”, with a button to the Reply dashboard.</span></p></div></section></div>
+<div class="notes"><h3>Good to know</h3><ul>
+<li>in2min2 does not keep phone numbers, so you pick the chat in WhatsApp each time.</li>
+<li>We cannot see whether you pressed Send there. That is why there is an “I didn’t send it” button.</li>
+<li>The list is simplified here: each guest keeps the small send, copy and remove buttons. A group is one stop, with its one group link.</li></ul></div>

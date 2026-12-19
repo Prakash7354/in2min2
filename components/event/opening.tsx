@@ -184,11 +184,11 @@ function Front({ data, title, guest, stage }: { data: EventViewData; title: stri
 }
 
 // A small picture of the closed envelope, exactly as it arrives, for the builder's Share screens.
-export function EnvelopeThumb({ data, title, stage = "page", to = null }: { data: EventViewData; title: string; stage?: EnvelopeStage; to?: string | null }) {
+export function EnvelopeThumb({ data, title, stage = "page", to = null, big }: { data: EventViewData; title: string; stage?: EnvelopeStage; to?: string | null; big?: boolean }) {
   const portrait = isPortrait(data);
   const { vars, metal } = envelopeColours(data);
   const full = portrait ? 300 : 340;          // drawn at about a phone's size, then shrunk
-  const width = portrait ? 78 : 112;
+  const width = big ? (portrait ? 200 : 282) : portrait ? 78 : 112;
   const ratio = portrait ? 5 / 7 : 1.42;
   return (
     <span className={`op op-thumb ${eventFontVariables}`} aria-hidden="true" data-shape={portrait ? "portrait" : undefined} data-metal={metal ? "" : undefined}

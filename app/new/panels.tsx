@@ -24,6 +24,7 @@ import { PlanPanel } from "./panels/plan";
 import { PreviewPanel } from "./panels/preview";
 import { PublishPanel } from "./panels/publish";
 import { RepliesPanel } from "./panels/replies";
+import { SendPanel } from "./panels/send";
 import { SettingsPanel } from "./panels/settings";
 import { WordsPanel } from "./panels/words";
 import { Peek } from "./peek";
@@ -46,6 +47,7 @@ export function PanelView({ panel }: { panel: Panel }) {
     case "guests": return <GuestsPanel />;
     case "after": return <AfterPanel />;
     case "list": return <ListPanel />;
+    case "send": return <SendPanel />;
   }
 }
 
@@ -53,22 +55,23 @@ export function PanelView({ panel }: { panel: Panel }) {
 const SHORT: Record<Panel, string> = {
   words: "Words", details: "When and where", people: "People", plan: "On the day", look: "Look", settings: "Settings",
   publish: "Publish", preview: "Preview", replies: "Replies", photos: "Photos", announce: "Announce",
-  guests: "Invited", after: "After", list: "Guest list",
+  guests: "Invited", after: "After", list: "Guest list", send: "Send",
 };
 // Nothing to preview from these: they aren't about what the page looks like.
 const NO_PREVIEW: Panel[] = ["preview", "replies", "list"];
 
 // Home and Preview in words, not only an arrow (18 Dec 2026).
-function PanelTop() {
+function PanelTop({ title }: { title?: string }) {
   const b = useB2();
   const panel = b.nav.panel;
   const home = b.nav.screen === "home";   // during the first questions there is no Home yet
+  const toHome = home && panel !== "send";   // sending is a step inside Who's invited: back to the list
   return (
     <header className="b2-top b2-top-panel">
-      <button type="button" className="b2-topbtn" onClick={() => (!home || b.nav.direct ? void b.back() : b.go({ screen: "home", panel: null, sheet: null }))}>
-        <Icon name={home ? "home" : "back"} className="" />{home ? "Home" : "Back"}
+      <button type="button" className="b2-topbtn" onClick={() => (!toHome || b.nav.direct ? void b.back() : b.go({ screen: "home", panel: null, sheet: null }))}>
+        <Icon name={toHome ? "home" : "back"} className="" />{toHome ? "Home" : "Back"}
       </button>
-      <p className="b2-toptitle">{panel ? SHORT[panel] : ""}</p>
+      <p className="b2-toptitle">{title ?? (panel ? SHORT[panel] : "")}</p>
       {panel && !NO_PREVIEW.includes(panel)
         ? <button type="button" className="b2-topbtn" onClick={() => b.openSheet("preview")}><Icon name="eye" className="" />Preview</button>
         : <span />}
@@ -86,7 +89,8 @@ function noteEdit(e: { target: EventTarget }) {
 }
 
 // `peek`: the live little card beside Save, for panels that change what guests see.
-export function PanelShell({ icon, title, line, children, footer, wide, peek, tone: toneAsked, bare }: {
+export function PanelShell({ icon, title, line, children, footer, wide, peek, tone: toneAsked, bare, topTitle }: {
+  topTitle?: string;   // instead of the screen's short name, e.g. "4 of 8"
   icon: IconName; title: string; line?: ReactNode; children: ReactNode; footer?: ReactNode; wide?: boolean; peek?: boolean; tone?: Tone; bare?: boolean;   // bare: no coloured band (the top bar names it)
 }) {
   const b = useB2();
@@ -104,7 +108,7 @@ export function PanelShell({ icon, title, line, children, footer, wide, peek, to
   }, [b.flagMissing]);
   return (
     <>
-      <PanelTop />
+      <PanelTop title={topTitle} />
       <main className="b2-screen" onFocusCapture={noteEdit} onClickCapture={noteEdit} data-save={panel && (IN_DRAFT.includes(panel) || panel === "photos") ? "" : undefined} data-wide={wide ? "" : undefined} data-tone={tone} style={tone ? toneStyle(tone) : undefined}>
         {!bare && <PanelHead icon={icon} title={title} line={line} group={tone ? TONE_GROUP[tone] : undefined} />}
         {children}

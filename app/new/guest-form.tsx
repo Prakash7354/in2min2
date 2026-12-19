@@ -7,8 +7,7 @@
 import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { LIST_MAX, parseLines, tidy, type NewEntry } from "@/lib/guest-list";
-
-const same = (a: string) => a.trim().toLowerCase();
+import { sameGuest, splitTitle, TITLES, withTitle, type Title } from "@/lib/titles";
 
 function Stepper({ n, set }: { n: number; set: (n: number) => void }) {
   return (
@@ -32,36 +31,43 @@ type Props = {
 export function GuestForm({ names, busy, edit, onDone, onCancel, onTyping }: Props) {
   // Individual first (the common case), then family, then group (owner, 14 Dec 2026). An
   // existing entry's kind isn't stored; it's worked out from its data: a group has a group
-  // name, and a size over 1 (with no group) is a family.
-  const [kind, setKind] = useState<"person" | "family" | "group">(edit?.group ? "group" : edit && edit.size > 1 ? "family" : "person");
-  const [name, setNameRaw] = useState(edit?.name ?? "");
+  // name, and a size over 1 (with no group) is a family, unless it's a "Mr & Mrs" of two.
+  const was = splitTitle(edit?.name ?? "");
+  const couple = was.title === "Mr & Mrs" && edit?.size === 2;
+  const [kind, setKind] = useState<"person" | "family" | "group">(edit?.group ? "group" : edit && edit.size > 1 && !couple ? "family" : "person");
+  // A title belongs to one person (or a couple); a family or a group contact is typed as they like.
+  const [title, setTitle] = useState<Title | "">(edit && !edit.group && (edit.size === 1 || couple) ? was.title : "");
+  const [name, setNameRaw] = useState(title ? was.rest : edit?.name ?? "");
   const [group, setGroupRaw] = useState(edit?.group ?? "");
-  const [size, setSize] = useState(edit?.size ?? 1);
+  const [size, setSize] = useState(couple ? 1 : edit?.size ?? 1);
   const [about, setAbout] = useState(edit?.group ? String(edit.size) : "");
   const [note, setNote] = useState<string | null>(edit?.note ?? null);
   const [many, setMany] = useState<string | null>(null);
   const [twice, setTwice] = useState(false);
   const isGroup = kind === "group";
-  const setName = (v: string) => { setNameRaw(v); setTwice(false); onTyping?.(v, isGroup ? group : ""); };
+  const titled = kind === "person" ? title : "";
+  const full = withTitle(titled, name);                       // the name as it goes on the envelope
+  const setName = (v: string) => { setNameRaw(v); setTwice(false); onTyping?.(withTitle(titled, v), isGroup ? group : ""); };
   const setGroup = (v: string) => { setGroupRaw(v); onTyping?.(name, v); };
+  const pickTitle = (t: Title) => { const next = title === t ? "" : t; setTitle(next); setTwice(false); onTyping?.(withTitle(next, name), ""); };
   const ready = !!name.trim() && (!isGroup || !!group.trim());
 
   async function send(entries: NewEntry[]) {
     if (!(await onDone(entries))) return;
     if (edit) return;
-    setNameRaw(""); setGroupRaw(""); setSize(1); setAbout(""); setNote(null); setMany(null); setTwice(false);
+    setNameRaw(""); setTitle(""); setGroupRaw(""); setSize(1); setAbout(""); setNote(null); setMany(null); setTwice(false);
     onTyping?.("", "");
   }
   const submit = () => {
     if (!ready) return;
-    const known = names.map(same);
-    if (!edit && !twice && known.includes(same(name))) { setTwice(true); return; }
-    void send([tidy({ name, size: isGroup ? Number(about) || 1 : size, group: isGroup ? group : undefined, note: note ?? undefined })]);
+    if (!edit && !twice && names.some((n) => sameGuest(n, full))) { setTwice(true); return; }
+    const two = kind === "person" && splitTitle(full).title === "Mr & Mrs";
+    void send([tidy({ name: full, size: isGroup ? Number(about) || 1 : two ? 2 : size, group: isGroup ? group : undefined, note: note ?? undefined })]);
   };
 
   const pasted = many === null ? [] : parseLines(many);
   const room = LIST_MAX - names.length;
-  const already = pasted.filter((p) => names.map(same).includes(same(p.name))).length;
+  const already = pasted.filter((p) => names.some((n) => sameGuest(n, p.name))).length;
 
   if (many !== null) {
     return (
@@ -85,7 +91,7 @@ export function GuestForm({ names, busy, edit, onDone, onCancel, onTyping }: Pro
       <div className="b2-gkind" role="radiogroup" aria-label="One person, a family, or a group">
         {([["person", "Individual", "user"], ["family", "Family", "home"], ["group", "Group", "people"]] as const).map(([k, label, icon]) => (
           <button key={k} type="button" role="radio" aria-checked={kind === k} className="b2-chip" onClick={() => {
-            setKind(k); setTwice(false); onTyping?.(name, k === "group" ? group : "");
+            setKind(k); setTwice(false); onTyping?.(k === "person" ? withTitle(title, name) : name, k === "group" ? group : "");
             if (k === "person") setSize(1); else if (k === "family" && size < 2) setSize(2);
           }}>
             <Icon name={icon} className="" />{label}
@@ -104,9 +110,18 @@ export function GuestForm({ names, busy, edit, onDone, onCancel, onTyping }: Pro
         </>
       ) : (
         <>
-          <input className="b2-input" value={name} maxLength={120} aria-label="Name, as it goes on the envelope"
-            placeholder={kind === "family" ? "e.g. The Reyes family, or the Singh family" : "e.g. Maria Santos, or Mrs Gurung"}
+          {kind === "person" && (
+            <div style={{ display: "grid", gap: 6 }}>
+              <span className="b2-label">Title (optional)</span>
+              <div className="b2-chips" role="group" aria-label="Title">
+                {TITLES.map((t) => <button key={t} type="button" className="b2-chip b2-chip-sm" aria-pressed={title === t} onClick={() => pickTitle(t)}>{t}</button>)}
+              </div>
+            </div>
+          )}
+          <input className="b2-input" value={name} maxLength={110} aria-label="Name, as it goes on the envelope"
+            placeholder={kind === "family" ? "e.g. The Reyes family, or the Singh family" : title ? "e.g. Maria Santos, or just Santos" : "e.g. Maria Santos"}
             onChange={(e) => setName(e.target.value)} />
+          {full && <p className="b2-small b2-tip"><Icon name="envelope" className="" /><span>On the envelope: <strong>{full}</strong></span></p>}
           {kind === "family" && (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
               <span className="b2-label">How many people</span>
@@ -119,7 +134,7 @@ export function GuestForm({ names, busy, edit, onDone, onCancel, onTyping }: Pro
         <label className="b2-field"><span className="b2-label">Note (only you see this)</span>
           <textarea className="b2-input b2-input-sm" rows={2} value={note} maxLength={300} placeholder="e.g. Group leader. Call first." onChange={(e) => setNote(e.target.value)} /></label>
       )}
-      {twice && <p className="b2-note b2-tip" data-tone="warn" role="alert"><Icon name="alert" className="" />“{name.trim()}” is already on your list. Press Add again if this is someone else.</p>}
+      {twice && <p className="b2-note b2-tip" data-tone="warn" role="alert"><Icon name="alert" className="" />“{full}” is already on your list. Press Add again if this is someone else.</p>}
       <button type="submit" className="b2-btn b2-primary b2-block" disabled={busy || !ready}>
         <Icon name={edit ? "check" : "plus"} className="" />{edit ? "Save this entry" : "Add"}
       </button>

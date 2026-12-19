@@ -5,6 +5,7 @@
 // Publishing with Personal invitations moves it into Who's invited.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { splitTitle } from "./titles";
 
 export type ListEntry = {
   id: string;
@@ -35,7 +36,8 @@ export function tidy(e: NewEntry): NewEntry {
 export function parseLines(text: string): NewEntry[] {
   return text.split(/\n+/).map((l) => l.trim()).filter(Boolean).map((l) => {
     const m = /^(.*?)[,\s]+(\d{1,3})$/.exec(l);
-    return tidy({ name: m ? m[1] : l, size: m ? Number(m[2]) : 1 });
+    const name = m ? m[1] : l;
+    return tidy({ name, size: m ? Number(m[2]) : splitTitle(name).title === "Mr & Mrs" ? 2 : 1 });
   }).filter((e) => e.name);
 }
 

@@ -65,7 +65,7 @@ export function ListPanel() {
   };
 
   return (
-    <PanelShell icon="list" tone="plum" title="Guest list" line="Add everyone you want to invite. Nothing is sent yet." footer={footer}>
+    <PanelShell icon="list" tone="plum" title="Guest list" line="Type each name once: it goes on that guest's envelope. Nothing is sent yet." footer={footer}>
       {entries.length > 0 && (
         <div className="b2-subcard b2-gstats">
           <span className="b2-gstat"><span className="b2-sicon"><Icon name="list" className="" /></span><span><b>{entries.length}</b><small>{entries.length === 1 ? "entry" : "entries"}</small></span></span>

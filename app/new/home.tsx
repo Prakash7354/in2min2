@@ -43,6 +43,11 @@ export function Home() {
   const onWall = b.photos.rows?.filter((x) => x.status === "shown").length ?? null;
   const plan = [...d.functions].filter((f) => f.title.trim()).sort((a, c) => `${a.date || d.date}${a.time}`.localeCompare(`${c.date || d.date}${c.time}`));
   const on = TOGGLES.filter((x) => !x.hidden && x.scales.includes(d.scale) && d.toggles[x.key]).length;
+  // Personal invitations made so far: how many have gone, on the Who's invited tile (19 Dec 2026).
+  const personal = (d.inviteWay ?? (d.scale === "community" ? "open" : "personal")) === "personal";
+  const invites = live && personal ? [...(b.replies.rows ?? []), ...b.replies.groups].filter((x) => x.source === "host") : [];
+  const invitesSent = invites.filter((x) => x.invited_at || x.rsvp_status !== "invited").length;
+  const invitesReplied = invites.filter((x) => x.rsvp_status !== "invited").length;   // through their own link
   const people = [d.stars.names, ...d.family.map((f) => f.names)].filter((x) => x.trim()).length;
   // The one next step: the words, then publish, then send. Everything else is optional.
   const wordsDone = live || !!d.wordsSeen || d.wordsBy === "host";
@@ -110,8 +115,11 @@ export function Home() {
             <Tile tone="plum" span={!live} icon="calendar" label="When and where" delay={0.1} panel="details"
               line={[when || "Add the date", d.venueName || "Add the place"].join(" · ")} />
             <Tile tone="plum" span={!live} icon="envelope" label="Who's invited" delay={0.12} panel="guests"
-              line={(d.inviteWay ?? (d.scale === "community" ? "open" : "personal")) === "personal" ? "Personal: each guest's name on their envelope"
-                : d.inviteWay === "shared" ? "One shared link for family and friends" : "An open invitation for anyone"} />
+              line={invites.length ? `${invitesSent} of ${invites.length} sent${invitesReplied ? ` · ${invitesReplied} replied` : ""}`
+                : personal ? "Personal: each guest's name on their envelope"
+                : d.inviteWay === "shared" ? "One shared link for family and friends" : "An open invitation for anyone"}>
+              {invites.length > 0 && <span className="b2-sendbar" aria-hidden="true"><i style={{ width: `${(invitesSent / invites.length) * 100}%` }} /></span>}
+            </Tile>
             {live && !repliesOnTop && <Tile tone="plum" span icon="message" label="Reply dashboard" delay={0.14} panel="replies" line="Switched off" />}
           </Stage>
           {!live && !listCount(d.guestList) && (
@@ -213,6 +221,7 @@ function ListCard() {
         <span><b>{entries}</b><small>{entries === 1 ? "entry" : "entries"}</small></span>
         <span><b>{listPeople(list)}</b><small>people</small></span>
       </span>
+      <span className="b2-small b2-tip"><Icon name="envelope" className="" />Type each name once: it goes on their envelope.</span>
       <span className="b2-small b2-tip"><Icon name={b.listSave.state === "saved" ? "check" : "info"} className="" />
         {b.listSave.state === "saved" ? "Saved to your account" : b.listSave.state === "saving" ? "Saving…" : "Only on this phone so far"}
       </span>

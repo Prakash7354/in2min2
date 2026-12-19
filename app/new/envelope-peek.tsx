@@ -14,7 +14,8 @@ import { GuestDemo } from "./demo";
 import { exampleDraft, suggestedSlug } from "./kinds";
 import { useWallPreview } from "./wall-preview";
 
-export function EnvelopePeek({ stage, to = null }: { stage: EnvelopeStage; to?: string | null }) {
+// `big`: the envelope itself fills the box, for sending one guest theirs.
+export function EnvelopePeek({ stage, to = null, big }: { stage: EnvelopeStage; to?: string | null; big?: boolean }) {
   const { d, now, update, publish, pub, say } = useB2();
   const wall = useWallPreview();
   const [open, setOpen] = useState(false);
@@ -25,8 +26,8 @@ export function EnvelopePeek({ stage, to = null }: { stage: EnvelopeStage; to?: 
   const what = envelopeLabel(data, stage);
   return (
     <>
-      <button type="button" className="b2-envpeek" onClick={() => setOpen(true)} aria-label={`See the ${what.toLowerCase()} as your guests get it`}>
-        <span className="b2-envpeek-pic"><EnvelopeThumb data={data} title={data.title || title} stage={stage} to={to} /></span>
+      <button type="button" className="b2-envpeek" data-big={big ? "" : undefined} onClick={() => setOpen(true)} aria-label={`See the ${what.toLowerCase()} as your guests get it`}>
+        <span className="b2-envpeek-pic"><EnvelopeThumb data={data} title={data.title || title} stage={stage} to={to} big={big} /></span>
         <span className="b2-envpeek-words">
           <strong>{what}</strong>
           <span>{data.envelope ? "Tap to open it, as your guests will" : "Envelope off: guests go straight to the page"}</span>
