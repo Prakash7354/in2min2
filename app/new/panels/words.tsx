@@ -29,8 +29,9 @@ const TONE_ICON: Record<string, IconName> = { "Warm and welcoming": "heart", "Fo
 const TONE_MAIN = ["Warm and welcoming", "Formal and elegant", "Fun and playful", "Festive and joyful"];
 const TONE_MORE = TONES.filter((t) => !TONE_MAIN.includes(t));
 const MAIN_LANGS = ["en", "ne", "ne-Latn"];
-// Lines families often put at the top of a card (Hindu, Buddhist); any other can be typed.
-const TOP_LINES = ["॥ श्री गणेशाय नमः ॥", "॥ ॐ ॥", "ॐ मणि पद्मे हूँ"];
+// Lines families often put at the top of a card (Hindu, Buddhist, and one in English
+// for any faith or none); any other can be typed.
+const TOP_LINES = ["॥ श्री गणेशाय नमः ॥", "॥ ॐ ॥", "ॐ मणि पद्मे हूँ", "With love and blessings"];
 const short = (code: string) => (language(code)?.name ?? code).replace("Nepali in English letters", "Nepali (English letters)");
 
 // Which part of the page each box fills, so the preview can go there.
@@ -99,10 +100,11 @@ export function WordsPanel() {
   const [allTone, setAllTone] = useState(() => !TONE_MAIN.includes(d.tone));
   const [confirmReset, setConfirmReset] = useState(false);
   return (
-    <PanelShell peek icon="pen" tone={after ? "burgundy" : undefined} title={after ? "Thank-you words" : "Invitation words"}
+    <PanelShell peek icon="pen" tone={after ? "burgundy" : undefined} title={after ? "Thank-you message" : "Title & message"}
+      topTitle={after ? "Thank-you" : undefined}
       line={after ? "What your page says after the day. You can write it now or later." : "Shown on your invitation, before the day."}>
       <section className="b2-ai" aria-label="AI writing assistant">
-        <AiHead title="AI writing assistant" line={after ? "Writes your thank-you message from your event details." : "Writes your invitation words from your event details."} />
+        <AiHead title="AI writing assistant" line={after ? "Writes your thank-you message from your event details." : "Writes your title and messages from your event details."} />
         <div className="b2-field">
           <span className="b2-label">Language</span>
           <span className="b2-small b2-tip"><Icon name="globe" className="" />English only, your language only, or both together.</span>
@@ -154,7 +156,7 @@ export function WordsPanel() {
         {!after && ai.trimmed && <Note>Some boxes were over the length limit, so they were shortened to fit. Please review them below.</Note>}
       </section>
 
-      <Section icon="pen" title="Text content" line="Edit any field directly, or refine it with the AI shortcuts underneath each box."
+      <Section icon="pen" title={after ? "Your thank-you" : "Your title and messages"} line="Type in any box, or use the AI buttons under it."
         action={!after && d.wordsBy !== "suggested" && !confirmReset ? (
           <button type="button" className="b2-chip b2-chip-sm" onClick={() => setConfirmReset(true)}>Restore defaults</button>
         ) : undefined}>
@@ -189,7 +191,7 @@ export function WordsPanel() {
           options={[{ key: "", label: "None" }, ...TOP_LINES.map((t) => ({ key: t, label: t })), { key: "own", label: "My own" }]}
           onChange={(v) => update((x) => ({ ...x, topLine: v === "own" ? (x.topLine && !TOP_LINES.includes(x.topLine) ? x.topLine : " ") : v ?? "" }))} />
         {!!d.topLine && !TOP_LINES.includes(d.topLine) && (
-          <input className="b2-input b2-input-sm" value={d.topLine.trimStart()} maxLength={40} aria-label="Your own line at the top" placeholder="e.g. ॥ जय श्री राम ॥"
+          <input className="b2-input b2-input-sm" value={d.topLine.trimStart()} maxLength={40} aria-label="Your own line at the top" placeholder="e.g. With God’s grace"
             onChange={(e) => update((x) => ({ ...x, topLine: e.target.value || " " }))} />
         )}
       </Section>}

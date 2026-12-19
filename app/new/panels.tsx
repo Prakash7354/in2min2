@@ -53,7 +53,7 @@ export function PanelView({ panel }: { panel: Panel }) {
 
 // The short name at the top of each screen, between Home and Preview.
 const SHORT: Record<Panel, string> = {
-  words: "Words", details: "When and where", people: "People", plan: "On the day", look: "Look", settings: "Settings",
+  words: "Title & message", details: "When and where", people: "People", plan: "On the day", look: "Look", settings: "Settings",
   publish: "Publish", preview: "Preview", replies: "Replies", photos: "Photos", announce: "Announce",
   guests: "Invited", after: "After", list: "Guest list", send: "Send",
 };
@@ -143,7 +143,7 @@ function SaveBar({ saved = false }: { saved?: boolean }) {
   const fixing = !!b.nav.fix && !stale;
   // Before publishing, the screens on the way to the invitation lead on to the next one.
   const wordsDone = !!b.d.wordsSeen || b.d.wordsBy === "host";
-  const last = wordsDone ? { panel: "publish" as const, name: "Publish" } : { panel: "words" as const, name: "Words" };
+  const last = wordsDone ? { panel: "publish" as const, name: "Publish" } : { panel: "words" as const, name: "Title & message" };
   const panel = b.nav.panel;
   const next = published || saved || fixing || b.nav.screen !== "home" ? null
     : panel === "people" ? { panel: "look" as const, name: "Look" }

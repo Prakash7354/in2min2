@@ -94,7 +94,7 @@ export const ARTICLES: Article[] = [
       { steps: [
         "Open [in2min2.com/new](/new) and tap what you are celebrating, for example **Birthday** or **Wedding**.",
         "Answer the quick questions. Most are taps: who it is for, the date (with a reply-by date set for you), the place.",
-        "On Home, the next step is shown at the top. Tap **Check my words**, read them, and change anything you like. The thank-you message is separate, under **3 · After the day**.",
+        "On Home, the next step is shown at the top. Tap **Check my message**, read it, and change anything you like. The thank-you message is separate, under **3 · After the day**.",
         "Tap **Look** to choose colours, a border and your photo.",
         "Tap **Preview**, at the top of a screen, to see exactly what guests will see.",
         "When you are happy, tap **Publish**, then **Share**.",
@@ -174,13 +174,13 @@ export const ARTICLES: Article[] = [
     next: { do: "Choose colours and style", to: "colours-and-style", icon: "palette" },
     body: [
       { steps: [
-        "On Home, tap **Invitation words**.",
+        "On Home, tap **Title & message**.",
         "Choose the **Language**, then the **Tone**, for example warm or formal.",
         "Tap **Generate text**. The words appear one box at a time.",
         "Read every box. Change anything that isn’t right.",
         "Tap **Save**.",
       ] },
-      { p: "The thank-you message and the welcome words for the day have their own screens: under **3 · After the day**, tap **After the day page**, then **Thank-you words**; and **Welcome** on the **On the day page**. Each has the same AI quick choices." },
+      { p: "The thank-you message and the welcome words for the day have their own screens: under **3 · After the day**, tap **After the day page**, then **Thank-you message**; and **Welcome** on the **On the day page**. Each has the same AI quick choices." },
       { p: "Not happy with one sentence? Tap a quick choice such as **Shorter**, **Warmer**, **More formal** or **More fun**, and the AI rewrites just that part." },
       { warn: "Always read the words before you publish. The AI can make mistakes with names, dates and cultural wording." },
       { p: "Each plan includes a number of AI writes. The [plans page](/help/plans-and-prices) shows how many." },
@@ -190,18 +190,19 @@ export const ARTICLES: Article[] = [
   {
     slug: "write-your-own", group: "words", title: "Change or write the words yourself",
     summary: "Every box is yours to edit. Type your own words at any time.",
-    also: "edit text type own writing",
+    also: "edit text type own writing title message headline description blessing",
     doNow: "words",
     next: { do: "Choose colours and style", to: "colours-and-style", icon: "palette" },
     body: [
       { steps: [
-        "Tap **Invitation words**.",
+        "Tap **Title & message**.",
         "Tap any box and type. You can delete the AI’s words and write your own.",
         "Tap **Save**. Your changes show in the little card straight away.",
       ] },
       { tip: "Your own words are never overwritten unless you tap **Generate text** again." },
       { p: "**Card headline** is the big line on your invitation. Under it, **Short name, for WhatsApp and your link** names your event in your messages and in **Your events**. It is already filled in, and you can change it." },
-      { p: "You can also pick **A blessing at the top**, or write **Your own line at the top**, for example a prayer or a favourite saying." },
+      { p: "The boxes are **Card headline** (the big line), **Invitation message** (on the card), **About your event** (lower down the invitation) and **Note for guests**." },
+      { p: "Under **Opening blessing** you can add a short line at the very top: a Nepali blessing, **With love and blessings**, or **My own**, for example a prayer or a favourite saying." },
     ],
     related: ["write-with-ai", "who-wrote-it"],
   },
@@ -219,6 +220,7 @@ export const ARTICLES: Article[] = [
         "Find **Families**. For a wedding or engagement it is already switched on. For a Pasni, Bratabandha or birthday, switch on **Add the parents’ names**.",
         "A wedding or engagement has two sides: **Daughter of** and **Son of**. Pasni, Bratabandha and birthdays have one: **Son of**. Change the words if you like, for example to **Daughter of** or **Grandson of**.",
         "Type the parents’ names, one on each line. We put an “&” between them.",
+        "To see where the names under **Names** show, tap **See it on your invitation**.",
       ] },
       { p: "Under **Family to honour** you can also add grandparents and close family. Type one name on each line: they show in neat columns under **With blessings from**. For a party, tap **Add family names** first." },
       { p: "Leave a side empty and it is hidden, so nothing shows until you type a name. You only see this choice for the kinds of event where it makes sense. It is not offered for memorials, corporate or community events." },
@@ -234,8 +236,8 @@ export const ARTICLES: Article[] = [
     next: { do: "Let the AI write the words", to: "write-with-ai", icon: "sparkle" },
     body: [
       { steps: [
-        "Tap **Invitation words**.",
-        "Under **Language**, choose **English**, **Your language** or **Both**.",
+        "Tap **Title & message**.",
+        "Under **Language**, choose **English only**, **Your language only** or **English + your language**.",
         "If you choose your language, pick it from the list.",
         "Tap **Generate text**.",
       ] },
@@ -251,7 +253,7 @@ export const ARTICLES: Article[] = [
     doNow: "words",
     next: { do: "See what guests will see", to: "preview-as-guest", icon: "eye" },
     body: [
-      { p: "Each box on **Invitation words** has a small label so you always know where the words came from:" },
+      { p: "Each box on **Title & message** has a small label so you always know where the words came from:" },
       { list: [
         "**Violet: written by the AI.** Please read it.",
         "**Green: written by you.**",
@@ -491,7 +493,7 @@ export const ARTICLES: Article[] = [
       { p: "Each message shows roughly how it will look in WhatsApp, with the picture that travels with your link. Under it is a small picture of the envelope that opens. **Tap the envelope** to see exactly what your guests get: the envelope, then the page. **Who's invited** shows the same for your invitation. Before you publish you see an example link, and anything you have not written yet is filled with a sample so you can see how it will look." },
       { p: "Share has one ready-made message for each stage: **1 · Invitation** (with an optional reminder for the day before), **2 · On the day** and **3 · After the day**. The same boxes are at the end of each stage’s screen. For a private event, only each guest’s own link opens the page, so Share points you to the personal invitations." },
       { p: "It is the **same link** every time. On the day, your page has four tabs: **Welcome**, **Programme**, **Menu** and **Live** (Menu only when you have added dishes). **Live** is where the photos, loves and comments are. After any change, tap **Save and update my page** at the bottom: until then guests and printing see the old page. **Welcome** has its own heading, words (you can **Write with AI**), note and photos, apart from the invitation: open the **On the day page**, tap **Welcome** and fill what you like. Leave a box empty and a ready-made line (or your invitation’s photos) is used. For your own photos, tap a photo to **Replace** or **Remove** it or **Make it the big one**, or tap **Add photos**: five in all. Changing them here leaves the invitation’s photos as they are. The three buttons above the preview, **1 · Invitation**, **2 · On the day** and **3 · After**, match the three stages on Home. The builder’s **On the day page** has the same four parts: open one to build it, and the preview beside it (or **See this page** on a phone) shows that tab. In **Menu**, choose a meal, type its dishes and mark them **V**, **VG** or **GF**. **Live** has the code guests scan, the photo link, the TV address and the photo rules. To put the day on paper, see [Print or save your programme](/help/print-programme). After the event it becomes the thank-you page." },
-      { p: "The **thank-you page** has your photo and thank-you words, then the **12 best photos**, your signature and the comments. To build it, tap **After the day page** on Home, under **3 · After the day**. Its four parts are **Thank-you words**, **Best 12 photos** (chosen for you: your favourites, then the most loved; tap a photo to **Replace** or **Remove** it), **Signature** (filled in from **People**; a change here changes the thank-you page only) and **Comments**. The last part ends with **Send on WhatsApp**, which unlocks once the day is over." },
+      { p: "The **thank-you page** has your photo and thank-you words, then the **12 best photos**, your signature and the comments. To build it, tap **After the day page** on Home, under **3 · After the day**. Its four parts are **Thank-you message**, **Best 12 photos** (chosen for you: your favourites, then the most loved; tap a photo to **Replace** or **Remove** it), **Signature** (filled in from **People**; a change here changes the thank-you page only) and **Comments**. The last part ends with **Send on WhatsApp**, which unlocks once the day is over." },
       { tip: "Facebook is not offered for private events. Messenger shows only on phones." },
     ],
     related: ["qr-code", "personal-links", "private-or-google"],

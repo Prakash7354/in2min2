@@ -11,6 +11,7 @@ import { Icon } from "@/components/icons";
 import { eventType, ORGANISER_TYPES } from "@/lib/catalog";
 import { CREDIT_LABELS, creditFor, defaultCredit, HEADING_CHOICES, headingAbove } from "@/lib/event-view";
 import { useB2 } from "../context";
+import { setEditPart, setStage } from "../day-focus";
 import { kindOf, MEMORIAL_KINDS, PARENT_LABELS } from "../kinds";
 import { PanelShell } from "../panels";
 import { MilestonePicker } from "../pickers";
@@ -48,7 +49,7 @@ export function PeoplePanel() {
               <input className="b2-input b2-input-sm" value={d.stars.names} maxLength={120} placeholder={k.couple ? "e.g. Hana & Daniel" : hosting ? "e.g. The Kim family" : `e.g. ${k.example}`}
                 onChange={(e) => update((x) => ({ ...x, stars: { ...x.stars, names: e.target.value } }))} />
             </Field>
-            <OnGuestPage />
+            <OnInvitation />
             {k.milestone && <MilestonePicker m={k.milestone} small />}
             {k.memorialKinds && (
               <div className="b2-field">
@@ -101,15 +102,16 @@ export function PeoplePanel() {
   );
 }
 
-// Where the names show, as they're typed.
-function OnGuestPage() {
-  const { d } = useB2();
-  const heading = headingAbove(d.stars.relation);
+// Where the names show: the real preview, at the names, rather than a sample
+// box (owner, 19 Dec 2026: hosts wondered where and what).
+function OnInvitation() {
+  const b = useB2();
   return (
     <div className="b2-onpage">
-      <small><Icon name="eye" className="" />On the guest page, after the reply buttons</small>
-      {heading && <span>{heading}</span>}
-      <strong>{d.stars.names.trim() || "Your names"}</strong>
+      <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => { setStage("page"); setEditPart("names"); b.openSheet("preview"); }}>
+        <Icon name="eye" className="" />See it on your invitation
+      </button>
+      <p className="b2-small b2-tip"><Icon name="info" className="" />{b.d.toggles.rsvp ? "Shows under Reply, not on the card." : "Shows lower down, not on the card."}</p>
     </div>
   );
 }

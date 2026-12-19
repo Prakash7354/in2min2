@@ -224,7 +224,7 @@ export function eventEnded(d: Draft, now: number): boolean {
 // on that panel comes straight back to where the host was.
 
 const CHANGES: { panel: Panel; icon: IconName; label: string }[] = [
-  { panel: "words", icon: "pen", label: "Words" },
+  { panel: "words", icon: "pen", label: "Title & message" },
   { panel: "people", icon: "people", label: "Names" },
   { panel: "details", icon: "calendar", label: "When and where" },
   { panel: "look", icon: "palette", label: "Look and photo" },
@@ -289,7 +289,7 @@ export function updates(b: B2): Update[] {
     items.push({ tone: noPlan || noThanks ? "todo" : "info", icon: "clock",
       title: `Your event is ${soon === 0 ? "today" : soon === 1 ? "tomorrow" : `in ${soon} days`}`,
       line: `Check your programme${noPlan ? " (it's empty)" : ""} and your thank-you words${noThanks ? " (not written yet)" : ""}. Guests use the same link on the day and afterwards.`,
-      action: noPlan ? { label: "Programme", panel: "plan" } : { label: "Thank-you words", panel: "after", stage: "after" } });
+      action: noPlan ? { label: "Programme", panel: "plan" } : { label: "Thank-you message", panel: "after", stage: "after" } });
   }
   // How long it stays online, and where to close it sooner (0015).
   const until = b.replies.usage?.hosting_until;

@@ -1579,11 +1579,8 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-way button[aria-current] i { background: var(--b2-accent-fill); color: var(--b2-on-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--b2-accent) 30%, transparent); }
 
 .b2-optional { font-weight: 600; color: var(--b2-text-2); }
-.b2-onpage { display: grid; justify-items: center; gap: 3px; padding: 12px; border: 1.5px dashed var(--b2-text-2); border-radius: 16px; text-align: center; overflow-wrap: anywhere; }
-.b2-onpage small { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; font-size: 12px; font-weight: 800; color: var(--b2-text-2); }
-.b2-onpage small svg { width: 14px; height: 14px; }
-.b2-onpage span { font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--b2-text-2); }
-.b2-onpage strong { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.b2-onpage { display: grid; gap: 6px; }
+.b2-onpage .b2-tip { justify-self: center; }
 
 /* Look: every part in view, and a small card that stays put while you choose. */
 .b2-screen .b2-tabs { position: static; margin: 0; padding: 0; background: none; }

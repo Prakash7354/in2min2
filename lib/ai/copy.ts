@@ -9,12 +9,12 @@ export const COPY_FIELDS = {
     hint: "The big line on the digital card, e.g. 'Subha Pasni', 'Kickoff 2026', 'James & Angeeta'.",
   },
   card_invite_body: {
-    label: "Invitation text",
+    label: "Invitation message",
     max: 180,
     hint: "The warm invitation text on the digital card.",
   },
   landing_page_story: {
-    label: "Event page welcome",
+    label: "About your event",
     max: 450,
     hint: "A welcoming overview for the event web page, in exactly two short paragraphs separated by a blank line.",
   },

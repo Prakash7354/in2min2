@@ -100,7 +100,7 @@ export function Home() {
           <Stage no={1} tone="plum" title="Invitation" when={live ? "Before the day: invite and collect replies" : "If you like (optional)"}>
             {/* Before publishing, the words are the next step's own button until they've been checked. */}
             {wordsDone && (
-              <Tile tone="plum" span icon="pen" label="Invitation words" delay={0.04} panel="words"
+              <Tile tone="plum" span icon="pen" label="Title & message" delay={0.04} panel="words"
                 line={b.ai.busy === "all" ? "Generating text…" : d.wordsBy === "ai" ? "AI-generated. Tap to review and edit." : d.wordsBy === "host" ? "Written by you. Tap to edit." : "Default text. Generate better wording with AI."}>
                 {d.wordsBy !== "ai" && d.wordsBy !== "host" && <span className="b2-tagline"><Icon name="sparkle" className="" />AI assistant</span>}
               </Tile>
@@ -139,7 +139,7 @@ export function Home() {
           </Stage>
 
           <Stage no={3} tone="burgundy" title="After the day" when="Thank you, with the best photos">
-            <Tile tone="burgundy" span icon="heart" label="After the day page" delay={0.26} panel="after" line="Thank-you words, best 12 photos, signature and comments" />
+            <Tile tone="burgundy" span icon="heart" label="After the day page" delay={0.26} panel="after" line="Thank-you message, best 12 photos, signature and comments" />
             <Tile tone="burgundy" span icon="eye" label="See the thank-you page" delay={0.3} panel="preview" onClick={() => previewAt("after")} line="As guests will get it" />
           </Stage>
 
@@ -171,13 +171,13 @@ function NextStep({ step, done }: { step: Step; done: Record<Step, boolean> }) {
   const words = () => { markHint("home-words"); setStage("page"); b.open("words"); };
   const publish = () => { markHint("home-publish"); if (!live && missing.length) b.goToMissing(); else b.open("publish"); };
   const send = () => (live ? b.openSheet("share") : publish());
-  const now = step === "words" ? { title: "Next: check your words", line: "About 1 minute. Then you can publish.", button: "Check my words", icon: "pen" as IconName, run: words }
+  const now = step === "words" ? { title: "Next: check your message", line: "About 1 minute. Then you can publish.", button: "Check my message", icon: "pen" as IconName, run: words }
     : step === "send" ? { title: "Next: send your invitation", line: "Your page is live.", button: "Share", icon: "share" as IconName, run: send }
     : missing.length ? { title: "Next: fill in what’s missing", line: `Still needed to publish: ${missing.map((m) => m.text.toLowerCase()).join(", ")}.`, button: "Add it now", icon: "plus" as IconName, run: publish }
     : { title: "Next: publish your page", line: "Then you get a link to send to your guests.", button: "Publish", icon: "check" as IconName, run: publish };
   const dots = [
     { key: "made", label: "Made", done: true, run: () => { setStage("page"); b.open("preview"); } },
-    { key: "words", label: "Words", done: done.words, run: words },
+    { key: "words", label: "Message", done: done.words, run: words },
     { key: "publish", label: "Publish", done: done.publish, run: publish },
     { key: "send", label: "Send", done: done.send, run: send },
   ];

@@ -21,7 +21,7 @@ import { previewAt } from "./preview";
 import { WordBox } from "./words";
 
 const PARTS: AfterPart[] = ["words", "photos", "sign", "comments"];
-const NAMES: Record<AfterPart, string> = { words: "Thank-you words", photos: "Best 12 photos", comments: "Comments", sign: "Signature" };
+const NAMES: Record<AfterPart, string> = { words: "Thank-you message", photos: "Best 12 photos", comments: "Comments", sign: "Signature" };
 
 export function AfterPanel() {
   const b = useB2();

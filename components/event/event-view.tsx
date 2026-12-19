@@ -504,6 +504,12 @@ function ReplyByNote({ by }: { by: { text: string; note: string | null } | null 
   return by ? <p className={s.replyBy}>{by.text}{by.note && <span className={s.replyLate}>{by.note}</span>}</p> : null;
 }
 
+// The blessing at the very top. Marked as Nepali only when it is in that script.
+function TopLine({ text }: { text: string }) {
+  if (!text) return null;
+  return <p className={s.topLine} lang={/[\u0900-\u097F]/.test(text) ? "ne" : undefined}>{text}</p>;
+}
+
 function Card({ d, now }: { d: EventViewData; now: number }) {
   const { main, second, secondLang } = words(d);
   const by = d.toggles.rsvp ? replyBy(d, now) : null;
@@ -513,7 +519,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
       <article className={s.card}>
         <BorderArt kind={d.border} />
         <div className={s.cardInner}>
-        {d.topLine && <p className={s.topLine} lang="ne">{d.topLine}</p>}
+        <TopLine text={d.topLine} />
         {(d.cover || !stationery || d.photoStyle === "circle") && <Photo d={d} />}
         <Kicker>{d.sensitive ? "In loving memory" : d.scale === "community" ? d.typeLabel : "You’re invited"}</Kicker>
         <Headline d={d} />
@@ -542,7 +548,7 @@ function Hero({ d, children, h = "h1", over }: { d: EventViewData; children?: Re
       <header className={s.hero} data-photo="none">
         <div className={`${s.heroBody} ${s.heroBand}`}>
           <BorderArt kind={d.border} className={s.heroArt} />
-          {d.topLine && <p className={s.topLine} lang="ne">{d.topLine}</p>}
+          <TopLine text={d.topLine} />
           <Kicker>{kicker}</Kicker>
           <Headline d={d} as={h} />
           {children}
@@ -555,7 +561,7 @@ function Hero({ d, children, h = "h1", over }: { d: EventViewData; children?: Re
       {top && <Photo d={d} />}
       <div className={`${s.heroBody} ${s.heroBand}`}>
         <BorderArt kind={d.border} className={s.heroArt} />
-        {d.topLine && <p className={s.topLine} lang="ne">{d.topLine}</p>}
+        <TopLine text={d.topLine} />
         {!top && <Photo d={d} />}
         <Kicker>{kicker}</Kicker>
         <Headline d={d} as={h} />

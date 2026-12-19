@@ -15,7 +15,7 @@ type Spot = {
 };
 
 export const DO_SPOTS = {
-  words: { label: "Invitation words", icon: "pen", panel: "words" },
+  words: { label: "Title & message", icon: "pen", panel: "words" },
   list: { label: "Guest list", icon: "peopleplus", panel: "list" },
   people: { label: "Who it’s for", icon: "people", panel: "people" },
   details: { label: "When and where", icon: "calendar", panel: "details" },

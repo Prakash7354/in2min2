@@ -364,7 +364,7 @@ export function missingForPublish(d: Draft): { text: string; step: number; words
   if (!d.startTime) missing.push({ text: "The start time", step: 2 });
   // A guest seeing "where" or the words missing thinks it's half done (owner, 19 Nov 2026).
   if (!d.venueName.trim()) missing.push({ text: "Where it is", step: 2 });
-  if (!d.copy.card_headline.trim() || !d.copy.card_invite_body.trim()) missing.push({ text: "The invitation words", step: 3 });
+  if (!d.copy.card_headline.trim() || !d.copy.card_invite_body.trim()) missing.push({ text: "The title and message", step: 3 });
   if (!slugOk(slug)) missing.push({ text: "A web address", step: 6 });
   return missing;
 }
