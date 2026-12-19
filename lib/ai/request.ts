@@ -11,7 +11,7 @@ export function copyRequest(d: Draft): CopyRequest {
   const t = eventType(d.eventType);
   const main = language(d.languages[0]) ?? LANGUAGES[0];
   const second = language(d.languages[1]);
-  const fam = d.family.map((f) => [f.relation, f.names].filter(Boolean).join(": ")).filter(Boolean);
+  const fam = d.family.map((f) => [f.relation, f.names.replace(/\n+/g, " and ")].filter(Boolean).join(": ")).filter(Boolean);
   const parking = PARKING_OPTIONS.find((p) => p.key === d.parking);
   const details = [
     d.stars.names && `${d.stars.relation || "For"}: ${d.stars.names}`,

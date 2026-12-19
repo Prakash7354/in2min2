@@ -142,7 +142,7 @@ function Family({ d, update }: Pick<StepProps, "d" | "update">) {
               onChange={(e) => edit(i, "relation", e.target.value)} />
           </Field>
           <Field id={`fam-names-${i}`} label="Names">
-            <input id={`fam-names-${i}`} className={inputClass} value={f.names} maxLength={120} placeholder="Mr & Mrs Gurung"
+            <textarea id={`fam-names-${i}`} rows={2} className={inputClass} value={f.names} maxLength={120} placeholder="Mr & Mrs Gurung"
               onChange={(e) => edit(i, "names", e.target.value)} />
           </Field>
           <Button kind="quiet" onClick={() => update((x) => ({ ...x, family: x.family.filter((_, j) => j !== i) }))}>Remove</Button>

@@ -52,7 +52,7 @@ export type B2 = {
   // that's needed glows red (owner, 20 Nov 2026). `goToMissing` turns that on
   // and opens where the first missing thing is.
   flagMissing: boolean;
-  goToMissing: (step?: number) => void;
+  goToMissing: (step?: number, words?: boolean) => void;
   // The guest list: saving it to the account, and how many invitations it has
   // just become (shown on Who's invited).
   listSave: ListSave;

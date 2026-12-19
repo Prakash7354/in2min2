@@ -14,7 +14,7 @@ import type { IconName } from "@/components/icons";
 import type { DoKey } from "@/lib/do-now";
 import type { StepIconKey } from "@/components/site/step-icon";
 
-export const HELP_UPDATED = "18 December 2026";
+export const HELP_UPDATED = "19 December 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -200,6 +200,7 @@ export const ARTICLES: Article[] = [
         "Tap **Save**. Your changes show in the little card straight away.",
       ] },
       { tip: "Your own words are never overwritten unless you tap **Generate text** again." },
+      { p: "**Card headline** is the big line on your invitation. Under it, **Short name, for WhatsApp and your link** names your event in your messages and in **Your events**. It is already filled in, and you can change it." },
       { p: "You can also pick **A blessing at the top**, or write **Your own line at the top**, for example a prayer or a favourite saying." },
     ],
     related: ["write-with-ai", "who-wrote-it"],
@@ -219,6 +220,7 @@ export const ARTICLES: Article[] = [
         "A wedding or engagement has two sides: **Daughter of** and **Son of**. Pasni, Bratabandha and birthdays have one: **Son of**. Change the words if you like, for example to **Daughter of** or **Grandson of**.",
         "Type the parents’ names, one on each line. We put an “&” between them.",
       ] },
+      { p: "Under **Family to honour** you can also add grandparents and close family. Type one name on each line: they show in neat columns under **With blessings from**. For a party, tap **Add family names** first." },
       { p: "Leave a side empty and it is hidden, so nothing shows until you type a name. You only see this choice for the kinds of event where it makes sense. It is not offered for memorials, corporate or community events." },
       { tip: "On a narrow phone the two sides stack, one above the other. Long names wrap onto more lines." },
     ],

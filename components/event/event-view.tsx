@@ -211,7 +211,7 @@ function Parents({ d }: { d: EventViewData }) {
   const sides = d.parents ?? [];
   if (!sides.length) return null;
   return (
-    <div className={s.parents} data-sides={sides.length}>
+    <div className={s.parents} data-sides={sides.length} data-part="parents">
       {sides.map((x, i) => (
         <div key={i} className={s.parentSide}>
           {x.label && <span className={s.parentLabel}>{x.label}</span>}
@@ -283,14 +283,26 @@ function Details({ d }: { d: EventViewData }) {
   return <><When d={d} />{d.venueName && <p className={s.where}>{d.venueName}</p>}</>;
 }
 
-function Blessing({ d }: { d: EventViewData }) {
-  const names = d.family.map((f) => f.names.trim()).filter(Boolean);
-  if (!names.length) return null;
+// Family to honour (19 Dec 2026, was one long comma line): one block in the
+// middle, two side by side, three or more in two columns with fine rules; one
+// name to a line. Long names stack in one column instead.
+function Family({ d, className }: { d: EventViewData; className: string }) {
+  const fam = d.family.map((f) => ({ relation: f.relation.trim(), lines: f.names.split("\n").map((x) => x.trim()).filter(Boolean) }))
+    .filter((f) => f.lines.length);
+  if (!fam.length) return null;
+  const long = fam.some((f) => f.lines.some((x) => x.length > 24));
   return (
-    <p className={s.blessing}>
-      {d.sensitive ? "With love from " : "With blessings from "}
-      <strong>{names.join(", ")}</strong>
-    </p>
+    <div className={`${s.fam} ${className}`} data-part="family">
+      <span className={s.famHead}>{d.sensitive ? "With love from" : "With blessings from"}</span>
+      <div className={s.famCols} data-cols={fam.length > 1 && !long ? 2 : 1}>
+        {fam.map((f, i) => (
+          <div key={i} className={s.famCell}>
+            {f.relation && <span className={s.famRel}>{f.relation}</span>}
+            {f.lines.map((x, j) => <span key={j} className={s.famName}>{x}</span>)}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -505,13 +517,13 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
         {(d.cover || !stationery || d.photoStyle === "circle") && <Photo d={d} />}
         <Kicker>{d.sensitive ? "In loving memory" : d.scale === "community" ? d.typeLabel : "You’re invited"}</Kicker>
         <Headline d={d} />
-        <p className={s.body}>
+        <p className={s.body} data-part="message">
           {main.card_invite_body}
           <Second text={second?.card_invite_body} lang={secondLang} />
         </p>
         <Parents d={d} />
         <Details d={d} />
-        <Blessing d={d} />
+        <Family d={d} className={s.blessing} />
         <ReplyByNote by={by} />
         {d.toggles.rsvp && <span className={s.btn}>{d.sensitive ? "Let the family know" : "Reply"}</span>}
         </div>
@@ -591,7 +603,7 @@ function Page({ d, now, a, reply, photos, h, dayHref, builder }: { builder: bool
 
       {/* The host's special instructions come before the running order (owner, 24 Nov 2026). */}
       {main.guest_note_box && (
-        <section className={`${s.section} ${s.sectionJoin}`}>
+        <section className={`${s.section} ${s.sectionJoin}`} data-part="note">
           <p className={s.note}>
             <span className={s.noteIcon} aria-hidden="true">i</span>
             <span>
@@ -603,7 +615,7 @@ function Page({ d, now, a, reply, photos, h, dayHref, builder }: { builder: bool
       )}
 
       {(story.length > 0 || main.card_invite_body) && (
-        <section className={`${s.section} ${s.story}`}>
+        <section className={`${s.section} ${s.story}`} data-part={story.length ? "story" : "message"}>
           {story.length ? story.map((para, i) => <p key={i}>{para}</p>) : <p>{main.card_invite_body}</p>}
           {second?.landing_page_story?.trim() && (
             <div className={s.storySecond} lang={secondLang}>
@@ -663,19 +675,12 @@ function People({ d }: { d: EventViewData }) {
     <section className={s.section}>
       <div className={s.people}>
         {d.stars?.names.trim() && (
-          <div className={s.person}>
+          <div className={s.person} data-part="names">
             {heading && <span className={s.relation}>{heading}</span>}
             <span className={s.names}>{d.stars.names}</span>
           </div>
         )}
-        {fam.length > 0 && (
-          <div className={s.person}>
-            <span className={s.relation}>{d.sensitive ? "With love from" : "With blessings from"}</span>
-            {fam.map((f, i) => (
-              <span key={i} className={s.names}>{f.relation ? `${f.relation}: ` : ""}{f.names}</span>
-            ))}
-          </div>
-        )}
+        <Family d={d} className="" />
       </div>
     </section>
   );
@@ -897,7 +902,7 @@ function After({ d, a, photos, thumb, h, builder, wall }: { d: EventViewData; a:
   return (
     <>
       <Hero d={d} h={h} over="With thanks">
-        <p className={s.body}>
+        <p data-part="thanks" className={s.body}>
           {main.post_event_thank_you}
           <Second text={second?.post_event_thank_you} lang={secondLang} />
         </p>
@@ -969,7 +974,7 @@ function Footer({ d }: { d: EventViewData }) {
   return (
     <footer className={s.footer}>
       <span className={s.credit}>
-        {d.credit && <span>{d.credit.label} <strong>{d.credit.name}</strong></span>}
+        {d.credit && <span data-part="credit">{d.credit.label} <strong>{d.credit.name}</strong></span>}
         {details && <span className={s.creditMore}>{d.credit?.name === o?.name ? details : `${o?.name} · ${details}`}</span>}
       </span>
       {!d.hideBranding && <span className={s.made}>Made with in<b>2</b>min<b>2</b></span>}

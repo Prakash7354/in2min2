@@ -64,7 +64,7 @@ export function PublishPanel() {
         {missing.length > 0 ? (
           <div style={{ display: "grid", gap: 10 }}>
             {missing.map((m) => (
-              <button key={m.text} type="button" className="b2-note b2-notebtn" data-tone="warn" onClick={() => b.goToMissing(m.step)}>
+              <button key={m.text} type="button" className="b2-note b2-notebtn" data-tone="warn" onClick={() => b.goToMissing(m.step, m.words)}>
                 <span>Still needed: <strong>{m.text.toLowerCase()}</strong></span><Icon name="next" className="size-5" />
               </button>
             ))}

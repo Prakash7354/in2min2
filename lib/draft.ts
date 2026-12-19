@@ -349,14 +349,14 @@ export function unpublishedChanges(d: Draft): boolean {
 }
 
 // What still has to be filled in before the event can be published, and the
-// step (0-based) where each thing is asked.
-export function missingForPublish(d: Draft): { text: string; step: number }[] {
+// step (0-based) where each thing is asked. `words`: Builder 2.0 asks for it on Words.
+export function missingForPublish(d: Draft): { text: string; step: number; words?: true }[] {
   const t = eventType(d.eventType);
   const community = d.scale === "community";
   const slug = d.slug || slugify(d.title || d.stars.names);
-  const missing: { text: string; step: number }[] = [];
+  const missing: { text: string; step: number; words?: true }[] = [];
   if (!t) missing.push({ text: "What you're celebrating", step: 0 });
-  if (!d.title.trim()) missing.push({ text: "The name of the event", step: 1 });
+  if (!d.title.trim()) missing.push({ text: "The name of the event", step: 1, words: true });
   if (community && !d.organiserName.trim()) missing.push({ text: "The organiser's name", step: 1 });
   if (community && !d.organiserType) missing.push({ text: "What kind of organiser", step: 1 });
   if (community && d.forProfit === null) missing.push({ text: "Whether anyone makes a profit", step: 1 });

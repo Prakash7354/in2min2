@@ -6,7 +6,7 @@
 // Each opens as a sheet from the bottom, over whatever screen is open.
 import { OpeningSoonWords } from "@/components/opening-soon-words";
 import { isSignupClosedError, useSignupsClosed } from "@/lib/opening-soon";
-import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode, useRef } from "react";
 import Link from "next/link";
 import EventView from "@/components/event/event-view";
 import { Icon, type IconName } from "@/components/icons";
@@ -22,7 +22,7 @@ import { moments, type Moment } from "../builder/share-links";
 import { totals } from "../builder/replies";
 import { MISSING_PANEL, useB2, type B2 } from "./context";
 import type { Panel } from "./nav";
-import { setStage, useDayPart, useStage } from "./day-focus";
+import { setStage, useDayPart, useStage, useShowPart } from "./day-focus";
 import { StageBar } from "./stage-bar";
 import { ExampleSend, messageFor, StageShare, type StageKey } from "./share-stage";
 import { SendBox } from "./send-box";
@@ -238,12 +238,14 @@ function PreviewBody() {
   // The stage being built (day-focus.ts).
   const view = useStage();
   const wall = useWallPreview();
+  const frame = useRef<HTMLDivElement>(null);
+  useShowPart(frame, view !== "live");
   const changes = CHANGES.filter((c) => c.panel !== b.nav.panel)
     .map((c) => (c.panel === "people" && d.scale === "community" ? { ...c, label: "Organiser" } : c));
   return (
     <div style={{ display: "grid", gap: 14 }}>
       <StageBar />
-      <div className="b2-previewframe"><EventView data={toViewData(d)} view={view} dayTab={dayPart} now={now} wall={wall} builder /></div>
+      <div className="b2-previewframe" ref={frame}><EventView data={toViewData(d)} view={view} dayTab={dayPart} now={now} wall={wall} builder /></div>
       <p className="b2-small b2-tip"><Icon name="eye" className="" />
         {!d.eventId ? "Only you can see this until you publish." : unpublishedChanges(d) ? "Your guests still see the last version you published, until you update it." : "This is what your guests see now."}
       </p>
@@ -276,7 +278,7 @@ export function updates(b: B2): Update[] {
   if (!b.saved) items.push({ tone: "todo", icon: "shield", title: "Not saved on this phone", line: "This browser isn't letting in2min2 save (private browsing, or the phone is full). Sign in and publish to keep your event safe." });
   if (!session) items.push({ tone: "todo", icon: "lock", title: "Sign in to keep your event safe", line: "Until then it's kept only on this phone.", action: { label: "Sign in", run: () => b.askSignIn("Sign in to keep your event safe in your account.") } });
   if (unpublishedChanges(d)) items.push({ tone: "todo", icon: "pen", title: "Changes not live yet", line: "Guests still see the last version you published.", action: { label: "Update my page", panel: "publish" } });
-  if (!d.eventId && missing.length) items.push({ tone: "todo", icon: "list", title: `${missing.length} thing${missing.length > 1 ? "s" : ""} still needed to publish`, line: missing.map((m) => m.text).join(", "), action: { label: "Show me", panel: MISSING_PANEL[missing[0].step] ?? "publish" } });
+  if (!d.eventId && missing.length) items.push({ tone: "todo", icon: "list", title: `${missing.length} thing${missing.length > 1 ? "s" : ""} still needed to publish`, line: missing.map((m) => m.text).join(", "), action: { label: "Show me", panel: missing[0].words ? "words" : MISSING_PANEL[missing[0].step] ?? "publish" } });
   if (!d.eventId && !missing.length) items.push({ tone: "todo", icon: "check", title: "Ready to publish", line: "Everything needed is filled in.", action: { label: "Publish", panel: "publish" } });
   if (d.eventId && !unpublishedChanges(d)) items.push({ tone: "ok", icon: "check", title: "Your page is live", line: "Share the link with your guests." });
   // A few days before: nudge the host to check the day plan and thank-you words (owner, 24 Nov 2026).

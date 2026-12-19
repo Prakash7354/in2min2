@@ -1627,3 +1627,6 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-slotacts .b2-chip svg { width: 20px; height: 20px; }
 .b2-btn.b2-btn-sm { min-height: 48px; font-size: 15.5px; }
 .b2-btn.b2-btn-sm svg { width: 18px; height: 18px; }
+
+/* The part being typed in, outlined in the preview (19 Dec 2026). Only the builder sets data-editing. */
+.b2 [data-editing] { outline: 2.5px dashed #c9a24b; outline-offset: 5px; border-radius: 10px; }

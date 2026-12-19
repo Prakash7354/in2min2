@@ -10,7 +10,7 @@ import { Icon } from "@/components/icons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { IconName } from "@/components/icons";
 import { useB2 } from "./context";
-import { useStage } from "./day-focus";
+import { useStage, setEditPart, type EditPart } from "./day-focus";
 import type { Panel } from "./nav";
 import { AfterPanel } from "./panels/after";
 import { AnnouncePanel } from "./panels/announce";
@@ -79,6 +79,12 @@ function PanelTop() {
 // Screens whose changes are kept in the draft until the page is published.
 const IN_DRAFT: Panel[] = ["words", "details", "people", "plan", "look", "settings", "guests", "after"];
 
+// Which box the host is in (`data-edit`), so the preview can go there.
+function noteEdit(e: { target: EventTarget }) {
+  const part = (e.target as Element).closest?.("[data-edit]")?.getAttribute("data-edit");
+  if (part) setEditPart(part as EditPart);
+}
+
 // `peek`: the live little card beside Save, for panels that change what guests see.
 export function PanelShell({ icon, title, line, children, footer, wide, peek, tone: toneAsked, bare }: {
   icon: IconName; title: string; line?: ReactNode; children: ReactNode; footer?: ReactNode; wide?: boolean; peek?: boolean; tone?: Tone; bare?: boolean;   // bare: no coloured band (the top bar names it)
@@ -99,7 +105,7 @@ export function PanelShell({ icon, title, line, children, footer, wide, peek, to
   return (
     <>
       <PanelTop />
-      <main className="b2-screen" data-save={panel && (IN_DRAFT.includes(panel) || panel === "photos") ? "" : undefined} data-wide={wide ? "" : undefined} data-tone={tone} style={tone ? toneStyle(tone) : undefined}>
+      <main className="b2-screen" onFocusCapture={noteEdit} onClickCapture={noteEdit} data-save={panel && (IN_DRAFT.includes(panel) || panel === "photos") ? "" : undefined} data-wide={wide ? "" : undefined} data-tone={tone} style={tone ? toneStyle(tone) : undefined}>
         {!bare && <PanelHead icon={icon} title={title} line={line} group={tone ? TONE_GROUP[tone] : undefined} />}
         {children}
       </main>
@@ -161,7 +167,7 @@ function SaveBar({ saved = false }: { saved?: boolean }) {
     <div className="b2-savebar">
       <p role="status"><Icon name={!saved && (stale || !published) ? "info" : "check"} className="" />{saved ? "Photos and their rules save as you change them."
         : !published ? "Saved on this phone. Guests see it once you publish."
-        : missing.length ? <>Saved here. Your page needs {missing[0].text.toLowerCase()} first. <button type="button" className="b2-link" onClick={() => b.goToMissing(missing[0].step)}><Icon name="plus" className="" />Add it now</button></>
+        : missing.length ? <>Saved here. Your page needs {missing[0].text.toLowerCase()} first. <button type="button" className="b2-link" onClick={() => b.goToMissing(missing[0].step, missing[0].words)}><Icon name="plus" className="" />Add it now</button></>
         : stale ? "Not on your page yet: guests and printing show the old one." : updated && !b.pub.error ? "Updated ✓ Guests can see it now." : "Saved. This is on your page now."}</p>
       <button type="button" className="b2-btn b2-primary b2-block" disabled={b.pub.busy} onClick={() => void press()}><Icon name="check" className="" />
         {b.pub.busy ? "Saving…" : done ?? (stale ? "Save and update my page" : fixing ? "Save and continue" : next ? `Save and next: ${next.name}` : "Save")}

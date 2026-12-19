@@ -1,8 +1,9 @@
 "use client";
 
-// Who it's for: the event's name, the stars of the day and the family to
-// honour; or, for a public event, who's organising it. Quick chips for the
-// usual words ("The couple", "Grandparents"…), and boxes for anything else.
+// Who it's for: the stars of the day and the family to honour; or, for a
+// public event, who's organising it. Quick chips for the usual words ("The
+// couple", "Grandparents"…), and boxes for anything else. The event's short
+// name is on the Words screen, beside the card headline (19 Dec 2026).
 
 import { useState } from "react";
 import { charCount } from "@/lib/ai/copy";
@@ -10,87 +11,106 @@ import { Icon } from "@/components/icons";
 import { eventType, ORGANISER_TYPES } from "@/lib/catalog";
 import { CREDIT_LABELS, creditFor, defaultCredit, HEADING_CHOICES, headingAbove } from "@/lib/event-view";
 import { useB2 } from "../context";
-import { kindOf, MEMORIAL_KINDS, PARENT_LABELS, titleFor } from "../kinds";
+import { kindOf, MEMORIAL_KINDS, PARENT_LABELS } from "../kinds";
 import { PanelShell } from "../panels";
 import { MilestonePicker } from "../pickers";
 import { ORGANISER_ICON } from "../quick";
 import { AddChips, Chips, Field, Needed, Section, Toggle, useNeed } from "../ui";
 
 const FAMILY = ["Parents", "Grandparents", "Mother", "Father", "Brothers and sisters", "Uncles and aunts", "The family"];
+const PARENT_WORDS = ["Parents", "Mother", "Father"];
+// The name here is the host's own, not the star of the day, and family names are rarely wanted.
+const HOSTS = ["party", "christmas", "new-year", "ceremony", "corporate"];
+const FOLD_FAMILY = ["party", "christmas", "new-year", "corporate", "reunion"];
 
 export function PeoplePanel() {
-  const { d, update, flagMissing } = useB2();
-  const need = useNeed(flagMissing);
+  const { d, update } = useB2();
   const t = eventType(d.eventType);
   const k = kindOf(d.eventType);
   const community = d.scale === "community";
-  const auto = titleFor(d);
-  const titleIdeas = [...new Set([auto !== d.title ? auto : "", ...(k.titleChips ?? [])].filter((x) => x && x !== d.title))].slice(0, 5);
+  const hosting = HOSTS.includes(d.eventType ?? "");
+  // Asked once: with the parents' names on (weddings), family offers everyone but the parents.
+  const parentsAbove = !!k.parents && !t?.sensitive && (d.parents ? d.parents.length > 0 : !!k.parents.on);
   const usedFamily = new Set(d.family.map((f) => f.relation.trim().toLowerCase()));
+  const family = FAMILY.filter((r) => !usedFamily.has(r.toLowerCase()) && !(parentsAbove && PARENT_WORDS.includes(r)));
+  const [familyOpen, setFamilyOpen] = useState(() => d.family.length > 0 || !FOLD_FAMILY.includes(d.eventType ?? ""));
   const editFamily = (i: number, key: "relation" | "names", value: string) =>
     update((x) => ({ ...x, family: x.family.map((f, j) => (j === i ? { ...f, [key]: value } : f)) }));
 
   return (
-    <PanelShell peek icon="people" title={community ? "Who's organising" : "Who it's for"}
-      line={community ? "Shown on the page so people know who they're dealing with." : "The stars of the day come first on the card and the page."}>
-      <Section icon="star" title="The event's name" line="The big line on the page.">
-        <Field label="Name" aside={`${charCount(d.title)}/120`}>
-          <input className="b2-input b2-input-sm" value={d.title} maxLength={120} placeholder={`e.g. ${k.example}`} {...need(!d.title.trim())}
-            onChange={(e) => update((x) => ({ ...x, title: e.target.value }))} />
-        </Field>
-        <Needed show={flagMissing && !d.title.trim()} />
-        {titleIdeas.length > 0 && (
-          <Chips label="Ideas for the name" small value={null} options={titleIdeas.map((x) => ({ key: x, label: x }))}
-            onChange={(v) => v && update((x) => ({ ...x, title: v }))} />
-        )}
-      </Section>
-
+    <PanelShell peek icon="people" title={community ? "Who's organising" : hosting ? "Who's inviting" : "Who it's for"}
+      line={community ? "Shown on the page so people know who they're dealing with." : hosting ? "Your name, so guests know who it's from." : "The stars of the day."}>
       {!community && (
-        <Section icon="heart" title="Names">
-          <Field label="Names" aside={`${charCount(d.stars.names)}/120`}>
-            <input className="b2-input b2-input-sm" value={d.stars.names} maxLength={120} placeholder={k.couple ? "e.g. Hana & Daniel" : `e.g. ${k.example}`}
-              onChange={(e) => update((x) => ({ ...x, stars: { ...x.stars, names: e.target.value } }))} />
-          </Field>
-          <HeadingAbove key={d.eventType ?? ""} />
-          {k.milestone && <MilestonePicker m={k.milestone} small />}
-          {k.memorialKinds && (
-            <div className="b2-field">
-              <span className="b2-label">What is it?</span>
-              <Chips label="What is it?" small value={d.milestone ?? "Remembrance"} options={MEMORIAL_KINDS.map((m) => ({ key: m.key, label: m.key }))}
-                onChange={(c) => update((x) => ({ ...x, milestone: c ?? undefined }))} />
-            </div>
-          )}
-        </Section>
+        <div data-edit="names">
+          <Section icon="heart" title="Names">
+            <HeadingAbove key={d.eventType ?? ""} />
+            <Field label={hosting ? "2. Who is hosting?" : "2. The names"} aside={`${charCount(d.stars.names)}/120`}>
+              <input className="b2-input b2-input-sm" value={d.stars.names} maxLength={120} placeholder={k.couple ? "e.g. Hana & Daniel" : hosting ? "e.g. The Kim family" : `e.g. ${k.example}`}
+                onChange={(e) => update((x) => ({ ...x, stars: { ...x.stars, names: e.target.value } }))} />
+            </Field>
+            <OnGuestPage />
+            {k.milestone && <MilestonePicker m={k.milestone} small />}
+            {k.memorialKinds && (
+              <div className="b2-field">
+                <span className="b2-label">What is it?</span>
+                <Chips label="What is it?" small value={d.milestone ?? "Remembrance"} options={MEMORIAL_KINDS.map((m) => ({ key: m.key, label: m.key }))}
+                  onChange={(c) => update((x) => ({ ...x, milestone: c ?? undefined }))} />
+              </div>
+            )}
+          </Section>
+        </div>
       )}
 
-      {!community && !t?.sensitive && k.parents && <ParentsSection />}
+      {!community && !t?.sensitive && k.parents && <div data-edit="parents"><ParentsSection /></div>}
 
-      {!community && (
-        <Section icon="heart" title="Family to honour"
-          line={t?.sensitive ? "Shown as “With love from”. If you like." : "Parents, grandparents and close family, shown with pride as “With blessings from”. If you like."}>
-          {d.family.map((f, i) => (
-            <div key={i} className="b2-subcard">
-              <input className="b2-input b2-input-sm" list="b2-family" value={f.relation} maxLength={40} aria-label={`Who (${i + 1})`} placeholder="Who, e.g. Grandparents"
-                onChange={(e) => editFamily(i, "relation", e.target.value)} />
-              <input className="b2-input b2-input-sm" value={f.names} maxLength={120} aria-label={`Their names (${i + 1})`} placeholder="Their names, e.g. Mr & Mrs Tanaka"
-                onChange={(e) => editFamily(i, "names", e.target.value)} />
-              <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }}
-                onClick={() => update((x) => ({ ...x, family: x.family.filter((_, j) => j !== i) }))}>
-                <Icon name="trash" className="" />Remove
-              </button>
-            </div>
-          ))}
-          <datalist id="b2-family">{FAMILY.map((r) => <option key={r} value={r} />)}</datalist>
-          {d.family.length < 6 && (
-            <AddChips label="Add family" items={FAMILY.filter((r) => !usedFamily.has(r.toLowerCase())).slice(0, 5)}
-              onAdd={(r) => update((x) => ({ ...x, family: [...x.family, { relation: r, names: "" }] }))} />
-          )}
-        </Section>
+      {!community && !familyOpen && (
+        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => setFamilyOpen(true)}>
+          <Icon name="plus" className="" />Add family names (optional)
+        </button>
+      )}
+      {!community && familyOpen && (
+        <div data-edit="family">
+          <Section icon="heart" title="Family to honour"
+            line={t?.sensitive ? "Shown as “With love from”. If you like."
+              : parentsAbove ? "Grandparents and close family, shown as “With blessings from”. Parents are under Families above."
+                : "Parents, grandparents and close family, shown with pride as “With blessings from”. If you like."}>
+            {d.family.map((f, i) => (
+              <div key={i} className="b2-subcard">
+                <input className="b2-input b2-input-sm" list="b2-family" value={f.relation} maxLength={40} aria-label={`Who (${i + 1})`} placeholder="Who, e.g. Grandparents"
+                  onChange={(e) => editFamily(i, "relation", e.target.value)} />
+                <textarea className="b2-input b2-input-sm" rows={2} value={f.names} maxLength={120} aria-label={`Their names (${i + 1})`}
+                  placeholder={"One name on each line\ne.g. Mr Ken Tanaka\nMrs Aiko Tanaka"} onChange={(e) => editFamily(i, "names", e.target.value)} />
+                <button type="button" className="b2-btn b2-quiet" style={{ justifySelf: "start" }}
+                  onClick={() => update((x) => ({ ...x, family: x.family.filter((_, j) => j !== i) }))}>
+                  <Icon name="trash" className="" />Remove
+                </button>
+              </div>
+            ))}
+            <datalist id="b2-family">{FAMILY.map((r) => <option key={r} value={r} />)}</datalist>
+            {d.family.length < 6 && (
+              <AddChips label="Add family" items={family.slice(0, 5)}
+                onAdd={(r) => update((x) => ({ ...x, family: [...x.family, { relation: r, names: "" }] }))} />
+            )}
+          </Section>
+        </div>
       )}
 
       {community && <OrganiserSection />}
-      <CreditSection />
+      <div data-edit="credit"><CreditSection /></div>
     </PanelShell>
+  );
+}
+
+// Where the names show, as they're typed.
+function OnGuestPage() {
+  const { d } = useB2();
+  const heading = headingAbove(d.stars.relation);
+  return (
+    <div className="b2-onpage">
+      <small><Icon name="eye" className="" />On the guest page, after the reply buttons</small>
+      {heading && <span>{heading}</span>}
+      <strong>{d.stars.names.trim() || "Your names"}</strong>
+    </div>
   );
 }
 
@@ -108,17 +128,12 @@ function HeadingAbove() {
   const [own, setOwn] = useState(() => (choices.includes(heading) ? "" : heading));
   return (
     <div className="b2-field">
-      <span className="b2-label">Small heading above the names <span className="b2-optional">(optional)</span></span>
+      <span className="b2-label">1. Small heading above the names <span className="b2-optional">(optional)</span></span>
       <Chips label="Small heading above the names" small value={own ? null : heading || "none"}
         options={[...choices.map((r) => ({ key: r, label: r })), { key: "none", label: "No heading" }]}
         onChange={(v) => { if (v) { setOwn(""); set(v === "none" ? "" : v); } }} />
       <input className="b2-input b2-input-sm" value={own} maxLength={40} aria-label="Your own heading above the names" placeholder="Or type your own"
         onChange={(e) => { setOwn(e.target.value); set(e.target.value); }} />
-      <div className="b2-onpage">
-        <small><Icon name="eye" className="" />On the guest page</small>
-        {heading && <span>{heading}</span>}
-        <strong>{d.stars.names.trim() || "Your names"}</strong>
-      </div>
     </div>
   );
 }

@@ -115,7 +115,7 @@ export function SendCheck({ ready }: { ready?: string }) {
           <p className="b2-small">Read these as your guest would.</p>
         </div>
 
-        <Fact icon="people" label="Name" value={title || "No name yet"}>{changeChip("people", "the name")}</Fact>
+        <Fact icon="people" label="Name" value={title || "No name yet"}>{changeChip("words", "the name")}</Fact>
         <Fact icon="calendar" label="When"
           value={`${formatDate(d.date)}${d.startTime ? `, ${formatTime(d.startTime)}` : ""}${d.endTime ? ` to ${formatTime(d.endTime)}` : ""}`}>
           {changeChip("details", "the date and time")}

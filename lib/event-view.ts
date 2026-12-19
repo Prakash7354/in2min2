@@ -36,11 +36,14 @@ export function parentsOf(raw: unknown): ParentSide[] {
   }).filter((x) => x.names);
 }
 
+// Family names are typed one to a line; where they go in a sentence, join them.
+export const oneLine = (names: string) => names.split("\n").map((x) => x.trim()).filter(Boolean).join(" & ");
+
 export function defaultCredit(x: { scale: string; sensitive: boolean; organiserName: string; family: { relation: string; names: string }[] }): Credit | null {
   if (x.scale === "community") return x.organiserName.trim() ? { label: "Organised by", name: x.organiserName.trim() } : null;
   const fam = x.family.find((f) => f.names.trim());
   if (!fam) return null;
-  return { label: x.sensitive ? "With love from" : "Hosted by", name: fam.names.trim() };
+  return { label: x.sensitive ? "With love from" : "Hosted by", name: oneLine(fam.names) };
 }
 
 // The host's credit line as published (lib/publish.ts): { label, name }, or
@@ -79,7 +82,7 @@ export function signParts(d: Pick<EventViewData, "sign" | "family" | "stars" | "
   return {
     top: sign.top?.trim() || (d.sensitive ? SIGN_TOPS_MEMORIAL[0] : SIGN_TOPS[0]),
     from: sign.from !== undefined ? sign.from.trim() : auto,
-    family: sign.family !== undefined ? sign.family.split("\n").map((x) => x.trim()).filter(Boolean) : fam.map((f) => (f.relation ? `${f.relation}: ${f.names}` : f.names)),
+    family: sign.family !== undefined ? sign.family.split("\n").map((x) => x.trim()).filter(Boolean) : fam.map((f) => (f.relation ? `${f.relation}: ${oneLine(f.names)}` : oneLine(f.names))),
     host: sign.host !== undefined ? (sign.host.trim() ? { label: "Hosted by", name: sign.host.trim() } : null) : d.credit && d.credit.name !== auto ? d.credit : null,
   };
 }

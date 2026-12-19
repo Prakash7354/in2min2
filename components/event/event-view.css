@@ -273,10 +273,18 @@
   color: var(--ev-muted);
   margin: 0;
 }
-.ev-blessing strong {
-  color: var(--ev-ink);
-  font-weight: 600;
-}
+/* Family names: one name to a line, two columns with fine rules (19 Dec 2026). */
+.ev-fam { display: grid; gap: 0.5em; justify-items: center; text-align: center; width: 100%; min-width: 0; }
+.ev-famHead { font-size: 0.82em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ev-muted); }
+.ev-famCols { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+.ev-famCols[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ev-famCell { display: flex; flex-direction: column; align-items: center; padding: 0.45em 0.5em; min-width: 0; overflow-wrap: break-word; }
+.ev-famCell + .ev-famCell { border-top: 1px solid color-mix(in srgb, var(--ev-accent) 55%, transparent); }
+.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(2) { border-top: 0; }
+.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(even) { border-left: 1px solid color-mix(in srgb, var(--ev-accent) 55%, transparent); }
+.ev-famCols[data-cols="2"] > .ev-famCell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ev-famRel { font-size: 0.85em; font-style: italic; color: var(--ev-muted); }
+.ev-famName { font-weight: 600; color: var(--ev-ink); line-height: 1.35; }
 
 .ev-btn {
   display: inline-flex;
@@ -793,6 +801,8 @@
 .ev-person {
   display: grid;
   gap: 0.1em;
+  justify-items: center;
+  text-align: center;
 }
 .ev-relation {
   font-size: 0.78em;

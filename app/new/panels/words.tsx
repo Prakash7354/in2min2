@@ -6,15 +6,17 @@
 // Nothing goes live until the host publishes (CONCEPT 7: AI suggests → host
 // edits → host approves → publish).
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { ADJUSTMENTS, COPY_FIELDS, COPY_KEYS, charCount, type Adjustment, type CopyKey } from "@/lib/ai/copy";
 import { Icon, type IconName } from "@/components/icons";
 import { LANGUAGES, TONES, language } from "@/lib/catalog";
-import { boxBy, EMPTY_COPY, markBoxes, type Draft } from "@/lib/draft";
+import { boxBy, EMPTY_COPY, markBoxes, toViewData, type Draft } from "@/lib/draft";
+import { pagePreview } from "@/lib/link-preview";
+import { kindOf, titleFor } from "../kinds";
 import { useB2 } from "../context";
-import { useStage } from "../day-focus";
+import { useStage, type EditPart } from "../day-focus";
 import { PanelShell } from "../panels";
-import { AiHead, Chips, Hint, markHint, Needed, Note, Section } from "../ui";
+import { AiHead, Chips, Field, Hint, markHint, Needed, Note, Section, useNeed } from "../ui";
 
 const TONE_SHORT: Record<string, string> = {
   "Warm and welcoming": "Warm", "Formal and elegant": "Formal", "Fun and playful": "Fun",
@@ -30,6 +32,39 @@ const MAIN_LANGS = ["en", "ne", "ne-Latn"];
 // Lines families often put at the top of a card (Hindu, Buddhist); any other can be typed.
 const TOP_LINES = ["॥ श्री गणेशाय नमः ॥", "॥ ॐ ॥", "ॐ मणि पद्मे हूँ"];
 const short = (code: string) => (language(code)?.name ?? code).replace("Nepali in English letters", "Nepali (English letters)");
+
+// Which part of the page each box fills, so the preview can go there.
+const EDIT_PART: Record<CopyKey, EditPart> = {
+  card_headline: "headline", card_invite_body: "message", landing_page_story: "story", guest_note_box: "note", post_event_thank_you: "thanks",
+};
+
+// The event's name (19 Dec 2026: it was on People, and read like a second
+// headline). It isn't the headline: it names the link, the messages and Your events.
+function ShortName() {
+  const { d, update, flagMissing } = useB2();
+  const need = useNeed(flagMissing);
+  const k = kindOf(d.eventType);
+  const auto = titleFor(d);
+  const ideas = [...new Set([auto !== d.title ? auto : "", ...(k.titleChips ?? [])].filter((x) => x && x !== d.title))].slice(0, 5);
+  const view = toViewData(d);
+  const link = pagePreview(view, "page", view.copy.card_headline || view.title, undefined).title;
+  return (
+    <div className="b2-wordbox">
+      <Field label="Short name, for WhatsApp and your link" aside={`${charCount(d.title)}/120`}>
+        <input className="b2-input b2-input-sm" value={d.title} maxLength={120} placeholder={`e.g. ${k.example}`} {...need(!d.title.trim())}
+          onChange={(e) => update((x) => ({ ...x, title: e.target.value }))} />
+      </Field>
+      <Needed show={flagMissing && !d.title.trim()} />
+      <p className="b2-small b2-tip"><Icon name="info" className="" />Filled in from your first answer. Your card shows the headline above, not this.</p>
+      {ideas.length > 0 && (
+        <div className="b2-chips b2-chips-scroll" role="group" aria-label="Ideas for the name">
+          {ideas.map((x) => <button key={x} type="button" className="b2-chip b2-chip-sm" onClick={() => update((y) => ({ ...y, title: x }))}>{x}</button>)}
+        </div>
+      )}
+      {link && <p className="b2-small b2-tip"><Icon name="share" className="" /><span>On WhatsApp guests see: <strong style={{ color: "var(--b2-text)" }}>{link}</strong></span></p>}
+    </div>
+  );
+}
 
 export function WordsPanel() {
   const b = useB2();
@@ -141,7 +176,12 @@ export function WordsPanel() {
           <span><i style={{ background: "var(--b2-mine-edge)" }} />Written by you</span>
           <span><i style={{ background: "var(--b2-ready-edge)" }} />Default</span>
         </p>
-        {keys.map((key) => <WordBox key={key} k={key} d={d} second={second?.name} secondCode={second?.code} />)}
+        {keys.map((key) => (
+          <Fragment key={key}>
+            <div data-edit={EDIT_PART[key]}><WordBox k={key} d={d} second={second?.name} secondCode={second?.code} /></div>
+            {key === "card_headline" && <ShortName />}
+          </Fragment>
+        ))}
       </Section>
 
       {!after && <Section icon="sparkle" title="Opening blessing" line="Optional. A short line above everything else, as on printed cards.">

@@ -60,5 +60,5 @@ export default function FitHeadline({ as: Tag, className, children }: { as: "h1"
     return () => ro.disconnect();
   }, [children]);
 
-  return <Tag ref={ref as never} className={className}>{children}</Tag>;
+  return <Tag ref={ref as never} className={className} data-part="headline">{children}</Tag>;
 }

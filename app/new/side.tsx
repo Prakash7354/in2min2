@@ -10,7 +10,7 @@ import EventView from "@/components/event/event-view";
 import { toViewData } from "@/lib/draft";
 import { previewDraft } from "./kinds";
 import { useB2 } from "./context";
-import { useAfterPart, useDayPart, useStage } from "./day-focus";
+import { useAfterPart, useDayPart, useShowPart, useStage } from "./day-focus";
 import { StageBar } from "./stage-bar";
 import { useWallPreview } from "./wall-preview";
 
@@ -26,6 +26,7 @@ export function SidePreview() {
     const at = stage === "after" && after !== "words" ? box?.querySelector<HTMLElement>(`[data-after="${after}"]`) : null;
     box?.scrollTo({ top: at ? box.scrollTop + at.getBoundingClientRect().top - box.getBoundingClientRect().top - 12 : 0 });
   }, [stage, part, after]);
+  useShowPart(phone, stage !== "live");
   return (
     <aside className="b2-side" aria-label="Live preview: what guests see">
       <StageBar />

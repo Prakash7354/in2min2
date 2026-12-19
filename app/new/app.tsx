@@ -403,11 +403,12 @@ export default function Builder2() {
 
   // ── Something missing before publishing: show where, in red ──
   const [flagMissing, setFlagMissing] = useState(false);
-  const goToMissing = useCallback((step?: number) => {
+  const goToMissing = useCallback((step?: number, words?: boolean) => {
     setFlagMissing(true);
-    const at = step ?? missingForPublish(latest.current)[0]?.step;
+    const first = step === undefined ? missingForPublish(latest.current)[0] : undefined;
+    const at = step ?? first?.step;
     if (at === undefined) return;
-    const panel = MISSING_PANEL[at] ?? "publish";
+    const panel = words ?? first?.words ? "words" : MISSING_PANEL[at] ?? "publish";
     if (nav.panel === "publish" && panel !== "publish") { homeY.current = window.scrollY; go({ panel, sheet: null, fix: true }); return; }
     open(panel);
   }, [open, go, nav.panel]);

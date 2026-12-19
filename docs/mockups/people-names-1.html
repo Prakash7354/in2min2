@@ -1,0 +1,157 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Mock-up: names on the Words and People screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Mukta:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; background: #ece6d8; color: #1b1a2e; font: 16px/1.4 Mukta, system-ui; padding: 28px; }
+  h1 { font: 700 30px "Playfair Display", serif; }
+  .sub { color: #4e4a5e; margin-bottom: 20px; }
+  .board { display: grid; grid-template-columns: repeat(4, 370px); gap: 21px; align-items: start; }
+  .cap { font-weight: 700; font-size: 18px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .cap b { background: #552e72; color: #fff; border-radius: 50%; width: 28px; height: 28px; display: grid; place-items: center; font-size: 15px; }
+  .screen { background: #fbf7ee; border-radius: 28px; padding: 14px; box-shadow: 0 12px 30px rgba(27,26,46,.16); display: grid; gap: 12px; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+  .pill { background: #fff; border-radius: 14px; padding: 6px 14px; box-shadow: inset 0 0 0 1px #e3d9be; }
+  .band { background: linear-gradient(150deg,#552e72,#341c45); color: #fff; border-radius: 22px; padding: 16px 18px; border-bottom: 3px solid #c9a24b; }
+  .band h2 { font: 700 27px "Playfair Display", serif; }
+  .band p { font-size: 15px; opacity: .9; }
+  .box { background: #fff; border-radius: 22px; padding: 16px; box-shadow: inset 0 0 0 1px #e8dfc6; display: grid; gap: 10px; }
+  .box h3 { font: 700 20px "Playfair Display", serif; }
+  .label { font-weight: 700; display: flex; justify-content: space-between; }
+  .label span { color: #6b6577; font-weight: 400; }
+  .field { border-radius: 16px; padding: 13px 14px; box-shadow: inset 0 0 0 2px #e3d9be; font-weight: 700; }
+  .field.mine { box-shadow: inset 4px 0 0 #3f7d55, inset 0 0 0 2px #e3d9be; }
+  .field.typing { box-shadow: inset 0 0 0 3px #c9a24b; }
+  .field.ghost { font-weight: 400; color: #6b6577; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border-radius: 14px; padding: 8px 14px; font-weight: 600; background: #efe7f1; box-shadow: inset 0 0 0 1.5px #a58bb5; }
+  .chip.on { background: linear-gradient(180deg,#e0be68,#c9a24b); box-shadow: none; }
+  .tip { display: flex; gap: 8px; color: #4e4a5e; font-size: 14.5px; line-height: 1.35; }
+  .tip svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+  .new { display: inline-block; background: #1f6b45; color: #fff; border-radius: 8px; font: 700 12px Mukta; padding: 1px 8px; vertical-align: middle; margin-left: 6px; }
+  .wa { background: #e7f6dc; border-radius: 14px; padding: 10px 12px; font-size: 14.5px; }
+  .wa strong { display: block; }
+  .fold { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+  .btn { background: linear-gradient(180deg,#e0be68,#c9a24b); border-radius: 18px; padding: 15px; text-align: center; font-weight: 700; font-size: 17px; }
+  /* the card */
+  .phone { background: #fff; border-radius: 34px; padding: 10px; box-shadow: 0 12px 30px rgba(27,26,46,.22); }
+  .card { position: relative; border-radius: 26px; overflow: hidden; height: 850px; color: #fff8e8; text-align: center;
+    background: radial-gradient(90% 40% at 85% 18%, #6a35d8 0, transparent 70%), radial-gradient(90% 40% at 90% 82%, #3d8d9e 0, transparent 70%), linear-gradient(160deg,#2c3a9e,#25185f 55%,#2b1a78); font-family: "Cormorant Garamond", serif; }
+  .art { position: absolute; left: 0; width: 100%; }
+  .inner { position: relative; padding: 96px 34px 0; display: grid; gap: 10px; justify-items: center; }
+  .oval { width: 140px; height: 178px; border-radius: 50%; border: 5px solid #e3c36e; outline: 1px solid #e3c36e; outline-offset: 7px; background: url(../../public/site/pt-newyear-s.jpg) center/cover; margin-bottom: 10px; }
+  .kick { letter-spacing: .35em; font-size: 13px; font-weight: 600; }
+  .head { font: 700 29px/1.2 "Playfair Display", serif; letter-spacing: .06em; }
+  .head em { display: block; font: 400 62px/1.1 "Great Vibes", cursive; color: #f0cd6f; letter-spacing: 0; }
+  .hl { position: relative; border: 2.5px dashed #ffd968; border-radius: 16px; padding: 8px 26px; background: rgba(255,217,104,.12); }
+  .hl small { display: block; letter-spacing: .28em; font-size: 12px; font-weight: 700; color: #f0cd6f; }
+  .hl strong { font-size: 25px; }
+  .tag { position: absolute; top: -13px; right: -20px; background: #ffd968; color: #1b1a2e; font: 700 12px Mukta; border-radius: 9px; padding: 2px 9px; white-space: nowrap; }
+  .date { font-size: 18px; font-weight: 600; line-height: 1.5; }
+  /* family */
+  .fam { background: #fbf4e2; border-radius: 20px; padding: 16px 12px; text-align: center; font-family: "Cormorant Garamond", serif; box-shadow: inset 0 0 0 1.5px #d9bd7a; }
+  .fam h4 { font: 700 12.5px "Cormorant Garamond"; letter-spacing: .28em; color: #8a6418; margin-bottom: 10px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; }
+  .cols > div { padding: 2px 8px; }
+  .cols > div:nth-child(even) { border-left: 1px solid #c9a24b; }
+  .cols > div:nth-child(n+3) { margin-top: 10px; padding-top: 10px; border-top: 1px solid #c9a24b; }
+  .cols > .full { grid-column: 1 / -1; border-left: 0; }
+  .rel { display: block; font: italic 600 14px "Cormorant Garamond"; color: #8a6418; }
+  .fam p { font-weight: 700; font-size: 16.5px; line-height: 1.3; }
+  .run { font-size: 17px; line-height: 1.45; }
+  .mini { font-weight: 700; font-size: 14px; color: #4e4a5e; margin-bottom: -6px; }
+</style>
+
+<h1>Names: one job for each box</h1>
+<p class="sub">Mock-up only, nothing is built yet. Your New Year party, plus examples for family names.</p>
+
+<div class="board">
+
+  <section>
+    <p class="cap"><b>1</b>Words screen</p>
+    <div class="screen">
+      <div class="top"><span class="pill">Home</span><span>Words</span><span class="pill">Preview</span></div>
+      <div class="band"><h2>Invitation words</h2><p>Shown on your invitation, before the day.</p></div>
+      <div class="box">
+        <h3>Card headline</h3>
+        <div class="field mine">Hello New Year 2027!</div>
+        <p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>The big line on the card and the page.</p>
+      </div>
+      <div class="box">
+        <h3>Short name <span class="new">moved here</span></h3>
+        <div class="label">For WhatsApp and your link<span>15/120</span></div>
+        <div class="field">Countdown party</div>
+        <p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Already filled in from your first answer. It is not printed on the card.</p>
+        <div class="wa">On WhatsApp guests see:<strong>You’re invited · Countdown party</strong></div>
+      </div>
+      <div class="box fold">Story, note to guests<span>›</span></div>
+      <div class="btn">Save and next: People</div>
+    </div>
+  </section>
+
+  <section>
+    <p class="cap"><b>2</b>People screen</p>
+    <div class="screen">
+      <div class="top"><span class="pill">Home</span><span>People</span><span class="pill">Preview</span></div>
+      <div class="band"><h2>Who’s inviting</h2><p>Your name, so guests know who it’s from.</p></div>
+      <div class="box">
+        <h3>1. Small heading <span class="new">first now</span></h3>
+        <div class="chips"><span class="chip on">Hosted by</span><span class="chip">With love from</span><span class="chip">Join us</span><span class="chip">No heading</span></div>
+        <div class="field ghost">Or type your own</div>
+        <h3 style="margin-top:6px">2. Who is hosting?</h3>
+        <div class="label">Your name or names<span>14/120</span></div>
+        <div class="field typing">Prakash Gurung|</div>
+        <p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Shows on your card, under the headline. Watch the preview.</p>
+      </div>
+      <div class="box">
+        <div class="fold">Add family names (optional)<span>+</span></div>
+        <p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Folded away for parties. Open for weddings and family days.</p>
+      </div>
+      <div class="box fold">At the bottom of the page<span>›</span></div>
+      <div class="btn">Save and next: Look</div>
+    </div>
+  </section>
+
+  <section>
+    <p class="cap"><b>3</b>Preview follows you</p>
+    <div class="phone">
+      <div class="card">
+        <img class="art" style="top:0" src="../../public/art/frames/ny-colour-top.webp" alt="">
+        <img class="art" style="bottom:0" src="../../public/art/frames/ny-colour-bottom.webp" alt="">
+        <div class="inner">
+          <div class="oval"></div>
+          <div class="kick">YOU’RE INVITED</div>
+          <div class="head">HELLO<br>NEW YEAR<em>2027!</em></div>
+          <div class="hl"><span class="tag">You’re typing here</span><small>HOSTED BY</small><strong>Prakash Gurung</strong></div>
+          <div class="date">Thursday 31 December 2026<br>7:00 PM · Function hall</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="cap"><b>4</b>Family names in columns</p>
+    <div class="screen">
+      <p class="mini">Today: one long line</p>
+      <div class="fam run">With blessings from <b>Mr Ram Gurung &amp; Mrs Sita Gurung, Mr Hari Gurung &amp; Mrs Maya Gurung, Mr Bir Thapa &amp; Mrs Kamala Thapa</b></div>
+      <p class="mini">New: one entry</p>
+      <div class="fam"><h4>WITH BLESSINGS FROM</h4><span class="rel">Parents</span><p>Mr Ram Gurung<br>Mrs Sita Gurung</p></div>
+      <p class="mini">Two entries, side by side</p>
+      <div class="fam"><h4>WITH BLESSINGS FROM</h4>
+        <div class="cols">
+          <div><span class="rel">Parents</span><p>Mr Ram Gurung<br>Mrs Sita Gurung</p></div>
+          <div><span class="rel">Grandparents</span><p>Mr Hari Gurung<br>Mrs Maya Gurung</p></div>
+        </div></div>
+      <p class="mini">Three or more</p>
+      <div class="fam"><h4>WITH BLESSINGS FROM</h4>
+        <div class="cols">
+          <div><span class="rel">Bride’s parents</span><p>Mr Ram Gurung<br>Mrs Sita Gurung</p></div>
+          <div><span class="rel">Groom’s parents</span><p>Mr Bir Thapa<br>Mrs Kamala Thapa</p></div>
+          <div class="full"><span class="rel">Grandparents</span><p>Mr Hari Gurung<br>Mrs Maya Gurung</p></div>
+        </div></div>
+      <p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>You type one name on each line. Weddings ask for parents once only.</p>
+    </div>
+  </section>
+
+</div>

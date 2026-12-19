@@ -20,7 +20,7 @@ export function PrintedProgramme() {
   // Print uses the published page. If it can't be updated yet, say why and take them there.
   const missing = stale ? missingForPublish(d)[0] : undefined;
   const held = !stale ? null : missing
-    ? { line: `Your page needs ${missing.text.toLowerCase()} first. Tap here to add it.`, go: () => goToMissing(missing.step) }
+    ? { line: `Your page needs ${missing.text.toLowerCase()} first. Tap here to add it.`, go: () => goToMissing(missing.step, missing.words) }
     : !d.checked
       ? { line: "First turn on “I've checked it” under Check and publish. Tap here.", go: () => open("publish") }
       : { line: "First tap Save and update my page below: printing uses your published page.", go: () => say("Tap Save and update my page first, then print.") };
