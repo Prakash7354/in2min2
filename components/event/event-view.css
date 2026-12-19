@@ -278,10 +278,27 @@
 .ev-famHead { font-size: 0.82em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ev-muted); }
 .ev-famCols { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
 .ev-famCols[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ev-famCell { display: flex; flex-direction: column; align-items: center; padding: 0.45em 0.5em; min-width: 0; overflow-wrap: break-word; }
-.ev-famCell + .ev-famCell { border-top: 1px solid color-mix(in srgb, var(--ev-accent) 55%, transparent); }
-.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(2) { border-top: 0; }
-.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(even) { border-left: 1px solid color-mix(in srgb, var(--ev-accent) 55%, transparent); }
+.ev-famCell { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0.55em 0.7em; min-width: 0; overflow-wrap: break-word; }
+/* Dividers, never a box (owner, 19 Dec 2026): a jewelled rule between rows,
+   a fading line with a diamond between the two sides; they never touch. */
+.ev-famCols[data-cols="1"] > .ev-famCell + .ev-famCell,
+.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(n+3) { padding-top: 1.7em; }
+.ev-famCols[data-cols="1"] > .ev-famCell + .ev-famCell::before,
+.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(n+3):nth-child(odd)::before {
+  content: ""; position: absolute; top: 0.45em; left: 0; width: 100%; height: 0.75em; background: var(--slim-colour, var(--ev-accent));
+  -webkit-mask: var(--slim-dots) center / contain no-repeat; mask: var(--slim-dots) center / contain no-repeat;
+}
+.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(n+3):nth-child(odd):not(:last-child)::before { width: 200%; }
+.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(even)::before {
+  content: ""; position: absolute; left: 0; top: 0.5em; bottom: 0.5em; width: 1px;
+  background: linear-gradient(transparent, var(--slim-colour, var(--ev-accent)) 28%, transparent calc(50% - 0.6em), transparent calc(50% + 0.6em), var(--slim-colour, var(--ev-accent)) 72%, transparent);
+}
+.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(even)::after {
+  content: ""; position: absolute; left: 0; top: 50%; width: 0.42em; height: 0.42em; background: var(--slim-colour, var(--ev-accent));
+  transform: translate(calc(-50% + 0.5px), -50%) rotate(45deg);
+}
+.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(n+3):nth-child(even)::before { top: 1.7em; }
+.ev-famCols[data-cols="2"] > .ev-famCell:nth-child(n+3):nth-child(even)::after { top: calc(50% + 0.6em); }
 .ev-famCols[data-cols="2"] > .ev-famCell:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ev-famRel { font-size: 0.85em; font-style: italic; color: var(--ev-muted); }
 .ev-famName { font-weight: 600; color: var(--ev-ink); line-height: 1.35; }
