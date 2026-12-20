@@ -5,6 +5,7 @@
 // from the link. Closing it stops the music.
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import EventView from "@/components/event/event-view";
 import { stopMusic } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
@@ -30,7 +31,9 @@ export function GuestDemoButton({ data, title, className, label, lang = "en", ch
   return (
     <>
       <button type="button" className={className} aria-label={label} onClick={() => setStep("envelope")}>{children}</button>
-      {step !== "closed" && (
+      {/* Drawn at the top of the website, not where the button is: the home page's top section keeps its own layers, so the
+          header and the foot bar sat over the demo and hid Close. ".s-site" keeps the website's button styles. */}
+      {step !== "closed" && createPortal(
         <div className="s-demo" role="dialog" aria-modal="true" aria-label={w.title}>
           <div className="s-demo-page"><EventView data={data} view="page" heading="h2" now={now} /></div>
           {step === "page" && (
@@ -44,7 +47,8 @@ export function GuestDemoButton({ data, title, className, label, lang = "en", ch
             // plain cream screen in the hero's "See what your guests get"); memorials keep their calm envelope
             <Opening data={{ ...data, envelope: true, envShape: data.envShape || "portrait" }} title={title} to="Maya & family" id="site-demo" preview={() => setStep("page")} />
           )}
-        </div>
+        </div>,
+        document.querySelector(".s-site") ?? document.body,
       )}
     </>
   );

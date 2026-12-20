@@ -38,6 +38,8 @@ const pages = {
       ...(process.env.PHOTOS ? { cover_image_key: photoKey(0), hero_keys: [photoKey(1), photoKey(2), photoKey(3)] } : {}),
       // BORDER=blush_rose: try another design (the printed programme's matching flowers).
       ...(process.env.BORDER ? { border: process.env.BORDER } : {}),
+      // EFFECT=roses or sparkle: something falling over the page once the envelope is open.
+      ...(process.env.EFFECT ? { effect: process.env.EFFECT } : {}),
       // VENUE="..." and ADDRESS="...": try a long venue name.
       ...(process.env.VENUE ? { venue_name: process.env.VENUE } : {}), ...(process.env.ADDRESS ? { venue_address: process.env.ADDRESS } : {}) }),
     people: [{ role: "star", relation: "The couple", names: "Meenu & Jose", names_local: null }],

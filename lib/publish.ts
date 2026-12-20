@@ -8,9 +8,9 @@ import { dayText, signOffOf } from "@/lib/event-view";
 import { paperOf } from "@/lib/programme";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COPY_KEYS } from "@/lib/ai/copy";
-import { language, musicOf, paletteFor, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
+import { language, musicOf, photoRingOf, washOf, envelopeDecoOf, envelopeSealOf, envelopeShapeOf, TOGGLE_DEFAULTS, type ToggleKey } from "@/lib/catalog";
 import { parentsOf } from "@/lib/event-view";
-import { replyByOfDraft, slugify, type Draft } from "@/lib/draft";
+import { replyByOfDraft, slugify, toViewData, type Draft } from "@/lib/draft";
 import { daysBetween } from "@/lib/reply-by";
 import { addDays, zonedToUtcIso } from "@/lib/time";
 import { problem } from "@/lib/page-crash";
@@ -33,6 +33,7 @@ export function endsAt(d: Draft): string | null {
 
 function eventRow(d: Draft, slug: string) {
   const community = d.scale === "community";
+  const view = toViewData(d);
   const second = d.languages[1];
   const translation = second
     ? Object.fromEntries(COPY_KEYS.filter((k) => d.translation[k].trim()).map((k) => [k, d.translation[k].trim()]))
@@ -62,11 +63,12 @@ function eventRow(d: Draft, slug: string) {
     ...Object.fromEntries(COPY_KEYS.map((k) => [k, nz(d.copy[k])])),
     copy_translations: second && Object.keys(translation).length ? { [second]: translation } : {},
     theme: d.template,
-    palette: d.palette,
-    primary_color: d.palette === "custom" ? d.customColor : paletteFor(d.palette).main,
+    // What the host previewed is what gets published: the readable colour set, and no edge-to-edge photo in a painted border.
+    palette: view.palette.key,
+    primary_color: view.palette.main,
     text_style: d.textStyle,
     border: d.border,
-    photo_style: d.photoStyle,
+    photo_style: view.photoStyle,
     cover_fit: d.coverFit,
     motion: d.motion,
     effect: d.effect,
@@ -141,7 +143,8 @@ export async function publishDraft(sb: SupabaseClient, d: Draft): Promise<Publis
   const cur = await sb.from("feature_toggles").select("settings").eq("event_id", ev.id).maybeSingle();
   const settings: Record<string, unknown> = { ...((cur.data?.settings as Record<string, unknown> | null) ?? {}) };
   if (d.topLine?.trim()) settings.topline = d.topLine.trim().slice(0, 40); else delete settings.topline;
-  if (d.backdrop) settings.backdrop = d.backdrop; else delete settings.backdrop;
+  const backdrop = toViewData(d).backdrop;   // as previewed: a picture border drops a background that doesn't suit it
+  if (backdrop) settings.backdrop = backdrop; else delete settings.backdrop;
   if (musicOf(d.music)) settings.music = d.music; else delete settings.music;
   if (d.envelope) settings.envelope = true; else delete settings.envelope;
   if (photoRingOf(d.photoRing)) settings.photo_ring = d.photoRing; else delete settings.photo_ring;

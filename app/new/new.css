@@ -1633,7 +1633,8 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-sendok svg { width: 24px; height: 24px; color: #1e9a65; }
 .b2-envpeek[data-big] { display: grid; justify-items: center; gap: 10px; text-align: center; }
 .b2-gopen { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
-.b2-pick { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
+/* Two classes, or `.b2-row .b2-grow` wins and the tick box sits above the name. */
+.b2-row .b2-pick { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
 .b2-pick input { width: 24px; height: 24px; flex: none; accent-color: var(--tone-plum); }
 .b2-pick > span { display: grid; min-width: 0; }
 .b2-gsent, .b2-gnext { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; padding: 1px 8px; border-radius: 8px; font-size: 12.5px; white-space: nowrap; vertical-align: middle; }

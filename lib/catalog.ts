@@ -684,7 +684,9 @@ export const PHOTO_STYLES: { key: PhotoStyle; name: string; line: string }[] = [
   { key: "curve", name: "Curve", line: "A wide photo with a gently curved edge and a fine gold line" },
   { key: "scatter", name: "Scattered", line: "Your best photo with a few more tossed around it, like prints on a table" },
 ];
-export const centredShape = (k: PhotoStyle, border: string): PhotoStyle => (k === "split" ? (isStationery(border) ? "arch" : "hero") : k);
+// A painted border also keeps every photo inside its frame (9 Dec 2026), so the edge-to-edge shapes are drawn as the arch.
+export const centredShape = (k: PhotoStyle, border: string): PhotoStyle =>
+  isStationery(border) && ["split", "hero", "fade", "curve"].includes(k) ? "arch" : k === "split" ? "hero" : k;
 export const PHOTO_CHOICES = PHOTO_STYLES.filter((p) => p.key !== "split");
 
 // Borders and decorations, drawn in code (components/event/borders.tsx) so
