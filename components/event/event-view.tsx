@@ -507,7 +507,10 @@ function ReplyByNote({ by }: { by: { text: string; note: string | null } | null 
 // The blessing at the very top. Marked as Nepali only when it is in that script.
 function TopLine({ text }: { text: string }) {
   if (!text) return null;
-  return <p className={s.topLine} lang={/[\u0900-\u097F]/.test(text) ? "ne" : undefined}>{text}</p>;
+  // Short lines (॥ ॐ ॥) are set larger so they don't look lost, long ones stay small and wrap evenly (owner, 20 Dec 2026).
+  const n = Array.from(text.trim()).length;
+  const size = n <= 6 ? "xs" : n <= 12 ? "s" : n <= 16 ? "m" : n <= 20 ? "l" : "xl";
+  return <p className={s.topLine} data-size={size} lang={/[\u0900-\u097F]/.test(text) ? "ne" : undefined}>{text}</p>;
 }
 
 function Card({ d, now }: { d: EventViewData; now: number }) {

@@ -130,7 +130,13 @@
 .ev-topLine {
   margin: 0; color: var(--ev-accent); font-family: var(--f-tiro-deva), var(--ev-display);
   font-size: 0.9em; letter-spacing: 0.06em; line-height: 1.3; text-align: center; justify-self: center;
+  text-wrap: balance;   /* a long own line breaks in two even halves, never one word alone */
 }
+/* Short lines are bigger so they use the space (॥ ॐ ॥ was a speck); long ones keep the small size. */
+.ev-topLine[data-size="xs"] { font-size: 1.7em; letter-spacing: 0.1em; }
+.ev-topLine[data-size="s"] { font-size: 1.4em; letter-spacing: 0.08em; }
+.ev-topLine[data-size="m"] { font-size: 1.2em; }
+.ev-topLine[data-size="l"] { font-size: 1.05em; }
 .ev-kicker {
   font-size: 0.78em;
   letter-spacing: 0.14em;
