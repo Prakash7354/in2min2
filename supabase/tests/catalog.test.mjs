@@ -74,8 +74,8 @@ const shape = /^[a-z][a-z_]{2,29}$/;
 ok("the database accepts any well-formed text style and border", /text_style\s+text not null default 'classic' check \(text_style ~ '\^\[a-z\]\[a-z_\]\{2,29\}\$'\)/.test(sql) && /border\s+text not null default 'none' check \(border ~/.test(sql));
 ok("every text style name fits the database check", cat.TEXT_STYLES.every((t) => shape.test(t.key)) && cat.TEXT_STYLES.length === 17);
 ok("every border name fits the database check", cat.BORDERS.every((b) => shape.test(b.key)) && cat.BORDERS.length === 113);
-const dbEffects = later.match(/effect in \(([^)]+)\)/)?.[1].replace(/'|\s/g, "").split(",");
-ok("moving effects match (0004)", JSON.stringify(dbEffects) === JSON.stringify(cat.EFFECTS.map((f) => f.key)), JSON.stringify(dbEffects));
+const dbEffects = [...later.matchAll(/effect in \(([^)]+)\)/g)].at(-1)?.[1].replace(/'|\s/g, "").split(",");
+ok("moving effects match (0033)", JSON.stringify([...dbEffects].sort()) === JSON.stringify(cat.EFFECTS.map((f) => f.key).sort()), JSON.stringify(dbEffects));
 ok("every palette name fits the database check", cat.PALETTES.every((p) => shape.test(p.key)));
 ok("no two palettes, text styles or borders share a name", new Set(cat.PALETTES.map((p) => p.key)).size === cat.PALETTES.length
   && new Set(cat.TEXT_STYLES.map((t) => t.key)).size === cat.TEXT_STYLES.length && new Set(cat.BORDERS.map((b) => b.key)).size === cat.BORDERS.length);

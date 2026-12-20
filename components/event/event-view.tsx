@@ -84,7 +84,7 @@ export default function EventView({ data: given, view, now, thumb = false, ancho
         data-backdrop={bd ? (bd.dark ? "dark" : "light") : undefined}
       >
         {data.demo && <span className={s.demo}>Demo</span>}
-        {!thumb && data.motion && !data.sensitive && <Effect kind={data.effect} />}
+        {!thumb && view !== "card" && data.motion && !data.sensitive && <Effect kind={data.effect} />}
         {view !== "card" && notice}
         {view === "card" && <Card d={data} now={now} />}
         {view === "page" && <Page d={data} now={now} a={anchors} reply={reply} photos={photos} h={heading} dayHref={dayHref} builder={builder} />}

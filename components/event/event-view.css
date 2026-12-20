@@ -1410,6 +1410,34 @@
 }
 .ev-fx[data-fx="petals"] .ev-fxLane:nth-child(3n) .ev-fxBit { background: #F28C28; }
 .ev-fx[data-fx="petals"] .ev-fxLane:nth-child(3n + 1) .ev-fxBit { background: #FFC93C; }
+.ev-fx[data-fx="roses"] .ev-fxBit {
+  width: calc(12px * var(--s));
+  height: calc(14px * var(--s));
+  border-radius: 70% 0 70% 45%;
+  background: #E0617F;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.1);
+}
+.ev-fx[data-fx="roses"] .ev-fxLane:nth-child(3n) .ev-fxBit { background: #C23B5E; }
+.ev-fx[data-fx="roses"] .ev-fxLane:nth-child(3n + 1) .ev-fxBit { background: #F4A3B5; }
+.ev-fxStar {
+  position: absolute;
+  width: calc(14px * var(--s));
+  height: calc(14px * var(--s));
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(214, 160, 40, 0.9));
+  animation: ev-twinkle 2.6s ease-in-out 10 both;
+}
+.ev-fxStar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #FFF3C4 0 18%, #E2AE3C 45%, #B8862B 100%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+@keyframes ev-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
 .ev-fx[data-fx="confetti"] .ev-fxBit {
   width: calc(6px * var(--s));
   height: calc(11px * var(--s));
@@ -1447,6 +1475,9 @@
   65% { opacity: 0.9; }
   100% { transform: translateX(min(15cqi, 72px)) scale(0.3); opacity: 0; }
 }
+/* Not until the envelope is opened and gone (owner, 20 Dec 2026): it used to run behind it, so a guest who waited missed it.
+   With display none the animation starts from the beginning when the envelope leaves. The website's phone pictures (embedded) don't count. */
+body:has(.op[data-op]:not([data-embedded])) .ev-fx { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .ev-fx { display: none; }
 }
