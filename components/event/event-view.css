@@ -3793,10 +3793,10 @@ button.ev-btn { cursor: pointer; }
 
 /* ── Panche baja and Banana garden (20 Dec 2026, scripts/art/nepali-banana-frames.mjs). The side pieces repeat
    down the card (never stretched: they hold flowers). ── */
-.ev-root[data-border="panche_baja"] { --bt: 0.42; --bb: 0.56; --side: 12cqi; }
-.ev-pbjTop { top: 0; aspect-ratio: 1248 / 903; background-image: url(/art/frames/panche-baja2-top.webp); }
-.ev-pbjBottom { bottom: 0; aspect-ratio: 1248 / 959; background-image: url(/art/frames/panche-baja2-bottom.webp); }
-.ev-pbjRail { top: 46cqi; bottom: 54cqi; background: url(/art/frames/panche-baja2-rail.webp) repeat-y top / 100% auto; }
+.ev-root[data-border="panche_baja"] { --bt: 0.42; --bb: 0.72; --side: 11cqi; }
+.ev-pbjTop { top: 0; aspect-ratio: 1248 / 903; background-image: url(/art/frames/panche-baja3-top.webp); }
+.ev-pbjBottom { bottom: 0; aspect-ratio: 1248 / 1252; background-image: url(/art/frames/panche-baja3-bottom.webp); }
+.ev-pbjRail { top: 46cqi; bottom: 88cqi; background: url(/art/frames/panche-baja3-rail.webp) repeat-y top / 100% auto; }
 .ev-root[data-border="banana_garden"] { --bt: 0.56; --bb: 0.42; --side: 11cqi; }
 .ev-bngTop { top: 0; aspect-ratio: 1248 / 814; background-image: url(/art/frames/banana-garden-top.webp); }
 .ev-bngBottom { bottom: 0; aspect-ratio: 1248 / 798; background-image: url(/art/frames/banana-garden-bottom.webp); }
