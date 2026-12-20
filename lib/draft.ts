@@ -147,6 +147,7 @@ export type Draft = {
   inviteWay?: InviteWay;
   // Names kept before the invitations are made (0029; lib/guest-list.ts).
   guestList?: GuestList;
+  listSkip?: string[];   // names on it left unticked for this invitation (20 Dec 2026)
   // Whether the reply form asks about food needs (catalog FOOD_NEEDS, 0014),
   // in feature_toggles.settings.food. Left out: yes, except for memorials.
   askFood?: boolean;
@@ -330,7 +331,7 @@ export function slugOk(slug: string): boolean {
 // say "you have changes that aren't live yet". The photo isn't sent yet
 // (photo storage comes later), so it's left out.
 const LOCAL_ONLY = ["step", "checked", "eventId", "publishedPath", "shortPath", "offerClaimed", "publishedHash", "cover", "offerCode",
-  "coverKey", "shareKey", "mediaHash", "moreCovers", "dayKeys", "dayHash", "heroKeys", "heroHash", "quickAt", "quickDone", "wordsBy", "copyBy", "milestone", "inviteWay", "localId", "guestList", "wordsSeen"] as const;
+  "coverKey", "shareKey", "mediaHash", "moreCovers", "dayKeys", "dayHash", "heroKeys", "heroHash", "quickAt", "quickDone", "wordsBy", "copyBy", "milestone", "inviteWay", "localId", "guestList", "listSkip", "wordsSeen"] as const;
 export function fingerprint(d: Draft): string {
   const rest: Record<string, unknown> = { ...d };
   for (const k of LOCAL_ONLY) delete rest[k];

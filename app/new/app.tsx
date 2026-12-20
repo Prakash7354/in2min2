@@ -15,7 +15,7 @@ import { COPY_KEYS, type Adjustment, type CopyKey } from "@/lib/ai/copy";
 import { eventType } from "@/lib/catalog";
 import { boxBy, applyType, clearDraft, fingerprint, loadDraft, markBoxes, missingForPublish, newDraft, saveDraft, unpublishedChanges, type Draft } from "@/lib/draft";
 import { saveMedia } from "@/lib/media-upload";
-import { keepListWithEvent, listPeople, listsInAccount, newList, pullList, moveListToEvent, type AccountList } from "@/lib/guest-list";
+import { keepListWithEvent, listPeople, listsInAccount, newList, pullList, moveListToEvent, moveSomeToEvent, removeEntry, type AccountList } from "@/lib/guest-list";
 import { cancelEventRow, deleteEventRow, listMyEvents, loadEvent, readShelf, shelfKey, shelve, takeFromShelf, worthKeeping, type MyEvent, type Shelved } from "@/lib/my-events";
 import { publishDraft } from "@/lib/publish";
 import { isStandalone } from "@/lib/pwa";
@@ -335,9 +335,18 @@ export default function Builder2() {
     if (!(await saveList())) return "Your guest list couldn't be saved to your account yet. It is still on this phone.";
     const l = latest.current.guestList;
     if (!l) return null;
-    const r = await moveListToEvent(supabase(), l, eventId);
+    // Only the ticked names go; the rest stay on the list for later.
+    const skip = new Set(latest.current.listSkip);
+    const chosen = l.entries.filter((e) => !skip.has(e.id));
+    if (!chosen.length) { await keepListWithEvent(supabase(), l.id, eventId); return null; }
+    const all = chosen.length === l.entries.length;
+    const r = all ? await moveListToEvent(supabase(), l, eventId) : await moveSomeToEvent(supabase(), chosen, eventId);
     if (!r.ok) return problem("Your guest list couldn't be added to Who's invited yet. It is still saved.", r.message);
-    update((x) => ({ ...x, guestList: undefined }));
+    if (all) update((x) => ({ ...x, guestList: undefined, listSkip: undefined }));
+    else {
+      await keepListWithEvent(supabase(), l.id, eventId);
+      update((x) => (x.guestList?.id === l.id ? { ...x, guestList: chosen.reduce((g, e) => removeEntry(g, e.id), x.guestList) } : x));
+    }
     setListMoved(r.added);
     refreshReplies();
     return null;
@@ -346,7 +355,7 @@ export default function Builder2() {
     const eventId = latest.current.eventId;
     if (!eventId) return;
     const problem = await moveList(eventId);
-    say(problem ?? "Your list is now in Who's invited. Nothing is sent until you send it.");
+    say(problem ?? "Added to Who's invited. Nothing is sent until you send it.");
   }, [moveList, say]);
 
   // ── Publishing ──

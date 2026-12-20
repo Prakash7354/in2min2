@@ -91,7 +91,7 @@ export function Home() {
 
         {next && <NextStep step={next} done={{ words: wordsDone, publish: live, send: sent }} />}
         {repliesOnTop && <ReplyCard totals={r} />}
-        {!live && listCount(d.guestList) > 0 && <ListCard />}
+        <GuestListRow />
 
         {b.pub.note && <p className="b2-note">{b.pub.note}</p>}
         <InstallNudge />
@@ -116,17 +116,12 @@ export function Home() {
               line={[when || "Add the date", d.venueName || "Add the place"].join(" · ")} />
             <Tile tone="plum" span={!live} icon="envelope" label="Who's invited" delay={0.12} panel="guests"
               line={invites.length ? `${invitesSent} of ${invites.length} sent${invitesReplied ? ` · ${invitesReplied} replied` : ""}`
-                : personal ? "Personal: each guest's name on their envelope"
+                : personal ? "Named guests: each name on their envelope"
                 : d.inviteWay === "shared" ? "One shared link for family and friends" : "An open invitation for anyone"}>
               {invites.length > 0 && <span className="b2-sendbar" aria-hidden="true"><i style={{ width: `${(invitesSent / invites.length) * 100}%` }} /></span>}
             </Tile>
             {live && !repliesOnTop && <Tile tone="plum" span icon="message" label="Reply dashboard" delay={0.14} panel="replies" line="Switched off" />}
           </Stage>
-          {!live && !listCount(d.guestList) && (
-            <button type="button" className="b2-link" style={{ justifySelf: "center" }} onClick={() => b.open("list")}>
-              <Icon name="peopleplus" className="" />Have a guest list? Add it
-            </button>
-          )}
 
           <Stage no={2} tone="pine" title="On the day" when="Welcome, programme, menu and live photos">
             <Tile tone="pine" span icon="clock" label="On the day page" delay={0.18} panel="plan"
@@ -204,28 +199,27 @@ function NextStep({ step, done }: { step: Step; done: Record<Step, boolean> }) {
   );
 }
 
-// The host's own list, before publishing: shown only if they have one.
-function ListCard() {
+// The guest list, always here (owner, 20 Dec 2026): one way in, before and
+// after publishing. After publishing it counts the invitations too.
+function GuestListRow() {
   const b = useB2();
-  const list = b.d.guestList;
-  const entries = listCount(list);
+  const { d } = b;
+  const live = !!d.eventId;
+  const waiting = listCount(d.guestList);
+  const invited = live ? [...(b.replies.rows ?? []), ...b.replies.groups].filter((x) => x.source === "host") : [];
+  const known = !live || !!b.replies.rows;
+  const n = waiting + invited.length;
+  const personal = (d.inviteWay ?? (d.scale === "community" ? "open" : "personal")) === "personal";
+  const sent = invited.filter((x) => x.invited_at || x.rsvp_status !== "invited").length;
+  const line = !known ? (b.session ? "Loading…" : "Sign in to see your names")
+    : !n ? "Add names any time. They go on the envelopes."
+    : live ? [invited.length && `${sent} sent`, waiting && `${waiting} not added yet`].filter(Boolean).join(" · ")
+    : `${listPeople(d.guestList)} ${listPeople(d.guestList) === 1 ? "person" : "people"} · ${b.session ? "goes on the envelopes" : "only on this phone so far"}`;
   return (
-    <motion.button type="button" className="b2-tile b2-replycard" style={toneStyle("plum")} onClick={() => b.open("list")}
-      initial={{ y: 22, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring} whileTap={{ scale: 0.97 }}>
-      <span className="b2-replyhead">
-        <span className="b2-ico" style={{ background: "linear-gradient(135deg, var(--tone-plum), color-mix(in srgb, var(--tone-plum) 55%, #000))" }} aria-hidden="true"><Icon name="list" className="" /></span>
-        <strong>Guest list</strong>
-        <span className="b2-tilego" aria-hidden="true"><Icon name="next" className="" /></span>
-      </span>
-      <span className="b2-gtotals">
-        <span><b>{entries}</b><small>{entries === 1 ? "entry" : "entries"}</small></span>
-        <span><b>{listPeople(list)}</b><small>people</small></span>
-      </span>
-      <span className="b2-small b2-tip"><Icon name="envelope" className="" />Type each name once: it goes on their envelope.</span>
-      <span className="b2-small b2-tip"><Icon name={b.listSave.state === "saved" ? "check" : "info"} className="" />
-        {b.listSave.state === "saved" ? "Saved to your account" : b.listSave.state === "saving" ? "Saving…" : "Only on this phone so far"}
-      </span>
-    </motion.button>
+    <div className="b2-bento">
+      <Tile tone="plum" span icon={n || !known ? "list" : "peopleplus"} delay={0} panel={live && personal ? "guests" : "list"}
+        label={known ? `Guest list · ${n} ${n === 1 ? "name" : "names"}` : "Guest list"} line={line} />
+    </div>
   );
 }
 

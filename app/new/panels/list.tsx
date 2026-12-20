@@ -4,7 +4,7 @@
 // 2026; docs/PLAN-guest-list.md). Nothing is sent from here. It is never
 // required: a host with no list never needs to open it.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { addEntries, changeEntry, listPeople, removeEntry, type ListEntry } from "@/lib/guest-list";
 import { useB2 } from "../context";
@@ -13,6 +13,10 @@ import { PanelShell } from "../panels";
 import { Note } from "../ui";
 
 const PAGE = 50;
+
+// Opened from Who's invited ("Choose from guest list"): each name has a tick.
+let choosing = false;
+export const chooseFromList = () => { choosing = true; };
 
 export function ListPanel() {
   const b = useB2();
@@ -24,6 +28,23 @@ export function ListPanel() {
   const [find, setFind] = useState("");
   const [limit, setLimit] = useState(PAGE);
   const [said, setSaid] = useState(false);
+  const [choose] = useState(() => choosing);
+  useEffect(() => () => { choosing = false; }, []);
+  const [adding, setAdding] = useState(false);
+  const skip = new Set(d.listSkip);
+  const ticked = entries.filter((e) => !skip.has(e.id));
+  const tick = (ids: string[], on: boolean) => update((x) => {
+    const next = new Set(x.listSkip);
+    for (const id of ids) if (on) next.delete(id); else next.add(id);
+    return { ...x, listSkip: [...next] };
+  });
+  const published = !!d.eventId;
+  async function addTicked() {
+    setAdding(true);
+    await b.moveMyList();
+    setAdding(false);
+    void b.back();
+  }
   const wanted = find.trim().toLowerCase();
   const shown = entries.map((e, i) => ({ e, no: i + 1 })).filter(({ e }) => !wanted || `${e.name} ${e.group ?? ""}`.toLowerCase().includes(wanted));
   const names = entries.map((e) => e.name);
@@ -39,7 +60,21 @@ export function ListPanel() {
 
   // Signed out, the note above the list already says it's on this phone only.
   const making = !d.eventType && entries.length > 0;
-  const footer = (
+  const footer = choose ? (
+    <div className="b2-savebar">
+      {published && !b.session ? (
+        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => b.askSignIn("Sign in to add your guests and send their links.")}><Icon name="lock" className="" />Sign in to add them</button>
+      ) : published && ticked.length ? (
+        <button type="button" className="b2-btn b2-primary b2-block" disabled={adding} onClick={() => void addTicked()}>
+          <Icon name="check" className="" />{adding ? "Adding…" : `Add ${ticked.length} to Who's invited`}
+        </button>
+      ) : (
+        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => { void b.listSave.save(); void b.back(); }}>
+          <Icon name="check" className="" />Save and go back
+        </button>
+      )}
+    </div>
+  ) : (
     <div className="b2-savebar">
       {b.listSave.state !== "phone" && (
         <p role="status"><Icon name={b.listSave.state === "saved" ? "check" : "info"} className="" />
@@ -65,11 +100,12 @@ export function ListPanel() {
   };
 
   return (
-    <PanelShell icon="list" tone="plum" title="Guest list" line="Type each name once: it goes on that guest's envelope. Nothing is sent yet." footer={footer}>
+    <PanelShell icon="list" tone="plum" title={choose ? "Choose who to invite" : "Guest list"} footer={footer}
+      line={choose ? "Tick the names for this invitation. The others stay on your list." : "Type each name once: it goes on that guest's envelope. Nothing is sent yet."}>
       {entries.length > 0 && (
         <div className="b2-subcard b2-gstats">
           <span className="b2-gstat"><span className="b2-sicon"><Icon name="list" className="" /></span><span><b>{entries.length}</b><small>{entries.length === 1 ? "entry" : "entries"}</small></span></span>
-          <span className="b2-gstat"><span className="b2-sicon"><Icon name="people" className="" /></span><span><b>{listPeople(list)}</b><small>people</small></span></span>
+          <span className="b2-gstat"><span className="b2-sicon"><Icon name="people" className="" /></span><span><b>{listPeople(list)}</b><small>{listPeople(list) === 1 ? "person" : "people"}</small></span></span>
         </div>
       )}
       <div className="b2-card b2-gform">
@@ -92,6 +128,13 @@ export function ListPanel() {
               <input className="b2-input b2-input-sm" type="search" value={find} placeholder="Find a name" aria-label="Find a name" autoComplete="off" onChange={(e) => setFind(e.target.value)} />
             </label>
           )}
+          {choose && (
+            <div className="b2-chips" role="group" aria-label="Tick names">
+              <span className="b2-small b2-tip" style={{ flex: 1 }}><Icon name="check" className="" />{ticked.length} of {entries.length} ticked</span>
+              <button type="button" className="b2-chip b2-chip-sm" onClick={() => tick(entries.map((e) => e.id), true)}><Icon name="check" className="" />Tick all</button>
+              <button type="button" className="b2-chip b2-chip-sm" onClick={() => tick(entries.map((e) => e.id), false)}><Icon name="close" className="" />Untick all</button>
+            </div>
+          )}
           <ul className="b2-guests">
             {shown.slice(0, limit).map(({ e, no }) => (
               <li key={e.id} className="b2-row b2-guest" style={editing === e.id ? { display: "grid", gap: 10 } : undefined}>
@@ -110,11 +153,14 @@ export function ListPanel() {
                   </>
                 ) : (
                   <>
-                    <span className="b2-grow">
-                      <strong><span className="b2-gno">{no}.</span> {e.name}</strong>
-                      <small>{e.group ? `${e.group} · about ${e.size}` : `${e.size} ${e.size === 1 ? "person" : "people"}`}</small>
-                      {e.note && <small>Note: {e.note}</small>}
-                    </span>
+                    <label className="b2-grow b2-pick">
+                      {choose && <input type="checkbox" checked={!skip.has(e.id)} onChange={(x) => tick([e.id], x.target.checked)} />}
+                      <span>
+                        <strong><span className="b2-gno">{no}.</span> {e.name}</strong>
+                        <small>{e.group ? `${e.group} · about ${e.size}` : `${e.size} ${e.size === 1 ? "person" : "people"}`}</small>
+                        {e.note && <small>Note: {e.note}</small>}
+                      </span>
+                    </label>
                     <button type="button" className="b2-round b2-round-sm" aria-label={`Change ${e.name}`} onClick={() => { setEditing(e.id); setConfirm(null); }}><Icon name="pen" className="" /></button>
                   </>
                 )}

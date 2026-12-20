@@ -14,7 +14,7 @@ import type { IconName } from "@/components/icons";
 import type { DoKey } from "@/lib/do-now";
 import type { StepIconKey } from "@/components/site/step-icon";
 
-export const HELP_UPDATED = "19 December 2026";
+export const HELP_UPDATED = "20 December 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -521,14 +521,13 @@ export const ARTICLES: Article[] = [
     next: { do: "See who has answered", to: "see-replies", icon: "people" },
     body: [
       { steps: [
-        "Tap **Who’s invited**, then choose **Personal**.",
-        "Open **Personal invitations**.",
+        "Tap **Who’s invited**. Under **To**, choose **Named guests**.",
         "Type each guest’s name as it should be on the envelope, or paste several, **one per line**.",
         "Send each guest their own link on WhatsApp or copy it.",
       ] },
       { p: "Their reply is joined to their name, so you know who has answered." },
       { warn: "Ask guests not to forward their own link. Anyone who opens it can reply as that guest." },
-      { p: "Other ways to invite: **Shared** (one link for family and friends) and **Open** (anyone)." },
+      { p: "Other ways to invite, also under **To**: **One link** (for family and friends) and **Anyone** (teams, stalls, posters)." },
     ],
     related: ["share-apps", "private-or-google", "envelope-settings"],
   },
@@ -545,7 +544,7 @@ export const ARTICLES: Article[] = [
       { steps: [
         "Tap **Settings**, then switch on **Private event**.",
         "If your page is already published, tap **Update my page**.",
-        "Tap **Who’s invited**, choose **Personal**, and add each guest’s name.",
+        "Tap **Who’s invited**, choose **Named guests**, and add each guest’s name.",
         "Send each guest their own link.",
       ] },
       { wrap: true, table: [
@@ -579,7 +578,7 @@ export const ARTICLES: Article[] = [
     body: [
       { p: "A guest list is **optional**. Everything works without one. If you have your names on paper, add them first and start from there." },
       { steps: [
-        "Tap **Start with my guest list** on the first screen. Later, it is under **Who’s invited**, or on Home before you publish.",
+        "Tap **Start with my guest list** on the first screen. Later, tap **Guest list** on Home: it is always there, with the number of names.",
         "Type a name and how many people, then tap **Add**. Or tap **Paste several** and paste one name per line, such as “Maya & family, 4”.",
         "For one person, you can tap a title first: **Mr**, **Mrs**, **Ms**, **Miss**, **Dr** or **Mr & Mrs**. It goes on their envelope and message.",
         "Tap **Add a note** to write something only you can see.",
@@ -596,7 +595,7 @@ export const ARTICLES: Article[] = [
       ] },
       { warn: "If your event is private, anyone the group link is passed to can open the page." },
       { h: "When you publish" },
-      { p: "With **Personal** invitations your list moves into **Who’s invited**. Nothing is sent until you send it. With a **Shared** or **Open** link the list waits; if you choose Personal later, tap **Use my list**." },
+      { p: "With **Named guests**, your list moves into **Who’s invited**. Nothing is sent until you send it. To invite only some people, tap **Choose from guest list** first and untick the others: they stay on your list. With **One link** or **Anyone** the list waits." },
       { h: "Send them one at a time" },
       { steps: [
         "In **Who’s invited**, tap **Send next**. You see that guest’s envelope and message.",

@@ -152,6 +152,16 @@ export async function moveListToEvent(sb: SupabaseClient, l: GuestList, eventId:
   const r = await sb.rpc("use_guest_list", { p_list: l.id, p_event: eventId });
   return r.error ? failed(r.error) : { ok: true, added: Number(r.data) || 0 };
 }
+// Only some names: they go up as a short list of their own, which moves the
+// same all-or-nothing way (so their order, notes and group links are kept).
+// The caller then takes them off the host's list.
+export async function moveSomeToEvent(sb: SupabaseClient, chosen: ListEntry[], eventId: string): Promise<{ ok: true; added: number } | Fail> {
+  const some = addEntries(newList(), chosen);
+  const up = await pushList(sb, some, { eventType: null, title: "" });
+  const r = up.ok ? await moveListToEvent(sb, some, eventId) : up;
+  if (!r.ok) await deleteList(sb, some.id);
+  return r;
+}
 export async function keepListWithEvent(sb: SupabaseClient, id: string, eventId: string): Promise<void> {
   await sb.from("guest_lists").update({ event_id: eventId }).eq("id", id);
 }

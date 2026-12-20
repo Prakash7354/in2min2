@@ -18,16 +18,18 @@
 import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { AppIcon } from "@/components/app-icons";
-import { replyByWords, toViewData, unpublishedChanges, type Draft } from "@/lib/draft";
-import { defaultTo, envelopeFrom, formatDate, TO_LINES, type InviteWay } from "@/lib/event-view";
+import { toViewData, unpublishedChanges, type Draft } from "@/lib/draft";
+import { defaultTo, envelopeFrom, TO_LINES, type InviteWay } from "@/lib/event-view";
 import { copyLink, whatsappUrl } from "@/lib/share";
+import { eventType } from "@/lib/catalog";
 import { supabase } from "@/lib/supabase/client";
-import { listCount, listPeople, listWords, type NewEntry } from "@/lib/guest-list";
+import { listCount, type NewEntry } from "@/lib/guest-list";
 import { useB2 } from "../context";
 import { GuestForm } from "../guest-form";
 import { PanelShell } from "../panels";
 import { StageShare } from "../share-stage";
 import { sendTo } from "../panels/send";
+import { chooseFromList } from "./list";
 import { isGroup, toSend, useGuests, type Guest, type Guests } from "../use-guests";
 import { markSent, SendCheck } from "../send-check";
 import { SendPreview } from "../send-preview";
@@ -40,10 +42,10 @@ import { problem as report } from "@/lib/page-crash";
 
 const PAGE = 50;
 
-const WAYS: { key: InviteWay; title: string; line: string; icon: "user" | "people" | "megaphone" }[] = [
-  { key: "personal", title: "Personal", line: "Named guests, each with their own link and their name on the envelope", icon: "user" },
-  { key: "shared", title: "Shared", line: "One link for family and friends to pass round", icon: "people" },
-  { key: "open", title: "Open", line: "For anyone: teams, stalls, sponsors, a poster", icon: "megaphone" },
+const WAYS: { key: InviteWay; chip: string; line: string; icon: "user" | "people" | "megaphone" }[] = [
+  { key: "personal", chip: "Named guests", line: "Each guest gets their own link, with their name on the envelope.", icon: "user" },
+  { key: "shared", chip: "One link", line: "One link for family and friends to pass round.", icon: "people" },
+  { key: "open", chip: "Anyone", line: "For anyone: teams, stalls, sponsors, a poster.", icon: "megaphone" },
 ];
 
 const STATUS: Record<string, string> = { invited: "Not replied", attending: "Coming", maybe: "Maybe", declined: "Can't come", waitlist: "Waiting list" };
@@ -59,25 +61,8 @@ export function GuestsPanel() {
   const fromChoices = [...new Set([data.credit?.name, d.stars.names, ...d.family.map((f) => f.names), d.organiserName].map((s) => s?.trim()).filter((s): s is string => !!s))].slice(0, 4);
 
   return (
-    <PanelShell icon="envelope" title="Who's invited" line="Choose how you're inviting. Your envelope says who it's from and who it's to, like real post." peek>
+    <PanelShell icon="envelope" title="Who's invited" line="Say who it's from and who it's to, like real post." peek>
       {way === "personal" && <Progress rows={guests.rows} />}
-      <div className="b2-choices b2-ways" role="radiogroup" aria-label="How you're inviting">
-        {WAYS.map((w) => (
-          <button key={w.key} type="button" role="radio" aria-checked={way === w.key} className="b2-choice"
-            onClick={() => update((x) => {
-              // Switching between Shared and Open swaps a ready-made "To" line for one of the new way's; the host's own words stay.
-              const cur = x.envTo?.trim() || defaultTo(data);
-              const ready = [...TO_LINES.shared, ...TO_LINES.open].includes(cur);
-              if (w.key === "personal" || !ready || TO_LINES[w.key].includes(cur)) return { ...x, inviteWay: w.key };
-              const next = TO_LINES[w.key][0];
-              return { ...x, inviteWay: w.key, envTo: next === defaultTo(data) ? "" : next };
-            })}>
-            <Icon name={w.icon} className="size-6" />
-            <span style={{ display: "grid", gap: 4 }}><strong>{w.title}</strong><span>{w.line}</span></span>
-          </button>
-        ))}
-      </div>
-
       <Section icon="pen" title="From" line="On every envelope, like the sender's address, so guests know it's really from you.">
         <input className="b2-input" value={d.envFrom ?? ""} maxLength={60} aria-label="From"
           placeholder={fromAuto || "Your names, e.g. The Kim family"}
@@ -92,7 +77,24 @@ export function GuestsPanel() {
         )}
       </Section>
 
-      {way === "personal" ? <Personal guests={guests} name={typed.name} group={typed.group} onTyping={(name, group) => setTyped({ name, group })} /> : <ToLine way={way} />}
+      <Section icon="user" title="To" line={WAYS.find((w) => w.key === way)?.line}>
+        <div className="b2-chips" role="radiogroup" aria-label="How you're inviting">
+          {WAYS.map((w) => (
+            <button key={w.key} type="button" role="radio" aria-checked={way === w.key} className="b2-chip b2-chip-sm"
+            onClick={() => update((x) => {
+              // Switching between Shared and Open swaps a ready-made "To" line for one of the new way's; the host's own words stay.
+              const cur = x.envTo?.trim() || defaultTo(data);
+              const ready = [...TO_LINES.shared, ...TO_LINES.open].includes(cur);
+              if (w.key === "personal" || !ready || TO_LINES[w.key].includes(cur)) return { ...x, inviteWay: w.key };
+              const next = TO_LINES[w.key][0];
+              return { ...x, inviteWay: w.key, envTo: next === defaultTo(data) ? "" : next };
+            })}>
+              <Icon name={w.icon} className="" />{w.chip}
+            </button>
+          ))}
+        </div>
+        {way === "personal" ? <Personal guests={guests} name={typed.name} group={typed.group} onTyping={(name, group) => setTyped({ name, group })} /> : <ToLine way={way} />}
+      </Section>
       <StageShare k="reminder" />
 
       {d.eventId && unpublishedChanges(d) && <p className="b2-small b2-tip"><Icon name="info" className="" />Changes to From and To reach guests when you tap <strong>Update my page</strong> on Home.</p>}
@@ -111,7 +113,8 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
   const link = eventLink(d);
   const message = moments(link ? d : exampleDraft(d, "page").draft)[0].text;   // the same words as on the Share screen
   return (
-    <Section icon="envelope" title="To" line={way === "open" ? "Who the open invitation is for. Anyone with the link can open it." : "What the envelope says for everyone who opens the shared link."}>
+    <>
+      <p className="b2-label b2-tip"><Icon name="envelope" className="" />What the envelope says</p>
       <div className="b2-chips" role="radiogroup" aria-label="To">
         {choices.map((c) => (
           <button key={c} type="button" role="radio" aria-checked={current === c} className="b2-chip b2-chip-sm"
@@ -137,18 +140,21 @@ function ToLine({ way }: { way: Exclude<InviteWay, "personal"> }) {
       ) : (
         <Note>Publish your page first; then the link to share is here.</Note>
       )}
-      {d.isPrivate && <Note tone="warn">Your page is private, so a shared link won&apos;t open it. Choose Personal, or make the page public in Settings.</Note>}
-    </Section>
+      {d.isPrivate && <Note tone="warn">Your page is private, so a shared link won&apos;t open it. Choose Named guests, or make the page public in Settings.</Note>}
+    </>
   );
 }
 
-// The words each guest gets with their own link.
+// The words each guest gets with their own link. The date, place and reply-by
+// date are on the link's card already, so they aren't said twice (20 Dec 2026).
+const sensitive = (d: Draft) => !!eventType(d.eventType)?.sensitive;
+const called = (d: Draft) => `${sensitive(d) ? "" : "You're invited: "}${d.title.trim() || "our event"}.`;
 export const personalMessage = (d: Draft, name: string) =>
-  `Dear ${name},\nYou're invited: ${d.title.trim() || "our event"}${d.date ? `, ${formatDate(d.date)}` : ""}. This is your own invitation, with your name on it. Please tap to open it and let us know if you can come${replyByWords(d)}:`;
+  `Dear ${name},\n${called(d)} Please open ${sensitive(d) ? "the details from the family" : "your invitation"}${d.toggles.rsvp ? " and reply" : ""}:`;
 
 // A group's contact gets one link to pass round; each family replies for itself.
 export const groupMessage = (d: Draft, name: string, group: string) =>
-  `Dear ${name},\nYou're invited: ${d.title.trim() || "our event"}${d.date ? `, ${formatDate(d.date)}` : ""}. Please share this invitation with ${group}. Each family can tap to open it and reply for itself${replyByWords(d)}:`;
+  `Dear ${name},\n${called(d)} Please share this with ${group}. Each family can open it${d.toggles.rsvp ? " and reply for itself" : ""}:`;
 
 // One preview for them all: the name typed, else the first guest's, else an example.
 function PersonalPreview({ name, group }: { name: string; group?: string }) {
@@ -199,17 +205,22 @@ function Personal({ guests, name, group, onTyping }: { guests: Guests; name: str
   const [find, setFind] = useState("");
   const [limit, setLimit] = useState(PAGE);
   const waiting = listCount(d.guestList);
+  const skip = new Set(d.listSkip);
+  const ticked = (d.guestList?.entries ?? []).filter((e) => !skip.has(e.id));
+  const choose = (
+    <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => { chooseFromList(); b.open("list"); }}>
+      <Icon name="list" className="" />Choose from guest list ({ticked.length < waiting && !d.eventId ? `${ticked.length} of ${waiting}` : waiting})
+    </button>
+  );
 
   if (!d.eventId || !b.session) {
     return (
-      <Section icon="user" title="Personal invitations">
-        <PersonalPreview name={waiting ? d.guestList!.entries[0].name : "Maya & family"} group={waiting ? d.guestList!.entries[0].group : undefined} />
-        <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("list")}>
-          <Icon name="list" className="" />{waiting ? `My guest list · ${listWords(waiting, listPeople(d.guestList))}` : "Add your guest list now"}
-        </button>
+      <>
+        {choose}
+        <PersonalPreview name={ticked[0]?.name ?? "Maya & family"} group={ticked[0]?.group} />
         {!d.eventId ? (
           <>
-            <Note>{waiting ? "When you publish, your list moves here, and you send each one their own link." : "You can add names now, before anything is ready. When you publish, they move here."}</Note>
+            <Note>{waiting ? "When you publish, the ticked names move here, and you send each one their own link." : "You can add names now, before anything is ready. When you publish, they move here."}</Note>
             <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.open("publish")}><Icon name="check" className="" />Check and publish</button>
           </>
         ) : (
@@ -218,7 +229,7 @@ function Personal({ guests, name, group, onTyping }: { guests: Guests; name: str
             <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => b.askSignIn("Sign in to add your guests and send their links.")}><Icon name="lock" className="" />Sign in</button>
           </>
         )}
-      </Section>
+      </>
     );
   }
 
@@ -271,14 +282,9 @@ function Personal({ guests, name, group, onTyping }: { guests: Guests; name: str
   const next = rows?.find(toSend);
   const form = <GuestForm names={(rows ?? []).map((g) => g.full_name)} busy={busy} onDone={add} onTyping={onTyping} />;
   return (
-    <Section icon="user" title="Personal invitations"
-      line="Each guest gets their own link: their name is on the envelope, and their reply is already linked to them. A group gets one link for all its families.">
+    <>
       {listMoved > 0 && <Note tone="ok"><span><strong>{listMoved} {listMoved === 1 ? "invitation" : "invitations"} made from your list.</strong> Nothing is sent until you send it.</span></Note>}
-      {waiting > 0 && (
-        <button type="button" className="b2-btn b2-primary b2-block" onClick={() => void b.moveMyList()}>
-          <Icon name="list" className="" />Use my list ({waiting} {waiting === 1 ? "name" : "names"})
-        </button>
-      )}
+      {choose}
       {problem && <Note tone="warn">{problem}</Note>}
       {!rows?.length && form}
       <SendCheck ready="Ready to send: each guest gets their own link" />
@@ -338,7 +344,7 @@ function Personal({ guests, name, group, onTyping }: { guests: Guests; name: str
       {rows?.some(isGroup) && d.isPrivate && <Note tone="warn">Your page is private, but anyone a group link is passed to can open it.</Note>}
       {d.isPrivate
         ? <Note>Your page is private: only the links you send from here open it.</Note>
-        : <p className="b2-small b2-tip"><Icon name="people" className="" />You can still share one link with everyone else too: choose Shared above.</p>}
-    </Section>
+        : <p className="b2-small b2-tip"><Icon name="people" className="" />You can still share one link with everyone else too: choose One link above.</p>}
+    </>
   );
 }

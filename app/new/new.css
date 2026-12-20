@@ -952,10 +952,6 @@ a.b2-row { color: var(--b2-text); }
 .b2-tick { font-weight: 800; color: var(--b2-accent); }
 
 /* Who's invited (19 Nov 2026) */
-.b2-ways { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.b2-ways .b2-choice { min-height: 0; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; }
-.b2-ways .b2-choice[aria-checked="true"] { box-shadow: 0 0 0 3px var(--b2-accent), 0 14px 34px -12px var(--b2-glow); }
-.b2-ways .b2-choice strong { font-size: 18px; }
 .b2-guests { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .b2-guest { min-height: 0; padding: 10px 12px; cursor: default; }
 .b2-guest strong { overflow-wrap: anywhere; }
@@ -1241,8 +1237,6 @@ button.b2-hbar[aria-pressed="true"] { background: color-mix(in srgb, var(--b2-ac
 .b2-countdown b { font-family: var(--font-display); font-size: 24px; line-height: 1; color: var(--b2-text); }
 .b2-tile .b2-tilerow .b2-mini-donut { margin-left: auto; }
 /* Choice cards (Who's invited): the icon sits in the area's colour, the chosen one is tinted and outlined in gold. */
-.b2-ways .b2-choice > svg { box-sizing: content-box; width: 24px; height: 24px; padding: 9px; border-radius: 14px; background: var(--b2-hue, var(--b2-violet)); color: var(--b2-on-hue, #fff); }
-.b2-ways .b2-choice[aria-checked="true"] { background: color-mix(in srgb, var(--b2-hue, var(--b2-violet)) 9%, var(--b2-s1)); }
 
 /* ───────── Replies dashboard (9 Dec 2026): a dark data panel, then the replies in thin rows ───────── */
 .b2-dashgrid { display: grid; gap: 14px; }
@@ -1638,6 +1632,9 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-sendok svg { width: 24px; height: 24px; color: #1e9a65; }
 .b2-envpeek[data-big] { display: grid; justify-items: center; gap: 10px; text-align: center; }
 .b2-gopen { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.b2-pick { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
+.b2-pick input { width: 24px; height: 24px; flex: none; accent-color: var(--tone-plum); }
+.b2-pick > span { display: grid; min-width: 0; }
 .b2-gsent, .b2-gnext { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; padding: 1px 8px; border-radius: 8px; font-size: 12.5px; white-space: nowrap; vertical-align: middle; }
 .b2-gsent { background: color-mix(in srgb, #1e9a65 18%, transparent); }
 .b2-gsent svg { width: 12px; height: 12px; }
