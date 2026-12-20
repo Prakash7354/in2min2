@@ -1,6 +1,5 @@
-// Panche baja and Banana garden borders (20 Dec 2026), from the owner's Nano Banana pictures in images/borders/set2/:
-// cream made see-through, the S-shaped side horns left out, a rose and marigold vine drawn down Panche baja's sides,
-// and a rose crest on Banana garden. Roses are cut from boho-001. Run from the repo root.
+// Banana garden border (20 Dec 2026), from the owner's Nano Banana picture in images/borders/set2/: cream made
+// see-through and a rose crest (roses cut from boho-001). Panche baja is in panche-baja-frames.mjs. Run from the repo root.
 import sharp from "sharp";
 const ramp = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
 const K = 1530 / 1449;            // seen size -> real size
@@ -58,24 +57,6 @@ const GREENS = ["#3f6b34", "#5d8a45", "#7aa15a"];
 const leaf = (x, y, len, ang, c) => `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 0 Q${len*.45} ${-len*.3} ${len} 0 Q${len*.45} ${len*.3} 0 0Z" fill="${GREENS[c]}"/><path d="M2 0 L${len*.8} 0" stroke="#e8e6c4" stroke-width="1.6" opacity=".7"/></g>`;
 const svg = (w, h, body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`);
 
-// ── the side vine: a slim waving branch, roses and marigolds with air between ──
-async function vine() {
-  const W = 240, T = 760, cx = 112, A = 30;
-  const X = (y) => cx + A * Math.sin(2 * Math.PI * y / T);
-  let body = "";
-  for (const o of [-T, 0, T]) {
-    let d = ""; for (let y = -10; y <= T + 10; y += 10) d += (d ? "L" : "M") + X(y).toFixed(1) + " " + (y + o);
-    body += `<path d="${d}" fill="none" stroke="#6f7f3d" stroke-width="5" stroke-linecap="round"/>`;
-    for (let k = 0; k < 9; k++) { const y = k * T / 9 + 30, side = k % 2 ? 1 : -1; body += leaf(X(y), y + o, 52 + (k % 3) * 8, side > 0 ? 35 : 145, k % 3); }
-    for (const y of [170, 545]) body += [0, 1, 2].map((i) => `<circle cx="${X(y) + 30 + i * 12}" cy="${y + o - 14 + (i % 2) * 20}" r="6.5" fill="#fbf7ea" stroke="#b98d3c" stroke-width="1.5"/>`).join("");
-  }
-  const items = [[await rose(128), 80, 128], [await gold(70), 270, 70], [await cream(96), 460, 96], [await gold(70), 650, 70]];
-  const layers = [{ input: svg(W, T * 3, `<g transform="translate(0 ${T})">${body}</g>`), left: 0, top: 0 }];
-  for (const o of [0, T, 2 * T]) for (const [img, y, s] of items) layers.push({ input: img, left: Math.round(X(y) - s / 2), top: Math.round(y + o - s / 2) });
-  const tall = await sharp({ create: { width: W, height: T * 3, channels: 4, background: "#0000" } }).composite(layers).png().toBuffer();
-  return { tile: await sharp(tall).extract({ left: 0, top: T, width: W, height: T }).png().toBuffer(), W, T };
-}
-
 // ── the crest at the top of Banana garden ──
 async function crest() {
   const W = 560, H = 260, cx = 280, cy = 122;
@@ -90,21 +71,6 @@ async function crest() {
   return sharp({ create: { width: W, height: H, channels: 4, background: "#0000" } })
     .composite([{ input: svg(W, H, body), left: 0, top: 0 }, ...items.map(([input, x, y, s]) => ({ input, left: Math.round(x - s / 2), top: Math.round(y - s / 2) }))]).png().toBuffer();
 }
-
-// ── Panche baja ──
-const a = await load("nepali-tradition-001.jpeg");
-await save(await piece(a, 0, 0, a.W, px(748)), "panche-baja-top");
-// bottom: cut above the banana leaves and rub out the horn tail and trunk that crossed them
-const top = 1650, h = a.H - top;
-const base = await piece(a, 0, top, a.W, h);
-const poly = [[70,0],[262,0],[262,125],[225,158],[195,195],[180,225],[170,230],[168,178],[158,170],[148,190],[140,235],[135,245],[115,212],[92,172],[70,140]].map(([x, y]) => [x, Math.max(0, y - 100)]);
-const pts = (m) => poly.map(([x, y]) => (m ? a.W - x : x) + "," + y).join(" ");
-const hole = svg(a.W, h, `<polygon points="${pts(false)}" fill="#000"/><polygon points="${pts(true)}" fill="#000"/>`);
-await save(await sharp(base).composite([{ input: hole, blend: "dest-out" }]).png().toBuffer(), "panche-baja-bottom");
-const v = await vine();
-const left = await sharp({ create: { width: a.W, height: v.T, channels: 4, background: "#0000" } })
-  .composite([{ input: v.tile, left: 0, top: 0 }, { input: await sharp(v.tile).flop().png().toBuffer(), left: a.W - v.W, top: 0 }]).png().toBuffer();
-await save(left, "panche-baja-rail");
 
 // ── Banana garden ──
 const b = await load("banana-trees-001.jpeg");

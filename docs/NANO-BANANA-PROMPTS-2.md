@@ -107,3 +107,27 @@ A full-page background texture, tall portrait 9:16, highest resolution, filling 
 ```
 A full-page background texture, tall portrait 9:16, highest resolution, filling the whole picture edge to edge. It is only a surface: no border, frame, corners, flowers, objects, words, letters, logos or watermark. Evenly lit and calm, the middle plain and smooth enough for small text to be read easily, any detail very faint. Looks printed and expensive, not glossy 3D. Surface: Black-emerald velvet with a soft pool of light in the middle and a few tiny specks of gold dust near the edges.
 ```
+
+## Panche baja, second round (20 December 2026)
+Attach `images/borders/set2/nepali-tradition-resources.jpeg` to each. Save in `images/borders/set2/`.
+
+### A. The whole border: `panche-baja-002`
+```
+Tall portrait invitation border, 9:16, highest resolution, painted in exactly the same watercolour style as the attached picture. Flat artwork only: no 3D, no drop shadows, no mock-up, no paper texture. No words, letters, numbers or watermark. Everything that is not artwork, including the whole middle, is one flat, pure magenta (#FF00FF).
+TOP (upper quarter only): two Nepali narsingha horns meeting in the middle to form an arch. Each horn is complete from mouthpiece to bell, fully visible, a smooth C shape, never cut off and never hidden behind anything. A marigold garland, two bells, a sahanai on the left, a pair of cymbals on the right, and full bunches of heart-shaped peepal leaves with long drip tips, mixed with marigolds and the red-orange blossoms.
+SIDES (middle half): only a very thin, airy toran on each side: a slim twig with peepal leaves, a few broad banyan leaves and small marigolds, with gaps between them. No roses.
+BOTTOM (lower quarter): one whole young banana plant in each corner, smaller than in the attached picture, every leaf complete, with bananas; in front, the brass water pots with coconuts, two damaha drums with sticks, the madal, the small drum, cymbals, a sahanai and lit diyas.
+Keep a clear gap between the horns and the banana plants. Keep the middle 65% of the width completely empty. Every part complete and not cut off.
+```
+
+### B. Separate leaves to build with: `panche-baja-leaves-001`
+```
+A sheet of separate botanical pieces, 9:16, highest resolution, painted in exactly the same watercolour style as the attached picture. Background one flat, pure magenta (#FF00FF). No words, no frame, no shadows, no paper texture. Each piece stands alone with wide space around it, complete and not cut off:
+1. A long thin vertical toran strand: a slim twig with peepal leaves, a few banyan leaves and small marigolds, airy.
+2. A second strand like the first with a different arrangement.
+3. A full corner bunch of peepal leaves with two marigolds and one red-orange blossom.
+4. The mirror-image bunch.
+5. A young peepal sapling.
+6. A young banyan sapling.
+Peepal leaves are heart shaped with a long pointed tip. Banyan leaves are oval, thick and dark green.
+```

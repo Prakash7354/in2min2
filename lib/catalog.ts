@@ -760,7 +760,7 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "olive_arches", tag: "new", premium: true, name: "Olive arches", line: "Two fine gold arches that cross, with slim olive branches and lots of space: weddings, engagements and work dinners; on light or deep colours" },
   { key: "tropical_orchids", tag: "new", premium: true, name: "Tropical orchids", line: "Deep teal leaves, white orchids and coral hibiscus in the corners, with lit lanterns: weddings and parties; on light or deep colours" },
   { key: "pressed_flowers", tag: "new", premium: true, name: "Pressed flowers", line: "Pressed summer stems held with little strips of gold tape: anniversaries and reunions; on light or deep colours" },
-  { key: "panche_baja", tag: "new", premium: true, name: "Panche baja", line: "Nepali wedding band: horns, drums and water pots, banana plants and a rose and marigold vine" },
+  { key: "panche_baja", tag: "new", premium: true, name: "Panche baja", line: "Nepali wedding band: two narsingha horns, drums and water pots, banana plants, young peepal and banyan up the sides" },
   { key: "banana_garden", tag: "new", premium: true, name: "Banana garden", line: "Banana plants, marigold and jasmine garlands, lotus and lit lamps, with roses over the arch" },
   { key: "lemon_tiles", tag: "new", premium: true, name: "Lemons and tiles", line: "Lemon branches above and painted blue and yellow tiles below, with two lit lanterns: summer parties and weddings; on light or deep colours" },
   { key: "house_toran", tag: "new", premium: true, name: "Doorway toran", line: "A carved doorway hung with marigolds, tulsi in clay pots and lit diyas: house-warmings and pujas; on light or deep colours" },
