@@ -3763,3 +3763,30 @@ button.ev-btn { cursor: pointer; }
 .ev-dkwTop { top: 0; aspect-ratio: 1052 / 300; background-image: url(/art/frames/dhaka-weave-top.webp); }
 .ev-dkwBottom { bottom: 0; aspect-ratio: 1052 / 300; background-image: url(/art/frames/dhaka-weave-bottom.webp); }
 .ev-dkwRail { top: 20cqi; bottom: 20cqi; background-image: url(/art/frames/dhaka-weave-rail.webp); }
+
+/* ── Art set 2 (20 Dec 2026, scripts/art/picture-frames.mjs): the owner's pictures, on light or deep colours.
+   Tropical has open sides (its side leaves looked squashed when stretched). "Please reply by" takes the main
+   colour: the pale accents of some colour sets were faint beside these pictures. ── */
+.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"]) .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"]) .ev-replyBy { color: var(--ev-main); }
+.ev-root[data-border="boho_pampas"] { --bt: 0.4; --bb: 0.38; --side: 12cqi; }
+.ev-bohTop { top: 0; aspect-ratio: 1248 / 767; background-image: url(/art/frames/boho-pampas-top.webp); }
+.ev-bohBottom { bottom: 0; aspect-ratio: 1248 / 644; background-image: url(/art/frames/boho-pampas-bottom.webp); }
+.ev-bohRail { top: 61.0cqi; bottom: 51.1cqi; background-image: url(/art/frames/boho-pampas-rail.webp); }
+.ev-root[data-border="olive_arches"] { --bt: 0.34; --bb: 0.3; --side: 13cqi; }
+.ev-oarTop { top: 0; aspect-ratio: 1248 / 636; background-image: url(/art/frames/olive-arches-top.webp); }
+.ev-oarBottom { bottom: 0; aspect-ratio: 1248 / 587; background-image: url(/art/frames/olive-arches-bottom.webp); }
+.ev-oarRail { top: 50.5cqi; bottom: 46.5cqi; background-image: url(/art/frames/olive-arches-rail.webp); }
+.ev-root[data-border="tropical_orchids"] { --bt: 0.48; --bb: 0.44; --side: 15cqi; }
+.ev-troTop { top: 0; aspect-ratio: 1248 / 995; background-image: url(/art/frames/tropical-orchids-top.webp); }
+.ev-troBottom { bottom: 0; aspect-ratio: 1248 / 914; background-image: url(/art/frames/tropical-orchids-bottom.webp); }
+.ev-root[data-border="pressed_flowers"] { --bt: 0.4; --bb: 0.38; --side: 13cqi; }
+.ev-prfTop { top: 0; aspect-ratio: 1248 / 759; background-image: url(/art/frames/pressed-flowers-top.webp); }
+.ev-prfBottom { bottom: 0; aspect-ratio: 1248 / 710; background-image: url(/art/frames/pressed-flowers-bottom.webp); }
+.ev-prfRail { top: 60.3cqi; bottom: 56.4cqi; background-image: url(/art/frames/pressed-flowers-rail.webp); }
+.ev-root[data-border="lemon_tiles"] { --bt: 0.42; --bb: 0.3; --side: 13cqi; }
+.ev-lmtTop { top: 0; aspect-ratio: 1248 / 889; background-image: url(/art/frames/lemon-tiles-top.webp); }
+.ev-lmtBottom { bottom: 0; aspect-ratio: 1248 / 542; background-image: url(/art/frames/lemon-tiles-bottom.webp); }
+.ev-lmtRail { top: 70.7cqi; bottom: 42.9cqi; background-image: url(/art/frames/lemon-tiles-rail.webp); }

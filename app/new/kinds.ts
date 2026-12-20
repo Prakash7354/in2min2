@@ -9,7 +9,7 @@
 
 import type { IconName } from "@/components/icons";
 import { clampText, COPY_FIELDS, COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { EVENT_TYPES, eventType, isRetired, type BorderKey, type PhotoStyle, type Template, type TextStyle, isStationery, type PhotoRing } from "@/lib/catalog";
+import { BORDERS, EVENT_TYPES, backdropFor, eventType, isRetired, type BorderKey, type PhotoStyle, type Template, type TextStyle, isStationery, type PhotoRing } from "@/lib/catalog";
 import { slugify, type Draft } from "@/lib/draft";
 
 // ─────────────── The event-type tiles ───────────────
@@ -43,7 +43,7 @@ export const MORE_TYPES = EVENT_TYPES.map((t) => t.key).filter((k) => !FIRST_TYP
 // host chooses once instead of six times.
 
 // `envelope`: a flagship look also brings its own envelope (the tall one, in its own colour) and, through its border, its own scene and opening effects.
-export type Look = { key: string; name: string; palette: string; border: BorderKey; textStyle: TextStyle; template: Template; photoStyle: PhotoStyle; envelope?: { shape: string; colour: string }; ring?: PhotoRing };
+export type Look = { key: string; name: string; palette: string; border: BorderKey; textStyle: TextStyle; template: Template; photoStyle: PhotoStyle; envelope?: { shape: string; colour: string }; ring?: PhotoRing; backdrop?: string };
 // Royal red & gold and Regimental (owner, 16 Nov 2026): in the style of the
 // community's favourite printed cards, and for regimental days.
 const ROYAL: Look = { key: "sindoor", name: "Royal red & gold", palette: "sindoor", border: "royal", textStyle: "heritage", template: "classic", photoStyle: "heart" };
@@ -163,6 +163,12 @@ export const MITHILA_POND = CREAM("mithila_pond", "Mithila lotus pond", "heirloo
 export const MITHILA_POND_NIGHT: Look = { ...CREAM("mithila_pond", "Mithila pond at night", "royal_navy_foil", "heritage"), key: "mithila_pond_night" };
 export const NEWARI_ARCH = CREAM("newari_arch", "Newari arch", "walnut_gold", "heritage");
 export const PLUM_LANTERNS = CREAM("plum_lanterns", "Plum blossom and lanterns", "heirloom_ivory", "copperplate");
+// Art set 2 (20 Dec 2026): complete cards, each with its own background.
+export const OLIVE_ARCHES: Look = { ...CREAM("olive_arches", "Olive arches", "sage_gold", "copperplate"), backdrop: "grand_light" };
+export const BOHO_PAMPAS: Look = { ...CREAM("boho_pampas", "Pampas and roses", "marigold_cascade", "brush_script"), backdrop: "vintage_light" };
+export const TROPICAL_ORCHIDS: Look = { ...CREAM("tropical_orchids", "Tropical orchids", "ocean", "copperplate"), backdrop: "formal_light" };
+export const PRESSED_FLOWERS: Look = { ...CREAM("pressed_flowers", "Pressed flowers", "walnut_gold", "copperplate"), backdrop: "vintage_light" };
+export const LEMON_TILES: Look = { ...CREAM("lemon_tiles", "Lemons and tiles", "royal_blue", "brush_script"), backdrop: "formal_light" };
 export const FOOTBALL_TROPHY = CREAM("football_premium", "Gold trophy", "royal_navy_foil", "executive");
 export const LAUREL_SCROLL = CREAM("laurel_scroll", "Laurel and scroll", "heirloom_ivory", "executive");
 export const LAUREL_SCROLL_NIGHT: Look = { ...CREAM("laurel_scroll", "Laurel at night", "executive_midnight", "executive"), key: "laurel_scroll_night" };
@@ -170,7 +176,8 @@ const KIND_LOOKS: Record<string, Look[]> = { memorial: [WHITE_LOTUS, WHITE_LILIE
 // Looks offered after a kind's own starting look (so the default stays the same).
 // A round photo in a painted wreath (18 Dec 2026), on the website and in the engagement pickers; plain border, as a wreath never goes on a painted one.
 const WREATH: Look = { key: "marigold_wreath", name: "Marigold wreath", palette: "emerald_foil", border: "fine_line", textStyle: "gold_foil", template: "classic", photoStyle: "circle", ring: "wreath_marigold" };
-const KIND_LOOKS_AFTER: Record<string, Look[]> = { corporate: [DECO_FANS, DECO_ARCHES, HELPING_HANDS, LAUREL_SCROLL, LAUREL_SCROLL_NIGHT], engagement: [WREATH] };
+const KIND_LOOKS_AFTER: Record<string, Look[]> = { corporate: [OLIVE_ARCHES, DECO_FANS, DECO_ARCHES, HELPING_HANDS, LAUREL_SCROLL, LAUREL_SCROLL_NIGHT], engagement: [WREATH, BOHO_PAMPAS, OLIVE_ARCHES],
+  wedding: [OLIVE_ARCHES, BOHO_PAMPAS, TROPICAL_ORCHIDS, LEMON_TILES], anniversary: [PRESSED_FLOWERS], reunion: [PRESSED_FLOWERS], party: [LEMON_TILES, TROPICAL_ORCHIDS], birthday: [TROPICAL_ORCHIDS] };
 // Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
 const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
 export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");
@@ -245,13 +252,13 @@ export function looksFor(typeKey: string | null): Look[] {
 export function applyLook(d: Draft, l: Look): Draft {
   return { ...d, palette: l.palette, border: l.border, textStyle: l.textStyle, template: l.template, photoStyle: l.photoStyle,
     ...(l.envelope ? { envShape: l.envelope.shape, envColour: l.envelope.colour } : {}),
-    ...(l.ring ? { photoRing: l.ring } : {}) };
+    ...(l.ring ? { photoRing: l.ring } : {}), backdrop: l.backdrop };   // a complete look is the whole card, background too
 }
 
 // Which look a draft is wearing, if it's one of the complete looks.
 export function currentLook(d: Draft): string | null {
   return looksFor(d.eventType).find((l) => l.palette === d.palette && l.border === d.border && l.textStyle === d.textStyle
-    && l.template === d.template && l.photoStyle === d.photoStyle)?.key ?? null;
+    && l.template === d.template && l.photoStyle === d.photoStyle && l.backdrop === backdropFor(d.border, d.backdrop)?.key)?.key ?? null;
 }
 
 // The pickers open on what the host is wearing (18 Dec 2026): that look goes
@@ -262,7 +269,25 @@ export function looksFromWorn(d: Draft): Look[] {
   const on = currentLook(d);
   const i = all.findIndex((l) => l.key === on);
   if (i >= 0) return [all[i], ...all.slice(0, i), ...all.slice(i + 1)];
-  return [{ key: "yours", name: "Your design", palette: d.palette, border: d.border as BorderKey, textStyle: d.textStyle, template: d.template, photoStyle: d.photoStyle }, ...all];
+  return [{ key: "yours", name: "Your design", palette: d.palette, border: d.border as BorderKey, textStyle: d.textStyle, template: d.template, photoStyle: d.photoStyle, backdrop: d.backdrop }, ...all];
+}
+
+// ── Two we'd pick (owner, 20 Dec 2026) ──
+// Look opens on two complete cards side by side: the one this kind of event starts with, and one that is
+// something new. Kinds without a new design show their first two different ones.
+const NEW_PICK: Record<string, Look> = { wedding: OLIVE_ARCHES, engagement: BOHO_PAMPAS, anniversary: PRESSED_FLOWERS, reunion: PRESSED_FLOWERS, party: LEMON_TILES, birthday: TROPICAL_ORCHIDS, corporate: OLIVE_ARCHES };
+export type Pick2 = { look: Look; note: string };
+export function recommendedFor(typeKey: string | null): [Pick2, Pick2] {
+  const all = looksFor(typeKey);
+  const t = eventType(typeKey);
+  const start = t?.borders?.[0];
+  // the design a new event starts on, under its own name
+  const same = (l: Look) => !!t && l.border === start && l.palette === t.palette && !l.backdrop;
+  const first = all.find((l) => same(l) && l.key !== "own") ?? (start === HEIRLOOM.border && t?.palette === HEIRLOOM.palette ? HEIRLOOM : all.find(same)) ?? all[0];
+  const classic = first.key === "own" ? { ...first, name: BORDERS.find((b) => b.key === first.border)?.name ?? first.name } : first;
+  const fresh = (typeKey && NEW_PICK[typeKey]) || null;
+  const second = fresh ?? all.find((l) => l.border !== classic.border && l.key !== "own") ?? all.find((l) => l !== first) ?? first;
+  return [{ look: classic, note: "A classic" }, { look: second, note: fresh ? "Something new" : "Also lovely" }];
 }
 
 // ─────────────── What each kind asks ───────────────

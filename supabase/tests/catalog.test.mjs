@@ -73,7 +73,7 @@ ok("every switch in a type's defaults exists", cat.EVENT_TYPES.every((t) => Obje
 const shape = /^[a-z][a-z_]{2,29}$/;
 ok("the database accepts any well-formed text style and border", /text_style\s+text not null default 'classic' check \(text_style ~ '\^\[a-z\]\[a-z_\]\{2,29\}\$'\)/.test(sql) && /border\s+text not null default 'none' check \(border ~/.test(sql));
 ok("every text style name fits the database check", cat.TEXT_STYLES.every((t) => shape.test(t.key)) && cat.TEXT_STYLES.length === 17);
-ok("every border name fits the database check", cat.BORDERS.every((b) => shape.test(b.key)) && cat.BORDERS.length === 113);
+ok("every border name fits the database check", cat.BORDERS.every((b) => shape.test(b.key)) && cat.BORDERS.length === 118);
 const dbEffects = [...later.matchAll(/effect in \(([^)]+)\)/g)].at(-1)?.[1].replace(/'|\s/g, "").split(",");
 ok("moving effects match (0033)", JSON.stringify([...dbEffects].sort()) === JSON.stringify(cat.EFFECTS.map((f) => f.key).sort()), JSON.stringify(dbEffects));
 ok("every palette name fits the database check", cat.PALETTES.every((p) => shape.test(p.key)));
@@ -95,6 +95,47 @@ ok("formal palettes exist for regiments, memorials and corporate events", ["navy
 ok("memorials start calm and formal", cat.eventType("memorial").palette === "calm" && cat.eventType("memorial").textStyle === "formal" && cat.eventType("memorial").borders[0] === "white_lotus");
 ok("every background has letter colours that exist, and a picture or drawing", cat.BACKDROPS.every((b) => cat.PALETTES.some((p) => p.key === b.palette) && (b.file || b.css))
   && new Set(cat.BACKDROPS.map((b) => b.key)).size === cat.BACKDROPS.length);
+// "Never a dead end" (20 Dec 2026): whatever is faded, its one-tap fix must give a card whose words can be read.
+{
+  const dark = (key) => !!cat.PALETTES.find((p) => p.key === key)?.dark;
+  const readable = (border, palette, backdrop) => {
+    const b = cat.backdropOf(backdrop);
+    if (dark(palette) ? cat.lightOnly(border) : cat.darkOnly(border)) return false;
+    return !backdrop || (cat.backdropFits(border, b) && b.dark === dark(palette));
+  };
+  const bad = { background: [], colours: [], border: [] };
+  const kinds = cat.EVENT_TYPES.map((t) => t.key);
+  const borders = cat.BORDERS.map((b) => b.key);
+  for (const kind of kinds) {
+    for (const border of borders) {
+      for (const b of cat.BACKDROPS) {
+        const m = cat.backdropMisfit(kind, border, b);
+        if (m && !(m.next.backdrop === b.key && cat.backdropFits(m.next.border, b) && !(dark(m.next.palette) ? cat.lightOnly(m.next.border) : cat.darkOnly(m.next.border)))) bad.background.push(`${kind} ${border} ${b.key}`);
+      }
+      for (const p of cat.PALETTES) {
+        const m = cat.paletteMisfit(kind, border, undefined, p);
+        if (m && !readable(m.next.border, m.next.palette, m.next.backdrop)) bad.colours.push(`${kind} ${border} ${p.key}`);
+      }
+    }
+    for (const b of cat.BACKDROPS) {
+      for (const p of cat.PALETTES) {
+        const m = cat.paletteMisfit(kind, "none", b.key, p);
+        if (m && !readable(m.next.border, m.next.palette, m.next.backdrop)) bad.colours.push(`${kind} ${b.key} ${p.key}`);
+      }
+    }
+    // the card now: on a background (or none), on light or dark paper; then another border is tapped
+    for (const b of [undefined, ...cat.BACKDROPS]) {
+      for (const onDark of b ? [b.dark] : [false, true]) {
+        const now = b ? b.palette : onDark ? "emerald_foil" : "heirloom_ivory";
+        for (const to of borders) {
+          const m = cat.borderMisfit(kind, "none", onDark, b?.key, to);
+          if (m && !readable(to, m.next.palette ?? now, m.next.backdrop)) bad.border.push(`${kind} ${b?.key} ${onDark} ${to}`);
+        }
+      }
+    }
+  }
+  for (const [what, list] of Object.entries(bad)) ok(`every faded ${what} choice has a fix that stays readable`, list.length === 0, list.slice(0, 6).join("; "));
+}
 ok("every palette has at least five colours for confetti and bunting", cat.PALETTES.every((p) => cat.partyColours(p).length >= 5));
 const langRe = /^[a-z]{2,3}(-[A-Z][a-z]{3})?$/;
 ok("every language code fits the database check", cat.LANGUAGES.every((l) => langRe.test(l.code)));

@@ -40,6 +40,12 @@ const FRAMES = [
   ["sayapatri", "traditional/sayepatri-001.jpeg", "magenta", { top: [0, 460], rail: [460, 2225], bottom: [2225, 2720] }],
   ["engagement-rings", "traditional/engagement-ring-003.jpeg", "magenta", { top: [0, 830], rail: [830, 2070], bottom: [2070, 2720] }],
   ["teej-bangles", "traditional/teej-001.jpeg", "magenta", { top: [0, 490], rail: [490, 2265], bottom: [2265, 2720] }],
+  // Art set 2, batch 2 (20 Dec 2026, set2/).
+  ["boho-pampas", "set2/boho-001.jpeg", "green", { top: [0, 940], rail: [940, 1930], bottom: [1930, 2720] }],
+  ["olive-arches", "set2/modern-001.jpeg", "magenta", { top: [0, 780], rail: [780, 2000], bottom: [2000, 2720] }],
+  ["tropical-orchids", "set2/tropical-001.jpeg", "magenta", { top: [0, 1220], bottom: [1600, 2720] }, { fade: 290 }],
+  ["pressed-flowers", "set2/pressed-001.jpeg", "magenta", { top: [0, 930], rail: [930, 1850], bottom: [1850, 2720] }],
+  ["lemon-tiles", "set2/mediterranean-001.jpeg", "magenta", { top: [0, 1090], rail: [1090, 1930], bottom: [1930, 2595] }],
 ];
 
 const only = process.argv.slice(2);

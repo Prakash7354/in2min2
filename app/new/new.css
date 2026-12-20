@@ -1586,7 +1586,8 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-pincard { display: block; transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none; }
 @media (max-height: 740px) { .b2-pinview { width: 150px; height: 128px; } }
 @media (max-height: 620px) { .b2-lookpin { position: static; } }
-@media (min-width: 1100px) { .b2-lookpin { display: none; } }
+/* on a laptop the preview stands beside the builder, so only the small card goes; the "Changed… Undo" bar stays */
+@media (min-width: 1100px) { .b2-lookpin .b2-pinview { display: none; } .b2-lookpin:not(:has(.b2-changed)) { display: none; } }
 
 /* Choices as pictures. */
 .b2-shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -1639,3 +1640,34 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-gsent { background: color-mix(in srgb, #1e9a65 18%, transparent); }
 .b2-gsent svg { width: 12px; height: 12px; }
 .b2-gnext { background: var(--b2-accent-fill, var(--b2-accent)); color: #1b1a2e; }
+
+/* ── Choosing a design (owner, 20 Dec 2026): two cards first, faded choices with a reason, what changed with Undo ── */
+.b2-picktitle { text-align: center; margin: 4px 0 -4px; }
+.b2-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.b2-design { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; min-width: 0; padding: 6px 6px 10px; border: 0; border-radius: 20px; background: var(--b2-s1); box-shadow: var(--b2-edge); color: var(--b2-text); font: inherit; line-height: 1.25; cursor: pointer; }
+.b2-design strong { font-size: 15px; margin-top: 4px; }
+.b2-design small { font-size: 12.5px; color: var(--b2-text-2); }
+.b2-design[aria-checked="true"] { box-shadow: 0 0 0 3px var(--b2-accent); }
+.b2-design[aria-checked="true"]::after { content: "✓"; position: absolute; top: -8px; right: -6px; width: 30px; height: 30px; border-radius: 50%; background: var(--b2-accent-fill); color: var(--b2-on-accent); font-size: 17px; font-weight: 900; line-height: 30px; text-align: center; }
+.b2-design-view { display: block; justify-self: stretch; height: 344px; overflow: hidden; pointer-events: none; }
+.b2-design-view > span { display: block; transform-origin: top center; }
+.b2-design-view .ev-frame { border-radius: 14px; overflow: hidden; }
+
+.b2-bgtiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.b2-bgtile { display: grid; justify-items: center; align-content: start; gap: 3px; min-width: 0; padding: 4px 4px 6px; border: 0; border-radius: 18px; background: none; color: var(--b2-text); font: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.25; cursor: pointer; }
+.b2-bgtile i { display: block; justify-self: stretch; height: 112px; border-radius: 14px; background: var(--b2-s1); box-shadow: var(--b2-edge); }
+.b2-bgtile small, .b2-cardpick small { font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--b2-text-2); }
+.b2-bgtile[aria-checked="true"] i { box-shadow: 0 0 0 3px var(--b2-accent); }
+.b2-bgtile[data-dim] i { opacity: 0.34; filter: saturate(0.4); }
+
+/* Faded, but still tappable: the tap says why and offers the fix. */
+.b2-bgtile[data-dim] > span, .b2-cardpick[data-dim] .b2-cardpick-label { color: var(--b2-text-2); }
+.b2-cardpick[data-dim] .b2-cardpick-view, .b2-palette[data-dim] .b2-palette-sw, .b2-shapepick[data-dim] > * { opacity: 0.38; filter: saturate(0.4); }
+.b2-palette[data-dim] > span:last-child { color: var(--b2-text-2); }
+.b2-chip[data-dim] { opacity: 0.5; }
+
+.b2-changed { justify-self: stretch; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 9px 9px 9px 14px; border-radius: 16px; background: #12294a; color: #fff; font-size: 14px; line-height: 1.3; }
+.b2-changed strong { color: #f1d28a; }
+.b2-changed button { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: #f1d28a; color: #1b1a2e; font: inherit; font-weight: 800; cursor: pointer; }
+.b2-changed button svg { width: 17px; height: 17px; }
+.b2-lookpin .b2-changed { width: 100%; }

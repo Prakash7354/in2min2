@@ -283,7 +283,7 @@ export function Field({ label, hint, aside, children }: { label: ReactNode; hint
 
 // Quick choices: tap one (or tap it again to clear, when `clear` is set).
 // A chip can carry an icon, and a short second line ("21 Nov" under "This Saturday").
-export type ChipOption<K extends string> = { key: K; label: ReactNode; icon?: IconName; line?: ReactNode; disabled?: boolean };
+export type ChipOption<K extends string> = { key: K; label: ReactNode; icon?: IconName; line?: ReactNode; disabled?: boolean; dim?: boolean };
 export function Chips<K extends string>({ label, options, value, onChange, clear = false, small = false }: {
   label: string; options: ChipOption<K>[]; value: K | null | undefined; onChange: (k: K | null) => void; clear?: boolean; small?: boolean;
 }) {
@@ -292,7 +292,7 @@ export function Chips<K extends string>({ label, options, value, onChange, clear
       {options.map((o) => {
         const on = value === o.key;
         return (
-          <button key={o.key} type="button" role="radio" aria-checked={on} disabled={o.disabled} className={`b2-chip${small ? " b2-chip-sm" : ""}${o.line ? " b2-chip-two" : ""}`}
+          <button key={o.key} type="button" role="radio" aria-checked={on} disabled={o.disabled} data-dim={o.dim ? "" : undefined} className={`b2-chip${small ? " b2-chip-sm" : ""}${o.line ? " b2-chip-two" : ""}`}
             onClick={() => onChange(on && clear ? null : o.key)}>
             {o.icon && <Icon name={o.icon} className="" />}
             {o.line ? <span className="b2-chiptext"><span>{o.label}</span><small>{o.line}</small></span> : o.label}

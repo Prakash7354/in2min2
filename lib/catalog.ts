@@ -62,25 +62,25 @@ export const isRetired = (border: string) => RETIRED_BORDERS.includes(border);
 
 export const EVENT_TYPES: EventType[] = [
   { key: "birthday", tag: "popular", label: "Birthday", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: true, sensitive: false,
-    line: "Any age, any size", starLabel: "The birthday person", palette: "birthday_blooms", textStyle: "party_script", borders: ["birthday_blooms", "teddy_party", "gold_flower_frame", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves", "baby_moon", "baby_elephants", "moon_blossoms", "birthday_cake", "spring_garden", "rose_arch", "rocking_horses", "cloud_teddies"], photoStyle: "arch", tone: "Formal and elegant", effect: "confetti" },
+    line: "Any age, any size", starLabel: "The birthday person", palette: "birthday_blooms", textStyle: "party_script", borders: ["birthday_blooms", "teddy_party", "gold_flower_frame", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "balloons", "garden_blooms", "confetti", "bunting", "stars", "floral", "golden_roses", "royal", "watercolour_roses", "golden_leaves", "baby_moon", "baby_elephants", "moon_blossoms", "birthday_cake", "spring_garden", "rose_arch", "rocking_horses", "cloud_teddies", "tropical_orchids"], photoStyle: "arch", tone: "Formal and elegant", effect: "confetti" },
   { key: "pasni", tag: "popular", label: "Pasni (rice feeding)", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Baby's first rice", starLabel: "The child", palette: "marigold_cascade", textStyle: "brush_script", borders: ["marigold_cascade", "marigold_toran", "dhaka_frame", "gold_filigree", "marigold", "imperial_gold", "royal", "ornate_flowers", "mandala", "floral", "balloons", "baby_moon", "baby_elephants", "moon_blossoms", "rocking_horses", "cloud_teddies", "sayapatri", "newari_arch"], photoStyle: "arch", tone: "Formal and elegant", effect: "petals" },
   { key: "party", label: "Party", scale: "personal", theme: "modern", toggles: {}, repeatsYearly: false, sensitive: false,
-    line: "House-warming, get-together", starLabel: "Who it's for", palette: "citrus", textStyle: "playful", borders: ["birthday_blooms", "eid_lanterns", "diwali_diyas", "eid_jasmine", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "confetti", "bunting", "balloons", "stars", "sunburst", "birthday_cake", "spring_garden", "house_toran", "teej_bangles", "sayapatri", "dashain_toran", "phulkari", "plum_lanterns", "laurel_scroll", "rocking_horses", "cloud_teddies"], photoStyle: "hero", tone: "Formal and elegant", effect: "confetti" },
+    line: "House-warming, get-together", starLabel: "Who it's for", palette: "citrus", textStyle: "playful", borders: ["birthday_blooms", "eid_lanterns", "diwali_diyas", "eid_jasmine", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "confetti", "bunting", "balloons", "stars", "sunburst", "birthday_cake", "spring_garden", "house_toran", "teej_bangles", "sayapatri", "dashain_toran", "phulkari", "plum_lanterns", "laurel_scroll", "rocking_horses", "cloud_teddies", "lemon_tiles", "tropical_orchids"], photoStyle: "hero", tone: "Formal and elegant", effect: "confetti" },
   { key: "ceremony", label: "Family ceremony", scale: "personal", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Puja, naming, blessing", starLabel: "Who it's for", palette: "saffron", textStyle: "heritage", borders: ["gold_filigree", "mithila_peacocks", "mithila_band", "tihar_lamps", "eid_lanterns", "diwali_diyas", "peacock_diyas", "eid_mosaic", "eid_jali", "eid_jasmine", "dhaka_weave", "peacock_window", "dhaka_frame", "marigold", "mandala", "imperial_gold", "royal", "dhaka", "ornate", "baby_moon", "baby_elephants", "moon_blossoms", "bougainvillea", "frangipani", "house_toran", "dashain_toran", "lotus_flags", "sayapatri", "teej_bangles", "mithila_pond", "newari_arch", "rocking_horses", "cloud_teddies"], photoStyle: "arch", tone: "Formal and elegant", effect: "petals" },
   { key: "wedding", tag: "popular", label: "Wedding", scale: "celebration", theme: "classic", toggles: { gift_registry: true, guestbook: true }, repeatsYearly: true, sensitive: false,
-    line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "mithila_peacocks", "mithila_band", "gold_flower_frame", "peacock_window", "eid_jasmine", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "deco_fans", "deco_arches", "mandala", "fine_line", "bougainvillea", "frangipani", "spring_garden", "lovebirds", "rose_arch", "mithila_pond", "newari_arch", "phulkari", "engagement_rings"], photoStyle: "arch", tone: "Formal and elegant", effect: "roses" },
+    line: "Mehndi, ceremony, reception", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "mithila_peacocks", "mithila_band", "gold_flower_frame", "peacock_window", "eid_jasmine", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "royal", "golden_roses", "red_roses", "wedding_lines", "gold_crown", "ornate_flowers", "ornate", "watercolour_roses", "floral", "marigold", "golden_leaves", "art_deco", "deco_fans", "deco_arches", "mandala", "fine_line", "bougainvillea", "frangipani", "spring_garden", "lovebirds", "rose_arch", "mithila_pond", "newari_arch", "phulkari", "engagement_rings", "olive_arches", "boho_pampas", "tropical_orchids", "lemon_tiles"], photoStyle: "arch", tone: "Formal and elegant", effect: "roses" },
   { key: "engagement", label: "Engagement", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: false, sensitive: false,
-    line: "Tika, ring ceremony", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "gold_flower_frame", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "floral", "royal", "red_roses", "watercolour_roses", "golden_leaves", "ornate", "art_deco", "deco_fans", "deco_arches", "stars", "bougainvillea", "frangipani", "spring_garden", "lovebirds", "rose_arch", "engagement_rings"], photoStyle: "arch", tone: "Formal and elegant", effect: "roses" },
+    line: "Tika, ring ceremony", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "gold_flower_frame", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "floral", "royal", "red_roses", "watercolour_roses", "golden_leaves", "ornate", "art_deco", "deco_fans", "deco_arches", "stars", "bougainvillea", "frangipani", "spring_garden", "lovebirds", "rose_arch", "engagement_rings", "boho_pampas", "olive_arches", "tropical_orchids"], photoStyle: "arch", tone: "Formal and elegant", effect: "roses" },
   { key: "anniversary", label: "Wedding anniversary", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
-    line: "Silver, golden or any year", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "gold_flower_frame", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "art_deco", "deco_fans", "deco_arches", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line", "frangipani", "bougainvillea", "spring_garden", "lovebirds", "rose_arch", "engagement_rings"], photoStyle: "arch", tone: "Formal and elegant", effect: "roses" },
+    line: "Silver, golden or any year", starLabel: "The couple", palette: "heirloom_ivory", textStyle: "gold_foil", borders: ["imperial_gold", "gold_flower_frame", "blush_rose", "crimson_dahlia", "blue_garden", "golden_lotus", "watercolour_frame", "art_deco", "deco_fans", "deco_arches", "royal", "gold_crown", "red_roses", "golden_leaves", "ornate", "floral", "stars", "fine_line", "frangipani", "bougainvillea", "spring_garden", "lovebirds", "rose_arch", "engagement_rings", "pressed_flowers", "olive_arches", "lemon_tiles"], photoStyle: "arch", tone: "Formal and elegant", effect: "roses" },
   { key: "bratabandha", label: "Bratabandha", scale: "celebration", theme: "festive", toggles: { gift_registry: true }, repeatsYearly: false, sensitive: false,
     line: "Sacred thread ceremony", starLabel: "Our son", palette: "saffron", textStyle: "heritage", borders: ["gold_filigree", "mithila_peacocks", "mithila_band", "dhaka_weave", "peacock_window", "dhaka_frame", "imperial_gold", "mandala", "royal", "marigold", "dhaka", "ornate", "newari_arch", "mithila_pond"], photoStyle: "arch", tone: "Formal and elegant", effect: "petals" },
   { key: "reunion", tag: "new", label: "Reunion or regimental day", scale: "celebration", theme: "classic", toggles: { guestbook: true }, repeatsYearly: true, sensitive: false,
-    line: "Old comrades, classmates, family", starLabel: "Who's coming together", palette: "regimental", textStyle: "formal", borders: ["laurel", "carved_window", "peacock_window", "khukuri", "fine_line", "art_deco", "deco_fans", "bunting", "dhaka", "laurel_scroll"], photoStyle: "hero", tone: "Formal and elegant", effect: "sparkle" },
+    line: "Old comrades, classmates, family", starLabel: "Who's coming together", palette: "regimental", textStyle: "formal", borders: ["laurel", "carved_window", "peacock_window", "khukuri", "fine_line", "art_deco", "deco_fans", "bunting", "dhaka", "laurel_scroll", "pressed_flowers"], photoStyle: "hero", tone: "Formal and elegant", effect: "sparkle" },
   { key: "corporate", label: "Corporate event", scale: "celebration", theme: "modern", toggles: { sponsors: true }, repeatsYearly: true, sensitive: false,
-    line: "Dinner, launch, awards", starLabel: "The organisation", palette: "executive_midnight", textStyle: "executive", borders: ["deco_fans", "executive", "deco_arches", "carved_window", "helping_hands", "fine_line", "imperial_gold", "art_deco", "gold_crown", "golden_leaves", "none", "stars", "laurel_scroll"], photoStyle: "hero", tone: "Formal and elegant", effect: "sparkle" },
+    line: "Dinner, launch, awards", starLabel: "The organisation", palette: "executive_midnight", textStyle: "executive", borders: ["deco_fans", "executive", "deco_arches", "carved_window", "helping_hands", "fine_line", "imperial_gold", "art_deco", "gold_crown", "golden_leaves", "none", "stars", "laurel_scroll", "olive_arches"], photoStyle: "hero", tone: "Formal and elegant", effect: "sparkle" },
   { key: "mela", tag: "soon", soonNote: "Ticket and parking sales arrive in February. You can make the page now.", label: "Mela / festival", scale: "community", theme: "festive",
     toggles: { rsvp: false, tickets: true, stalls: true, parking: true, sponsors: true }, repeatsYearly: true, sensitive: false,
     line: "Stalls, food, music, parking", starLabel: "The festival", palette: "marigold_cascade", textStyle: "heritage", borders: ["phulkari", "rainbow", "mithila_peacocks", "mithila_band", "tihar_lamps", "diwali_diyas", "peacock_diyas", "dhaka_weave", "peacock_window", "dhaka_ribbons", "bunting", "sunburst", "dhaka", "confetti", "marigold", "dashain_toran", "sayapatri", "teej_bangles", "lotus_flags", "plum_lanterns", "mithila_pond"], photoStyle: "arch", tone: "Formal and elegant", effect: "sparkle" },
@@ -695,6 +695,7 @@ export type BorderKey =
   | "snowflakes" | "fireworks" | "prayer_flags" | "royal" | "khukuri"
   | "red_roses" | "watercolour_roses" | "gold_crown" | "golden_leaves"
   | "christmas_greenery" | "golden_roses" | "ornate_flowers" | "wedding_lines" | "imperial_gold"
+  | "boho_pampas" | "olive_arches" | "tropical_orchids" | "pressed_flowers" | "lemon_tiles"
   | "executive" | "gold_flower_frame" | "watercolour_frame" | "golden_lotus" | "golden_poinsettia" | "christmas_bow" | "gold_filigree" | "blush_rose" | "crimson_dahlia" | "blue_garden" | "birthday_blooms" | "bubbly_blooms" | "bubbly_roses" | "gold_balloons" | "lantern_gifts" | "marigold_cascade" | "marigold_toran" | "himalayan_blooms" | "woven_dhaka" | "dhaka_weave" | "dhaka_frame" | "dhaka_ribbons" | "peacock_window" | "christmas_lights" | "winter_watercolour" | "champagne_fireworks" | "colour_fireworks" | "teddy_party" | "tihar_lamps" | "eid_lanterns" | "mithila_peacocks" | "white_lilies" | "lily_arch" | "white_lotus" | "diwali_diyas" | "peacock_diyas" | "eid_mosaic" | "eid_jali" | "eid_jasmine" | "mithila_band" | "helping_hands" | "deco_fans" | "deco_arches" | "baby_elephants" | "moon_blossoms" | "lovebirds" | "rocking_horses" | "cloud_teddies" | "phulkari" | "lotus_flags" | "dashain_toran" | "rose_arch" | "laurel_scroll" | "football_premium" | "house_toran" | "plum_lanterns" | "mithila_pond" | "newari_arch" | "sayapatri" | "teej_bangles" | "engagement_rings" | "baby_moon" | "birthday_cake" | "spring_garden" | "bougainvillea" | "frangipani" | "tamang_lhosar" | "tamu_lhosar" | "gurung_lhosar" | "gurung_flags" | "carved_window" | "christmas_presents" | "christmas_candles" | "garden_blooms" | "winter_poinsettia" | "lali_gurans" | "gold_line_blooms" | "night_fireworks" | "gold_branches"
   | "football_ribbons" | "stadium_lights";
 
@@ -702,7 +703,7 @@ export type BorderKey =
 // borders the words take the stationery layout: script title with its last word in spaced
 // capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
 // block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
-export const STATIONERY_BORDERS: BorderKey[] = ["dhaka_weave", "football_premium", "gold_filigree", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms", "woven_dhaka", "carved_window", "dhaka_frame", "dhaka_ribbons", "peacock_window", "christmas_lights", "winter_watercolour", "champagne_fireworks", "colour_fireworks", "teddy_party", "tihar_lamps", "eid_lanterns", "mithila_peacocks", "white_lilies", "baby_moon", "birthday_cake", "spring_garden", "bougainvillea", "frangipani", "tamang_lhosar", "tamu_lhosar", "gurung_lhosar", "gurung_flags", "lily_arch", "white_lotus", "diwali_diyas", "peacock_diyas", "eid_mosaic", "eid_jali", "eid_jasmine", "mithila_band", "helping_hands", "deco_fans", "deco_arches", "baby_elephants", "moon_blossoms", "lovebirds", "rocking_horses", "cloud_teddies", "phulkari", "lotus_flags", "dashain_toran", "rose_arch", "laurel_scroll", "house_toran", "plum_lanterns", "mithila_pond", "newari_arch", "sayapatri", "teej_bangles", "engagement_rings"];
+export const STATIONERY_BORDERS: BorderKey[] = ["boho_pampas", "olive_arches", "tropical_orchids", "pressed_flowers", "lemon_tiles", "dhaka_weave", "football_premium", "gold_filigree", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms", "woven_dhaka", "carved_window", "dhaka_frame", "dhaka_ribbons", "peacock_window", "christmas_lights", "winter_watercolour", "champagne_fireworks", "colour_fireworks", "teddy_party", "tihar_lamps", "eid_lanterns", "mithila_peacocks", "white_lilies", "baby_moon", "birthday_cake", "spring_garden", "bougainvillea", "frangipani", "tamang_lhosar", "tamu_lhosar", "gurung_lhosar", "gurung_flags", "lily_arch", "white_lotus", "diwali_diyas", "peacock_diyas", "eid_mosaic", "eid_jali", "eid_jasmine", "mithila_band", "helping_hands", "deco_fans", "deco_arches", "baby_elephants", "moon_blossoms", "lovebirds", "rocking_horses", "cloud_teddies", "phulkari", "lotus_flags", "dashain_toran", "rose_arch", "laurel_scroll", "house_toran", "plum_lanterns", "mithila_pond", "newari_arch", "sayapatri", "teej_bangles", "engagement_rings"];
 // Painted borders that are drawn for light paper: only light colour sets and no painted background go with them, so the
 // words always read (owner, 9 Dec 2026). The others (marigold, Himalayan, the party borders) also have dark looks.
 export const LIGHT_ONLY_BORDERS: BorderKey[] = ["gold_filigree", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "christmas_bow", "woven_dhaka", "carved_window", "peacock_window", "winter_watercolour", "teddy_party", "mithila_peacocks", "white_lilies", "baby_moon", "birthday_cake", "spring_garden", "bougainvillea", "frangipani", "tamang_lhosar", "tamu_lhosar", "gurung_lhosar", "gurung_flags", "lily_arch", "white_lotus", "helping_hands", "deco_arches", "rocking_horses", "cloud_teddies", "rose_arch"];
@@ -754,6 +755,12 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "dashain_toran", tag: "new", premium: true, name: "Dashain toran", line: "A carved red toran hung with marigolds, jamara and lit brass lamps beneath the hills: Dashain and family blessings; on light or deep colours" },
   { key: "sayapatri", tag: "new", premium: true, name: "Sayapatri garland", line: "Sayapatri (marigolds) and red blooms all round, with snow peaks at the foot: Tihar, Dashain and Nepali celebrations; on light or deep colours" },
   { key: "teej_bangles", tag: "new", premium: true, name: "Teej bangles", line: "Red and green bangles, red flowers, marigold strings and little bells: Teej and women's celebrations; on light or deep colours" },
+  // Art set 2 (20 Dec 2026): the owner's Nano Banana pictures, on light or deep colours.
+  { key: "boho_pampas", tag: "new", premium: true, name: "Pampas and roses", line: "Pampas grass, dried palm and terracotta roses in an open arch, with two lit lanterns: weddings and engagements; on light or deep colours" },
+  { key: "olive_arches", tag: "new", premium: true, name: "Olive arches", line: "Two fine gold arches that cross, with slim olive branches and lots of space: weddings, engagements and work dinners; on light or deep colours" },
+  { key: "tropical_orchids", tag: "new", premium: true, name: "Tropical orchids", line: "Deep teal leaves, white orchids and coral hibiscus in the corners, with lit lanterns: weddings and parties; on light or deep colours" },
+  { key: "pressed_flowers", tag: "new", premium: true, name: "Pressed flowers", line: "Pressed summer stems held with little strips of gold tape: anniversaries and reunions; on light or deep colours" },
+  { key: "lemon_tiles", tag: "new", premium: true, name: "Lemons and tiles", line: "Lemon branches above and painted blue and yellow tiles below, with two lit lanterns: summer parties and weddings; on light or deep colours" },
   { key: "house_toran", tag: "new", premium: true, name: "Doorway toran", line: "A carved doorway hung with marigolds, tulsi in clay pots and lit diyas: house-warmings and pujas; on light or deep colours" },
   { key: "mithila_pond", tag: "new", premium: true, name: "Mithila lotus pond", line: "Mithila folk art: two peacocks above, bamboo at the sides and a lotus pond with fish below, in a painted band: weddings and ceremonies; on light or deep colours" },
   { key: "newari_arch", tag: "new", premium: true, name: "Newari arch", line: "A carved Newari arch in deep red and gold, like a temple doorway: weddings, Bratabandha and ceremonies; on light or deep colours" },
@@ -844,10 +851,10 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
 // the middle a little where a bright centre makes the words hard to read.
 // The owner's are pictures (`file`); ours are drawn in CSS (`css`), so they
 // cost nothing to load. The last layer of `css` is sized to cover the card.
-export type BackdropGroup = "yours" | "satin" | "patterned" | "glowing" | "traditional" | "modern";
+export type BackdropGroup = "yours" | "vintage" | "formal" | "grand" | "satin" | "patterned" | "glowing" | "traditional" | "modern";
 export type Backdrop = { key: string; name: string; group: BackdropGroup; file?: string; css?: string; dark: boolean; palette: string; frame?: boolean; shade?: number };
 export const BACKDROP_GROUPS: { key: BackdropGroup; name: string }[] = [
-  { key: "yours", name: "Painted" }, { key: "satin", name: "Satin" }, { key: "patterned", name: "Patterned" }, { key: "glowing", name: "Glowing" }, { key: "traditional", name: "Traditional" }, { key: "modern", name: "Modern" },
+  { key: "vintage", name: "Vintage" }, { key: "formal", name: "Formal" }, { key: "grand", name: "Grand" }, { key: "satin", name: "Satin" }, { key: "patterned", name: "Patterned" }, { key: "modern", name: "Modern" }, { key: "glowing", name: "Glowing" }, { key: "traditional", name: "Traditional" }, { key: "yours", name: "Painted" },
 ];
 const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 // A fine grain, so a glow looks printed rather than flat.
@@ -886,6 +893,13 @@ export const BACKDROPS: Backdrop[] = [
   { key: "luminous_teal", group: "yours", name: "Glowing teal", file: "/art/backgrounds/luminous-teal-gradient-bg.webp", dark: true, palette: "black_gold", shade: 0.5 },
   { key: "fireworks_blue", group: "yours", name: "Fireworks", file: "/art/backgrounds/royal-blue-celebration-bg.webp", dark: true, palette: "midnight_gold" },
   { key: "festive_teal", group: "yours", name: "Festive baubles", file: "/art/backgrounds/scarlet-festive-party-bg.webp", dark: true, palette: "black_gold" },
+  // Vintage, Formal and Grand (art set 2, 20 Dec 2026): the owner's calm paper, cloth and stone, a light and a deep one of each.
+  { key: "vintage_light", group: "vintage", name: "Ivory letter", file: "/art/backgrounds/vintage-light.webp", dark: false, palette: "walnut_gold" },
+  { key: "vintage_dark", group: "vintage", name: "Oxblood cloth", file: "/art/backgrounds/vintage-dark.webp", dark: true, palette: "ruby_foil" },
+  { key: "formal_light", group: "formal", name: "Cotton paper", file: "/art/backgrounds/formal-light.webp", dark: false, palette: "navy_gold" },
+  { key: "formal_dark", group: "formal", name: "Navy pinstripe", file: "/art/backgrounds/formal-dark.webp", dark: true, palette: "royal_navy_foil" },
+  { key: "grand_light", group: "grand", name: "White marble", file: "/art/backgrounds/grand-light.webp", dark: false, palette: "sage_gold" },
+  { key: "grand_dark", group: "grand", name: "Emerald velvet", file: "/art/backgrounds/grand-dark.webp", dark: true, palette: "emerald_foil" },
   // Satin: deep jewel colours and two light ones, each with a soft light band (8 Dec 2026).
   { key: "sat_emerald", group: "satin", name: "Satin emerald", css: satin("#04120C", "#082B1F", "#0E3B2C", "#1F6B50"), dark: true, palette: "emerald_foil" },
   { key: "sat_ruby", group: "satin", name: "Satin ruby", css: satin("#2A050B", "#5C0C19", "#8E1426", "#B0213A"), dark: true, palette: "ruby_foil" },
@@ -922,17 +936,85 @@ export const BACKDROPS: Backdrop[] = [
 ];
 export const backdropOf = (key: string | null | undefined) => BACKDROPS.find((b) => b.key === key) ?? null;
 // Picture borders and painted backgrounds (owner, 17 Dec 2026: some picture borders should let the background change):
-// a picture border takes only the calm backgrounds drawn in code (Satin, Patterned, Modern), never a picture or one with
-// its own frame, and only on its own kind of paper: a light-only design on light ones, a deep-only design on dark ones.
-export const PICTURE_BACKDROP_GROUPS: BackdropGroup[] = ["satin", "patterned", "modern"];
-export function backdropFits(border: string, b: Backdrop | null | undefined): b is Backdrop {
-  if (!b) return false;
+// a picture border takes only the calm backgrounds (Vintage, Formal, Grand, Satin, Patterned, Modern), never one with a
+// picture or a frame of its own, and only on its own kind of paper: a light-only design on light ones, a deep-only one on dark.
+export const PICTURE_BACKDROP_GROUPS: BackdropGroup[] = ["vintage", "formal", "grand", "satin", "patterned", "modern"];
+// Does this background go with this border?
+const goesWith = (border: string, b: Backdrop): boolean => {
   if (!isStationery(border)) return true;
-  if (!PICTURE_BACKDROP_GROUPS.includes(b.group) || b.frame || b.file) return false;
+  if (!PICTURE_BACKDROP_GROUPS.includes(b.group) || b.frame) return false;
   return lightOnly(border) ? !b.dark : darkOnly(border) ? b.dark : true;
-}
+};
+export const backdropFits = (border: string, b: Backdrop | null | undefined): b is Backdrop => !!b && goesWith(border, b);
 /** The background to draw: none when it does not suit the border. */
 export const backdropFor = (border: string, key: string | null | undefined) => { const b = backdropOf(key); return backdropFits(border, b) ? b : undefined; };
+
+// A choice that doesn't suit the others is faded, says why, and offers a one-tap fix (owner, 20 Dec 2026):
+// never a dead end, and never words that are hard to read. Each returns null when the choice simply fits.
+export type Misfit = {
+  short: string;                 // under the faded choice
+  why: string;                   // in the box that opens when it is tapped
+  use: string;                   // the button that fixes it
+  keep: string;                  // the button that changes nothing
+  next: { border: BorderKey; palette?: string; backdrop: string | undefined };
+};
+const borderName = (key: string) => BORDERS.find((b) => b.key === key)?.name ?? "Your border";
+const paper = (dark: boolean) => (dark ? "dark" : "light");
+const suits = (border: string, dark: boolean) => !(dark ? lightOnly(border) : darkOnly(border));
+
+/** A border that works on this paper (and background), from the ones suggested for this kind of event. */
+export function partnerBorder(kind: string | null, dark: boolean, b?: Backdrop | null): BorderKey {
+  const list = (eventType(kind)?.borders ?? []).filter((k) => !isRetired(k)) as BorderKey[];
+  const order: BorderKey[] = [...(list.includes("olive_arches") ? (["olive_arches"] as BorderKey[]) : []), ...list];
+  return order.find((k) => k !== "none" && suits(k, dark) && (!b || backdropFits(k, b))) ?? "fine_line";
+}
+
+export function backdropMisfit(kind: string | null, border: BorderKey, b: Backdrop): Misfit | null {
+  if (goesWith(border, b)) return null;
+  const keep = `Keep ${borderName(border)}`;
+  if (b.frame || !PICTURE_BACKDROP_GROUPS.includes(b.group)) {
+    const next: BorderKey = b.frame ? "none" : "fine_line";
+    return { short: "Needs a plain border", why: `${borderName(border)} is a painted design, so this background would clash with it.`,
+      use: b.frame ? `Use ${b.name} without the border` : `Use ${b.name} with a plain border`, keep, next: { border: next, palette: b.palette, backdrop: b.key } };
+  }
+  const partner = partnerBorder(kind, b.dark, b);
+  return { short: `Needs a design for ${paper(b.dark)} paper`,
+    why: `${borderName(border)} is painted for ${paper(!b.dark)} paper, so your words would be hard to read on this.`,
+    use: `Use ${b.name} with ${borderName(partner)}`, keep, next: { border: partner, palette: b.palette, backdrop: b.key } };
+}
+
+export function paletteMisfit(kind: string | null, border: BorderKey, backdrop: string | undefined, p: Palette): Misfit | null {
+  const dark = !!p.dark;
+  const bd = backdropFor(border, backdrop);
+  const badBorder = !suits(border, dark);
+  const badBg = !!bd && bd.dark !== dark;
+  if (!badBorder && !badBg) return null;
+  const partner = badBorder ? partnerBorder(kind, dark) : border;
+  const nextBg = badBg || (bd && !backdropFits(partner, bd)) ? undefined : backdrop;
+  return { short: badBorder ? `Needs a design for ${paper(dark)} paper` : "Hard to read on your background",
+    why: badBorder ? `${borderName(border)} is painted for ${paper(!dark)} paper, so these colours would be hard to read on it.`
+      : "These colours would be hard to read on your background.",
+    use: badBorder ? `Use ${p.name} with ${borderName(partner)}` : `Use ${p.name} without the background`,
+    keep: "Keep my colours", next: { border: partner, palette: p.key, backdrop: nextBg } };
+}
+
+/** `dark`: whether the card is on dark paper now. */
+export function borderMisfit(kind: string | null, border: BorderKey, dark: boolean, backdrop: string | undefined, to: BorderKey): Misfit | null {
+  const bd = backdropFor(border, backdrop);
+  const badColours = !suits(to, dark);
+  const badBg = !!bd && !backdropFits(to, bd);
+  if (!badColours && !badBg) return null;
+  const toDark = darkOnly(to);
+  const own = eventType(kind)?.palette;
+  const palette = !badColours ? undefined : toDark ? "dhaka_slate" : own && !PALETTES.find((x) => x.key === own)?.dark ? own : "heirloom_ivory";
+  // a background that no longer suits the border or the new colours goes
+  const nextBg = badBg || (badColours && bd && bd.dark !== toDark) ? undefined : backdrop;
+  return { short: badColours ? `Made for ${paper(toDark)} paper` : "Not with your background",
+    why: badColours ? `${borderName(to)} is painted for ${paper(toDark)} paper, so it needs ${paper(toDark)} colours.`
+      : `${borderName(to)} brings its own picture, so your background would clash with it.`,
+    use: badColours ? `Use it with ${paper(toDark)} colours` : "Use it without the background",
+    keep: `Keep ${borderName(border)}`, next: { border: to, palette, backdrop: nextBg } };
+}
 export const backdropImage = (b: Backdrop) => b.css ?? `url(${b.file})`;
 
 // Music that plays, round and round, once a guest taps to open the invitation

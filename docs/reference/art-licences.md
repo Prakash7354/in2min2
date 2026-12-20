@@ -29,3 +29,5 @@ Painted example photos on the gallery cards (`images/photos/painted/`: `bride-gr
 - **football-premium-001.jpeg** (sport, `images/borders/sport/`): Nano Banana, owner's paid Gemini Pro, 17 Dec 2026; used as the Gold trophy border.
 
 Wreaths round the round photo (`images/photos/painted/wreath-branch-001-white-rose.jpeg`, `002-marigold`, `003-holly`, `004-forget-me-not`; made into `public/art/wreath/*.webp` by `scripts/art/wreath-branches.mjs`): Nano Banana in the owner's paid Gemini Pro, 18 Dec 2026, owner.
+
+Art set 2 (`images/borders/set2/` and `images/backgrounds/`; prompts in `docs/NANO-BANANA-PROMPTS-2.md`): Nano Banana in the owner's paid Gemini Pro, 20 Dec 2026, owner. Used so far: `boho-001.jpeg` (Pampas and roses), `modern-001.jpeg` (Olive arches), `tropical-001.jpeg` (Tropical orchids), `pressed-001.jpeg` (Pressed flowers), `mediterranean-001.jpeg` (Lemons and tiles), made into `public/art/frames/` by `scripts/art/picture-frames.mjs`; and the six backgrounds `{vintage,formal,grand}-{light,dark}-001.jpeg`, made into `public/art/backgrounds/*.webp`.

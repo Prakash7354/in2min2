@@ -4,31 +4,32 @@
 // (photos, colours, border, letters, and the rest), each shown on the
 // host's own card. Suggestions for this kind of event come first.
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import EventView from "@/components/event/event-view";
 import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, backdropFits, backdropFor, BORDERS, pickableBorders, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, centredShape, isStationery, lightOnly, darkOnly, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits, WREATHS, wreathOf, type PhotoRing,
+  BACKDROP_GROUPS, BACKDROPS, backdropFor, backdropImage, backdropMisfit, borderMisfit, paletteFor, paletteMisfit, type BorderKey, type Misfit, BORDERS, pickableBorders, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, centredShape, isStationery, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits, WREATHS, wreathOf, type PhotoRing,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
 } from "@/lib/catalog";
-import { EDGE_PHOTO_STYLES, toViewData } from "@/lib/draft";
+import { EDGE_PHOTO_STYLES, toViewData, type Draft } from "@/lib/draft";
 import { envelopeFrom, envelopeTo, monogram } from "@/lib/event-view";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "../context";
 import { PhotoSlots } from "../photo-slots";
-import { applyLook, currentLook, looksFor, looksFromWorn } from "../kinds";
+import { applyLook, currentLook, looksFor, looksFromWorn, recommendedFor, type Look } from "../kinds";
 import { PanelShell } from "../panels";
-import { Chips, Note, Row, Section, Toggle } from "../ui";
+import { Chips, Note, Row, Section, Sheet, Toggle } from "../ui";
 
 type Tab = "looks" | "photos" | "colours" | "background" | "border" | "letters" | "envelope" | "more";
 const TABS: { key: Tab; label: string; icon: IconName }[] = [
   { key: "looks", label: "Looks", icon: "layout" }, { key: "photos", label: "Photos", icon: "image" }, { key: "colours", label: "Colours", icon: "palette" },
   { key: "background", label: "Background", icon: "images" }, { key: "border", label: "Border", icon: "frame" }, { key: "letters", label: "Letters", icon: "type" },
-  { key: "envelope", label: "Envelope & music", icon: "envelope" }, { key: "more", label: "More", icon: "plus" },
+  { key: "envelope", label: "Envelope & music", icon: "envelope" }, { key: "more", label: "Animation", icon: "sparkle" },
 ];
 
 // Which part to open on next time (Day plan › Welcome opens "photos").
@@ -36,24 +37,104 @@ let startTab: Tab = "looks";
 export function lookAtPhotos() { startTab = "photos"; }
 export function lookAt(tab: "photos" | "envelope") { startTab = tab; }
 
+// ── Never a dead end (owner, 20 Dec 2026) ──
+// A choice that doesn't suit is faded with a reason; tapping it offers a one-tap fix. Whenever one tap changes
+// more than the thing tapped, a bar says what changed, with Undo.
+type Ask = { title: string; why: string; use: string; keep: string; run: () => void };
+type Changes = { apply: (patch: Partial<Draft>, asked: string) => void; ask: (a: Ask) => void };
+const ChangeContext = createContext<Changes>({ apply: () => {}, ask: () => {} });
+const PARTS: [keyof Draft, string][] = [["backdrop", "background"], ["border", "border"], ["palette", "colours"], ["textStyle", "lettering"],
+  ["template", "layout"], ["photoStyle", "photo shape"], ["photoRing", "photo effect"], ["envShape", "envelope"], ["envColour", "envelope"]];
+const inWords = (list: string[]) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`);
+// The look's own fields, so choosing a complete card never touches the host's words or photos.
+const lookPatch = (d: Draft, l: Look): Partial<Draft> => {
+  const next = applyLook(d, l);
+  return { palette: next.palette, border: next.border, textStyle: next.textStyle, template: next.template, photoStyle: next.photoStyle,
+    photoRing: next.photoRing, envShape: next.envShape, envColour: next.envColour, backdrop: next.backdrop };
+};
+// Is the card wearing this design? (colours, border and background: what a guest would notice)
+const wearing = (d: Draft, l: Look) => l.palette === d.palette && l.border === d.border && l.backdrop === backdropFor(d.border, d.backdrop)?.key;
+const misfitAsk = (title: string, m: Misfit, run: () => void): Ask => ({ title, why: m.why, use: m.use, keep: m.keep, run });
+// which recommended card was chosen last, for "Back to recommended"
+let lastPick = 0;
+const rememberPick = (i: number) => { lastPick = i; };
+
+// The phone's own Back closes the box, instead of leaving the screen.
+function useBackCloses(open: boolean, close: () => void) {
+  const closeRef = useRef(close);
+  useEffect(() => { closeRef.current = close; }, [close]);
+  useEffect(() => {
+    if (!open) return;
+    window.history.pushState({ ...(window.history.state ?? {}), ask: true }, "");
+    const pop = () => closeRef.current();
+    window.addEventListener("popstate", pop);
+    return () => {
+      window.removeEventListener("popstate", pop);
+      if ((window.history.state as { ask?: boolean } | null)?.ask) window.history.back();
+    };
+  }, [open]);
+}
+
 export function LookPanel() {
+  const { d, update } = useB2();
   const [tab, setTab] = useState<Tab>(() => { const t = startTab; startTab = "looks"; return t; });
+  const [changed, setChanged] = useState<{ words: string; before: Partial<Draft> } | null>(null);
+  const [asking, setAsking] = useState<Ask | null>(null);
+  useBackCloses(!!asking, () => setAsking(null));
+  const apply = (patch: Partial<Draft>, asked: string) => {
+    const keys = (Object.keys(patch) as (keyof Draft)[]).filter((k) => (patch[k] || "") !== (d[k] || ""));
+    const parts = [...new Set(PARTS.filter(([k]) => keys.includes(k)).map(([, word]) => word))];
+    update((x) => ({ ...x, ...patch }));
+    setChanged(parts.some((p) => p !== asked)
+      ? { words: asked === "design" ? "the whole design" : inWords(parts), before: Object.fromEntries(keys.map((k) => [k, d[k]])) as Partial<Draft> }
+      : null);
+  };
+  const undo = () => { if (changed) update((x) => ({ ...x, ...changed.before })); setChanged(null); };
+  const picks = recommendedFor(d.eventType);
+  const pinned = tab !== "looks" && tab !== "envelope";
+  const offBack = (tab === "colours" || tab === "background" || tab === "border") && !picks.some((p) => wearing(d, p.look));
+  const bar = changed && (
+    <div className="b2-changed" role="status">
+      <span>Changed: <strong>{changed.words}</strong></span>
+      <button type="button" onClick={undo}><Icon name="undo" className="" />Undo</button>
+    </div>
+  );
+  const root = typeof document === "undefined" ? null : document.getElementById("b2");
   return (
-    <PanelShell icon="palette" title="The look" bare>
-      {/* Every part in view; then a small card that stays at the top and changes as you tap (18 Dec 2026). */}
-      <div className="b2-tabs">
-        <Chips label="Which part" small value={tab} options={TABS} onChange={(t) => t && setTab(t)} />
-      </div>
-      {tab !== "looks" && tab !== "envelope" && <div className="b2-lookpin"><Pinned photo={tab === "photos"} /></div>}
-      {tab === "looks" && <Looks />}
-      {tab === "photos" && <Photos />}
-      {tab === "colours" && <><Colours /><Shading /></>}
-      {tab === "background" && <Backgrounds />}
-      {tab === "border" && <Borders />}
-      {tab === "letters" && <Letters />}
-      {tab === "envelope" && <Music />}
-      {tab === "more" && <More />}
-    </PanelShell>
+    <ChangeContext.Provider value={{ apply, ask: setAsking }}>
+      <PanelShell icon="palette" title="The look" bare>
+        {/* Every part in view; then a small card that stays at the top and changes as you tap (18 Dec 2026). */}
+        <div className="b2-tabs">
+          <Chips label="Which part" small value={tab} options={TABS} onChange={(t) => { if (t) { setTab(t); setChanged(null); } }} />
+        </div>
+        {pinned && <div className="b2-lookpin">{bar}<Pinned photo={tab === "photos"} /></div>}
+        {!pinned && bar}
+        {offBack && (
+          <button type="button" className="b2-btn b2-quiet" onClick={() => apply(lookPatch(d, picks[lastPick].look), "design")}>
+            <Icon name="undo" className="" />Back to recommended
+          </button>
+        )}
+        {tab === "looks" && <Looks />}
+        {tab === "photos" && <Photos />}
+        {tab === "colours" && <><Colours /><Shading /></>}
+        {tab === "background" && <Backgrounds />}
+        {tab === "border" && <Borders />}
+        {tab === "letters" && <Letters />}
+        {tab === "envelope" && <Music />}
+        {tab === "more" && <Animation />}
+      </PanelShell>
+      {root && createPortal(
+        <Sheet open={!!asking} title={asking?.title ?? ""} onClose={() => setAsking(null)}>
+          {asking && (
+            <>
+              <p>{asking.why}</p>
+              <button type="button" className="b2-btn b2-primary b2-block" onClick={() => { asking.run(); setAsking(null); }}><Icon name="check" className="" />{asking.use}</button>
+              <button type="button" className="b2-btn b2-secondary b2-block" onClick={() => setAsking(null)}>{asking.keep}</button>
+              <p className="b2-small b2-tip"><Icon name="info" className="" />Your photos, words and date stay as they are.</p>
+            </>
+          )}
+        </Sheet>, root)}
+    </ChangeContext.Provider>
   );
 }
 
@@ -101,6 +182,7 @@ function ShapePicture({ shape, cover, initials, wreath }: { shape: Shape; cover:
 
 function PhotoShapes() {
   const { d, update } = useB2();
+  const { apply, ask } = useContext(ChangeContext);
   const memorial = !!eventType(d.eventType)?.sensitive;
   const painted = isStationery(d.border);
   const flowers = WREATHS.filter((w) => !memorial || w.quiet);
@@ -112,27 +194,26 @@ function PhotoShapes() {
     ? { ...x, photoStyle: "circle", photoRing: ring ?? wreathOf(x.photoRing)?.key ?? "wreath_rose" }
     // A wreath only goes with its own shape, so another shape takes it off.
     : { ...x, photoStyle: k, photoRing: wreathOf(x.photoRing) ? "" : x.photoRing }));
-  const tiles = SHAPE_TILES.filter((t) => !painted || !EDGE_PHOTO_STYLES.includes(t.key));
+  // A painted border has its art at the edges: edge-to-edge photos and wreaths are faded, with a one-tap way there.
+  const blocked = (k: Shape) => painted && (k === "wreath" || EDGE_PHOTO_STYLES.includes(k));
+  const tap = (k: Shape, name: string) => (blocked(k)
+    ? ask({ title: `${name} needs a plain border`, why: "Your painted border has its own art round the edges, so there’s no room for this shape.",
+        use: `Use ${name} with a plain border`, keep: "Keep my painted border",
+        run: () => apply({ border: "fine_line", photoStyle: k === "wreath" ? "circle" : k,
+          photoRing: k === "wreath" ? wreathOf(d.photoRing)?.key ?? "wreath_rose" : wreathOf(d.photoRing) ? "" : d.photoRing }, "photo shape") })
+    : pick(k));
   return (
     <Section icon="image" title="Photo shape">
       <div className="b2-shapes" role="radiogroup" aria-label="Photo shape">
-        {tiles.map((t) => (
+        {SHAPE_TILES.map((t) => (
           <button key={t.key} type="button" role="radio" aria-checked={current === t.key} className="b2-shapepick"
-            disabled={t.key === "wreath" && painted} onClick={() => pick(t.key)}>
+            data-dim={blocked(t.key) ? "" : undefined} onClick={() => tap(t.key, t.name)}>
             <ShapePicture shape={t.key} cover={d.cover} initials={initials} wreath={t.key === "wreath" ? (worn ?? flowers[0]).art : undefined} />
             <span>{t.name}</span>
           </button>
         ))}
       </div>
-      {painted && (
-        <>
-          <p className="b2-small b2-tip"><Icon name="info" className="" />Your painted border has its own flowers, so there’s no room for a wreath.</p>
-          <button type="button" className="b2-btn b2-secondary b2-block b2-btn-sm"
-            onClick={() => update((x) => ({ ...x, border: "fine_line", photoStyle: "circle", photoRing: wreathOf(x.photoRing)?.key ?? "wreath_rose" }))}>
-            <Icon name="flower" className="" />Use a plain border and a wreath
-          </button>
-        </>
-      )}
+      {painted && <p className="b2-small b2-tip"><Icon name="info" className="" />Faded shapes need a plain border. Tap one to see.</p>}
       {current === "wreath" && (
         <div className="b2-field">
           <span className="b2-label">Which flowers</span>
@@ -153,8 +234,57 @@ function PhotoShapes() {
 
 const RING_ICON: Record<string, IconName> = { glow: "sun", ripple: "ripple", balloons: "balloon", sparkle: "star", hearts: "heart", confetti: "sparkle" };
 
+// A whole card shrunk to fit its box, so the two sit side by side whatever the words.
+function FitCard({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLSpanElement>(null);
+  const card = useRef<HTMLSpanElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const fit = () => { if (box.current && card.current?.offsetHeight) setScale(Math.min(1, box.current.clientHeight / card.current.offsetHeight)); };
+    const ro = new ResizeObserver(fit);
+    if (box.current) ro.observe(box.current);
+    if (card.current) ro.observe(card.current);
+    return () => ro.disconnect();
+  }, []);
+  return <span ref={box} className="b2-design-view" aria-hidden="true"><span ref={card} style={{ scale: String(scale) }}>{children}</span></span>;
+}
+
+const KIND_WORD: Record<string, string> = { christmas: "Christmas", "new-year": "New Year", pasni: "Pasni", lhosar: "Lhosar", bratabandha: "Bratabandha" };
+
 function Looks() {
-  const { d, update, now, say } = useB2();
+  const { d, now } = useB2();
+  const { apply } = useContext(ChangeContext);
+  const [more, setMore] = useState(false);
+  const t = eventType(d.eventType);
+  const picks = recommendedFor(d.eventType);
+  const on = picks.findIndex((p) => wearing(d, p.look));
+  const use = (i: number) => { rememberPick(i); if (on !== i) apply(lookPatch(d, picks[i].look), "design"); };
+  return (
+    <>
+      <h2 className="b2-title b2-picktitle">{t?.sensitive ? "Two we’d suggest" : t ? `Two we’d pick for your ${KIND_WORD[t.key] ?? t.label.toLowerCase()}` : "Two we’d pick for you"}</h2>
+      <div className="b2-two" role="radiogroup" aria-label="Two we’d pick">
+        {picks.map((p, i) => (
+          <button key={p.look.key} type="button" role="radio" aria-checked={on === i} className="b2-design" onClick={() => use(i)}>
+            <FitCard><EventView data={toViewData(applyLook(d, p.look))} view="card" now={now} thumb /></FitCard>
+            <strong>{p.look.name}</strong>
+            <small>{p.note}</small>
+          </button>
+        ))}
+      </div>
+      {on < 0 && <p className="b2-small b2-tip"><Icon name="info" className="" />You’re using your own mix. Tap a card to change it.</p>}
+      <button type="button" className="b2-btn b2-secondary b2-block" aria-expanded={more} onClick={() => setMore((v) => !v)}>
+        <Icon name="layout" className="" />{more ? "Hide the other designs" : "See more designs"}
+      </button>
+      {more && <Deck />}
+      <p className="b2-small b2-tip"><Icon name="info" className="" />Or change one part with the buttons above.</p>
+    </>
+  );
+}
+
+// Every complete look, to swipe through.
+function Deck() {
+  const { d, now, say } = useB2();
+  const { apply } = useContext(ChangeContext);
   const [looks] = useState(() => looksFromWorn(d));   // fixed while choosing, so no card jumps
   const on = currentLook(d) ?? (looks[0].key === "yours" && looks[0].palette === d.palette && looks[0].border === d.border ? "yours" : null);
   const [active, setActive] = useState(0);
@@ -166,7 +296,7 @@ function Looks() {
     const w = card ? card.offsetWidth + 16 : el.clientWidth;
     setActive(Math.max(0, Math.min(looks.length - 1, Math.round(el.scrollLeft / w))));
   };
-  const use = (i: number) => { update((x) => applyLook(x, looks[i])); say(`Look: ${looks[i].name}.`); };
+  const use = (i: number) => { apply(lookPatch(d, looks[i]), "design"); say(`Look: ${looks[i].name}.`); };
   return (
     <>
       <div className="b2-deck" ref={deck} onScroll={onScroll}>
@@ -189,6 +319,7 @@ function Looks() {
 
 function Photos() {
   const { d, update } = useB2();
+  const { apply, ask } = useContext(ChangeContext);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const more = d.moreCovers ?? [];
@@ -260,7 +391,7 @@ function Photos() {
                 <span className="b2-label">How they change</span>
                 <Chips label="How the photos change" small value={d.heroMotion ?? "zoomin"} options={HERO_MOTIONS.map((m) => ({ key: m.key, label: m.name }))}
                   onChange={(k) => k && update((x) => ({ ...x, heroMotion: k as HeroMotion }))} />
-                {!d.motion && <Note tone="warn">Turn on <strong>Gentle movement</strong> (under More) to show them all. Until then, only the main photo shows.</Note>}
+                {!d.motion && <Note tone="warn">Turn on <strong>Animation</strong> (the Animation button above) to show them all. Until then, only the main photo shows.</Note>}
               </div>
             )}
             {/* A round photo is always filled, so there's nothing to choose. */}
@@ -287,11 +418,18 @@ function Photos() {
           return (
             <>
               <Chips label="Around the photo" small value={cur && rings.some((r) => r.key === cur) ? cur : ""}
-                options={[{ key: "", label: "None", icon: "close" as IconName }, ...rings.map((r) => ({ key: r.key, label: r.name, icon: RING_ICON[r.key], disabled: !ringFits(r.key, centredShape(d.photoStyle, d.border)) }))]}
-                onChange={(k) => update((x) => ({ ...x, photoRing: k ?? "" }))} />
+                options={[{ key: "", label: "None", icon: "close" as IconName }, ...rings.map((r) => ({ key: r.key, label: r.name, icon: RING_ICON[r.key], dim: !ringFits(r.key, centredShape(d.photoStyle, d.border)) }))]}
+                onChange={(k) => {
+                  const info = PHOTO_RINGS.find((r) => r.key === k);
+                  if (!info || ringFits(info.key, centredShape(d.photoStyle, d.border))) return update((x) => ({ ...x, photoRing: k ?? "" }));
+                  const to = info.shapes.find((s) => !isStationery(d.border) || !EDGE_PHOTO_STYLES.includes(s)) ?? "arch";
+                  const toName = PHOTO_STYLES.find((p) => p.key === to)?.name ?? "Arch";
+                  ask({ title: `${info.name} needs another photo shape`, why: `It isn’t shown round the ${shape} shape.`, use: `Use it with the ${toName} shape`,
+                    keep: `Keep the ${shape} shape`, run: () => apply({ photoStyle: to, photoRing: info.key }, "photo effect") });
+                }} />
               <p className="b2-small">{curInfo ? curInfo.line : "Nothing moving round the photo."}
                 {curInfo && !ringFits(curInfo.key, centredShape(d.photoStyle, d.border)) && ` It isn't shown with the ${shape} shape: pick another photo style (${curInfo.shapes.map((k) => PHOTO_STYLES.find((p) => p.key === k)?.name).join(", ")}) or another effect.`}
-                {someGrey && ` Greyed ones don't suit the ${shape} shape.`}</p>
+                {someGrey && ` Faded ones need another photo shape. Tap one to see.`}</p>
             </>
           );
         })()}
@@ -302,40 +440,55 @@ function Photos() {
 
 function Colours() {
   const { d, update } = useB2();
+  const { apply, ask } = useContext(ChangeContext);
   const [all, setAll] = useState(false);
   const t = eventType(d.eventType);
-  const bd = backdropFor(d.border, d.backdrop);
-  // Suggested: this kind's own colours, those in its looks, and the popular ones.
-  const picks = [...new Set([t?.palette, ...looksFor(d.eventType).map((l) => l.palette), ...PALETTES.filter((p) => p.tag === "popular").map((p) => p.key), ...PALETTES.filter((p) => p.family === "Luxe").slice(0, 4).map((p) => p.key), d.palette])]
-    .filter(Boolean).slice(0, 13) as string[];
-  const swatch = (key: string) => {
-    const p = PALETTES.find((x) => x.key === key);
-    if (!p) return null;
-    if (bd && !!p.dark !== bd.dark && d.palette !== p.key) return null;
-    if (lightOnly(d.border) && p.dark && d.palette !== p.key) return null;   // this border is drawn for light paper
-    if (darkOnly(d.border) && !p.dark && d.palette !== p.key) return null;    // and this one for deep colours
+  const border = d.border as BorderKey;
+  const misfit = (p: (typeof PALETTES)[number]) => (d.palette === p.key ? null : paletteMisfit(d.eventType, border, d.backdrop, p));
+  // Suggested: this kind's own colours, those in its looks, and the popular ones. Those that suit come first.
+  const picks = ([...new Set([t?.palette, ...looksFor(d.eventType).map((l) => l.palette), ...PALETTES.filter((p) => p.tag === "popular").map((p) => p.key), ...PALETTES.filter((p) => p.family === "Luxe").slice(0, 4).map((p) => p.key), d.palette])]
+    .map((key) => PALETTES.find((p) => p.key === key)).filter(Boolean) as (typeof PALETTES)[number][]);
+  // twelve that suit (the chosen one always among them), then up to three faded ones, so they can be seen
+  const fitting = picks.filter((p) => !misfit(p));
+  const first = fitting.slice(0, 12);
+  const worn = fitting.find((p) => p.key === d.palette);
+  if (worn && !first.includes(worn)) first[first.length - 1] = worn;
+  const suggested = [...first, ...picks.filter((p) => misfit(p)).slice(0, 3)];
+  const swatch = (p: (typeof PALETTES)[number]) => {
+    const m = misfit(p);
     return (
-      <button key={p.key} type="button" role="radio" aria-checked={d.palette === p.key} className="b2-palette" onClick={() => update((x) => ({ ...x, palette: p.key, wash: p.wash ?? x.wash }))}>
+      <button key={p.key} type="button" role="radio" aria-checked={d.palette === p.key} className="b2-palette" data-dim={m ? "" : undefined}
+        onClick={() => {
+          if (!m) return apply({ palette: p.key, wash: p.wash ?? d.wash }, "colours");
+          ask(misfitAsk(`${p.name} needs one more change`, m, () => apply({ ...m.next, wash: p.wash ?? d.wash }, "colours")));
+        }}>
         <span className="b2-palette-sw" style={{ background: p.gradient ?? `linear-gradient(135deg, ${p.main} 0 50%, ${p.accent} 50% 75%, ${p.soft} 75%)` }} aria-hidden="true" />
         <span>{p.name}</span>
       </button>
     );
   };
+  // Your own colour is light paper with your colour on it: whatever can't take that goes, with Undo.
+  const own = (color: string) => {
+    const m = paletteMisfit(d.eventType, border, d.backdrop, paletteFor("custom", color));
+    if (m) apply({ ...m.next, palette: "custom", customColor: color }, "colours");
+    else update((x) => ({ ...x, customColor: color, palette: "custom" }));
+  };
   return (
     <Section icon="palette" title="Colours" line="Every set is checked so the words stay easy to read.">
+      {(all ? PALETTES : suggested).some(misfit) && <p className="b2-small b2-tip"><Icon name="info" className="" />Faded colours don’t suit your design. Tap one to see the fix.</p>}
       {!all ? (
-        <div className="b2-palettes" role="radiogroup" aria-label="Suggested colours">{picks.map(swatch)}</div>
+        <div className="b2-palettes" role="radiogroup" aria-label="Suggested colours">{suggested.map(swatch)}</div>
       ) : PALETTE_FAMILIES.map((family) => (
         <div key={family} style={{ display: "grid", gap: 8 }}>
           <p className="b2-kicker">{family === "in2min2" ? "in2min2 colours" : family}</p>
-          <div className="b2-palettes" role="radiogroup" aria-label={`${family} colours`}>{PALETTES.filter((p) => p.family === family).map((p) => swatch(p.key))}</div>
+          <div className="b2-palettes" role="radiogroup" aria-label={`${family} colours`}>{PALETTES.filter((p) => p.family === family).map(swatch)}</div>
         </div>
       ))}
       <label className="b2-row" style={{ cursor: "pointer" }}>
         <span className="b2-ico" style={{ background: d.customColor }} aria-hidden="true" />
         <span className="b2-grow"><strong>Your own colour{d.palette === "custom" ? " ✓" : ""}</strong><small>The text colour is picked for you</small></span>
         <input type="color" value={d.customColor} aria-label="Your own colour" className="b2-colour"
-          onChange={(e) => update((x) => ({ ...x, customColor: e.target.value, palette: "custom" }))} onClick={() => update((x) => ({ ...x, palette: "custom" }))} />
+          onChange={(e) => own(e.target.value)} onClick={() => { if (d.palette !== "custom") own(d.customColor); }} />
       </label>
       <button type="button" className="b2-btn b2-quiet" onClick={() => setAll((v) => !v)}><Icon name="palette" className="" />{all ? "Show only the suggestions" : `Show all ${PALETTES.length} colour sets`}</button>
     </Section>
@@ -362,56 +515,52 @@ function Shading() {
   );
 }
 
-// Painted backgrounds (owner, 19 Nov 2026). Picking one also picks letter
-// colours that read well on it; the three with a frame painted in drop the
-// border so the two don't clash.
+// Backgrounds (owner, 19 Nov 2026; as swatches under the little card, 20 Dec 2026). Picking one also picks
+// letter colours that read well on it; the three with a frame painted in drop the border so the two don't clash.
 function Backgrounds() {
-  const { d, update, now, say } = useB2();
-  const data = toViewData(d);
+  const { d } = useB2();
+  const { apply, ask } = useContext(ChangeContext);
   const sensitive = !!eventType(d.eventType)?.sensitive;
-  const picture = isStationery(d.border);
-  const fits = BACKDROPS.filter((b) => backdropFits(d.border, b));
-  if (picture && !fits.length) return (
-    <Section icon="image" title="Background" line="This design is painted on its own paper, so it keeps its own background. To use a painted background, pick a simpler border first." >
-      <Note>Painted designs bring their own background so the words always read well.</Note>
-    </Section>
-  );
+  const border = d.border as BorderKey;
+  const current = backdropFor(d.border, d.backdrop)?.key;
+  const faded = BACKDROPS.some((b) => backdropMisfit(d.eventType, border, b));
   return (
-    <Section icon="image" title="Background" line={picture
-      ? "This design's picture sits on your background. Only the calm ones that suit it are shown, so the picture and the words stay clear."
-      : "A painted background behind your words. The colours change to suit it; you can still change them after."}>
-      {sensitive && <Note>These are bright and festive. For a memorial, a plain background is usually kinder.</Note>}
-      <div className="b2-cardgrid" role="radiogroup" aria-label="Background">
-        <button type="button" role="radio" aria-checked={!backdropFor(d.border, d.backdrop)} className="b2-cardpick" onClick={() => update((x) => ({ ...x, backdrop: undefined }))}>
-          <span className="b2-cardpick-view" aria-hidden="true"><EventView data={{ ...data, backdrop: null }} view="card" now={now} thumb /></span>
+    <Section icon="image" title="Background" line="Behind your words. The colours change to suit it; you can still change them after.">
+      {sensitive && <Note>Some of these are bright and festive. For a memorial, a plain background is usually kinder.</Note>}
+      {faded && <p className="b2-small b2-tip"><Icon name="info" className="" />Faded ones don’t suit your border. Tap one to see the fix.</p>}
+      <div className="b2-bgtiles" role="radiogroup" aria-label="No background">
+        <button type="button" role="radio" aria-checked={!current} className="b2-bgtile" onClick={() => apply({ backdrop: undefined }, "background")}>
+          <i aria-hidden="true" />
           <span>None</span>
         </button>
       </div>
-      {BACKDROP_GROUPS.filter((g) => fits.some((b) => b.group === g.key)).map((g) => (
-      <div key={g.key} style={{ display: "grid", gap: 10 }}>
-      <span className="b2-label">{g.name}</span>
-      <div className="b2-cardgrid" role="radiogroup" aria-label={`${g.name} backgrounds`}>
-        {fits.filter((b) => b.group === g.key).map((b) => (
-          <button key={b.key} type="button" role="radio" aria-checked={d.backdrop === b.key} className="b2-cardpick"
-            onClick={() => {
-              update((x) => ({ ...x, backdrop: b.key, palette: b.palette, border: b.frame ? "none" : x.border }));
-              if (b.frame && d.border !== "none") say("This one has its own frame, so the border is off.");
-            }}>
-            <span className="b2-cardpick-view" aria-hidden="true">
-              <EventView data={{ ...data, backdrop: b.key, palette: toViewData({ ...d, palette: b.palette }).palette, border: b.frame ? "none" : data.border }} view="card" now={now} thumb />
-            </span>
-            <span>{b.name}</span>
-          </button>
-        ))}
-      </div>
-      </div>
+      {BACKDROP_GROUPS.map((g) => (
+        <div key={g.key} style={{ display: "grid", gap: 10 }}>
+          <span className="b2-label">{g.name}</span>
+          <div className="b2-bgtiles" role="radiogroup" aria-label={`${g.name} backgrounds`}>
+            {BACKDROPS.filter((b) => b.group === g.key).map((b) => {
+              const m = backdropMisfit(d.eventType, border, b);
+              return (
+                <button key={b.key} type="button" role="radio" aria-checked={current === b.key} className="b2-bgtile" data-dim={m ? "" : undefined}
+                  onClick={() => (m
+                    ? ask(misfitAsk(`${b.name} needs one more change`, m, () => apply(m.next, "background")))
+                    : apply({ backdrop: b.key, palette: b.palette, border: b.frame ? "none" : d.border }, "background"))}>
+                  <i aria-hidden="true" style={{ background: b.css ? backdropImage(b) : `${backdropImage(b)} center / cover` }} />
+                  <span>{b.name}</span>
+                  {m && <small>{m.short}</small>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       ))}
     </Section>
   );
 }
 
 function Borders() {
-  const { d, update, now } = useB2();
+  const { d, now } = useB2();
+  const { apply, ask } = useContext(ChangeContext);
   const [all, setAll] = useState(false);
   const t = eventType(d.eventType);
   const suggested = t?.borders ?? ["none"];
@@ -420,19 +569,31 @@ function Borders() {
   // "Show all" adds the rest underneath, so you don't lose your place.
   const shown = all ? [...first, ...pickableBorders(d.border).filter((b) => !first.includes(b))] : first;
   const data = toViewData(d);
+  const dark = !!data.palette.dark;
+  const misfit = (key: BorderKey) => (d.border === key ? null : borderMisfit(d.eventType, d.border as BorderKey, dark, d.backdrop, key));
   return (
     <Section icon="frame" title="Border" line={all ? "Every border takes your colours." : `Suggested for ${t ? t.label.toLowerCase() : "your event"}. Each takes your colours.`}>
+      {shown.some((b) => misfit(b.key)) && <p className="b2-small b2-tip"><Icon name="info" className="" />Faded borders don’t suit your colours or background. Tap one to see the fix.</p>}
       <div className="b2-cardgrid" role="radiogroup" aria-label="Border">
-        {shown.map((b) => (
-          <button key={b.key} type="button" role="radio" aria-checked={d.border === b.key} className="b2-cardpick" onClick={() => update((x) => ({ ...x, border: b.key }))}>
-            <span className="b2-cardpick-view" aria-hidden="true"><EventView data={{ ...data, border: b.key }} view="card" now={now} thumb /></span>
-            <span className="b2-cardpick-label">
-              {b.name}
-              {/* a mark only: nothing is locked until payments start (owner, 3 Dec 2026) */}
-              {b.premium && <span className="b2-crown" role="img" aria-label="Premium" title="Premium"><Icon name="crown" className="" /></span>}
-            </span>
-          </button>
-        ))}
+        {shown.map((b) => {
+          const m = misfit(b.key);
+          // a faded one is pictured as it would be after the fix, so the border itself can be seen
+          const view = m ? toViewData({ ...d, border: m.next.border, palette: m.next.palette ?? d.palette, backdrop: m.next.backdrop }) : { ...data, border: b.key };
+          return (
+            <button key={b.key} type="button" role="radio" aria-checked={d.border === b.key} className="b2-cardpick" data-dim={m ? "" : undefined}
+              onClick={() => (m
+                ? ask(misfitAsk(`${b.name} needs one more change`, m, () => apply({ border: m.next.border, backdrop: m.next.backdrop, ...(m.next.palette ? { palette: m.next.palette } : {}) }, "border")))
+                : apply({ border: b.key }, "border"))}>
+              <span className="b2-cardpick-view" aria-hidden="true"><EventView data={view} view="card" now={now} thumb /></span>
+              <span className="b2-cardpick-label">
+                {b.name}
+                {/* a mark only: nothing is locked until payments start (owner, 3 Dec 2026) */}
+                {b.premium && <span className="b2-crown" role="img" aria-label="Premium" title="Premium"><Icon name="crown" className="" /></span>}
+              </span>
+              {m && <small>{m.short}</small>}
+            </button>
+          );
+        })}
       </div>
       <button type="button" className="b2-btn b2-quiet" onClick={() => setAll((v) => !v)}><Icon name="frame" className="" />{all ? "Show only the suggestions" : `Show all ${BORDERS.length} borders`}</button>
     </Section>
@@ -468,17 +629,17 @@ function Letters() {
   );
 }
 
-function More() {
+function Animation() {
   const { d, update } = useB2();
   const sensitive = !!eventType(d.eventType)?.sensitive;
   return (
-    <Section icon="sparkle" title="Movement">
-      <Toggle label="Gentle movement" line="A slow zoom on the photo and a few small moments. Phones set to reduce motion never see it."
+    <Section icon="sparkle" title="Animation" line="Your invitation comes gently to life. Phones set to reduce motion never see it.">
+      <Toggle label="Animation on" line="A slow zoom on the photo and a few small moments"
         checked={d.motion} onChange={(v) => update((x) => ({ ...x, motion: v }))} />
       {d.motion && !sensitive && (
         <div className="b2-field">
-          <span className="b2-label">Moving effect</span>
-          <Chips label="Moving effect" small value={d.effect} options={EFFECTS.map((f) => ({ key: f.key, label: f.name }))}
+          <span className="b2-label">Falling over the page</span>
+          <Chips label="Falling over the page" small value={d.effect} options={EFFECTS.map((f) => ({ key: f.key, label: f.name }))}
             onChange={(k) => k && update((x) => ({ ...x, effect: k as EffectKey }))} />
           <span className="b2-small">{EFFECTS.find((f) => f.key === d.effect)?.line}. It falls over the top of the page for about half a minute; see it in the full-screen preview.</span>
         </div>
