@@ -5,6 +5,7 @@
 
 import { COPY_KEYS, type CopyKey, type EventCopy } from "@/lib/ai/copy";
 import {
+  centredShape,
   backdropFor,
   washOf,
   envelopeDecoOf,
@@ -249,7 +250,8 @@ export function applyType(d: Draft, key: string): Draft {
     palette: t.palette,
     textStyle: t.textStyle,
     border: t.borders[0] ?? "none",
-    photoStyle: t.photoStyle,
+    // a painted design starts with the arch; the host can still choose the wide photo
+    photoStyle: isStationery(t.borders[0] ?? "none") && t.photoStyle === "hero" ? "arch" : t.photoStyle,
     motion: !t.sensitive,
     effect: t.sensitive ? "none" : t.effect ?? "none",
     tone: t.tone,
@@ -384,11 +386,9 @@ function readablePalette(d: Draft) {
   return bd && !!pal.dark !== bd.dark ? paletteFor(bd.palette, d.customColor) : pal;
 }
 
-// Photos stay inside their frame (owner, 9 Dec 2026: "no images outside the invitation card"): a painted border has its art
-// at the edges, so a photo that runs edge to edge (Hero, Fade, Curve, Split) is shown in the arch instead.
-export const EDGE_PHOTO_STYLES: string[] = ["hero", "fade", "curve"];
+// Photos stay inside their frame (owner, 9 Dec 2026: "no images outside the invitation card"): see centredShape.
 function framedPhotoStyle(d: Draft) {
-  return isStationery(d.border) && EDGE_PHOTO_STYLES.includes(d.photoStyle) ? "arch" : d.photoStyle;
+  return centredShape(d.photoStyle, d.border);
 }
 
 export function toViewData(d: Draft): EventViewData {

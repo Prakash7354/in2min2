@@ -434,8 +434,7 @@ function RingFx({ ring, inside }: { ring: PhotoRing; inside?: boolean }) {
 
 function activeRing(d: EventViewData): PhotoRing | null {
   const ring = photoRingOf(d.photoRing);
-  if (!ring || !ringFits(ring, d.photoStyle)) return null;
-  return wreathOf(ring) && isStationery(d.border) ? null : ring;   // no wreath over a painted design
+  return ring && ringFits(ring, d.photoStyle) ? ring : null;   // wreaths fit every border (all 71 painted ones checked)
 }
 
 function Ring({ d, children }: { d: EventViewData; children: ReactNode }) {
@@ -543,7 +542,8 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
 // the border frames the words and never sits under the picture.
 function Hero({ d, children, h = "h1", over }: { d: EventViewData; children?: ReactNode; h?: "h1" | "h2"; over?: string }) {
   const kicker = over ? over : d.sensitive ? "In loving memory" : isStationery(d.border) && d.scale !== "community" ? "You’re invited" : d.typeLabel;
-  const top = d.photoStyle === "hero" || d.photoStyle === "fade" || d.photoStyle === "curve";
+  // edge to edge above the border, except in a painted border, where the wide photo sits inside the frame
+  const top = (d.photoStyle === "hero" || d.photoStyle === "fade" || d.photoStyle === "curve") && !isStationery(d.border);
   if (!d.cover && isStationery(d.border) && d.photoStyle !== "circle") {
     return (
       <header className={s.hero} data-photo="none">

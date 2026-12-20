@@ -241,7 +241,8 @@ export function looksFor(typeKey: string | null): Look[] {
   const t = eventType(typeKey);
   const own: Look | null = t ? {
     key: "own", name: `Made for ${t.label.toLowerCase()}`, palette: t.palette, border: (t.borders?.[0] ?? "none") as BorderKey,
-    textStyle: t.textStyle, template: (isStationery(t.borders?.[0] ?? "none") ? "classic" : t.theme) as Template, photoStyle: t.photoStyle,
+    textStyle: t.textStyle, template: (isStationery(t.borders?.[0] ?? "none") ? "classic" : t.theme) as Template,
+    photoStyle: isStationery(t.borders?.[0] ?? "none") && t.photoStyle === "hero" ? "arch" : t.photoStyle,
   } : null;
   const pool = t?.sensitive ? CALM : t?.scale === "community" ? [...COMMUNITY_LOOKS, HEIRLOOM, RUBY, EMERALD] : GENERAL;
   // a kind's own premium looks come first, and stand in for the plain "Made for" look when they start the same way

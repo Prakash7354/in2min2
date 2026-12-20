@@ -11,12 +11,12 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, backdropFor, backdropImage, backdropMisfit, borderMisfit, paletteFor, paletteMisfit, type BorderKey, type Misfit, BORDERS, pickableBorders, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, centredShape, isStationery, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits, WREATHS, wreathOf, type PhotoRing,
+  BACKDROP_GROUPS, BACKDROPS, EDGE_PHOTO_STYLES, backdropFor, backdropImage, backdropMisfit, borderMisfit, paletteFor, paletteMisfit, type BorderKey, type Misfit, BORDERS, pickableBorders, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, centredShape, isStationery, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits, WREATHS, wreathOf, type PhotoRing,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
 } from "@/lib/catalog";
-import { EDGE_PHOTO_STYLES, toViewData, type Draft } from "@/lib/draft";
+import { toViewData, type Draft } from "@/lib/draft";
 import { envelopeFrom, envelopeTo, monogram } from "@/lib/event-view";
 import { resizePhoto } from "@/lib/image";
 import { useB2 } from "../context";
@@ -188,19 +188,18 @@ function PhotoShapes() {
   const flowers = WREATHS.filter((w) => !memorial || w.quiet);
   const worn = wreathOf(d.photoRing);
   const style = centredShape(d.photoStyle, d.border);
-  const current: Shape = style === "circle" && worn && !painted ? "wreath" : style;
+  const current: Shape = style === "circle" && worn ? "wreath" : style;
   const initials = monogram((d.scale === "community" ? d.title : d.stars.names) || d.title || "Your event").replace("·", " ");
   const pick = (k: Shape, ring?: PhotoRing) => update((x) => (k === "wreath"
     ? { ...x, photoStyle: "circle", photoRing: ring ?? wreathOf(x.photoRing)?.key ?? "wreath_rose" }
     // A wreath only goes with its own shape, so another shape takes it off.
     : { ...x, photoStyle: k, photoRing: wreathOf(x.photoRing) ? "" : x.photoRing }));
-  // A painted border has its art at the edges: edge-to-edge photos and wreaths are faded, with a one-tap way there.
-  const blocked = (k: Shape) => painted && (k === "wreath" || EDGE_PHOTO_STYLES.includes(k));
+  // A painted border has its art at the edges: photos that run edge to edge are faded, with a one-tap way there.
+  const blocked = (k: Shape) => painted && EDGE_PHOTO_STYLES.includes(k);
   const tap = (k: Shape, name: string) => (blocked(k)
     ? ask({ title: `${name} needs a plain border`, why: "Your painted border has its own art round the edges, so there’s no room for this shape.",
         use: `Use ${name} with a plain border`, keep: "Keep my painted border",
-        run: () => apply({ border: "fine_line", photoStyle: k === "wreath" ? "circle" : k,
-          photoRing: k === "wreath" ? wreathOf(d.photoRing)?.key ?? "wreath_rose" : wreathOf(d.photoRing) ? "" : d.photoRing }, "photo shape") })
+        run: () => apply({ border: "fine_line", photoStyle: k as PhotoStyle, photoRing: wreathOf(d.photoRing) ? "" : d.photoRing }, "photo shape") })
     : pick(k));
   return (
     <Section icon="image" title="Photo shape">
@@ -405,7 +404,7 @@ function Photos() {
           </>
         )}
       </Section>
-      {!(wreathOf(d.photoRing) && centredShape(d.photoStyle, d.border) === "circle" && !isStationery(d.border)) && <Section icon="sparkle" title="Around the photo" line="A gentle moving touch, in your event's colours.">
+      {!(wreathOf(d.photoRing) && centredShape(d.photoStyle, d.border) === "circle") && <Section icon="sparkle" title="Around the photo" line="A gentle moving touch, in your event's colours.">
         {(() => {
           // A memorial keeps only the quiet ones. A choice that doesn't suit the
           // shape is greyed, never swapped for another shape (1 Dec 2026).

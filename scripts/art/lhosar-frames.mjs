@@ -15,6 +15,31 @@ const FRAMES = [
   ["gurung-flags", "lhosar-006.jpeg", 0, "green", { top: [0, 1090], rail: [1090, 1690], bottom: [1690, 2720] }],
 ];
 
+// Tamu Lhosar was painted with a cream margin and a thin line outside the posts: on dark colours they showed as two
+// pale stripes (20 Dec 2026). The line goes, and the cream is opened from there inwards.
+async function openEdges(png, piece) {
+  const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info, LINE = 14, MARGIN = 46, cream = [243, 230, 202];
+  const far = (i) => Math.max(...cream.map((v, c) => Math.abs(data[i * 4 + c] - v)));
+  const seen = new Uint8Array(W * H), stack = [];
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < LINE; x++) data[(y * W + x) * 4 + 3] = data[(y * W + W - 1 - x) * 4 + 3] = 0;
+    stack.push(y * W + LINE, y * W + W - 1 - LINE);
+  }
+  // the same line runs across the very top and bottom
+  if (piece === "top" || piece === "bottom") for (let y = 0; y < LINE; y++) for (let x = 0; x < W; x++) data[((piece === "top" ? y : H - 1 - y) * W + x) * 4 + 3] = 0;
+  while (stack.length) {
+    const i = stack.pop(), x = i % W;
+    if (seen[i] || x < LINE || x > W - 1 - LINE || (x > MARGIN && x < W - 1 - MARGIN) || far(i) >= 34) continue;   // the margin only: the sky is pale too
+    seen[i] = 1;
+    data[i * 4 + 3] = Math.min(data[i * 4 + 3], Math.round(255 * ramp(far(i), 18, 34)));
+    stack.push(x > 0 ? i - 1 : i, x < W - 1 ? i + 1 : i);
+    if (i - W >= 0) stack.push(i - W);
+    if (i + W < W * H) stack.push(i + W);
+  }
+  return sharp(data, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
+}
+
 // name the frames to cut as arguments; with none, every frame is cut
 const ONLY = process.argv.slice(2);
 for (const [name, file, trim, key, pieces] of FRAMES) {
@@ -56,7 +81,9 @@ for (const [name, file, trim, key, pieces] of FRAMES) {
     // the Tamu side posts stretch, so their piece keeps the two posts only (no lamps)
     if (name === "tamu-lhosar" && piece === "rail") for (let y = y0; y < y1; y++) for (let x = 176; x < W - 176; x++) rgba[(y * W + x) * 4 + 3] = 0;
     const cut = await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).extract({ left: trim, top: y0, width: W - 2 * trim, height: y1 - y0 }).png().toBuffer();
-    const r = await sharp(cut).resize(1248).webp({ quality: 84, alphaQuality: 90, effort: 6 }).toFile(`public/art/frames/${name}-${piece}.webp`);
+    let art = await sharp(cut).resize(1248).png().toBuffer();
+    if (name === "tamu-lhosar") art = await openEdges(art, piece);
+    const r = await sharp(art).webp({ quality: 84, alphaQuality: 90, effort: 6 }).toFile(`public/art/frames/${name}-${piece}.webp`);
     console.log(name, piece, r.width, r.height, Math.round(r.size / 1024) + " KB");
   }
 }

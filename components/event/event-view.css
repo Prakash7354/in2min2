@@ -2997,7 +2997,7 @@ button.ev-btn { cursor: pointer; }
   -webkit-mask: var(--slim-twin) center / contain no-repeat; mask: var(--slim-twin) center / contain no-repeat;
 }
 .ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(even)::before {
-  width: min(82%, 340px); height: 68px; transform: translate(-50%, -74%); -webkit-mask: none; mask: none;
+  width: min(82%, 340px); height: 68px; transform: translate(-50%, -12px); -webkit-mask: none; mask: none;
   background: url(/art/frames/xmas-divider-gifts.webp) center / contain no-repeat;
 }
 .ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(4n)::before {
@@ -3005,7 +3005,7 @@ button.ev-btn { cursor: pointer; }
 }
 /* room for the ornaments that hang into a section */
 .ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(4n) { padding-top: 76px; }
-.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(4n+2) { padding-top: 40px; }
+.ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-section:nth-of-type(4n+2) { padding-top: 76px; }   /* the presents sit inside their own section, never over the buttons above */
 .ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-glUnder { height: 13cqi; max-height: 58px; background-image: url(/art/frames/xmas-divider-bow.webp); }
 /* on the page's shorter header, keep the words clear of what hangs down the sides */
 .ev-root:is([data-border="christmas_presents"], [data-border="christmas_candles"], [data-border="christmas_bow"]) .ev-heroBody { padding-inline: 13cqi; }
@@ -3801,3 +3801,15 @@ button.ev-btn { cursor: pointer; }
 .ev-bngTop { top: 0; aspect-ratio: 1248 / 814; background-image: url(/art/frames/banana-garden-top.webp); }
 .ev-bngBottom { bottom: 0; aspect-ratio: 1248 / 798; background-image: url(/art/frames/banana-garden-bottom.webp); }
 .ev-bngRail { top: 65cqi; bottom: 63.5cqi; background: url(/art/frames/banana-garden-rail.webp) repeat-y top / 100% auto; }
+
+/* The wide photo inside a painted border (20 Dec 2026): a rounded landscape print in the column, with the arch's ring. */
+.ev-root[data-stationery] :is(.ev-cardInner, .ev-heroBody) .ev-photoHero {
+  width: 84%;
+  aspect-ratio: 4 / 3;
+  border-radius: min(calc(var(--u) * 2), 10px);
+  box-shadow: 0 0 0 min(calc(var(--u) * 1.2), 6px) var(--ev-bg), 0 0 0 min(calc(var(--u) * 1.8), 9px) var(--ev-accent);
+  margin-block: min(calc(var(--u) * 2), 10px);
+}
+
+/* On a coloured light background the small gold reply-by line goes faint: use the main colour (20 Dec 2026). */
+.ev-root[data-stationery][data-backdrop="light"] .ev-replyBy { color: var(--ev-main); opacity: 0.9; }

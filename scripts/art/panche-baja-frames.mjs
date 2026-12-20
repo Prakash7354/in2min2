@@ -20,9 +20,14 @@ async function painting() {           // cream paper made see-through, old horn 
   for (let x = 0; x < W; x++) stack.push(x, (H - 1) * W + x);
   stack.push(900 * W + 765);
   while (stack.length) { const i = stack.pop(); if (i < 0 || i >= W * H || clear[i] || far(i) >= 30) continue; clear[i] = 1; const x = i % W; if (x > 0) stack.push(i - 1); if (x < W - 1) stack.push(i + 1); stack.push(i - W, i + W); }
+  // the pale paint splashes round the drums showed as patches on dark colours: open the light ones joined to the cream
+  const light = (i) => Math.min(data[i * 3], data[i * 3 + 1], data[i * 3 + 2]) > 168 && far(i) < 70;
+  const edge = [];
+  for (let i = 0; i < W * H; i++) if (clear[i] && ((i / W) | 0) > H * 0.55) edge.push(i);
+  while (edge.length) { const i = edge.pop(), x = i % W; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < W * H && !clear[j] && ((j / W) | 0) > H * 0.55 && light(j)) { clear[j] = 1; edge.push(j); } }
   for (let i = 0; i < W * H; i++) {
     const R = data[i * 3], G = data[i * 3 + 1], B = data[i * 3 + 2], x = i % W, y = (i / W) | 0;
-    let a = clear[i] ? ramp(far(i), 10, 30) : far(i) < 30 ? ramp(far(i), 12, 30) : 1;
+    let a = clear[i] ? (far(i) < 30 ? ramp(far(i), 10, 30) : ramp(far(i), 45, 70)) : far(i) < 30 ? ramp(far(i), 12, 30) : 1;
     if (y < 500 && (x < 520 || x > W - 520) && R > G + 14) a = 0;   // copper, flowers and bells only
     out.set([R, G, B, Math.round(255 * a)], i * 4);
   }

@@ -669,7 +669,7 @@ export function skyFor(p: Palette, chosen?: string | null): Sky {
 // The heart (0010) needs the database file 0010 before it can be published.
 // The arch comes last (owner, 16 Nov 2026: arch "less of a priority").
 export const PHOTO_STYLES: { key: PhotoStyle; name: string; line: string }[] = [
-  { key: "hero", name: "Hero", line: "The photo fills the top" },
+  { key: "hero", name: "Hero", line: "A wide photo across the top; inside the frame on a painted design" },
   { key: "polaroid", name: "Polaroid", line: "Tilted like a snapshot, fun for birthdays" },
   { key: "heart", name: "Heart", line: "The photo in a soft heart with a fine outline, for love and birthdays" },
   // Retired (10 Dec 2026, owner: everything on the card is centred). The database still
@@ -684,9 +684,11 @@ export const PHOTO_STYLES: { key: PhotoStyle; name: string; line: string }[] = [
   { key: "curve", name: "Curve", line: "A wide photo with a gently curved edge and a fine gold line" },
   { key: "scatter", name: "Scattered", line: "Your best photo with a few more tossed around it, like prints on a table" },
 ];
-// A painted border also keeps every photo inside its frame (9 Dec 2026), so the edge-to-edge shapes are drawn as the arch.
+// A painted border also keeps every photo inside its frame (9 Dec 2026). The wide photo is drawn inside it (20 Dec 2026);
+// Fade and Curve only work edge to edge, so they become the arch there.
+export const EDGE_PHOTO_STYLES: string[] = ["fade", "curve"];
 export const centredShape = (k: PhotoStyle, border: string): PhotoStyle =>
-  isStationery(border) && ["split", "hero", "fade", "curve"].includes(k) ? "arch" : k === "split" ? "hero" : k;
+  isStationery(border) ? (k === "split" || EDGE_PHOTO_STYLES.includes(k) ? "arch" : k) : k === "split" ? "hero" : k;
 export const PHOTO_CHOICES = PHOTO_STYLES.filter((p) => p.key !== "split");
 
 // Borders and decorations, drawn in code (components/event/borders.tsx) so
@@ -706,9 +708,10 @@ export type BorderKey =
 // capitals ("Christmas" / "PARTY"), a small "and" between two names, and the centred date
 // block "SATURDAY | 12 | DECEMBER 2026" (components/event/event-view.tsx `stationery`).
 export const STATIONERY_BORDERS: BorderKey[] = ["panche_baja", "banana_garden", "boho_pampas", "olive_arches", "tropical_orchids", "pressed_flowers", "lemon_tiles", "dhaka_weave", "football_premium", "gold_filigree", "christmas_bow", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "marigold_cascade", "marigold_toran", "himalayan_blooms", "woven_dhaka", "carved_window", "dhaka_frame", "dhaka_ribbons", "peacock_window", "christmas_lights", "winter_watercolour", "champagne_fireworks", "colour_fireworks", "teddy_party", "tihar_lamps", "eid_lanterns", "mithila_peacocks", "white_lilies", "baby_moon", "birthday_cake", "spring_garden", "bougainvillea", "frangipani", "tamang_lhosar", "tamu_lhosar", "gurung_lhosar", "gurung_flags", "lily_arch", "white_lotus", "diwali_diyas", "peacock_diyas", "eid_mosaic", "eid_jali", "eid_jasmine", "mithila_band", "helping_hands", "deco_fans", "deco_arches", "baby_elephants", "moon_blossoms", "lovebirds", "rocking_horses", "cloud_teddies", "phulkari", "lotus_flags", "dashain_toran", "rose_arch", "laurel_scroll", "house_toran", "plum_lanterns", "mithila_pond", "newari_arch", "sayapatri", "teej_bangles", "engagement_rings"];
-// Painted borders that are drawn for light paper: only light colour sets and no painted background go with them, so the
-// words always read (owner, 9 Dec 2026). The others (marigold, Himalayan, the party borders) also have dark looks.
-export const LIGHT_ONLY_BORDERS: BorderKey[] = ["panche_baja", "banana_garden", "gold_filigree", "blush_rose", "crimson_dahlia", "blue_garden", "birthday_blooms", "christmas_bow", "woven_dhaka", "carved_window", "peacock_window", "winter_watercolour", "teddy_party", "mithila_peacocks", "white_lilies", "baby_moon", "birthday_cake", "spring_garden", "bougainvillea", "frangipani", "tamang_lhosar", "tamu_lhosar", "gurung_lhosar", "gurung_flags", "lily_arch", "white_lotus", "helping_hands", "deco_arches", "rocking_horses", "cloud_teddies", "rose_arch"];
+// Painted borders whose art has a pale wash painted into it (it shows as a box on a dark colour), and two retired
+// ones: light colour sets and light backgrounds only, so the words always read. All the others go on dark as well
+// (every one checked on deep red, emerald and navy, 20 Dec 2026).
+export const LIGHT_ONLY_BORDERS: BorderKey[] = ["birthday_cake", "spring_garden", "teddy_party", "woven_dhaka", "carved_window"];
 export const lightOnly = (border: string) => (LIGHT_ONLY_BORDERS as string[]).includes(border);
 // Drawn for deep colours (Dhaka ribbons, 16 Dec 2026): only dark colour sets go with it.
 export const DARK_ONLY_BORDERS: BorderKey[] = ["football_premium", "dhaka_ribbons", "christmas_lights", "champagne_fireworks", "colour_fireworks"];
@@ -855,10 +858,10 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
 // the middle a little where a bright centre makes the words hard to read.
 // The owner's are pictures (`file`); ours are drawn in CSS (`css`), so they
 // cost nothing to load. The last layer of `css` is sized to cover the card.
-export type BackdropGroup = "yours" | "vintage" | "formal" | "grand" | "satin" | "patterned" | "glowing" | "traditional" | "modern";
+export type BackdropGroup = "yours" | "soft" | "vintage" | "formal" | "grand" | "satin" | "patterned" | "glowing" | "traditional" | "modern";
 export type Backdrop = { key: string; name: string; group: BackdropGroup; file?: string; css?: string; dark: boolean; palette: string; frame?: boolean; shade?: number };
 export const BACKDROP_GROUPS: { key: BackdropGroup; name: string }[] = [
-  { key: "vintage", name: "Vintage" }, { key: "formal", name: "Formal" }, { key: "grand", name: "Grand" }, { key: "satin", name: "Satin" }, { key: "patterned", name: "Patterned" }, { key: "modern", name: "Modern" }, { key: "glowing", name: "Glowing" }, { key: "traditional", name: "Traditional" }, { key: "yours", name: "Painted" },
+  { key: "vintage", name: "Vintage" }, { key: "formal", name: "Formal" }, { key: "grand", name: "Grand" }, { key: "soft", name: "Soft colours" }, { key: "satin", name: "Satin" }, { key: "patterned", name: "Patterned" }, { key: "modern", name: "Modern" }, { key: "glowing", name: "Glowing" }, { key: "traditional", name: "Traditional" }, { key: "yours", name: "Painted" },
 ];
 const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 // A fine grain, so a glow looks printed rather than flat.
@@ -887,6 +890,12 @@ const CONFETTI = `${svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='260' 
 const confetti = (top: string, bottom: string) =>
   `${CONFETTI}, ${GRAIN}, radial-gradient(ellipse 80% 50% at 50% 38%, rgb(255 255 255 / 0.55), transparent 70%), linear-gradient(180deg, ${top}, ${bottom})`;
 
+// Soft colours (owner, 20 Dec 2026: more light backgrounds): a pale glow of one colour, for painted borders too.
+// The edge colour is kept light enough for dark letters. The jali ones add a fine gold trellis.
+const soft = (light: string, mid: string, edge: string) => `${GRAIN}, radial-gradient(ellipse 100% 75% at 50% 38%, ${light} 0%, ${mid} 58%, ${edge} 100%)`;
+const LIGHT_JALI = `${svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='40' height='60' viewBox='0 0 40 60'><path d='M20 0C20 15 0 15 0 30S20 45 20 60M20 0C20 15 40 15 40 30S20 45 20 60' fill='none' stroke='#A87A22' stroke-opacity='.2' stroke-width='1'/><g fill='#A87A22' fill-opacity='.24'><circle cx='20' cy='30' r='1.6'/><circle cx='0' cy='0' r='1.6'/><circle cx='40' cy='0' r='1.6'/><circle cx='0' cy='60' r='1.6'/><circle cx='40' cy='60' r='1.6'/></g></svg>")} 0 0 / 40px 60px repeat`;
+const softJali = (light: string, mid: string, edge: string) => `${LIGHT_JALI}, ${soft(light, mid, edge)}`;
+
 export const BACKDROPS: Backdrop[] = [
   { key: "ivory_frame", group: "yours", name: "Ivory and gold", file: "/art/backgrounds/minimalist-ivory-elegant-bg.webp", dark: false, palette: "navy_gold", frame: true },
   { key: "rose_frame", group: "yours", name: "Rose blush", file: "/art/backgrounds/rose-pink-whimsical-bg.webp", dark: false, palette: "lali_gurans", frame: true },
@@ -904,6 +913,16 @@ export const BACKDROPS: Backdrop[] = [
   { key: "formal_dark", group: "formal", name: "Navy pinstripe", file: "/art/backgrounds/formal-dark.webp", dark: true, palette: "royal_navy_foil" },
   { key: "grand_light", group: "grand", name: "White marble", file: "/art/backgrounds/grand-light.webp", dark: false, palette: "sage_gold" },
   { key: "grand_dark", group: "grand", name: "Emerald velvet", file: "/art/backgrounds/grand-dark.webp", dark: true, palette: "emerald_foil" },
+  { key: "soft_saffron", group: "soft", name: "Saffron", css: soft("#FFF8E3", "#FFE7AE", "#F6CC74"), dark: false, palette: "heirloom_ivory" },
+  { key: "soft_marigold", group: "soft", name: "Apricot", css: soft("#FFF6EA", "#FFDFBA", "#F8BE88"), dark: false, palette: "marigold_cascade" },
+  { key: "soft_rose", group: "soft", name: "Rose petal", css: soft("#FFF7F5", "#FBDEDB", "#F0BDBD"), dark: false, palette: "blush_rose" },
+  { key: "soft_lilac", group: "soft", name: "Lilac", css: soft("#FCF9FF", "#EBDFF8", "#D2BEEC"), dark: false, palette: "lilac_gold" },
+  { key: "soft_sky", group: "soft", name: "Morning sky", css: soft("#F7FBFF", "#DCEBFB", "#B9D4F2"), dark: false, palette: "blue_garden" },
+  { key: "soft_sage", group: "soft", name: "Sage", css: soft("#F8FAF3", "#E2EBD5", "#C3D5B0"), dark: false, palette: "sage_gold" },
+  { key: "soft_sand", group: "soft", name: "Sandalwood", css: soft("#FDF7EC", "#EFDFC3", "#D9BF95"), dark: false, palette: "walnut_gold" },
+  { key: "jali_ivory", group: "soft", name: "Ivory jali", css: softJali("#FFFCF4", "#F8EFDA", "#EBDAB4"), dark: false, palette: "heirloom_ivory" },
+  { key: "jali_saffron", group: "soft", name: "Saffron jali", css: softJali("#FFF8E3", "#FFE7AE", "#F6CC74"), dark: false, palette: "crimson_dahlia" },
+  { key: "jali_petal", group: "soft", name: "Rose jali", css: softJali("#FFF7F5", "#FBDEDB", "#F0BDBD"), dark: false, palette: "blush_rose" },
   // Satin: deep jewel colours and two light ones, each with a soft light band (8 Dec 2026).
   { key: "sat_emerald", group: "satin", name: "Satin emerald", css: satin("#04120C", "#082B1F", "#0E3B2C", "#1F6B50"), dark: true, palette: "emerald_foil" },
   { key: "sat_ruby", group: "satin", name: "Satin ruby", css: satin("#2A050B", "#5C0C19", "#8E1426", "#B0213A"), dark: true, palette: "ruby_foil" },
@@ -942,7 +961,7 @@ export const backdropOf = (key: string | null | undefined) => BACKDROPS.find((b)
 // Picture borders and painted backgrounds (owner, 17 Dec 2026: some picture borders should let the background change):
 // a picture border takes only the calm backgrounds (Vintage, Formal, Grand, Satin, Patterned, Modern), never one with a
 // picture or a frame of its own, and only on its own kind of paper: a light-only design on light ones, a deep-only one on dark.
-export const PICTURE_BACKDROP_GROUPS: BackdropGroup[] = ["vintage", "formal", "grand", "satin", "patterned", "modern"];
+export const PICTURE_BACKDROP_GROUPS: BackdropGroup[] = ["vintage", "formal", "grand", "soft", "satin", "patterned", "modern", "glowing", "traditional"];
 // Does this background go with this border?
 const goesWith = (border: string, b: Backdrop): boolean => {
   if (!isStationery(border)) return true;
