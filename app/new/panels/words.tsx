@@ -104,7 +104,7 @@ export function WordsPanel() {
       topTitle={after ? "Thank-you" : undefined}
       line={after ? "What your page says after the day. You can write it now or later." : "Shown on your invitation, before the day."}>
       <section className="b2-ai" aria-label="AI writing assistant">
-        <AiHead title="AI writing assistant" line={after ? "Writes your thank-you message from your event details." : "Writes your title and messages from your event details."} />
+        <AiHead title="AI writing assistant" line={after ? "Writes your thank-you message from your event details." : "Writes the event title and messages from your details."} />
         <div className="b2-field">
           <span className="b2-label">Language</span>
           <span className="b2-small b2-tip"><Icon name="globe" className="" />English only, your language only, or both together.</span>
@@ -156,7 +156,7 @@ export function WordsPanel() {
         {!after && ai.trimmed && <Note>Some boxes were over the length limit, so they were shortened to fit. Please review them below.</Note>}
       </section>
 
-      <Section icon="pen" title={after ? "Your thank-you" : "Your title and messages"} line="Type in any box, or use the AI buttons under it."
+      <Section icon="pen" title={after ? "Your thank-you" : "Event title & messages"} line="Type in any box, or use the AI buttons under it."
         action={!after && d.wordsBy !== "suggested" && !confirmReset ? (
           <button type="button" className="b2-chip b2-chip-sm" onClick={() => setConfirmReset(true)}>Restore defaults</button>
         ) : undefined}>
