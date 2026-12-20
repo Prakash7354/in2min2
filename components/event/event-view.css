@@ -3767,10 +3767,10 @@ button.ev-btn { cursor: pointer; }
 /* ── Art set 2 (20 Dec 2026, scripts/art/picture-frames.mjs): the owner's pictures, on light or deep colours.
    Tropical has open sides (its side leaves looked squashed when stretched). "Please reply by" takes the main
    colour: the pale accents of some colour sets were faint beside these pictures. ── */
-.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
-.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
-.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"]) .ev-dateSide small { letter-spacing: 0.08em; }
-.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"]) .ev-replyBy { color: var(--ev-main); }
+.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"], [data-border="panche_baja"], [data-border="banana_garden"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"], [data-border="panche_baja"], [data-border="banana_garden"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"], [data-border="panche_baja"], [data-border="banana_garden"]) .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root:is([data-border="boho_pampas"], [data-border="olive_arches"], [data-border="tropical_orchids"], [data-border="pressed_flowers"], [data-border="lemon_tiles"], [data-border="panche_baja"], [data-border="banana_garden"]) .ev-replyBy { color: var(--ev-main); }
 .ev-root[data-border="boho_pampas"] { --bt: 0.4; --bb: 0.38; --side: 12cqi; }
 .ev-bohTop { top: 0; aspect-ratio: 1248 / 767; background-image: url(/art/frames/boho-pampas-top.webp); }
 .ev-bohBottom { bottom: 0; aspect-ratio: 1248 / 644; background-image: url(/art/frames/boho-pampas-bottom.webp); }
@@ -3790,3 +3790,14 @@ button.ev-btn { cursor: pointer; }
 .ev-lmtTop { top: 0; aspect-ratio: 1248 / 889; background-image: url(/art/frames/lemon-tiles-top.webp); }
 .ev-lmtBottom { bottom: 0; aspect-ratio: 1248 / 542; background-image: url(/art/frames/lemon-tiles-bottom.webp); }
 .ev-lmtRail { top: 70.7cqi; bottom: 42.9cqi; background-image: url(/art/frames/lemon-tiles-rail.webp); }
+
+/* ── Panche baja and Banana garden (20 Dec 2026, scripts/art/nepali-banana-frames.mjs). The side pieces repeat
+   down the card (never stretched: they hold flowers). ── */
+.ev-root[data-border="panche_baja"] { --bt: 0.42; --bb: 0.6; --side: 13cqi; }
+.ev-pbjTop { top: 0; aspect-ratio: 1248 / 644; background-image: url(/art/frames/panche-baja-top.webp); }
+.ev-pbjBottom { bottom: 0; aspect-ratio: 1248 / 873; background-image: url(/art/frames/panche-baja-bottom.webp); }
+.ev-pbjRail { top: 49cqi; bottom: 66cqi; background: url(/art/frames/panche-baja-rail.webp) repeat-y top / 100% auto; }
+.ev-root[data-border="banana_garden"] { --bt: 0.56; --bb: 0.42; --side: 11cqi; }
+.ev-bngTop { top: 0; aspect-ratio: 1248 / 814; background-image: url(/art/frames/banana-garden-top.webp); }
+.ev-bngBottom { bottom: 0; aspect-ratio: 1248 / 798; background-image: url(/art/frames/banana-garden-bottom.webp); }
+.ev-bngRail { top: 65cqi; bottom: 63.5cqi; background: url(/art/frames/banana-garden-rail.webp) repeat-y top / 100% auto; }

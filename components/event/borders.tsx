@@ -1956,6 +1956,8 @@ const ART: Record<BorderKey, () => ReactNode> = {
   tropical_orchids: gurungFrame("tro"),
   pressed_flowers: gurungFrame("prf"),
   lemon_tiles: gurungFrame("lmt"),
+  panche_baja: gurungFrame("pbj"),
+  banana_garden: gurungFrame("bng"),
   baby_moon: BabyMoon,
   birthday_cake: creamFrame("cak"),
   spring_garden: creamFrame("spg"),

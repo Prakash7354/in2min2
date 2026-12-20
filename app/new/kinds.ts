@@ -169,6 +169,8 @@ export const BOHO_PAMPAS: Look = { ...CREAM("boho_pampas", "Pampas and roses", "
 export const TROPICAL_ORCHIDS: Look = { ...CREAM("tropical_orchids", "Tropical orchids", "ocean", "copperplate"), backdrop: "formal_light" };
 export const PRESSED_FLOWERS: Look = { ...CREAM("pressed_flowers", "Pressed flowers", "walnut_gold", "copperplate"), backdrop: "vintage_light" };
 export const LEMON_TILES: Look = { ...CREAM("lemon_tiles", "Lemons and tiles", "royal_blue", "brush_script"), backdrop: "formal_light" };
+export const PANCHE_BAJA = CREAM("panche_baja", "Panche baja", "heirloom_ivory", "copperplate");
+export const BANANA_GARDEN = CREAM("banana_garden", "Banana garden", "heirloom_ivory", "copperplate");
 export const FOOTBALL_TROPHY = CREAM("football_premium", "Gold trophy", "royal_navy_foil", "executive");
 export const LAUREL_SCROLL = CREAM("laurel_scroll", "Laurel and scroll", "heirloom_ivory", "executive");
 export const LAUREL_SCROLL_NIGHT: Look = { ...CREAM("laurel_scroll", "Laurel at night", "executive_midnight", "executive"), key: "laurel_scroll_night" };
@@ -176,8 +178,9 @@ const KIND_LOOKS: Record<string, Look[]> = { memorial: [WHITE_LOTUS, WHITE_LILIE
 // Looks offered after a kind's own starting look (so the default stays the same).
 // A round photo in a painted wreath (18 Dec 2026), on the website and in the engagement pickers; plain border, as a wreath never goes on a painted one.
 const WREATH: Look = { key: "marigold_wreath", name: "Marigold wreath", palette: "emerald_foil", border: "fine_line", textStyle: "gold_foil", template: "classic", photoStyle: "circle", ring: "wreath_marigold" };
-const KIND_LOOKS_AFTER: Record<string, Look[]> = { corporate: [OLIVE_ARCHES, DECO_FANS, DECO_ARCHES, HELPING_HANDS, LAUREL_SCROLL, LAUREL_SCROLL_NIGHT], engagement: [WREATH, BOHO_PAMPAS, OLIVE_ARCHES],
-  wedding: [OLIVE_ARCHES, BOHO_PAMPAS, TROPICAL_ORCHIDS, LEMON_TILES], anniversary: [PRESSED_FLOWERS], reunion: [PRESSED_FLOWERS], party: [LEMON_TILES, TROPICAL_ORCHIDS], birthday: [TROPICAL_ORCHIDS] };
+const KIND_LOOKS_AFTER: Record<string, Look[]> = { corporate: [OLIVE_ARCHES, DECO_FANS, DECO_ARCHES, HELPING_HANDS, LAUREL_SCROLL, LAUREL_SCROLL_NIGHT], engagement: [WREATH, BOHO_PAMPAS, OLIVE_ARCHES, BANANA_GARDEN],
+  pasni: [BANANA_GARDEN], bratabandha: [PANCHE_BAJA, BANANA_GARDEN], ceremony: [BANANA_GARDEN], community: [BANANA_GARDEN],
+  wedding: [OLIVE_ARCHES, BOHO_PAMPAS, TROPICAL_ORCHIDS, LEMON_TILES, PANCHE_BAJA, BANANA_GARDEN], anniversary: [PRESSED_FLOWERS], reunion: [PRESSED_FLOWERS], party: [LEMON_TILES, TROPICAL_ORCHIDS], birthday: [TROPICAL_ORCHIDS] };
 // Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
 const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
 export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");
@@ -275,7 +278,7 @@ export function looksFromWorn(d: Draft): Look[] {
 // ── Two we'd pick (owner, 20 Dec 2026) ──
 // Look opens on two complete cards side by side: the one this kind of event starts with, and one that is
 // something new. Kinds without a new design show their first two different ones.
-const NEW_PICK: Record<string, Look> = { wedding: OLIVE_ARCHES, engagement: BOHO_PAMPAS, anniversary: PRESSED_FLOWERS, reunion: PRESSED_FLOWERS, party: LEMON_TILES, birthday: TROPICAL_ORCHIDS, corporate: OLIVE_ARCHES };
+const NEW_PICK: Record<string, Look> = { wedding: OLIVE_ARCHES, engagement: BOHO_PAMPAS, anniversary: PRESSED_FLOWERS, reunion: PRESSED_FLOWERS, party: LEMON_TILES, birthday: TROPICAL_ORCHIDS, corporate: OLIVE_ARCHES, pasni: BANANA_GARDEN, bratabandha: PANCHE_BAJA };
 export type Pick2 = { look: Look; note: string };
 export function recommendedFor(typeKey: string | null): [Pick2, Pick2] {
   const all = looksFor(typeKey);
