@@ -165,7 +165,7 @@ function starCourt() {
     ${line("M500 214V236", 3)}${diamond(500, 248, 12)}${dot(500, 272, 5)}
     <rect x="8" y="2" width="984" height="5" fill="#fff"/>${rails(H)}`;
   const railUnit = tile(60, 40, 56) + diamond(60, 80, 9) + diamond(60, 0, 9);
-  const rail = `${rails(80)}${both(railUnit + `<rect x="100" y="0" width="3" height="80" fill="#fff"/>`)}`;
+  const rail = `${rails(80)}${both(railUnit + `<rect x="${X0 + T + 10.5}" y="0" width="3" height="80" fill="#fff"/>`)}`;
   const bsteps = [1, 2, 6];
   let bot = "";
   bsteps.forEach((n, row) => {
