@@ -16,7 +16,6 @@ const PI = Math.PI;
 const line = (d, w, extra = "") => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" ${extra}/>`;
 const cut = (d, w, extra = "") => `<path d="${d}" fill="none" stroke="#000" stroke-width="${w}" ${extra}/>`;
 const fill = (d, extra = "") => `<path d="${d}" fill="#fff" ${extra}/>`;
-const hole = (d) => `<path d="${d}" fill="#000"/>`;
 const dot = (x, y, r, c = "#fff") => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}"/>`;
 const ring = (x, y, r, w) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="none" stroke="#fff" stroke-width="${w}"/>`;
 const poly = (pts, close = true) => "M" + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join("L") + (close ? "Z" : "");
@@ -43,21 +42,6 @@ function taper(pts, w0, w1, bulge = 0) {
   return fill(poly([...L, ...R.reverse()]));
 }
 const curve = (p, n = 60) => Array.from({ length: n + 1 }, (_, i) => bez(p, i / n));
-// a curl: starts at (x,y) heading `a`, turns `dir` (1 clockwise), winding in on itself
-function curl(x, y, a, len, dir, turns = 1.15, n = 90) {
-  const pts = [[x, y]];
-  let h = a, px = x, py = y;
-  const total = turns * 2 * PI;
-  let sum = 0;
-  for (let i = 1; i <= n; i++) sum += 0.35 + (i / n) * (i / n) * 2.2;
-  for (let i = 1; i <= n; i++) {
-    const t = i / n, step = (len / n) * (1.25 - t * 0.75);
-    h += (dir * total * (0.35 + t * t * 2.2)) / sum;
-    px += Math.cos(h) * step; py += Math.sin(h) * step;
-    pts.push([px, py]);
-  }
-  return pts;
-}
 // an acanthus-like leaf with a cut midrib
 function leaf(x, y, a, len, wid, bend = 0.25) {
   const c = Math.cos(a), s = Math.sin(a);
@@ -216,7 +200,7 @@ function knot(nodes, S, ox, oy, width) {
   return s;
 }
 function celtic() {
-  const S = 62, W_ = 15.5, OX = 45, OY = 45, COLS = 14;   // columns 0…14 end at 913; centred below
+  const S = 62, W_ = 15.5, OY = 45, COLS = 14;   // columns 0…14 end at 913; centred below
   const ox = (W - COLS * S) / 2;
   const grid = (fn, i0, i1, j0, j1) => { const a = []; for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) if (fn(i, j)) a.push([i, j]); return a; };
   const P = 2 * S;   // the side plait repeats every two rows
