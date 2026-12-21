@@ -3851,6 +3851,41 @@ button.ev-btn { cursor: pointer; }
 .ev-sprBottom { bottom: 0; aspect-ratio: 1248 / 782; background-image: url(/art/frames/space-rocket-bottom.webp); }
 .ev-sprRail { top: 62.2cqi; bottom: 62.6cqi; background: url(/art/frames/space-rocket-rail.webp) repeat-y top / 100% auto; }
 
+/* ── in2min2's own ornate frames (21 Dec 2026, scripts/art/ornate-frames.mjs). The pieces are only shapes: the colour is a
+   metallic gradient of the card's accent. The side piece "rounds" to a whole number of repeats, so it always joins. ── */
+.ev-orn {
+  position: absolute; left: 0; right: 0; pointer-events: none;
+  --orn-shine: color-mix(in srgb, var(--ev-accent) 84%, #fff);   /* a quiet glint on light paper: a pale one washes out */
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ev-accent) 68%, #000) 0%, var(--ev-accent) 17%, var(--orn-shine) 31%, color-mix(in srgb, var(--ev-accent) 88%, #000) 46%,
+    color-mix(in srgb, var(--ev-accent) 64%, #000) 63%, var(--ev-accent) 77%, var(--orn-shine) 88%, color-mix(in srgb, var(--ev-accent) 72%, #000) 100%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+.ev-root[data-dark] .ev-orn { --orn-shine: color-mix(in srgb, var(--ev-accent) 52%, #fff); }
+.ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) .ev-replyBy { color: var(--ev-main); }
+.ev-root[data-border="jharokha_arch"] { --bt: 0.22; --bb: 0.22; --side: 8cqi; }
+.ev-jhaTop { top: 0; aspect-ratio: 1000 / 500; -webkit-mask-image: url(/art/ornate/jharokha-top.webp); mask-image: url(/art/ornate/jharokha-top.webp); }
+.ev-jhaBottom { bottom: 0; aspect-ratio: 1000 / 285; -webkit-mask-image: url(/art/ornate/jharokha-bottom.webp); mask-image: url(/art/ornate/jharokha-bottom.webp); }
+.ev-jhaRail { top: 49.85cqi; bottom: 28.35cqi; -webkit-mask-image: url(/art/ornate/jharokha-rail.webp); mask-image: url(/art/ornate/jharokha-rail.webp); -webkit-mask-size: 100% auto; mask-size: 100% auto; -webkit-mask-repeat: no-repeat round; mask-repeat: no-repeat round; }
+.ev-root[data-border="star_court"] { --bt: 0.27; --bb: 0.14; --side: 9cqi; }
+.ev-stcTop { top: 0; aspect-ratio: 1000 / 494; -webkit-mask-image: url(/art/ornate/star-court-top.webp); mask-image: url(/art/ornate/star-court-top.webp); }
+.ev-stcBottom { bottom: 0; aspect-ratio: 1000 / 254; -webkit-mask-image: url(/art/ornate/star-court-bottom.webp); mask-image: url(/art/ornate/star-court-bottom.webp); }
+.ev-stcRail { top: 49.25cqi; bottom: 25.25cqi; -webkit-mask-image: url(/art/ornate/star-court-rail.webp); mask-image: url(/art/ornate/star-court-rail.webp); -webkit-mask-size: 100% auto; mask-size: 100% auto; -webkit-mask-repeat: no-repeat round; mask-repeat: no-repeat round; }
+.ev-root[data-border="celtic_knot"] { --bt: 0.25; --bb: 0.21; --side: 12cqi; }
+.ev-clkTop { top: 0; aspect-ratio: 1000 / 386; -webkit-mask-image: url(/art/ornate/celtic-top.webp); mask-image: url(/art/ornate/celtic-top.webp); }
+.ev-clkBottom { bottom: 0; aspect-ratio: 1000 / 262; -webkit-mask-image: url(/art/ornate/celtic-bottom.webp); mask-image: url(/art/ornate/celtic-bottom.webp); }
+.ev-clkRail { top: 38.45cqi; bottom: 26.05cqi; -webkit-mask-image: url(/art/ornate/celtic-rail.webp); mask-image: url(/art/ornate/celtic-rail.webp); -webkit-mask-size: 100% auto; mask-size: 100% auto; -webkit-mask-repeat: no-repeat round; mask-repeat: no-repeat round; }
+.ev-root[data-border="gilded_deco"] { --bt: 0.25; --bb: 0.16; --side: 7cqi; }
+.ev-gdcTop { top: 0; aspect-ratio: 1000 / 370; -webkit-mask-image: url(/art/ornate/gilded-deco-top.webp); mask-image: url(/art/ornate/gilded-deco-top.webp); }
+.ev-gdcBottom { bottom: 0; aspect-ratio: 1000 / 300; -webkit-mask-image: url(/art/ornate/gilded-deco-bottom.webp); mask-image: url(/art/ornate/gilded-deco-bottom.webp); }
+.ev-gdcRail { top: 36.85cqi; bottom: 29.85cqi; -webkit-mask-image: url(/art/ornate/gilded-deco-rail.webp); mask-image: url(/art/ornate/gilded-deco-rail.webp); -webkit-mask-size: 100% auto; mask-size: 100% auto; -webkit-mask-repeat: no-repeat round; mask-repeat: no-repeat round; }
+.ev-root[data-border="gilded_scrolls"] { --bt: 0.18; --bb: 0.17; --side: 9cqi; }
+.ev-gscTop { top: 0; aspect-ratio: 1000 / 480; -webkit-mask-image: url(/art/ornate/gilded-scrolls-top.webp); mask-image: url(/art/ornate/gilded-scrolls-top.webp); }
+.ev-gscBottom { bottom: 0; aspect-ratio: 1000 / 440; -webkit-mask-image: url(/art/ornate/gilded-scrolls-bottom.webp); mask-image: url(/art/ornate/gilded-scrolls-bottom.webp); }
+.ev-gscRail { top: 47.85cqi; bottom: 43.85cqi; -webkit-mask-image: url(/art/ornate/gilded-scrolls-rail.webp); mask-image: url(/art/ornate/gilded-scrolls-rail.webp); -webkit-mask-size: 100% auto; mask-size: 100% auto; -webkit-mask-repeat: no-repeat round; mask-repeat: no-repeat round; }
+
 /* The wide photo inside a painted border (20 Dec 2026): a rounded landscape print in the column, with the arch's ring. */
 .ev-root[data-stationery] :is(.ev-cardInner, .ev-heroBody) .ev-photoHero {
   width: 84%;

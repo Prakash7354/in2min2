@@ -692,6 +692,20 @@ function lhosarFrame(p: string) {
 }
 
 // Gurung (Tamu) Lhosar, two more pictures (17 Dec 2026): top, one side rail on each side, bottom.
+// in2min2's own ornate frames (21 Dec 2026, scripts/art/ornate-frames.mjs): each piece is a shape that the card fills with
+// a metallic gradient of its accent colour (.ev-orn), so one drawing suits every colour set.
+function ornateFrame(p: string) {
+  return function OrnateFrame() {
+    return (
+      <>
+        <span className={`ev-orn ev-${p}Rail`} />
+        <span className={`ev-orn ev-${p}Top`} />
+        <span className={`ev-orn ev-${p}Bottom`} />
+      </>
+    );
+  };
+}
+
 function gurungFrame(p: string) {
   return function GurungFrame() {
     return (
@@ -1958,6 +1972,11 @@ const ART: Record<BorderKey, () => ReactNode> = {
   lemon_tiles: gurungFrame("lmt"),
   panche_baja: gurungFrame("pbj"),
   banana_garden: gurungFrame("bng"),
+  jharokha_arch: ornateFrame("jha"),
+  star_court: ornateFrame("stc"),
+  celtic_knot: ornateFrame("clk"),
+  gilded_deco: ornateFrame("gdc"),
+  gilded_scrolls: ornateFrame("gsc"),
   celestial_night: gurungFrame("cel"),
   disco_lights: gurungFrame("dis"),
   fun_run: gurungFrame("frn"),

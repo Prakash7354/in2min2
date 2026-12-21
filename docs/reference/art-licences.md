@@ -35,3 +35,4 @@ Art set 2 (`images/borders/set2/` and `images/backgrounds/`; prompts in `docs/NA
 Panche baja, second version (20 Dec 2026, replaces `nepali-tradition-001`): `panche-baja-002.jpeg` and `panche-baja-leaves-001.jpeg` and `nepali-tradition-resources.jpeg` (the bottom, with the banana trees) in `images/borders/set2/`, Nano Banana in the owner's paid Gemini Pro, 20 Dec 2026, owner; made by `scripts/art/panche-baja-frames.mjs`.
 
 - **21 Dec 2026, art set 2 batches 3 and 4** (owner's Nano Banana pictures in `images/borders/set2/`, cut by `scripts/art/picture-frames.mjs`): Moon and stars, Disco lights, Fun run, Lantern garden, Harvest, Misty hills, Jungle friends, Under the sea, Space rocket.
+- **21 Dec 2026, ornate frames** (`public/art/ornate/`): in2min2's own drawings, made from geometry in `scripts/art/ornate-frames.mjs`. No AI picture, no third-party art.

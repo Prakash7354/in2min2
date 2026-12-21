@@ -188,9 +188,15 @@ export const MISTY_HILLS = CREAM("misty_hills", "Misty hills", "calm", "formal")
 export const JUNGLE_FRIENDS = CREAM("jungle_friends", "Jungle friends", "sage_gold", "party_script");
 export const UNDER_THE_SEA = CREAM("under_the_sea", "Under the sea", "blue_garden", "party_script");
 export const SPACE_ROCKET = CREAM("space_rocket", "Space rocket", "royal_navy_foil", "playful");
-const KIND_LOOKS_AFTER: Record<string, Look[]> = { corporate: [OLIVE_ARCHES, DECO_FANS, DECO_ARCHES, HELPING_HANDS, LAUREL_SCROLL, LAUREL_SCROLL_NIGHT], engagement: [WREATH, BOHO_PAMPAS, OLIVE_ARCHES, BANANA_GARDEN],
-  pasni: [BANANA_GARDEN], bratabandha: [PANCHE_BAJA, BANANA_GARDEN], ceremony: [BANANA_GARDEN], community: [BANANA_GARDEN, GARDEN_LANTERNS, HARVEST_HOME],
-  wedding: [OLIVE_ARCHES, BOHO_PAMPAS, TROPICAL_ORCHIDS, LEMON_TILES, PANCHE_BAJA, BANANA_GARDEN], anniversary: [PRESSED_FLOWERS], reunion: [PRESSED_FLOWERS, GARDEN_LANTERNS], party: [LEMON_TILES, TROPICAL_ORCHIDS, CELESTIAL_NIGHT, DISCO_LIGHTS, GARDEN_LANTERNS], birthday: [TROPICAL_ORCHIDS, CELESTIAL_NIGHT, DISCO_LIGHTS, JUNGLE_FRIENDS, UNDER_THE_SEA, SPACE_ROCKET], "new-year": [CELESTIAL_NIGHT, DISCO_LIGHTS], charity: [FUN_RUN], sport: [FUN_RUN], mela: [HARVEST_HOME], memorial: [MISTY_HILLS] };
+// in2min2's own ornate frames (21 Dec 2026); no default changed.
+export const JHAROKHA_ARCH = CREAM("jharokha_arch", "Jharokha arch", "heirloom_ivory", "gold_foil");
+export const STAR_COURT = CREAM("star_court", "Star court", "emerald_foil", "gold_foil");
+export const CELTIC_KNOT = CREAM("celtic_knot", "Celtic knot", "emerald_foil", "gold_foil");
+export const GILDED_DECO = CREAM("gilded_deco", "Gilded deco", "royal_navy_foil", "executive");
+export const GILDED_SCROLLS = CREAM("gilded_scrolls", "Gilded scrolls", "ruby_foil", "gold_foil");
+const KIND_LOOKS_AFTER: Record<string, Look[]> = { corporate: [OLIVE_ARCHES, DECO_FANS, DECO_ARCHES, HELPING_HANDS, LAUREL_SCROLL, LAUREL_SCROLL_NIGHT, STAR_COURT, GILDED_DECO], engagement: [WREATH, BOHO_PAMPAS, OLIVE_ARCHES, BANANA_GARDEN, JHAROKHA_ARCH, CELTIC_KNOT, GILDED_SCROLLS],
+  pasni: [BANANA_GARDEN], bratabandha: [PANCHE_BAJA, BANANA_GARDEN], ceremony: [BANANA_GARDEN, JHAROKHA_ARCH, STAR_COURT], community: [BANANA_GARDEN, GARDEN_LANTERNS, HARVEST_HOME, JHAROKHA_ARCH, STAR_COURT],
+  wedding: [OLIVE_ARCHES, BOHO_PAMPAS, TROPICAL_ORCHIDS, LEMON_TILES, PANCHE_BAJA, BANANA_GARDEN, JHAROKHA_ARCH, STAR_COURT, CELTIC_KNOT, GILDED_SCROLLS], anniversary: [PRESSED_FLOWERS, CELTIC_KNOT, GILDED_DECO, GILDED_SCROLLS], reunion: [PRESSED_FLOWERS, GARDEN_LANTERNS, CELTIC_KNOT], party: [LEMON_TILES, TROPICAL_ORCHIDS, CELESTIAL_NIGHT, DISCO_LIGHTS, GARDEN_LANTERNS, JHAROKHA_ARCH, GILDED_DECO], birthday: [TROPICAL_ORCHIDS, CELESTIAL_NIGHT, DISCO_LIGHTS, JUNGLE_FRIENDS, UNDER_THE_SEA, SPACE_ROCKET, GILDED_DECO, GILDED_SCROLLS], "new-year": [CELESTIAL_NIGHT, DISCO_LIGHTS, GILDED_DECO], charity: [FUN_RUN], sport: [FUN_RUN], mela: [HARVEST_HOME, JHAROKHA_ARCH], memorial: [MISTY_HILLS] };
 // Peonies and bubbly, Roses and bubbly, Gold balloons and gifts, Lanterns and gifts (owner, 8-9 Dec 2026): painted art with gold, champagne and ivory that sits well on different page colours.
 const GIFT = (key: string, name: string, palette: string, border: "gold_balloons" | "lantern_gifts" | "bubbly_blooms" | "bubbly_roses", envelope: string): Look => ({ key, name, palette, border, textStyle: "name_script", template: "classic", photoStyle: "arch", envelope: { shape: "portrait", colour: envelope } });
 export const BUBBLY_PEONIES_CHAMPAGNE = GIFT("bubbly_peonies_champagne", "Peonies and bubbly", "starlight_champagne", "bubbly_blooms", "ivory");
