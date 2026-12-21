@@ -2660,6 +2660,8 @@ button.ev-btn { cursor: pointer; }
 .ev-wreath { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 .ev-ring[data-shape="oval"] { width: 56%; margin-block: min(calc(var(--u) * 3), 14px) min(calc(var(--u) * 2.4), 12px); }
 .ev-ring[data-shape="scatter"] { width: 74%; margin-block: min(calc(var(--u) * 2), 10px) 5cqi; }
+/* The stack's tilted prints hang below their box: keep that room when a decoration wraps it. */
+.ev-ring[data-shape="polaroid"] { margin-bottom: 9cqi; }
 .ev-ring > .ev-photoArch, .ev-ring > .ev-heartWrap, .ev-ring > .ev-polaroids, .ev-ring > .ev-ovalWrap, .ev-ring > .ev-scatter { width: 100%; margin-block: 0; }
 .ev-ringFx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .ev-ringFx:is([data-ring="balloons"], [data-ring="hearts"], [data-ring="confetti"], [data-ring="sparkle"]) { z-index: 2; }
