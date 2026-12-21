@@ -3808,6 +3808,49 @@ button.ev-btn { cursor: pointer; }
 .ev-bngBottom { bottom: 0; aspect-ratio: 1248 / 798; background-image: url(/art/frames/banana-garden-bottom.webp); }
 .ev-bngRail { top: 65cqi; bottom: 63.5cqi; background: url(/art/frames/banana-garden-rail.webp) repeat-y top / 100% auto; }
 
+/* ── Art set 2, batches 3 and 4 (21 Dec 2026, scripts/art/picture-frames.mjs). Side pieces repeat (never stretched: they
+   hold stars, leaves and shells), except Disco, whose waves simply grow longer. ── */
+.ev-root:is([data-border="celestial_night"], [data-border="disco_lights"], [data-border="fun_run"], [data-border="garden_lanterns"], [data-border="harvest_home"], [data-border="misty_hills"], [data-border="jungle_friends"], [data-border="under_the_sea"], [data-border="space_rocket"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root:is([data-border="celestial_night"], [data-border="disco_lights"], [data-border="fun_run"], [data-border="garden_lanterns"], [data-border="harvest_home"], [data-border="misty_hills"], [data-border="jungle_friends"], [data-border="under_the_sea"], [data-border="space_rocket"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root:is([data-border="celestial_night"], [data-border="disco_lights"], [data-border="fun_run"], [data-border="garden_lanterns"], [data-border="harvest_home"], [data-border="misty_hills"], [data-border="jungle_friends"], [data-border="under_the_sea"], [data-border="space_rocket"]) .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root:is([data-border="celestial_night"], [data-border="disco_lights"], [data-border="fun_run"], [data-border="garden_lanterns"], [data-border="harvest_home"], [data-border="misty_hills"], [data-border="jungle_friends"], [data-border="under_the_sea"], [data-border="space_rocket"]) .ev-replyBy { color: var(--ev-main); }
+.ev-root[data-border="celestial_night"] { --bt: 0.4; --bb: 0.3; --side: 12cqi; }
+.ev-celTop { top: 0; aspect-ratio: 1248 / 808; background-image: url(/art/frames/celestial-night-top.webp); }
+.ev-celBottom { bottom: 0; aspect-ratio: 1248 / 755; background-image: url(/art/frames/celestial-night-bottom.webp); }
+.ev-celRail { top: 64.6cqi; bottom: 60.4cqi; background: url(/art/frames/celestial-night-rail.webp) repeat-y top / 100% auto; }
+.ev-root[data-border="disco_lights"] { --bt: 0.38; --bb: 0.34; --side: 13cqi; }
+.ev-disTop { top: 0; aspect-ratio: 1248 / 767; background-image: url(/art/frames/disco-lights-top.webp); }
+.ev-disBottom { bottom: 0; aspect-ratio: 1248 / 710; background-image: url(/art/frames/disco-lights-bottom.webp); }
+.ev-disRail { top: 61.0cqi; bottom: 56.4cqi; background-image: url(/art/frames/disco-lights-rail.webp); }
+.ev-root[data-border="fun_run"] { --bt: 0.34; --bb: 0.36; --side: 11cqi; }
+.ev-frnTop { top: 0; aspect-ratio: 1248 / 566; background-image: url(/art/frames/fun-run-top.webp); }
+.ev-frnBottom { bottom: 0; aspect-ratio: 1248 / 764; background-image: url(/art/frames/fun-run-bottom.webp); }
+.ev-frnRail { top: 45.3cqi; bottom: 61.1cqi; background: url(/art/frames/fun-run-rail.webp) repeat-y top / 100% auto; }
+.ev-root[data-border="garden_lanterns"] { --bt: 0.42; --bb: 0.38; --side: 12cqi; }
+.ev-glnTop { top: 0; aspect-ratio: 1248 / 759; background-image: url(/art/frames/lantern-garden-top.webp); }
+.ev-glnBottom { bottom: 0; aspect-ratio: 1248 / 633; background-image: url(/art/frames/lantern-garden-bottom.webp); }
+.ev-glnRail { top: 60.7cqi; bottom: 50.6cqi; background: url(/art/frames/lantern-garden-rail.webp) repeat-y top / 100% auto; }
+.ev-root[data-border="harvest_home"] { --bt: 0.36; --bb: 0.34; --side: 13cqi; }
+.ev-hvhTop { top: 0; aspect-ratio: 1248 / 908; background-image: url(/art/frames/harvest-home-top.webp); }
+.ev-hvhBottom { bottom: 0; aspect-ratio: 1248 / 740; background-image: url(/art/frames/harvest-home-bottom.webp); }
+.ev-hvhRail { top: 72.7cqi; bottom: 59.2cqi; background: url(/art/frames/harvest-home-rail.webp) repeat-y top / 100% auto; }
+.ev-root[data-border="misty_hills"] { --bt: 0.4; --bb: 0.32; --side: 11cqi; }
+.ev-mhlTop { top: 0; aspect-ratio: 1248 / 675; background-image: url(/art/frames/misty-hills-top.webp); }
+.ev-mhlBottom { bottom: 0; aspect-ratio: 1248 / 489; background-image: url(/art/frames/misty-hills-bottom.webp); }
+.ev-mhlRail { top: 54.0cqi; bottom: 39.1cqi; background: url(/art/frames/misty-hills-rail.webp) repeat-y top / 100% auto; }
+.ev-root[data-border="jungle_friends"] { --bt: 0.36; --bb: 0.5; --side: 13cqi; }
+.ev-jglTop { top: 0; aspect-ratio: 1248 / 783; background-image: url(/art/frames/jungle-friends-top.webp); }
+.ev-jglBottom { bottom: 0; aspect-ratio: 1248 / 834; background-image: url(/art/frames/jungle-friends-bottom.webp); }
+.ev-jglRail { top: 62.6cqi; bottom: 66.7cqi; background: url(/art/frames/jungle-friends-rail.webp) repeat-y top / 100% auto; }
+.ev-root[data-border="under_the_sea"] { --bt: 0.44; --bb: 0.36; --side: 13cqi; }
+.ev-utsTop { top: 0; aspect-ratio: 1248 / 807; background-image: url(/art/frames/under-the-sea-top.webp); }
+.ev-utsBottom { bottom: 0; aspect-ratio: 1248 / 786; background-image: url(/art/frames/under-the-sea-bottom.webp); }
+.ev-utsRail { top: 64.6cqi; bottom: 62.9cqi; background: url(/art/frames/under-the-sea-rail.webp) repeat-y top / 100% auto; }
+.ev-root[data-border="space_rocket"] { --bt: 0.4; --bb: 0.36; --side: 13cqi; }
+.ev-sprTop { top: 0; aspect-ratio: 1248 / 777; background-image: url(/art/frames/space-rocket-top.webp); }
+.ev-sprBottom { bottom: 0; aspect-ratio: 1248 / 782; background-image: url(/art/frames/space-rocket-bottom.webp); }
+.ev-sprRail { top: 62.2cqi; bottom: 62.6cqi; background: url(/art/frames/space-rocket-rail.webp) repeat-y top / 100% auto; }
+
 /* The wide photo inside a painted border (20 Dec 2026): a rounded landscape print in the column, with the arch's ring. */
 .ev-root[data-stationery] :is(.ev-cardInner, .ev-heroBody) .ev-photoHero {
   width: 84%;

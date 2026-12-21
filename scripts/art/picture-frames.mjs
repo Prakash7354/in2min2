@@ -46,6 +46,16 @@ const FRAMES = [
   ["tropical-orchids", "set2/tropical-001.jpeg", "magenta", { top: [0, 1220], bottom: [1600, 2720] }, { fade: 290 }],
   ["pressed-flowers", "set2/pressed-001.jpeg", "magenta", { top: [0, 930], rail: [930, 1850], bottom: [1850, 2720] }],
   ["lemon-tiles", "set2/mediterranean-001.jpeg", "magenta", { top: [0, 1090], rail: [1090, 1930], bottom: [1930, 2595] }],
+  // Art set 2, batches 3 and 4 (21 Dec 2026, set2/).
+  ["celestial-night", "set2/celestial-001.jpeg", "green", { top: [0, 990], rail: [990, 1794], bottom: [1794, 2720] }],
+  ["disco-lights", "set2/disco-001.jpeg", "green", { top: [0, 940], rail: [940, 1850], bottom: [1850, 2720] }],
+  ["fun-run", "set2/funrun-001.jpeg", "magenta", { top: [0, 694], rail: [694, 1783], bottom: [1783, 2720] }],
+  ["lantern-garden", "set2/garden-001.jpeg", "magenta", { top: [0, 930], rail: [930, 1944], bottom: [1944, 2720] }],
+  ["harvest-home", "set2/harvest-001.jpeg", "magenta", { top: [0, 1113], rail: [1113, 1813], bottom: [1813, 2720] }],
+  ["misty-hills", "set2/hills-001.jpeg", "green", { top: [0, 827], rail: [827, 2121], bottom: [2121, 2720] }],
+  ["jungle-friends", "set2/safari-001.jpeg", "magenta", { top: [0, 960], rail: [960, 1697], bottom: [1697, 2720] }],
+  ["under-the-sea", "set2/sea-001.jpeg", "magenta", { top: [0, 989], rail: [989, 1756], bottom: [1756, 2720] }],
+  ["space-rocket", "set2/space-001.jpeg", "green", { top: [0, 953], rail: [953, 1761], bottom: [1761, 2720] }],
 ];
 
 const only = process.argv.slice(2);
