@@ -14,7 +14,7 @@ import type { IconName } from "@/components/icons";
 import type { DoKey } from "@/lib/do-now";
 import type { StepIconKey } from "@/components/site/step-icon";
 
-export const HELP_UPDATED = "20 December 2026";
+export const HELP_UPDATED = "21 December 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -282,6 +282,7 @@ export const ARTICLES: Article[] = [
       { p: "A **faded** choice doesn’t go with the rest of your design, often because the words would be hard to read. Tap it to see why, with one button that fixes it." },
       { p: "When one tap changes more than the thing you tapped, a bar says what changed, with **Undo**. **Back to recommended** takes you back to one of the first two designs." },
       { p: "Under **Colours** you can pick a suggested set, or choose **Your own colour**." },
+      { p: "Under **Border**, the first borders are the ones suggested for your kind of event, with **See all** below for the rest of the suggestions. Tap a style button to see one group at a time: **Flowers**, **Gold & classic**, **Nepali**, **Festivals**, **Birthday & party**, **Children**, **Sport** or **Calm & simple**. The border you are using stays at the top." },
       { p: "Under **Background** there are soft light colours, satin, patterned, glowing and traditional ones. Most of them go with painted borders too, light or dark." },
       { p: "Under **Looks**, tap **See more designs** to swipe through every complete look. Each one sets the whole card (colours, border, background and letters), and some set the envelope too. Swipe to one, then tap the **Use** button under it. **Olive arches** has olive branches in gold arches on white marble. **Pampas and roses** has dried palms and terracotta roses on an ivory letter. **Tropical orchids** has orchids and big green leaves on white. **Pressed flowers** looks like flowers kept in a book. **Lemons and tiles** is a sunny frame of lemons and painted tiles. **Blush rose** is a soft garden look with dusty-rose roses, thin gold lines and a tall (portrait) envelope. **Crimson dahlia** has deep red dahlias, gold leaves and ferns on warm cream, with an ivory tall envelope. **Blue garden** has deep blue hydrangeas, white anemones and gold leaves across the top and bottom on cool white, with an ivory tall envelope. **Birthday blooms** has sunflowers, zinnias and dahlias in bold colours with gold ribbons on warm cream, with an ivory tall envelope. For a Pasni, **Marigold cascade** hangs marigold garlands with gold tassels down both sides, on cream or deep red, with a Royal red tall envelope. **Marigold toran** is a second choice for a Pasni: looping garlands across the top with a bunch of flowers tied in the middle, and a lotus and marigold bouquet in each bottom corner, also on cream or deep red. For a Lhosar, **Himalayan blooms** has prayer flags across the top, blue Himalayan poppies and crimson rhododendron, on snow white or deep navy, with a Midnight blue tall envelope." },
       { p: "**Animation** adds a slow zoom on the photo and a few small moments, and you can choose something falling over the page, such as petals or snow (not for memorials). Phones set to reduce motion never see it." },

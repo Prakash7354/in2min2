@@ -1672,3 +1672,6 @@ a.b2-dash-venue:hover, a.b2-dash-venue:focus-visible { background: rgba(255, 255
 .b2-changed button { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: #f1d28a; color: #1b1a2e; font: inherit; font-weight: 800; cursor: pointer; }
 .b2-changed button svg { width: 17px; height: 17px; }
 .b2-lookpin .b2-changed { width: 100%; }
+
+/* The count on a style button (Border picker). */
+.b2-chip > small { font-size: 12px; opacity: 0.65; }

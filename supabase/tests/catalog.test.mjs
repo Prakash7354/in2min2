@@ -207,5 +207,11 @@ ok("booking fee on a £20 order: £1.10", cat.bookingFee(2000) === 110);
 ok("…half: 55p; free: 0p", cat.bookingFee(2000, 50) === 55 && cat.bookingFee(2000, 0) === 0);
 ok("prices read as £9, £4.50 and Free", cat.formatPence(900) === "£9" && cat.formatPence(450) === "£4.50" && cat.formatPence(0) === "Free");
 
+console.log("Border style buttons:");
+const grouped = cat.BORDER_GROUPS.flatMap((g) => g.borders);
+const unplaced = cat.pickableBorders().map((b) => b.key).filter((k) => grouped.filter((x) => x === k).length !== 1);
+ok("every border you can pick is in exactly one style", unplaced.length === 0, unplaced.join(" "));
+ok("no style holds a retired or unknown border", grouped.every((k) => cat.pickableBorders().some((b) => b.key === k)));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

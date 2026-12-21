@@ -878,6 +878,19 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "prayer_flags", tag: "new", name: "Prayer flags", line: "Five-colour flags: Lhosar and Buddhist festivals" },
 ];
 
+// The Border picker's style buttons (owner, 21 Dec 2026). Every border you can pick is in exactly one group
+// (supabase/tests/catalog.test.mjs checks), so give a new border a group here.
+export const BORDER_GROUPS: { key: string; name: string; icon: "heart" | "crown" | "home" | "sparkle" | "gift" | "user" | "flag" | "info"; borders: BorderKey[] }[] = [
+  { key: "flowers", name: "Flowers", icon: "heart", borders: ["watercolour_frame", "golden_lotus", "mandala", "gold_filigree", "blush_rose", "crimson_dahlia", "blue_garden", "lily_arch", "white_lotus", "eid_jasmine", "rose_arch", "boho_pampas", "olive_arches", "tropical_orchids", "pressed_flowers", "lemon_tiles", "white_lilies", "spring_garden", "bougainvillea", "frangipani", "red_roses", "watercolour_roses", "golden_roses", "ornate_flowers", "garden_blooms", "winter_poinsettia", "cranes_peonies", "laurel", "vines", "banana_garden", "plum_lanterns"] },
+  { key: "gold", name: "Gold & classic", icon: "crown", borders: ["ornate", "imperial_gold", "royal", "gold_crown", "golden_leaves", "wedding_lines", "deco_fans", "deco_arches", "gilded_deco", "gilded_scrolls", "jharokha_arch", "star_court", "celtic_knot", "executive", "laurel_scroll", "engagement_rings", "awards_night"] },
+  { key: "nepali", name: "Nepali", icon: "home", borders: ["dhaka_weave", "dhaka_ribbons", "dhaka_frame", "dhaka", "marigold_cascade", "marigold_toran", "marigold", "himalayan_blooms", "tamang_lhosar", "tamu_lhosar", "gurung_lhosar", "gurung_flags", "prayer_flags", "lali_gurans", "lotus_flags", "dashain_toran", "sayapatri", "panche_baja", "newari_arch", "peacock_window", "khukuri", "house_toran"] },
+  { key: "festivals", name: "Festivals", icon: "sparkle", borders: ["tihar_lamps", "eid_lanterns", "mithila_peacocks", "mithila_band", "diwali_diyas", "peacock_diyas", "eid_mosaic", "eid_jali", "phulkari", "teej_bangles", "mithila_pond", "holi_colours", "hanukkah_lights", "doves_candles", "christmas_lights", "winter_watercolour", "golden_poinsettia", "christmas_bow", "christmas_presents", "christmas_candles", "christmas_greenery", "snowflakes", "snow_village", "champagne_fireworks", "colour_fireworks", "night_fireworks", "fireworks"] },
+  { key: "party", name: "Birthday & party", icon: "gift", borders: ["birthday_blooms", "birthday_cake", "teddy_party", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "balloons", "confetti", "bunting", "sunburst", "rainbow", "disco_lights"] },
+  { key: "children", name: "Children", icon: "user", borders: ["baby_elephants", "baby_moon", "moon_blossoms", "rocking_horses", "cloud_teddies", "jungle_friends", "under_the_sea", "space_rocket", "dino_jungle", "unicorn_rainbow", "explorer_map"] },
+  { key: "sport", name: "Sport", icon: "flag", borders: ["football_premium", "stadium_lights", "football_ribbons", "stripes", "pitch", "fun_run", "cricket_green"] },
+  { key: "calm", name: "Calm & simple", icon: "info", borders: ["none", "fine_line", "lovebirds", "misty_hills", "celestial_night", "harvest_home", "garden_lanterns", "helping_hands"] },
+];
+
 // Painted backgrounds behind the words (owner, 19 Nov 2026; public/art/backgrounds).
 // Each comes with colours for the letters that read well on it; three have
 // their own frame painted in, so they go without a border. Kept in

@@ -11,7 +11,7 @@ import { useMusic, useStopOnLeave } from "@/components/event/music";
 import { Opening } from "@/components/event/opening";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  BACKDROP_GROUPS, BACKDROPS, EDGE_PHOTO_STYLES, backdropFor, backdropImage, backdropMisfit, borderMisfit, paletteFor, paletteMisfit, type BorderKey, type Misfit, BORDERS, pickableBorders, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, centredShape, isStationery, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits, WREATHS, wreathOf, type PhotoRing,
+  BACKDROP_GROUPS, BACKDROPS, EDGE_PHOTO_STYLES, backdropFor, backdropImage, backdropMisfit, borderMisfit, paletteFor, paletteMisfit, type BorderKey, type Misfit, BORDER_GROUPS, pickableBorders, COVER_FITS, EFFECTS, HERO_MOTIONS, MAX_SHOWCASE, PALETTE_FAMILIES, PALETTES, WASHES, washOf, ENVELOPE_DECOS, envelopeDecoOf, PHOTO_STYLES, centredShape, isStationery, TEMPLATES, TEXT_STYLES, eventType, language, musicFor, type CoverFit, type EffectKey, type HeroMotion, type PhotoStyle, type Template, type TextStyle, PHOTO_RINGS, photoRingOf, ringFits, WREATHS, wreathOf, type PhotoRing,
   ENVELOPE_COLOURS,
   ENVELOPE_SEALS, ENVELOPE_SHAPES, envelopeShapeOf,
   envelopeSealOf,
@@ -557,21 +557,37 @@ function Backgrounds() {
   );
 }
 
+const FIRST_BORDERS = 8;   // suggestions shown before "See all"
+
 function Borders() {
   const { d, now } = useB2();
   const { apply, ask } = useContext(ChangeContext);
+  // One group at a time (owner, 21 Dec 2026): first the kind's suggestions, then a button for each style.
+  const [group, setGroup] = useState("");
   const [all, setAll] = useState(false);
   const t = eventType(d.eventType);
-  const suggested = t?.borders ?? ["none"];
-  const first = pickableBorders(d.border).filter((b) => suggested.includes(b.key) || b.key === d.border)
-    .sort((a, b) => suggested.indexOf(a.key) - suggested.indexOf(b.key));
-  // "Show all" adds the rest underneath, so you don't lose your place.
-  const shown = all ? [...first, ...pickableBorders(d.border).filter((b) => !first.includes(b))] : first;
+  const suggested: string[] = t?.borders ?? ["none"];
+  const pickable = pickableBorders(d.border);
+  const rank = (key: string) => (suggested.indexOf(key) + 1) || suggested.length + 1;
+  const inOrder = (keys: string[]) => pickable.filter((b) => keys.includes(b.key)).sort((a, b) => rank(a.key) - rank(b.key));
+  const mine = inOrder(suggested);
+  const style = BORDER_GROUPS.find((g) => g.key === group);
+  const list = style ? inOrder(style.borders) : all ? mine : mine.slice(0, FIRST_BORDERS);
+  // The border you're wearing is always in view, so you don't lose it.
+  const worn = list.some((b) => b.key === d.border) ? undefined : pickable.find((b) => b.key === d.border);
+  const shown = worn ? [worn, ...list] : list;
   const data = toViewData(d);
   const dark = !!data.palette.dark;
   const misfit = (key: BorderKey) => (d.border === key ? null : borderMisfit(d.eventType, d.border as BorderKey, dark, d.backdrop, key));
   return (
-    <Section icon="frame" title="Border" line={all ? "Every border takes your colours." : `Suggested for ${t ? t.label.toLowerCase() : "your event"}. Each takes your colours.`}>
+    <Section icon="frame" title="Border" line="Pick a style, then tap a border. Each takes your colours.">
+      <div className="b2-chips" role="radiogroup" aria-label="Border style">
+        {[{ key: "", name: "Suggested", icon: "star" as const, count: Math.min(mine.length, FIRST_BORDERS) }, ...BORDER_GROUPS.map((g) => ({ ...g, count: inOrder(g.borders).length }))].map((g) => (
+          <button key={g.key} type="button" role="radio" aria-checked={group === g.key} className="b2-chip b2-chip-sm" onClick={() => setGroup(g.key)}>
+            <Icon name={g.icon} className="" />{g.name}<small>{g.count}</small>
+          </button>
+        ))}
+      </div>
       {shown.some((b) => misfit(b.key)) && <p className="b2-small b2-tip"><Icon name="info" className="" />Faded borders don’t suit your colours or background. Tap one to see the fix.</p>}
       <div className="b2-cardgrid" role="radiogroup" aria-label="Border">
         {shown.map((b) => {
@@ -594,7 +610,9 @@ function Borders() {
           );
         })}
       </div>
-      <button type="button" className="b2-btn b2-quiet" onClick={() => setAll((v) => !v)}><Icon name="frame" className="" />{all ? "Show only the suggestions" : `Show all ${BORDERS.length} borders`}</button>
+      {!style && mine.length > FIRST_BORDERS && (
+        <button type="button" className="b2-btn b2-quiet" onClick={() => setAll((v) => !v)}><Icon name="frame" className="" />{all ? "Show fewer" : `See all ${mine.length} suggestions${t ? ` for ${t.label.toLowerCase()}` : ""}`}</button>
+      )}
     </Section>
   );
 }
