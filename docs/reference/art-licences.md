@@ -36,3 +36,4 @@ Panche baja, second version (20 Dec 2026, replaces `nepali-tradition-001`): `pan
 
 - **21 Dec 2026, art set 2 batches 3 and 4** (owner's Nano Banana pictures in `images/borders/set2/`, cut by `scripts/art/picture-frames.mjs`): Moon and stars, Disco lights, Fun run, Lantern garden, Harvest, Misty hills, Jungle friends, Under the sea, Space rocket.
 - **21 Dec 2026, ornate frames** (`public/art/ornate/`): in2min2's own drawings, made from geometry in `scripts/art/ornate-frames.mjs`. No AI picture, no third-party art.
+- **21 Dec 2026, art set 2 batches 5 and 6** (owner's Nano Banana pictures in `images/borders/set2/`, cut by `scripts/art/picture-frames.mjs`): Dinosaur jungle, Unicorns and rainbow, Explorer's map, Awards night, Snowy village, Holi colours (the cream redo, `holi-002`), Cranes and peonies, Cricket green, Doves and candles, Hanukkah lights.

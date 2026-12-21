@@ -3851,6 +3851,53 @@ button.ev-btn { cursor: pointer; }
 .ev-sprBottom { bottom: 0; aspect-ratio: 1248 / 782; background-image: url(/art/frames/space-rocket-bottom.webp); }
 .ev-sprRail { top: 62.2cqi; bottom: 62.6cqi; background: url(/art/frames/space-rocket-rail.webp) repeat-y top / 100% auto; }
 
+/* ── Art set 2, batches 5 and 6 (21 Dec 2026, scripts/art/picture-frames.mjs). Side pieces repeat a whole number of
+   times ("round"), so each ends on its last row and runs straight into the bottom piece. ── */
+.ev-root:is([data-border="dino_jungle"], [data-border="unicorn_rainbow"], [data-border="explorer_map"], [data-border="awards_night"], [data-border="snow_village"], [data-border="holi_colours"], [data-border="cranes_peonies"], [data-border="cricket_green"], [data-border="doves_candles"], [data-border="hanukkah_lights"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root:is([data-border="dino_jungle"], [data-border="unicorn_rainbow"], [data-border="explorer_map"], [data-border="awards_night"], [data-border="snow_village"], [data-border="holi_colours"], [data-border="cranes_peonies"], [data-border="cricket_green"], [data-border="doves_candles"], [data-border="hanukkah_lights"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root:is([data-border="dino_jungle"], [data-border="unicorn_rainbow"], [data-border="explorer_map"], [data-border="awards_night"], [data-border="snow_village"], [data-border="holi_colours"], [data-border="cranes_peonies"], [data-border="cricket_green"], [data-border="doves_candles"], [data-border="hanukkah_lights"]) .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root:is([data-border="dino_jungle"], [data-border="unicorn_rainbow"], [data-border="explorer_map"], [data-border="awards_night"], [data-border="snow_village"], [data-border="holi_colours"], [data-border="cranes_peonies"], [data-border="cricket_green"], [data-border="doves_candles"], [data-border="hanukkah_lights"]) .ev-replyBy { color: var(--ev-main); }
+.ev-root[data-border="dino_jungle"] { --bt: 0.38; --bb: 0.4; --side: 13cqi; }
+.ev-dnjTop { top: 0; aspect-ratio: 1248 / 734; background-image: url(/art/frames/dino-jungle-top.webp); }
+.ev-dnjBottom { bottom: 0; aspect-ratio: 1248 / 628; background-image: url(/art/frames/dino-jungle-bottom.webp); }
+.ev-dnjRail { top: 58.4cqi; bottom: 49.9cqi; background: url(/art/frames/dino-jungle-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="unicorn_rainbow"] { --bt: 0.36; --bb: 0.4; --side: 13cqi; }
+.ev-unrTop { top: 0; aspect-ratio: 1248 / 693; background-image: url(/art/frames/unicorn-rainbow-top.webp); }
+.ev-unrBottom { bottom: 0; aspect-ratio: 1248 / 685; background-image: url(/art/frames/unicorn-rainbow-bottom.webp); }
+.ev-unrRail { top: 55.1cqi; bottom: 54.4cqi; background: url(/art/frames/unicorn-rainbow-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="explorer_map"] { --bt: 0.44; --bb: 0.38; --side: 12cqi; }
+.ev-exmTop { top: 0; aspect-ratio: 1248 / 677; background-image: url(/art/frames/explorer-map-top.webp); }
+.ev-exmBottom { bottom: 0; aspect-ratio: 1248 / 644; background-image: url(/art/frames/explorer-map-bottom.webp); }
+.ev-exmRail { top: 53.8cqi; bottom: 51.2cqi; background: url(/art/frames/explorer-map-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="awards_night"] { --bt: 0.46; --bb: 0.22; --side: 12cqi; }
+.ev-awnTop { top: 0; aspect-ratio: 1248 / 856; background-image: url(/art/frames/awards-night-top.webp); }
+.ev-awnBottom { bottom: 0; aspect-ratio: 1248 / 808; background-image: url(/art/frames/awards-night-bottom.webp); }
+.ev-awnRail { top: 68.1cqi; bottom: 64.3cqi; background: url(/art/frames/awards-night-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="snow_village"] { --bt: 0.34; --bb: 0.46; --side: 11cqi; }
+.ev-snvTop { top: 0; aspect-ratio: 1248 / 693; background-image: url(/art/frames/snow-village-top.webp); }
+.ev-snvBottom { bottom: 0; aspect-ratio: 1248 / 669; background-image: url(/art/frames/snow-village-bottom.webp); }
+.ev-snvRail { top: 55.1cqi; bottom: 53.2cqi; background: url(/art/frames/snow-village-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="holi_colours"] { --bt: 0.4; --bb: 0.42; --side: 11cqi; }
+.ev-holTop { top: 0; aspect-ratio: 1248 / 710; background-image: url(/art/frames/holi-colours-top.webp); }
+.ev-holBottom { bottom: 0; aspect-ratio: 1248 / 718; background-image: url(/art/frames/holi-colours-bottom.webp); }
+.ev-holRail { top: 56.4cqi; bottom: 57.1cqi; background: url(/art/frames/holi-colours-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="cranes_peonies"] { --bt: 0.4; --bb: 0.44; --side: 12cqi; }
+.ev-crpTop { top: 0; aspect-ratio: 1248 / 816; background-image: url(/art/frames/cranes-peonies-top.webp); }
+.ev-crpBottom { bottom: 0; aspect-ratio: 1248 / 832; background-image: url(/art/frames/cranes-peonies-bottom.webp); }
+.ev-crpRail { top: 64.9cqi; bottom: 66.2cqi; background: url(/art/frames/cranes-peonies-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="cricket_green"] { --bt: 0.44; --bb: 0.36; --side: 11cqi; }
+.ev-ckgTop { top: 0; aspect-ratio: 1248 / 587; background-image: url(/art/frames/cricket-green-top.webp); }
+.ev-ckgBottom { bottom: 0; aspect-ratio: 1248 / 506; background-image: url(/art/frames/cricket-green-bottom.webp); }
+.ev-ckgRail { top: 46.6cqi; bottom: 40.1cqi; background: url(/art/frames/cricket-green-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="doves_candles"] { --bt: 0.44; --bb: 0.44; --side: 11cqi; }
+.ev-dvcTop { top: 0; aspect-ratio: 1248 / 669; background-image: url(/art/frames/doves-candles-top.webp); }
+.ev-dvcBottom { bottom: 0; aspect-ratio: 1248 / 653; background-image: url(/art/frames/doves-candles-bottom.webp); }
+.ev-dvcRail { top: 53.2cqi; bottom: 51.9cqi; background: url(/art/frames/doves-candles-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="hanukkah_lights"] { --bt: 0.34; --bb: 0.48; --side: 11cqi; }
+.ev-hnkTop { top: 0; aspect-ratio: 1248 / 571; background-image: url(/art/frames/hanukkah-lights-top.webp); }
+.ev-hnkBottom { bottom: 0; aspect-ratio: 1248 / 595; background-image: url(/art/frames/hanukkah-lights-bottom.webp); }
+.ev-hnkRail { top: 45.3cqi; bottom: 47.2cqi; background: url(/art/frames/hanukkah-lights-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+
 /* ── in2min2's own ornate frames (21 Dec 2026, scripts/art/ornate-frames.mjs). The pieces are only shapes: the colour is a
    metallic gradient of the card's accent. The side piece "rounds" to a whole number of repeats, so it always joins. ── */
 .ev-orn {
