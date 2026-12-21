@@ -71,7 +71,7 @@ if (LEAD) {
 } else {
   await sleep(1800); // the closed envelope, sitting still
   await run(`(document.querySelector(".op-penv") ?? document.body).click()`); // the guest taps
-  await sleep(2700); // sparks, the card up in a split second, then the page
+  await sleep(3600); // the envelope turns over, sparks, the card rises, then the page
 }
 if (OPENING_ONLY) await sleep(800);
 else {
