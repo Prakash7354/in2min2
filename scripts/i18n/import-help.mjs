@@ -17,14 +17,14 @@ buildSync({ entryPoints: [join(ROOT, "scripts/i18n/help-entry.ts")], outfile: ou
 const { uiPieces, slugs, articlePieces } = await import(pathToFileURL(out).href);
 
 const dir = join(ROOT, `lib/i18n/${lang}`);
-const got = new Map();   // "/help/x › title" -> translation
-let page = null, key = null;
+const got = new Map();   // "/help/x › title" -> translation; a later file replaces an earlier one
 for (const file of readdirSync(dir).filter((f) => /^help-\d+\.reply\.txt$/.test(f)).sort()) {
+  let page = null, key = null;
   for (const line of readFileSync(join(dir, file), "utf8").split(/\r?\n/)) {
     const p = line.match(/^\s*=== PAGE: (.+?) \(target:.*===\s*$/);
     const k = line.match(/^\s*\\?\[([a-zA-Z0-9_.-]+)\\?\]\s*$/);
     if (p) { page = p[1]; key = null; }
-    else if (page && k) key = `${page} › ${k[1]}`;
+    else if (page && k) { key = `${page} › ${k[1]}`; got.delete(key); }
     else if (key && line.trim() && !line.startsWith("```")) got.set(key, got.has(key) ? `${got.get(key)} ${line.trim()}` : line.trim());
   }
 }
