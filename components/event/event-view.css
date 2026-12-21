@@ -3907,7 +3907,21 @@ button.ev-btn { cursor: pointer; }
     color-mix(in srgb, var(--ev-accent) 64%, #000) 63%, var(--ev-accent) 77%, var(--orn-shine) 88%, color-mix(in srgb, var(--ev-accent) 72%, #000) 100%);
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
 }
-.ev-root[data-dark] .ev-orn { --orn-shine: color-mix(in srgb, var(--ev-accent) 52%, #fff); }
+.ev-ornShade, .ev-ornLift { position: absolute; inset: 0; pointer-events: none; }
+/* On deep colours (owner, 21 Dec 2026: they looked milky): bright gold with no muddy stops, a deeper ground behind the top
+   and bottom so the page's pale glow doesn't wash them out, and a fine shadow to lift them. */
+.ev-root[data-dark] .ev-orn {
+  --orn-shine: color-mix(in srgb, var(--ev-accent) 34%, #fff);
+  --orn-lit: color-mix(in srgb, var(--ev-accent) 68%, #fff);
+  background: linear-gradient(90deg, var(--ev-accent) 0%, var(--orn-lit) 17%, var(--orn-shine) 31%, var(--ev-accent) 46%,
+    color-mix(in srgb, var(--ev-accent) 90%, #000) 63%, var(--orn-lit) 77%, var(--orn-shine) 88%, var(--ev-accent) 100%);
+}
+.ev-root[data-dark] .ev-ornShade {
+  background:
+    linear-gradient(180deg, var(--ev-bg) 0, color-mix(in srgb, var(--ev-bg) 72%, transparent) 18cqi, transparent 46cqi),
+    linear-gradient(0deg, var(--ev-bg) 0, color-mix(in srgb, var(--ev-bg) 60%, transparent) 14cqi, transparent 34cqi);
+}
+.ev-root[data-dark] .ev-ornLift { filter: drop-shadow(0 0.3cqi 0.25cqi rgb(0 0 0 / 0.55)); }
 .ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
 .ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
 .ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) .ev-dateSide small { letter-spacing: 0.08em; }

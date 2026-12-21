@@ -698,9 +698,12 @@ function ornateFrame(p: string) {
   return function OrnateFrame() {
     return (
       <>
-        <span className={`ev-orn ev-${p}Rail`} />
-        <span className={`ev-orn ev-${p}Top`} />
-        <span className={`ev-orn ev-${p}Bottom`} />
+        <span className="ev-ornShade" />
+        <span className="ev-ornLift">
+          <span className={`ev-orn ev-${p}Rail`} />
+          <span className={`ev-orn ev-${p}Top`} />
+          <span className={`ev-orn ev-${p}Bottom`} />
+        </span>
       </>
     );
   };
