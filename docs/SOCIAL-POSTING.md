@@ -1,7 +1,7 @@
 # Social media posting rule
 
 Owner's request, 21 Dec 2026: make and book posts in packs, so the weeks in between are free.
-The pack size and days below are **Recommended** until he confirms them.
+He confirmed 8 posts on Sundays and Tuesdays (21 Dec 2026).
 
 ## The rhythm
 
@@ -44,8 +44,17 @@ Short. "Come and explore: in2min2.com". Four or five hashtags. "in2min2" in smal
 
 - bundle.social, accounts `in2min2events`: Facebook (Reel), Instagram (Reel, also in the feed),
   TikTok (public, marked as promoting own business). Picture posts skip TikTok.
-- bundle.social counts each booked post against a limit of 20 (13 used on 21 Dec 2026; when it
-  resets is not known). Check before booking a pack.
+
+## The free plan's limit: 20 posts a month
+
+- One post to three apps counts as **one**.
+- It counts in the month you **book** it, not the month it appears.
+- The count seems to follow the calendar month (on 21 Dec it showed 13, which is exactly what was booked in
+  December; bundle.social's pricing page does not say). **Check the count on 1 January 2027.**
+- So: a pack is 8, at most one pack booked in most months (two in one month is 16, still under 20).
+  Check `get_usage` before booking.
+- Next pack: prepare and record from 29 Dec, **book on or after 1 January** (only 7 are left for December,
+  and the last booked post is 5 January).
 
 ## Tools
 
