@@ -24,7 +24,7 @@
      accent colour. Every design without a picture background gets it, on the
      guest page, in the builder and on the website. */
   --ev-paper:
-    radial-gradient(ellipse 120% 70% at 50% 0%, color-mix(in srgb, var(--ev-bg) 72%, white), transparent 62%),
+    radial-gradient(ellipse 120% 70% at 50% 0%, color-mix(in srgb, var(--ev-bg) var(--ev-sheen, 72%), white), transparent 62%),
     radial-gradient(ellipse 130% 100% at 50% 45%, transparent 58%, color-mix(in srgb, var(--ev-bg) 84%, black) 100%),
     radial-gradient(circle at 7px 7px, color-mix(in srgb, var(--ev-accent) 26%, transparent) 0 0.9px, transparent 1.3px) 0 0 / 14px 14px,
     repeating-linear-gradient(45deg, color-mix(in srgb, var(--ev-ink) 3%, transparent) 0 1px, transparent 1px 5px),
@@ -2673,6 +2673,11 @@ button.ev-btn { cursor: pointer; }
   filter: blur(min(calc(var(--u) * 4.5), 24px)); opacity: 0.62;
   animation: ev-ringSpin 16s linear infinite;
 }
+/* Deep colours (owner, 21 Dec 2026: "milky, smoky"): the paper's white sheen nearly goes, the glow hugs the photo,
+   and the blessing line stays on top of it. */
+.ev-root[data-dark] { --ev-sheen: 97%; }
+.ev-root[data-dark] .ev-ring[data-ring="glow"] .ev-ringFx::before { inset: -3% -4%; filter: blur(min(calc(var(--u) * 2), 12px)); opacity: 0.45; }
+.ev-topLine { position: relative; z-index: 6; }
 @keyframes ev-ringSpin { to { transform: rotate(1turn); } }
 
 /* Ripples: gentle waves spreading out from the photo's edge */
@@ -3066,7 +3071,7 @@ button.ev-btn { cursor: pointer; }
    as the printed cards it is measured against. */
 .ev-root[data-stationery] {
   --ev-paper:
-    radial-gradient(ellipse 120% 70% at 50% 0%, color-mix(in srgb, var(--ev-bg) 60%, white), transparent 65%),
+    radial-gradient(ellipse 120% 70% at 50% 0%, color-mix(in srgb, var(--ev-bg) var(--ev-sheen, 60%), white), transparent 65%),
     radial-gradient(ellipse 140% 110% at 50% 45%, transparent 62%, color-mix(in srgb, var(--ev-bg) 93%, #6b4a2a) 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E") 0 0 / 160px 160px,
     var(--ev-wash, var(--ev-bg));
@@ -3911,17 +3916,17 @@ button.ev-btn { cursor: pointer; }
 /* On deep colours (owner, 21 Dec 2026: they looked milky): bright gold with no muddy stops, a deeper ground behind the top
    and bottom so the page's pale glow doesn't wash them out, and a fine shadow to lift them. */
 .ev-root[data-dark] .ev-orn {
-  --orn-shine: color-mix(in srgb, var(--ev-accent) 34%, #fff);
-  --orn-lit: color-mix(in srgb, var(--ev-accent) 68%, #fff);
-  background: linear-gradient(90deg, var(--ev-accent) 0%, var(--orn-lit) 17%, var(--orn-shine) 31%, var(--ev-accent) 46%,
-    color-mix(in srgb, var(--ev-accent) 90%, #000) 63%, var(--orn-lit) 77%, var(--orn-shine) 88%, var(--ev-accent) 100%);
+  --orn-shine: color-mix(in srgb, var(--ev-accent) 52%, #fff0b4);   /* a warm glint: white made the gold look chalky */
+  --orn-lit: color-mix(in srgb, var(--ev-accent) 76%, #ffe79a);
+  background: linear-gradient(90deg, var(--ev-accent) 0%, var(--orn-lit) 16%, var(--orn-shine) 28%, var(--orn-lit) 40%, var(--orn-lit) 60%,
+    var(--orn-shine) 72%, var(--orn-lit) 84%, var(--ev-accent) 100%);
 }
 .ev-root[data-dark] .ev-ornShade {
   background:
     linear-gradient(180deg, var(--ev-bg) 0, color-mix(in srgb, var(--ev-bg) 72%, transparent) 18cqi, transparent 46cqi),
     linear-gradient(0deg, var(--ev-bg) 0, color-mix(in srgb, var(--ev-bg) 60%, transparent) 14cqi, transparent 34cqi);
 }
-.ev-root[data-dark] .ev-ornLift { filter: drop-shadow(0 0.3cqi 0.25cqi rgb(0 0 0 / 0.55)); }
+.ev-root[data-dark] .ev-ornLift { filter: drop-shadow(0 0.25cqi 0 rgb(0 0 0 / 0.4)); }
 .ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
 .ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
 .ev-root:is([data-border="jharokha_arch"], [data-border="star_court"], [data-border="celtic_knot"], [data-border="gilded_deco"], [data-border="gilded_scrolls"]) .ev-dateSide small { letter-spacing: 0.08em; }
