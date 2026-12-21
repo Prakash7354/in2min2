@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ENVELOPE_EFFECTS, envelopeSceneOf, type EnvelopeEffect } from "@/lib/catalog";
 import { kindDraft } from "@/lib/site-samples";
-import { toViewData } from "@/lib/draft";
+import { toViewData, type Draft } from "@/lib/draft";
 import { Stage } from "./stage";
 import type { LeadPicture } from "./lead-in";
 
@@ -20,13 +20,23 @@ function leadPicture(name: string): LeadPicture | undefined {
   return { src: `/_studio/${name}.webp`, ...JSON.parse(readFileSync(box, "utf8")) };
 }
 
+// A clip may be posted weeks after it is recorded, so its date is never nearer than about ten
+// weeks: the countdown and "Please reply by" must still be ahead on the posting day.
+function farEnough(d: Draft): Draft {
+  const day = new Date();
+  day.setUTCDate(day.getUTCDate() + 70);
+  if (d.date >= day.toISOString().slice(0, 10)) return d;
+  day.setUTCDate(day.getUTCDate() + ((6 - day.getUTCDay() + 7) % 7));
+  return { ...d, date: day.toISOString().slice(0, 10) };
+}
+
 export const metadata: Metadata = { title: "Studio · envelope", robots: { index: false, follow: false } };
 
 export default async function EnvelopeStudio({ searchParams }: PageProps<"/studio/envelope">) {
   const q = await searchParams;
   const kind = typeof q.kind === "string" ? q.kind : "christmas";
   const shape = q.shape === "landscape" ? "" : "portrait";
-  const draft = kindDraft(kind);
+  const draft = farEnough(kindDraft(kind));
   // &fx=petals,glow tries other opening effects than the design's own
   const fx = typeof q.fx === "string" ? q.fx.split(",").filter((x): x is EnvelopeEffect => (ENVELOPE_EFFECTS as string[]).includes(x)) : undefined;
   const data = toViewData({ ...draft, envelope: true, envShape: shape });

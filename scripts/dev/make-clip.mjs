@@ -67,7 +67,9 @@ if (LEAD) {
   globalThis.zoomFrom = frames.at(-1)?.t ?? 0;
   await run(`window.__leadTap()`); // the finger taps; resolves when the camera has landed inside the screen
   globalThis.zoomTo = frames.at(-1)?.t ?? 0;
-  await sleep(1650); // the card rises, then the page
+  await sleep(150); // landed on the closed envelope: now open it, as in the plain clip
+  await run(`(document.querySelector(".op-penv") ?? document.body).click()`);
+  await sleep(3600);
 } else {
   await sleep(1800); // the closed envelope, sitting still
   await run(`(document.querySelector(".op-penv") ?? document.body).click()`); // the guest taps

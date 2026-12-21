@@ -60,5 +60,8 @@ Short. "Come and explore: in2min2.com". Four or five hashtags. "in2min2" in smal
 
 - `scripts/dev/make-clip.mjs <sample>`: an invitation opening (needs `npx next dev -p 3100`).
 - `scripts/dev/make-what-you-get.mjs`: the "what you get" video.
-- The hand-and-phone opening (`LEAD=hand`) has been broken since the envelope began turning over.
-  Fix it, or use footage the owner films, before planning a "real hands" post.
+- `LEAD=hand node scripts/dev/make-clip.mjs <sample>`: the same, starting on a hand holding the phone
+  (the "real hands" post; fixed 21 Dec 2026). Works only on the owner's Mac (the hand picture is not in git).
+- `scripts/dev/make-guest-list.mjs` and `scripts/dev/make-showcase.mjs`: the guest list and "Which one is yours?" videos.
+- Sample dates are moved at least ten weeks ahead by the studio page, whatever the sample says.
+- The next pack, ready and waiting to be booked: [social-pack-2027-01.md](social-pack-2027-01.md).

@@ -109,7 +109,8 @@ export function LeadIn({ pic, backdrop, hook, title, children }: { pic: LeadPict
       const pressStep = (t: number) => { const k = (t - p0) / 240; press = k >= 1 ? 1 : 1 - 0.012 * Math.sin(Math.PI * k); if (k < 1) requestAnimationFrame(pressStep); };
       requestAnimationFrame(pressStep);
       setTimeout(() => {
-        (document.querySelector(".op-tap") as HTMLElement | null)?.click(); // the envelope starts to open as the camera moves in
+        // the envelope is not opened here: turning over while the camera moves made Chrome drop
+        // nearly two seconds of frames. The recorder opens it once the camera has landed.
         n.dataset.off = "";
         hk?.setAttribute("data-off", "");
         live = false;
@@ -129,6 +130,7 @@ export function LeadIn({ pic, backdrop, hook, title, children }: { pic: LeadPict
           else {
             // the plain clip from here on: nothing transformed, clipped or blurred; the page scrolls
             w.style.transform = "none"; w.style.height = "auto";
+            w.style.willChange = "auto"; // left on, the fixed envelope would fill the whole long page and sit out of sight
             fr.style.overflowY = "visible"; fr.style.height = "auto"; // sideways it stays clipped: the ribbon slides off past the edge
             s.style.clipPath = "none"; s.style.height = "auto"; s.style.overflow = "visible";
             for (const el of [p, b, sh, g, n, r]) el.style.display = "none";
