@@ -12,13 +12,13 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
 
 export const DRAFT = false;
-// Change this whenever the privacy notice, terms or prices page changes (last: 3 December 2026, host emails).
-export const UPDATED = "15 December 2026";
+// Change this whenever the privacy notice, terms or prices page changes (last: 22 December 2026, business address).
+export const UPDATED = "22 December 2026";
 export const CONTACT = "hello@in2min2.com";
 // The owner's details, until GoChuchuro is incorporated (owner, 14 Nov 2026).
-// The address is his home for now; swap in the virtual business address when he has one.
+// The business's virtual address (22 Dec 2026). "Suite RA01" must stay: post is matched by it.
 export const OWNER = "Prakash Gurung";
-export const ADDRESS = "1 Rake Way, Andover SP11 6FX";
+export const ADDRESS = "Suite RA01, 195-197 Wood Street, London E17 3NU";
 // The ICO registration number, once the fee is paid (ico.org.uk); empty until then.
 export const ICO_NUMBER = "";
 
