@@ -18,6 +18,12 @@ import { BottomBar, Brand, HAND, HeartEnvelope, Hint, markHint, ThemeButton } fr
 
 export const WELCOMED = "welcome";
 
+// "You're signed out" on the welcome page, until they start or sign in (23 Dec 2026).
+const SIGNED_OUT = "in2min2.signedout";
+export function markSignedOut() { try { sessionStorage.setItem(SIGNED_OUT, "1"); } catch { /* private mode */ } }
+function wasSignedOut() { try { return sessionStorage.getItem(SIGNED_OUT) === "1"; } catch { return false; } }
+function clearSignedOut() { try { sessionStorage.removeItem(SIGNED_OUT); } catch { /* fine */ } }
+
 const STEPS: { icon: IconName; from: string; to: string; title: string; line: string }[] = [
   { icon: "cake", from: "#7a3a96", to: "#5b2a74", title: "Tap what you’re celebrating", line: "Birthday, wedding, Pasni, Lhosar, a party and more." },
   { icon: "message", from: "#2a8f99", to: "#1c6b73", title: "Answer a few quick questions", line: "Mostly taps, hardly any typing. The AI can write the words." },
@@ -28,7 +34,9 @@ export function Welcome() {
   const b = useB2();
   const [watching, setWatching] = useState(false);
   const [sample] = useState(() => toViewData(sampleWedding()));
-  const start = () => { markHint(WELCOMED); b.go({ screen: "what" }); };
+  const start = () => { clearSignedOut(); markHint(WELCOMED); b.go({ screen: "what" }); };
+  const signIn = () => { clearSignedOut(); b.askSignIn("Sign in to open your events and see your replies."); };
+  const out = !b.session && wasSignedOut();
   return (
     <>
       <header className="b2-top b2-appbar">
@@ -36,7 +44,9 @@ export function Welcome() {
         <span style={{ display: "flex", gap: 8 }}><ThemeButton /><AccountButton /></span>
       </header>
       <section className="b2-screen b2-welcome">
-        <p className="b2-kicker">Welcome</p>
+        {out ? (
+          <p className="b2-signedout" role="status"><Icon name="check" className="" />You’re signed out. Your events are safe in your account.</p>
+        ) : <p className="b2-kicker">Welcome</p>}
         <h1 className="b2-h1">Invitations people love to open</h1>
         <p className="b2-lead">Make yours in about two minutes, on your phone. Free to start.</p>
         <YourEventsRow />
@@ -62,8 +72,17 @@ export function Welcome() {
         </ol>
       </section>
       <BottomBar>
-        <button type="button" className="b2-btn b2-primary b2-block" onClick={start}>Let’s start<Icon name="next" className="" /></button>
-        <Link className="b2-btn b2-quiet" href="/new/guide">More about how it works</Link>
+        {b.session ? (
+          <>
+            <button type="button" className="b2-btn b2-primary b2-block" onClick={start}>Start a new event<Icon name="next" className="" /></button>
+            <Link className="b2-btn b2-quiet" href="/new/guide">More about how it works</Link>
+          </>
+        ) : (
+          <>
+            <button type="button" className="b2-btn b2-primary b2-block" onClick={start}>Make a free invitation<Icon name="next" className="" /></button>
+            <button type="button" className="b2-btn b2-quiet b2-block" onClick={signIn}><Icon name="user" className="" />Sign in to my events</button>
+          </>
+        )}
       </BottomBar>
       {watching && (
         <GuestDemo data={sample} title={sample.copy.card_headline || sample.title} to="Maya & family" now={b.now}

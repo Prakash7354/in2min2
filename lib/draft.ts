@@ -99,6 +99,10 @@ export type Draft = {
   // An event not yet published, kept on this phone's shelf while another is
   // open (lib/my-events.ts): its name there.
   localId?: string;
+  // The account this work belongs to (23 Dec 2026): another account signing in on
+  // the same phone never sees it. None = made before signing in, and the next
+  // account to sign in takes it.
+  owner?: string;
   wordsBy?: "ai" | "suggested" | "host";
   // And box by box, so each one can say who wrote it (owner, 19 Nov 2026).
   copyBy?: Partial<Record<CopyKey, BoxBy>>;
@@ -333,7 +337,7 @@ export function slugOk(slug: string): boolean {
 // say "you have changes that aren't live yet". The photo isn't sent yet
 // (photo storage comes later), so it's left out.
 const LOCAL_ONLY = ["step", "checked", "eventId", "publishedPath", "shortPath", "offerClaimed", "publishedHash", "cover", "offerCode",
-  "coverKey", "shareKey", "mediaHash", "moreCovers", "dayKeys", "dayHash", "heroKeys", "heroHash", "quickAt", "quickDone", "wordsBy", "copyBy", "milestone", "inviteWay", "localId", "guestList", "listSkip", "wordsSeen"] as const;
+  "coverKey", "shareKey", "mediaHash", "moreCovers", "dayKeys", "dayHash", "heroKeys", "heroHash", "quickAt", "quickDone", "wordsBy", "copyBy", "milestone", "inviteWay", "localId", "owner", "guestList", "listSkip", "wordsSeen"] as const;
 export function fingerprint(d: Draft): string {
   const rest: Record<string, unknown> = { ...d };
   for (const k of LOCAL_ONLY) delete rest[k];

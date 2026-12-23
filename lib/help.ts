@@ -14,7 +14,7 @@ import type { IconName } from "@/components/icons";
 import type { DoKey } from "@/lib/do-now";
 import type { StepIconKey } from "@/components/site/step-icon";
 
-export const HELP_UPDATED = "21 December 2026";
+export const HELP_UPDATED = "23 December 2026";
 export const HELP_EMAIL = "hello@in2min2.com";
 
 export type Block =
@@ -137,6 +137,13 @@ export const ARTICLES: Article[] = [
         "Check you typed your email address correctly. Tap **Use another email** to try again.",
         "Ask for a new code. An old code stops working when a new one is sent.",
         "Still nothing? Write to " + MAIL + " and tell us the email you used.",
+      ] },
+      { h: "Staying signed in, and signing out" },
+      { list: [
+        "You stay signed in on your phone until you sign out: tap your initial at the top, then **Sign out**.",
+        "After you sign out, the welcome page shows. Nothing from your account stays on screen.",
+        "Sharing a phone? Each person signs in with their own email and sees only their own events.",
+        "Changes you hadn’t published yet stay on that phone and come back when you sign in again.",
       ] },
       { tip: "Always use the same email address. Your events are kept under it." },
     ],

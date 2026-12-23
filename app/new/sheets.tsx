@@ -459,7 +459,7 @@ function AccountBody() {
 
 
       {b.session && (
-        <button type="button" className="b2-row" onClick={() => { void supabase().auth.signOut(); void b.back(); b.say("You're signed out. Your event stays on this phone."); }}>
+        <button type="button" className="b2-row" onClick={() => { void b.back().then(() => supabase().auth.signOut()); }}>
           <span className="b2-ico b2-ico-soft" aria-hidden="true"><Icon name="logout" className="" /></span>
           <span className="b2-grow"><strong>Sign out</strong></span>
         </button>

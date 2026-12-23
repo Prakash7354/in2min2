@@ -16,7 +16,7 @@ import { eventType } from "@/lib/catalog";
 import { boxBy, applyType, clearDraft, fingerprint, loadDraft, markBoxes, missingForPublish, newDraft, saveDraft, unpublishedChanges, type Draft } from "@/lib/draft";
 import { saveMedia } from "@/lib/media-upload";
 import { keepListWithEvent, listPeople, listsInAccount, newList, pullList, moveListToEvent, moveSomeToEvent, removeEntry, type AccountList } from "@/lib/guest-list";
-import { cancelEventRow, deleteEventRow, listMyEvents, loadEvent, readShelf, shelfKey, shelve, takeFromShelf, worthKeeping, type MyEvent, type Shelved } from "@/lib/my-events";
+import { canSeeEvent, cancelEventRow, deleteEventRow, listMyEvents, loadEvent, readShelf, setShelfOwner, shelfKey, shelve, takeFromShelf, worthKeeping, type MyEvent, type Shelved } from "@/lib/my-events";
 import { publishDraft } from "@/lib/publish";
 import { isStandalone } from "@/lib/pwa";
 import { supabase } from "@/lib/supabase/client";
@@ -39,7 +39,7 @@ import { Sheets } from "./sheets";
 import { DesignChoice } from "./design-choice";
 import { SidePreview } from "./side";
 import { hintDone, spring, useToast } from "./ui";
-import { WELCOMED } from "./welcome";
+import { markSignedOut, WELCOMED } from "./welcome";
 import { problem } from "@/lib/page-crash";
 
 // Screens slide in from the side you're going towards. The old screen
@@ -80,10 +80,18 @@ function firstOpen(): { draft: Draft; choice: Asked | null; signin: boolean; tod
   return empty ? { draft: started(newDraft(), asked), choice: null, signin } : { draft: d, choice: asked, signin };
 }
 
+// The true reason a change to an event was refused.
+function refused(r: { why: "not-yours" | "signal" | "other"; message: string }, done: "deleted" | "cancelled"): string {
+  if (r.why === "not-yours") return `This event belongs to a different account, so it can't be ${done} from here. Sign out, then sign in with the email you made it with.`;
+  if (r.why === "signal") return `It couldn't be ${done}: in2min2 couldn't be reached. Check your connection and try again.`;
+  return problem(`Something went wrong, so it wasn't ${done}. Please try again in a minute.`, r.message);
+}
+
 function startPlace(d: Draft): Omit<Nav, "n"> {
   const base = { panel: null, sheet: null };
   if (d.quickDone || d.eventId || (d.eventType && d.title.trim() && d.date)) return { ...base, screen: "home" };
-  if (!d.eventType) return { ...base, screen: hintDone(WELCOMED) ? "what" : "welcome" };
+  // Nothing started: the welcome page, every time (owner, 23 Dec 2026: a clear front door).
+  if (!d.eventType) return { ...base, screen: "welcome" };
   const at = d.quickAt as Screen | undefined;
   return { ...base, screen: at && (quickSteps(d).includes(at) || at === "ready") ? at : "who" };
 }
@@ -126,7 +134,7 @@ export default function Builder2() {
   const [now] = useState(() => Date.now());
   const [saved, setSaved] = useState(true);
   const [toast, say] = useToast();
-  const { session } = useSession();
+  const { session, ready: authReady } = useSession();
   const sensitive = !!eventType(draft.eventType)?.sensitive;
   const replies = useReplies(draft.eventId, session);
   const photos = usePhotos(draft.eventId, session, draft.scale, sensitive);
@@ -138,6 +146,7 @@ export default function Builder2() {
   // Save shortly after each change, and at once if the page is closed,
   // reloaded or put in the background, so the last letters typed are kept.
   const latest = useRef(draft);
+  const me = useRef<string | null>(null);   // who is signed in, for show()
   useEffect(() => {
     latest.current = draft;
     const timer = window.setTimeout(() => setSaved(saveDraft(draft)), 250);
@@ -444,7 +453,8 @@ export default function Builder2() {
   }, [pub.done, refreshMine]);
 
   // Puts a draft on screen, fresh: its own Home (or where its Quick start got to).
-  const show = useCallback((d: Draft) => {
+  const show = useCallback((d0: Draft) => {
+    const d = d0.owner || !me.current ? d0 : { ...d0, owner: me.current };
     saveDraft(d);
     setDraft(d);
     autoWrote.current = !!d.eventId;
@@ -579,7 +589,7 @@ export default function Builder2() {
 
   const cancelEvent = useCallback(async (key: string) => {
     const r = await cancelEventRow(supabase(), key);
-    if (!r.ok) { say(problem("It couldn't be cancelled. Check your signal and try again.", r.message)); return false; }
+    if (!r.ok) { say(refused(r, "cancelled")); return false; }
     say("Cancelled. Guests who open the link will see the page has closed.");
     await refreshMine();
     return true;
@@ -588,7 +598,7 @@ export default function Builder2() {
   const deleteEvent = useCallback(async (key: string, fromAccount: boolean) => {
     if (fromAccount) {
       const r = await deleteEventRow(supabase(), key);
-      if (!r.ok) { say(problem("It couldn't be deleted. Check your signal and try again.", r.message)); return false; }
+      if (!r.ok) { say(refused(r, "deleted")); return false; }
     }
     dropOpen(key);
     say("Deleted.");
@@ -603,6 +613,45 @@ export default function Builder2() {
     show(newDraft());
     replace({ screen: hintDone(WELCOMED) ? "what" : "welcome", panel: null, sheet: null });
   }, [keepCurrent, show, replace]);
+
+  // ── One phone, several accounts (owner, 23 Dec 2026) ──
+  // Work on screen belongs to the account it was made in. Signing out, or signing in as
+  // someone else, puts it away on this phone (only its own account sees it again) and
+  // leaves a clean screen: the welcome page after signing out, your own events after
+  // signing in. Work made before signing in becomes the account's that signs in.
+  const signedInAs = session?.user.id ?? null;
+  const wasSignedInAs = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (!authReady) return;
+    const before = wasSignedInAs.current;
+    if (before === signedInAs) return;
+    wasSignedInAs.current = signedInAs;
+    me.current = signedInAs;
+    setShelfOwner(signedInAs);
+    setShelf(readShelf());
+    const putAway = () => {
+      const cur = latest.current;
+      if (worthKeeping(cur)) shelve(cur);
+      clearDraft();
+      show(newDraft());
+      setShelf(readShelf());
+      if (!signedInAs) {
+        replace({ screen: "welcome", panel: null, sheet: null });
+        if (before) { markSignedOut(); say("You're signed out."); }
+      } else if (before !== undefined) void arrive();
+    };
+    const cur = latest.current;
+    if (cur.owner) { if (cur.owner !== signedInAs) putAway(); else if (before === null) void arrive(); return; }
+    if (!signedInAs) return;
+    // Not yet anyone's. Made before this change? Then it may be another account's published event.
+    if (!cur.eventId) { update((d) => ({ ...d, owner: signedInAs })); if (before === null && !cur.eventType) void arrive(); return; }
+    void canSeeEvent(supabase(), cur.eventId).then((yes) => {
+      if (yes === null || latest.current.eventId !== cur.eventId) return;
+      if (yes) update((d) => ({ ...d, owner: signedInAs }));
+      else { const d = latest.current; if (worthKeeping(d)) shelve({ ...d, owner: "another-account" }); clearDraft(); show(newDraft()); setShelf(readShelf()); void arrive(); }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authReady, signedInAs]);
 
   const startChosen = () => {
     if (!choice || !keepCurrent()) return;

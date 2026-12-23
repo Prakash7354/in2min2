@@ -18,6 +18,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { SHAPES } from "./sample-shapes.mjs";
 
 const HOST = "22222222-2222-2222-2222-222222222222";
+const OTHER = "44444444-4444-4444-4444-444444444444";
 export const WALL_EVENT = "e1000000-0000-4000-8000-0000000000aa";
 
 // PHOTOS=1: the wedding gets a main photo and three more, from public/site.
@@ -186,6 +187,7 @@ http.createServer((req, res) => {
     }
     const send = (v, status = 200) => { res.statusCode = status; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(v)); };
     const args = (() => { try { return JSON.parse(body || "{}"); } catch { return {}; } })();
+    const isOther = /test-other/.test(req.headers.authorization ?? "");
     const eq = (k) => u.searchParams.get(k)?.replace(/^eq\./, "");
     const one = (req.headers.accept ?? "").includes("vnd.pgrst.object");
 
@@ -261,9 +263,16 @@ http.createServer((req, res) => {
     if (process.env.SOON && u.pathname === "/auth/v1/settings") return send({ disable_signup: true });
     if (process.env.SOON && u.pathname === "/auth/v1/otp") return send({ code: 422, error_code: "otp_disabled", msg: "Signups not allowed for otp" }, 422);
     if (u.pathname === "/auth/v1/otp") return send({});
-    if (u.pathname === "/auth/v1/verify") return send({ access_token: "test", refresh_token: "test", token_type: "bearer", expires_in: 3600, expires_at: 1900000000,
-      user: { id: HOST, aud: "authenticated", role: "authenticated", email: "host@example.com" } });
-    if (u.pathname === "/auth/v1/user") return send({ id: HOST, aud: "authenticated", role: "authenticated", email: "host@example.com" });
+    // A second account (23 Dec 2026): sign in with an email starting "other" to be someone
+    // with no events, who can't see or delete the host's (Row Level Security).
+    if (u.pathname === "/auth/v1/verify") {
+      const who = /^other/i.test(args.email ?? "") ? { id: OTHER, email: "other@example.com", token: "test-other" } : { id: HOST, email: "host@example.com", token: "test" };
+      return send({ access_token: who.token, refresh_token: who.token, token_type: "bearer", expires_in: 3600, expires_at: 1900000000,
+        user: { id: who.id, aud: "authenticated", role: "authenticated", email: who.email } });
+    }
+    if (u.pathname === "/auth/v1/logout") { res.statusCode = 204; res.end(); return; }
+    if (u.pathname === "/auth/v1/user") return send(isOther ? { id: OTHER, aud: "authenticated", role: "authenticated", email: "other@example.com" } : { id: HOST, aud: "authenticated", role: "authenticated", email: "host@example.com" });
+    if (isOther && u.pathname === "/rest/v1/events" && ["GET", "DELETE", "PATCH"].includes(req.method)) return send([]);
 
     if (u.pathname === "/rest/v1/events" && req.method === "GET") {
       const id = eq("id");

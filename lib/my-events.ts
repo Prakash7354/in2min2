@@ -69,19 +69,34 @@ export async function listMyEvents(sb: SupabaseClient, userId: string): Promise<
 }
 
 // Cancel: the page stays (guests see it has closed) and the record is kept.
-export async function cancelEventRow(sb: SupabaseClient, id: string): Promise<{ ok: true } | { ok: false; message: string }> {
+export async function cancelEventRow(sb: SupabaseClient, id: string): Promise<RowResult> {
   const r = await sb.from("events").update({ status: "cancelled" }).eq("id", id).select("id");
-  if (r.error) return { ok: false, message: `${r.error.code ?? ""} ${r.error.message}`.trim() };
-  return r.data?.length ? { ok: true } : { ok: false, message: "Only the person who made the event can cancel it." };
+  return rowResult(r);
+}
+
+// Why a change to an event was refused, so the screen says the true reason
+// (owner, 23 Dec 2026: "connection failed" showed when the event was another account's).
+export type RowResult = { ok: true } | { ok: false; why: "not-yours" | "signal" | "other"; message: string };
+function rowResult(r: { error: { code?: string; message: string } | null; data: unknown[] | null }): RowResult {
+  if (r.error) {
+    const message = `${r.error.code ?? ""} ${r.error.message}`.trim();
+    return { ok: false, why: /fetch|load failed|network|offline|timed? ?out/i.test(r.error.message) ? "signal" : "other", message };
+  }
+  return r.data?.length ? { ok: true } : { ok: false, why: "not-yours", message: "No row changed: not this account's event." };
 }
 
 // Delete for good (owner only: Row Level Security). The guest list, replies,
 // comments and settings go with it (on delete cascade). Photo files in R2 are
 // not removed yet.
-export async function deleteEventRow(sb: SupabaseClient, id: string): Promise<{ ok: true } | { ok: false; message: string }> {
+export async function deleteEventRow(sb: SupabaseClient, id: string): Promise<RowResult> {
   const r = await sb.from("events").delete().eq("id", id).select("id");
-  if (r.error) return { ok: false, message: `${r.error.code ?? ""} ${r.error.message}`.trim() };
-  return r.data?.length ? { ok: true } : { ok: false, message: "Only the person who made the event can delete it." };
+  return rowResult(r);
+}
+
+// Can this account see the event at all? (Row Level Security: its owner and co-hosts can.)
+export async function canSeeEvent(sb: SupabaseClient, id: string): Promise<boolean | null> {
+  const r = await sb.from("events").select("id").eq("id", id).maybeSingle();
+  return r.error ? null : !!r.data;
 }
 
 // Coming up first (soonest at the top), then past ones (most recent first).
@@ -245,7 +260,15 @@ export function shelfKey(d: Draft): string {
   return d.eventId ?? d.localId ?? "";
 }
 
+// The shelf is shared by everyone who signs in on this phone, but each sees
+// only their own work and work made before signing in (23 Dec 2026).
+let shelfFor: string | null = null;
+export function setShelfOwner(id: string | null) { shelfFor = id; }
 export function readShelf(): Shelved[] {
+  return readAll().filter((s) => !s.draft.owner || s.draft.owner === shelfFor);
+}
+
+function readAll(): Shelved[] {
   try {
     const list = JSON.parse(window.localStorage.getItem(SHELF) ?? "[]") as Shelved[];
     return Array.isArray(list) ? list.filter((s) => s?.key && s.draft?.v === 1) : [];
@@ -269,16 +292,15 @@ function writeShelf(list: Shelved[]): boolean {
 export function shelve(draft: Draft): true | "no-photos" | false {
   const d = draft.eventId || draft.localId ? draft : { ...draft, localId: `local-${Date.now().toString(36)}` };
   const key = shelfKey(d);
-  const rest = readShelf().filter((s) => s.key !== key).slice(0, 11);
+  const rest = readAll().filter((s) => s.key !== key).slice(0, 23);
   if (writeShelf([{ key, savedAt: Date.now(), draft: d }, ...rest])) return true;
   const lighter: Draft = { ...d, cover: d.coverKey ? d.cover : null, moreCovers: d.coverKey ? d.moreCovers : [], ...(d.day && !d.dayKeys?.length ? { day: { ...d.day, photos: [] } } : {}) };
   return writeShelf([{ key, savedAt: Date.now(), draft: lighter }, ...rest]) ? "no-photos" : false;
 }
 
 export function takeFromShelf(key: string): Draft | null {
-  const list = readShelf();
-  const hit = list.find((s) => s.key === key);
+  const hit = readShelf().find((s) => s.key === key);
   if (!hit) return null;
-  writeShelf(list.filter((s) => s.key !== key));
+  writeShelf(readAll().filter((s) => s.key !== key));
   return hit.draft;
 }
