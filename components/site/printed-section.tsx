@@ -48,7 +48,7 @@ export function PrintedSection({ lang = "en" }: { lang?: Lang }) {
   const w = sharedWords(lang).printed;
   const data = sampleDay();
   const style = printStyle(undefined, data.border);
-  const { front, left, right, back } = programmePages(data, data.title.trim(), style, { live: "https://in2min2.com/e/demo", tv: null });
+  const { front, left, right, back } = programmePages(data, data.title.trim(), style, { live: "https://in2min2.com/e/demo", tv: null }, "h2");
   const paper = { "--pp-main": style.main, "--pp-line": style.line } as CSSProperties;
   const doc = (children: React.ReactNode) => <div className="pp-doc s-pp-doc" data-letters={style.lettering} style={paper}>{children}</div>;
 

@@ -31,7 +31,7 @@ function spacing(heights: [number, number, number, number]): { many: Many; fit?:
   return at >= 0 ? { many: ([undefined, "yes", "lots", "full"] as const)[at] } : { many: "full", fit: Math.floor((ROOM / heights[3]) * 100) / 100 };
 }
 
-export function programmePages(d: EventViewData, title: string, style: Style, code: ShareCode): { front: Sheet; left: Sheet; right: Sheet | null; back: Sheet } {
+export function programmePages(d: EventViewData, title: string, style: Style, code: ShareCode, heading: "h1" | "h2" = "h1"): { front: Sheet; left: Sheet; right: Sheet | null; back: Sheet } {
   const items = d.toggles.schedule && d.functions.length ? runningOrder(d.functions, d.date, 0, d.timezone) : null;
   const meals = items && d.toggles.menu ? items.items.filter((f) => f.meal && (f.menu ?? []).some((m) => m.dish.trim())) : [];
   const front = frontOf({ ...d, title });
@@ -46,12 +46,13 @@ export function programmePages(d: EventViewData, title: string, style: Style, co
   const signed = front.names.length === 2 ? front.names.join(" & ") : d.credit?.name;
 
   // ── The four pages ──
+  const Names = heading;
   const frontSheet: Sheet = {
     key: "front", front: true, longVenue, busy: parents.length > 0 || longest > 9 || longVenue,
     body: (
       <>
         <Kick text={front.kick} />
-        <h1 data-long={longest > 14 ? "very" : longest > 9 ? "yes" : undefined}>
+        <Names className="pp-names" data-long={longest > 14 ? "very" : longest > 9 ? "yes" : undefined}>
           {front.names.map((n, i) => (
             <span key={i} className="pp-person">
               {i > 0 && (style.lettering === "script" ? <Flourish /> : <span className="pp-amp">&amp;</span>)}
@@ -59,7 +60,7 @@ export function programmePages(d: EventViewData, title: string, style: Style, co
               {parents[i] && <small>{parents[i].label} {parents[i].names.split("\n").join(" and ")}</small>}
             </span>
           ))}
-        </h1>
+        </Names>
         {dow && (
           <>
             <p className="pp-date"><span>{month}</span><b>{day}</b><span>{year}</span></p>
