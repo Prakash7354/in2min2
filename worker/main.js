@@ -23,6 +23,7 @@
 //     secrets SUPABASE_SECRET_KEY and RESEND_API_KEY.
 //   - tells Bing (IndexNow, worker/indexnow.js) which public pages are new, changed or gone.
 //   - a short welcome email to each new account, within the hour (same NOTICE_EMAILS switch).
+//   - counts new sign-ups once a day (worker/signups.js) for that daily email.
 //   - on Mondays, a short "all well" email if there is nothing else, so the owner knows alerts work.
 //
 // Needs two Worker secrets, set by the owner in the dashboard:
@@ -36,6 +37,7 @@ import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../lib/supabase/config.t
 import { indexNow } from "./indexnow.js";
 import { oneAddress } from "./one-address.js";
 import { compose, composeWelcome, dueNotices } from "./notices.js";
+import { newSignups, signupLine } from "./signups.js";
 import { cleanupLine, cleanupMode, dataCleanup } from "./cleanup.js";
 import { tidy, tidyLine } from "./tidy.js";
 
@@ -207,6 +209,18 @@ async function hourly(env, at, ctx) {
     state.digest = state.digest.slice(-60);
     if (errors.length) await env.BACKUPS.delete(errors.map((e) => e.key));
     if (enquiryCount) state.enquiriesSeen = at.toISOString();
+  }
+
+  // New sign-ups, once a day, straight into the daily email's notes so a failed send keeps them.
+  // The first count looks back 24 hours.
+  if (env.SUPABASE_SECRET_KEY && at.getUTCHours() >= 8 && state.signupDay !== day) {
+    try {
+      const since = Date.parse(state.signupsSeen ?? "") || at.getTime() - 86_400_000;
+      const n = await newSignups(SUPABASE_URL, env.SUPABASE_SECRET_KEY, since);
+      if (n) state.digest.push(`${stamp} UTC · ${signupLine(n)}`);
+      state.signupDay = day;
+      state.signupsSeen = at.toISOString();
+    } catch (e) { console.log("sign-up count failed:", e?.message ?? e); }   // tried again next hour
   }
 
   const weekly = at.getUTCHours() >= 8 && at.getUTCDay() === 1;
