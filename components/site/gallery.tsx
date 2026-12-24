@@ -10,7 +10,7 @@
 // so the hash picks the kind. Try it free opens the builder on that kind
 // (/new?type=), with nothing saved until the host publishes.
 
-import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { designLine, designTag } from "@/lib/design-lines";
 import { FAMILIES } from "@/lib/families";
@@ -92,7 +92,7 @@ export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; 
         {shelf.map((i) => (
           <button key={i.id} type="button" className="s-shelfitem" aria-pressed={i.id === stage?.id}
             onClick={() => pick(i.id)} aria-label={[i.name, tagOf(i.id)].filter(Boolean).join(", ")}>
-            <span className="s-shelftile" style={toneVars(i.tone)}><span className="s-gframe s-gframe-small" aria-hidden="true">{i.node}</span></span>
+            <span className="s-shelftile" style={toneVars(i.tone)}><NearScreen>{i.node}</NearScreen></span>
             {designTag(i.id) && <span className="s-ribbon" data-tag={designTag(i.id)}><b>{tagOf(i.id)}</b></span>}
             <span className="s-shelfname" style={toneVars(i.tone)}>{i.name.includes(" · ") ? i.name.split(" · ")[1] : i.name}</span>
           </button>
@@ -100,6 +100,23 @@ export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; 
       </div>
     </div>
   );
+}
+
+// A shelf picture is drawn only when it is about to be seen (24 Dec 2026): each card brings its own big
+// border art, so drawing the whole shelf at once made the home page download about 10 MB. The empty frame
+// keeps the card's size, so nothing jumps when it fills in.
+function NearScreen({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    if (typeof IntersectionObserver === "undefined") { const t = window.setTimeout(() => setNear(true), 0); return () => window.clearTimeout(t); }
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "300px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  return <span ref={ref} className="s-gframe s-gframe-small" aria-hidden="true">{near ? children : null}</span>;
 }
 
 function Stage({ item, w, lang }: { item: GalleryItem; w: SharedWords["gallery"]; lang: Lang }) {
