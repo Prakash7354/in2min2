@@ -35,7 +35,8 @@ This is the current list. Everything under "Earlier notes" further down is kept 
 ### 4. Speed (Claude Code)
 
 - [x] Make the website pictures smaller (WebP). **Done 24 Dec 2026:** 94 pictures in `public/site`, 12.9 MB down to 7.9 MB.
-- [ ] Measure page speed and accessibility.
+- [x] Measure page speed. **Done 24 Dec 2026** (live site, headless Chrome at phone width, one run each): normal connection, home page shows in 1.7-2.1 s but downloads about 9.8 MB (8.2 MB of it pictures, mostly the card border art in the gallery); slow phone on slow 4G, home 7-14 s, other pages 7-9 s. Next: load gallery pictures only when scrolled to.
+- [ ] Measure accessibility (not done).
 
 ### 5. Later
 
