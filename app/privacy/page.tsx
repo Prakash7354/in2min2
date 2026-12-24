@@ -28,12 +28,12 @@ export default function Privacy() {
     >
       <h2 id="who"><Icon name="user" className="s-i" />1. Who we are</h2>
       <p>
-        in2min2 is a service of GoChuchuro, run by {OWNER} as a sole trader in the UK. Under data protection law we
+        in2min2 is a service of GoChuchuro, run by {OWNER}, trading as GoChuchuro, a UK sole trader. Under data protection law we
         are the &ldquo;controller&rdquo; of the information in this notice, except where section 4 says the host is responsible.
       </p>
       <ul>
         <li>Email: {mail}</li>
-        <li>Post: {ADDRESS}</li>
+        <li>Business address: GoChuchuro, {ADDRESS}, United Kingdom</li>
         {ICO_NUMBER && <li>ICO registration number: {ICO_NUMBER}</li>}
       </ul>
 

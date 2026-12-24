@@ -12,15 +12,15 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
 
 export const DRAFT = false;
-// Change this whenever the privacy notice, terms or prices page changes (last: 22 December 2026, business address).
-export const UPDATED = "22 December 2026";
+// Change this whenever the privacy notice, terms or prices page changes (last: 24 December 2026, ICO number).
+export const UPDATED = "24 December 2026";
 export const CONTACT = "hello@in2min2.com";
 // The owner's details, until GoChuchuro is incorporated (owner, 14 Nov 2026).
 // The business's virtual address (22 Dec 2026). "Suite RA01" must stay: post is matched by it.
 export const OWNER = "Prakash Gurung";
 export const ADDRESS = "Suite RA01, 195-197 Wood Street, London E17 3NU";
-// The ICO registration number, once the fee is paid (ico.org.uk); empty until then.
-export const ICO_NUMBER = "";
+// The ICO registration number (paid 22 Dec 2026; renews by 21 Dec 2027). Check it at ico.org.uk.
+export const ICO_NUMBER = "ZC335801";
 
 // Links to the three documents, for footers and sign-in. Shown only once the
 // owner has approved them (DRAFT false), so turning DRAFT off is all it takes.

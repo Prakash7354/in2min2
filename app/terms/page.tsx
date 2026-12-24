@@ -31,8 +31,8 @@ export default function Terms() {
     >
       <h2 id="us"><Icon name="user" className="s-i" />1. Who we are</h2>
       <p>
-        in2min2 (in2min2.com) is a service of GoChuchuro, run by {OWNER}, a sole trader in England.
-        Address: {ADDRESS}. Email: {mail}.
+        in2min2 (in2min2.com) is a service of GoChuchuro, run by {OWNER}, trading as GoChuchuro, a UK sole trader.
+        Business address: GoChuchuro, {ADDRESS}, United Kingdom. Email: {mail}.
       </p>
       <p>
         By making an account or publishing a page you agree to these terms. Our <Link href="/privacy">privacy notice</Link> explains how we

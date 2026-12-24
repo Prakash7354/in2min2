@@ -57,7 +57,7 @@ export const SERVICES: Service[] = [
   { name: "London Virtual Address", does: "The business's postal address (Suite RA01, 195-197 Wood Street, London E17 3NU), shown on the privacy notice, terms and prices pages instead of your home address. Letters are scanned or posted on to you. Always include \"Suite RA01\".",
     login: "londonvirtualaddress.co.uk", url: "https://londonvirtualaddress.co.uk/auth/login", cost: "Paid plan, one company (Gochuchuro)", state: "live",
     note: "Renewal date: not yet added (tell Claude Code and it goes here). If you ever change address, it is set in one place: components/legal/legal-page.tsx." },
-  { name: "ICO registration", does: "The UK data-protection fee for the business. Its number goes in components/legal/legal-page.tsx when issued.",
+  { name: "ICO registration", does: "The UK data-protection fee for the business. Registered 22 Dec 2026 as ZC335801; the number is in components/legal/legal-page.tsx.",
     login: "ico.org.uk", url: "https://ico.org.uk", cost: "Yearly fee", state: "waiting", note: "Pending." },
   { name: "Gochuchuro hub, Golf Society Home", does: "The parent company's central admin, to gather enquiries from in2min2 and Golf Society Home. Each keeps its own database; messages would be pushed to the hub.",
     login: "Later", cost: "—", state: "planned", note: "Enquiries already carry a source ('in2min2') ready for this." },

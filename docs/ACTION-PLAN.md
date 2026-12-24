@@ -25,7 +25,7 @@ This is the current list. Everything under "Earlier notes" further down is kept 
 
 ### 3. Before opening sign-ups
 
-- [ ] **ICO:** pay the fee and send the registration number (you have a plan for this).
+- [x] **ICO:** **Done 22 Dec 2026:** registration ZC335801 (renews by 21 Dec 2027). It is on the privacy notice, the website footer and the trust section.
 - [x] **Business address** to show on the privacy page. **Done 22 Dec 2026:** Suite RA01, 195-197 Wood Street, London E17 3NU is on the privacy, terms and prices pages.
 - [ ] **Practise restoring a backup** (Claude Code; no record it was ever done).
 - [ ] **Google budget alert** of about £5 a month (Google Cloud › Billing › Budgets & alerts), if not set.
@@ -120,7 +120,7 @@ This is the current list. Everything under "Earlier notes" further down is kept 
    5. **+ Add** › Type: **Secret** › Name: `ALERT_EMAIL` › Value: your own email address (the one verified under in2min2.com › Email › Email Routing › Destination addresses) › **Deploy**.
    6. Tell Claude Code. Within the hour it can see whether the backup worked (ops/state.json), and you'll get an email only if something breaks. (alerts@in2min2.com is only the sender's name; it needs no mailbox.)
 3. [x] **Approved 20 Nov, subject to the ICO number and address.** Approve the three drafts ([Privacy](https://in2min2.com/privacy), [Terms](https://in2min2.com/terms), [Prices](https://in2min2.com/pricing)): read them, then tell Claude Code "approve the drafts".
-4. [ ] **ICO:** pay the data protection fee (ico.org.uk › "pay the data protection fee" › Tier 1, £47) and send Claude Code the registration number.
+4. [x] **ICO (done 22 Dec 2026, ZC335801):** pay the data protection fee (ico.org.uk › "pay the data protection fee" › Tier 1, £47) and send Claude Code the registration number.
 5. [x] **Business address:** send Claude Code the address to show (a virtual address keeps your home off the public register). **Done 22 Dec 2026:** Suite RA01, 195-197 Wood Street, London E17 3NU is on the privacy, terms and prices pages.
 6. [x] **✓ Done 15 Dec. Gemini paid tier:** Google AI Studio › your project › **Billing** › set up billing, so guests' details are covered by Google's paid terms (the free tier may use what's sent to improve their models).
 7. [ ] Then Claude Code removes "Draft", puts in the ICO number and address, and the site is ready to share.

@@ -4,7 +4,7 @@
 // button is on every website page (not guests' pages or the builder).
 
 import Link from "next/link";
-import { LegalLinks } from "@/components/legal/legal-page";
+import { ADDRESS, ICO_NUMBER, LegalLinks } from "@/components/legal/legal-page";
 import { KIND_PAGES } from "@/lib/kind-pages";
 import { SocialLinks } from "@/components/site/social";
 import AppLink from "@/components/site/app-link";
@@ -50,6 +50,9 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
       <div className="s-wrap s-footlow">
         <p>{w.low}</p>
         <LegalLinks className="s-legal" />
+        <p style={{ flexBasis: "100%" }}>
+          GoChuchuro, {ADDRESS}, UK · ICO registration no: {ICO_NUMBER}
+        </p>
       </div>
     </footer>
     </>
