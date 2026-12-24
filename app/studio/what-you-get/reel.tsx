@@ -114,7 +114,7 @@ export function Reel({ data, dash }: { data: EventViewData; dash: Dash }) {
       </section>
       <section data-on={part === 3 || undefined} className="wyg-end">
         {/* eslint-disable-next-line @next/next/no-img-element -- studio only */}
-        <img src="/brand/in2min2-logo-lockup.svg" alt="in2min2" />
+        <img src="/brand/in2min2-horizontal-light.svg" alt="in2min2" />
         <p>💌 📋 📺 🖼️</p>
         <h1>Come and explore</h1>
         <p className="wyg-web">in2min2.com</p>
@@ -143,7 +143,7 @@ nextjs-portal { display: none !important; }
 .wyg-fan img:nth-child(3) { transform: rotate(7deg) translateY(12px); }
 .wyg-sub { color: #fff8ea; font-size: 25px; font-weight: 600; margin: 0 24px; text-align: center; }
 .wyg > .wyg-end { justify-content: center; gap: 26px; text-align: center; color: #0f1b33; }
-.wyg-end img { width: 360px; }
+.wyg-end img { width: 420px; }
 .wyg-end p { margin: 0; font-size: 34px; }
 .wyg-end h1 { margin: 0; font: 700 46px/1.2 Georgia, serif; }
 .wyg-end .wyg-web { background: #0f1b33; color: #fff8ea; border-radius: 999px; padding: 12px 34px; font-weight: 700; font-size: 30px; }
