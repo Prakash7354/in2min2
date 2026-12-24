@@ -3,7 +3,7 @@
 // (or scans the QR code) and taps a sample picture; it appears on the TV.
 // That is exactly how a real event works on the day, with no real photos.
 //
-// Only these twelve pictures can be sent (public/site/{id}.jpg, the same
+// Only these twelve pictures can be sent (public/site/{id}.webp, the same
 // ones as the website's wheel). The phone never types anything or uploads
 // anything, so nobody can put their own words or pictures on someone's TV.
 // The same twelve ids are the check in 0023_tv_demo_pictures.sql (first made in 0019_tv_demo.sql): change both together.
@@ -30,7 +30,7 @@ export function demoPhoto([id, w, h, by]: (typeof DEMO_PICS)[number], i = 0): Wa
 // A sent photo's id on the wheel is "scene~pickId", so the same picture can
 // arrive more than once; this gives back the picture's own file name.
 export const demoScene = (photoId: string) => photoId.split("~")[0];
-export const demoSrc = (p: { id: string }) => `/site/${demoScene(p.id)}.jpg`;
+export const demoSrc = (p: { id: string }) => `/site/${demoScene(p.id)}.webp`;
 
 export type DemoPick = { id: string; scene: string; at: string };
 

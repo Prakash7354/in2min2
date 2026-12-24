@@ -251,7 +251,7 @@ http.createServer((req, res) => {
       return send({ people, attending, guest_limit: Number(process.env.LIMIT) || 300, level: "ok", venue_capacity: venueCap, capacity_left: venueCap === null ? null : venueCap - attending, hosting_until: e?.hosting_until ?? null });
     }
     const pic = u.pathname.match(/\/event-media\/.*cover-sample(\d)\.jpg$/);
-    if (pic) { res.writeHead(200, { "content-type": "image/jpeg" }); return res.end(readFileSync(new URL(`../../public/site/${SAMPLE_PHOTOS[pic[1]]}.jpg`, import.meta.url))); }
+    if (pic) { res.writeHead(200, { "content-type": "image/webp" }); return res.end(readFileSync(new URL(`../../public/site/${SAMPLE_PHOTOS[pic[1]]}.webp`, import.meta.url))); }
     if (u.pathname === "/rest/v1/rpc/public_photos") return send(wall());
     if (u.pathname === "/rest/v1/rpc/public_live") return send(live());
     if (u.pathname === "/rest/v1/rpc/love_photo") return send({ ok: true, loves: 13, mine: !!args.p_love });

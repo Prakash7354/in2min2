@@ -1,6 +1,6 @@
 # Your action plan
 
-*For Prakash. Updated 18 December 2026. The full plan is `docs/CONCEPT.md`.*
+*For Prakash. Updated 24 December 2026. The full plan is `docs/CONCEPT.md`.*
 
 Tick `[x]` when a step is done, or just tell Claude Code. If a screen looks different from the steps, describe what you see. **Never paste a secret key into the chat or any file.**
 
@@ -23,18 +23,19 @@ This is the current list. Everything under "Earlier notes" further down is kept 
 - [ ] **Decide what happens after the free festive offer ends:** the website and sharing picture wording must change.
 - [ ] **Decide on payments:** build Stripe, or stay free for longer. It needs the "start my page now" tick box, and a solicitor should check the refund wording.
 
-### 3. Before opening sign-ups
+### 3. Before opening sign-ups (sign-ups are open again since 23 Dec 2026)
 
 - [x] **ICO:** **Done 22 Dec 2026:** registration ZC335801 (renews by 21 Dec 2027). It is on the privacy notice, the website footer and the trust section.
 - [x] **Business address** to show on the privacy page. **Done 22 Dec 2026:** Suite RA01, 195-197 Wood Street, London E17 3NU is on the privacy, terms and prices pages.
-- [ ] **Practise restoring a backup** (Claude Code; no record it was ever done).
-- [ ] **Google budget alert** of about £5 a month (Google Cloud › Billing › Budgets & alerts), if not set.
+- [x] **Practise restoring a backup.** **Done 24 Dec 2026:** last night's copy (24 tables, 122 rows) loaded into a throwaway database on the Mac and every row matched. The copy was deleted afterwards. Not tried: restoring into a real new Supabase project, or the auth users file.
+- [x] **Google budget alert** of about £5 a month. **Done (owner, 24 Dec 2026).**
 - [ ] **Replace the Anthropic key by 15 March 2027.**
-- [ ] Then switch Supabase's **Allow new users to sign up** back on.
+- [x] Then switch Supabase's **Allow new users to sign up** back on. **Done 23 Dec 2026.**
 
 ### 4. Speed (Claude Code)
 
-- [ ] Measure page speed and accessibility; make the website pictures smaller (WebP).
+- [x] Make the website pictures smaller (WebP). **Done 24 Dec 2026:** 94 pictures in `public/site`, 12.9 MB down to 7.9 MB.
+- [ ] Measure page speed and accessibility.
 
 ### 5. Later
 
@@ -68,7 +69,7 @@ This is the current list. Everything under "Earlier notes" further down is kept 
 
 - [x] **Turn on Google billing for the Gemini key (done 15 Dec 2026: AI Studio shows Tier 1; budget alert of about £5 a month still to set in Google Cloud › Billing › Budgets & alerts).** The free tier was "busy" (503) 3 of 4 times in one afternoon's testing, and on the free tier Google may use the text sent to it to improve its own products. Paid billing (small, pay-per-use) fixes both. Do it before sign-ups reopen: aistudio.google.com › your project › turn on billing. No code change needed after.
 
-- [ ] **Anthropic key (created 15 Dec 2026): replace it by 15 March 2027** (every 90 days). 1. console.anthropic.com › Settings › API keys › create a new key. 2. Tell Claude Code "new key made"; it gives you the one `wrangler secret put` command. 3. Test the writer. 4. Delete the old key in the console. Credit limit £10 a month, auto-reload off. The key is **not yet stored in the Worker**: that is the next step.
+- [ ] **Anthropic key (created 15 Dec 2026): replace it by 15 March 2027** (every 90 days). 1. console.anthropic.com › Settings › API keys › create a new key. 2. Tell Claude Code "new key made"; it gives you the one `wrangler secret put` command. 3. Test the writer. 4. Delete the old key in the console. Credit limit £10 a month, auto-reload off. The key is stored in the Worker (live since 15 Dec 2026).
 
 - [x] **✓ Done 14 Dec (switched on). Automatic deletion.** 1. Run [0027_data_cleanup.sql](../supabase/migrations/0027_data_cleanup.sql): open it on your Mac, select everything (Cmd+A), copy (Cmd+C). Supabase › your project › **SQL Editor** › **New query** › paste › **Run** ("Success. No rows returned"). 2. Tell Claude Code to push. 3. Next morning, read the email "in2min2: data clean-up". 4. If the list looks right, say "switch deletion on" (before 23 December).
 
@@ -302,7 +303,7 @@ When you're happy, tell Claude Code **"approve the drafts"**. It removes the "Dr
 
 - [x] **4. A virtual business address for GoChuchuro.** For now your home address is on the drafts, as you chose. When you have a virtual address, send it to Claude Code and it's swapped in everywhere. It also keeps your home off the ICO's public register. **Done 22 Dec 2026:** Suite RA01, 195-197 Wood Street, London E17 3NU is on the privacy, terms and prices pages.
 - [x] **5. Pay the ICO fee (15 minutes). Done 22 Dec 2026, ZC335801.** ico.org.uk › search *"pay the data protection fee"* › **Tier 1**, £47 by Direct Debit. Use the virtual address. Send Claude Code the registration number; it goes on the privacy page.
-- [ ] **6. Ask your accountant:** do you need to register with HMRC as self-employed, and at what income is a limited company worth it?
+- [x] **6. Ask your accountant:** HMRC registration. **Not applicable for at least a year (owner, 24 Dec 2026): set up as a sole entrepreneur.** Ask again when income grows.
 - [ ] **7. Find 3–5 pilot families** with events in January or February. Give them the code `LAUNCH50`.
 - [ ] **8. Two-step sign-in: postponed (your decision, 14 Nov).** No law names it, but it's recommended before real families' details go in. The steps below were checked against each site's own help pages on 14 Nov. Use an authenticator app (Google Authenticator or Microsoft Authenticator), and keep the recovery codes safe, but not in this project folder.
   - **GitHub:** your photo (top right) › **Settings** › **Password and authentication** (left, under "Access") › **Enable two-factor authentication** › scan the QR code with the app › type the 6-digit code › **Download** the recovery codes › **I have saved my recovery codes**.
@@ -353,6 +354,6 @@ At the end of each phase you get:
 ## Outstanding from 24 Nov 2026 (see docs/PLAN-day-gifts-replies.md)
 
 - [ ] Nudge the host before the day to check the plan and thank-you words. (Built 24 Nov; tick when you have seen it in the bell.)
-- [ ] Host photos on the thank-you page, so the page is never empty.
-- [ ] Replies dashboard: guests, food needs, gift amounts with a total, comments.
+- [x] Host photos on the thank-you page, so the page is never empty. **Built 10 Dec 2026** (best 12 photos).
+- [x] Replies dashboard: guests, food needs, comments. **Built 9 Dec 2026** (gift amounts stay unbuilt: in2min2 never holds money).
 - [ ] Gifts: amount chips and reason chips, bank transfer, PayPal/Monzo link, then Stripe; a how-to guide for the host. Your decision needed on fees and who holds money.

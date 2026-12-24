@@ -49,7 +49,7 @@ export function DemoPhone() {
               className="relative aspect-square overflow-hidden rounded-xl bg-card shadow-sm outline-offset-2 active:scale-95 disabled:opacity-60"
               aria-label="Send this picture to the TV">
               {/* eslint-disable-next-line @next/next/no-img-element -- small fixed sample pictures */}
-              <img src={`/site/${id}.jpg`} alt="" width={w} height={h} className="h-full w-full object-cover" />
+              <img src={`/site/${id}.webp`} alt="" width={w} height={h} className="h-full w-full object-cover" />
               {sent.includes(id) && <span className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-[#14643a] text-xs font-bold text-white" aria-hidden="true">✓</span>}
             </button>
           ))}

@@ -33,7 +33,7 @@ function heroDraft(): Draft {
     // 23, as on the balloons in the photo; named for who the photo actually
     // shows at the centre, candle and all (owner, 27 Nov 2026).
     title: "Sagar’s 23rd birthday", stars: { relation: "The birthday star", names: "Sagar" }, milestone: "23rd",
-    venueName: "Riverside Hall", cover: "/site/birthday-s.jpg", coverFit: "fill", languages: ["en", "ne"], palette: "plum_foil", border: "bubbly_blooms", textStyle: "name_script", template: "classic",
+    venueName: "Riverside Hall", cover: "/site/birthday-s.webp", coverFit: "fill", languages: ["en", "ne"], palette: "plum_foil", border: "bubbly_blooms", textStyle: "name_script", template: "classic",
     copy: { card_invite_body: "Come and celebrate Sagar’s 23rd birthday with us. There’ll be food, fun and cake, and we’d love you to be there." },
     translation: { card_headline: "", card_invite_body: "सागरको 23औँ जन्मदिनको उत्सवमा तपाईंलाई हार्दिक निमन्त्रणा छ। खाना, रमाइलो र केकको व्यवस्था हुनेछ। तपाईंको उपस्थितिले हामीलाई अझ खुसी बनाउनेछ।",
       landing_page_story: "", guest_note_box: "", post_event_thank_you: "" },
@@ -52,7 +52,7 @@ export function heroWedding(): EventViewData {
 // Hindi under the English, as the site is for every culture.
 export function wordsSample(): EventViewData {
   return toViewData(draftOf("wedding", { title: "Priya & Arjun", stars: { relation: "The couple", names: "Priya & Arjun" }, venueName: "The Manor House", startTime: "12:00",
-    cover: "/site/pt-wedding-marigold-s.jpg", coverFit: "fill", photoStyle: "arch", palette: "heirloom_ivory", textStyle: "gold_foil", border: "watercolour_frame", envColour: "ivory",
+    cover: "/site/pt-wedding-marigold-s.webp", coverFit: "fill", photoStyle: "arch", palette: "heirloom_ivory", textStyle: "gold_foil", border: "watercolour_frame", envColour: "ivory",
     languages: ["en", "hi"],
     copy: { card_headline: "Priya & Arjun", card_invite_body: "You are warmly invited.",
       landing_page_story: "", guest_note_box: "", post_event_thank_you: "" },
@@ -68,7 +68,7 @@ export function wordsSample(): EventViewData {
 export function bigDaySample(): EventViewData {
   const d = draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Harpreet Gill\nMrs Jasleen Gill" }, { label: "Son of", names: "Mr Balwinder Sandhu\nMrs Kuldeep Sandhu" }],
     title: "Harleen & Jaspreet", stars: { relation: "The couple", names: "Harleen & Jaspreet" }, venueName: "The Grand Hall", startTime: "11:00",
-    cover: "/site/pt-wedding-panjabi-s.jpg", coverFit: "fill", photoStyle: "arch", palette: "emerald_gold", backdrop: "jali_emerald", border: "wedding_lines", envColour: "emerald",
+    cover: "/site/pt-wedding-panjabi-s.webp", coverFit: "fill", photoStyle: "arch", palette: "emerald_gold", backdrop: "jali_emerald", border: "wedding_lines", envColour: "emerald",
     copy: { card_headline: "Harleen & Jaspreet are getting married", card_invite_body: "Two families, one celebration. Join us for the mehndi, the sangeet, our wedding and the reception." },
   }, 7);
   const friday = new Date(`${d.date}T12:00:00Z`);
@@ -87,7 +87,7 @@ function weddingDraft(): Draft {
   return draftOf("wedding", {
     title: "Meenu & Jose", stars: { relation: "The couple", names: "Meenu & Jose" }, venueName: "The Grand Hall", startTime: "11:00",
     parents: [{ label: "Daughter of", names: "Mr Ram Thapa\nMrs Sita Thapa" }, { label: "Son of", names: "Mr Thomas Joseph\nMrs Mary Joseph" }],
-    cover: "/site/petals-s.jpg", moreCovers: ["/site/w-heart-s.jpg", "/site/w-ceremony-s.jpg"], photoStyle: "polaroid",
+    cover: "/site/petals-s.webp", moreCovers: ["/site/w-heart-s.webp", "/site/w-ceremony-s.webp"], photoStyle: "polaroid",
     palette: "sindoor", backdrop: "luminous_red", border: "ornate_flowers",
     languages: ["en", "ne"],
     copy: { card_headline: "Meenu & Jose are getting married", card_invite_body: "With joy in our hearts, we invite you to celebrate our wedding with us.",
@@ -124,30 +124,30 @@ const wedding = (names: string, cover: string, venueName: string, body: string, 
   photoRing: "sparkle", body, ...more,
 });
 const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
-  "wedding-heirloom": wedding("Emma & James", "/site/pt-wedding-arch-s.jpg", "Hartwell House, Aylesbury", "With joy in our hearts, we invite you to celebrate our wedding with us."),
-  "wedding-blush-rose": wedding("Olivia & Ethan", "/site/pt-wedding-blush-s.jpg", "The Walled Garden, Hartley Park", "Please join us as we say “I do”. Dinner, dancing and a day to remember."),
-  "wedding-crimson-dahlia": wedding("Anjali & Arjun", "/site/pt-wedding-marigold-s.jpg", "Ashdown Manor", "We are getting married, and we would love you to be there with us."),
-  "wedding-blue-garden": wedding("Hannah & Leo", "/site/pt-wedding-blue-s.jpg", "The Orchard Barn", "Together with our families, we invite you to celebrate our wedding."),
-  "engagement-wreath": wedding("Chloe & Ben", "/site/pt-engagement-rings-s.jpg", "The Garden Room, Oakwell",
+  "wedding-heirloom": wedding("Emma & James", "/site/pt-wedding-arch-s.webp", "Hartwell House, Aylesbury", "With joy in our hearts, we invite you to celebrate our wedding with us."),
+  "wedding-blush-rose": wedding("Olivia & Ethan", "/site/pt-wedding-blush-s.webp", "The Walled Garden, Hartley Park", "Please join us as we say “I do”. Dinner, dancing and a day to remember."),
+  "wedding-crimson-dahlia": wedding("Anjali & Arjun", "/site/pt-wedding-marigold-s.webp", "Ashdown Manor", "We are getting married, and we would love you to be there with us."),
+  "wedding-blue-garden": wedding("Hannah & Leo", "/site/pt-wedding-blue-s.webp", "The Orchard Barn", "Together with our families, we invite you to celebrate our wedding."),
+  "engagement-wreath": wedding("Chloe & Ben", "/site/pt-engagement-rings-s.webp", "The Garden Room, Oakwell",
     "We said yes! Come and raise a glass with us.", { photoRing: "wreath_marigold" }),
-  "wedding-emerald": wedding("Isabella & Marco", "/site/pt-wedding-emerald-s.jpg", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
-  "birthday-peonies": birthday("Sophie’s 30th birthday", "Sophie", "30th", "/site/pt-birthday-30-close-s.jpg", "The Rooftop Room", "Join us for dinner, drinks and a toast to Sophie turning 30. Say yes and bring your dancing shoes."),
-  "birthday-roses": birthday("Margaret’s 65th birthday", "Margaret", "65th", "/site/pt-birthday-65-s.jpg", "Ashford Garden Room", "Come and celebrate Margaret’s 65th with a family lunch, cake and lots of stories."),
-  "birthday-balloons": birthday("Oliver’s 5th birthday", "Oliver", "5th", "/site/pt-birthday-child-close-s.jpg", "The Village Hall", "Oliver is turning 5! Come for games, cake and lots of balloons."),
-  "birthday-lanterns": birthday("Grandad’s 74th birthday", "Grandad", "74th", "/site/pt-birthday-74-s.jpg", "Home, with the family", "The whole family is coming to celebrate Grandad’s 74th. Tea, cake and a few speeches."),
-  "birthday-oval": birthday("Mark’s 50th birthday", "Mark", "50th", "/site/pt-birthday-50-s.jpg", "Hartwell House, Aylesbury", "Fifty years young! Join the family for a long lunch and a very big cake.", { photoStyle: "oval" }),
+  "wedding-emerald": wedding("Isabella & Marco", "/site/pt-wedding-emerald-s.webp", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
+  "birthday-peonies": birthday("Sophie’s 30th birthday", "Sophie", "30th", "/site/pt-birthday-30-close-s.webp", "The Rooftop Room", "Join us for dinner, drinks and a toast to Sophie turning 30. Say yes and bring your dancing shoes."),
+  "birthday-roses": birthday("Margaret’s 65th birthday", "Margaret", "65th", "/site/pt-birthday-65-s.webp", "Ashford Garden Room", "Come and celebrate Margaret’s 65th with a family lunch, cake and lots of stories."),
+  "birthday-balloons": birthday("Oliver’s 5th birthday", "Oliver", "5th", "/site/pt-birthday-child-close-s.webp", "The Village Hall", "Oliver is turning 5! Come for games, cake and lots of balloons."),
+  "birthday-lanterns": birthday("Grandad’s 74th birthday", "Grandad", "74th", "/site/pt-birthday-74-s.webp", "Home, with the family", "The whole family is coming to celebrate Grandad’s 74th. Tea, cake and a few speeches."),
+  "birthday-oval": birthday("Mark’s 50th birthday", "Mark", "50th", "/site/pt-birthday-50-s.webp", "Hartwell House, Aylesbury", "Fifty years young! Join the family for a long lunch and a very big cake.", { photoStyle: "oval" }),
   // The owner's painted pictures (Nano Banana, 17 Dec 2026; scripts/art/painted-photos.sh) on the cards he chose:
   // atmospheric and drawn, so they sit with the painted borders. Each kind page keeps its own photo (PAGE_DESIGNS).
-  "pasni-marigold": { cover: "/site/pt-pasni-s.jpg", moreCovers: [], coverFit: "fill" },
-  "anniversary-own": { cover: "/site/pt-anniversary-walk-s.jpg", moreCovers: [], coverFit: "fill", photoRing: "sparkle" },   // floating hearts covered the couple
-  "mela-own": { cover: "/site/pt-mela-stage-s.jpg", moreCovers: [], coverFit: "fill" },
-  "party-own": { title: "Sam’s graduation party", stars: { relation: "", names: "Sam" }, cover: "/site/pt-graduation-close-s.jpg", moreCovers: [], coverFit: "fill",
+  "pasni-marigold": { cover: "/site/pt-pasni-s.webp", moreCovers: [], coverFit: "fill" },
+  "anniversary-own": { cover: "/site/pt-anniversary-walk-s.webp", moreCovers: [], coverFit: "fill", photoRing: "sparkle" },   // floating hearts covered the couple
+  "mela-own": { cover: "/site/pt-mela-stage-s.webp", moreCovers: [], coverFit: "fill" },
+  "party-own": { title: "Sam’s graduation party", stars: { relation: "", names: "Sam" }, cover: "/site/pt-graduation-close-s.webp", moreCovers: [], coverFit: "fill",
     body: "Sam has graduated! Join us for food, drinks and a toast to what comes next." },
-  "new-year-own": { cover: "/site/pt-newyear-s.jpg", moreCovers: [], coverFit: "fill" },
-  "charity-own": { cover: "/site/pt-charity-s.jpg", moreCovers: [], coverFit: "fill" },
-  "sport-own": { cover: "/site/pt-sport-arch-s.jpg", moreCovers: [], coverFit: "fill" },
-  "corporate-own": { cover: "/site/pt-dinner-hall-s.jpg", moreCovers: [], coverFit: "fill" },
-  "community-own": { title: "Tihar evening", cover: "/site/pt-tihar-community-s.jpg", moreCovers: [], coverFit: "fill",
+  "new-year-own": { cover: "/site/pt-newyear-s.webp", moreCovers: [], coverFit: "fill" },
+  "charity-own": { cover: "/site/pt-charity-s.webp", moreCovers: [], coverFit: "fill" },
+  "sport-own": { cover: "/site/pt-sport-arch-s.webp", moreCovers: [], coverFit: "fill" },
+  "corporate-own": { cover: "/site/pt-dinner-hall-s.webp", moreCovers: [], coverFit: "fill" },
+  "community-own": { title: "Tihar evening", cover: "/site/pt-tihar-community-s.webp", moreCovers: [], coverFit: "fill",
     body: "Lights, marigolds and sel roti. Join the community for an evening of Tihar together." },
 };
 
@@ -195,34 +195,34 @@ export function kindDraft(kind: string): Draft {
     case "birthday": return heroDraft();
     case "wedding": return weddingDraft();
     case "pasni": return applyLook(draftOf("pasni", { parents: [{ label: "Daughter of", names: "Mr Sanjay Gurung\nMrs Pema Gurung" }], stars: { relation: "", names: "Jeena" }, title: "Jeena’s Pasni", startTime: "10:00",
-      cover: "/site/jeena-s.jpg", languages: ["en", "ne"],
+      cover: "/site/jeena-s.webp", languages: ["en", "ne"],
       copy: { card_invite_body: "Our daughter Jeena will taste her first rice at this happy ceremony. Please join us and share in the blessing." },
       translation: { card_headline: "", card_invite_body: "हाम्री छोरी जीनाको पास्नीको खुसीको अवसरमा तपाईंलाई हार्दिक निमन्त्रणा छ। कृपया उपस्थित भई आशीर्वाद दिनुहोला।",
         landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } }), MARIGOLD_TORAN);
     case "lhosar": return applyLook(draftOf("lhosar", { title: "Tamu Lhosar", organiserName: "Gurung community", organiserType: "community_group", forProfit: false, startTime: "11:00",
-      cover: "/site/lhosar-s.jpg",
+      cover: "/site/lhosar-s.webp",
       copy: { card_invite_body: "Join us to welcome the Tamu new year with music, dance and a shared feast for all the family." } }, 5), HIMALAYAN_BLOOMS);
     case "memorial": return draftOf("memorial", { stars: { relation: "", names: "" }, title: "Remembering with love", venueName: "Community hall", startTime: "14:00",
-      cover: "/site/memorial-s.jpg",   // on the kind's own White lotus look (owner, 17 Dec 2026)
+      cover: "/site/memorial-s.webp",   // on the kind's own White lotus look (owner, 17 Dec 2026)
       copy: { card_headline: "Remembering with love", card_invite_body: MEMORIAL_WORDS, landing_page_story: MEMORIAL_WORDS, guest_note_box: "",
         post_event_thank_you: "Thank you for being with us, and for your kind words and support." } });
     case "reunion": return draftOf("reunion", { title: "25th Year Reunion 2027", venueName: "The Regimental Club", startTime: "12:00",
-      cover: "/site/reunion-s.jpg", photoStyle: "hero", palette: "royal_blue_gold", backdrop: "glow_royal", border: "khukuri",
+      cover: "/site/reunion-s.webp", photoStyle: "hero", palette: "royal_blue_gold", backdrop: "glow_royal", border: "khukuri",
       copy: { card_invite_body: "25 years on, it’s time to get together again: old friends, good food and plenty of stories." } }, 8);
     case "anniversary": return draftOf("anniversary", { stars: { relation: "", names: "Hari & Sita" }, title: "Hari & Sita’s anniversary", startTime: "19:00",
-      cover: "/site/harisita-s.jpg", photoStyle: "heart", palette: "royal_navy_foil", textStyle: "gold_foil", border: "golden_lotus",
+      cover: "/site/harisita-s.webp", photoStyle: "heart", palette: "royal_navy_foil", textStyle: "gold_foil", border: "golden_lotus",
       copy: { card_invite_body: "Many happy years together, and many more to come. Please join us as we celebrate with family and friends." } });
     case "bratabandha": return draftOf("bratabandha", { parents: [{ label: "Son of", names: "Mr Bikash Adhikari\nMrs Laxmi Adhikari" }], stars: { relation: "", names: "Rohan" }, title: "Rohan’s Bratabandha", startTime: "08:00",
-      cover: "/site/bratabandha-s.jpg", palette: "sand_gold", wash: "diagonal", languages: ["en", "ne"],
+      cover: "/site/bratabandha-s.webp", palette: "sand_gold", wash: "diagonal", languages: ["en", "ne"],
       copy: { card_invite_body: "Rohan will receive the sacred thread in this age-old ceremony. Your blessings and presence would mean so much to our family." },
       translation: { card_headline: "", card_invite_body: "आज रोहनको व्रतबन्ध संस्कार हो। यस पवित्र अवसरमा तपाईंको आशीर्वाद र उपस्थितिको हार्दिक अपेक्षा गर्दछौं।",
         landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } });
     case "ceremony": return draftOf("ceremony", { title: "Naming ceremony for our daughter", startTime: "10:00", palette: "rose_dust",
       copy: { card_invite_body: "We'd love for you to be there as we welcome our daughter with her name, blessings and a small family gathering." } });
     case "engagement": return draftOf("engagement", { parents: [{ label: "Daughter of", names: "Mr John Fernandes\nMrs Maria Fernandes" }, { label: "Son of", names: "Mr Anil Mehta\nMrs Kavita Mehta" }], stars: { relation: "", names: "Asha & Rohit" }, title: "Asha & Rohit’s engagement", startTime: "17:00",
-      cover: "/site/w-heart-s.jpg", photoStyle: "heart",
+      cover: "/site/w-heart-s.webp", photoStyle: "heart",
       copy: { card_invite_body: "Asha and Rohit are engaged! Join us for an evening of celebration as we look ahead to the big day." } }, 5);
-    case "party": return draftOf("party", { title: "House-warming party", cover: "/site/pt-house-warming-s.jpg", coverFit: "fill", startTime: "19:00",
+    case "party": return draftOf("party", { title: "House-warming party", cover: "/site/pt-house-warming-s.webp", coverFit: "fill", startTime: "19:00",
       copy: { card_invite_body: "Come and see the new place! Food, drinks and good company, no need to bring a thing but yourself." } });
     // The first flagship design, Christmas bow (owner, 6 Dec 2026): stationery look, no photo.
     case "christmas": return draftOf("christmas", { title: "Christmas party", venueName: "The Old Barn, Mill Lane", startTime: "19:00",
@@ -293,18 +293,18 @@ export function kindDraft(kind: string): Draft {
     case "himalayan-night": return applyLook(draftOf("lhosar", { title: "Sonam Lhosar", organiserName: "Tamang community", organiserType: "community_group", forProfit: false, startTime: "18:00",
       venueName: "Community hall", cover: null, moreCovers: [],
       copy: { card_headline: "Sonam Lhosar", card_invite_body: "Come and welcome the new year together with music, dance and good food." } }, 6), HIMALAYAN_NIGHT);
-    case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/pt-newyear-s.jpg", coverFit: "fill", startTime: "19:30",
+    case "new-year": return draftOf("new-year", { title: "New Year’s Eve party", cover: "/site/pt-newyear-s.webp", coverFit: "fill", startTime: "19:30",
       copy: { card_invite_body: "See out the old year and welcome the new one with us: music, dancing and a midnight countdown together." } }, 4);
-    case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/pt-dinner-hall-s.jpg", coverFit: "fill", venueName: "The Grand Hotel", startTime: "19:00",
+    case "corporate": return draftOf("corporate", { title: "Annual dinner", cover: "/site/pt-dinner-hall-s.webp", coverFit: "fill", venueName: "The Grand Hotel", startTime: "19:00",
       copy: { card_invite_body: "You are warmly invited to our annual dinner: an evening to celebrate the year, recognise our people and look ahead together." } });
-    case "mela": return draftOf("mela", { ...community, title: "Summer Mela", cover: "/site/pt-mela-stage-s.jpg", coverFit: "fill", venueName: "Town park", startTime: "11:00",
+    case "mela": return draftOf("mela", { ...community, title: "Summer Mela", cover: "/site/pt-mela-stage-s.webp", coverFit: "fill", venueName: "Town park", startTime: "11:00",
       copy: { card_invite_body: "A day of music, food and dance for the whole community. Bring the family and join the celebration." } }, 8);
     // the Gold trophy border on royal navy (17 Dec 2026; before: Floodlight stadium on Navy & Gold, 1 Dec 2026)
-    case "sport": return applyLook(draftOf("sport", { ...community, title: "Football tournament", cover: "/site/sport-s.jpg", venueName: "Sports ground", startTime: "09:00",
+    case "sport": return applyLook(draftOf("sport", { ...community, title: "Football tournament", cover: "/site/sport-s.webp", venueName: "Sports ground", startTime: "09:00",
       copy: { card_invite_body: "Teams from across the community come together for a day of football, cheering and friendly rivalry." } }, 8), FOOTBALL_TROPHY);
-    case "charity": return applyLook(draftOf("charity", { ...community, title: "Charity fun day", cover: "/site/pt-charity-s.jpg", coverFit: "fill", venueName: "Village green", startTime: "11:00",
+    case "charity": return applyLook(draftOf("charity", { ...community, title: "Charity fun day", cover: "/site/pt-charity-s.webp", coverFit: "fill", venueName: "Village green", startTime: "11:00",
       copy: { card_invite_body: "Games, stalls and good company for a good cause. Every penny raised goes straight to the charity." } }, 6), HELPING_HANDS);
-    case "community": return applyLook(draftOf("community", { ...community, title: "Cultural evening", cover: "/site/pt-cultural-evening-s.jpg", coverFit: "fill", startTime: "18:00",
+    case "community": return applyLook(draftOf("community", { ...community, title: "Cultural evening", cover: "/site/pt-cultural-evening-s.webp", coverFit: "fill", startTime: "18:00",
       copy: { card_invite_body: "An evening of music, dance and food celebrating our community's culture. All are warmly welcome." } }, 5), DHAKA_WEAVE);
     default: return draftOf(kind, {});
   }

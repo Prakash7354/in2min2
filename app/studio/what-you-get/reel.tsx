@@ -75,7 +75,7 @@ export function Reel({ data, dash }: { data: EventViewData; dash: Dash }) {
             <div className="ev-frame s-tvframe">
               <div className="ev-root ev-tv" style={vars} data-motion="on" data-cheers="off">
                 <PhotoWheel size="tv" eventId="site" photos={TV_PHOTOS} stars={[]} arrivals={{ ids: [], n: 0 }} motion={part === 1} celebrate={false}
-                  sky="night" srcOf={(p) => `/site/${p.id}.jpg`} />
+                  sky="night" srcOf={(p) => `/site/${p.id}.webp`} />
               </div>
             </div>
             <span className="s-tvurl">in2min2.com/<b>tv</b></span>
@@ -87,7 +87,7 @@ export function Reel({ data, dash }: { data: EventViewData; dash: Dash }) {
           <div className="wyg-fan">
             {["wd-confetti-walk-s", "wd-forehead-kiss-s", "wd-aisle-guests-s"].map((p) => (
               // eslint-disable-next-line @next/next/no-img-element -- studio only
-              <img key={p} src={`/site/${p}.jpg`} alt="" />
+              <img key={p} src={`/site/${p}.webp`} alt="" />
             ))}
           </div>
         </div>
@@ -102,7 +102,7 @@ export function Reel({ data, dash }: { data: EventViewData; dash: Dash }) {
                   {PHOTOS.map((p, i) => (
                     <span key={p} className="ev-bestSample">
                       {/* eslint-disable-next-line @next/next/no-img-element -- studio only */}
-                      <img src={`/site/${p}.jpg`} alt="" /><span>♡ {LOVES[i]}</span>
+                      <img src={`/site/${p}.webp`} alt="" /><span>♡ {LOVES[i]}</span>
                     </span>
                   ))}
                 </div>

@@ -50,7 +50,7 @@ export function WheelDemo({ vars, tv = false, hero = false, motion = true }: { v
       <div className="ev-frame s-tvframe">
         <div className="ev-root ev-tv" style={vars} data-motion="on" data-cheers="off">
           <PhotoWheel size="tv" eventId="site" photos={PHOTOS} stars={[PHOTOS[3].id]} arrivals={{ ids: [], n: 0 }} motion celebrate={false}
-            sky="night" srcOf={(p) => `/site/${p.id}.jpg`} />
+            sky="night" srcOf={(p) => `/site/${p.id}.webp`} />
         </div>
       </div>
     );
@@ -60,7 +60,7 @@ export function WheelDemo({ vars, tv = false, hero = false, motion = true }: { v
       <div className="ev-root" style={vars} data-motion="on">
         <div className="ev-wheelHold">
           <PhotoWheel eventId="site" photos={PHOTOS} stars={[PHOTOS[3].id]} arrivals={{ ids: [], n: 0 }} motion celebrate={false}
-            sky="night" srcOf={(p) => `/site/${p.id}.jpg`} />
+            sky="night" srcOf={(p) => `/site/${p.id}.webp`} />
           <LiveOverlay cheers={CHEERS} />
           <CheerFloats floats={floats} />
         </div>
@@ -101,13 +101,13 @@ function HeroWheel({ vars, motion }: { vars: React.CSSProperties; motion: boolea
       <div className="s-herostill" data-live={live ? "" : undefined} aria-hidden="true">
         {spots.map((p, i) => p.id && (
           // eslint-disable-next-line @next/next/no-img-element -- a plain still picture, so it is there before any script runs
-          <img key={p.id} src={`/site/${p.id}.jpg`} alt="" width={300} height={400} loading="eager" decoding="async" fetchPriority={i === 4 ? "high" : "auto"}
+          <img key={p.id} src={`/site/${p.id}.webp`} alt="" width={300} height={400} loading="eager" decoding="async" fetchPriority={i === 4 ? "high" : "auto"}
             style={{ left: `${p.x}%`, height: `${p.h}%`, opacity: p.o, zIndex: i === 4 ? 2 : 1 }} />
         ))}
       </div>
       <div ref={box} className="ev-root ev-tv s-tvlive" data-live={live ? "" : undefined} style={vars} data-motion="on" data-cheers="off">
         <PhotoWheel size="tv" eventId="site" photos={photos} stars={[]} arrivals={{ ids: [], n: 0 }} motion={motion} celebrate={false}
-          sky="night" srcOf={(p) => `/site/${p.id}.jpg`} />
+          sky="night" srcOf={(p) => `/site/${p.id}.webp`} />
       </div>
     </div>
   );

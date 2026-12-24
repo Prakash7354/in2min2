@@ -137,3 +137,5 @@ The linen table under the printed programme on the home page. Cut from the plain
 ## Painted pictures on the gallery cards (17 Dec 2026)
 
 `pt-*-s.jpg` (675 × 900) are the owner's own Nano Banana paintings, not stock photos: see `docs/reference/art-licences.md`. Remade by `bash scripts/art/painted-photos.sh` (a little more contrast, brightness and colour, lightly sharpened). Used in `BIRTHDAY_CARDS` in `lib/site-samples.ts` for the gallery only; the kind pages keep their own photos.
+
+**WebP (24 Dec 2026):** every picture in `public/site` is now `.webp` (made by `scripts/art/site-webp.mjs`, quality 80; `painted-photos.sh` runs it). Left as JPEG: the two `see-before-send` pictures (Canva rules). New pictures: save as JPEG, run the script, refer to them as `.webp`.

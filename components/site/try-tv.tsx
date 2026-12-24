@@ -46,7 +46,7 @@ export function TryTv({ vars, lazy = false, lang = "en" }: { vars: React.CSSProp
                 <div className="s-tvposter-pics" aria-hidden="true">
                   {["w-mist-s", "harisita-s", "w-cake-s"].map((id) => (
                     // eslint-disable-next-line @next/next/no-img-element -- small fixed sample pictures
-                    <img key={id} src={`/site/${id}.jpg`} alt="" width={160} height={240} loading="lazy" decoding="async" />
+                    <img key={id} src={`/site/${id}.webp`} alt="" width={160} height={240} loading="lazy" decoding="async" />
                   ))}
                 </div>
                 <button type="button" className="s-btn s-btn-go s-tvstart" onClick={() => setOn(true)}><span aria-hidden="true">▶</span> {w.start}</button>
@@ -66,7 +66,7 @@ export function TryTv({ vars, lazy = false, lang = "en" }: { vars: React.CSSProp
             <div className="s-trygrid">
               {DEMO_PICS.slice(0, 9).map(([id], i) => (
                 // eslint-disable-next-line @next/next/no-img-element -- small fixed sample pictures
-                <img key={id} src={`/site/${id}.jpg`} alt="" width={120} height={120} data-tap={i === 4 ? "" : undefined} />
+                <img key={id} src={`/site/${id}.webp`} alt="" width={120} height={120} data-tap={i === 4 ? "" : undefined} />
               ))}
             </div>
             <p className="s-trysent">Sent! Look at the TV.</p>

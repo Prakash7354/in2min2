@@ -377,7 +377,7 @@
 .s-wa p { margin: 8px 2px 2px; }
 .s-wa-card { display: grid; grid-template-columns: 54px 1fr; gap: 8px; align-items: center; padding: 6px; border-radius: 10px; background: rgba(0, 0, 0, 0.22); }
 .s-wa-card small { display: block; opacity: 0.75; }
-.s-wa-pic { width: 54px; height: 54px; border-radius: 8px; background: url(/site/birthday-s.jpg) center / cover; }
+.s-wa-pic { width: 54px; height: 54px; border-radius: 8px; background: url(/site/birthday-s.webp) center / cover; }
 .s-mini-ok { margin: 0; padding: 8px 12px; border-radius: 12px; background: #dcf7e8; color: #0f6a3f; box-shadow: 0 4px 10px -6px rgba(15, 106, 63, 0.5); font-family: var(--font-sans); font-size: 14px; font-weight: 700; opacity: 0; animation: s-ok 16s infinite; }
 .s-mini-ok:nth-of-type(2) { animation-delay: 0.5s; } .s-mini-ok:nth-of-type(3) { animation-delay: 1s; }
 .s-mini-ok.s-maybe { background: #fff1cf; color: #8a5a00; box-shadow: 0 4px 10px -6px rgba(138, 90, 0, 0.5); }
@@ -937,7 +937,7 @@
 
 /* ── Printed programme section (11 Dec 2026): the real card, three groups of pages ── */
 /* Folded cards lying on a linen table (13 Dec 2026). Still, no animation. */
-.s-pp { display: grid; grid-template-columns: 1fr 1.14fr; gap: 44px; align-items: center; margin: 40px 0 8px; padding: 56px 44px 34px; border-radius: 22px; background: url(/site/paper-linen.jpg) top center / 1360px auto repeat; box-shadow: inset 0 0 90px rgba(70, 52, 30, 0.18); }
+.s-pp { display: grid; grid-template-columns: 1fr 1.14fr; gap: 44px; align-items: center; margin: 40px 0 8px; padding: 56px 44px 34px; border-radius: 22px; background: url(/site/paper-linen.webp) top center / 1360px auto repeat; box-shadow: inset 0 0 90px rgba(70, 52, 30, 0.18); }
 .s-pp-col { display: flex; flex-direction: column; }
 .s-pp-closed { display: grid; grid-template-columns: repeat(100, 1fr); align-items: start; }
 .s-pp-card { position: relative; isolation: isolate; grid-row: 1; background: #fffdf9; box-shadow: 0 1px 1px rgba(50, 35, 15, 0.28), 2px 3px 6px rgba(50, 35, 15, 0.2), 14px 22px 34px -10px rgba(50, 35, 15, 0.42); }

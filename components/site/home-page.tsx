@@ -96,7 +96,7 @@ function Ticks({ items, icons }: { items: Bold[]; icons: IconName[] }) {
 
 function Photo({ name, alt, wide = false }: { name: string; alt: string; wide?: boolean }) {
   // eslint-disable-next-line @next/next/no-img-element -- pre-sized copies; Cloudflare has no image resizer here
-  return <img src={`/site/${name}-s.jpg`} srcSet={`/site/${name}-s.jpg 600w, /site/${name}.jpg 1200w`} sizes={wide ? "(min-width: 900px) 50vw, 100vw" : "(min-width: 900px) 25vw, 50vw"} alt={alt} loading="lazy" decoding="async" />;
+  return <img src={`/site/${name}-s.webp`} srcSet={`/site/${name}-s.webp 600w, /site/${name}.webp 1200w`} sizes={wide ? "(min-width: 900px) 50vw, 100vw" : "(min-width: 900px) 25vw, 50vw"} alt={alt} loading="lazy" decoding="async" />;
 }
 
 // The time this page was made (a function, so it isn't read during render).

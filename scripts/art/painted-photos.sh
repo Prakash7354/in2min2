@@ -1,6 +1,6 @@
 #!/bin/bash
 # The owner's painted example pictures (Nano Banana, images/photos/painted/, not in git) made into the website's card
-# photos (public/site/pt-*-s.jpg, 675 x 900): a little more contrast, brightness and colour so they hold up beside the
+# photos (public/site/pt-*-s.jpg, then WebP, 675 x 900): a little more contrast, brightness and colour so they hold up beside the
 # borders at small size, then lightly sharpened (owner, 17 Dec 2026).
 #   bash scripts/art/painted-photos.sh
 set -e
@@ -36,3 +36,6 @@ make sport-close-001 pt-sport-arch 1490:1987:131:150   # the Gold trophy border 
 make cultural-evening-001 pt-cultural-evening   # the /community page (17 Dec 2026)
 make house-warming-001 pt-house-warming         # the /party page
 make panjabi-wedding-001 pt-wedding-panjabi 1490:1987:131:150   # "The big days" (dark emerald card, so no paper edge)
+
+# The website serves WebP: turn the new .jpg files into .webp (and delete the .jpg).
+node scripts/art/site-webp.mjs
