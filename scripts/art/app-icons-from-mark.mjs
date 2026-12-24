@@ -1,4 +1,4 @@
-// Makes every app icon and the tab icon from the in2min2 Mini mark (8 Dec 2026), replacing the
+// SUPERSEDED 24 Dec 2026: the app icons now come ready-made from images/brand/in2min2-brand-assets-v1 (public/pwa/icon-*.png). Kept for history.// Makes every app icon and the tab icon from the in2min2 Mini mark (8 Dec 2026), replacing the
 // old ticket icon (scripts/art/app-icons.swift). Each icon is the dark Mini mark on a navy tile,
 // drawn by headless Chrome. The "maskable" one (Android may crop it to a circle) keeps the mark
 // inside the middle 60%.

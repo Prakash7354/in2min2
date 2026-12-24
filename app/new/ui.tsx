@@ -75,8 +75,8 @@ export function Brand() {
   return (
     <span className="b2-brand">
       {/* eslint-disable @next/next/no-img-element -- the logo, already sized; each look shows its own */}
-      <img className="b2-logo-light" src="/brand/in2min2-logo-lockup.svg" alt="in2min2" width={1763} height={620} />
-      <img className="b2-logo-dark" src="/brand/in2min2-logo-lockup-dark.svg" alt="" width={1763} height={620} aria-hidden="true" />
+      <img className="b2-logo-light" src="/brand/in2min2-horizontal-light.svg" alt="in2min2" width={814} height={247} />
+      <img className="b2-logo-dark" src="/brand/in2min2-horizontal-dark.svg" alt="" width={814} height={247} aria-hidden="true" />
       {/* eslint-enable @next/next/no-img-element */}
     </span>
   );

@@ -153,7 +153,7 @@ export function SiteHeader({ langs = [], lang = "en" }: { langs?: LangLink[]; la
             {/* The new lockup for the navy bar (8 Dec 2026): people rising from the envelope, wordmark and tagline,
                 made by scripts/art/in2min2-logo-marks.py. */}
             {/* eslint-disable-next-line @next/next/no-img-element -- the logo, already sized */}
-            <img src="/brand/in2min2-logo-lockup-dark.svg" alt="in2min2: Create, Invite, Celebrate" width={1763} height={620} />
+            <img src="/brand/in2min2-horizontal-dark.svg" alt="in2min2: Create, Invite, Celebrate" width={814} height={247} />
           </Link>
           <nav className="s-nav" aria-label={w.main}>
             <InvitationsMenu lang={lang} />

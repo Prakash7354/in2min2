@@ -1268,3 +1268,7 @@ body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bo
 .s-site .s-galpills button { box-shadow: inset 0 0 0 1px var(--s-line); background: transparent; font-weight: 600; }
 .s-site .s-galpills button[aria-pressed="true"] { background: var(--s-navy); color: #f6e7b8; box-shadow: inset 0 0 0 1px #c9a23f; }
 .s-site :focus-visible { outline-color: var(--s-gold); }
+
+/* New logo (24 Dec 2026): its wordmark is wider than the old one, so on phones it is a little shorter to leave room for the menu button */
+@media (max-width: 480px) { .s-logo img { height: 46px; } }
+@media (max-width: 360px) { .s-logo img { height: 38px; } }

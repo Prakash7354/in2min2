@@ -23,7 +23,7 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
       <div className="s-wrap s-footgrid">
         <div className="s-footbrand">
           {/* eslint-disable-next-line @next/next/no-img-element -- the logo */}
-          <img src="/brand/in2min2-logo-lockup.svg" alt="in2min2: Create, Invite, Celebrate" width={1763} height={620} />
+          <img src="/brand/in2min2-horizontal-light.svg" alt="in2min2: Create, Invite, Celebrate" width={814} height={247} />
           <p>{w.tagline}</p>
           <SocialLinks />
         </div>
