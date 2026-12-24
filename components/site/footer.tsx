@@ -48,11 +48,11 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
         </nav>
       </div>
       <div className="s-wrap s-footlow">
-        <p>{w.low}</p>
-        <LegalLinks className="s-legal" />
-        <p style={{ flexBasis: "100%" }}>
-          GoChuchuro, {ADDRESS}, UK · ICO registration no: {ICO_NUMBER}
-        </p>
+        <div className="s-footfine">
+          <p>{w.low}</p>
+          <p>GoChuchuro, {ADDRESS.replace(/ (?=\S+$)/, "\u00a0")}, UK · ICO registration no: {ICO_NUMBER}</p>
+        </div>
+        <LegalLinks className="s-footlegal" />
       </div>
     </footer>
     </>

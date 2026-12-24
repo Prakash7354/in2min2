@@ -497,6 +497,11 @@
 .s-foothead { margin: 0 0 4px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--s-teal-deep); }
 .s-footlow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--s-line); color: var(--s-muted); font-size: 14px; }
 .s-footlow p { margin: 0; }
+.s-footlow { align-items: flex-start; }
+.s-footfine { display: grid; gap: 6px; }
+.s-footer .s-footlegal { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; line-height: 1.5; }
+.s-footlegal a { font-weight: 600; color: var(--s-navy); text-decoration: none; }
+.s-footlegal a:hover { text-decoration: underline; }
 .s-social { margin-top: 18px; }
 .s-social .s-foothead { margin-bottom: 8px; }
 .s-socialrow { display: flex; gap: 12px; }

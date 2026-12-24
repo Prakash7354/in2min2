@@ -38,7 +38,9 @@ in2min2 team
 hello@in2min2.com
 in2min2.com
 
-You are getting this because you made a page on in2min2. If you reply, we read it.`;
+You are getting this because you made a page on in2min2. If you reply, we read it.
+
+in2min2 is a GoChuchuro service. GoChuchuro, Suite RA01, 195-197 Wood Street, London E17 3NU, UK. ICO registration no: ZC335801.`;
 
 export function compose(kind, e, nowMs = Date.now()) {
   const tz = e.timezone;

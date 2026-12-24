@@ -123,7 +123,7 @@ This is the current list. Everything under "Earlier notes" further down is kept 
 4. [x] **ICO (done 22 Dec 2026, ZC335801):** pay the data protection fee (ico.org.uk › "pay the data protection fee" › Tier 1, £47) and send Claude Code the registration number.
 5. [x] **Business address:** send Claude Code the address to show (a virtual address keeps your home off the public register). **Done 22 Dec 2026:** Suite RA01, 195-197 Wood Street, London E17 3NU is on the privacy, terms and prices pages.
 6. [x] **✓ Done 15 Dec. Gemini paid tier:** Google AI Studio › your project › **Billing** › set up billing, so guests' details are covered by Google's paid terms (the free tier may use what's sent to improve their models).
-7. [ ] Then Claude Code removes "Draft", puts in the ICO number and address, and the site is ready to share.
+7. [x] Draft removed, ICO number and address in (24 Dec 2026).
 
 
 ### Your list of 19 Nov, put in order
@@ -260,7 +260,7 @@ The classic builder stays at **in2min2.com/builder** until you're happy with the
 
 ### [x] 3. Approve the three drafts (10 minutes)
 
-Everything you decided is now in them, and the yellow boxes are gone. The ICO number says "to be provided at launch".
+Everything you decided is now in them, and the yellow boxes are gone. The ICO number (ZC335801) is on the privacy notice since 24 Dec 2026.
 - [Privacy notice](https://in2min2.com/privacy)
 - [Terms](https://in2min2.com/terms)
 - [Prices and fair fees](https://in2min2.com/pricing)
@@ -295,13 +295,13 @@ When you're happy, tell Claude Code **"approve the drafts"**. It removes the "Dr
 ## Before the January pilot, or before sharing links widely
 
 **Claude Code will remind you when we reach testing with real people (owner, 17 Nov):**
-- [ ] Register with the ICO (data protection fee) and add a business address for the privacy page.
+- [x] Register with the ICO (data protection fee) and add a business address for the privacy page. **Done 22 Dec 2026.**
 - [x] Turn on Google AI (Gemini) billing, so guests' details are covered by the paid terms.
 - [x] Approve the legal drafts.
 - [ ] Then watch Supabase and Cloudflare R2 use against user numbers, and move to paid plans only when the numbers say so.
 
 - [x] **4. A virtual business address for GoChuchuro.** For now your home address is on the drafts, as you chose. When you have a virtual address, send it to Claude Code and it's swapped in everywhere. It also keeps your home off the ICO's public register. **Done 22 Dec 2026:** Suite RA01, 195-197 Wood Street, London E17 3NU is on the privacy, terms and prices pages.
-- [ ] **5. Pay the ICO fee (15 minutes).** ico.org.uk › search *"pay the data protection fee"* › **Tier 1**, £47 by Direct Debit. Use the virtual address. Send Claude Code the registration number; it goes on the privacy page.
+- [x] **5. Pay the ICO fee (15 minutes). Done 22 Dec 2026, ZC335801.** ico.org.uk › search *"pay the data protection fee"* › **Tier 1**, £47 by Direct Debit. Use the virtual address. Send Claude Code the registration number; it goes on the privacy page.
 - [ ] **6. Ask your accountant:** do you need to register with HMRC as self-employed, and at what income is a limited company worth it?
 - [ ] **7. Find 3–5 pilot families** with events in January or February. Give them the code `LAUNCH50`.
 - [ ] **8. Two-step sign-in: postponed (your decision, 14 Nov).** No law names it, but it's recommended before real families' details go in. The steps below were checked against each site's own help pages on 14 Nov. Use an authenticator app (Google Authenticator or Microsoft Authenticator), and keep the recovery codes safe, but not in this project folder.
