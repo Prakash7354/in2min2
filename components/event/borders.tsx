@@ -8,6 +8,7 @@
 // Pure and deterministic: "random" confetti comes from a fixed seed, so the
 // server and the phone draw exactly the same picture.
 
+import { Vine } from "./dahlia-vine";
 import type { ReactNode } from "react";
 import type { BorderKey } from "@/lib/catalog";
 
@@ -426,6 +427,8 @@ function CrimsonDahlia() {
 function DahliaRelief() {
   return (
     <>
+      <Vine className="ev-drl ev-drlVine ev-drlVineA" />
+      <Vine className="ev-drl ev-drlVine ev-drlVineB" />
       <span className="ev-drl ev-drlTop" />
       <span className="ev-drl ev-drlBottom" />
     </>
@@ -434,6 +437,10 @@ function DahliaRelief() {
 function DahliaReliefCorners() {
   return (
     <>
+      <Vine className="ev-drl ev-drlVine ev-drlVineC1" />
+      <Vine className="ev-drl ev-drlVine ev-drlVineC2" />
+      <Vine className="ev-drl ev-drlVine ev-drlVineC3" />
+      <Vine className="ev-drl ev-drlVine ev-drlVineC4" />
       <span className="ev-drl ev-drlCTop" />
       <span className="ev-drl ev-drlCTop ev-drlFlip" />
       <span className="ev-drl ev-drlCBottom" />
@@ -444,6 +451,8 @@ function DahliaReliefCorners() {
 function DahliaReliefCrown() {
   return (
     <>
+      <Vine className="ev-drl ev-drlVine ev-drlVineK1" />
+      <Vine className="ev-drl ev-drlVine ev-drlVineK2" />
       <span className="ev-drl ev-drlKTop" />
       <span className="ev-drl ev-drlKTop ev-drlFlip" />
       <span className="ev-drl ev-drlKBottom" />
