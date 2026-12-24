@@ -151,6 +151,9 @@ export default function Studio() {
       <Section title="Studio · Birthday blooms" note="Flagship design 5 of 5. The envelope: /studio/envelope?kind=birthday-blooms (try &fx=confetti, sparkle, glow)." cases={BIRTHDAY} kind="birthday-blooms" />
       <Section title="Studio · Blue garden" note="Flagship design 4 of 5. The envelope: /studio/envelope?kind=blue-garden (try &fx=petals, glow, sparkle)." cases={BLUE} kind="blue-garden" />
       <Section title="Studio · Crimson dahlia" note="Flagship design 3 of 5. The envelope: /studio/envelope?kind=crimson-dahlia (try &fx=petals, glow, sparkle)." cases={DAHLIA} kind="crimson-dahlia" />
+      <Section title="Studio · Dahlia relief · diagonal" note="Suites, paper-relief art (24 Dec 2026). Light colours only." cases={DAHLIA} kind="dahlia-relief" />
+      <Section title="Studio · Dahlia relief · four corners" note="Same art, mirrored into four corners." cases={DAHLIA} kind="dahlia-relief-corners" />
+      <Section title="Studio · Dahlia relief · crown" note="Same art, a crown across the top and a small spray at the foot." cases={DAHLIA} kind="dahlia-relief-crown" />
     </main>
   );
 }

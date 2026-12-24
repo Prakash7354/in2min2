@@ -3965,3 +3965,27 @@ button.ev-btn { cursor: pointer; }
 
 /* On a coloured light background the small gold reply-by line goes faint: use the main colour (20 Dec 2026). */
 .ev-root[data-stationery][data-backdrop="light"] .ev-replyBy { color: var(--ev-main); opacity: 0.9; }
+
+/* ── Dahlia relief (Suites, 24 Dec 2026; scripts/art/suite-lilies.mjs dahlia-relief) ──
+   Two pieces trimmed to the flowers: top 899 x 1020, bottom 649 x 644, each with its soft shadow. Three layouts; widths are % of the card. */
+.ev-drl { position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.ev-drlFlip { transform: scaleX(-1); }
+.ev-root:is([data-border="dahlia_relief"], [data-border="dahlia_relief_corners"], [data-border="dahlia_relief_crown"]) { --side: 9cqi; --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root:is([data-border="dahlia_relief"], [data-border="dahlia_relief_corners"], [data-border="dahlia_relief_crown"]) :is(.ev-drlTop, .ev-drlCTop, .ev-drlKTop) { top: 0; left: 0; aspect-ratio: 899 / 1020; background-image: url(/art/frames/dahlia-relief-top.webp); }
+.ev-root:is([data-border="dahlia_relief"], [data-border="dahlia_relief_corners"], [data-border="dahlia_relief_crown"]) :is(.ev-drlBottom, .ev-drlCBottom, .ev-drlKBottom) { bottom: 0; right: 0; aspect-ratio: 649 / 644; background-image: url(/art/frames/dahlia-relief-bottom.webp); }
+/* diagonal */
+.ev-root[data-border="dahlia_relief"] { --bt: 0.5; --bb: 0.3; }
+.ev-drlTop { width: 57.6%; }
+.ev-drlBottom { width: 36.4%; }
+/* four corners: the same pieces mirrored, smaller, so the middle stays calm */
+.ev-root[data-border="dahlia_relief_corners"] { --bt: 0.4; --bb: 0.26; }
+.ev-drlCTop { width: 40.3%; }
+.ev-root[data-border^="dahlia_relief"] .ev-drlCTop.ev-drlFlip { left: auto; right: 0; }
+.ev-drlCBottom { width: 26%; }
+.ev-root[data-border^="dahlia_relief"] .ev-drlCBottom.ev-drlFlip { right: auto; left: 0; }
+/* crown: the top flowers mirrored to meet in the middle, a small spray mirrored at the foot */
+.ev-root[data-border="dahlia_relief_crown"] { --bt: 0.5; --bb: 0.22; }
+.ev-drlKTop { width: 54%; }
+.ev-root[data-border^="dahlia_relief"] .ev-drlKTop.ev-drlFlip { left: auto; right: 0; }
+.ev-drlKBottom { width: 27.3%; }
+.ev-root[data-border^="dahlia_relief"] .ev-drlKBottom.ev-drlFlip { right: auto; left: 0; }

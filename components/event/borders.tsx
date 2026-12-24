@@ -421,6 +421,37 @@ function CrimsonDahlia() {
   );
 }
 
+// Dahlia relief (Suites, 24 Dec 2026): sculpted-paper dahlias cut from one Nano Banana picture (scripts/art/suite-lilies.mjs),
+// laid out three ways from the same two pieces: diagonal, mirrored into four corners, and a centred crown. Soft shadows are in the art.
+function DahliaRelief() {
+  return (
+    <>
+      <span className="ev-drl ev-drlTop" />
+      <span className="ev-drl ev-drlBottom" />
+    </>
+  );
+}
+function DahliaReliefCorners() {
+  return (
+    <>
+      <span className="ev-drl ev-drlCTop" />
+      <span className="ev-drl ev-drlCTop ev-drlFlip" />
+      <span className="ev-drl ev-drlCBottom" />
+      <span className="ev-drl ev-drlCBottom ev-drlFlip" />
+    </>
+  );
+}
+function DahliaReliefCrown() {
+  return (
+    <>
+      <span className="ev-drl ev-drlKTop" />
+      <span className="ev-drl ev-drlKTop ev-drlFlip" />
+      <span className="ev-drl ev-drlKBottom" />
+      <span className="ev-drl ev-drlKBottom ev-drlFlip" />
+    </>
+  );
+}
+
 // Blue garden (flagship 4, owner, 6 Dec 2026): the frame, then the garlands above it.
 function BlueGarden() {
   return (
@@ -1916,6 +1947,9 @@ const ART: Record<BorderKey, () => ReactNode> = {
   gold_filigree: GoldFiligree,
   blush_rose: BlushRose,
   crimson_dahlia: CrimsonDahlia,
+  dahlia_relief: DahliaRelief,
+  dahlia_relief_corners: DahliaReliefCorners,
+  dahlia_relief_crown: DahliaReliefCrown,
   blue_garden: BlueGarden,
   birthday_blooms: BirthdayBlooms,
   bubbly_blooms: BubblyBlooms,

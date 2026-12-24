@@ -141,6 +141,10 @@ export const DECO_FANS = CREAM("deco_fans", "Deco fans", "heirloom_ivory", "exec
 export const DECO_FANS_NIGHT: Look = { ...CREAM("deco_fans", "Deco night", "executive_midnight", "executive"), key: "deco_fans_night" };
 export const DECO_ARCHES = CREAM("deco_arches", "Deco arches", "heirloom_ivory", "executive");
 export const BABY_ELEPHANTS = CREAM("baby_elephants", "Baby elephants", "lilac_gold", "party_script");
+// Dahlia relief (Suites, 24 Dec 2026): not yet in any kind's own list; seen in /studio first.
+export const DAHLIA_RELIEF = CREAM("dahlia_relief", "Dahlia relief", "crimson_dahlia", "copperplate");
+export const DAHLIA_RELIEF_CORNERS = CREAM("dahlia_relief_corners", "Dahlia relief · four corners", "crimson_dahlia", "copperplate");
+export const DAHLIA_RELIEF_CROWN = CREAM("dahlia_relief_crown", "Dahlia relief · crown", "crimson_dahlia", "copperplate");
 export const MOON_BLOSSOMS = CREAM("moon_blossoms", "Moon and blossoms", "lilac_gold", "party_script");
 export const MOON_BLOSSOMS_NIGHT: Look = { ...CREAM("moon_blossoms", "Moon and blossoms at night", "starlight_midnight", "party_script"), key: "moon_blossoms_night" };
 // Second batch from the owner's pictures (17 Dec 2026, traditional/); no default changed.
