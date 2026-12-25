@@ -16,6 +16,9 @@ const JOBS = {
   // pink paper peonies (R01): two clusters named by rectangles (fractions of the picture), each trimmed to what is drawn
   "peony-relief": { file: "R01.jpeg", flatten: true, flood: true, floodMin: 205, outW: 1000,
     rects: { top: [0.02, 0.0, 0.8, 0.64], bottom: [0.46, 0.6, 0.97, 1.0] } },
+  // whole U-shaped wreaths (W01-W10, Nano Banana, 25 Dec 2026): one piece each, trimmed to what is drawn
+  "wreath-dahlia": { file: "W06_burgundy_dahlias_anemones.jpeg", flatten: true, flood: true, floodMin: 205, outW: 1200, patches: [[0.5, 0.45], [0.92, 0.05], [0.08, 0.95]], rects: { whole: [0, 0, 1, 1] } },
+  "wreath-peony": { file: "W04_pink_peonies.jpeg", flatten: true, flood: true, floodMin: 205, outW: 1200, patches: [[0.5, 0.45], [0.92, 0.05], [0.08, 0.95]], rects: { whole: [0, 0, 1, 1] } },
   "lily-relief": { file: "A1-lily-white-002.jpeg", flatten: false, flood: true, floodMin: 234 },
 };
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -37,7 +40,8 @@ for (const [name, job] of Object.entries(JOBS)) {
     }
     return s.map((v) => v / n);
   };
-  const P = job.flatten || job.flood ? [[0.85, 0.5, patch(0.85, 0.5)], [0.9, 0.08, patch(0.9, 0.08)], [0.1, 0.92, patch(0.1, 0.92)]] : null;
+  const spots = job.patches ?? [[0.85, 0.5], [0.9, 0.08], [0.1, 0.92]]; // three empty bits of paper (fractions of the picture)
+  const P = job.flatten || job.flood ? spots.map(([fx, fy]) => [fx, fy, patch(fx, fy)]) : null;
   const paper = (x, y, c) => {
     // plane v = a + b*fx + c*fy through the three patches
     const [[x1, y1, v1], [x2, y2, v2], [x3, y3, v3]] = P;
