@@ -3055,11 +3055,11 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-stationery] .ev-btn { letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.82em; padding: 0.85em 1.9em; }
 
 .ev-dateBlock {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; width: 100%; max-width: 22em;
+  display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); justify-content: center; align-items: center; width: 100%; max-width: 22em;
   margin: 0.4em auto 0.1em; color: var(--ev-ink);
   font-family: var(--f-cormorant), var(--ev-body); font-weight: 600;
 }
-.ev-dateSide { min-width: 0; text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.84em; line-height: 1.25; padding-inline: 0.75em; }
+.ev-dateSide { min-width: 0; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.84em; line-height: 1.25; padding-inline: 0.75em; }
 .ev-dateSide:first-child { text-align: right; }
 .ev-dateSide:nth-child(3) { text-align: left; }
 .ev-dateSide small { display: block; font-size: 1em; letter-spacing: 0.14em; font-style: italic; font-weight: 500; text-transform: none; }
