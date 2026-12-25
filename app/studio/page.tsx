@@ -154,6 +154,7 @@ export default function Studio() {
       <Section title="Studio · Dahlia relief · diagonal" note="Suites, paper-relief art (24 Dec 2026). Light colours only." cases={DAHLIA} kind="dahlia-relief" />
       <Section title="Studio · Dahlia relief · four corners" note="Same art, mirrored into four corners." cases={DAHLIA} kind="dahlia-relief-corners" />
       <Section title="Studio · Dahlia relief · crown" note="Same art, a crown across the top and a small spray at the foot." cases={DAHLIA} kind="dahlia-relief-crown" />
+      <Section title="Studio · Peony wreath" note="Suites, bottom-heavy layout (25 Dec 2026): peonies rise from the foot to an organza bow, rings above, scalloped edge. Light colours only." cases={DAHLIA} kind="peony-wreath" />
     </main>
   );
 }

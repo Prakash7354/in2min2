@@ -145,6 +145,7 @@ export const BABY_ELEPHANTS = CREAM("baby_elephants", "Baby elephants", "lilac_g
 export const DAHLIA_RELIEF = CREAM("dahlia_relief", "Dahlia relief", "crimson_dahlia", "copperplate");
 export const DAHLIA_RELIEF_CORNERS = CREAM("dahlia_relief_corners", "Dahlia relief · four corners", "crimson_dahlia", "copperplate");
 export const DAHLIA_RELIEF_CROWN = CREAM("dahlia_relief_crown", "Dahlia relief · crown", "crimson_dahlia", "copperplate");
+export const PEONY_WREATH = CREAM("peony_wreath", "Peony wreath", "blush_rose", "brush_script");
 export const MOON_BLOSSOMS = CREAM("moon_blossoms", "Moon and blossoms", "lilac_gold", "party_script");
 export const MOON_BLOSSOMS_NIGHT: Look = { ...CREAM("moon_blossoms", "Moon and blossoms at night", "starlight_midnight", "party_script"), key: "moon_blossoms_night" };
 // Second batch from the owner's pictures (17 Dec 2026, traditional/); no default changed.

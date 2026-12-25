@@ -9,6 +9,7 @@
 // server and the phone draw exactly the same picture.
 
 import { Vine } from "./dahlia-vine";
+import { Tendril, WeddingRings, WreathBow } from "./wreath-props";
 import type { ReactNode } from "react";
 import type { BorderKey } from "@/lib/catalog";
 
@@ -457,6 +458,28 @@ function DahliaReliefCrown() {
       <span className="ev-drl ev-drlKTop ev-drlFlip" />
       <span className="ev-drl ev-drlKBottom" />
       <span className="ev-drl ev-drlKBottom ev-drlFlip" />
+    </>
+  );
+}
+
+// Peony wreath (Suites, 25 Dec 2026): the bottom-heavy layout from the owner's two reference cards. Pink paper peonies (R01, cut by
+// scripts/art/suite-lilies.mjs peony-relief) climb both sides and meet at an organza bow with a pearl; sage branches, gold tendrils,
+// two wedding rings at the top and a fine scalloped gold edge are drawn in code.
+function PeonyWreath() {
+  return (
+    <>
+      <span className="ev-pw ev-pwScal ev-pwScalT" />
+      <span className="ev-pw ev-pwScal ev-pwScalB" />
+      <span className="ev-pw ev-pwScal ev-pwScalL" />
+      <span className="ev-pw ev-pwScal ev-pwScalR" />
+      <Vine sage className="ev-pw ev-pwVine ev-pwVineL" />
+      <Vine sage className="ev-pw ev-pwVine ev-pwVineR" />
+      <span className="ev-pw ev-pwLeft" />
+      <span className="ev-pw ev-pwRight" />
+      <Tendril className="ev-pw ev-pwCurl ev-pwCurlL" />
+      <Tendril className="ev-pw ev-pwCurl ev-pwCurlR" />
+      <WreathBow className="ev-pw ev-pwBow" />
+      <WeddingRings className="ev-pw ev-pwRings" />
     </>
   );
 }
@@ -1959,6 +1982,7 @@ const ART: Record<BorderKey, () => ReactNode> = {
   dahlia_relief: DahliaRelief,
   dahlia_relief_corners: DahliaReliefCorners,
   dahlia_relief_crown: DahliaReliefCrown,
+  peony_wreath: PeonyWreath,
   blue_garden: BlueGarden,
   birthday_blooms: BirthdayBlooms,
   bubbly_blooms: BubblyBlooms,

@@ -2,17 +2,20 @@
 // each, for the borders "Lily white" and "Lily peach". The art is on near-white paper, so (as for Blush rose) plain
 // paper-white is made see-through and the white is taken out of the soft edges; the petals keep their own shading.
 // A1 has a slightly grey paper grain, so it is flattened to white first.
-//   node scripts/art/suite-lilies.mjs [lily-white] [lily-peach] [lily-relief] [dahlia-relief]  (OUT=folder to write somewhere else)
+//   node scripts/art/suite-lilies.mjs [lily-white] [lily-peach] [lily-relief] [dahlia-relief] [peony-relief]  (OUT=folder to write somewhere else)
 import sharp from "sharp";
 
 const SRC = "images/borders/suites/";
 const OUT = process.env.OUT ?? "public/art/frames/";
-const W = 1248, SPLIT = 0.55;
+const SPLIT = 0.55;
 const JOBS = {
   "lily-white": { file: "A1-lily-white.jpeg", flatten: true },
   "lily-peach": { file: "A2-lily-peach.jpeg", flatten: false },
   // paper-relief lilies on pure white (A1-002): white petals must stay solid, so only white connected to the picture's edge is see-through
   "dahlia-relief": { file: "R09.jpeg", flatten: true, flood: true, floodMin: 205, split: 1020 / 1664, topW: 0.72, bottomX: 0.48 },
+  // pink paper peonies (R01): two clusters named by rectangles (fractions of the picture), each trimmed to what is drawn
+  "peony-relief": { file: "R01.jpeg", flatten: true, flood: true, floodMin: 205, outW: 1000,
+    rects: { top: [0.02, 0.0, 0.8, 0.64], bottom: [0.46, 0.6, 0.97, 1.0] } },
   "lily-relief": { file: "A1-lily-white-002.jpeg", flatten: false, flood: true, floodMin: 234 },
 };
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -101,6 +104,7 @@ for (const [name, job] of Object.entries(JOBS)) {
     const un = (v) => (a >= 0.98 ? v : Math.round(clamp((v - 255 * (1 - a)) / a / 255) * 255));
     out[i * 4] = un(r); out[i * 4 + 1] = un(g); out[i * 4 + 2] = un(b); out[i * 4 + 3] = Math.round(a * 255);
   }
+  const W = job.outW ?? 1248;
   const H = Math.round(SH * (W / SW));
   let art = sharp(out, { raw: { width: SW, height: SH, channels: 4 } }).resize(W, H, { kernel: "lanczos3" }).sharpen({ sigma: 0.6 });
   let whole = await art.raw().toBuffer();
@@ -113,6 +117,17 @@ for (const [name, job] of Object.entries(JOBS)) {
       .webp({ quality: 74, alphaQuality: 70, effort: 6, smartSubsample: true }).toFile(OUT + file);
     console.log(file, info.width + "x" + info.height, Math.round(info.size / 1024) + " KB");
   };
+  if (job.rects) {
+    // each named rectangle, then trimmed to the pixels that are drawn (alpha over 10), with a small margin
+    for (const [part, [fx0, fy0, fx1, fy1]] of Object.entries(job.rects)) {
+      const x0 = Math.round(W * fx0), x1 = Math.round(W * fx1), y0 = Math.round(H * fy0), y1 = Math.round(H * fy1);
+      let bx0 = x1, bx1 = x0, by0 = y1, by1 = y0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (whole[(y * W + x) * 4 + 3] > 10) { if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+      const m = 4;
+      await piece(Math.max(y0, by0 - m), Math.min(y1, by1 + m + 1), `${name}-${part}.webp`, Math.max(x0, bx0 - m), Math.min(x1, bx1 + m + 1));
+    }
+    continue;
+  }
   await piece(0, cut, `${name}-top.webp`, 0, job.topW ? Math.round(W * job.topW) : W);
   await piece(cut, H, `${name}-bottom.webp`, job.bottomX ? Math.round(W * job.bottomX) : 0, W);
   console.log(`${name}: whole ${W} x ${H}, top ${cut}, bottom ${H - cut}`);

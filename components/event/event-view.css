@@ -4006,3 +4006,29 @@ button.ev-btn { cursor: pointer; }
   --s1: var(--drl-div1); --s2: var(--drl-div2); --s3: var(--drl-div3); --side: 11cqi;
 }
 .ev-root[data-border^="dahlia_relief"] .ev-section:nth-of-type(n)::before { height: 22px; width: min(68%, 320px); }
+
+/* ── Peony wreath (Suites, 25 Dec 2026; scripts/art/suite-lilies.mjs peony-relief) ──
+   Bottom-heavy: pink paper peonies (left 772 x 801, right 495 x 526) rise from the foot to an organza bow (code), sage branches
+   and gold tendrils (code), two wedding rings at the top (code) and a scalloped gold hairline round the edge (CSS). Light colours only. */
+.ev-root[data-border="peony_wreath"] { --bt: 0.2; --bb: 0.56; --side: 13cqi; --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-pw { position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.ev-pwLeft { left: 0.5%; bottom: 10cqi; width: 47%; aspect-ratio: 772 / 801; background-image: url(/art/frames/peony-relief-top.webp); }
+.ev-pwRight { right: 0.5%; bottom: 8cqi; width: 37%; aspect-ratio: 495 / 526; background-image: url(/art/frames/peony-relief-bottom.webp); }
+.ev-pwVine { width: 6%; aspect-ratio: 90 / 720; height: auto; overflow: visible; filter: drop-shadow(0.2cqi 0.4cqi 0.45cqi rgba(70, 45, 35, 0.22)); }
+.ev-pwVineL { left: 6.5%; bottom: 40cqi; transform: rotate(180deg); }
+.ev-pwVineR { right: 6.5%; bottom: 36cqi; transform: rotate(180deg) scaleX(-1); }
+.ev-pwCurl { width: 8%; aspect-ratio: 1; height: auto; overflow: visible; }
+.ev-pwCurlL { left: 44%; bottom: 40cqi; transform: rotate(-20deg); }
+.ev-pwCurlR { right: 37%; bottom: 34cqi; transform: scaleX(-1) rotate(-10deg); }
+.ev-pwBow { left: 24%; bottom: 3cqi; width: 52%; aspect-ratio: 440 / 270; height: auto; overflow: visible; filter: drop-shadow(0.2cqi 0.6cqi 0.7cqi rgba(120, 60, 40, 0.26)); }
+.ev-pwRings { left: 41%; top: 6cqi; width: 18%; aspect-ratio: 120 / 74; height: auto; overflow: visible; filter: drop-shadow(0.15cqi 0.35cqi 0.35cqi rgba(90, 60, 20, 0.3)); }
+/* the scalloped edge: rows of gold half-circles, the tiles stretched to fit whole (repeat: round) so every row ends cleanly */
+.ev-pwScal { --pw-r: 3cqi; --pw-in: 2.5cqi; --pw-c: #C9A24A; }
+.ev-pwScalT { top: var(--pw-in); left: calc(var(--pw-in) + var(--pw-r)); right: calc(var(--pw-in) + var(--pw-r)); height: var(--pw-r);
+  background: radial-gradient(circle at 50% 100%, transparent calc(var(--pw-r) - 0.3cqi), var(--pw-c) calc(var(--pw-r) - 0.2cqi) calc(var(--pw-r) - 0.02cqi), transparent var(--pw-r)) 0 0 / calc(var(--pw-r) * 2) var(--pw-r) repeat-x; background-repeat: round no-repeat; }
+.ev-pwScalB { bottom: var(--pw-in); left: calc(var(--pw-in) + var(--pw-r)); right: calc(var(--pw-in) + var(--pw-r)); height: var(--pw-r);
+  background: radial-gradient(circle at 50% 0, transparent calc(var(--pw-r) - 0.3cqi), var(--pw-c) calc(var(--pw-r) - 0.2cqi) calc(var(--pw-r) - 0.02cqi), transparent var(--pw-r)) 0 0 / calc(var(--pw-r) * 2) var(--pw-r) repeat-x; background-repeat: round no-repeat; }
+.ev-pwScalL { left: var(--pw-in); top: calc(var(--pw-in) + var(--pw-r)); bottom: calc(var(--pw-in) + var(--pw-r)); width: var(--pw-r);
+  background: radial-gradient(circle at 100% 50%, transparent calc(var(--pw-r) - 0.3cqi), var(--pw-c) calc(var(--pw-r) - 0.2cqi) calc(var(--pw-r) - 0.02cqi), transparent var(--pw-r)) 0 0 / var(--pw-r) calc(var(--pw-r) * 2) repeat-y; background-repeat: no-repeat round; }
+.ev-pwScalR { right: var(--pw-in); top: calc(var(--pw-in) + var(--pw-r)); bottom: calc(var(--pw-in) + var(--pw-r)); width: var(--pw-r);
+  background: radial-gradient(circle at 0 50%, transparent calc(var(--pw-r) - 0.3cqi), var(--pw-c) calc(var(--pw-r) - 0.2cqi) calc(var(--pw-r) - 0.02cqi), transparent var(--pw-r)) 0 0 / var(--pw-r) calc(var(--pw-r) * 2) repeat-y; background-repeat: no-repeat round; }
