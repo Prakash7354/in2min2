@@ -4008,22 +4008,40 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border^="dahlia_relief"] .ev-section:nth-of-type(n)::before { height: 22px; width: min(68%, 320px); }
 
 /* ── Dahlia wreath (Suites, 25 Dec 2026; scripts/art/wreath-frame.mjs W06) ──
-   One whole picture (1114 x 1412, the owner's Nano Banana W06 cut out by Recraft, its soft shadow baked in) anchored to the foot:
-   dahlias and anemones climb both sides to an organza bow. The words sit in the open middle, which is about 40 % of the width, so
-   the side room is large and the date stacks (the card grows taller instead). A scalloped gold hairline runs round the edge (CSS).
-   Light colours only. */
-.ev-root[data-border="wreath_dahlia"] { --bt: 0.1; --bb: 0.31; --side: 4cqi; --wr-w: min(100cqi, 560px); --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+   The owner's Nano Banana W06 cut out by Recraft with its soft shadow baked in, in four layouts (borders.tsx `DahliaWreath`):
+   whole (the U of flowers, bow at the foot), corners (the two top sprigs hang from the top corners), bow (the bow sits at the top
+   centre, the wreath is open at the foot) and crown (both). The open middle of the U is only about 40 % of the width, so the
+   parents, date, place and reply sit in it (the date stacks) while the names and message above are free. Light colours only. */
+.ev-root[data-border^="wreath_dahlia"] { --side: 4cqi; --wr-w: min(100cqi, 560px); --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
 /* --wr-w is the card's width (the page's border is never wider than 560px), so the same rules fit the card and the top of the page */
-.ev-root[data-border="wreath_dahlia"] :is(.ev-cardInner, .ev-heroBody) { min-height: calc(var(--wr-w) * 1.42); align-content: start; }
-/* the open middle is about 46 % of the width: the parents, date, place and reply sit in it (the date stacks), the names and message above are free */
-.ev-root[data-border="wreath_dahlia"] :is(.ev-cardInner, .ev-heroBody) > :is(.ev-dateBlock, .ev-when, .ev-where, .ev-replyBy, .ev-btn, .ev-count) { max-width: calc(var(--wr-w) * 0.45); justify-self: center; }
-.ev-root[data-border="wreath_dahlia"] .ev-cardInner > .ev-parents { margin-bottom: calc(var(--wr-w) * 0.09); }
-.ev-root[data-border="wreath_dahlia"] .ev-heroBody > .ev-parents { margin-bottom: calc(var(--wr-w) * 0.2); } /* the page's top has no message or reply button, so its lower words sit higher against the flowers */
-.ev-root[data-border="wreath_dahlia"] .ev-dateBlock { grid-template-columns: minmax(0, 1fr); gap: 0.15em; }
-.ev-root[data-border="wreath_dahlia"] .ev-dateSide { text-align: center !important; padding-inline: 0; letter-spacing: 0.16em; }
-.ev-root[data-border="wreath_dahlia"] .ev-dateDay { border-inline: 0; border-block: 1.5px solid var(--ev-accent); padding: 0.02em 0.9em; justify-self: center; }
+.ev-root[data-border="wreath_dahlia"] { --bt: 0.1; --bb: 0.27; --wr-min: 1.28; --wr-gap: 0.14; --wr-gap-hero: 0.2; }
+.ev-root[data-border="wreath_dahlia_corners"] { --bt: 0.2; --bb: 0.31; --wr-min: 1.08; --wr-gap: 0.03; --wr-gap-hero: 0.03; }
+.ev-root[data-border="wreath_dahlia_bow"] { --bt: 0.3; --bb: 0.1; --wr-min: 1.2; --wr-gap: 0.14; --wr-gap-hero: 0.2; }
+.ev-root[data-border="wreath_dahlia_crown"] { --bt: 0.3; --bb: 0.1; --wr-min: 1.1; --wr-gap: 0.03; --wr-gap-hero: 0.03; }
+.ev-root[data-border^="wreath_dahlia"] :is(.ev-cardInner, .ev-heroBody) { min-height: calc(var(--wr-w) * var(--wr-min)); align-content: start; }
+.ev-root[data-border^="wreath_dahlia"] :is(.ev-cardInner, .ev-heroBody) > :is(.ev-dateBlock, .ev-when, .ev-where, .ev-replyBy, .ev-btn, .ev-count) { max-width: calc(var(--wr-w) * 0.42); justify-self: center; }
+/* the reply-by line sits where the leaves reach furthest in, so it is narrower and finer than the rest */
+.ev-root[data-border^="wreath_dahlia"] :is(.ev-cardInner, .ev-heroBody) > .ev-replyBy { max-width: calc(var(--wr-w) * 0.31); letter-spacing: 0.04em; font-size: 0.7em; }
+.ev-root[data-border^="wreath_dahlia"] .ev-cardInner > .ev-parents { margin-bottom: calc(var(--wr-w) * var(--wr-gap)); }
+.ev-root[data-border^="wreath_dahlia"] .ev-heroBody > .ev-parents { margin-bottom: calc(var(--wr-w) * var(--wr-gap-hero)); } /* the page's top has no message or reply button, so its lower words sit higher against the flowers */
+.ev-root[data-border^="wreath_dahlia"] .ev-dateBlock { grid-template-columns: minmax(0, 1fr); gap: 0.15em; }
+.ev-root[data-border^="wreath_dahlia"] .ev-dateSide { text-align: center !important; padding-inline: 0; letter-spacing: 0.16em; }
+.ev-root[data-border^="wreath_dahlia"] .ev-dateDay { border-inline: 0; border-block: 1.5px solid var(--ev-accent); padding: 0.02em 0.9em; justify-self: center; }
 .ev-wr { position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
-.ev-wrDahlia { left: -6%; bottom: calc(var(--wr-w) * -0.02); width: 112%; aspect-ratio: 1114 / 1412; background-image: url(/art/frames/wreath-dahlia.webp); }
+/* the base picture sits on the card's foot at the card's full width, so no flower is cut off at the sides */
+.ev-wrBase { left: 0; width: 100%; }
+.ev-wrBase-whole { bottom: calc(var(--wr-w) * 0.01); aspect-ratio: 1114 / 1412; background-image: url(/art/frames/wreath-dahlia.webp); }
+.ev-wrBase-corners { bottom: calc(var(--wr-w) * 0.01); aspect-ratio: 1114 / 1194; background-image: url(/art/frames/wreath-dahlia-low.webp); }
+.ev-wrBase-bow { bottom: calc(var(--wr-w) * 0.035); aspect-ratio: 1114 / 1236; background-image: url(/art/frames/wreath-dahlia-nobow.webp); }
+.ev-wrBase-crown { bottom: calc(var(--wr-w) * 0.035); aspect-ratio: 1114 / 1018; background-image: url(/art/frames/wreath-dahlia-bare.webp); }
+/* the two top sprigs, turned over so they hang from the top corners; their cut stems go off the card's top edge */
+.ev-wrSprigL { left: 1%; top: calc(var(--wr-w) * -0.012); width: 37%; aspect-ratio: 413 / 312; background-image: url(/art/frames/wreath-dahlia-sprig-l.webp); }
+.ev-wrSprigR { right: 1%; top: calc(var(--wr-w) * -0.012); width: 27.5%; aspect-ratio: 306 / 321; background-image: url(/art/frames/wreath-dahlia-sprig-r.webp); }
+.ev-root[data-border="wreath_dahlia_crown"] .ev-wrSprigL { width: 28%; }
+.ev-root[data-border="wreath_dahlia_crown"] .ev-wrSprigR { width: 21%; }
+/* the bow at the top centre, tails hanging */
+.ev-wrBowTop { left: 27%; top: calc(var(--wr-w) * 0.03); width: 46%; aspect-ratio: 516 / 399; background-image: url(/art/frames/wreath-dahlia-bow.webp); }
+.ev-root[data-border="wreath_dahlia_crown"] .ev-wrBowTop { left: 30%; width: 40%; }
 /* the scalloped edge: rows of gold half-circles, the tiles stretched to fit whole (repeat: round) so every row ends cleanly */
 .ev-wrScal { --wr-r: 3cqi; --wr-in: 2.5cqi; --wr-c: #C9A24A; }
 .ev-wrScalT { top: var(--wr-in); left: calc(var(--wr-in) + var(--wr-r)); right: calc(var(--wr-in) + var(--wr-r)); height: var(--wr-r);

@@ -3,7 +3,7 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, designOf, DHAKA_WEAVE, HELPING_HANDS, FOOTBALL_TROPHY, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, DAHLIA_RELIEF, DAHLIA_WREATH, DAHLIA_RELIEF_CORNERS, DAHLIA_RELIEF_CROWN, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, designOf, DHAKA_WEAVE, HELPING_HANDS, FOOTBALL_TROPHY, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, DAHLIA_RELIEF, DAHLIA_WREATH, DAHLIA_WREATH_CORNERS, DAHLIA_WREATH_BOW, DAHLIA_WREATH_CROWN, DAHLIA_RELIEF_CORNERS, DAHLIA_RELIEF_CROWN, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
 import type { FoodNeed } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
@@ -241,9 +241,10 @@ export function kindDraft(kind: string): Draft {
       copy: { card_headline: "Anjali & Arjun", card_invite_body: "Together with their families, Anjali and Arjun request the pleasure of your company at their wedding." } }, 33),
       kind === "dahlia-relief" ? DAHLIA_RELIEF : kind === "dahlia-relief-corners" ? DAHLIA_RELIEF_CORNERS : DAHLIA_RELIEF_CROWN);
     // Peony wreath (Suites, 25 Dec 2026): a wedding on the bottom-heavy layout, no photo.
-    case "wreath-dahlia": return applyLook(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Abdul Rahman\nMrs Fatima Rahman" }, { label: "Son of", names: "Mr Michael Brown\nMrs Susan Brown" }], title: "Amelia & Oliver",
+    case "wreath-dahlia": case "wreath-dahlia-corners": case "wreath-dahlia-bow": case "wreath-dahlia-crown": return applyLook(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Abdul Rahman\nMrs Fatima Rahman" }, { label: "Son of", names: "Mr Michael Brown\nMrs Susan Brown" }], title: "Amelia & Oliver",
       venueName: "Ashdown Manor, Forest Row", startTime: "16:00", cover: null, moreCovers: [],
-      copy: { card_headline: "Amelia & Oliver", card_invite_body: "Together with their families, Amelia and Oliver request the pleasure of your company at their wedding." } }, 33), DAHLIA_WREATH);
+      copy: { card_headline: "Amelia & Oliver", card_invite_body: "Together with their families, Amelia and Oliver request the pleasure of your company at their wedding." } }, 33),
+      kind === "wreath-dahlia" ? DAHLIA_WREATH : kind === "wreath-dahlia-corners" ? DAHLIA_WREATH_CORNERS : kind === "wreath-dahlia-bow" ? DAHLIA_WREATH_BOW : DAHLIA_WREATH_CROWN);
     // The fourth flagship design, Blue garden (owner, 6 Dec 2026): a wedding on the Blue garden look, two names, no photo.
     case "blue-garden": return applyLook(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Tenzin Sherpa\nMrs Dolma Sherpa" }, { label: "Son of", names: "Mr Peter Novak\nMrs Eva Novak" }], title: "Sophie & Daniel", stars: { relation: "The couple", names: "Sophie & Daniel" },
       venueName: "Hartwell House, Aylesbury", startTime: "14:00", cover: null, moreCovers: [],
