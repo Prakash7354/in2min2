@@ -4,6 +4,18 @@
 
 const LINES: Record<string, [string, string, string]> = {
   "wedding-champagne": ["Gather", "Toast", "Remember"],
+  "wedding-frame-dahlia": ["Adore", "Pledge", "Celebrate"],
+  "wedding-frame-blush": ["Blush", "Vow", "Dance"],
+  "wedding-frame-hydrangea": ["Stroll", "Toast", "Dance"],
+  "wedding-frame-jasmine": ["Gather", "Bless", "Rejoice"],
+  "engagement-frame-blossom": ["Ask", "Say yes", "Blossom"],
+  "anniversary-frame-peachlily": ["Remember", "Raise a glass", "Together"],
+  "birthday-frame-peony": ["Wish", "Play", "Cake"],
+  "birthday-frame-sunflower": ["Sunshine", "Games", "Cake"],
+  "ceremony-frame-marigold": ["Bless", "Feed", "Celebrate"],
+  "lhosar-frame-gurans": ["Greet", "Dance", "Feast"],
+  "christmas-frame-poinsettia": ["Gather", "Feast", "Glow"],
+  "memorial-frame-lily": ["Remember", "Honour", "Gather"],
   "wedding-heirloom": ["Promise", "Cherish", "Forever"],
   "wedding-blush-rose": ["Bloom", "Embrace", "Belong"],
   "wedding-crimson-dahlia": ["Adore", "Vow", "Rejoice"],
