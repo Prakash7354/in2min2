@@ -3,6 +3,7 @@
 // day. Keyed by design id (`designsFor`, app/new/kinds.ts).
 
 const LINES: Record<string, [string, string, string]> = {
+  "wedding-champagne": ["Gather", "Toast", "Remember"],
   "wedding-heirloom": ["Promise", "Cherish", "Forever"],
   "wedding-blush-rose": ["Bloom", "Embrace", "Belong"],
   "wedding-crimson-dahlia": ["Adore", "Vow", "Rejoice"],
@@ -13,7 +14,7 @@ const LINES: Record<string, [string, string, string]> = {
   "anniversary-own": ["Remember", "Toast", "Still dancing"],
   "birthday-blooms": ["Smile", "Sparkle", "Celebrate"],
   "birthday-peonies": ["Pop", "Pour", "Cheers"],
-  "birthday-roses": ["Gather", "Toast", "Treasure"],
+  "birthday-roses": ["Gather", "Toast", "Remember"],
   "birthday-balloons": ["Giggle", "Play", "Cake"],
   "birthday-lanterns": ["Light", "Wish", "Together"],
   "birthday-oval": ["Look back", "Raise a glass", "Enjoy"],
@@ -41,6 +42,7 @@ export const designLine = (id: string): readonly string[] | null => LINES[id] ??
 export type DesignTag = "New" | "Our pick" | "Traditional";
 
 const TAGS: Record<string, DesignTag> = {
+  "wedding-champagne": "New",
   "wedding-heirloom": "Traditional",
   "wedding-blush-rose": "Our pick",
   "birthday-blooms": "Our pick",

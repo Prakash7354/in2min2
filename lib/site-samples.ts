@@ -124,6 +124,7 @@ const wedding = (names: string, cover: string, venueName: string, body: string, 
   photoRing: "sparkle", body, ...more,
 });
 const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
+  "wedding-champagne": wedding("Charlotte & William", "/site/w-mist-s.webp", "Ashdown Manor, Forest Row", "Together with our families, we invite you to celebrate our wedding.", { cover: null }),   // no photo: the frame needs a tall card, the gallery phone is shorter
   "wedding-heirloom": wedding("Emma & James", "/site/pt-wedding-arch-s.webp", "Hartwell House, Aylesbury", "With joy in our hearts, we invite you to celebrate our wedding with us."),
   "wedding-blush-rose": wedding("Olivia & Ethan", "/site/pt-wedding-blush-s.webp", "The Walled Garden, Hartley Park", "Please join us as we say “I do”. Dinner, dancing and a day to remember."),
   "wedding-crimson-dahlia": wedding("Anjali & Arjun", "/site/pt-wedding-marigold-s.webp", "Ashdown Manor", "We are getting married, and we would love you to be there with us."),
@@ -358,7 +359,7 @@ function wholePage(kind: string, d: Draft): EventViewData {
 // gallery (owner, 10 Dec 2026). Only these three differed; every other kind's
 // sample is already the one the gallery shows, and Pasni and Lhosar keep the
 // looks and photos the owner chose.
-const PAGE_DESIGNS: Record<string, string> = { wedding: "wedding-heirloom", ceremony: "ceremony-own", bratabandha: "bratabandha-own" };
+const PAGE_DESIGNS: Record<string, string> = { wedding: "wedding-champagne", ceremony: "ceremony-own", bratabandha: "bratabandha-own" };
 function pageDraft(kind: string): Draft {
   const id = PAGE_DESIGNS[kind];
   return (id && designDraft(id)) || kindDraft(kind);

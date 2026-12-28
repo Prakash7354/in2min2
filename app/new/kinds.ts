@@ -895,6 +895,7 @@ export const PARENT_LABELS = ["Daughter of", "Son of", "Granddaughter of", "Gran
 export type Design = { id: string; kind: string; name: string; look: Look };
 const D = (id: string, kind: string, look: Look, name = look.name): Design => ({ id, kind, name, look });
 const FIRST_DESIGNS: Design[] = [
+  D("wedding-champagne", "wedding", frameLook("champagne")),   // the wedding default since 28 Dec 2026 (owner)
   D("wedding-blush-rose", "wedding", BLUSH_ROSE),
   D("wedding-heirloom", "wedding", HEIRLOOM),
   D("wedding-crimson-dahlia", "wedding", CRIMSON_DAHLIA),
