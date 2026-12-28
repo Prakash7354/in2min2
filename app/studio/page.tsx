@@ -154,15 +154,9 @@ export default function Studio() {
       <Section title="Studio · Dahlia relief · diagonal" note="Suites, paper-relief art (24 Dec 2026). Light colours only." cases={DAHLIA} kind="dahlia-relief" />
       <Section title="Studio · Dahlia relief · four corners" note="Same art, mirrored into four corners." cases={DAHLIA} kind="dahlia-relief-corners" />
       <Section title="Studio · Dahlia relief · crown" note="Same art, a crown across the top and a small spray at the foot." cases={DAHLIA} kind="dahlia-relief-crown" />
-      <Section title="Studio · Dahlia wreath" note="Suites, whole-wreath picture (25 Dec 2026, from the owner's Nano Banana W06): dahlias and anemones climb both sides to an organza bow, scalloped edge. Light colours only." cases={DAHLIA} kind="wreath-dahlia" />
-      <Section title="Studio · Dahlia wreath · top sprigs" note="Same wreath, the two top sprigs moved to the card's top corners (turned over, so they hang)." cases={DAHLIA} kind="wreath-dahlia-corners" />
-      <Section title="Studio · Dahlia wreath · bow on top" note="Same wreath, the bow moved to the top centre; the wreath is open at the foot." cases={DAHLIA} kind="wreath-dahlia-bow" />
       {FRAME_IDS.map((id) => (
         <Section key={id} title={`Studio · Full frame · ${FRAME_SETS[id].name} (edge: ${FRAME_SETS[id].edge})`} note={FRAME_SETS[id].line + "."} cases={DAHLIA} kind={`frame-${id}`} />
       ))}
-      <Section title="Studio · Dahlia wreath · two bows" note="The whole wreath as it is, short bunches in the two top corners, and a second bow at the top centre." cases={DAHLIA} kind="wreath-dahlia-twin" />
-      <Section title="Studio · Dahlia wreath · slim" note="A slimmer U: the two columns are cut apart and set towards the card's edges, so the open middle is wider; bow at the foot." cases={DAHLIA} kind="wreath-dahlia-slim" />
-      <Section title="Studio · Dahlia wreath · bow and sprigs" note="Both: the bow between two hanging sprigs, an open wreath below." cases={DAHLIA} kind="wreath-dahlia-crown" />
     </main>
   );
 }

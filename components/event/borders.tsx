@@ -464,31 +464,6 @@ function DahliaReliefCrown() {
 // Peony wreath (Suites, 25 Dec 2026): the bottom-heavy layout from the owner's two reference cards. Pink paper peonies (R01, cut by
 // scripts/art/suite-lilies.mjs peony-relief) climb both sides and meet at an organza bow with a pearl; sage branches, gold tendrils,
 // two wedding rings at the top and a fine scalloped gold edge are drawn in code.
-// Dahlia wreath (Suites, 25 Dec 2026): one whole picture (W06) or the same picture cut apart (scripts/art/wreath-frame.mjs):
-// "whole" is the U of flowers with its bow at the foot; "corners" moves the two top sprigs to the card's top corners (turned over,
-// so they hang); "bow" moves the bow to the top centre; "crown" does both. Each piece has its own soft shadow baked in.
-// The scalloped gold edge is CSS.
-function DahliaWreath({ v }: { v: "whole" | "corners" | "bow" | "crown" | "slim" | "twin" }) {
-  return (
-    <>
-      <span className="ev-wr ev-wrScal ev-wrScalT" />
-      <span className="ev-wr ev-wrScal ev-wrScalB" />
-      <span className="ev-wr ev-wrScal ev-wrScalL" />
-      <span className="ev-wr ev-wrScal ev-wrScalR" />
-      {v === "slim"
-        ? <span className="ev-wr ev-wrBase ev-wrBase-slim"><span className="ev-wr ev-wrHalfL" /><span className="ev-wr ev-wrHalfR" /><span className="ev-wr ev-wrBowFoot" /></span>
-        : <span className={`ev-wr ev-wrBase ev-wrBase-${v}`} />}
-      {(v === "corners" || v === "crown" || v === "twin") && <><span className="ev-wr ev-wrSprigL" /><span className="ev-wr ev-wrSprigR" /></>}
-      {(v === "bow" || v === "crown" || v === "twin") && <span className="ev-wr ev-wrBowTop" />}
-    </>
-  );
-}
-const DahliaWreathWhole = () => <DahliaWreath v="whole" />;
-const DahliaWreathCorners = () => <DahliaWreath v="corners" />;
-const DahliaWreathBow = () => <DahliaWreath v="bow" />;
-const DahliaWreathCrown = () => <DahliaWreath v="crown" />;
-const DahliaWreathSlim = () => <DahliaWreath v="slim" />;
-const DahliaWreathTwin = () => <DahliaWreath v="twin" />;
 
 // Full paper-flower frame (Suites, 28 Dec 2026): one Nano Banana picture per design (F01, F02 ...), cut at its empty middle row
 // into a top piece (garland, bow and vines) and a bottom piece (wreath and bow), both at the card's full width
@@ -2023,12 +1998,6 @@ const ART: Record<BorderKey, () => ReactNode> = {
   dahlia_relief: DahliaRelief,
   dahlia_relief_corners: DahliaReliefCorners,
   dahlia_relief_crown: DahliaReliefCrown,
-  wreath_dahlia: DahliaWreathWhole,
-  wreath_dahlia_corners: DahliaWreathCorners,
-  wreath_dahlia_bow: DahliaWreathBow,
-  wreath_dahlia_crown: DahliaWreathCrown,
-  wreath_dahlia_slim: DahliaWreathSlim,
-  wreath_dahlia_twin: DahliaWreathTwin,
   ...FRAME_ART,
   blue_garden: BlueGarden,
   birthday_blooms: BirthdayBlooms,

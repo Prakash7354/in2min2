@@ -145,14 +145,8 @@ export const BABY_ELEPHANTS = CREAM("baby_elephants", "Baby elephants", "lilac_g
 export const DAHLIA_RELIEF = CREAM("dahlia_relief", "Dahlia relief", "crimson_dahlia", "copperplate");
 export const DAHLIA_RELIEF_CORNERS = CREAM("dahlia_relief_corners", "Dahlia relief · four corners", "crimson_dahlia", "copperplate");
 export const DAHLIA_RELIEF_CROWN = CREAM("dahlia_relief_crown", "Dahlia relief · crown", "crimson_dahlia", "copperplate");
-export const DAHLIA_WREATH = CREAM("wreath_dahlia", "Dahlia wreath", "crimson_dahlia", "copperplate");
-export const DAHLIA_WREATH_CORNERS = CREAM("wreath_dahlia_corners", "Dahlia wreath, top sprigs", "crimson_dahlia", "copperplate");
-export const DAHLIA_WREATH_BOW = CREAM("wreath_dahlia_bow", "Dahlia wreath, bow on top", "crimson_dahlia", "copperplate");
-export const DAHLIA_WREATH_CROWN = CREAM("wreath_dahlia_crown", "Dahlia wreath, bow and sprigs", "crimson_dahlia", "copperplate");
-export const DAHLIA_WREATH_TWIN = CREAM("wreath_dahlia_twin", "Dahlia wreath, two bows", "crimson_dahlia", "copperplate");
 // Full paper-flower frames (28 Dec 2026): one look per design, made from the registry in lib/catalog.ts (FRAME_SETS).
 export const frameLook = (id: FrameId): Look => { const f = FRAME_SETS[id]; return CREAM(`frame_${id}` as BorderKey, f.name, f.palette, f.text as Look["textStyle"]); };
-export const DAHLIA_WREATH_SLIM = CREAM("wreath_dahlia_slim", "Dahlia wreath, slim", "crimson_dahlia", "copperplate");
 export const MOON_BLOSSOMS = CREAM("moon_blossoms", "Moon and blossoms", "lilac_gold", "party_script");
 export const MOON_BLOSSOMS_NIGHT: Look = { ...CREAM("moon_blossoms", "Moon and blossoms at night", "starlight_midnight", "party_script"), key: "moon_blossoms_night" };
 // Second batch from the owner's pictures (17 Dec 2026, traditional/); no default changed.
