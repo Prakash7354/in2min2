@@ -43,6 +43,8 @@
 .s-p3top i { position: absolute; top: 7px; left: 50%; width: 30%; height: 18px; transform: translateX(-50%); border-radius: 999px; background: #050507; }
 /* a little taller than the shelf's cards: filling the screen makes the card wider, and without the extra height the words run into the flowers */
 .s-p3screen .s-gframe { aspect-ratio: 9 / 21.2; border-radius: 0; box-shadow: none; }
+/* the full paper-flower frames (top garland + bottom wreath) need a card at least 2.58 times as tall as wide, and room for the photo */
+.s-p3screen .s-gframe:has(.ev-root[data-border^="frame_"]) { aspect-ratio: 9 / 25.8; }
 /* the floodlit stadium paints its own night sky, so the strip by the camera matches it */
 .s-p3screen:has(.ev-root[data-border="stadium_lights"]) { background: #0b1a38; }
 .s-p3glare { position: absolute; top: -10%; bottom: -10%; left: 0; width: 55%; pointer-events: none; transform: translateX(-160%) skewX(-18deg);
