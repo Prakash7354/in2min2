@@ -10,7 +10,7 @@
 
 import { Vine } from "./dahlia-vine";
 import type { ReactNode } from "react";
-import type { BorderKey } from "@/lib/catalog";
+import { FRAME_IDS, FRAME_SETS, type BorderKey, type FrameId, type FrameSet } from "@/lib/catalog";
 
 // ─────────────── geometry helpers ───────────────
 
@@ -468,16 +468,18 @@ function DahliaReliefCrown() {
 // "whole" is the U of flowers with its bow at the foot; "corners" moves the two top sprigs to the card's top corners (turned over,
 // so they hang); "bow" moves the bow to the top centre; "crown" does both. Each piece has its own soft shadow baked in.
 // The scalloped gold edge is CSS.
-function DahliaWreath({ v }: { v: "whole" | "corners" | "bow" | "crown" }) {
+function DahliaWreath({ v }: { v: "whole" | "corners" | "bow" | "crown" | "slim" | "twin" }) {
   return (
     <>
       <span className="ev-wr ev-wrScal ev-wrScalT" />
       <span className="ev-wr ev-wrScal ev-wrScalB" />
       <span className="ev-wr ev-wrScal ev-wrScalL" />
       <span className="ev-wr ev-wrScal ev-wrScalR" />
-      <span className={`ev-wr ev-wrBase ev-wrBase-${v}`} />
-      {(v === "corners" || v === "crown") && <><span className="ev-wr ev-wrSprigL" /><span className="ev-wr ev-wrSprigR" /></>}
-      {(v === "bow" || v === "crown") && <span className="ev-wr ev-wrBowTop" />}
+      {v === "slim"
+        ? <span className="ev-wr ev-wrBase ev-wrBase-slim"><span className="ev-wr ev-wrHalfL" /><span className="ev-wr ev-wrHalfR" /><span className="ev-wr ev-wrBowFoot" /></span>
+        : <span className={`ev-wr ev-wrBase ev-wrBase-${v}`} />}
+      {(v === "corners" || v === "crown" || v === "twin") && <><span className="ev-wr ev-wrSprigL" /><span className="ev-wr ev-wrSprigR" /></>}
+      {(v === "bow" || v === "crown" || v === "twin") && <span className="ev-wr ev-wrBowTop" />}
     </>
   );
 }
@@ -485,6 +487,43 @@ const DahliaWreathWhole = () => <DahliaWreath v="whole" />;
 const DahliaWreathCorners = () => <DahliaWreath v="corners" />;
 const DahliaWreathBow = () => <DahliaWreath v="bow" />;
 const DahliaWreathCrown = () => <DahliaWreath v="crown" />;
+const DahliaWreathSlim = () => <DahliaWreath v="slim" />;
+const DahliaWreathTwin = () => <DahliaWreath v="twin" />;
+
+// Full paper-flower frame (Suites, 28 Dec 2026): one Nano Banana picture per design (F01, F02 ...), cut at its empty middle row
+// into a top piece (garland, bow and vines) and a bottom piece (wreath and bow), both at the card's full width
+// (scripts/art/frame-set.mjs). Every design in the set shares the same layout and sizes, so a new one is just two files.
+function PaperFrame({ id }: { id: FrameId }) {
+  const set: FrameSet = FRAME_SETS[id];
+  const [th, bh] = set.cut ?? FRAME_CUT;
+  // the edge: scallop is four rows of half-circles (as before); every other style is one box drawn by CSS (.ev-pfEdge-*)
+  const vars = { "--wr-c": set.ink, "--pf-top": `url(/art/frames/frame-${id}-top.webp)`, "--pf-bottom": `url(/art/frames/frame-${id}-bottom.webp)`, "--pf-th": `${th}`, "--pf-bh": `${bh}` } as React.CSSProperties;
+  return (
+    <>
+      {set.edge === "scallop" ? (
+        <>
+          <span className="ev-wr ev-wrScal ev-wrScalT" style={vars} />
+          <span className="ev-wr ev-wrScal ev-wrScalB" style={vars} />
+          <span className="ev-wr ev-wrScal ev-wrScalL" style={vars} />
+          <span className="ev-wr ev-wrScal ev-wrScalR" style={vars} />
+        </>
+      ) : set.edge === "line" || set.edge === "double" || set.edge === "notch" ? (
+        <span className={`ev-wr ev-pfEdge ev-pfEdge-${set.edge}`} style={vars} />
+      ) : (
+        <>
+          <span className={`ev-wr ev-pfE ev-pfE-${set.edge} ev-pfET`} style={vars} />
+          <span className={`ev-wr ev-pfE ev-pfE-${set.edge} ev-pfEB`} style={vars} />
+          <span className={`ev-wr ev-pfE ev-pfE-${set.edge} ev-pfEL`} style={vars} />
+          <span className={`ev-wr ev-pfE ev-pfE-${set.edge} ev-pfER`} style={vars} />
+        </>
+      )}
+      <span className="ev-wr ev-pf ev-pfTop" style={vars} />
+      <span className="ev-wr ev-pf ev-pfBottom" style={vars} />
+    </>
+  );
+}
+const FRAME_CUT: [number, number] = [1362, 1734];
+const FRAME_ART = Object.fromEntries(FRAME_IDS.map((id) => [`frame_${id}`, () => <PaperFrame id={id} />])) as Record<`frame_${FrameId}`, () => ReactNode>;
 
 // Blue garden (flagship 4, owner, 6 Dec 2026): the frame, then the garlands above it.
 function BlueGarden() {
@@ -1988,6 +2027,9 @@ const ART: Record<BorderKey, () => ReactNode> = {
   wreath_dahlia_corners: DahliaWreathCorners,
   wreath_dahlia_bow: DahliaWreathBow,
   wreath_dahlia_crown: DahliaWreathCrown,
+  wreath_dahlia_slim: DahliaWreathSlim,
+  wreath_dahlia_twin: DahliaWreathTwin,
+  ...FRAME_ART,
   blue_garden: BlueGarden,
   birthday_blooms: BirthdayBlooms,
   bubbly_blooms: BubblyBlooms,

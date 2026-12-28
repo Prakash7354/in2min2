@@ -3,9 +3,9 @@
 // event (applyType + the ready-made words), so what visitors see is exactly
 // what the builder makes. Photos are the site's own (public/site).
 
-import { applyLook, designOf, DHAKA_WEAVE, HELPING_HANDS, FOOTBALL_TROPHY, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, DAHLIA_RELIEF, DAHLIA_WREATH, DAHLIA_WREATH_CORNERS, DAHLIA_WREATH_BOW, DAHLIA_WREATH_CROWN, DAHLIA_RELIEF_CORNERS, DAHLIA_RELIEF_CROWN, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
+import { applyLook, frameLook, designOf, DHAKA_WEAVE, HELPING_HANDS, FOOTBALL_TROPHY, MARIGOLD_CASCADE, MARIGOLD_RUBY, MARIGOLD_TORAN, TORAN_RUBY, HIMALAYAN_BLOOMS, HIMALAYAN_NIGHT, BIRTHDAY_BLOOMS, BLUE_GARDEN, BLUSH_ROSE, CRIMSON_DAHLIA, DAHLIA_RELIEF, DAHLIA_WREATH, DAHLIA_WREATH_CORNERS, DAHLIA_WREATH_BOW, DAHLIA_WREATH_CROWN, DAHLIA_WREATH_SLIM, DAHLIA_WREATH_TWIN, DAHLIA_RELIEF_CORNERS, DAHLIA_RELIEF_CROWN, BALLOONS_BLUSH, BALLOONS_CHAMPAGNE, BALLOONS_MIDNIGHT, LANTERNS_EMERALD, LANTERNS_IVORY, LANTERNS_MIDNIGHT, BUBBLY_PEONIES_CHAMPAGNE, BUBBLY_PEONIES_MIDNIGHT, BUBBLY_ROSES_BLUSH, BUBBLY_ROSES_SKY, DISHES, kindOf, planFor, suggestedWords } from "@/app/new/kinds";
 import type { EventCopy } from "@/lib/ai/copy";
-import type { FoodNeed } from "@/lib/catalog";
+import { FRAME_SETS, type FoodNeed, type FrameId } from "@/lib/catalog";
 import { applyType, newDraft, toViewData, type Draft } from "@/lib/draft";
 import type { EventViewData } from "@/lib/event-view";
 
@@ -189,7 +189,28 @@ export function designTone(data: EventViewData): { glow: string; deep: string; a
   return { glow: mix(pal.dark ? pal.bg : pal.main, 0, 0.4), deep: mix(pal.dark ? pal.bg : pal.main, 0, 0.78), accent: pal.accent, paper: pal.bg };
 }
 
+
+// A card for each full frame, on the kind of event it is mainly offered to (FRAME_SETS[id].sample), no photo.
+function frameDraft(id: FrameId): Draft {
+  const f = FRAME_SETS[id];
+  const by: Record<string, Choices> = {
+    wedding: { title: "Amelia & Oliver", venueName: "Ashdown Manor, Forest Row", startTime: "16:00", parents: [{ label: "Daughter of", names: "Mr Abdul Rahman\nMrs Fatima Rahman" }, { label: "Son of", names: "Mr Michael Brown\nMrs Susan Brown" }],
+      copy: { card_headline: "Amelia & Oliver", card_invite_body: "Together with their families, Amelia and Oliver request the pleasure of your company at their wedding." } },
+    engagement: { title: "Chloe & Ben", venueName: "The Orangery, Kew", startTime: "17:00", copy: { card_headline: "Chloe & Ben", card_invite_body: "Join us as we celebrate their engagement." } },
+    anniversary: { title: "Ruth & David", venueName: "The Garden Room", startTime: "13:00", copy: { card_headline: "Ruth & David", card_invite_body: "Please join us to celebrate twenty-five years of love." } },
+    birthday: { title: "Maya’s 30th birthday", stars: { relation: "The birthday star", names: "Maya" }, milestone: "30th", venueName: "The Garden Room", startTime: "15:00", copy: { card_headline: "Maya’s 30th birthday", card_invite_body: "Come and celebrate with us. There will be food, music and cake." } },
+    ceremony: { title: "Aarav’s Annaprashan", venueName: "Riverside Hall", startTime: "11:00", copy: { card_headline: "Aarav’s Annaprashan", card_invite_body: "Please join our family as Aarav tastes his first rice." } },
+    lhosar: { title: "Sonam Lhosar", venueName: "Community Hall", startTime: "13:00", copy: { card_headline: "Sonam Lhosar", card_invite_body: "Please join us for food, dance and music to welcome the new year." } },
+    christmas: { title: "Christmas lunch", venueName: "The Old Rectory", startTime: "13:00", copy: { card_headline: "Christmas lunch", card_invite_body: "Come and share a warm, festive day with us." } },
+    memorial: { stars: { relation: "", names: "" }, title: "Remembering with love", venueName: "Community hall", startTime: "14:00", copy: { card_headline: "Remembering with love", card_invite_body: "Please join us to remember and celebrate a life well loved." } },
+  };
+  const o = by[f.sample] ?? by.wedding;
+  return applyLook(draftOf(f.sample, { cover: null, moreCovers: [], ...o }, 33), frameLook(id));
+}
+
 export function kindDraft(kind: string): Draft {
+  // Full paper-flower frames (28 Dec 2026): "frame-<id>" shows that frame on a card for the kind of event it suits.
+  if (kind.startsWith("frame-")) return frameDraft(kind.slice(6) as FrameId);
   const community = { organiserName: "Our community group", organiserType: "community_group" as const, forProfit: false };
   switch (kind) {
     case "birthday": return heroDraft();
@@ -241,10 +262,10 @@ export function kindDraft(kind: string): Draft {
       copy: { card_headline: "Anjali & Arjun", card_invite_body: "Together with their families, Anjali and Arjun request the pleasure of your company at their wedding." } }, 33),
       kind === "dahlia-relief" ? DAHLIA_RELIEF : kind === "dahlia-relief-corners" ? DAHLIA_RELIEF_CORNERS : DAHLIA_RELIEF_CROWN);
     // Peony wreath (Suites, 25 Dec 2026): a wedding on the bottom-heavy layout, no photo.
-    case "wreath-dahlia": case "wreath-dahlia-corners": case "wreath-dahlia-bow": case "wreath-dahlia-crown": return applyLook(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Abdul Rahman\nMrs Fatima Rahman" }, { label: "Son of", names: "Mr Michael Brown\nMrs Susan Brown" }], title: "Amelia & Oliver",
+    case "wreath-dahlia": case "wreath-dahlia-corners": case "wreath-dahlia-bow": case "wreath-dahlia-crown": case "wreath-dahlia-slim": case "wreath-dahlia-twin": return applyLook(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Abdul Rahman\nMrs Fatima Rahman" }, { label: "Son of", names: "Mr Michael Brown\nMrs Susan Brown" }], title: "Amelia & Oliver",
       venueName: "Ashdown Manor, Forest Row", startTime: "16:00", cover: null, moreCovers: [],
       copy: { card_headline: "Amelia & Oliver", card_invite_body: "Together with their families, Amelia and Oliver request the pleasure of your company at their wedding." } }, 33),
-      kind === "wreath-dahlia" ? DAHLIA_WREATH : kind === "wreath-dahlia-corners" ? DAHLIA_WREATH_CORNERS : kind === "wreath-dahlia-bow" ? DAHLIA_WREATH_BOW : DAHLIA_WREATH_CROWN);
+      kind === "wreath-dahlia" ? DAHLIA_WREATH : kind === "wreath-dahlia-corners" ? DAHLIA_WREATH_CORNERS : kind === "wreath-dahlia-bow" ? DAHLIA_WREATH_BOW : kind === "wreath-dahlia-slim" ? DAHLIA_WREATH_SLIM : kind === "wreath-dahlia-twin" ? DAHLIA_WREATH_TWIN : DAHLIA_WREATH_CROWN);
     // The fourth flagship design, Blue garden (owner, 6 Dec 2026): a wedding on the Blue garden look, two names, no photo.
     case "blue-garden": return applyLook(draftOf("wedding", { parents: [{ label: "Daughter of", names: "Mr Tenzin Sherpa\nMrs Dolma Sherpa" }, { label: "Son of", names: "Mr Peter Novak\nMrs Eva Novak" }], title: "Sophie & Daniel", stars: { relation: "The couple", names: "Sophie & Daniel" },
       venueName: "Hartwell House, Aylesbury", startTime: "14:00", cover: null, moreCovers: [],
