@@ -82,6 +82,8 @@ const PATHS = {
   // Find a name in a long guest list (14 Dec 2026)
   search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L20 20" /></>,
   // Premium/Heirloom marker (3 Dec 2026)
+  // A cut gem: the jewel borders (29 Dec 2026).
+  gem: <><path d="M6.5 4.5h11L21 9.5 12 20.5 3 9.5z" /><path d="M3 9.5h18M9.2 4.5L7.6 9.5 12 20.5M14.8 4.5l1.6 5L12 20.5" /></>,
   crown: <><path d="M4 18.5h16l-1.3-7.3-3.7 3-3-5.4-3 5.4-3.7-3z" /><path d="M4 18.5v1.7h16v-1.7" /></>,
 } satisfies Record<string, ReactNode>;
 

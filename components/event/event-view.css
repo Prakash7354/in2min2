@@ -4043,6 +4043,19 @@ button.ev-btn { cursor: pointer; }
 .ev-pf { left: 0; width: 100%; }
 .ev-pfTop { top: 0; aspect-ratio: 1200 / var(--pf-th); background-image: var(--pf-top); }
 .ev-pfBottom { bottom: 0; aspect-ratio: 1200 / var(--pf-bh); background-image: var(--pf-bottom); }
+/* Jewel frames (29 Dec 2026; scripts/art/jewel-set.mjs, borders.tsx `PaperFrame`). "Rails": the beaded gold rail is a repeating strip
+   (the picture's own left rail, 48 x 100 px, mirrored for the right) in two lengths, above and below the pearl vines (.ev-jwMid, centred), so the
+   frame fits a card of any height; the first strip starts 6 picture rows inside the top piece so the beads carry on without a seam. The
+   top and bottom pieces and the vines sit over the rails. "Corners" has only the two pieces, cut at the empty rows between them. */
+.ev-jwMid { top: 50%; transform: translateY(-50%); aspect-ratio: 1200 / var(--pf-mh); background-image: var(--pf-mid); }
+.ev-jwRail { width: 3.846%; background-image: var(--jw-rail); background-repeat: repeat-y; background-size: 100% auto; }
+.ev-jwRailL { left: 9.295%; }
+.ev-jwRailR { right: 9.295%; transform: scaleX(-1); }
+.ev-jwRailA { top: calc(var(--wr-w) * 0.7163); bottom: calc(50% + var(--wr-w) * var(--pf-mh) / 2400 - var(--wr-w) * 0.002); }
+.ev-jwRailB { top: calc(50% + var(--wr-w) * var(--pf-mh) / 2400 - var(--wr-w) * 0.002); bottom: calc(var(--wr-w) * var(--pf-bh) / 1200 - var(--wr-w) * 0.004); }
+/* the words start below the brooch and bows and stop above the bow at the foot; the corner design needs less height (its two corners are opposite) */
+.ev-root[data-border="frame_jw_pearl"] { --bt: 0.46; --bb: 0.5; --side: 15cqi; }
+.ev-root[data-border="frame_jw_ruby"] { --bt: 0.5; --bb: 0.6; --wr-min: 2.2; }   /* the reply button stays above the ribbon of the bottom corner */
 /* The fine edge round the card, in the design's own ink (--wr-c). Scallop is above; these are the other six, all safe and quiet:
    line, double line, a luxury notched (chamfered) double frame, a wave, a line with small diamonds, and a row of beads. */
 .ev-pfEdge { --wr-in: 2.5cqi; inset: var(--wr-in); }

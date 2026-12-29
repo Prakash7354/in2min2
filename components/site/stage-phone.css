@@ -45,6 +45,8 @@
 .s-p3screen .s-gframe { aspect-ratio: 9 / 21.2; border-radius: 0; box-shadow: none; }
 /* the full paper-flower frames (top garland + bottom wreath) need a card at least 2.58 times as tall as wide, and room for the photo */
 .s-p3screen .s-gframe:has(.ev-root[data-border^="frame_"]) { aspect-ratio: 9 / 25.8; }
+/* the ruby corners' bottom ribbon rides higher up the card, so this one needs a little more height for the reply button to clear it */
+.s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_ruby"]) { aspect-ratio: 9 / 27.4; }
 /* the floodlit stadium paints its own night sky, so the strip by the camera matches it */
 .s-p3screen:has(.ev-root[data-border="stadium_lights"]) { background: #0b1a38; }
 .s-p3glare { position: absolute; top: -10%; bottom: -10%; left: 0; width: 55%; pointer-events: none; transform: translateX(-160%) skewX(-18deg);

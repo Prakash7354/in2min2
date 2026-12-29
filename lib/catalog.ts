@@ -110,8 +110,14 @@ for (const t of EVENT_TYPES) { const kept = t.borders.filter((b) => !isRetired(b
 // its name, its edge (the fine line round the card, owner 28 Dec 2026: vary it, safely), the colour of that line, the kinds of
 // event it is offered to (added to the END of each kind's list, so no starting design changes), its colours and letters, and the
 // kind of event its sample card shows. `cut` is the two pieces' heights when the picture's empty gap sits lower than most (the default is 1362 and 1734, in a 1200-wide piece). `lightOnly` is for pictures whose cut keeps a pale patch that shows on deep colours.
-export type FrameEdge = "scallop" | "line" | "double" | "wave" | "diamonds" | "beads" | "notch";
-export type FrameSet = { name: string; line: string; edge: FrameEdge; ink: string; kinds: string[]; palette: string; text: string; sample: string; lightOnly?: boolean; cut?: [number, number] };
+// Jewel frames (29 Dec 2026, id starts "jw_"): gold, pearl and gemstone jewellery on velvet, from the owner's Nano Banana pictures
+// J01 and J02 (scripts/art/jewel-set.mjs). They are cut the same way, so they join this registry with a few extra fields: `darkOnly`
+// (deep colours only: J02's burgundy velvet stays in the gaps of its gold work; J01's black is made see-through, so the white jewels also sit on light paper), `backdrop` (the satin background the design starts on), `desc` (what the picture shows, for the
+// picker), `jewel` ("rails": a beaded gold frame whose rails repeat, with a middle piece of pearl vines, `mid` tall; "corners": two
+// jewelled corners) and `edge: "none"` (no fine line round the card: the jewellery is the frame).
+export type FrameEdge = "scallop" | "line" | "double" | "wave" | "diamonds" | "beads" | "notch" | "none";
+export type FrameSet = { name: string; line: string; edge: FrameEdge; ink: string; kinds: string[]; palette: string; text: string; sample: string; lightOnly?: boolean; cut?: [number, number];
+  darkOnly?: boolean; backdrop?: string; desc?: string; jewel?: "rails" | "corners"; mid?: number };
 const GOLD = "#C9A24A", SILVER = "#A9AEB5", BLUE_SILVER = "#9DB0C6";
 export const FRAME_SETS = {
   dahlia: { name: "Dahlia frame", line: "Burgundy paper dahlias and white anemones, a bow at the top and at the foot", edge: "scallop", ink: GOLD, kinds: ["wedding", "engagement", "anniversary", "birthday"], palette: "crimson_dahlia", text: "copperplate", sample: "wedding", lightOnly: true },
@@ -127,10 +133,15 @@ export const FRAME_SETS = {
   peachlily: { name: "Peach lily frame", line: "Peach and cream lilies with a peach organza bow", edge: "scallop", ink: GOLD, kinds: ["birthday", "anniversary", "wedding", "pasni"], palette: "sage_terracotta", text: "party_script", sample: "anniversary" },
   blossom: { name: "Magnolia and blossom frame", line: "Cream magnolia and pink cherry blossom with a champagne bow", edge: "beads", ink: GOLD, kinds: ["wedding", "engagement", "birthday", "party", "ceremony"], palette: "blush_rosegold", text: "brush_script", sample: "engagement" },
   peony: { name: "Pink peony frame", line: "Pink and peach peonies with a blush bow", edge: "double", ink: GOLD, kinds: ["wedding", "engagement", "birthday", "anniversary", "party"], palette: "birthday_blooms", text: "party_script", sample: "birthday" },
+  // Jewels on velvet (29 Dec 2026): deep colours only.
+  jw_pearl: { name: "Pearl and crystal frame", line: "A gold beaded frame with a crystal brooch, champagne satin bows and pearl vines", desc: "a crystal brooch and satin bows across the top, pearl vines half way down both sides and a bow with a pearl drop at the foot, joined by a fine beaded gold frame; white jewels, so it suits deep velvets and light paper alike", edge: "none", ink: GOLD, kinds: ["wedding", "engagement", "anniversary", "new-year", "corporate", "birthday"], palette: "onyx_pearl", text: "gold_foil", sample: "wedding", backdrop: "sat_onyx", jewel: "rails", cut: [865, 518], mid: 923 },
+  jw_ruby: { name: "Ruby and pearl corners", line: "Gold filigree with rubies, pearls, diamonds and a satin bow", desc: "a jewelled corner in the top left and another in the bottom right, with rubies, pearls, diamonds and a burgundy satin bow; deep colours only", edge: "none", ink: GOLD, kinds: ["wedding", "engagement", "anniversary", "christmas", "birthday", "new-year"], palette: "ruby_foil", text: "gold_foil", sample: "wedding", darkOnly: true, backdrop: "sat_ruby", jewel: "corners", cut: [1490, 1605] },
 } satisfies Record<string, FrameSet>;
 export type FrameId = keyof typeof FRAME_SETS;
 export const FRAME_IDS = Object.keys(FRAME_SETS) as FrameId[];
 export const FRAME_KEYS = FRAME_IDS.map((id) => `frame_${id}`) as BorderKey[];
+export const JEWEL_KEYS = FRAME_IDS.filter((id) => (FRAME_SETS[id] as FrameSet).jewel).map((id) => `frame_${id}`) as BorderKey[];
+export const FLOWER_FRAME_KEYS = FRAME_KEYS.filter((k) => !JEWEL_KEYS.includes(k));
 // offered to each kind at the end of its list (before "none"), so nothing a host already sees as suggested moves
 for (const id of FRAME_IDS) for (const kind of FRAME_SETS[id].kinds) {
   const t = EVENT_TYPES.find((e) => e.key === kind);
@@ -446,6 +457,9 @@ export const PALETTES: Palette[] = [
     party: ["#F1D28A", "#D9B35A", "#FFF8E6", "#7FD1C0", "#E58A6B", "#FFD9A8"] },
   { key: "copper_foil", tag: "new", name: "Copper & Gold", family: "Luxe", dark: true, bg: "#7A4129", bg2: "#84492F", wash: "glow", main: "#F6DDA6", onMain: "#3A1D10", accent: "#EBC27A", onAccent: "#3A1D10", soft: "#5E3120", ink: "#FFF6EA", muted: "#EBD3C2",
     party: ["#F6DDA6", "#EBC27A", "#FFF6EA", "#E58A6B", "#B5532F", "#FFD9A8"] },
+  // Onyx & Pearl (29 Dec 2026): black velvet with champagne gold and pearl white, for the jewel frames.
+  { key: "onyx_pearl", tag: "new", name: "Onyx & Pearl", family: "Luxe", dark: true, bg: "#0B0B0C", bg2: "#1B1A1A", wash: "glow", main: "#E9D5A6", onMain: "#1A1408", accent: "#D4B97A", onAccent: "#1A1408", soft: "#151414", ink: "#FBF6EA", muted: "#CFC6B2",
+    party: ["#E9D5A6", "#D4B97A", "#FBF6EA", "#9A9A9A", "#3A3A3A", "#F1E4C4"] },
   { key: "cherry_foil", tag: "new", name: "Black Cherry & Gold", family: "Luxe", dark: true, bg: "#2B0F0A", bg2: "#5A2216", wash: "glow", main: "#E9C07A", onMain: "#1D0A06", accent: "#D9A85A", onAccent: "#1D0A06", soft: "#3B1710", ink: "#FFF3E2", muted: "#DDBFA9",
     party: ["#E9C07A", "#D9A85A", "#FFF3E2", "#C23A56", "#8A3A1E", "#FFD9A8"] },
   // Formal: regimental days, memorials, corporate, charities, anniversaries
@@ -754,7 +768,7 @@ export const STATIONERY_BORDERS: BorderKey[] = [...FRAME_KEYS, "dino_jungle", "u
 export const LIGHT_ONLY_BORDERS: BorderKey[] = [...FRAME_IDS.filter((id) => (FRAME_SETS[id] as FrameSet).lightOnly).map((id) => `frame_${id}` as BorderKey), "dahlia_relief", "dahlia_relief_corners", "dahlia_relief_crown", "birthday_cake", "spring_garden", "teddy_party", "woven_dhaka", "carved_window"];
 export const lightOnly = (border: string) => (LIGHT_ONLY_BORDERS as string[]).includes(border);
 // Drawn for deep colours (Dhaka ribbons, 16 Dec 2026): only dark colour sets go with it.
-export const DARK_ONLY_BORDERS: BorderKey[] = ["football_premium", "dhaka_ribbons", "christmas_lights", "champagne_fireworks", "colour_fireworks"];
+export const DARK_ONLY_BORDERS: BorderKey[] = ["football_premium", "dhaka_ribbons", "christmas_lights", "champagne_fireworks", "colour_fireworks", ...FRAME_IDS.filter((id) => (FRAME_SETS[id] as FrameSet).darkOnly).map((id) => `frame_${id}` as BorderKey)];
 export const darkOnly = (border: string) => (DARK_ONLY_BORDERS as string[]).includes(border);
 export const isStationery = (border: string) => (STATIONERY_BORDERS as string[]).includes(border);
 
@@ -772,7 +786,7 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
   { key: "dahlia_relief", tag: "new", premium: true, name: "Dahlia relief", line: "Sculpted-paper burgundy dahlias, white anemones and gold-veined leaves in two opposite corners: weddings, engagements and anniversaries; light colours only" },
   { key: "dahlia_relief_corners", tag: "new", premium: true, name: "Dahlia relief · four corners", line: "The same paper dahlias, mirrored into all four corners for a balanced, symmetrical card; light colours only" },
   { key: "dahlia_relief_crown", tag: "new", premium: true, name: "Dahlia relief · crown", line: "The same paper dahlias as a crown across the top and a small spray at the foot, centred over the words; light colours only" },
-  ...FRAME_IDS.map((id) => ({ key: `frame_${id}` as BorderKey, tag: "new" as const, premium: true, name: FRAME_SETS[id].name, line: FRAME_SETS[id].line + ": a garland across the top, vines down both sides and a wreath at the foot" })),
+  ...FRAME_IDS.map((id) => ({ key: `frame_${id}` as BorderKey, tag: "new" as const, premium: true, name: FRAME_SETS[id].name, line: FRAME_SETS[id].line + ": " + ((FRAME_SETS[id] as FrameSet).desc ?? "a garland across the top, vines down both sides and a wreath at the foot") })),
   { key: "blush_rose", tag: "new", premium: true, name: "Blush rose", line: "Blush and dusty-rose garden roses, a plum dahlia and fine gold line leaves, with a thin gold frame: weddings, engagements, anniversaries and birthdays; best on ivory" },
   { key: "crimson_dahlia", tag: "new", premium: true, name: "Crimson dahlia", line: "Deep crimson dahlias, gilded leaves, gold ferns and red berries in two opposite corners, with a fine gold frame: weddings, engagements, anniversaries and birthdays; best on cream" },
   { key: "blue_garden", tag: "new", premium: true, name: "Blue garden", line: "Deep blue hydrangeas, delphinium, white anemones, eucalyptus and gold leaves in a garland across the top and another along the bottom, with a fine gold frame: weddings, engagements, anniversaries and birthdays; best on cool white" },
@@ -922,9 +936,10 @@ export const BORDERS: { key: BorderKey; name: string; line: string; tag?: Tag; p
 
 // The Border picker's style buttons (owner, 21 Dec 2026). Every border you can pick is in exactly one group
 // (supabase/tests/catalog.test.mjs checks), so give a new border a group here.
-export const BORDER_GROUPS: { key: string; name: string; icon: "heart" | "crown" | "home" | "sparkle" | "gift" | "user" | "flag" | "info"; borders: BorderKey[] }[] = [
-  { key: "flowers", name: "Flowers", icon: "heart", borders: [...FRAME_KEYS, "watercolour_frame", "golden_lotus", "mandala", "gold_filigree", "dahlia_relief", "dahlia_relief_corners", "dahlia_relief_crown", "blush_rose", "crimson_dahlia", "blue_garden", "lily_arch", "white_lotus", "eid_jasmine", "rose_arch", "boho_pampas", "olive_arches", "tropical_orchids", "pressed_flowers", "lemon_tiles", "white_lilies", "spring_garden", "bougainvillea", "frangipani", "red_roses", "watercolour_roses", "golden_roses", "ornate_flowers", "garden_blooms", "winter_poinsettia", "cranes_peonies", "laurel", "vines", "banana_garden", "plum_lanterns"] },
+export const BORDER_GROUPS: { key: string; name: string; icon: "heart" | "crown" | "home" | "sparkle" | "gift" | "user" | "flag" | "info" | "gem"; borders: BorderKey[] }[] = [
+  { key: "flowers", name: "Flowers", icon: "heart", borders: [...FLOWER_FRAME_KEYS, "watercolour_frame", "golden_lotus", "mandala", "gold_filigree", "dahlia_relief", "dahlia_relief_corners", "dahlia_relief_crown", "blush_rose", "crimson_dahlia", "blue_garden", "lily_arch", "white_lotus", "eid_jasmine", "rose_arch", "boho_pampas", "olive_arches", "tropical_orchids", "pressed_flowers", "lemon_tiles", "white_lilies", "spring_garden", "bougainvillea", "frangipani", "red_roses", "watercolour_roses", "golden_roses", "ornate_flowers", "garden_blooms", "winter_poinsettia", "cranes_peonies", "laurel", "vines", "banana_garden", "plum_lanterns"] },
   { key: "gold", name: "Gold & classic", icon: "crown", borders: ["ornate", "imperial_gold", "royal", "gold_crown", "golden_leaves", "wedding_lines", "deco_fans", "deco_arches", "gilded_deco", "gilded_scrolls", "jharokha_arch", "star_court", "celtic_knot", "executive", "laurel_scroll", "engagement_rings", "awards_night"] },
+  { key: "jewels", name: "Jewels", icon: "gem", borders: [...JEWEL_KEYS] },
   { key: "nepali", name: "Nepali", icon: "home", borders: ["dhaka_weave", "dhaka_ribbons", "dhaka_frame", "dhaka", "marigold_cascade", "marigold_toran", "marigold", "himalayan_blooms", "tamang_lhosar", "tamu_lhosar", "gurung_lhosar", "gurung_flags", "prayer_flags", "lali_gurans", "lotus_flags", "dashain_toran", "sayapatri", "panche_baja", "newari_arch", "peacock_window", "khukuri", "house_toran"] },
   { key: "festivals", name: "Festivals", icon: "sparkle", borders: ["tihar_lamps", "eid_lanterns", "mithila_peacocks", "mithila_band", "diwali_diyas", "peacock_diyas", "eid_mosaic", "eid_jali", "phulkari", "teej_bangles", "mithila_pond", "holi_colours", "hanukkah_lights", "doves_candles", "christmas_lights", "winter_watercolour", "golden_poinsettia", "christmas_bow", "christmas_presents", "christmas_candles", "christmas_greenery", "snowflakes", "snow_village", "champagne_fireworks", "colour_fireworks", "night_fireworks", "fireworks"] },
   { key: "party", name: "Birthday & party", icon: "gift", borders: ["birthday_blooms", "birthday_cake", "teddy_party", "bubbly_blooms", "bubbly_roses", "gold_balloons", "lantern_gifts", "balloons", "confetti", "bunting", "sunburst", "rainbow", "disco_lights"] },
@@ -1013,6 +1028,7 @@ export const BACKDROPS: Backdrop[] = [
   { key: "sat_amethyst", group: "satin", name: "Satin amethyst", css: satin("#0C0724", "#1C1250", "#2C1E78", "#5A44B0"), dark: true, palette: "indigo_gold" },
   { key: "sat_jade", group: "satin", name: "Satin jade", css: satin("#04201B", "#0D3F36", "#17594D", "#247262"), dark: true, palette: "jade_foil" },
   { key: "sat_copper", group: "satin", name: "Satin copper", css: satin("#2A1209", "#512818", "#7A4129", "#8E5236"), dark: true, palette: "copper_foil" },
+  { key: "sat_onyx", group: "satin", name: "Satin onyx", css: satin("#000000", "#050505", "#0E0E0E", "#262626"), dark: true, palette: "onyx_pearl" },
   { key: "sat_cherry", group: "satin", name: "Satin black cherry", css: satin("#0A0302", "#1A0804", "#2B0F0A", "#5A2216"), dark: true, palette: "cherry_foil" },
   { key: "sat_champagne", group: "satin", name: "Satin champagne", css: satin("#C9A55B", "#E3CB92", "#F1DFB0", "#FFF4D6", "", true), dark: false, palette: "starlight_champagne" },
   { key: "sat_blush", group: "satin", name: "Satin blush pearl", css: satin("#D7AFA6", "#EACBC3", "#F5E1DB", "#FFF6F2", "", true), dark: false, palette: "starlight_blush" },

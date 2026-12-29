@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import EventView from "@/components/event/event-view";
 import { toViewData, type Draft } from "@/lib/draft";
 import { kindDraft } from "@/lib/site-samples";
-import { BACKDROPS, FRAME_IDS, FRAME_SETS } from "@/lib/catalog";
+import { BACKDROPS, FRAME_IDS, FRAME_SETS, type FrameSet } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Studio", robots: { index: false, follow: false } };
 
@@ -46,6 +46,23 @@ const DAHLIA: Case[] = [
   { label: "One name (a birthday)", change: { eventType: "birthday", title: "Grace’s 40th birthday", stars: { relation: "The birthday star", names: "Grace" }, milestone: "40th", copy: { card_headline: "Grace’s 40th birthday", card_invite_body: "Join us for dinner, drinks and dancing to celebrate Grace’s 40th." } as Draft["copy"] } },
   { label: "English and Nepali", change: { languages: ["en", "ne"], translation: { card_headline: "ओलिभिया र जेम्स", card_invite_body: "ओलिभिया र जेम्सको विवाहमा तपाईंलाई हार्दिक निमन्त्रणा छ।", landing_page_story: "", guest_note_box: "", post_event_thank_you: "" } } },
   { label: "With a photo", change: { cover: "/site/w-heart-s.webp" } },
+];
+
+// Jewels on velvet (29 Dec 2026): the same hard cases, then the design on each deep velvet colour.
+const VELVETS: Case[] = [
+  { label: "On ruby velvet", change: { backdrop: "sat_ruby", palette: "ruby_foil" } },
+  { label: "On emerald velvet", change: { backdrop: "sat_emerald", palette: "emerald_foil" } },
+  { label: "On sapphire velvet", change: { backdrop: "sat_sapphire", palette: "royal_navy_foil" } },
+  { label: "On plum velvet", change: { backdrop: "sat_plum", palette: "plum_foil" } },
+  { label: "On black cherry velvet", change: { backdrop: "sat_cherry", palette: "cherry_foil" } },
+  { label: "On onyx (black) velvet", change: { backdrop: "sat_onyx", palette: "onyx_pearl" } },
+];
+
+// White jewels (pearl, crystal, champagne gold) also read on light paper.
+const LIGHT_PAPER: Case[] = [
+  { label: "On ivory", change: { palette: "heirloom_ivory", backdrop: undefined } },
+  { label: "On champagne satin", change: { backdrop: "sat_champagne", palette: "starlight_champagne" } },
+  { label: "On blush satin", change: { backdrop: "sat_blush", palette: "starlight_blush" } },
 ];
 
 const BLUE: Case[] = [
@@ -154,8 +171,11 @@ export default function Studio() {
       <Section title="Studio · Dahlia relief · diagonal" note="Suites, paper-relief art (24 Dec 2026). Light colours only." cases={DAHLIA} kind="dahlia-relief" />
       <Section title="Studio · Dahlia relief · four corners" note="Same art, mirrored into four corners." cases={DAHLIA} kind="dahlia-relief-corners" />
       <Section title="Studio · Dahlia relief · crown" note="Same art, a crown across the top and a small spray at the foot." cases={DAHLIA} kind="dahlia-relief-crown" />
-      {FRAME_IDS.map((id) => (
+      {FRAME_IDS.filter((id) => !(FRAME_SETS[id] as FrameSet).jewel).map((id) => (
         <Section key={id} title={`Studio · Full frame · ${FRAME_SETS[id].name} (edge: ${FRAME_SETS[id].edge})`} note={FRAME_SETS[id].line + "."} cases={DAHLIA} kind={`frame-${id}`} />
+      ))}
+      {FRAME_IDS.filter((id) => (FRAME_SETS[id] as FrameSet).jewel).map((id) => (
+        <Section key={id} title={`Studio · Jewels · ${FRAME_SETS[id].name}`} note={FRAME_SETS[id].line + ". The cards after the first five show the same design on each velvet and, where the jewels are white, on light paper too."} cases={[...DAHLIA, ...VELVETS, ...((FRAME_SETS[id] as FrameSet).darkOnly ? [] : LIGHT_PAPER)]} kind={`frame-${id}`} />
       ))}
     </main>
   );

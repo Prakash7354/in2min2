@@ -5,6 +5,8 @@
 const LINES: Record<string, [string, string, string]> = {
   "wedding-champagne": ["Gather", "Toast", "Remember"],
   "wedding-frame-dahlia": ["Adore", "Pledge", "Celebrate"],
+  "wedding-frame-jw_pearl": ["Shimmer", "Toast", "Treasure"],
+  "wedding-frame-jw_ruby": ["Glow", "Vow", "Rejoice"],
   "wedding-frame-blush": ["Blush", "Vow", "Dance"],
   "wedding-frame-hydrangea": ["Stroll", "Toast", "Dance"],
   "wedding-frame-jasmine": ["Gather", "Bless", "Rejoice"],
@@ -55,6 +57,8 @@ export type DesignTag = "New" | "Our pick" | "Traditional";
 
 const TAGS: Record<string, DesignTag> = {
   "wedding-champagne": "New",
+  "wedding-frame-jw_pearl": "New",
+  "wedding-frame-jw_ruby": "New",
   "wedding-heirloom": "Traditional",
   "wedding-blush-rose": "Our pick",
   "birthday-blooms": "Our pick",

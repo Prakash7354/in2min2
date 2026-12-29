@@ -472,10 +472,10 @@ function PaperFrame({ id }: { id: FrameId }) {
   const set: FrameSet = FRAME_SETS[id];
   const [th, bh] = set.cut ?? FRAME_CUT;
   // the edge: scallop is four rows of half-circles (as before); every other style is one box drawn by CSS (.ev-pfEdge-*)
-  const vars = { "--wr-c": set.ink, "--pf-top": `url(/art/frames/frame-${id}-top.webp)`, "--pf-bottom": `url(/art/frames/frame-${id}-bottom.webp)`, "--pf-th": `${th}`, "--pf-bh": `${bh}` } as React.CSSProperties;
+  const vars = { "--wr-c": set.ink, "--pf-top": `url(/art/frames/frame-${id}-top.webp)`, "--pf-bottom": `url(/art/frames/frame-${id}-bottom.webp)`, "--pf-th": `${th}`, "--pf-bh": `${bh}`, "--pf-mid": `url(/art/frames/frame-${id}-mid.webp)`, "--pf-mh": `${set.mid ?? 0}`, "--jw-rail": `url(/art/frames/frame-${id}-rail.webp)` } as React.CSSProperties;
   return (
     <>
-      {set.edge === "scallop" ? (
+      {set.edge === "none" ? null : set.edge === "scallop" ? (
         <>
           <span className="ev-wr ev-wrScal ev-wrScalT" style={vars} />
           <span className="ev-wr ev-wrScal ev-wrScalB" style={vars} />
@@ -490,6 +490,16 @@ function PaperFrame({ id }: { id: FrameId }) {
           <span className={`ev-wr ev-pfE ev-pfE-${set.edge} ev-pfEB`} style={vars} />
           <span className={`ev-wr ev-pfE ev-pfE-${set.edge} ev-pfEL`} style={vars} />
           <span className={`ev-wr ev-pfE ev-pfE-${set.edge} ev-pfER`} style={vars} />
+        </>
+      )}
+      {/* Jewel frame with rails (29 Dec 2026): the beaded gold rail is one repeating strip down each side, in two lengths either side of the pearl vines in the middle (.ev-jwMid), all behind the top and bottom pieces */}
+      {set.jewel === "rails" && (
+        <>
+          <span className="ev-wr ev-jwRail ev-jwRailL ev-jwRailA" style={vars} />
+          <span className="ev-wr ev-jwRail ev-jwRailR ev-jwRailA" style={vars} />
+          <span className="ev-wr ev-jwRail ev-jwRailL ev-jwRailB" style={vars} />
+          <span className="ev-wr ev-jwRail ev-jwRailR ev-jwRailB" style={vars} />
+          <span className="ev-wr ev-pf ev-jwMid" style={vars} />
         </>
       )}
       <span className="ev-wr ev-pf ev-pfTop" style={vars} />

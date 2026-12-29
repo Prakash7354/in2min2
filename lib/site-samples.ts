@@ -129,6 +129,9 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   "wedding-frame-dahlia": wedding("Nina & Theo", "/site/w-heart-s.webp", "Ashdown Manor, Forest Row", "We are getting married, and we would love you to be there with us."),
   "wedding-frame-blush": wedding("Grace & Henry", "/site/show-bride-s.webp", "The Walled Garden, Hartley Park", "With love, we invite you to celebrate our wedding day."),
   "wedding-frame-hydrangea": wedding("Lena & Tom", "/site/pt-wedding-blue-s.webp", "The Orchard Barn", "Together with our families, we invite you to celebrate our wedding."),
+  // The jewel frames (29 Dec 2026): an evening wedding on black velvet, and a red-and-gold wedding on ruby.
+  "wedding-frame-jw_pearl": wedding("Isabelle & Julian", "/site/pt-wedding-arch-s.webp", "The Grand Ballroom, Ashdown Manor", "Together with our families, we invite you to an evening of dinner, music and dancing to celebrate our wedding."),
+  "wedding-frame-jw_ruby": wedding("Simran & Rohan", "/site/pt-wedding-panjabi-s.webp", "Kingsway Banqueting Hall", "Together with our families, we invite you to celebrate our wedding."),
   "wedding-frame-jasmine": wedding("Zara & Idris", "/site/pt-wedding-emerald-s.webp", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
   "engagement-frame-blossom": wedding("Isla & Noah", "/site/pt-engagement-rings-s.webp", "The Orangery, Kew", "We said yes! Come and celebrate our engagement with us."),
   "anniversary-frame-peachlily": wedding("Margaret & Frank", "/site/pt-anniversary-walk-s.webp", "The Garden Room, Oakwell", "Forty years together. Please join us for lunch, cake and a few stories.", { milestone: "40th" }),

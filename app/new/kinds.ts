@@ -9,7 +9,7 @@
 
 import type { IconName } from "@/components/icons";
 import { clampText, COPY_FIELDS, COPY_KEYS, type EventCopy } from "@/lib/ai/copy";
-import { BORDERS, EVENT_TYPES, FRAME_IDS, FRAME_SETS, backdropFor, eventType, isRetired, type BorderKey, type FrameId, type PhotoStyle, type Template, type TextStyle, isStationery, type PhotoRing } from "@/lib/catalog";
+import { BORDERS, EVENT_TYPES, FRAME_IDS, FRAME_SETS, backdropFor, eventType, isRetired, type BorderKey, type FrameId, type FrameSet, type PhotoStyle, type Template, type TextStyle, isStationery, type PhotoRing } from "@/lib/catalog";
 import { slugify, type Draft } from "@/lib/draft";
 
 // ─────────────── The event-type tiles ───────────────
@@ -146,7 +146,7 @@ export const DAHLIA_RELIEF = CREAM("dahlia_relief", "Dahlia relief", "crimson_da
 export const DAHLIA_RELIEF_CORNERS = CREAM("dahlia_relief_corners", "Dahlia relief · four corners", "crimson_dahlia", "copperplate");
 export const DAHLIA_RELIEF_CROWN = CREAM("dahlia_relief_crown", "Dahlia relief · crown", "crimson_dahlia", "copperplate");
 // Full paper-flower frames (28 Dec 2026): one look per design, made from the registry in lib/catalog.ts (FRAME_SETS).
-export const frameLook = (id: FrameId): Look => { const f = FRAME_SETS[id]; return CREAM(`frame_${id}` as BorderKey, f.name, f.palette, f.text as Look["textStyle"]); };
+export const frameLook = (id: FrameId): Look => { const f: FrameSet = FRAME_SETS[id]; return { ...CREAM(`frame_${id}` as BorderKey, f.name, f.palette, f.text as Look["textStyle"]), ...(f.backdrop ? { backdrop: f.backdrop } : {}) }; };   // a jewel frame also starts on its velvet (29 Dec 2026)
 export const MOON_BLOSSOMS = CREAM("moon_blossoms", "Moon and blossoms", "lilac_gold", "party_script");
 export const MOON_BLOSSOMS_NIGHT: Look = { ...CREAM("moon_blossoms", "Moon and blossoms at night", "starlight_midnight", "party_script"), key: "moon_blossoms_night" };
 // Second batch from the owner's pictures (17 Dec 2026, traditional/); no default changed.
@@ -892,6 +892,9 @@ const FIRST_DESIGNS: Design[] = [
   D("wedding-champagne", "wedding", frameLook("champagne")),   // the wedding default since 28 Dec 2026 (owner)
   D("wedding-blush-rose", "wedding", BLUSH_ROSE),
   D("wedding-heirloom", "wedding", HEIRLOOM),
+  // The two jewel frames (29 Dec 2026) sit near the front of the weddings shelf: luxury is what they show (owner).
+  D("wedding-frame-jw_pearl", "wedding", frameLook("jw_pearl"), FRAME_SETS.jw_pearl.name),
+  D("wedding-frame-jw_ruby", "wedding", frameLook("jw_ruby"), FRAME_SETS.jw_ruby.name),
   D("wedding-crimson-dahlia", "wedding", CRIMSON_DAHLIA),
   D("wedding-blue-garden", "wedding", BLUE_GARDEN),
   D("wedding-emerald", "wedding", EMERALD),
@@ -921,7 +924,7 @@ const ownLook = (kind: string): Look | undefined => CARD_LOOKS[kind] ?? looksFor
 // The other full paper-flower frames (28 Dec 2026, owner: show them in the gallery too): one card each, on the kind of event the
 // frame is mainly offered to (`FRAME_SETS[id].sample`), after that kind's other designs. The words and photo of each are in
 // BIRTHDAY_CARDS (lib/site-samples.ts) under the same id. Champagne rose is already first in FIRST_DESIGNS.
-const FRAME_DESIGNS: Design[] = FRAME_IDS.filter((id) => id !== "champagne").map((id) => D(`${FRAME_SETS[id].sample}-frame-${id}`, FRAME_SETS[id].sample, frameLook(id), FRAME_SETS[id].name));
+const FRAME_DESIGNS: Design[] = FRAME_IDS.filter((id) => id !== "champagne" && !(FRAME_SETS[id] as FrameSet).jewel).map((id) => D(`${FRAME_SETS[id].sample}-frame-${id}`, FRAME_SETS[id].sample, frameLook(id), FRAME_SETS[id].name));
 export function designsFor(kinds: string[]): Design[] {
   const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k) || k === "christmas" || k === "engagement").map((k) => D(`${k}-own`, k, ownLook(k)!, ownLook(k)?.name));
   return [...FIRST_DESIGNS, ...own, ...FRAME_DESIGNS.filter((d) => kinds.includes(d.kind))];
