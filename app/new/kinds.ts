@@ -942,7 +942,8 @@ const ownLook = (kind: string): Look | undefined => CARD_LOOKS[kind] ?? looksFor
 // BIRTHDAY_CARDS (lib/site-samples.ts) under the same id. Champagne rose is already first in FIRST_DESIGNS.
 const FRAME_DESIGNS: Design[] = FRAME_IDS.filter((id) => id !== "champagne" && !(FRAME_SETS[id] as FrameSet).jewel).map((id) => D(`${FRAME_SETS[id].sample}-frame-${id}`, FRAME_SETS[id].sample, frameLook(id), FRAME_SETS[id].name));
 export function designsFor(kinds: string[]): Design[] {
-  const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k) || k === "christmas" || k === "engagement").map((k) => D(`${k}-own`, k, ownLook(k)!, ownLook(k)?.name));
+  // a kind keeps its own starting card unless a hand-made design already stands for it; the jewel frames are extra (30 Dec 2026: they had hidden the New Year, anniversary, corporate and party cards)
+  const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k && !d.id.includes("-frame-jw_")) || k === "christmas" || k === "engagement").map((k) => D(`${k}-own`, k, ownLook(k)!, ownLook(k)?.name));
   return [...FIRST_DESIGNS, ...own, ...FRAME_DESIGNS.filter((d) => kinds.includes(d.kind))];
 }
 export function designOf(id: string | null | undefined): Design | null {
