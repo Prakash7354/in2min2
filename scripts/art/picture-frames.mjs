@@ -67,6 +67,11 @@ const FRAMES = [
   ["cricket-green", "set2/cricket-001.jpeg", "magenta", { top: [0, 720], rail: [720, 2100], bottom: [2100, 2720] }],
   ["doves-candles", "set2/dove-001.jpeg", "magenta", { top: [0, 820], rail: [820, 1920], bottom: [1920, 2720] }],
   ["hanukkah-lights", "set2/hanukkah-001.jpeg", "magenta", { top: [0, 700], rail: [700, 1990], bottom: [1990, 2720] }],
+  // Set 11 (30 Dec 2026, suites/N01 to N04): fireworks and night-sky cards.
+  ["skyline-fireworks", "suites/N01.jpeg", "green", { top: [0, 560], rail: [560, 2060], bottom: [2060, 2720] }],
+  ["sparklers", "suites/N02.jpeg", "green", { top: [0, 640], rail: [640, 2050], bottom: [2050, 2720] }],
+  ["disco-confetti", "suites/N03.jpeg", "green", { top: [0, 700], rail: [700, 2090], bottom: [2090, 2720] }],
+  ["lantern-sky", "suites/N04.jpeg", "green", { top: [0, 780], rail: [780, 1930], bottom: [1930, 2720] }],
 ];
 
 // A picture painted on cream: big joined-up areas of near-cream become see-through (as cream-frames.mjs),

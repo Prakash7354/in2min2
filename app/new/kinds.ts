@@ -114,7 +114,10 @@ const XMAS = (key: string, name: string, palette: string, border: BorderKey): Lo
 const CHRISTMAS_LOOKS = [XMAS("own", "Christmas bow", "christmas_ivory", "christmas_bow"), XMAS("christmas_lights", "Christmas lights", "emerald_gold", "christmas_lights"), XMAS("winter_watercolour", "Winter watercolour", "christmas_ivory", "winter_watercolour")];
 // New Year: the kind's own look stays first; the owner's two pictures follow it.
 const NY = (key: string, name: string, border: BorderKey): Look => ({ key, name, palette: "new_year_navy", border, textStyle: "contemporary", template: "festive", photoStyle: "arch" });
-export const NEW_YEAR_LOOKS = [NY("own", "New Year night", "night_fireworks"), NY("champagne_fireworks", "Champagne fireworks", "champagne_fireworks"), NY("colour_fireworks", "Colour fireworks", "colour_fireworks")];
+export const NYP = (key: string, name: string, border: BorderKey, palette: string, textStyle: Look["textStyle"] = "contemporary"): Look => ({ key, name, palette, border, textStyle, template: "festive", photoStyle: "arch" });
+export const NEW_YEAR_LOOKS = [NY("own", "New Year night", "night_fireworks"), NY("champagne_fireworks", "Champagne fireworks", "champagne_fireworks"), NY("colour_fireworks", "Colour fireworks", "colour_fireworks"),
+  NYP("skyline_fireworks", "Skyline fireworks", "skyline_fireworks", "plum_foil"), NYP("sparklers", "Sparklers", "sparklers", "new_year_navy", "gold_foil"),
+  NYP("disco_confetti", "Disco ball and confetti", "disco_confetti", "citrus", "playful"), NYP("lantern_sky", "Lantern sky", "lantern_sky", "ruby_foil", "copperplate")];
 // Four painted on cream (16 Dec 2026), from the owner's pictures; no default changed.
 const CREAM = (key: BorderKey, name: string, palette: string, textStyle: Look["textStyle"]): Look => ({ key, name, palette, border: key, textStyle, template: "classic", photoStyle: "arch" });
 export const BIRTHDAY_CAKE = CREAM("birthday_cake", "Birthday cake", "lilac_gold", "party_script");
@@ -901,6 +904,10 @@ const FIRST_DESIGNS: Design[] = [
   // New Year is fireworks first (owner, 30 Dec 2026: more atmosphere, less jewellery): the night sky (its own look) then these two, then the Art Deco jewels.
   D("new-year-champagne-fireworks", "new-year", NEW_YEAR_LOOKS[1]),
   D("new-year-colour-fireworks", "new-year", NEW_YEAR_LOOKS[2]),
+  D("new-year-skyline-fireworks", "new-year", NEW_YEAR_LOOKS[3]),
+  D("new-year-sparklers", "new-year", NEW_YEAR_LOOKS[4]),
+  D("new-year-disco-confetti", "new-year", NEW_YEAR_LOOKS[5]),
+  D("new-year-lantern-sky", "new-year", NEW_YEAR_LOOKS[6]),
   D("new-year-frame-jw_deco", "new-year", frameLook("jw_deco"), FRAME_SETS.jw_deco.name),
   D("anniversary-frame-jw_diamond", "anniversary", frameLook("jw_diamond"), FRAME_SETS.jw_diamond.name),
   D("birthday-frame-jw_tiara", "birthday", frameLook("jw_tiara"), FRAME_SETS.jw_tiara.name),

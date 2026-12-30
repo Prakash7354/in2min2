@@ -4098,3 +4098,25 @@ button.ev-btn { cursor: pointer; }
 .ev-pfE-beads:is(.ev-pfEL, .ev-pfER) { -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 12'%3E%3Ccircle cx='3' cy='6' r='1.7' fill='black'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 12'%3E%3Ccircle cx='3' cy='6' r='1.7' fill='black'/%3E%3C/svg%3E"); -webkit-mask-size: 0.9cqi 1.8cqi; mask-size: 0.9cqi 1.8cqi; }
 .ev-root[data-border^="frame_"] :is(.ev-cardInner, .ev-heroBody) > :is(.ev-kicker, .ev-headline, .ev-body, .ev-parents) { max-width: calc(var(--wr-w) * 0.58); justify-self: center; }
 .ev-root[data-border^="frame_"] .ev-kicker { letter-spacing: 0.1em; text-wrap: balance; } /* a long line such as "Lhosar celebration" wraps instead of reaching the flowers */
+
+/* ── Set 11 (30 Dec 2026, scripts/art/picture-frames.mjs, suites/N01 to N04): fireworks and night-sky cards. ── */
+.ev-root:is([data-border="skyline_fireworks"], [data-border="sparklers"], [data-border="disco_confetti"], [data-border="lantern_sky"]) { --s1: var(--slim-dots); --s2: var(--slim-hair); --s3: var(--slim-twin); font-variant-numeric: lining-nums; }
+.ev-root:is([data-border="skyline_fireworks"], [data-border="sparklers"], [data-border="disco_confetti"], [data-border="lantern_sky"]) .ev-dateSide { letter-spacing: 0; font-size: 0.7em; padding-inline: 0.5em; }
+.ev-root:is([data-border="skyline_fireworks"], [data-border="sparklers"], [data-border="disco_confetti"], [data-border="lantern_sky"]) .ev-dateSide small { letter-spacing: 0.08em; }
+.ev-root:is([data-border="skyline_fireworks"], [data-border="sparklers"], [data-border="disco_confetti"], [data-border="lantern_sky"]) .ev-replyBy { color: var(--ev-main); }
+.ev-root[data-border="skyline_fireworks"] { --bt: 0.24; --bb: 0.34; --side: 11cqi; }
+.ev-sfwTop { top: 0; aspect-ratio: 1248 / 457; background-image: url(/art/frames/skyline-fireworks-top.webp); }
+.ev-sfwBottom { bottom: 0; aspect-ratio: 1248 / 538; background-image: url(/art/frames/skyline-fireworks-bottom.webp); }
+.ev-sfwRail { top: 36.2cqi; bottom: 42.7cqi; background: url(/art/frames/skyline-fireworks-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="sparklers"] { --bt: 0.26; --bb: 0.3; --side: 11cqi; }
+.ev-spkTop { top: 0; aspect-ratio: 1248 / 522; background-image: url(/art/frames/sparklers-top.webp); }
+.ev-spkBottom { bottom: 0; aspect-ratio: 1248 / 547; background-image: url(/art/frames/sparklers-bottom.webp); }
+.ev-spkRail { top: 41.4cqi; bottom: 43.4cqi; background: url(/art/frames/sparklers-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="disco_confetti"] { --bt: 0.37; --bb: 0.28; --side: 11cqi; }
+.ev-dcnTop { top: 0; aspect-ratio: 1248 / 571; background-image: url(/art/frames/disco-confetti-top.webp); }
+.ev-dcnBottom { bottom: 0; aspect-ratio: 1248 / 514; background-image: url(/art/frames/disco-confetti-bottom.webp); }
+.ev-dcnRail { top: 45.3cqi; bottom: 40.8cqi; background: url(/art/frames/disco-confetti-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
+.ev-root[data-border="lantern_sky"] { --bt: 0.38; --bb: 0.32; --side: 11cqi; }
+.ev-lskTop { top: 0; aspect-ratio: 1248 / 636; background-image: url(/art/frames/lantern-sky-top.webp); }
+.ev-lskBottom { bottom: 0; aspect-ratio: 1248 / 644; background-image: url(/art/frames/lantern-sky-bottom.webp); }
+.ev-lskRail { top: 50.6cqi; bottom: 51.2cqi; background: url(/art/frames/lantern-sky-rail.webp) top / 100% auto; background-repeat: no-repeat round; }
