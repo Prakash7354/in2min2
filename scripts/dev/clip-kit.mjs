@@ -41,14 +41,18 @@ export async function browser(width = 540, height = 960) {
 
 const OUT = ["-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", "-an"];
 
-export function joinFrames(frames, out, work) {
+// endAt (seconds since the epoch, same clock as the frames): when the clip stops, so the last picture holds only until then.
+export function joinFrames(frames, out, work, endAt) {
   rmSync(work, { recursive: true, force: true });
   mkdirSync(work, { recursive: true });
+  const gaps = frames.slice(1).map((f, i) => f.t - frames[i].t);
+  const worst = gaps.indexOf(Math.max(...gaps));
+  console.log(`${frames.length} frames, longest gap ${gaps[worst].toFixed(2)}s at ${(frames[worst].t - frames[0].t).toFixed(1)}s in (a gap over 0.15s can look like a jump)`);
   const lines = [];
   frames.forEach((f, i) => {
     const name = `f${String(i).padStart(5, "0")}.jpg`;
     writeFileSync(join(work, name), Buffer.from(f.data, "base64"));
-    lines.push(`file '${name}'`, `duration ${Math.max(0.001, (frames[i + 1]?.t ?? f.t + 1.5) - f.t).toFixed(4)}`);
+    lines.push(`file '${name}'`, `duration ${Math.max(0.001, (frames[i + 1]?.t ?? endAt ?? f.t + 1.5) - f.t).toFixed(4)}`);
   });
   lines.push(`file 'f${String(frames.length - 1).padStart(5, "0")}.jpg'`);
   writeFileSync(join(work, "list.txt"), lines.join("\n"));

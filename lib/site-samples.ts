@@ -190,7 +190,8 @@ export function designSample(id: string): EventViewData | null {
   const d = designDraft(id);
   return d ? showcase(toViewData(d)) : null;
 }
-function designDraft(id: string): Draft | null {
+/** The draft behind a gallery design (the social-clip stage reads it too). */
+export function designDraft(id: string): Draft | null {
   const dsg = designOf(id);
   if (!dsg) return null;
   const kd = kindDraft(dsg.kind);

@@ -64,3 +64,13 @@ After pack 2 and again after pack 3, list each post's watch time, shares and sav
 1. All eight looks stay.
 2. Lhosar, Lunar New Year, Ramadan and Valentine's are all in (Eid is added about ten days ahead).
 3. "Say it" stays, the recommended way above.
+
+## To plan later with the social strategy (owner, 30 Dec 2026)
+
+- **Google and the coming events:** should seasonal events get words on the website or stay social posts only? The owner does not want to change the website all the time. Idea to test: one permanent page per occasion, reused every year (only the date line changes), plus the posts.
+- **Static pictures as well as video:** Google reads pictures, not video files, so each pack may also need still pictures with words around them (alt text, caption, schema) that can sit on the website. The Stills series (a picture carousel) already makes these.
+- Nothing is decided or built. Kept in memory as `social-seo-strategy`.
+
+## Built 30 Dec 2026
+
+Colour swap, Close-up, Stills and Say it are built as scripts (`scripts/dev/make-swap.mjs`, `make-closeup.mjs`, `make-stills.mjs`, `make-sayit.mjs`) on the stage `/studio/clip`; first test clips are in `clips/pack3/` (not booked). The final clips for each date still need the right design, words and his check of the seasonal wording.
