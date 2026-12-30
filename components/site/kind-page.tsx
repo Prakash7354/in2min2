@@ -10,7 +10,7 @@ import { PhoneChrome } from "@/components/site/phone-chrome";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DISHES, KINDS, kindOf } from "@/app/new/kinds";
+import { DISHES, KINDS, designsFor, kindOf } from "@/app/new/kinds";
 import EventView from "@/components/event/event-view";
 import { SiteFooter } from "@/components/site/footer";
 import { GuestDemoButton } from "@/components/site/guest-demo";
@@ -27,7 +27,7 @@ import { kindLangs, kindPath, kindText } from "@/lib/i18n/kinds";
 import { SITE_LANGS, siteLang, type Lang } from "@/lib/i18n/locales";
 import { homePath, kindName } from "@/lib/i18n/site";
 import { QUESTIONS, SITE } from "@/lib/site-facts";
-import { pageCard, pageFull } from "@/lib/site-samples";
+import { designSample, pageCard, pageFull } from "@/lib/site-samples";
 import { SHARE_IMAGE } from "@/lib/site-share";
 import AppLink from "@/components/site/app-link";
 import { Icon } from "@/components/icons";
@@ -52,6 +52,8 @@ export function kindMetadata(lang: Lang, type: string): Metadata {
 // The questions every event page shares with the home page, found by their English and shown in the page's language.
 const shared = (lang: Lang) => (q: string) => homeQuestions(lang)[QUESTIONS.findIndex((x) => x.q === q)]!;
 // When the page was made (at build time), for the samples' dates.
+// How tall each jewel card needs to be (the same as the home gallery's stage): corner designs need more room.
+const JEWEL_HEIGHT: Record<string, number> = { jw_emerald: 32, jw_himalaya: 32, jw_peacock: 28.5, jw_morganite: 28.5, jw_ruby: 27.4 };
 function madeAt(): number {
   return Date.now();
 }
@@ -65,6 +67,9 @@ export function KindPageView({ lang, type }: { lang: Lang; type: string }) {
   const now = madeAt();
   const card = pageCard(k.type);
   const full = pageFull(k.type);
+  // The jewel designs made for this kind of day (English pages only: the names and words are English).
+  const jewels = lang !== "en" ? [] : designsFor([k.type]).filter((d) => d.kind === k.type && d.id.includes("-frame-jw_"))
+    .map((d) => ({ d, data: designSample(d.id) })).filter((x): x is { d: typeof x.d; data: NonNullable<typeof x.data> } => !!x.data);
   const dayPlan = (KINDS[k.type] ?? kindOf(k.type)).plan;
   const meal = dayPlan.some(([, , m]) => m);
   const planNames = text.plan ?? dayPlan.map(([t]) => t);
@@ -142,6 +147,25 @@ export function KindPageView({ lang, type }: { lang: Lang; type: string }) {
             </div>
           </div>
         </section>
+
+        {jewels.length > 0 && (
+          <section className="s-section">
+            <div className="s-wrap">
+              <p className="s-kicker">Jewel designs</p>
+              <h2 className="s-h2">Dressed in gold and gems</h2>
+              <p className="s-lead">Rich frames with pearls, crystals and jewels. Choose one, then change the colours, words and photo to suit you.</p>
+              <ul className="s-jewels">
+                {jewels.map(({ d, data }) => (
+                  <li key={d.id}>
+                    <div className="s-gframe" aria-hidden="true" style={{ aspectRatio: `9 / ${JEWEL_HEIGHT[d.id.split("frame-")[1]!] ?? 22}` }}><EventView data={data} view="card" now={now} thumb /></div>
+                    <b>{d.name}</b>
+                    <AppLink href={`/new?design=${d.id}`} className="s-btn s-btn-line"><Icon name="next" className="s-i" />Try it free</AppLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {/* ── Made for this kind of day ── */}
         <section className="s-section">

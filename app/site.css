@@ -1272,3 +1272,10 @@ body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bo
 /* New logo (24 Dec 2026): its wordmark is wider than the old one, so on phones it is a little shorter to leave room for the menu button */
 @media (max-width: 480px) { .s-logo img { height: 46px; } }
 @media (max-width: 360px) { .s-logo img { height: 38px; } }
+
+/* Jewel designs on each kind page (30 Dec 2026) */
+.s-jewels { list-style: none; margin: 22px 0 0; padding: 0; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.s-jewels li { flex: 0 0 min(62%, 230px); scroll-snap-align: start; display: grid; gap: 10px; justify-items: center; text-align: center; }
+.s-jewels .s-gframe { width: 100%; }
+.s-jewels { align-items: flex-start; }
+.s-jewels .s-btn { padding: 8px 14px; font-size: 0.9rem; }
