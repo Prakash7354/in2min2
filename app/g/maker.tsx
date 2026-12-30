@@ -3,7 +3,7 @@
 // The form on /g: occasion, language, your name (and, for one person, theirs) make the link; the captions are written from it.
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/icons";
-import { caption, greetingLink, greetingOf, type CaptionKind, type GreetingLang } from "@/lib/greetings";
+import { caption, captionBoth, greetingLink, greetingOf, type CaptionKind, type GreetingLang } from "@/lib/greetings";
 import { viberUrl, whatsappUrl } from "@/lib/share";
 
 type Item = { slug: string; name: Record<GreetingLang, string>; date: string };
@@ -11,24 +11,25 @@ const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en
 
 export function GreetingMaker({ greetings }: { greetings: Item[] }) {
   const [slug, setSlug] = useState(greetings[0]!.slug);
-  const [lang, setLang] = useState<GreetingLang>("en");
+  const [mode, setMode] = useState<"en" | "ne" | "both">("en");
+  const lang: GreetingLang = mode === "ne" ? "ne" : "en", dual = mode === "both";
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [founder, setFounder] = useState(false);
   const [copied, setCopied] = useState("");
   const g = greetingOf(slug)!;
 
-  const link = useMemo(() => greetingLink(g, { from, to, lang }), [g, lang, from, to]);
+  const link = useMemo(() => greetingLink(g, { from, to, lang, dual }), [g, lang, dual, from, to]);
   // the personal caption names the person; the group's link has no "to" so the envelope says "You and your family"
-  const groupLink = useMemo(() => greetingLink(g, { from, to: "", lang }), [g, lang, from]);
+  const groupLink = useMemo(() => greetingLink(g, { from, to: "", lang, dual }), [g, lang, dual, from]);
 
   const copy = async (key: string, text: string) => {
     try { await navigator.clipboard.writeText(text); setCopied(key); setTimeout(() => setCopied(""), 1800); } catch { setCopied("failed"); }
   };
   const boxes: { key: CaptionKind; title: string; hint: string; text: string; send: boolean }[] = [
-    { key: "personal", title: "One person", hint: "WhatsApp, Viber or a text, with their name on the envelope", text: caption(g, "personal", lang, { link, guest: to, founder }), send: true },
-    { key: "group", title: "A family or community group", hint: "One link for everyone: the envelope says “You and your family”", text: caption(g, "group", lang, { link: groupLink, founder }), send: true },
-    { key: "social", title: "A post on Instagram, Facebook or TikTok", hint: "A warm note and a few tags; paste it with the link", text: caption(g, "social", lang, { link: groupLink }), send: false },
+    { key: "personal", title: "One person", hint: "WhatsApp, Viber or a text, with their name on the envelope", text: dual ? captionBoth(g, "personal", { link, guest: to, founder }) : caption(g, "personal", lang, { link, guest: to, founder }), send: true },
+    { key: "group", title: "A family or community group", hint: "One link for everyone: the envelope says “You and your family”", text: dual ? captionBoth(g, "group", { link: groupLink, founder }) : caption(g, "group", lang, { link: groupLink, founder }), send: true },
+    { key: "social", title: "A post on Instagram, Facebook or TikTok", hint: "A warm note and a few tags; paste it with the link", text: dual ? captionBoth(g, "social", { link: groupLink }) : caption(g, "social", lang, { link: groupLink }), send: false },
   ];
 
   return (
@@ -55,9 +56,9 @@ export function GreetingMaker({ greetings }: { greetings: Item[] }) {
         <section className="grid gap-3" aria-label="Language">
           <h2 className="m-0 text-lg font-bold">2. Which language?</h2>
           <div className="flex gap-2">
-            {([["en", "English"], ["ne", "नेपाली"]] as const).map(([k, label]) => (
-              <button key={k} type="button" onClick={() => setLang(k)} aria-pressed={lang === k}
-                className={`min-h-12 flex-1 rounded-2xl border-2 px-4 font-bold ${lang === k ? "border-[#c9a24a] bg-white" : "border-[#e3d9c2] bg-[#fffdf8]"}`}>{label}</button>
+            {([["en", "English"], ["ne", "नेपाली"], ["both", "English + नेपाली"]] as const).map(([k, label]) => (
+              <button key={k} type="button" onClick={() => setMode(k)} aria-pressed={mode === k}
+                className={`min-h-12 flex-1 rounded-2xl border-2 px-4 font-bold ${mode === k ? "border-[#c9a24a] bg-white" : "border-[#e3d9c2] bg-[#fffdf8]"}`}>{label}</button>
             ))}
           </div>
         </section>

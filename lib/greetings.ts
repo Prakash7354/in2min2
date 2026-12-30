@@ -80,48 +80,55 @@ export const GREETINGS: Greeting[] = [
   },
 ];
 
-export const greetingOf = (slug: string) => GREETINGS.find((g) => g.slug === slug || g.short === slug || `${g.short}-ne` === slug);
+export const greetingOf = (slug: string) => GREETINGS.find((g) => g.slug === slug || g.short === slug || `${g.short}-ne` === slug || `${g.short}-both` === slug);
 /** "ny-ne" is the short address of the Nepali card. */
 export const slugLang = (slug: string): GreetingLang | undefined => (GREETINGS.some((g) => `${g.short}-ne` === slug) ? "ne" : undefined);
+/** "ny-both" shows English and Nepali on one card. */
+export const slugDual = (slug: string): boolean => GREETINGS.some((g) => `${g.short}-both` === slug);
 
 // Names in the short address: spaces are written as an underscore ("Prakash_Gurung"), "_" alone means no name.
 const pathName = (v: string | undefined) => { try { return cleanName(decodeURIComponent(v ?? "").replace(/_/g, " ")); } catch { return ""; } };
 /** From, To and language from the address: the short path first, the older ?from=&to=&lang= still works. */
-export function readGreeting(slug: string, who: string[] | undefined, q: Record<string, string | string[] | undefined>): { from: string; to: string; lang: GreetingLang } {
+export function readGreeting(slug: string, who: string[] | undefined, q: Record<string, string | string[] | undefined>): { from: string; to: string; lang: GreetingLang; dual: boolean } {
   const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
   const from = pathName(who?.[0]) || cleanName(one(q.from) ?? one(q.f)), to = pathName(who?.[1]) || cleanName(one(q.to) ?? one(q.t));
-  return { from, to, lang: slugLang(slug) ?? greetingLang(one(q.lang) ?? one(q.l)) };
+  const ql = one(q.lang) ?? one(q.l);
+  return { from, to, lang: slugLang(slug) ?? greetingLang(ql), dual: slugDual(slug) || ql === "both" };
 }
 /** The short link to send. */
-export function greetingLink(g: Greeting, o: { from: string; to: string; lang: GreetingLang }): string {
+export function greetingLink(g: Greeting, o: { from: string; to: string; lang: GreetingLang; dual?: boolean }): string {
   const enc = (n: string) => encodeURIComponent(cleanName(n).replace(/ /g, "_"));
   const from = cleanName(o.from), to = cleanName(o.to);
   const tail = from || to ? `/${from ? enc(from) : "_"}${to ? `/${enc(to)}` : ""}` : "";
-  return `https://in2min2.com/g/${g.short}${o.lang === "ne" ? "-ne" : ""}${tail}`;
+  return `https://in2min2.com/g/${g.short}${o.dual ? "-both" : o.lang === "ne" ? "-ne" : ""}${tail}`;
 }
 
 export const cleanName = (v: unknown, max = 40): string => (typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max) : "");
 export const greetingLang = (v: unknown): GreetingLang => (v === "ne" ? "ne" : "en");
 
 // The draft behind a greeting: the occasion's own look, an envelope, and nothing that asks for a reply.
-export function greetingDraft(g: Greeting, o: { from: string; to: string; lang: GreetingLang }): Draft {
+export function greetingDraft(g: Greeting, o: { from: string; to: string; lang: GreetingLang; dual?: boolean }): Draft {
   const base = applyLook(applyType(newDraft(), g.kind), g.look);
-  const ne = o.lang === "ne";
-  const sign = ne ? `शुभकामनासहित, ${o.from}` : `With love, ${o.from}`;
+  const lang: GreetingLang = o.dual ? "en" : o.lang;
+  const wordsIn = (l: GreetingLang) => ({
+    card_headline: g.title[l], card_invite_body: g.message[l], landing_page_story: g.wish?.[l] ?? "",
+    guest_note_box: o.from ? (l === "ne" ? `शुभकामनासहित, ${o.from}` : `With love, ${o.from}`) : "",
+  });
   return {
     ...base,
-    title: g.name[o.lang], stars: { relation: "", names: "" }, organiserName: o.from, date: g.date, startTime: "", endTime: "", venueName: "", venueAddress: "",
-    credit: null, languages: [o.lang], cover: null, moreCovers: [], music: "", envelope: true, envFrom: o.from, envTo: o.to || (ne ? "तपाईं र तपाईंको परिवार" : "You and your family"),
+    title: g.name[lang], stars: { relation: "", names: "" }, organiserName: o.from, date: g.date, startTime: "", endTime: "", venueName: "", venueAddress: "",
+    credit: null, languages: o.dual ? ["en", "ne"] : [lang], cover: null, moreCovers: [], music: "", envelope: true, envFrom: o.from, envTo: o.to || (lang === "ne" ? "तपाईं र तपाईंको परिवार" : "You and your family"),
     toggles: { ...base.toggles, rsvp: false, countdown: false, schedule: false, menu: false, map_directions: false, photo_wall: false },
     wordsBy: "host",
-    copy: { ...base.copy, card_headline: g.title[o.lang], card_invite_body: g.message[o.lang], landing_page_story: g.wish?.[o.lang] ?? "", guest_note_box: o.from ? sign : "", post_event_thank_you: "" },
+    copy: { ...base.copy, ...wordsIn(lang), post_event_thank_you: "" },
+    translation: o.dual ? { ...base.translation, ...wordsIn("ne"), post_event_thank_you: "" } : base.translation,
   };
 }
 
-// The words for the Open Graph tags (what WhatsApp, Viber, Facebook and iMessage show). Trust first: no sales words in the title.
 // What the link shows in WhatsApp and the like (owner, 31 Dec 2026: special, so it is opened): the wish, who it is from, and a reason to tap.
-export function greetingPreview(g: Greeting, from: string, lang: GreetingLang, to = ""): { title: string; description: string } {
+export function greetingPreview(g: Greeting, from: string, lang: GreetingLang, to = "", dual = false): { title: string; description: string } {
   const e = g.emoji ?? "💌";
+  if (dual) return { title: `${e} ${g.title.en}${to ? `, ${to}` : ""}! ${g.title.ne}${from ? ` · ${from}` : ""}`, description: "Tap to open your envelope ✨ खाम खोल्न थिच्नुहोस्। A special wish is waiting inside." };
   return lang === "ne"
     ? { title: `${e} ${g.title.ne}${to ? `, ${to}` : ""}!${from ? ` ${from} बाट एउटा सानो उपहार` : ""}`, description: "खाम खोल्न थिच्नुहोस् ✨ भित्र तपाईंका लागि एउटा विशेष सन्देश पर्खिरहेको छ।" }
     : { title: `${e} ${g.title.en}${to ? `, ${to}` : ""}!${from ? ` A little surprise from ${from}` : ""}`, description: "Tap to open your envelope ✨ A special wish is waiting inside." };
@@ -139,6 +146,13 @@ export function caption(g: Greeting, kind: CaptionKind, lang: GreetingLang, o: {
   if (kind === "personal") return `Wishing you and your family a very happy ${ev}${guest ? `, ${guest}` : ""}! I made a little interactive card for you — just tap the link and open the envelope (no app or sign-in needed): ${o.link}${o.founder ? "\n\nI've been building this small UK site (in2min2.com) for family invitations and greetings — hope this card brings a smile!" : ""}`;
   if (kind === "group") return `Wishing everyone a joyful and peaceful ${ev}! I made a little interactive greeting card for the group — tap the link to open the envelope (no app or login needed): ${o.link}${o.founder ? "\n\nI've been building this small UK site (in2min2.com) for family invitations and greetings — hope this card brings a smile!" : ""}`;
   return `Happy ${ev}!\n\nI made this little card because I wanted grandparents and grandchildren, in the UK and in Nepal, to be able to share a celebration on one link — no app, no sign-in. Open the envelope: ${o.link}\n\nIf you'd like to make one for your own family event, it takes about two minutes. Tell me what you think below.\n\n${g.tags.join(" ")}`;
+}
+
+/** English and Nepali in one message: the link appears once, at the end of the English part. */
+export function captionBoth(g: Greeting, kind: CaptionKind, o: { link: string; guest?: string; founder?: boolean }): string {
+  const en = caption(g, kind, "en", o);
+  const ne = caption(g, kind, "ne", { ...o, link: "§LINK§" }).replace(/\s*[:：]\s*§LINK§/, "।").replace("§LINK§", "");
+  return `${en}\n\n${ne}`;
 }
 
 // The envelope's own words for a greeting, so nothing on it says "invited".

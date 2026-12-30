@@ -26,10 +26,10 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/g/[
   const { slug, who } = await params;
   const g = greetingOf(slug);
   if (!g) return { title: "in2min2", robots: { index: false, follow: false } };
-  const { from, to, lang } = readGreeting(slug, who, await searchParams);
-  const words = greetingPreview(g, from, lang, to);
-  const url = greetingLink(g, { from, to, lang });
-  const image = { url: `https://in2min2.com/greetings/${g.slug}${lang === "ne" ? "-ne" : ""}-og.jpg`, width: 1200, height: 630, alt: `${g.title[lang]}: a greeting card on a closed envelope` };
+  const { from, to, lang, dual } = readGreeting(slug, who, await searchParams);
+  const words = greetingPreview(g, from, lang, to, dual);
+  const url = greetingLink(g, { from, to, lang, dual });
+  const image = { url: `https://in2min2.com/greetings/${g.slug}${dual ? "-both" : lang === "ne" ? "-ne" : ""}-og.jpg`, width: 1200, height: 630, alt: `${g.title[lang]}: a greeting card on a closed envelope` };
   return {
     title: { absolute: words.title },
     description: words.description,
@@ -43,8 +43,8 @@ export default async function Greeting({ params, searchParams }: PageProps<"/g/[
   const { slug, who } = await params;
   const g = greetingOf(slug);
   if (!g) notFound();
-  const { from, to, lang } = readGreeting(slug, who, await searchParams);
-  const data = { ...toViewData(greetingDraft(g, { from, to, lang })), greeting: greetingWords(g, lang), hideBranding: true };
+  const { from, to, lang, dual } = readGreeting(slug, who, await searchParams);
+  const data = { ...toViewData(greetingDraft(g, { from, to, lang, dual })), greeting: greetingWords(g, lang), hideBranding: true };
   const p = data.palette;
   const id = `g/${g.slug}`;
   return (

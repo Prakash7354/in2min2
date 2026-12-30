@@ -18,9 +18,9 @@ export default async function GreetingOg({ params, searchParams }: PageProps<"/g
   const g = greetingOf(slug);
   if (!g) notFound();
   const q = await searchParams;
-  const lang = greetingLang(typeof q.lang === "string" ? q.lang : undefined);
+  const ql = typeof q.lang === "string" ? q.lang : undefined, lang = greetingLang(ql), dual = ql === "both";
   const words = greetingWords(g, lang);
-  const draft = greetingDraft(g, { from: "", to: "", lang });
+  const draft = greetingDraft(g, { from: "", to: "", lang, dual });
   const data = { ...toViewData(draft), greeting: words };
   const t = designTone(data);
   const display = TEXT_STYLES.find((s) => s.key === draft.textStyle)?.display;
@@ -31,7 +31,7 @@ export default async function GreetingOg({ params, searchParams }: PageProps<"/g
       </div>
       <div style={{ position: "absolute", left: 540, top: 100, width: 480, height: 430, display: "grid", alignContent: "center", gap: 18, color: "#fdf6e3" }}>
         <div style={{ fontFamily: "Georgia, serif", fontSize: 20, letterSpacing: lang === "ne" ? 0 : ".22em", textTransform: lang === "ne" ? "none" : "uppercase", color: "#e8c774" }}>{words.kicker}</div>
-        <div style={{ fontFamily: display, fontSize: lang === "ne" ? 62 : 76, lineHeight: 1.08, fontWeight: 400, textShadow: "0 2px 18px rgba(0,0,0,.45)" }}>{g.title[lang]}</div>
+        <div style={{ fontFamily: display, fontSize: lang === "ne" ? 62 : 76, lineHeight: 1.08, fontWeight: 400, textShadow: "0 2px 18px rgba(0,0,0,.45)" }}>{g.title[lang]}{dual && <div style={{ fontFamily: "var(--f-noto-serif-deva), serif", fontSize: 40, lineHeight: 1.3, marginTop: 6, color: "#f0e6cf" }} lang="ne">{g.title.ne}</div>}</div>
         <div style={{ fontFamily: "Georgia, serif", fontSize: 24, lineHeight: 1.35, color: "#f0e6cf" }}>{lang === "ne" ? "खाम खोल्न थिच्नुहोस्" : "Tap to open the envelope"}</div>
       </div>
     </div>

@@ -10,13 +10,13 @@ mkdirSync("public/greetings", { recursive: true });
 mkdirSync("clips/.og", { recursive: true });
 const b = await browser(1200, 630);
 await b.send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
-for (const slug of slugs) for (const lang of ["en", "ne"]) {
-  await b.open(`/g/${slug}/og${lang === "ne" ? "?lang=ne" : ""}`, 6500);
+for (const slug of slugs) for (const lang of ["en", "ne", "both"]) {
+  await b.open(`/g/${slug}/og${lang === "en" ? "" : `?lang=${lang}`}`, 6500);
   await b.run(`document.head.append(Object.assign(document.createElement("style"), { textContent: "body{margin:0!important}" }))`);
   await sleep(600);
   const png = `clips/.og/${slug}-${lang}.png`;
   await b.shot(png);
-  const out = `public/greetings/${slug}${lang === "ne" ? "-ne" : ""}-og.jpg`;
+  const out = `public/greetings/${slug}${lang === "en" ? "" : `-${lang}`}-og.jpg`;
   const r = spawnSync(FFMPEG, ["-v", "error", "-y", "-i", png, "-vf", "scale=1200:630", "-q:v", "3", "-pix_fmt", "yuvj420p", out], { stdio: "inherit" });
   if (r.status !== 0) throw new Error("ffmpeg failed");
   const kb = Math.round(statSync(out).size / 1024);
