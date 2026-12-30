@@ -14,8 +14,8 @@ import { greetingDraft, greetingLink, greetingOf, greetingPreview, greetingWords
 import { toViewData } from "@/lib/draft";
 
 const FOOTER = {
-  en: { words: "Made with in2min2 · Make a free greeting or invitation in 2 minutes →" },
-  ne: { words: "in2min2 बाट बनाइएको · 2 मिनेटमै निःशुल्क शुभकामना कार्ड वा निमन्त्रणा बनाउनुहोस् →" },
+  en: { made: "Made with in2min2", cta: "Make your own free invitation or card →" },
+  ne: { made: "in2min2 बाट बनाइएको", cta: "आफ्नै निःशुल्क निमन्त्रणा वा कार्ड बनाउनुहोस् →" },
 };
 
 function serverNow(): number {
@@ -57,8 +57,9 @@ export default async function Greeting({ params, searchParams }: PageProps<"/g/[
       </div>
       {g.fireworks && <FireworksShow label={lang === "ne" ? "आतिशबाजी फेरि हेर्नुहोस्" : undefined} />}
       {/* The only mention of in2min2 on the page, and a quiet one (owner's brief, 30 Dec 2026). */}
-      <p className="px-4 py-8 text-center text-sm">
-        <Link href="/?ref=greeting#invitations" className="underline-offset-4 hover:underline" style={{ color: p.muted }}>{FOOTER[lang].words}</Link>
+      <p className="m-0 grid justify-items-center gap-1 px-4 py-8 text-center text-sm" style={{ color: p.muted }}>
+        <span className="opacity-80">{FOOTER[lang].made}</span>
+        <Link href="/?ref=greeting#invitations" className="font-semibold underline underline-offset-4" style={{ color: p.accent }}>{FOOTER[lang].cta}</Link>
       </p>
     </main>
   );
