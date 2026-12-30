@@ -24,6 +24,26 @@ export default async function GreetingOg({ params, searchParams }: PageProps<"/g
   const data = { ...toViewData(draft), greeting: words };
   const t = designTone(data);
   const display = TEXT_STYLES.find((s) => s.key === draft.textStyle)?.display;
+  // Fireworks greetings get a wide banner (made for Facebook's link card, 31 Dec 2026): the night sky with the gold fireworks and
+  // ribbons across the whole width, the wish in large gold lettering in the middle, and a line that says to open it.
+  if (g.fireworks) {
+    const gold = { backgroundImage: "linear-gradient(180deg, #FFF1C2 0%, #E8C26A 55%, #C99A3A 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } as const;
+    const fadeDown = "linear-gradient(180deg, #000 55%, transparent 100%)";
+    const fadeUp = "linear-gradient(0deg, #000 55%, transparent 100%)";
+    return (
+      <div className={eventFontVariables} lang={lang} style={{ width: 1200, height: 630, overflow: "hidden", position: "relative", background: "radial-gradient(ellipse at 50% 48%, #1b2f8f 0%, #0d1850 55%, #050a24 100%)" }}>
+        <div style={{ position: "absolute", inset: "0 0 auto 0", height: 360, backgroundImage: "url(/art/frames/ny-champagne-top.webp)", backgroundSize: "1200px auto", backgroundPosition: "top center", backgroundRepeat: "no-repeat", WebkitMaskImage: fadeDown, maskImage: fadeDown }} />
+        <div style={{ position: "absolute", inset: "auto 0 0 0", height: 300, backgroundImage: "url(/art/frames/ny-champagne-bottom.webp)", backgroundSize: "1200px auto", backgroundPosition: "bottom center", backgroundRepeat: "no-repeat", WebkitMaskImage: fadeUp, maskImage: fadeUp }} />
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 46% 40% at 50% 50%, rgba(5,10,36,.82) 0%, rgba(5,10,36,.55) 60%, transparent 100%)" }} />
+        <div style={{ position: "absolute", left: 120, right: 120, top: 110, bottom: 110, display: "grid", alignContent: "center", justifyItems: "center", textAlign: "center", gap: 6 }}>
+          <div style={{ fontFamily: "Georgia, serif", fontSize: 18, letterSpacing: lang === "ne" ? 0 : ".3em", textTransform: lang === "ne" ? "none" : "uppercase", color: "#F1D28A" }}>{dual ? "A greeting for you" : words.kicker}</div>
+          <div style={{ fontFamily: display, fontSize: lang === "ne" ? 84 : 112, lineHeight: 1.2, fontWeight: 400, whiteSpace: "nowrap", paddingBlock: 8, ...gold }}>{g.title[lang]}</div>
+          {dual && <div style={{ fontFamily: "var(--f-noto-serif-deva), serif", fontSize: 44, lineHeight: 1.5, color: "#F4D98F", textShadow: "0 2px 14px rgba(0,0,0,.6)" }} lang="ne">{g.title.ne}</div>}
+          <div style={{ marginTop: 10, fontFamily: "Georgia, serif", fontSize: 23, color: "#f6ecd2", textShadow: "0 2px 10px rgba(0,0,0,.7)" }}>{lang === "ne" ? "खाम खोल्न थिच्नुहोस् ✨" : dual ? "Tap to open your envelope ✨ खाम खोल्न थिच्नुहोस्" : "Tap to open your envelope ✨"}</div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={eventFontVariables} lang={lang} style={{ width: 1200, height: 630, overflow: "hidden", position: "relative", background: `radial-gradient(circle at 30% 50%, ${t.glow}, ${t.deep} 80%)` }}>
       <div style={{ position: "absolute", left: 190, top: 100, width: 300, height: 430, overflow: "hidden", borderRadius: 12, boxShadow: "0 18px 50px rgba(0,0,0,.55)" }}>
