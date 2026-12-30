@@ -81,11 +81,12 @@ export function greetingDraft(g: Greeting, o: { from: string; to: string; lang: 
 }
 
 // The words for the Open Graph tags (what WhatsApp, Viber, Facebook and iMessage show). Trust first: no sales words in the title.
-export function greetingPreview(g: Greeting, from: string, lang: GreetingLang): { title: string; description: string } {
+// The title is the wish itself, so the preview reads as a greeting and makes them want to tap (owner, 30 Dec 2026: it only said "Tamu Lhosar").
+export function greetingPreview(g: Greeting, from: string, lang: GreetingLang, to = ""): { title: string; description: string } {
   const who = from || (lang === "ne" ? "एक साथी" : "a friend");
   return lang === "ne"
-    ? { title: `${g.name.ne} — ${who} बाट`, description: `${who} बाट पठाइएको ${g.name.ne} को शुभकामना खाम खोल्न थिच्नुहोस्। ब्राउजरमै खुल्छ — कुनै एप वा साइन इन चाहिँदैन।` }
-    : { title: `${g.name.en} — from ${who}`, description: `Tap to open your envelope and read a ${g.name.en} message from ${who}. Opens in your browser — no app or sign-in needed.` };
+    ? { title: `${g.title.ne}${to ? `, ${to}` : ""}! 💌 ${who} बाट तपाईंका लागि`, description: `तपाईंका लागि सानो शुभकामना कार्ड तयार छ। खाम खोल्न थिच्नुहोस्। ब्राउजरमै खुल्छ, कुनै एप वा साइन इन चाहिँदैन।` }
+    : { title: `${g.title.en}${to ? `, ${to}` : ""}! 💌 A little greeting from ${who}`, description: `Tap to open your envelope and read your wish. It opens right in your browser, with no app or sign-in.` };
 }
 
 // Ready-made captions (owner's brief, 30 Dec 2026). No prices and no sales pitch in the message itself.

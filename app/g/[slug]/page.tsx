@@ -28,7 +28,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/g/[
   if (!g) return { title: "in2min2", robots: { index: false, follow: false } };
   const q = await searchParams;
   const from = cleanName(one(q.from)), to = cleanName(one(q.to)), lang = greetingLang(one(q.lang));
-  const words = greetingPreview(g, from, lang);
+  const words = greetingPreview(g, from, lang, to);
   const link = new URLSearchParams({ ...(from ? { from } : {}), ...(to ? { to } : {}), ...(lang === "ne" ? { lang } : {}) }).toString();
   const url = `https://in2min2.com/g/${slug}${link ? `?${link}` : ""}`;
   const image = { url: `https://in2min2.com/greetings/${slug}${lang === "ne" ? "-ne" : ""}-og.jpg`, width: 1200, height: 630, alt: `${g.title[lang]}: a greeting card on a closed envelope` };
