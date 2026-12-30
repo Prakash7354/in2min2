@@ -1294,3 +1294,9 @@ body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bo
 .s-gframe-small:has(.ev-root[data-border="frame_jw_peacock"]) > *, .s-gframe-small:has(.ev-root[data-border="frame_jw_morganite"]) > *, .s-gframe-small:has(.ev-root[data-border="frame_jw_aqua"]) > *, .s-gframe-small:has(.ev-root[data-border="frame_jw_moonstone"]) > * { width: calc(100% * 20 / 28.5); margin-inline: auto; }
 .s-gframe-small:has(.ev-root[data-border="frame_jw_ruby"]) > * { width: calc(100% * 20 / 27.4); margin-inline: auto; }
 .s-gframe-small:has(.ev-root[data-border="frame_jw_emerald"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_himalaya"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_citrine"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_snowflake"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_peacock"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_morganite"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_aqua"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_moonstone"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_ruby"]) { background: transparent; box-shadow: none; }
+
+/* The shelf names the kind of event above the design (30 Dec 2026), so a card is found by "New year" or "Christmas", not only by its design */
+.s-shelfname { display: grid; align-content: start; gap: 3px; -webkit-line-clamp: unset; min-height: 4.6em; }
+.s-shelfname small { font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--g-accent); opacity: 0.95; }
+.s-shelfname .s-shelfdesign { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.s-shelfitem[aria-pressed="true"] .s-shelfname small { color: #7a4f00; }

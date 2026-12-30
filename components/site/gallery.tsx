@@ -114,7 +114,10 @@ export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; 
             onClick={() => pick(i.id)} aria-label={[i.name, tagOf(i.id)].filter(Boolean).join(", ")}>
             <span className="s-shelftile" style={toneVars(i.tone)}><NearScreen>{i.node}</NearScreen></span>
             {designTag(i.id) && <span className="s-ribbon" data-tag={designTag(i.id)}><b>{tagOf(i.id)}</b></span>}
-            <span className="s-shelfname" style={toneVars(i.tone)}>{i.name.includes(" · ") ? i.name.split(" · ")[1] : i.name}</span>
+            <span className="s-shelfname" style={toneVars(i.tone)}>
+              {i.name.includes(" · ") && <small>{i.pill}</small>}
+              <span className="s-shelfdesign">{i.name.includes(" · ") ? i.name.split(" · ")[1] : i.name}</span>
+            </span>
           </button>
         ))}
       </div>
@@ -133,7 +136,14 @@ function onePerBorder(list: GalleryItem[]): GalleryItem[] {
     const was = designTag(list[j]!.id) === "New", now = designTag(it.id) === "New";
     if (now || !was) best.set(b, i);
   });
-  return list.filter((_, i) => [...best.values()].includes(i));
+  const keep = new Set(best.values());
+  // ...but never lose a whole kind of event (a kind whose every design shares a border with another keeps its best one)
+  for (const type of new Set(list.map((x) => x.type))) {
+    if ([...keep].some((i) => list[i]!.type === type)) continue;
+    const idx = list.map((x, i) => (x.type === type ? i : -1)).filter((i) => i >= 0);
+    keep.add(idx.find((i) => designTag(list[i]!.id) === "New") ?? idx[idx.length - 1]!);
+  }
+  return list.filter((_, i) => keep.has(i));
 }
 
 // A shelf picture is drawn only when it is about to be seen (24 Dec 2026): each card brings its own big
