@@ -1287,3 +1287,10 @@ body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bo
 .s-jewels .s-gframe { width: 100%; }
 .s-jewels { align-items: flex-start; }
 .s-jewels .s-btn { padding: 8px 14px; font-size: 0.9rem; }
+
+/* Shelf thumbnails of the tall corner jewels (30 Dec 2026): the card is drawn at its real shape (the same as the stage: 9 : 32, 28.5 or 27.4)
+   and fitted to the tile's height, so the photo never sits over the title; the plate colour shows either side. */
+.s-gframe-small:has(.ev-root[data-border="frame_jw_emerald"]) > *, .s-gframe-small:has(.ev-root[data-border="frame_jw_himalaya"]) > *, .s-gframe-small:has(.ev-root[data-border="frame_jw_citrine"]) > *, .s-gframe-small:has(.ev-root[data-border="frame_jw_snowflake"]) > * { width: calc(100% * 20 / 32); margin-inline: auto; }
+.s-gframe-small:has(.ev-root[data-border="frame_jw_peacock"]) > *, .s-gframe-small:has(.ev-root[data-border="frame_jw_morganite"]) > *, .s-gframe-small:has(.ev-root[data-border="frame_jw_aqua"]) > *, .s-gframe-small:has(.ev-root[data-border="frame_jw_moonstone"]) > * { width: calc(100% * 20 / 28.5); margin-inline: auto; }
+.s-gframe-small:has(.ev-root[data-border="frame_jw_ruby"]) > * { width: calc(100% * 20 / 27.4); margin-inline: auto; }
+.s-gframe-small:has(.ev-root[data-border="frame_jw_emerald"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_himalaya"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_citrine"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_snowflake"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_peacock"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_morganite"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_aqua"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_moonstone"]), .s-gframe-small:has(.ev-root[data-border="frame_jw_ruby"]) { background: transparent; box-shadow: none; }
