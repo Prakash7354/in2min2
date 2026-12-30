@@ -61,9 +61,26 @@ export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; 
     return () => { window.clearTimeout(first); window.removeEventListener("hashchange", on); };
   }, [fromHash]);
 
-  const shelf = items.filter((i) => familyOf(i.type) === family)
+  const familyItems = items.filter((i) => familyOf(i.type) === family)
     .sort((a, b) => FAMILIES.find((f) => f.id === family)!.kinds.indexOf(a.type) - FAMILIES.find((f) => f.id === family)!.kinds.indexOf(b.type));
-  const stage = shelf.find((i) => i.id === pickedId) ?? shelf[0];
+  // The shelf never shows the same border twice (owner, 30 Dec 2026): of the designs that share one, the newest stays
+  // (one tagged New first, then the later in the list). A hash link or a pick can still put a hidden one on the stage.
+  const shelf = onePerBorder(familyItems);
+  const stage = familyItems.find((i) => i.id === pickedId) ?? shelf[0];
+
+  // On a laptop the shelf is two rows that scroll sideways: the arrows move it eight columns at a time.
+  const shelfRef = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState({ left: false, right: false });
+  const measure = useCallback(() => {
+    const el = shelfRef.current;
+    if (el) setMore({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  }, []);
+  useEffect(() => {
+    const t = window.setTimeout(measure, 0);
+    window.addEventListener("resize", measure);
+    return () => { window.clearTimeout(t); window.removeEventListener("resize", measure); };
+  }, [measure, family]);
+  const slide = (dir: 1 | -1) => shelfRef.current?.scrollBy({ left: dir * shelfRef.current.clientWidth * 0.9, behavior: "smooth" });
 
   // A tap on the shelf brings the stage back into view if it has been scrolled past (on phones it always has).
   const pick = (id: string) => {
@@ -88,7 +105,10 @@ export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; 
 
       {stage && <Stage key={stage.id} item={stage} w={w} lang={lang} />}
 
-      <div className="s-shelf" role="group" aria-label={w.more}>
+      <div className="s-shelfwrap">
+      {more.left && <button type="button" className="s-shelfarrow" data-side="left" aria-label="←" onClick={() => slide(-1)}>‹</button>}
+      {more.right && <button type="button" className="s-shelfarrow" data-side="right" aria-label="→" onClick={() => slide(1)}>›</button>}
+      <div className="s-shelf" role="group" aria-label={w.more} ref={shelfRef} onScroll={measure}>
         {shelf.map((i) => (
           <button key={i.id} type="button" className="s-shelfitem" aria-pressed={i.id === stage?.id}
             onClick={() => pick(i.id)} aria-label={[i.name, tagOf(i.id)].filter(Boolean).join(", ")}>
@@ -98,8 +118,22 @@ export function Gallery({ items, madeAt, lang = "en" }: { items: GalleryItem[]; 
           </button>
         ))}
       </div>
+      </div>
     </div>
   );
+}
+
+// Keeps one design for each border: the one tagged New, else the later one; the others drop out and the order is kept.
+function onePerBorder(list: GalleryItem[]): GalleryItem[] {
+  const best = new Map<string, number>();
+  list.forEach((it, i) => {
+    const b = it.data.border;
+    const j = best.get(b);
+    if (j === undefined) { best.set(b, i); return; }
+    const was = designTag(list[j]!.id) === "New", now = designTag(it.id) === "New";
+    if (now || !was) best.set(b, i);
+  });
+  return list.filter((_, i) => [...best.values()].includes(i));
 }
 
 // A shelf picture is drawn only when it is about to be seen (24 Dec 2026): each card brings its own big
