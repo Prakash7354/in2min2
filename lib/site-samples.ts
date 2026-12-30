@@ -123,6 +123,18 @@ const wedding = (names: string, cover: string, venueName: string, body: string, 
   title: names, stars: { relation: "The couple", names }, cover, moreCovers: [], coverFit: "fill", venueName, parents: [], languages: ["en"],
   photoRing: "sparkle", body, ...more,
 });
+// The sample card of each set 10 frame (30 Dec 2026): made-up events, no people and no photo, so they read for everyone. The owner
+// checks the seasonal wording. Used by the studio (frameDraft) and, through BIRTHDAY_CARDS, by the gallery.
+const FRAME_WORDS: Record<string, { title: string; venue: string; time: string; body: string }> = {
+  lunar: { title: "Lunar New Year Celebration", venue: "Community Hall", time: "18:00", body: "Join us for a feast, music and good wishes for the year ahead." },
+  valentine: { title: "Valentine’s Supper", venue: "The Rose Room", time: "19:00", body: "Join us for a special evening of good food and good company." },
+  springbouquet: { title: "Mother’s Day Afternoon Tea", venue: "The Garden Room", time: "15:00", body: "Join us for tea, cake and flowers to say thank you." },
+  daffodil: { title: "Spring Family Lunch", venue: "The Old Rectory", time: "13:00", body: "Come for a long, happy lunch in the spring sunshine." },
+  vaisakhi: { title: "Vaisakhi Celebration", venue: "Community Hall", time: "12:00", body: "Join us for music, dance and a shared meal to welcome the harvest." },
+  eid: { title: "Eid Gathering", venue: "Hartley Hall", time: "13:00", body: "Join us to share good food and good company." },
+  nowruz: { title: "Nowruz Celebration", venue: "Community Hall", time: "17:00", body: "Join us to welcome the spring and the new year." },
+  frangipani: { title: "Summer Garden Party", venue: "The Orangery", time: "16:00", body: "Join us for food, music and a warm evening together." },
+};
 const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   "wedding-champagne": wedding("Charlotte & William", "/site/w-mist-s.webp", "Ashdown Manor, Forest Row", "Together with our families, we invite you to celebrate our wedding."),
   // The other full frames in the gallery (28 Dec 2026): each its own people and a picture from the site's own set.
@@ -186,6 +198,9 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
 };
 
 // A gallery card (app/new/kinds.ts `Design`): the kind's sample wearing that design's complete look, as the builder starts it.
+for (const [id, w] of Object.entries(FRAME_WORDS)) {
+  BIRTHDAY_CARDS[`${FRAME_SETS[id as FrameId].sample}-frame-${id}`] = { title: w.title, stars: { relation: "", names: "" }, cover: null, moreCovers: [], venueName: w.venue, startTime: w.time, parents: [], languages: ["en"], body: w.body };
+}
 export function designSample(id: string): EventViewData | null {
   const d = designDraft(id);
   return d ? showcase(toViewData(d)) : null;
@@ -239,7 +254,8 @@ function frameDraft(id: FrameId): Draft {
     christmas: { title: "Christmas lunch", venueName: "The Old Rectory", startTime: "13:00", copy: { card_headline: "Christmas lunch", card_invite_body: "Come and share a warm, festive day with us." } },
     memorial: { stars: { relation: "", names: "" }, title: "Remembering with love", venueName: "Community hall", startTime: "14:00", copy: { card_headline: "Remembering with love", card_invite_body: "Please join us to remember and celebrate a life well loved." } },
   };
-  const o = by[f.sample] ?? by.wedding;
+  const w = FRAME_WORDS[id];
+  const o = w ? { title: w.title, stars: { relation: "", names: "" }, venueName: w.venue, startTime: w.time, parents: [], languages: ["en" as const], copy: { card_headline: w.title, card_invite_body: w.body } } : by[f.sample] ?? by.wedding;
   return applyLook(draftOf(f.sample, { cover: null, moreCovers: [], ...o }, 33), frameLook(id));
 }
 

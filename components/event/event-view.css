@@ -4015,6 +4015,8 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border^="frame_"] { --bt: 0.2; --bb: 0.3; --wr-min: 2.58; --wr-gap: 0.12; --wr-gap-hero: 0.18; }
 /* these three pictures have a bigger garland and bow at the top (their pieces are cut lower), so the words start lower */
 .ev-root:is([data-border="frame_champagne"], [data-border="frame_marigold"], [data-border="frame_gurans"]) { --bt: 0.37; }
+/* Set 10 (30 Dec 2026): these four have a taller bow and garland, so the words start lower */
+.ev-root:is([data-border="frame_valentine"], [data-border="frame_vaisakhi"], [data-border="frame_eid"], [data-border="frame_nowruz"]) { --bt: 0.27; }
 .ev-root[data-border^="frame_"] :is(.ev-cardInner, .ev-heroBody) { min-height: calc(var(--wr-w) * var(--wr-min)); align-content: start; }
 .ev-root[data-border^="frame_"] :is(.ev-cardInner, .ev-heroBody) > :is(.ev-dateBlock, .ev-when, .ev-where, .ev-replyBy, .ev-btn, .ev-count) { max-width: calc(var(--wr-w) * 0.42); justify-self: center; }
 /* the reply-by line sits where the leaves reach furthest in, so it is narrower and finer than the rest */

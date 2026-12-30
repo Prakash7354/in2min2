@@ -11,7 +11,7 @@ import sharp from "sharp";
 
 const SRC = "images/recraft-drafts/suites/";
 const OUT = process.env.OUT ?? "public/art/frames/";
-const NAMES = { F01: "dahlia", F02: "blush", F03: "champagne", F04: "marigold", F05: "gurans", F06: "sunflower", F07: "poinsettia", F08: "hydrangea", F09: "lily", F10: "jasmine", F11: "peachlily", F12: "blossom", F13: "peony" };
+const NAMES = { F01: "dahlia", F02: "blush", F03: "champagne", F04: "marigold", F05: "gurans", F06: "sunflower", F07: "poinsettia", F08: "hydrangea", F09: "lily", F10: "jasmine", F11: "peachlily", F12: "blossom", F13: "peony", F14: "lunar", F15: "valentine", F16: "springbouquet", F17: "daffodil", F18: "vaisakhi", F19: "eid", F20: "nowruz", F21: "frangipani" };
 const OUT_W = 1200;                                // saved width: the card is at most 560 px wide, so sharp on a phone
 const PAPER = 244;                                 // the pictures' paper is about this bright; soft edges have it taken out
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -75,12 +75,31 @@ for (const id of process.argv.slice(2)) {
     for (let x = 0; x < SW && !any; x += 2) if (alpha[y * SW + x] > 30) any = true;
     if (any) run = 0; else { if (run === 0) start = y; run++; if (run > best.len) best = { len: run, start }; }
   }
-  if (best.len < 8) { console.error(id, "no empty row found between 35 % and 60 %"); continue; }
+  // Set 10 (30 Dec 2026): these pictures were drawn with the side vines running most of the way round, so no row is empty. Then the
+  // cut goes where there is least drawn (between 40 % and 56 %) and each piece fades out over its last 6 % so the vines dissolve
+  // instead of ending in a hard slice.
+  let fade = 0;
+  if (best.len < 8) {
+    let least = Infinity, row = Math.floor(SH * 0.48);
+    for (let y = Math.floor(SH * 0.40); y < Math.floor(SH * 0.56); y++) {
+      let ink = 0;
+      for (let x = 0; x < SW; x += 2) if (alpha[y * SW + x] > 30) ink++;
+      if (ink < least) { least = ink; row = y; }
+    }
+    best = { len: 9, start: row - 4 };
+    fade = Math.round(SH * 0.06);
+    console.log(id, "no empty row: cut at the row with least drawn", row, `(${(row / SH * 100).toFixed(1)} %), fade ${fade} rows`);
+  }
   // the same row (44 %) for every design when it is empty there, so all designs share one layout; otherwise the middle of the gap
   const SAME = Math.round(SH * 0.44);
   const cutY = SAME >= best.start + 2 && SAME <= best.start + best.len - 2 ? SAME : best.start + Math.floor(best.len / 2);
   console.log(id, `${SW}x${SH}`, "empty rows", best.start, "to", best.start + best.len, "(", (best.len / SH * 100).toFixed(1), "% of the height ), cut at", cutY, `(${(cutY / SH * 100).toFixed(1)} %)`);
   const baked = await bake(alpha, raw, SW, SH);
+  if (fade) for (let y = Math.max(0, cutY - fade); y < Math.min(SH, cutY + fade); y++) {
+    const t = Math.min(1, Math.abs(y - cutY) / fade);   // 0 at the cut, 1 at the end of the fade
+    const f = 1 - t; const keep = 1 - f * f * (3 - 2 * f);   // smooth: nothing left at the cut
+    for (let x = 0; x < SW; x++) baked[(y * SW + x) * 4 + 3] = Math.round(baked[(y * SW + x) * 4 + 3] * keep);
+  }
   for (const [piece, y0, y1] of [["top", 0, cutY], ["bottom", cutY, SH]]) {
     const h = y1 - y0;
     const outH = Math.round(h * (OUT_W / SW));
