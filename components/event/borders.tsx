@@ -472,7 +472,7 @@ function PaperFrame({ id }: { id: FrameId }) {
   const set: FrameSet = FRAME_SETS[id];
   const [th, bh] = set.cut ?? FRAME_CUT;
   // the edge: scallop is four rows of half-circles (as before); every other style is one box drawn by CSS (.ev-pfEdge-*)
-  const vars = { "--wr-c": set.ink, "--pf-top": `url(/art/frames/frame-${id}-top.webp)`, "--pf-bottom": `url(/art/frames/frame-${id}-bottom.webp)`, "--pf-th": `${th}`, "--pf-bh": `${bh}`, "--pf-mid": `url(/art/frames/frame-${id}-mid.webp)`, "--pf-mh": `${set.mid ?? 0}`, "--jw-rail": `url(/art/frames/frame-${id}-rail.webp)` } as React.CSSProperties;
+  const vars = { "--wr-c": set.ink, "--pf-top": `url(/art/frames/frame-${id}-top.webp)`, "--pf-bottom": `url(/art/frames/frame-${id}-bottom.webp)`, "--pf-th": `${th}`, "--pf-bh": `${bh}`, "--pf-mid": `url(/art/frames/frame-${id}-mid.webp)`, "--pf-mh": `${set.mid ?? 0}`, "--jw-rail": `url(/art/frames/frame-${id}-rail.webp)`, "--jw-rl": `${set.rail?.l ?? 9.295}%`, "--jw-rw": `${set.rail?.w ?? 3.846}%`, "--jw-rt": `${set.rail?.t ?? 0.7163}` } as React.CSSProperties;
   return (
     <>
       {set.edge === "none" ? null : set.edge === "scallop" ? (

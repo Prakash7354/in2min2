@@ -132,6 +132,12 @@ const BIRTHDAY_CARDS: Record<string, Partial<Draft> & { body?: string }> = {
   // The jewel frames (29 Dec 2026): an evening wedding on black velvet, and a red-and-gold wedding on ruby.
   "wedding-frame-jw_pearl": wedding("Isabelle & Julian", "/site/pt-wedding-arch-s.webp", "The Grand Ballroom, Ashdown Manor", "Together with our families, we invite you to an evening of dinner, music and dancing to celebrate our wedding."),
   "wedding-frame-jw_ruby": wedding("Simran & Rohan", "/site/pt-wedding-panjabi-s.webp", "Kingsway Banqueting Hall", "Together with our families, we invite you to celebrate our wedding."),
+  // Set 8 jewel frames (30 Dec 2026): each on the kind of event it suits.
+  "wedding-frame-jw_kundan": wedding("Anjali & Dev", "/site/pt-wedding-marigold-s.webp", "The Royal Orchid, Harrow", "Together with our families, we invite you to celebrate our wedding."),
+  "engagement-frame-jw_peacock": wedding("Meera & Kiran", "/site/pt-engagement-rings-s.webp", "The Jade Pavilion, Wembley", "We said yes! Please join us as we celebrate our engagement."),
+  "new-year-frame-jw_deco": { title: "New Year’s Eve Gala", cover: "/site/pt-newyear-s.webp", moreCovers: [], coverFit: "fill", venueName: "The Grand Ballroom, Mayfair", languages: ["en"], body: "Dinner, dancing and champagne at midnight. Black tie, and all your sparkle." },
+  "anniversary-frame-jw_diamond": wedding("Ruth & David", "/site/pt-anniversary-walk-s.webp", "The Garden Room, Oakwell", "Twenty-five years of love. Please join us for dinner and a toast.", { milestone: "25th" }),
+  "birthday-frame-jw_morganite": birthday("Maya’s 30th birthday", "Maya", "30th", "/site/pt-birthday-30-close-s.webp", "The Rooftop Lounge, Soho", "Maya is turning 30! Come for cocktails, music and cake."),
   "wedding-frame-jasmine": wedding("Zara & Idris", "/site/pt-wedding-emerald-s.webp", "Lakeside Pavilion, Windermere", "Join us for the ceremony, a long dinner and an evening of dancing."),
   "engagement-frame-blossom": wedding("Isla & Noah", "/site/pt-engagement-rings-s.webp", "The Orangery, Kew", "We said yes! Come and celebrate our engagement with us."),
   "anniversary-frame-peachlily": wedding("Margaret & Frank", "/site/pt-anniversary-walk-s.webp", "The Garden Room, Oakwell", "Forty years together. Please join us for lunch, cake and a few stories.", { milestone: "40th" }),

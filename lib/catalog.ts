@@ -117,7 +117,13 @@ for (const t of EVENT_TYPES) { const kept = t.borders.filter((b) => !isRetired(b
 // jewelled corners) and `edge: "none"` (no fine line round the card: the jewellery is the frame).
 export type FrameEdge = "scallop" | "line" | "double" | "wave" | "diamonds" | "beads" | "notch" | "none";
 export type FrameSet = { name: string; line: string; edge: FrameEdge; ink: string; kinds: string[]; palette: string; text: string; sample: string; lightOnly?: boolean; cut?: [number, number];
-  darkOnly?: boolean; backdrop?: string; desc?: string; jewel?: "rails" | "corners"; mid?: number };
+  darkOnly?: boolean; backdrop?: string; desc?: string; jewel?: "rails" | "corners"; mid?: number;
+  // "rails" designs: where the repeating rail sits, as a percentage of the card's width from the left edge (`l`), its width (`w`) and
+  // how many card-widths down from the top it starts (`t`); the pearl frame's own are the defaults.
+  rail?: { l: number; w: number; t: number };
+  // Coloured jewels (emerald, sapphire, peacock...) only go with some velvets: the satin and patterned backgrounds listed here, and no other
+  // picture-border background. White jewels have no list (every deep colour suits them).
+  onBackdrops?: string[] };
 const GOLD = "#C9A24A", SILVER = "#A9AEB5", BLUE_SILVER = "#9DB0C6";
 export const FRAME_SETS = {
   dahlia: { name: "Dahlia frame", line: "Burgundy paper dahlias and white anemones, a bow at the top and at the foot", edge: "scallop", ink: GOLD, kinds: ["wedding", "engagement", "anniversary", "birthday"], palette: "crimson_dahlia", text: "copperplate", sample: "wedding", lightOnly: true },
@@ -136,6 +142,13 @@ export const FRAME_SETS = {
   // Jewels on velvet (29 Dec 2026): deep colours only.
   jw_pearl: { name: "Pearl and crystal frame", line: "A gold beaded frame with a crystal brooch, champagne satin bows and pearl vines", desc: "a crystal brooch and satin bows across the top, pearl vines half way down both sides and a bow with a pearl drop at the foot, joined by a fine beaded gold frame; white jewels, so it suits deep velvets and light paper alike", edge: "none", ink: GOLD, kinds: ["wedding", "engagement", "anniversary", "new-year", "corporate", "birthday"], palette: "onyx_pearl", text: "gold_foil", sample: "wedding", backdrop: "sat_onyx", jewel: "rails", cut: [865, 518], mid: 923 },
   jw_ruby: { name: "Ruby and pearl corners", line: "Gold filigree with rubies, pearls, diamonds and a satin bow", desc: "a jewelled corner in the top left and another in the bottom right, with rubies, pearls, diamonds and a burgundy satin bow; deep colours only", edge: "none", ink: GOLD, kinds: ["wedding", "engagement", "anniversary", "christmas", "birthday", "new-year"], palette: "ruby_foil", text: "gold_foil", sample: "wedding", darkOnly: true, backdrop: "sat_ruby", jewel: "corners", cut: [1490, 1605] },
+  // Set 8 (30 Dec 2026, owner's Nano Banana pictures J02-J14 in images/borders/suites/; scripts/art/jewel-set.mjs "s8-J02" ...). The black
+  // ones are cut by their own brightness (no Recraft), so they sit on any deep velvet; the coloured jewels keep to the velvets that suit them.
+  jw_deco: { name: "Art Deco diamond frame", line: "Fans of baguette diamonds and a pear drop on a beaded platinum frame", desc: "diamond fans in the corners and a pear-shaped drop at the top and foot, deco diamond medallions half way down both sides, joined by a beaded platinum frame; white jewels, so every deep colour suits it", edge: "none", ink: SILVER, kinds: ["new-year", "corporate", "anniversary", "wedding", "engagement", "birthday", "party"], palette: "onyx_pearl", text: "gold_foil", sample: "new-year", darkOnly: true, backdrop: "sat_onyx", jewel: "rails", cut: [538, 441], mid: 538, rail: { l: 9.29, w: 4.01, t: 0.4439 } },
+  jw_kundan: { name: "Kundan polki frame", line: "Gold kundan with rubies, emeralds and pearls, and a long pearl strand", desc: "a kundan medallion with ruby and emerald drops at the top, jewelled corners, kundan pendants half way down both sides and a pearl strand all the way round; rubies, emeralds and pearls, so it suits deep colours", edge: "none", ink: GOLD, kinds: ["wedding", "engagement", "anniversary", "pasni", "bratabandha", "ceremony", "community"], palette: "onyx_pearl", text: "gold_foil", sample: "wedding", darkOnly: true, backdrop: "sat_onyx", jewel: "rails", cut: [615, 480], mid: 596, rail: { l: 9.54, w: 3.37, t: 0.508 } },
+  jw_diamond: { name: "Diamond line frame", line: "A single line of diamonds with leaf-cut diamond points", desc: "a slim line of round diamonds all the way round, with leaf-cut diamonds at the corners, the middle and a drop at the foot; the quietest of the jewel frames, and white jewels, so every deep colour suits it", edge: "none", ink: SILVER, kinds: ["anniversary", "wedding", "engagement", "corporate", "new-year", "birthday", "party"], palette: "onyx_pearl", text: "gold_foil", sample: "anniversary", darkOnly: true, backdrop: "sat_onyx", jewel: "rails", cut: [452, 441], mid: 212, rail: { l: 9.7, w: 3.04, t: 0.3718 } },
+  jw_peacock: { name: "Peacock feather corners", line: "Gold filigree with peacock feathers, diamonds and pearls", desc: "a peacock-feather corner in the top left and another in the bottom right, in gold filigree with teal and blue feathers, diamonds and pearls; it suits black, emerald, teal, sapphire and jade", edge: "none", ink: GOLD, kinds: ["engagement", "wedding", "anniversary", "ceremony", "community", "mela", "birthday", "party"], palette: "peacock_foil", text: "gold_foil", sample: "engagement", darkOnly: true, backdrop: "sat_peacock", jewel: "corners", cut: [1171, 1183], onBackdrops: ["sat_onyx", "sat_peacock", "sat_emerald", "sat_sapphire", "sat_jade", "sat_amethyst", "star_sapphire", "quilt_emerald"] },
+  jw_morganite: { name: "Rose-gold morganite corners", line: "Rose gold with pink morganite, diamonds, pearls and a blush satin bow", desc: "a corner in the top left and another in the bottom right, in rose-gold filigree with pink morganite, diamonds, pearls and a blush satin bow; it suits black, plum and black cherry", edge: "none", ink: "#D9A79A", kinds: ["birthday", "engagement", "wedding", "anniversary", "party", "naming", "ceremony"], palette: "rosegold_foil", text: "gold_foil", sample: "birthday", darkOnly: true, backdrop: "sat_onyx", jewel: "corners", cut: [1082, 1060], onBackdrops: ["sat_onyx", "sat_plum", "sat_cherry", "star_plum", "sat_amethyst"] },
 } satisfies Record<string, FrameSet>;
 export type FrameId = keyof typeof FRAME_SETS;
 export const FRAME_IDS = Object.keys(FRAME_SETS) as FrameId[];
@@ -457,6 +470,11 @@ export const PALETTES: Palette[] = [
     party: ["#F1D28A", "#D9B35A", "#FFF8E6", "#7FD1C0", "#E58A6B", "#FFD9A8"] },
   { key: "copper_foil", tag: "new", name: "Copper & Gold", family: "Luxe", dark: true, bg: "#7A4129", bg2: "#84492F", wash: "glow", main: "#F6DDA6", onMain: "#3A1D10", accent: "#EBC27A", onAccent: "#3A1D10", soft: "#5E3120", ink: "#FFF6EA", muted: "#EBD3C2",
     party: ["#F6DDA6", "#EBC27A", "#FFF6EA", "#E58A6B", "#B5532F", "#FFD9A8"] },
+  // Peacock and Rose gold (30 Dec 2026): for the set 8 jewel frames.
+  { key: "peacock_foil", tag: "new", name: "Peacock & Gold", family: "Luxe", dark: true, bg: "#0B4F52", bg2: "#0E6064", wash: "glow", main: "#F1D28A", onMain: "#062E30", accent: "#D9B35A", onAccent: "#062E30", soft: "#073A3C", ink: "#FFF8E6", muted: "#CBE6E3",
+    party: ["#F1D28A", "#D9B35A", "#FFF8E6", "#3FC1B5", "#2E5DB0", "#FFD9A8"] },
+  { key: "rosegold_foil", tag: "new", name: "Rose gold & Black", family: "Luxe", dark: true, bg: "#14090C", bg2: "#2A1519", wash: "glow", main: "#F0C9BC", onMain: "#2A1015", accent: "#D9A79A", onAccent: "#2A1015", soft: "#1E0F13", ink: "#FFF3EE", muted: "#E2C3BA",
+    party: ["#F0C9BC", "#D9A79A", "#FFF3EE", "#E58AA5", "#8A3A50", "#F7DCCF"] },
   // Onyx & Pearl (29 Dec 2026): black velvet with champagne gold and pearl white, for the jewel frames.
   { key: "onyx_pearl", tag: "new", name: "Onyx & Pearl", family: "Luxe", dark: true, bg: "#0B0B0C", bg2: "#1B1A1A", wash: "glow", main: "#E9D5A6", onMain: "#1A1408", accent: "#D4B97A", onAccent: "#1A1408", soft: "#151414", ink: "#FBF6EA", muted: "#CFC6B2",
     party: ["#E9D5A6", "#D4B97A", "#FBF6EA", "#9A9A9A", "#3A3A3A", "#F1E4C4"] },
@@ -1029,6 +1047,7 @@ export const BACKDROPS: Backdrop[] = [
   { key: "sat_jade", group: "satin", name: "Satin jade", css: satin("#04201B", "#0D3F36", "#17594D", "#247262"), dark: true, palette: "jade_foil" },
   { key: "sat_copper", group: "satin", name: "Satin copper", css: satin("#2A1209", "#512818", "#7A4129", "#8E5236"), dark: true, palette: "copper_foil" },
   { key: "sat_onyx", group: "satin", name: "Satin onyx", css: satin("#000000", "#050505", "#0E0E0E", "#262626"), dark: true, palette: "onyx_pearl" },
+  { key: "sat_peacock", group: "satin", name: "Satin peacock", css: satin("#021A1C", "#06383C", "#0B4F52", "#1B8A88"), dark: true, palette: "peacock_foil" },
   { key: "sat_cherry", group: "satin", name: "Satin black cherry", css: satin("#0A0302", "#1A0804", "#2B0F0A", "#5A2216"), dark: true, palette: "cherry_foil" },
   { key: "sat_champagne", group: "satin", name: "Satin champagne", css: satin("#C9A55B", "#E3CB92", "#F1DFB0", "#FFF4D6", "", true), dark: false, palette: "starlight_champagne" },
   { key: "sat_blush", group: "satin", name: "Satin blush pearl", css: satin("#D7AFA6", "#EACBC3", "#F5E1DB", "#FFF6F2", "", true), dark: false, palette: "starlight_blush" },
@@ -1064,6 +1083,8 @@ export const PICTURE_BACKDROP_GROUPS: BackdropGroup[] = ["vintage", "formal", "g
 const goesWith = (border: string, b: Backdrop): boolean => {
   if (!isStationery(border)) return true;
   if (!PICTURE_BACKDROP_GROUPS.includes(b.group) || b.frame) return false;
+  const only = (FRAME_SETS[border.replace(/^frame_/, "") as FrameId] as FrameSet | undefined)?.onBackdrops;   // coloured jewels: only the velvets that suit them
+  if (only && !only.includes(b.key)) return false;
   return lightOnly(border) ? !b.dark : darkOnly(border) ? b.dark : true;
 };
 export const backdropFits = (border: string, b: Backdrop | null | undefined): b is Backdrop => !!b && goesWith(border, b);

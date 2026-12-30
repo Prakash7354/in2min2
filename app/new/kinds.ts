@@ -895,6 +895,12 @@ const FIRST_DESIGNS: Design[] = [
   // The two jewel frames (29 Dec 2026) sit near the front of the weddings shelf: luxury is what they show (owner).
   D("wedding-frame-jw_pearl", "wedding", frameLook("jw_pearl"), FRAME_SETS.jw_pearl.name),
   D("wedding-frame-jw_ruby", "wedding", frameLook("jw_ruby"), FRAME_SETS.jw_ruby.name),
+  // Set 8 (30 Dec 2026): each shown on the kind of event it suits best (`sample` in FRAME_SETS), the kundan frame first.
+  D("wedding-frame-jw_kundan", "wedding", frameLook("jw_kundan"), FRAME_SETS.jw_kundan.name),
+  D("engagement-frame-jw_peacock", "engagement", frameLook("jw_peacock"), FRAME_SETS.jw_peacock.name),
+  D("new-year-frame-jw_deco", "new-year", frameLook("jw_deco"), FRAME_SETS.jw_deco.name),
+  D("anniversary-frame-jw_diamond", "anniversary", frameLook("jw_diamond"), FRAME_SETS.jw_diamond.name),
+  D("birthday-frame-jw_morganite", "birthday", frameLook("jw_morganite"), FRAME_SETS.jw_morganite.name),
   D("wedding-crimson-dahlia", "wedding", CRIMSON_DAHLIA),
   D("wedding-blue-garden", "wedding", BLUE_GARDEN),
   D("wedding-emerald", "wedding", EMERALD),

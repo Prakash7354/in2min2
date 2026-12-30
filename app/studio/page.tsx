@@ -175,7 +175,7 @@ export default function Studio() {
         <Section key={id} title={`Studio · Full frame · ${FRAME_SETS[id].name} (edge: ${FRAME_SETS[id].edge})`} note={FRAME_SETS[id].line + "."} cases={DAHLIA} kind={`frame-${id}`} />
       ))}
       {FRAME_IDS.filter((id) => (FRAME_SETS[id] as FrameSet).jewel).map((id) => (
-        <Section key={id} title={`Studio · Jewels · ${FRAME_SETS[id].name}`} note={FRAME_SETS[id].line + ". The cards after the first five show the same design on each velvet and, where the jewels are white, on light paper too."} cases={[...DAHLIA, ...VELVETS, ...((FRAME_SETS[id] as FrameSet).darkOnly ? [] : LIGHT_PAPER)]} kind={`frame-${id}`} />
+        <Section key={id} title={`Studio · Jewels · ${FRAME_SETS[id].name}`} note={FRAME_SETS[id].line + ". The cards after the first five show the same design on each velvet and, where the jewels are white, on light paper too."} cases={[...DAHLIA, ...VELVETS.filter((c) => !(FRAME_SETS[id] as FrameSet).onBackdrops || (FRAME_SETS[id] as FrameSet).onBackdrops!.includes(c.change.backdrop ?? "")), ...((FRAME_SETS[id] as FrameSet).darkOnly ? [] : LIGHT_PAPER)]} kind={`frame-${id}`} />
       ))}
     </main>
   );
