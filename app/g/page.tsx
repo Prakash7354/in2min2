@@ -8,6 +8,6 @@ import { GREETINGS } from "@/lib/greetings";
 export const metadata: Metadata = { title: "Send a greeting · in2min2", robots: { index: false, follow: false } };
 
 export default function GreetingsPage() {
-  const list = GREETINGS.map((g) => ({ slug: g.slug, name: g.name, date: g.date }));
+  const list = GREETINGS.map((g) => ({ slug: g.slug, name: g.menu ? { en: g.menu, ne: g.menu } : g.name, date: g.date }));
   return <GreetingMaker greetings={list} />;
 }

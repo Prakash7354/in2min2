@@ -114,7 +114,7 @@ const XMAS = (key: string, name: string, palette: string, border: BorderKey): Lo
 const CHRISTMAS_LOOKS = [XMAS("own", "Christmas bow", "christmas_ivory", "christmas_bow"), XMAS("christmas_lights", "Christmas lights", "emerald_gold", "christmas_lights"), XMAS("winter_watercolour", "Winter watercolour", "christmas_ivory", "winter_watercolour")];
 // New Year: the kind's own look stays first; the owner's two pictures follow it.
 const NY = (key: string, name: string, border: BorderKey): Look => ({ key, name, palette: "new_year_navy", border, textStyle: "contemporary", template: "festive", photoStyle: "arch" });
-const NEW_YEAR_LOOKS = [NY("own", "New Year night", "night_fireworks"), NY("champagne_fireworks", "Champagne fireworks", "champagne_fireworks"), NY("colour_fireworks", "Colour fireworks", "colour_fireworks")];
+export const NEW_YEAR_LOOKS = [NY("own", "New Year night", "night_fireworks"), NY("champagne_fireworks", "Champagne fireworks", "champagne_fireworks"), NY("colour_fireworks", "Colour fireworks", "colour_fireworks")];
 // Four painted on cream (16 Dec 2026), from the owner's pictures; no default changed.
 const CREAM = (key: BorderKey, name: string, palette: string, textStyle: Look["textStyle"]): Look => ({ key, name, palette, border: key, textStyle, template: "classic", photoStyle: "arch" });
 export const BIRTHDAY_CAKE = CREAM("birthday_cake", "Birthday cake", "lilac_gold", "party_script");

@@ -3,7 +3,7 @@
 // /g/{slug}?from=Name&to=Name is drawn from it, /g makes the link and the captions, and the preview picture for WhatsApp is
 // public/greetings/{slug}-og.jpg (scripts/dev/make-greeting-og.mjs). The owner reads all wording, and the Nepali, before it is used.
 
-import { applyLook, frameLook, TAMANG_LHOSAR, TAMU_LHOSAR, type Look } from "@/app/new/kinds";
+import { applyLook, frameLook, NEW_YEAR_LOOKS, TAMANG_LHOSAR, TAMU_LHOSAR, type Look } from "@/app/new/kinds";
 import { applyType, newDraft, type Draft } from "@/lib/draft";
 
 export type GreetingLang = "en" | "ne";
@@ -20,6 +20,8 @@ export type Greeting = {
   label: Words;            // what the envelope says it is
   tags: string[];          // hashtags for a social post, at most six
   note?: string;           // for the owner: what to check
+  menu?: string;           // how the maker lists it, when two occasions share a name
+  emoji?: string;          // the one after the wish in the link preview (default the envelope)
 };
 
 export const GREETINGS: Greeting[] = [
@@ -36,7 +38,18 @@ export const GREETINGS: Greeting[] = [
     note: "Tamu (Gurung) art only; never mix with Tamang. The owner's hashtags had a year (2083): left out because the Tamu year is not the Bikram year.",
   },
   {
-    slug: "new-year-2027", kind: "new-year", look: frameLook("jw_deco"), date: "2027-01-01",
+    slug: "happy-new-year", kind: "new-year", look: NEW_YEAR_LOOKS[1], date: "2027-01-01", menu: "Happy New Year (fireworks)", emoji: "🎆",
+    name: { en: "New Year", ne: "नयाँ वर्ष" },
+    title: { en: "Happy New Year", ne: "नयाँ वर्षको हार्दिक शुभकामना" },
+    message: {
+      en: "Wishing you a happy and healthy New Year.",
+      ne: "नयाँ वर्षमा सुस्वास्थ्य, शान्ति र खुसी मिलोस्।",
+    },
+    label: { en: "New Year greeting", ne: "नयाँ वर्षको शुभकामना" },
+    tags: ["#HappyNewYear", "#NewYear", "#FamilyCelebrations", "#in2min2"],
+  },
+  {
+    slug: "new-year-2027", menu: "New Year 2027 (black and diamonds)", kind: "new-year", look: frameLook("jw_deco"), date: "2027-01-01",
     name: { en: "New Year", ne: "नयाँ वर्ष" },
     title: { en: "Happy New Year 2027", ne: "नयाँ वर्ष 2027 को शुभकामना" },
     message: {
@@ -81,12 +94,12 @@ export function greetingDraft(g: Greeting, o: { from: string; to: string; lang: 
 }
 
 // The words for the Open Graph tags (what WhatsApp, Viber, Facebook and iMessage show). Trust first: no sales words in the title.
-// The title is the wish itself, so the preview reads as a greeting and makes them want to tap (owner, 30 Dec 2026: it only said "Tamu Lhosar").
+// Short and sweet (owner, 30 Dec 2026): the wish in the title, three words under it.
 export function greetingPreview(g: Greeting, from: string, lang: GreetingLang, to = ""): { title: string; description: string } {
-  const who = from || (lang === "ne" ? "एक साथी" : "a friend");
+  const e = g.emoji ?? "💌";
   return lang === "ne"
-    ? { title: `${g.title.ne}${to ? `, ${to}` : ""}! 💌 ${who} बाट तपाईंका लागि`, description: `तपाईंका लागि सानो शुभकामना कार्ड तयार छ। खाम खोल्न थिच्नुहोस्। ब्राउजरमै खुल्छ, कुनै एप वा साइन इन चाहिँदैन।` }
-    : { title: `${g.title.en}${to ? `, ${to}` : ""}! 💌 A little greeting from ${who}`, description: `Tap to open your envelope and read your wish. It opens right in your browser, with no app or sign-in.` };
+    ? { title: `${g.title.ne}${to ? `, ${to}` : ""}! ${e}${from ? ` ${from} बाट` : ""}`, description: "खाम खोल्न थिच्नुहोस्।" }
+    : { title: `${g.title.en}${to ? `, ${to}` : ""}! ${e}${from ? ` From ${from}` : ""}`, description: "Tap to open your card." };
 }
 
 // Ready-made captions (owner's brief, 30 Dec 2026). No prices and no sales pitch in the message itself.
