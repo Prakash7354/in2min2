@@ -945,7 +945,7 @@
 
 /* ── Printed programme section (11 Dec 2026): the real card, three groups of pages ── */
 /* Folded cards lying on a linen table (13 Dec 2026). Still, no animation. */
-.s-pp { display: grid; grid-template-columns: 1fr 1.14fr; gap: 44px; align-items: center; margin: 40px 0 8px; padding: 56px 44px 34px; border-radius: 22px; background: url(/site/paper-linen.webp) top center / 1360px auto repeat; box-shadow: inset 0 0 90px rgba(70, 52, 30, 0.18); }
+.s-pp { display: grid; grid-template-columns: 1fr 1.14fr; gap: 44px; align-items: center; margin: 40px 0 8px; padding: 56px 44px 34px; border-radius: 22px; background: #e9e0cf; /* the linen picture arrives once the block is near (NearSection) */ box-shadow: inset 0 0 90px rgba(70, 52, 30, 0.18); }
 .s-pp-col { display: flex; flex-direction: column; }
 .s-pp-closed { display: grid; grid-template-columns: repeat(100, 1fr); align-items: start; }
 .s-pp-card { position: relative; isolation: isolate; grid-row: 1; background: #fffdf9; box-shadow: 0 1px 1px rgba(50, 35, 15, 0.28), 2px 3px 6px rgba(50, 35, 15, 0.2), 14px 22px 34px -10px rgba(50, 35, 15, 0.42); }
@@ -1300,3 +1300,7 @@ body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bo
 .s-shelfname small { font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--g-accent); opacity: 0.95; }
 .s-shelfname .s-shelfdesign { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .s-shelfitem[aria-pressed="true"] .s-shelfname small { color: #7a4f00; }
+
+/* The printed-card section sits far down the page: skip drawing it (and fetching its linen picture) until it is near (30 Dec 2026) */
+.s-pp { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+.s-pp[data-near] { background: url(/site/paper-linen.webp) top center / 1360px auto repeat; }

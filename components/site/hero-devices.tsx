@@ -50,6 +50,9 @@ export function HeroDevices({ shows, now, tvVars, lang = "en", children }: { sho
     }, EVERY);
     return () => window.clearInterval(t);
   }, [held, seen, shows.length]);
+  // Only the card on show, the next one and the one just left are drawn: each brings its own big border art, so drawing all six at
+  // once cost about 1.5 MB on a phone (30 Dec 2026).
+  const drawn = (i: number) => i === at || i === (at + 1) % shows.length || i === at - 1;
   const pos = (i: number) => (i === at ? "on" : i === (at - 1 + shows.length) % shows.length ? "gone" : "next");
   return (
     <div className="s-wrap s-herogrid">
@@ -85,7 +88,7 @@ export function HeroDevices({ shows, now, tvVars, lang = "en", children }: { sho
               <div className="s-phonescreen s-phonefit">
                 {shows.map((s, i) => (
                   <div key={s.key} className="s-slide" data-pos={pos(i)} style={{ background: s.card.palette.bg }}>
-                    <Fit><EventView data={s.card} view="card" now={now} thumb /></Fit>
+                    {drawn(i) && <Fit><EventView data={s.card} view="card" now={now} thumb /></Fit>}
                   </div>
                 ))}
                 {/* the invitation here is the short card: the message, the second language and the reply-by line are left for the full page (CSS: .s-herophone) */}

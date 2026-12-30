@@ -4,6 +4,7 @@
 // (components/programme/card.tsx) filled with a sample wedding, so they never
 // drift from what a host really gets. Made at build time, no scripts.
 
+import { NearSection } from "@/components/site/near-section";
 import type { CSSProperties } from "react";
 import { programmePages, ProgrammeSheet } from "@/components/programme/card";
 import AppLink from "@/components/site/app-link";
@@ -59,7 +60,7 @@ export function PrintedSection({ lang = "en" }: { lang?: Lang }) {
         <h2 className="s-h2">{w.h2}</h2>
         <p className="s-lead">{w.lead}</p>
 
-        <div className="s-pp" role="img" aria-label={w.img}>
+        <NearSection className="s-pp" role="img" aria-label={w.img}>
           <div className="s-pp-col">
             <div className="s-pp-closed">
               <div className="s-pp-card s-pp-front">{doc(<ProgrammeSheet s={front} style={style} />)}</div>
@@ -74,7 +75,7 @@ export function PrintedSection({ lang = "en" }: { lang?: Lang }) {
             </div>
             <p className="s-pp-label">{w.inside}</p>
           </div>
-        </div>
+        </NearSection>
         <p className="s-pp-cap">{w.cap}</p>
 
         <div className="s-pp-points">
