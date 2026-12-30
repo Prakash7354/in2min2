@@ -65,3 +65,4 @@ Short. "Come and explore: in2min2.com". Four or five hashtags. "in2min2" in smal
 - `scripts/dev/make-guest-list.mjs` and `scripts/dev/make-showcase.mjs`: the guest list and "Which one is yours?" videos.
 - Sample dates are moved at least ten weeks ahead by the studio page, whatever the sample says.
 - The next pack, ready and waiting to be booked: [social-pack-2027-01.md](social-pack-2027-01.md).
+- Pack 3 (7 Feb to 2 Mar 2027) is planned, with eight different looks: [social-pack-2027-02-plan.md](social-pack-2027-02-plan.md). Nothing recorded or booked.
