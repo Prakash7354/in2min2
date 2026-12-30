@@ -368,9 +368,9 @@ function PhotoBox({ d, className, fx }: { d: EventViewData; className: string; f
   const layer = (src: string) => (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element -- a local data: URL while drafting; stored photos when published */}
-      {whole && <img src={src} alt="" aria-hidden="true" className={s.photoBlur} />}
+      {whole && <img src={src} alt="" aria-hidden="true" className={s.photoBlur} loading="lazy" decoding="async" />}
       {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
-      <img src={src} alt="" className={s.photoImg} />
+      <img src={src} alt="" className={s.photoImg} loading="lazy" decoding="async" />
     </>
   );
   const vars = { "--cycle": `${n * SHOW_SECONDS[d.heroMotion]}s`, "--base": `ev-${d.heroMotion}base-${n}` } as CSSProperties;
@@ -400,7 +400,7 @@ function Still({ src }: { src?: string }) {
   return (
     <div className={s.photo}>
       {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
-      {src && <img src={src} alt="" className={s.photoImg} />}
+      {src && <img src={src} alt="" className={s.photoImg} loading="lazy" decoding="async" />}
     </div>
   );
 }
@@ -446,7 +446,7 @@ function Ring({ d, children }: { d: EventViewData; children: ReactNode }) {
       {!wreath && <RingFx ring={ring} />}
       {children}
       {/* eslint-disable-next-line @next/next/no-img-element -- our own art, already sized */}
-      {wreath && <img src={wreath.art} alt="" className={s.wreath} />}
+      {wreath && <img src={wreath.art} alt="" className={s.wreath} loading="lazy" decoding="async" />}
     </div>
   );
 }
