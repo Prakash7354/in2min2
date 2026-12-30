@@ -4063,6 +4063,13 @@ button.ev-btn { cursor: pointer; }
 .ev-root[data-border="frame_jw_himalaya"] { --bt: 0.75; --bb: 0.75; --wr-min: 2.6; }
 .ev-root[data-border="frame_jw_peacock"] { --bt: 0.5; --bb: 0.6; --wr-min: 2.2; }
 .ev-root[data-border="frame_jw_morganite"] { --bt: 0.5; --bb: 0.6; --wr-min: 2.2; }
+.ev-root[data-border="frame_jw_laurel"] { --bt: 0.5; --bb: 0.5; --side: 15cqi; }
+.ev-root[data-border="frame_jw_amethyst"] { --bt: 0.62; --bb: 0.52; --side: 15cqi; }
+.ev-root[data-border="frame_jw_blossom"] { --bt: 0.54; --bb: 0.5; --side: 15cqi; }
+.ev-root[data-border="frame_jw_citrine"] { --bt: 0.8; --bb: 0.8; --wr-min: 2.6; }
+.ev-root[data-border="frame_jw_snowflake"] { --bt: 0.93; --bb: 0.93; --wr-min: 2.8; }
+.ev-root[data-border="frame_jw_aqua"] { --bt: 0.5; --bb: 0.6; --wr-min: 2.2; }
+.ev-root[data-border="frame_jw_moonstone"] { --bt: 0.5; --bb: 0.6; --wr-min: 2.2; }
 .ev-root[data-border="frame_jw_ruby"] { --bt: 0.5; --bb: 0.6; --wr-min: 2.2; }   /* the reply button stays above the ribbon of the bottom corner */
 /* The fine edge round the card, in the design's own ink (--wr-c). Scallop is above; these are the other six, all safe and quiet:
    line, double line, a luxury notched (chamfered) double frame, a wave, a line with small diamonds, and a row of beads. */

@@ -48,8 +48,8 @@
 /* the ruby corners' bottom ribbon rides higher up the card, so this one needs a little more height for the reply button to clear it */
 .s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_ruby"]) { aspect-ratio: 9 / 27.4; }
 /* the four-corner jewel designs keep a corner at each end, so their card needs more height for a photo and the words between */
-.s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_emerald"]), .s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_himalaya"]) { aspect-ratio: 9 / 32; }
-.s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_peacock"]), .s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_morganite"]) { aspect-ratio: 9 / 28.5; }
+.s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_emerald"]), .s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_himalaya"]), .s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_citrine"]), .s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_snowflake"]) { aspect-ratio: 9 / 32; }
+.s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_peacock"]), .s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_morganite"]), .s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_aqua"]), .s-p3screen .s-gframe:has(.ev-root[data-border="frame_jw_moonstone"]) { aspect-ratio: 9 / 28.5; }
 /* the floodlit stadium paints its own night sky, so the strip by the camera matches it */
 .s-p3screen:has(.ev-root[data-border="stadium_lights"]) { background: #0b1a38; }
 .s-p3glare { position: absolute; top: -10%; bottom: -10%; left: 0; width: 55%; pointer-events: none; transform: translateX(-160%) skewX(-18deg);

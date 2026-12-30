@@ -20,6 +20,7 @@ import sharp from "sharp";
 
 const SRC = "images/recraft-drafts/jewel/";
 const S8 = "images/borders/suites/";
+const R9 = "images/recraft-drafts/jewel/";
 const OUT = process.env.OUT ?? "public/art/frames/";
 const OUT_W = 1200;
 const Q = +(process.env.Q ?? 72), AQ = +(process.env.AQ ?? 80);   // webp quality and alpha quality: 72 and 80 look the same as 82 and 90 at card size and are about a fifth lighter
@@ -49,6 +50,17 @@ const DESIGNS = {
   "s8-J14": { src: "images/recraft-drafts/jewel/s8-J14.jpeg", cut: "images/recraft-drafts/jewel/s8-J14-no-bg.webp", id: "jw_himalaya", pieces: [["top", 0, 930], ["bottom", 2290, 3219]] },
   "s8-J12": { src: S8 + "J12.jpeg", cutless: true, id: "jw_peacock", crop: [60, 60, 1470, 2660], split: true },
   "s8-J13": { src: S8 + "J13.jpeg", cutless: true, id: "jw_morganite", crop: [8, 8, 1520, 2712], split: true },
+  // Set 9 (30 Dec 2026; J15-J21 in images/borders/suites/, Recraft cut-outs saved as images/recraft-drafts/jewel/s9-J##-no-bg.webp)
+  "s9-J15": { src: R9 + "s9-J15.jpeg", cut: R9 + "s9-J15-no-bg.webp", id: "jw_laurel",
+    pieces: [["top", 0, 566], ["mid", 1330, 1890], ["bottom", 2680, 3219]], rail: { x0: 116, x1: 160, from: 560, rows: 223 } },
+  "s9-J16": { src: R9 + "s9-J16.jpeg", cut: R9 + "s9-J16-no-bg.webp", id: "jw_amethyst",
+    pieces: [["top", 0, 736], ["mid", 1250, 1900], ["bottom", 2640, 3219]], rail: { x0: 134, x1: 170, from: 730, rows: 120 } },
+  "s9-J17": { src: R9 + "s9-J17.jpeg", cut: R9 + "s9-J17-no-bg.webp", id: "jw_citrine", pieces: [["top", 0, 950], ["bottom", 2290, 3219]] },
+  "s9-J18": { src: S8 + "J18.jpeg", cutless: true, id: "jw_aqua", crop: [72, 72, 1456, 2646], split: true },
+  "s9-J19": { src: S8 + "J19.jpeg", cutless: true, id: "jw_moonstone", crop: [8, 8, 1520, 2712], split: true },
+  "s9-J20": { src: R9 + "s9-J20.jpeg", cut: R9 + "s9-J20-no-bg.webp", id: "jw_snowflake", pieces: [["top", 0, 1120], ["bottom", 2100, 3219]] },
+  "s9-J21": { src: R9 + "s9-J21.jpeg", cut: R9 + "s9-J21-no-bg.webp", id: "jw_blossom",
+    pieces: [["top", 0, 616], ["mid", 1340, 1860], ["bottom", 2680, 3219]], rail: { x0: 113, x1: 154, from: 610, rows: 120 } },
 };
 
 async function bake(alpha, raw, SW, SH) {

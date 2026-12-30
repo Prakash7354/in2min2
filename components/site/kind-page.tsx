@@ -55,7 +55,7 @@ export function kindMetadata(lang: Lang, type: string): Metadata {
 const shared = (lang: Lang) => (q: string) => homeQuestions(lang)[QUESTIONS.findIndex((x) => x.q === q)]!;
 // When the page was made (at build time), for the samples' dates.
 // How tall each jewel card needs to be (the same as the home gallery's stage): corner designs need more room.
-const JEWEL_HEIGHT: Record<string, number> = { jw_emerald: 32, jw_himalaya: 32, jw_peacock: 28.5, jw_morganite: 28.5, jw_ruby: 27.4 };
+const JEWEL_HEIGHT: Record<string, number> = { jw_emerald: 32, jw_himalaya: 32, jw_peacock: 28.5, jw_morganite: 28.5, jw_ruby: 27.4, jw_citrine: 32, jw_snowflake: 32, jw_aqua: 28.5, jw_moonstone: 28.5 };
 function madeAt(): number {
   return Date.now();
 }
