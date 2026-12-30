@@ -92,6 +92,7 @@ export type EventViewData = {
   sign?: SignOff;
   typeKey: string;
   typeLabel: string;
+  greeting?: { label: string; kicker: string; tap: string }; // set only by the greeting pages (lib/greetings.ts): the envelope's label ("Tamu Lhosar greeting"), the line above the card and the "tap to open" words
   scale: Scale;
   sensitive: boolean;
   title: string;
@@ -338,7 +339,8 @@ const KIND_WORDS: Record<string, string> = {
   anniversary: "Anniversary", bratabandha: "Bratabandha", reunion: "Reunion", mela: "Mela", sport: "Tournament",
   charity: "Charity", community: "Community", christmas: "Christmas", "new-year": "New Year’s Eve", lhosar: "Lhosar",
 };
-export function envelopeLabel(d: Pick<EventViewData, "typeKey" | "sensitive">, stage: EnvelopeStage = "page"): string {
+export function envelopeLabel(d: Pick<EventViewData, "typeKey" | "sensitive" | "greeting">, stage: EnvelopeStage = "page"): string {
+  if (d.greeting) return d.greeting.label;
   const part = stage === "live" ? "Order of the day" : stage === "after" ? "With thanks" : null;
   if (d.sensitive) return part ?? "In loving memory";
   const kind = KIND_WORDS[d.typeKey];

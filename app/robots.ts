@@ -20,7 +20,7 @@ const AI_MAY_LEARN = true;
 
 const AI_SEARCH = ["OAI-SearchBot", "PerplexityBot", "Claude-SearchBot", "DuckAssistBot"];
 const AI_TRAINING = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "meta-externalagent", "Bytespider", "Amazonbot"];
-const GUEST_PAGES = [...EVENT_TYPES.map((t) => `/${t.key}/`), "/e/", "/m/", "/photographer/"];
+const GUEST_PAGES = [...EVENT_TYPES.map((t) => `/${t.key}/`), "/e/", "/m/", "/photographer/", "/g/"];
 
 export default function robots(): MetadataRoute.Robots {
   const notGuests = { allow: "/", disallow: ["/api/", "/admin", "/studio", "/tv", ...GUEST_PAGES] };

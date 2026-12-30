@@ -898,6 +898,9 @@ const FIRST_DESIGNS: Design[] = [
   // Set 8 (30 Dec 2026): each shown on the kind of event it suits best (`sample` in FRAME_SETS), the kundan frame first.
   D("wedding-frame-jw_kundan", "wedding", frameLook("jw_kundan"), FRAME_SETS.jw_kundan.name),
   D("engagement-frame-jw_peacock", "engagement", frameLook("jw_peacock"), FRAME_SETS.jw_peacock.name),
+  // New Year is fireworks first (owner, 30 Dec 2026: more atmosphere, less jewellery): the night sky (its own look) then these two, then the Art Deco jewels.
+  D("new-year-champagne-fireworks", "new-year", NEW_YEAR_LOOKS[1]),
+  D("new-year-colour-fireworks", "new-year", NEW_YEAR_LOOKS[2]),
   D("new-year-frame-jw_deco", "new-year", frameLook("jw_deco"), FRAME_SETS.jw_deco.name),
   D("anniversary-frame-jw_diamond", "anniversary", frameLook("jw_diamond"), FRAME_SETS.jw_diamond.name),
   D("birthday-frame-jw_tiara", "birthday", frameLook("jw_tiara"), FRAME_SETS.jw_tiara.name),
@@ -943,7 +946,7 @@ const ownLook = (kind: string): Look | undefined => CARD_LOOKS[kind] ?? looksFor
 const FRAME_DESIGNS: Design[] = FRAME_IDS.filter((id) => id !== "champagne" && !(FRAME_SETS[id] as FrameSet).jewel).map((id) => D(`${FRAME_SETS[id].sample}-frame-${id}`, FRAME_SETS[id].sample, frameLook(id), FRAME_SETS[id].name));
 export function designsFor(kinds: string[]): Design[] {
   // a kind keeps its own starting card unless a hand-made design already stands for it; the jewel frames are extra (30 Dec 2026: they had hidden the New Year, anniversary, corporate and party cards)
-  const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k && !d.id.includes("-frame-jw_")) || k === "christmas" || k === "engagement").map((k) => D(`${k}-own`, k, ownLook(k)!, ownLook(k)?.name));
+  const own = kinds.filter((k) => !FIRST_DESIGNS.some((d) => d.kind === k && !d.id.includes("-frame-jw_")) || k === "christmas" || k === "engagement" || k === "new-year").map((k) => D(`${k}-own`, k, ownLook(k)!, ownLook(k)?.name));
   return [...FIRST_DESIGNS, ...own, ...FRAME_DESIGNS.filter((d) => kinds.includes(d.kind))];
 }
 export function designOf(id: string | null | undefined): Design | null {

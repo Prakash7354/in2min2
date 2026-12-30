@@ -1,0 +1,110 @@
+// Seasonal greeting links (30 Dec 2026, owner's "Authentic Connection" idea, docs/PLAN-authentic-connection.md): a card with the
+// envelope and a short wish, no date to reply to, no database and no sign-in. One entry in GREETINGS is one occasion: the page
+// /g/{slug}?from=Name&to=Name is drawn from it, /g makes the link and the captions, and the preview picture for WhatsApp is
+// public/greetings/{slug}-og.jpg (scripts/dev/make-greeting-og.mjs). The owner reads all wording, and the Nepali, before it is used.
+
+import { applyLook, frameLook, TAMANG_LHOSAR, TAMU_LHOSAR, type Look } from "@/app/new/kinds";
+import { applyType, newDraft, type Draft } from "@/lib/draft";
+
+export type GreetingLang = "en" | "ne";
+type Words = Record<GreetingLang, string>;
+
+export type Greeting = {
+  slug: string;
+  kind: string;            // the event type whose colours and starting choices it wears (EVENT_TYPES key)
+  look: Look;
+  date: string;            // the day itself, YYYY-MM-DD
+  name: Words;             // the occasion in the caption: "Tamu Lhosar"
+  title: Words;            // the card's headline
+  message: Words;          // the wish on the card
+  label: Words;            // what the envelope says it is
+  tags: string[];          // hashtags for a social post, at most six
+  note?: string;           // for the owner: what to check
+};
+
+export const GREETINGS: Greeting[] = [
+  {
+    slug: "tamu-lhosar", kind: "lhosar", look: TAMU_LHOSAR, date: "2026-12-30",
+    name: { en: "Tamu Lhosar", ne: "तमु ल्होसार" },
+    title: { en: "Happy Tamu Lhosar", ne: "तमु ल्होसारको हार्दिक शुभकामना" },
+    message: {
+      en: "Wishing you and your family a joyful Tamu Lhosar. May the new year bring you good health, peace and happiness.",
+      ne: "तपाईं र तपाईंको परिवारमा तमु ल्होसारको हार्दिक मङ्गलमय शुभकामना! नयाँ वर्षले सुस्वास्थ्य, शान्ति र खुसी ल्याओस्।",
+    },
+    label: { en: "Tamu Lhosar greeting", ne: "तमु ल्होसारको शुभकामना" },
+    tags: ["#TamuLhosar", "#LhuLho", "#UKNepali", "#GurungCommunity", "#NepaliInUK", "#in2min2"],
+    note: "Tamu (Gurung) art only; never mix with Tamang. The owner's hashtags had a year (2083): left out because the Tamu year is not the Bikram year.",
+  },
+  {
+    slug: "new-year-2027", kind: "new-year", look: frameLook("jw_deco"), date: "2027-01-01",
+    name: { en: "New Year", ne: "नयाँ वर्ष" },
+    title: { en: "Happy New Year 2027", ne: "नयाँ वर्ष 2027 को शुभकामना" },
+    message: {
+      en: "Wishing you and your family a happy, healthy and peaceful 2027, with plenty of good moments together.",
+      ne: "तपाईं र तपाईंको परिवारमा नयाँ वर्ष 2027 को हार्दिक शुभकामना! यो वर्ष सुस्वास्थ्य, शान्ति र खुसीले भरिपूर्ण होस्।",
+    },
+    label: { en: "New Year greeting", ne: "नयाँ वर्षको शुभकामना" },
+    tags: ["#HappyNewYear2027", "#UKFamilies", "#FamilyCelebrations", "#DigitalInvitation", "#in2min2"],
+  },
+  {
+    slug: "sonam-lhosar", kind: "lhosar", look: TAMANG_LHOSAR, date: "2027-02-07",
+    name: { en: "Sonam Lhosar", ne: "सोनाम ल्होसार" },
+    title: { en: "Happy Sonam Lhosar", ne: "सोनाम ल्होसारको हार्दिक शुभकामना" },
+    message: {
+      en: "Wishing you and your family a happy and peaceful Sonam Lhosar. May the new year bring good health and happiness to your home.",
+      ne: "तपाईं र तपाईंको परिवारमा सोनाम ल्होसारको हार्दिक मङ्गलमय शुभकामना! नयाँ वर्षले घरमा सुस्वास्थ्य र खुसी ल्याओस्।",
+    },
+    label: { en: "Sonam Lhosar greeting", ne: "सोनाम ल्होसारको शुभकामना" },
+    tags: ["#SonamLhosar", "#GyalpoLhosar", "#UKNepali", "#NepaliCulture", "#in2min2"],
+    note: "Tamang art (Sonam Lhosar, Sun 7 Feb 2027). Hashtags had 2083 in the owner's brief: left out.",
+  },
+];
+
+export const greetingOf = (slug: string) => GREETINGS.find((g) => g.slug === slug);
+
+export const cleanName = (v: unknown, max = 40): string => (typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max) : "");
+export const greetingLang = (v: unknown): GreetingLang => (v === "ne" ? "ne" : "en");
+
+// The draft behind a greeting: the occasion's own look, an envelope, and nothing that asks for a reply.
+export function greetingDraft(g: Greeting, o: { from: string; to: string; lang: GreetingLang }): Draft {
+  const base = applyLook(applyType(newDraft(), g.kind), g.look);
+  const ne = o.lang === "ne";
+  const sign = ne ? `शुभकामनासहित, ${o.from}` : `With love, ${o.from}`;
+  return {
+    ...base,
+    title: g.name[o.lang], stars: { relation: "", names: "" }, organiserName: o.from, date: g.date, startTime: "", endTime: "", venueName: "", venueAddress: "",
+    credit: null, languages: [o.lang], cover: null, moreCovers: [], music: "", envelope: true, envFrom: o.from, envTo: o.to || (ne ? "तपाईं र तपाईंको परिवार" : "You and your family"),
+    toggles: { ...base.toggles, rsvp: false, countdown: false, schedule: false, menu: false, map_directions: false, photo_wall: false },
+    wordsBy: "host",
+    copy: { ...base.copy, card_headline: g.title[o.lang], card_invite_body: g.message[o.lang], landing_page_story: "", guest_note_box: o.from ? sign : "", post_event_thank_you: "" },
+  };
+}
+
+// The words for the Open Graph tags (what WhatsApp, Viber, Facebook and iMessage show). Trust first: no sales words in the title.
+export function greetingPreview(g: Greeting, from: string, lang: GreetingLang): { title: string; description: string } {
+  const who = from || (lang === "ne" ? "एक साथी" : "a friend");
+  return lang === "ne"
+    ? { title: `${g.name.ne} — ${who} बाट`, description: `${who} बाट पठाइएको ${g.name.ne} को शुभकामना खाम खोल्न थिच्नुहोस्। ब्राउजरमै खुल्छ — कुनै एप वा साइन इन चाहिँदैन।` }
+    : { title: `${g.name.en} — from ${who}`, description: `Tap to open your envelope and read a ${g.name.en} message from ${who}. Opens in your browser — no app or sign-in needed.` };
+}
+
+// Ready-made captions (owner's brief, 30 Dec 2026). No prices and no sales pitch in the message itself.
+export type CaptionKind = "personal" | "group" | "social";
+export function caption(g: Greeting, kind: CaptionKind, lang: GreetingLang, o: { link: string; guest?: string; founder?: boolean }): string {
+  const ev = g.name[lang], guest = o.guest?.trim();
+  if (lang === "ne") {
+    if (kind === "personal") return `${ev} को हार्दिक शुभकामना${guest ? ` ${guest} जी` : ""}! तपाईं र परिवार सबैमा सुस्वास्थ्य र खुसीको कामना। तपाईंका लागि सानो अनलाइन कार्ड बनाएको छु — कुनै एप वा साइन इन चाहिँदैन, लिङ्क थिचेर खाम खोल्नुहोला है: ${o.link}${o.founder ? "\n\nम यो सानो वेबसाइट (in2min2.com) परिवारका निमन्त्रणा र शुभकामनाका लागि बनाउँदै छु — कार्डले मुस्कान ल्याओस्!" : ""}`;
+    if (kind === "group") return `समूहका सबै जनामा ${ev} को हार्दिक मङ्गलमय शुभकामना! सबैका लागि सानो अनलाइन शुभकामना कार्ड बनाएको छु — कुनै एप वा साइन इन चाहिँदैन, लिङ्क थिचेर खाम खोल्नुहोस्: ${o.link}${o.founder ? "\n\nम यो सानो वेबसाइट (in2min2.com) परिवारका निमन्त्रणा र शुभकामनाका लागि बनाउँदै छु — कार्डले मुस्कान ल्याओस्!" : ""}`;
+    return `${ev} को हार्दिक शुभकामना!\n\nयो सानो कार्ड मैले यसैले बनाएँ कि बेलायत र नेपालमा रहेका हजुरबा-हजुरआमा र नातिनातिनाहरू एउटै लिङ्कमा उत्सव मनाउन सकून् — कुनै एप वा साइन इन चाहिँदैन। खाम खोल्नुहोस्: ${o.link}\n\nआफ्नै परिवारको कार्यक्रमका लागि बनाउन चाहनुहुन्छ भने २ मिनेट लाग्छ। तपाईंको विचार तल लेख्नुहोला।\n\n${g.tags.join(" ")}`;
+  }
+  if (kind === "personal") return `Wishing you and your family a very happy ${ev}${guest ? `, ${guest}` : ""}! I made a little interactive card for you — just tap the link and open the envelope (no app or sign-in needed): ${o.link}${o.founder ? "\n\nI've been building this small UK site (in2min2.com) for family invitations and greetings — hope this card brings a smile!" : ""}`;
+  if (kind === "group") return `Wishing everyone a joyful and peaceful ${ev}! I made a little interactive greeting card for the group — tap the link to open the envelope (no app or login needed): ${o.link}${o.founder ? "\n\nI've been building this small UK site (in2min2.com) for family invitations and greetings — hope this card brings a smile!" : ""}`;
+  return `Happy ${ev}!\n\nI made this little card because I wanted grandparents and grandchildren, in the UK and in Nepal, to be able to share a celebration on one link — no app, no sign-in. Open the envelope: ${o.link}\n\nIf you'd like to make one for your own family event, it takes about two minutes. Tell me what you think below.\n\n${g.tags.join(" ")}`;
+}
+
+// The envelope's own words for a greeting, so nothing on it says "invited".
+export const greetingWords = (g: Greeting, lang: GreetingLang) => ({
+  label: g.label[lang],
+  kicker: lang === "ne" ? "तपाईंका लागि शुभकामना" : "A greeting for you",
+  tap: lang === "ne" ? "खोल्न जहाँसुकै थिच्नुहोस्" : "Tap anywhere to open",
+});

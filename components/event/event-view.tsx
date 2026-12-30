@@ -524,7 +524,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
         <div className={s.cardInner}>
         <TopLine text={d.topLine} />
         {(d.cover || !stationery || d.photoStyle === "circle") && <Photo d={d} />}
-        <Kicker>{d.sensitive ? "In loving memory" : d.scale === "community" ? d.typeLabel : "You’re invited"}</Kicker>
+        <Kicker>{d.greeting?.kicker ?? (d.sensitive ? "In loving memory" : d.scale === "community" ? d.typeLabel : "You’re invited")}</Kicker>
         <Headline d={d} />
         <p className={s.body} data-part="message">
           {main.card_invite_body}
@@ -544,7 +544,7 @@ function Card({ d, now }: { d: EventViewData; now: number }) {
 // The top of the page. A "hero" photo runs edge to edge ABOVE the border, so
 // the border frames the words and never sits under the picture.
 function Hero({ d, children, h = "h1", over }: { d: EventViewData; children?: ReactNode; h?: "h1" | "h2"; over?: string }) {
-  const kicker = over ? over : d.sensitive ? "In loving memory" : isStationery(d.border) && d.scale !== "community" ? "You’re invited" : d.typeLabel;
+  const kicker = over ? over : d.greeting ? d.greeting.kicker : d.sensitive ? "In loving memory" : isStationery(d.border) && d.scale !== "community" ? "You’re invited" : d.typeLabel;
   // edge to edge above the border, except in a painted border, where the wide photo sits inside the frame
   const top = (d.photoStyle === "hero" || d.photoStyle === "fade" || d.photoStyle === "curve") && !isStationery(d.border);
   if (!d.cover && isStationery(d.border) && d.photoStyle !== "circle") {
@@ -701,6 +701,7 @@ const PARKING_TEXT: Record<string, string> = {
 };
 
 function WhenWhere({ d, a = false }: { d: EventViewData; a?: boolean }) {
+  if (d.greeting) return null;   // a greeting has no place to go to: the date is already on the card
   const url = d.toggles.map_directions ? directionsUrl(d) : null;
   return (
     <section className={s.section} id={a ? "where" : undefined}>

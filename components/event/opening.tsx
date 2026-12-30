@@ -282,7 +282,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
       <button ref={button} type="button" className="op-tap" onClick={open}
         aria-label={`Open the ${what.toLowerCase()}${guest ? ` for ${guest}` : ""}${fromLine ? ` from ${fromLine}` : ""}${data.music ? ", with music" : ""}`}>
         <span className="op-head" aria-hidden="true">
-          <span className="op-kicker">{kicker ?? (data.sensitive ? "Please open" : "You’re invited")}</span>
+          <span className="op-kicker">{kicker ?? data.greeting?.kicker ?? (data.sensitive ? "Please open" : "You’re invited")}</span>
           <span className="op-title" data-long={Array.from(heading).length > 34 ? "" : undefined}>{heading}</span>
         </span>
         {portrait ? (
@@ -331,7 +331,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
           <span className="op-backside">
             <span className="op-back" />
             <span className="op-card">
-              <span className="op-card-kicker">{kicker ?? (data.sensitive ? "Please join us" : "You’re invited")}</span>
+              <span className="op-card-kicker">{kicker ?? data.greeting?.kicker ?? (data.sensitive ? "Please join us" : "You’re invited")}</span>
               <span className="op-card-title">{heading}</span>
               {data.date && <span className="op-card-date">{formatDate(data.date)}</span>}
             </span>
@@ -361,7 +361,7 @@ export function Opening({ data, title, to, id, preview, embedded = false, autoOp
         </span>
         )}
         <span className="op-hint" aria-hidden="true">
-          Tap anywhere to open{data.music ? <span className="op-hint-music"> · with music ♪</span> : null}
+          {data.greeting?.tap ?? "Tap anywhere to open"}{data.music ? <span className="op-hint-music"> · with music ♪</span> : null}
         </span>
       </button>
     </div>
