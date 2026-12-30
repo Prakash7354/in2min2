@@ -15,9 +15,9 @@ import { homePath, pagePath } from "@/lib/i18n/site";
 const SITE = "https://in2min2.com";
 // When each group of pages last really changed (9 Dec 2026), for search engines' "lastmod". Be honest: change a date only when
 // that group's words change. The help and legal dates are the ones shown on those pages.
-const SITE_UPDATED = "14 December 2026";
+const SITE_UPDATED = "30 December 2026";
 const HOME_NE_UPDATED = "15 December 2026";   // the Nepali home page (/ne)
-const KINDS_NE_UPDATED = "16 December 2026";  // the Nepali event pages (/ne/wedding, /ne/birthday)
+const KINDS_NE_UPDATED = "30 December 2026";  // the Nepali event pages (/ne/wedding, /ne/birthday)
 const HI_UPDATED = "16 December 2026";        // the Hindi pages (/hi…)
 const day = (s: string) => new Date(`${s} 12:00 UTC`);
 // The help pages in every language that has them, each listing all its languages (hreflang).
