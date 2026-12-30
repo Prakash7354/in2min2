@@ -42,6 +42,11 @@ const DESIGNS = {
     pieces: [["top", 0, 640], ["mid", 1330, 1950], ["bottom", 2720, 3219]], rail: { x0: 119, x1: 161, from: 634, rows: 144 } },
   "s8-J10": { src: S8 + "J10.jpeg", cutless: true, id: "jw_diamond",
     pieces: [["top", 0, 470], ["mid", 1500, 1720], ["bottom", 2760, 3219]], rail: { x0: 121, x1: 159, from: 464, rows: 111 } },
+  // the velvet pictures: Recraft's cut-out (10 units each) takes the velvet away, as for the ruby corners
+  "s8-J05": { src: "images/recraft-drafts/jewel/s8-J05.jpeg", cut: "images/recraft-drafts/jewel/s8-J05-no-bg.webp", id: "jw_tiara",
+    pieces: [["top", 0, 600], ["mid", 1250, 1980], ["bottom", 2690, 3219]], rail: { x0: 122, x1: 159, from: 594, rows: 104 } },
+  "s8-J11": { src: "images/recraft-drafts/jewel/s8-J11.jpeg", cut: "images/recraft-drafts/jewel/s8-J11-no-bg.webp", id: "jw_emerald", pieces: [["top", 0, 1010], ["bottom", 2200, 3219]] },
+  "s8-J14": { src: "images/recraft-drafts/jewel/s8-J14.jpeg", cut: "images/recraft-drafts/jewel/s8-J14-no-bg.webp", id: "jw_himalaya", pieces: [["top", 0, 930], ["bottom", 2290, 3219]] },
   "s8-J12": { src: S8 + "J12.jpeg", cutless: true, id: "jw_peacock", crop: [60, 60, 1470, 2660], split: true },
   "s8-J13": { src: S8 + "J13.jpeg", cutless: true, id: "jw_morganite", crop: [8, 8, 1520, 2712], split: true },
 };
@@ -90,7 +95,7 @@ for (const pic of process.argv.slice(2)) {
       if (k < 1) keyed++;
     }
   } else {
-    const cut = await sharp(SRC + pic + "-no-bg.webp").ensureAlpha().resize(SW, SH).extractChannel(3).raw().toBuffer();
+    const cut = await sharp(d.cut ?? SRC + pic + "-no-bg.webp").ensureAlpha().resize(SW, SH).extractChannel(3).raw().toBuffer();
     for (let i = 0; i < SW * SH; i++) {
       let a = clamp((cut[i] / 255 - 0.3) / 0.5);
       if (d.darkKey && a > 0) {
