@@ -3,7 +3,7 @@
 // The form on /g: occasion, language, your name (and, for one person, theirs) make the link; the captions are written from it.
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/icons";
-import { caption, greetingOf, type CaptionKind, type GreetingLang } from "@/lib/greetings";
+import { caption, greetingLink, greetingOf, type CaptionKind, type GreetingLang } from "@/lib/greetings";
 import { viberUrl, whatsappUrl } from "@/lib/share";
 
 type Item = { slug: string; name: Record<GreetingLang, string>; date: string };
@@ -18,16 +18,9 @@ export function GreetingMaker({ greetings }: { greetings: Item[] }) {
   const [copied, setCopied] = useState("");
   const g = greetingOf(slug)!;
 
-  const link = useMemo(() => {
-    const q = new URLSearchParams();
-    if (from.trim()) q.set("from", from.trim());
-    if (to.trim()) q.set("to", to.trim());
-    if (lang === "ne") q.set("lang", "ne");
-    const s = q.toString();
-    return `https://in2min2.com/g/${slug}${s ? `?${s}` : ""}`;
-  }, [slug, lang, from, to]);
+  const link = useMemo(() => greetingLink(g, { from, to, lang }), [g, lang, from, to]);
   // the personal caption names the person; the group's link has no "to" so the envelope says "You and your family"
-  const groupLink = useMemo(() => link.replace(/([?&])to=[^&]*&?/, "$1").replace(/[?&]$/, ""), [link]);
+  const groupLink = useMemo(() => greetingLink(g, { from, to: "", lang }), [g, lang, from]);
 
   const copy = async (key: string, text: string) => {
     try { await navigator.clipboard.writeText(text); setCopied(key); setTimeout(() => setCopied(""), 1800); } catch { setCopied("failed"); }

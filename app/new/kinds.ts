@@ -115,6 +115,8 @@ const CHRISTMAS_LOOKS = [XMAS("own", "Christmas bow", "christmas_ivory", "christ
 // New Year: the kind's own look stays first; the owner's two pictures follow it.
 const NY = (key: string, name: string, border: BorderKey): Look => ({ key, name, palette: "new_year_navy", border, textStyle: "contemporary", template: "festive", photoStyle: "arch" });
 export const NYP = (key: string, name: string, border: BorderKey, palette: string, textStyle: Look["textStyle"] = "contemporary"): Look => ({ key, name, palette, border, textStyle, template: "festive", photoStyle: "arch" });
+// The greeting card's gala look (31 Dec 2026): starry sapphire velvet, gold foil letters, the champagne fireworks border and a midnight-blue envelope.
+export const NEW_YEAR_GALA: Look = { key: "new_year_gala", name: "New Year gala", palette: "royal_navy_foil", border: "champagne_fireworks", textStyle: "gold_foil", template: "festive", photoStyle: "arch", backdrop: "star_sapphire", envelope: { shape: "portrait", colour: "midnight" } };
 export const NEW_YEAR_LOOKS = [NY("own", "New Year night", "night_fireworks"), NY("champagne_fireworks", "Champagne fireworks", "champagne_fireworks"), NY("colour_fireworks", "Colour fireworks", "colour_fireworks"),
   NYP("skyline_fireworks", "Skyline fireworks", "skyline_fireworks", "plum_foil"), NYP("sparklers", "Sparklers", "sparklers", "new_year_navy", "gold_foil"),
   NYP("disco_confetti", "Disco ball and confetti", "disco_confetti", "citrus", "playful"), NYP("lantern_sky", "Lantern sky", "lantern_sky", "ruby_foil", "copperplate")];

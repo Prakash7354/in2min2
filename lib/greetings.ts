@@ -3,7 +3,7 @@
 // /g/{slug}?from=Name&to=Name is drawn from it, /g makes the link and the captions, and the preview picture for WhatsApp is
 // public/greetings/{slug}-og.jpg (scripts/dev/make-greeting-og.mjs). The owner reads all wording, and the Nepali, before it is used.
 
-import { applyLook, frameLook, NEW_YEAR_LOOKS, TAMANG_LHOSAR, TAMU_LHOSAR, type Look } from "@/app/new/kinds";
+import { applyLook, frameLook, NEW_YEAR_GALA, TAMANG_LHOSAR, TAMU_LHOSAR, type Look } from "@/app/new/kinds";
 import { applyType, newDraft, type Draft } from "@/lib/draft";
 
 export type GreetingLang = "en" | "ne";
@@ -11,6 +11,7 @@ type Words = Record<GreetingLang, string>;
 
 export type Greeting = {
   slug: string;
+  short: string;           // the short address: in2min2.com/g/{short}/{from}/{to}, and {short}-ne for Nepali
   kind: string;            // the event type whose colours and starting choices it wears (EVENT_TYPES key)
   look: Look;
   date: string;            // the day itself, YYYY-MM-DD
@@ -20,13 +21,15 @@ export type Greeting = {
   label: Words;            // what the envelope says it is
   tags: string[];          // hashtags for a social post, at most six
   note?: string;           // for the owner: what to check
+  wish?: Words;            // a longer, warmer wish for the page under the card
+  fireworks?: boolean;     // a fireworks show once the envelope has opened (components/event/fireworks-show.tsx)
   menu?: string;           // how the maker lists it, when two occasions share a name
   emoji?: string;          // the one after the wish in the link preview (default the envelope)
 };
 
 export const GREETINGS: Greeting[] = [
   {
-    slug: "tamu-lhosar", kind: "lhosar", look: TAMU_LHOSAR, date: "2026-12-30",
+    slug: "tamu-lhosar", short: "tamu", kind: "lhosar", look: TAMU_LHOSAR, date: "2026-12-30",
     name: { en: "Tamu Lhosar", ne: "तमु ल्होसार" },
     title: { en: "Happy Tamu Lhosar", ne: "तमु ल्होसारको हार्दिक शुभकामना" },
     message: {
@@ -38,18 +41,22 @@ export const GREETINGS: Greeting[] = [
     note: "Tamu (Gurung) art only; never mix with Tamang. The owner's hashtags had a year (2083): left out because the Tamu year is not the Bikram year.",
   },
   {
-    slug: "happy-new-year", kind: "new-year", look: NEW_YEAR_LOOKS[1], date: "2027-01-01", menu: "Happy New Year (fireworks)", emoji: "🎆",
+    slug: "happy-new-year", short: "ny", kind: "new-year", look: NEW_YEAR_GALA, date: "2027-01-01", menu: "Happy New Year (fireworks)", emoji: "🎆", fireworks: true,
     name: { en: "New Year", ne: "नयाँ वर्ष" },
     title: { en: "Happy New Year", ne: "नयाँ वर्षको हार्दिक शुभकामना" },
     message: {
       en: "Wishing you a happy and healthy New Year.",
       ne: "नयाँ वर्षमा सुस्वास्थ्य, शान्ति र खुसी मिलोस्।",
     },
+    wish: {   // the owner's own words, 31 Dec 2026
+      en: "On this auspicious occasion of the New Year, heartfelt auspicious wishes for happiness, peace, prosperity, good health, and continuous progress to you and your entire family! May this New Year bring new hope, enthusiasm, and countless joys into your life.",
+      ne: "नयाँ वर्षको पावन अवसरमा यहाँ र यहाँको सम्पूर्ण परिवारमा सुख, शान्ति, समृद्धि, सु-स्वास्थ्य र उत्तरोत्तर प्रगतिको हार्दिक मङ्गलमय शुभकामना! यो नयाँ वर्षले तपाईंको जीवनमा नयाँ आशा, उमङ्ग र अनगिन्ती खुसीहरू लिएर आओस्।",
+    },
     label: { en: "New Year greeting", ne: "नयाँ वर्षको शुभकामना" },
     tags: ["#HappyNewYear", "#NewYear", "#FamilyCelebrations", "#in2min2"],
   },
   {
-    slug: "new-year-2027", menu: "New Year 2027 (black and diamonds)", kind: "new-year", look: frameLook("jw_deco"), date: "2027-01-01",
+    slug: "new-year-2027", short: "ny27", menu: "New Year 2027 (black and diamonds)", kind: "new-year", look: frameLook("jw_deco"), date: "2027-01-01",
     name: { en: "New Year", ne: "नयाँ वर्ष" },
     title: { en: "Happy New Year 2027", ne: "नयाँ वर्ष 2027 को शुभकामना" },
     message: {
@@ -60,7 +67,7 @@ export const GREETINGS: Greeting[] = [
     tags: ["#HappyNewYear2027", "#UKFamilies", "#FamilyCelebrations", "#DigitalInvitation", "#in2min2"],
   },
   {
-    slug: "sonam-lhosar", kind: "lhosar", look: TAMANG_LHOSAR, date: "2027-02-07",
+    slug: "sonam-lhosar", short: "sonam", kind: "lhosar", look: TAMANG_LHOSAR, date: "2027-02-07",
     name: { en: "Sonam Lhosar", ne: "सोनाम ल्होसार" },
     title: { en: "Happy Sonam Lhosar", ne: "सोनाम ल्होसारको हार्दिक शुभकामना" },
     message: {
@@ -73,7 +80,25 @@ export const GREETINGS: Greeting[] = [
   },
 ];
 
-export const greetingOf = (slug: string) => GREETINGS.find((g) => g.slug === slug);
+export const greetingOf = (slug: string) => GREETINGS.find((g) => g.slug === slug || g.short === slug || `${g.short}-ne` === slug);
+/** "ny-ne" is the short address of the Nepali card. */
+export const slugLang = (slug: string): GreetingLang | undefined => (GREETINGS.some((g) => `${g.short}-ne` === slug) ? "ne" : undefined);
+
+// Names in the short address: spaces are written as an underscore ("Prakash_Gurung"), "_" alone means no name.
+const pathName = (v: string | undefined) => { try { return cleanName(decodeURIComponent(v ?? "").replace(/_/g, " ")); } catch { return ""; } };
+/** From, To and language from the address: the short path first, the older ?from=&to=&lang= still works. */
+export function readGreeting(slug: string, who: string[] | undefined, q: Record<string, string | string[] | undefined>): { from: string; to: string; lang: GreetingLang } {
+  const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
+  const from = pathName(who?.[0]) || cleanName(one(q.from) ?? one(q.f)), to = pathName(who?.[1]) || cleanName(one(q.to) ?? one(q.t));
+  return { from, to, lang: slugLang(slug) ?? greetingLang(one(q.lang) ?? one(q.l)) };
+}
+/** The short link to send. */
+export function greetingLink(g: Greeting, o: { from: string; to: string; lang: GreetingLang }): string {
+  const enc = (n: string) => encodeURIComponent(cleanName(n).replace(/ /g, "_"));
+  const from = cleanName(o.from), to = cleanName(o.to);
+  const tail = from || to ? `/${from ? enc(from) : "_"}${to ? `/${enc(to)}` : ""}` : "";
+  return `https://in2min2.com/g/${g.short}${o.lang === "ne" ? "-ne" : ""}${tail}`;
+}
 
 export const cleanName = (v: unknown, max = 40): string => (typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max) : "");
 export const greetingLang = (v: unknown): GreetingLang => (v === "ne" ? "ne" : "en");
@@ -89,17 +114,17 @@ export function greetingDraft(g: Greeting, o: { from: string; to: string; lang: 
     credit: null, languages: [o.lang], cover: null, moreCovers: [], music: "", envelope: true, envFrom: o.from, envTo: o.to || (ne ? "तपाईं र तपाईंको परिवार" : "You and your family"),
     toggles: { ...base.toggles, rsvp: false, countdown: false, schedule: false, menu: false, map_directions: false, photo_wall: false },
     wordsBy: "host",
-    copy: { ...base.copy, card_headline: g.title[o.lang], card_invite_body: g.message[o.lang], landing_page_story: "", guest_note_box: o.from ? sign : "", post_event_thank_you: "" },
+    copy: { ...base.copy, card_headline: g.title[o.lang], card_invite_body: g.message[o.lang], landing_page_story: g.wish?.[o.lang] ?? "", guest_note_box: o.from ? sign : "", post_event_thank_you: "" },
   };
 }
 
 // The words for the Open Graph tags (what WhatsApp, Viber, Facebook and iMessage show). Trust first: no sales words in the title.
-// Short and sweet (owner, 30 Dec 2026): the wish in the title, three words under it.
+// What the link shows in WhatsApp and the like (owner, 31 Dec 2026: special, so it is opened): the wish, who it is from, and a reason to tap.
 export function greetingPreview(g: Greeting, from: string, lang: GreetingLang, to = ""): { title: string; description: string } {
   const e = g.emoji ?? "💌";
   return lang === "ne"
-    ? { title: `${g.title.ne}${to ? `, ${to}` : ""}! ${e}${from ? ` ${from} बाट` : ""}`, description: "खाम खोल्न थिच्नुहोस्।" }
-    : { title: `${g.title.en}${to ? `, ${to}` : ""}! ${e}${from ? ` From ${from}` : ""}`, description: "Tap to open your card." };
+    ? { title: `${e} ${g.title.ne}${to ? `, ${to}` : ""}!${from ? ` ${from} बाट एउटा सानो उपहार` : ""}`, description: "खाम खोल्न थिच्नुहोस् ✨ भित्र तपाईंका लागि एउटा विशेष सन्देश पर्खिरहेको छ।" }
+    : { title: `${e} ${g.title.en}${to ? `, ${to}` : ""}!${from ? ` A little surprise from ${from}` : ""}`, description: "Tap to open your envelope ✨ A special wish is waiting inside." };
 }
 
 // Ready-made captions (owner's brief, 30 Dec 2026). No prices and no sales pitch in the message itself.

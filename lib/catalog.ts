@@ -672,8 +672,8 @@ export const TEXT_STYLES: TextStyleDef[] = [
   { key: "name_script", name: "Name & script", feel: "The name in capitals, then a big script word: birthdays and parties",
     display: `var(--f-great-vibes), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
   // Gold foil (owner, 30 Nov 2026): the luxury script in shimmering gold, always gold whatever the page's colours; the Heirloom ivory start look uses it.
-  { key: "gold_foil", name: "Gold foil", feel: "Shimmering gold script: the most luxurious",
-    display: `var(--f-great-vibes), var(--f-amita), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
+  { key: "gold_foil", name: "Gold foil", feel: "Shimmering gold script: the most luxurious",   // Nepali headlines use plain Noto Serif Devanagari: Amita squashed the र् mark into the ि mark in "हार्दिक" (owner, 31 Dec 2026)
+    display: `var(--f-great-vibes), ${SCRIPTS_SERIF}, cursive`, body: `var(--f-cormorant), ${SCRIPTS_SERIF}, Georgia, serif` },
   { key: "heritage", name: "Heritage", feel: "Bold, beautiful Nepali and Hindi headlines",
     display: `var(--f-rozha), ${SCRIPTS_TIRO}, Georgia, serif`, body: `${SCRIPTS_MUKTA}, system-ui, sans-serif` },
   { key: "contemporary", name: "Contemporary", feel: "Soft modern serif",
