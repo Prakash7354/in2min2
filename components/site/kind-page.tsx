@@ -22,6 +22,8 @@ import { TrustBand } from "@/components/site/trust";
 import { asksFood } from "@/lib/event-view";
 import { EVENT_TYPES } from "@/lib/catalog";
 import { kindPage } from "@/lib/kind-pages";
+import { jewelWords } from "@/lib/i18n/jewel";
+import { sharedWords } from "@/lib/i18n/shared";
 import { homeQuestions } from "@/lib/i18n/faq";
 import { kindLangs, kindPath, kindText } from "@/lib/i18n/kinds";
 import { SITE_LANGS, siteLang, type Lang } from "@/lib/i18n/locales";
@@ -67,9 +69,10 @@ export function KindPageView({ lang, type }: { lang: Lang; type: string }) {
   const now = madeAt();
   const card = pageCard(k.type);
   const full = pageFull(k.type);
-  // The jewel designs made for this kind of day (English pages only: the names and words are English).
-  const jewels = lang !== "en" ? [] : designsFor([k.type]).filter((d) => d.kind === k.type && d.id.includes("-frame-jw_"))
+  // The jewel designs made for this kind of day (the design names stay English).
+  const jewels = designsFor([k.type]).filter((d) => d.kind === k.type && d.id.includes("-frame-jw_"))
     .map((d) => ({ d, data: designSample(d.id) })).filter((x): x is { d: typeof x.d; data: NonNullable<typeof x.data> } => !!x.data);
+  const jw = jewelWords(lang);
   const dayPlan = (KINDS[k.type] ?? kindOf(k.type)).plan;
   const meal = dayPlan.some(([, , m]) => m);
   const planNames = text.plan ?? dayPlan.map(([t]) => t);
@@ -151,15 +154,15 @@ export function KindPageView({ lang, type }: { lang: Lang; type: string }) {
         {jewels.length > 0 && (
           <section className="s-section">
             <div className="s-wrap">
-              <p className="s-kicker">Jewel designs</p>
-              <h2 className="s-h2">Dressed in gold and gems</h2>
-              <p className="s-lead">Rich frames with pearls, crystals and jewels. Choose one, then change the colours, words and photo to suit you.</p>
+              <p className="s-kicker">{jw.kicker}</p>
+              <h2 className="s-h2">{jw.h2}</h2>
+              <p className="s-lead">{jw.lead}</p>
               <ul className="s-jewels">
                 {jewels.map(({ d, data }) => (
                   <li key={d.id}>
                     <div className="s-gframe" aria-hidden="true" style={{ aspectRatio: `9 / ${JEWEL_HEIGHT[d.id.split("frame-")[1]!] ?? 22}` }}><EventView data={data} view="card" now={now} thumb /></div>
                     <b>{d.name}</b>
-                    <AppLink href={`/new?design=${d.id}`} className="s-btn s-btn-line"><Icon name="next" className="s-i" />Try it free</AppLink>
+                    <AppLink href={`/new?design=${d.id}`} className="s-btn s-btn-line"><Icon name="next" className="s-i" />{sharedWords(lang).gallery.tryIt}</AppLink>
                   </li>
                 ))}
               </ul>
