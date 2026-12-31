@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   // Proves to Bing Webmaster Tools that in2min2.com is the owner's (22 Nov
   // 2026). Bing checks it again from time to time: never remove it. A public
   // code, not a secret. (Google is proved by a DNS record in Cloudflare.)
-  verification: { other: { "msvalidate.01": "C754E3FA87842FE699B9A6F6ABEC38FD" } },
+  verification: { other: { "msvalidate.01": "C754E3FA87842FE699B9A6F6ABEC38FD", "p:domain_verify": "be995a60c9ea0548ec062e220fd76b82" } },   // Pinterest proves the website with "p:domain_verify" (31 Dec 2026): never remove it either
 };
 
 export const viewport: Viewport = {
