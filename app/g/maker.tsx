@@ -11,13 +11,14 @@ const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en
 
 export function GreetingMaker({ greetings }: { greetings: Item[] }) {
   const [slug, setSlug] = useState(greetings[0]!.slug);
-  const [mode, setMode] = useState<"en" | "ne" | "both">("en");
-  const lang: GreetingLang = mode === "ne" ? "ne" : "en", dual = mode === "both";
+  const [picked, setMode] = useState<"en" | "ne" | "both">("en");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [founder, setFounder] = useState(false);
   const [copied, setCopied] = useState("");
   const g = greetingOf(slug)!;
+  const mode = g.onlyEnglish ? "en" : picked;   // Lunar New Year and Valentine's have no Nepali card
+  const lang: GreetingLang = mode === "ne" ? "ne" : "en", dual = mode === "both";
 
   const link = useMemo(() => greetingLink(g, { from, to, lang, dual }), [g, lang, dual, from, to]);
   // the personal caption names the person; the group's link has no "to" so the envelope says "You and your family"
@@ -53,7 +54,7 @@ export function GreetingMaker({ greetings }: { greetings: Item[] }) {
           </div>
         </section>
 
-        <section className="grid gap-3" aria-label="Language">
+        {!g.onlyEnglish && <section className="grid gap-3" aria-label="Language">
           <h2 className="m-0 text-lg font-bold">2. Which language?</h2>
           <div className="flex gap-2">
             {([["en", "English"], ["ne", "नेपाली"], ["both", "English + नेपाली"]] as const).map(([k, label]) => (
@@ -61,7 +62,7 @@ export function GreetingMaker({ greetings }: { greetings: Item[] }) {
                 className={`min-h-12 flex-1 rounded-2xl border-2 px-4 font-bold ${mode === k ? "border-[#c9a24a] bg-white" : "border-[#e3d9c2] bg-[#fffdf8]"}`}>{label}</button>
             ))}
           </div>
-        </section>
+        </section>}
 
         <section className="grid gap-3" aria-label="Names">
           <h2 className="m-0 text-lg font-bold">3. Who is it from?</h2>

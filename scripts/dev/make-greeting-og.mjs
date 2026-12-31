@@ -10,7 +10,9 @@ mkdirSync("public/greetings", { recursive: true });
 mkdirSync("clips/.og", { recursive: true });
 const b = await browser(1200, 630);
 await b.send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
-for (const slug of slugs) for (const lang of ["en", "ne", "both"]) {
+const source = readFileSync("lib/greetings.ts", "utf8");
+const onlyEnglish = (slug) => (source.split(`slug: "${slug}"`)[1] ?? "").split("\n    slug:")[0].includes("onlyEnglish: true");   // no Nepali picture for these
+for (const slug of slugs) for (const lang of onlyEnglish(slug) ? ["en"] : ["en", "ne", "both"]) {
   await b.open(`/g/${slug}/og${lang === "en" ? "" : `?lang=${lang}`}`, 6500);
   await b.run(`document.head.append(Object.assign(document.createElement("style"), { textContent: "body{margin:0!important}" }))`);
   await sleep(600);

@@ -44,9 +44,27 @@ export default async function GreetingOg({ params, searchParams }: PageProps<"/g
       </div>
     );
   }
+  // An occasion with the owner's own photo (Tamu Lhosar's dancing girl): the photo fills the right side and melts into the card's deep
+  // colour on the left, where the wish sits in gold script. Text stays inside x 120 to 640 (the apps crop the edges).
+  if (g.photo) {
+    const fade = "linear-gradient(90deg, transparent 0%, #000 34%)";
+    return (
+      <div className={eventFontVariables} lang={lang} style={{ width: 1200, height: 630, overflow: "hidden", position: "relative", background: t.deep }}>
+        <div style={{ position: "absolute", left: 300, top: 0, width: 1120, height: 630, backgroundImage: `url(${g.photo})`, backgroundSize: "cover", backgroundPosition: "center", WebkitMaskImage: fade, maskImage: fade }} />
+        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(90deg, ${t.deep} 0%, ${t.deep} 24%, transparent 58%), linear-gradient(0deg, rgba(0,0,0,.35) 0%, transparent 30%)` }} />
+        <div style={{ position: "absolute", inset: "14px", border: `2px solid ${t.accent}`, opacity: 0.55, borderRadius: 6 }} />
+        <div style={{ position: "absolute", left: 110, top: 90, bottom: 90, width: 540, display: "grid", alignContent: "center", gap: 12, color: "#fdf6e3" }}>
+          <div style={{ fontFamily: "Georgia, serif", fontSize: 19, letterSpacing: lang === "ne" ? 0 : ".26em", textTransform: lang === "ne" ? "none" : "uppercase", color: t.accent }}>{dual ? "A greeting for you" : words.kicker}</div>
+          <div style={{ fontFamily: display, fontSize: lang === "ne" ? 64 : 88, lineHeight: 1.12, fontWeight: 400, color: "#fff3d6", textShadow: "0 2px 18px rgba(0,0,0,.5)" }}>{g.title[lang]}</div>
+          {dual && <div style={{ fontFamily: "var(--f-noto-serif-deva), serif", fontSize: 40, lineHeight: 1.4, color: "#F4D98F", textShadow: "0 2px 14px rgba(0,0,0,.6)" }} lang="ne">{g.title.ne}</div>}
+          <div style={{ marginTop: 8, fontFamily: "Georgia, serif", fontSize: 22, color: "#f6ecd2" }}>{lang === "ne" ? "खाम खोल्न थिच्नुहोस् ✨" : dual ? "Tap to open your envelope ✨ खाम खोल्न थिच्नुहोस्" : "Tap to open your envelope ✨"}</div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={eventFontVariables} lang={lang} style={{ width: 1200, height: 630, overflow: "hidden", position: "relative", background: `radial-gradient(circle at 30% 50%, ${t.glow}, ${t.deep} 80%)` }}>
-      <div style={{ position: "absolute", left: 190, top: 100, width: 300, height: 430, overflow: "hidden", borderRadius: 12, boxShadow: "0 18px 50px rgba(0,0,0,.55)" }}>
+      <div style={{ position: "absolute", left: 170, top: 71, width: 340, height: 488, overflow: "hidden", borderRadius: 12, boxShadow: "0 18px 50px rgba(0,0,0,.55)" }}>
         <EventView data={data} view="card" now={Date.UTC(2026, 11, 30, 12)} />
       </div>
       <div style={{ position: "absolute", left: 540, top: 100, width: 480, height: 430, display: "grid", alignContent: "center", gap: 18, color: "#fdf6e3" }}>

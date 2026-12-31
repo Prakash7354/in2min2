@@ -3,7 +3,7 @@
 // /g/{slug}?from=Name&to=Name is drawn from it, /g makes the link and the captions, and the preview picture for WhatsApp is
 // public/greetings/{slug}-og.jpg (scripts/dev/make-greeting-og.mjs). The owner reads all wording, and the Nepali, before it is used.
 
-import { applyLook, frameLook, NEW_YEAR_GALA, TAMANG_LHOSAR, TAMU_LHOSAR, type Look } from "@/app/new/kinds";
+import { applyLook, frameLook, MARIGOLD_CASCADE, NEW_YEAR_GALA, TAMANG_LHOSAR, TAMU_LHOSAR, type Look } from "@/app/new/kinds";
 import { applyType, newDraft, type Draft } from "@/lib/draft";
 
 export type GreetingLang = "en" | "ne";
@@ -25,11 +25,13 @@ export type Greeting = {
   fireworks?: boolean;     // a fireworks show once the envelope has opened (components/event/fireworks-show.tsx)
   menu?: string;           // how the maker lists it, when two occasions share a name
   emoji?: string;          // the one after the wish in the link preview (default the envelope)
+  photo?: string;          // a picture for the card's arch and the sharing picture (the owner's own photo, /site/...)
+  onlyEnglish?: boolean;   // no Nepali card (Lunar New Year, Valentine's): the maker offers English only
 };
 
 export const GREETINGS: Greeting[] = [
   {
-    slug: "tamu-lhosar", short: "tamu", kind: "lhosar", look: TAMU_LHOSAR, date: "2026-12-30",
+    slug: "tamu-lhosar", short: "tamu", kind: "lhosar", look: TAMU_LHOSAR, date: "2026-12-30", photo: "/site/lhosar-s.webp",
     name: { en: "Tamu Lhosar", ne: "तमु ल्होसार" },
     title: { en: "Happy Tamu Lhosar", ne: "तमु ल्होसारको हार्दिक शुभकामना" },
     message: {
@@ -75,8 +77,56 @@ export const GREETINGS: Greeting[] = [
       ne: "तपाईं र तपाईंको परिवारमा सोनाम ल्होसारको हार्दिक मङ्गलमय शुभकामना! नयाँ वर्षले घरमा सुस्वास्थ्य र खुसी ल्याओस्।",
     },
     label: { en: "Sonam Lhosar greeting", ne: "सोनाम ल्होसारको शुभकामना" },
-    tags: ["#SonamLhosar", "#GyalpoLhosar", "#UKNepali", "#NepaliCulture", "#in2min2"],
-    note: "Tamang art (Sonam Lhosar, Sun 7 Feb 2027). Hashtags had 2083 in the owner's brief: left out.",
+    tags: ["#SonamLhosar", "#TamangLhosar", "#UKNepali", "#NepaliCulture", "#in2min2"],
+    note: "Tamang art (Sonam Lhosar, Sun 7 Feb 2027: Nepal's Home Ministry list 24 Magh 2083; Hamro Patro agrees). Gyalpo Lhosar is a different day (Tue 9 Mar 2027) and not made yet. Hashtags had 2083 in the owner's brief: left out.",
+  },
+  {
+    slug: "maghe-sankranti", short: "maghe", kind: "community", look: MARIGOLD_CASCADE, date: "2027-01-15", emoji: "🪔",
+    name: { en: "Maghe Sankranti", ne: "माघे सङ्क्रान्ति" },
+    title: { en: "Happy Maghe Sankranti", ne: "माघे सङ्क्रान्तिको हार्दिक शुभकामना" },
+    message: {
+      en: "Wishing you and your family a warm and happy Maghe Sankranti. May the new month bring good health, togetherness and sweet moments.",
+      ne: "तपाईं र तपाईंको परिवारमा माघे सङ्क्रान्तिको हार्दिक मङ्गलमय शुभकामना! नयाँ महिनाले सुस्वास्थ्य, एकता र मीठा क्षणहरू ल्याओस्।",
+    },
+    wish: {
+      en: "On this first day of Magh, may your table be warm with ghee, sesame sweets and yam, and your home full of family and friends. Wishing you good health, peace and happiness all through the month.",
+      ne: "माघको पहिलो दिनमा तपाईंको भान्सा घ्यू, चाकु, तरुल र तिलका लड्डुले भरिपूर्ण होस्, र घर परिवार तथा साथीभाइले रमाइलो होस्। पूरै महिना सुस्वास्थ्य, शान्ति र खुसी मिलिरहोस्।",
+    },
+    label: { en: "Maghe Sankranti greeting", ne: "माघे सङ्क्रान्तिको शुभकामना" },
+    tags: ["#MagheSankranti", "#Magh", "#NepaliCulture", "#UKNepali", "#in2min2"],
+    note: "Fri 15 Jan 2027 (Magh 1, 2083; officeholidays.com, the sun enters Makara about 9:29 pm on 14 Jan Kathmandu time). The Nepali and the foods are mine: Gemini and the owner check them.",
+  },
+  {
+    slug: "lunar-new-year", short: "lny", kind: "community", look: frameLook("lunar"), date: "2027-02-06", emoji: "🧧", onlyEnglish: true,
+    name: { en: "Lunar New Year", ne: "Lunar New Year" },
+    title: { en: "Happy Lunar New Year", ne: "Happy Lunar New Year" },
+    message: {
+      en: "Wishing you and your family good health, happiness and good fortune in the year ahead.",
+      ne: "Wishing you and your family good health, happiness and good fortune in the year ahead.",
+    },
+    wish: {
+      en: "May the new year bring your family closer, fill your home with joy and your table with good food. Wishing you a peaceful and prosperous Lunar New Year.",
+      ne: "May the new year bring your family closer, fill your home with joy and your table with good food. Wishing you a peaceful and prosperous Lunar New Year.",
+    },
+    label: { en: "Lunar New Year greeting", ne: "Lunar New Year greeting" },
+    tags: ["#LunarNewYear", "#HappyLunarNewYear", "#FamilyReunion", "#in2min2"],
+    note: "Sat 6 Feb 2027. English only. Wording is mine: the owner checks it. Peonies and plum blossom frame.",
+  },
+  {
+    slug: "valentines-day", short: "vday", kind: "engagement", look: frameLook("valentine"), date: "2027-02-14", emoji: "💕", onlyEnglish: true, menu: "Happy Valentine's Day",
+    name: { en: "Valentine's Day", ne: "Valentine's Day" },
+    title: { en: "Happy Valentine's Day", ne: "Happy Valentine's Day" },
+    message: {
+      en: "Sending you love today and every day.",
+      ne: "Sending you love today and every day.",
+    },
+    wish: {
+      en: "To the people who make life warmer: thank you for every kindness. Wishing you a day full of love, laughter and little surprises.",
+      ne: "To the people who make life warmer: thank you for every kindness. Wishing you a day full of love, laughter and little surprises.",
+    },
+    label: { en: "Valentine's Day greeting", ne: "Valentine's Day greeting" },
+    tags: ["#ValentinesDay", "#HappyValentinesDay", "#LoveAndFriendship", "#in2min2"],
+    note: "Sun 14 Feb 2027. English only, for partners, family and friends alike. Red rose and peony frame.",
   },
 ];
 
@@ -111,13 +161,13 @@ export function greetingDraft(g: Greeting, o: { from: string; to: string; lang: 
   const base = applyLook(applyType(newDraft(), g.kind), g.look);
   const lang: GreetingLang = o.dual ? "en" : o.lang;
   const wordsIn = (l: GreetingLang) => ({
-    card_headline: g.title[l], card_invite_body: g.message[l], landing_page_story: g.wish?.[l] ?? "",
+    card_headline: g.title[l], card_invite_body: g.message[l], landing_page_story: g.wish?.[l] ?? g.message[l],
     guest_note_box: o.from ? (l === "ne" ? `शुभकामनासहित, ${o.from}` : `With love, ${o.from}`) : "",
   });
   return {
     ...base,
     title: g.name[lang], stars: { relation: "", names: "" }, organiserName: o.from, date: g.date, startTime: "", endTime: "", venueName: "", venueAddress: "",
-    credit: null, languages: o.dual ? ["en", "ne"] : [lang], cover: null, moreCovers: [], music: "", envelope: true, envFrom: o.from, envTo: o.to || (lang === "ne" ? "तपाईं र तपाईंको परिवार" : "You and your family"),
+    credit: null, languages: o.dual ? ["en", "ne"] : [lang], cover: g.photo ?? null, coverFit: "fill", moreCovers: [], music: "", envelope: true, envFrom: o.from, envTo: o.to || (lang === "ne" ? "तपाईं र तपाईंको परिवार" : "You and your family"),
     toggles: { ...base.toggles, rsvp: false, countdown: false, schedule: false, menu: false, map_directions: false, photo_wall: false },
     wordsBy: "host",
     copy: { ...base.copy, ...wordsIn(lang), post_event_thank_you: "" },
