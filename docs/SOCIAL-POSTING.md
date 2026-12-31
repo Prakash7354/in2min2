@@ -14,6 +14,14 @@ He confirmed 8 posts on Sundays and Tuesdays (21 Dec 2026).
   4. One yes books them all. Nothing is booked without it.
 - At the start of each pack, look at which posts were watched longest and make more of those.
 
+## Two kinds of post (owner, 31 Dec 2026)
+
+1. **Invitation posts (the core).** The product shown as the invitation card: mostly **animated** (the envelope opens, the page scrolls) and some **still pictures** (a PNG or JPG of the card in its full beauty, no screen furniture), so the pictures can be found in image search and
+   shared as they are. In a pack of 8: about 5 animated invitations, 2 stills (single picture or a swipe carousel, `make-stills.mjs`), 1 feature or tip.
+2. **Greeting posts (the connection).** Only for the specific occasions in [SOCIAL-GREETINGS-2027.md](SOCIAL-GREETINGS-2027.md): the greeting card opening, the sharing banner on Facebook. Nothing else gets a greeting.
+
+Credit budget: a month's 20 posts = one pack (8) + the month's greetings (1 to 4) + a few spare. One post to three apps is one credit.
+
 ## What goes in a pack
 
 | How many | Kind |
