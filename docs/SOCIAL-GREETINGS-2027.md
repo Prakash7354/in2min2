@@ -22,7 +22,7 @@ Free plan: 20 posts a month, counted in the month booked (31 Dec: 19 of 20 used)
 | Date | Occasion | Slug / short | Greeting card | Notes |
 |---|---|---|---|---|
 | Wed 30 Dec | Tamu Lhosar | tamu-lhosar / tamu | built, posted Thu 31 Dec 12 noon (a day late) | dancing-girl photo on the card and banner |
-| Fri 15 Jan | Maghe Sankranti | maghe-sankranti / maghe | built | Magh 1, 2083 (officeholidays); post 9am |
+| Fri 15 Jan | Maghe Sankranti | maghe-sankranti / maghe | built, Nepali checked with Gemini 31 Dec, **booked Fri 15 Jan 9am** | Magh 1, 2083 (officeholidays) |
 | Sat 6 Feb | Lunar New Year | lunar-new-year / lny | built, English only | Peonies and plum blossom |
 | Sun 7 Feb | Sonam Lhosar | sonam-lhosar / sonam | built | Home Ministry list 24 Magh 2083; Tamang art |
 | about Mon 8 Feb | Ramadan begins | ramadan / ramadan | built, English only, no date on the card | moon: sources say 8 or 9 Feb; post when confirmed |
