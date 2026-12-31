@@ -52,7 +52,7 @@ export const SERVICES: Service[] = [
     note: "Waiting for Recraft to confirm the licence for API units and credit packs." },
   { name: "Pinterest", does: "Shows pictures of the invitation designs and links back to in2min2.com. The website is claimed and verified (31 Dec 2026). Pins are made from this Mac with scripts/social/pinterest.mjs (boards: Wedding invitation designs, Birthday invitation designs).",
     login: "pinterest.com (business account) and developers.pinterest.com › My apps", url: "https://developers.pinterest.com/apps/", cost: "Free", state: "live",
-    note: "The access token lasts about 30 days: made 31 Dec 2026, RENEW BY 28 Jan 2027 (Generate access token, then paste it into .env.local on the Mac). While the app is on Trial access, pins made this way may be visible only to you until Pinterest approves it (to check). The keys are only in .env.local on the Mac, never in the Worker or the code." },
+    note: "Signed in through Pinterest's own screen on 31 Dec 2026 (node scripts/social/pinterest.mjs login). The access token runs out on 30 Jan 2027: renew with `node scripts/social/pinterest.mjs refresh` (a refresh token is saved). The app is on Trial access: Pinterest refuses pins on the live API (403) until it is upgraded to Standard; the upgrade form with the demo video was being sent on 31 Dec 2026. The keys are only in .env.local on the Mac, never in the Worker or the code." },
   { name: "Pixabay", does: "Where the invitation music came from (Pixabay licence). Sources are in docs/reference/music.md.",
     login: "pixabay.com", url: "https://pixabay.com", cost: "Free", state: "live" },
   { name: "Domain: in2min2.com", does: "The website's address. Attached to the Worker in Cloudflare.",
