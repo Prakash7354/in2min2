@@ -17,23 +17,25 @@ searched on 31 Dec 2026; a date marked "confirm" is checked again a few days bef
 
 Free plan: 20 posts a month, counted in the month booked (31 Dec: 19 of 20 used).
 
-## Calendar
+## Calendar (dates searched 31 Dec 2026; the owner asked to use them rather than guesses)
 
 | Date | Occasion | Slug / short | Greeting card | Notes |
 |---|---|---|---|---|
-| Wed 30 Dec | Tamu Lhosar | tamu-lhosar / tamu | built, posted 31 Dec 7pm (a day late) | dancing-girl photo on the card and banner |
+| Wed 30 Dec | Tamu Lhosar | tamu-lhosar / tamu | built, posted Thu 31 Dec 12 noon (a day late) | dancing-girl photo on the card and banner |
 | Fri 15 Jan | Maghe Sankranti | maghe-sankranti / maghe | built | Magh 1, 2083 (officeholidays); post 9am |
 | Sat 6 Feb | Lunar New Year | lunar-new-year / lny | built, English only | Peonies and plum blossom |
 | Sun 7 Feb | Sonam Lhosar | sonam-lhosar / sonam | built | Home Ministry list 24 Magh 2083; Tamang art |
-| about Mon 8 Feb | Ramadan begins | to build | confirm the day | short, respectful; the owner checks the wording |
+| about Mon 8 Feb | Ramadan begins | ramadan / ramadan | built, English only, no date on the card | moon: sources say 8 or 9 Feb; post when confirmed |
 | Sun 14 Feb | Valentine's Day | valentines-day / vday | built, English only | Red rose and peony |
-| Sun 7 Mar | Mothering Sunday (UK) | to build | | 3 weeks before Easter |
-| about 9-10 Mar | Eid al-Fitr | to build | confirm | follows the moon |
-| Mon 22 Mar | Holi | to build | confirm (22 or 23) | |
-| Sun 28 Mar | Easter | to build | | |
-| 14 Apr | Vaisakhi, Nepali New Year 2084 (about), Songkran (13-15 Apr, confirm) | to build | confirm | one week, three communities |
+| Sun 7 Mar | Mother's Day (UK Mothering Sunday) | mothers-day / mum | built, English only | 3 weeks before Easter |
+| Tue 9 or Wed 10 Mar | Eid al-Fitr | eid-al-fitr / eid | built, English only, no date on the card | UK moon sighting; post on the morning it is confirmed |
+| Sun 21 / Mon 22 / Tue 23 Mar | Holi | holi / holi | built, English + Nepali, no date on the card | Nepal hills Sun 21, Terai and the national holiday Mon 22, India's colour day Tue 23; post Mon 22 morning |
+| Sun 28 Mar | Easter | easter / easter | built, English only | Orthodox Easter is 2 May |
+| Wed 14 Apr | Vaisakhi | vaisakhi / vaisakhi | built, English only | officeholidays |
+| Wed 14 Apr | Nepali New Year (1 Baisakh 2084) | nepali-new-year / nny | built, English + Nepali | Hamro Patro and Vedic Marga agree; one travel site said 13 Apr |
+| 13-15 Apr | Songkran | not built | date not confirmed for 2027 (officeholidays: 14 Apr) | needs a Thai-friendly card; later |
 
-Later: Eid al-Adha (about 16 May), Gyalpo Lhosar (Tue 9 Mar; not made), Nowruz (20-21 Mar; optional).
+Later: Eid al-Adha (about 16 May, the owner's inference from one source), Gyalpo Lhosar (Tue 9 Mar; not made), Nowruz (20-21 Mar; optional).
 
 ## Captions (English, for the platforms)
 
@@ -44,3 +46,15 @@ Later: Eid al-Adha (about 16 May), Gyalpo Lhosar (Tue 9 Mar; not made), Nowruz (
 - **Valentine's Day:** Happy Valentine's Day! 💕 For partners, friends and family: a little love, delivered with one tap. Come and explore: in2min2.com #ValentinesDay #HappyValentinesDay #LoveAndFriendship #in2min2
 
 Pack 3 (7 Feb to 2 Mar) in [social-pack-2027-02-plan.md](social-pack-2027-02-plan.md): its 7 Feb "Lhosar and Lunar New Year" post is now these two greetings (6 and 7 Feb); the 14 Feb colour-swap post stays and the Valentine's greeting goes out that morning.
+
+Batch 2 captions (English, for the platforms):
+
+- **Ramadan:** Ramadan Mubarak! 🌙 Wishing you and your family a blessed and peaceful month. Come and explore: in2min2.com #RamadanMubarak #Ramadan #Iftar #in2min2
+- **Mother's Day:** Happy Mother's Day! 💐 Thank you for all the love, patience and care. Come and explore: in2min2.com #MothersDay #MotheringSunday #ThankYouMum #in2min2
+- **Eid:** Eid Mubarak! 🌙 Wishing you and your family a blessed and joyful Eid. Come and explore: in2min2.com #EidMubarak #EidAlFitr #Eid2027 #in2min2
+- **Holi:** Happy Holi! 🎨 Wishing you and your family a Holi full of colour, laughter and love. Come and explore: in2min2.com #HappyHoli #Holi #FestivalOfColours #UKNepali #in2min2
+- **Easter:** Happy Easter! 🐣 Wishing you and your family a peaceful and joyful Easter. Come and explore: in2min2.com #HappyEaster #Easter #SpringTime #in2min2
+- **Vaisakhi:** Happy Vaisakhi! 🌾 Wishing you and your family good health, a good harvest and happiness. Come and explore: in2min2.com #Vaisakhi #HappyVaisakhi #Baisakhi #in2min2
+- **Nepali New Year:** Happy Nepali New Year 2084! 🌸 Wishing you and your family good health, peace and prosperity. Come and explore: in2min2.com #NepaliNewYear #NavaBarsa #2084 #UKNepali #in2min2
+
+A card for a moon-dependent day has no date printed (`date: ""` in `lib/greetings.ts`).

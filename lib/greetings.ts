@@ -3,7 +3,7 @@
 // /g/{slug}?from=Name&to=Name is drawn from it, /g makes the link and the captions, and the preview picture for WhatsApp is
 // public/greetings/{slug}-og.jpg (scripts/dev/make-greeting-og.mjs). The owner reads all wording, and the Nepali, before it is used.
 
-import { applyLook, frameLook, MARIGOLD_CASCADE, NEW_YEAR_GALA, TAMANG_LHOSAR, TAMU_LHOSAR, type Look } from "@/app/new/kinds";
+import { applyLook, EID_LANTERNS_NIGHT, frameLook, HOLI_COLOURS, MARIGOLD_CASCADE, MARIGOLD_TORAN, NEW_YEAR_GALA, TAMANG_LHOSAR, TAMU_LHOSAR, type Look } from "@/app/new/kinds";
 import { applyType, newDraft, type Draft } from "@/lib/draft";
 
 export type GreetingLang = "en" | "ne";
@@ -14,7 +14,7 @@ export type Greeting = {
   short: string;           // the short address: in2min2.com/g/{short}/{from}/{to}, and {short}-ne for Nepali
   kind: string;            // the event type whose colours and starting choices it wears (EVENT_TYPES key)
   look: Look;
-  date: string;            // the day itself, YYYY-MM-DD
+  date: string;            // the day itself, YYYY-MM-DD; empty when the moon or the region decides it (Ramadan, Eid, Holi): the card then shows no date
   name: Words;             // the occasion in the caption: "Tamu Lhosar"
   title: Words;            // the card's headline
   message: Words;          // the wish on the card
@@ -127,6 +127,76 @@ export const GREETINGS: Greeting[] = [
     label: { en: "Valentine's Day greeting", ne: "Valentine's Day greeting" },
     tags: ["#ValentinesDay", "#HappyValentinesDay", "#LoveAndFriendship", "#in2min2"],
     note: "Sun 14 Feb 2027. English only, for partners, family and friends alike. Red rose and peony frame.",
+  },
+  {
+    slug: "ramadan", short: "ramadan", kind: "community", look: EID_LANTERNS_NIGHT, date: "", emoji: "🌙", onlyEnglish: true,
+    name: { en: "Ramadan", ne: "Ramadan" },
+    title: { en: "Ramadan Mubarak", ne: "Ramadan Mubarak" },
+    message: { en: "Wishing you and your family a blessed and peaceful Ramadan.", ne: "Wishing you and your family a blessed and peaceful Ramadan." },
+    wish: { en: "May this month bring you health, patience, gentle evenings with the people you love, and joy at every iftar table.", ne: "May this month bring you health, patience, gentle evenings with the people you love, and joy at every iftar table." },
+    label: { en: "Ramadan greeting", ne: "Ramadan greeting" },
+    tags: ["#RamadanMubarak", "#Ramadan", "#Iftar", "#in2min2"],
+    note: "No date on the card: Ramadan begins about Mon 8 Feb 2027 (moon; UAE and UK sources say 8 or 9 Feb). Post when it is confirmed. Wording is mine: the owner checks it.",
+  },
+  {
+    slug: "mothers-day", short: "mum", kind: "community", look: frameLook("springbouquet"), date: "2027-03-07", emoji: "💐", onlyEnglish: true,
+    name: { en: "Mother's Day", ne: "Mother's Day" },
+    title: { en: "Happy Mother's Day", ne: "Happy Mother's Day" },
+    message: { en: "Thank you for all the love, patience and care. Happy Mother's Day.", ne: "Thank you for all the love, patience and care. Happy Mother's Day." },
+    wish: { en: "To every mum, grandmother, aunt and carer: thank you for being the heart of the family. Wishing you a day of rest, flowers and the people who love you.", ne: "To every mum, grandmother, aunt and carer: thank you for being the heart of the family. Wishing you a day of rest, flowers and the people who love you." },
+    label: { en: "Mother's Day greeting", ne: "Mother's Day greeting" },
+    tags: ["#MothersDay", "#MotheringSunday", "#ThankYouMum", "#in2min2"],
+    note: "UK Mothering Sunday, Sun 7 Mar 2027 (three weeks before Easter). Nepal's Mother's Day (Mata Tirtha Aunsi) is another day.",
+  },
+  {
+    slug: "eid-al-fitr", short: "eid", kind: "community", look: frameLook("eid"), date: "", emoji: "🌙", onlyEnglish: true,
+    name: { en: "Eid", ne: "Eid" },
+    title: { en: "Eid Mubarak", ne: "Eid Mubarak" },
+    message: { en: "Wishing you and your family a blessed and joyful Eid.", ne: "Wishing you and your family a blessed and joyful Eid." },
+    wish: { en: "May your day be full of peace, good food and the people you love. Eid Mubarak to you and everyone at home.", ne: "May your day be full of peace, good food and the people you love. Eid Mubarak to you and everyone at home." },
+    label: { en: "Eid greeting", ne: "Eid greeting" },
+    tags: ["#EidMubarak", "#EidAlFitr", "#Eid2027", "#in2min2"],
+    note: "No date on the card: Eid al-Fitr is Tue 9 or Wed 10 Mar 2027 in the UK (moon; sources differ). Post on the morning it is confirmed. Wording is mine: the owner checks it.",
+  },
+  {
+    slug: "holi", short: "holi", kind: "community", look: HOLI_COLOURS, date: "", emoji: "🎨",
+    name: { en: "Holi", ne: "होली" },
+    title: { en: "Happy Holi", ne: "होलीको हार्दिक शुभकामना" },
+    message: { en: "Wishing you and your family a Holi full of colour, laughter and love.", ne: "तपाईं र तपाईंको परिवारमा रङ, हाँसो र मायाले भरिएको होलीको हार्दिक शुभकामना।" },
+    wish: { en: "May the colours of Holi bring joy and good luck to your home, and may old worries wash away. Wishing you and your family a very happy Holi.", ne: "होलीका रङहरूले तपाईंको घरमा खुसी र शुभ लिएर आऊन्, र पुराना चिन्ता धुलिएर जाऊन्। तपाईं र तपाईंको परिवारमा होलीको हार्दिक शुभकामना।" },
+    label: { en: "Holi greeting", ne: "होलीको शुभकामना" },
+    tags: ["#HappyHoli", "#Holi", "#FestivalOfColours", "#UKNepali", "#in2min2"],
+    note: "No date on the card: Nepal's hills Sun 21 Mar, the Terai and the national holiday Mon 22 Mar, India's colour day Tue 23 Mar 2027 (sources differ). Post Mon 22 Mar morning. The Nepali is mine: Gemini and the owner check it.",
+  },
+  {
+    slug: "easter", short: "easter", kind: "community", look: frameLook("daffodil"), date: "2027-03-28", emoji: "🐣", onlyEnglish: true,
+    name: { en: "Easter", ne: "Easter" },
+    title: { en: "Happy Easter", ne: "Happy Easter" },
+    message: { en: "Wishing you and your family a peaceful and joyful Easter.", ne: "Wishing you and your family a peaceful and joyful Easter." },
+    wish: { en: "May the spring bring new hope, a little rest and long lunches with the people you love. Happy Easter.", ne: "May the spring bring new hope, a little rest and long lunches with the people you love. Happy Easter." },
+    label: { en: "Easter greeting", ne: "Easter greeting" },
+    tags: ["#HappyEaster", "#Easter", "#SpringTime", "#in2min2"],
+    note: "Easter Sunday, 28 Mar 2027 (Orthodox Easter 2 May). Daffodil and blossom frame.",
+  },
+  {
+    slug: "vaisakhi", short: "vaisakhi", kind: "community", look: frameLook("vaisakhi"), date: "2027-04-14", emoji: "🌾", onlyEnglish: true,
+    name: { en: "Vaisakhi", ne: "Vaisakhi" },
+    title: { en: "Happy Vaisakhi", ne: "Happy Vaisakhi" },
+    message: { en: "Wishing you and your family a joyful Vaisakhi, with good health, a good harvest and happiness.", ne: "Wishing you and your family a joyful Vaisakhi, with good health, a good harvest and happiness." },
+    wish: { en: "On Vaisakhi, may your home be full of music, good food and family. Wishing you and everyone you love a very happy Vaisakhi.", ne: "On Vaisakhi, may your home be full of music, good food and family. Wishing you and everyone you love a very happy Vaisakhi." },
+    label: { en: "Vaisakhi greeting", ne: "Vaisakhi greeting" },
+    tags: ["#Vaisakhi", "#HappyVaisakhi", "#Baisakhi", "#in2min2"],
+    note: "Wed 14 Apr 2027 (officeholidays). English only for now: a Punjabi card needs a Punjabi language on the card. Harvest wheat and marigold frame. The owner checks the wording with a Sikh or Punjabi reader if he can.",
+  },
+  {
+    slug: "nepali-new-year", short: "nny", kind: "community", look: MARIGOLD_TORAN, date: "2027-04-14", emoji: "🌸",
+    name: { en: "Nepali New Year", ne: "नयाँ वर्ष" },
+    title: { en: "Happy Nepali New Year", ne: "नयाँ वर्षको हार्दिक शुभकामना" },
+    message: { en: "Wishing you and your family a happy Nepali New Year. May the year ahead bring good health, peace and prosperity.", ne: "तपाईं र तपाईंको परिवारमा नयाँ वर्ष 2084 को हार्दिक मङ्गलमय शुभकामना! आउँदो वर्ष सुस्वास्थ्य, शान्ति र समृद्धिले भरिपूर्ण होस्।" },
+    wish: { en: "On the first day of Baisakh 2084, may new hope, good news and plenty of time with family come your way. Wishing you a very happy Nepali New Year.", ne: "बैशाख 1, 2084 को शुभ दिनमा नयाँ आशा, शुभ समाचार र परिवारसँग बिताउने धेरै समय तपाईंको जीवनमा आओस्। तपाईंलाई नयाँ वर्षको हार्दिक शुभकामना!" },
+    label: { en: "Nepali New Year greeting", ne: "नयाँ वर्षको शुभकामना" },
+    tags: ["#NepaliNewYear", "#NavaBarsa", "#2084", "#UKNepali", "#in2min2"],
+    note: "Wed 14 Apr 2027 = 1 Baisakh 2084 (Hamro Patro, Vedic Marga; one travel site said 13 Apr). The Nepali is mine: Gemini and the owner check it.",
   },
 ];
 

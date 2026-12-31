@@ -176,7 +176,7 @@ function Headline({ d, as = "h2" }: { d: EventViewData; as?: "h1" | "h2" }) {
 }
 
 function whenLine(d: EventViewData): string {
-  if (!d.date) return "Date to follow";
+  if (!d.date) return d.greeting ? "" : "Date to follow";   // a greeting for a moon-dependent day (Ramadan, Eid, Holi) shows no date
   const time = formatTime(d.startTime);
   const end = formatTime(d.endTime);
   return [formatDate(d.date), time && (end ? `${time} to ${end}` : time)].filter(Boolean).join(" · ");
@@ -194,7 +194,7 @@ function clockTime(time: string): string {
 }
 function DateBlock({ d }: { d: EventViewData }) {
   const [dow, day, month, year] = d.date ? formatDate(d.date).split(" ") : [];
-  if (!day) return <p className={s.when}>Date to follow</p>;
+  if (!day) return d.greeting ? null : <p className={s.when}>Date to follow</p>;
   const time = clockTime(d.startTime), end = clockTime(d.endTime);
   return (
     <div className={s.dateBlock}>
@@ -247,7 +247,8 @@ function DateStack({ d }: { d: EventViewData }) {
 function When({ d }: { d: EventViewData }) {
   if (isStationery(d.border) && !d.sensitive) return <DateBlock d={d} />;
   if (d.date && !d.sensitive) return <DateStack d={d} />;
-  return <p className={s.when}>{whenLine(d)}</p>;
+  const line = whenLine(d);
+  return line ? <p className={s.when}>{line}</p> : null;
 }
 
 // "Name & script" shows the details as picture 2 of the owner's birthday cards does (8 Dec 2026):

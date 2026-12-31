@@ -7,7 +7,7 @@ import { caption, captionBoth, greetingLink, greetingOf, type CaptionKind, type 
 import { viberUrl, whatsappUrl } from "@/lib/share";
 
 type Item = { slug: string; name: Record<GreetingLang, string>; date: string };
-const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const day = (iso: string) => !iso ? "date varies (moon or region)" : new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export function GreetingMaker({ greetings }: { greetings: Item[] }) {
   const [slug, setSlug] = useState(greetings[0]!.slug);
