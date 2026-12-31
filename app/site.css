@@ -1304,3 +1304,10 @@ body:has(.s-opening) .s-chat-nudge { bottom: calc(160px + env(safe-area-inset-bo
 /* The printed-card section sits far down the page: skip drawing it (and fetching its linen picture) until it is near (30 Dec 2026) */
 .s-pp { content-visibility: auto; contain-intrinsic-size: auto 760px; }
 .s-pp[data-near] { background: url(/site/paper-linen.webp) top center / 1360px auto repeat; }
+
+/* Real pictures of the designs on each English event page (31 Dec 2026): a row that slides, for image search */
+.s-stills { list-style: none; margin: 22px 0 0; padding: 0 0 8px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.s-stills li { flex: 0 0 min(46%, 210px); scroll-snap-align: start; }
+.s-stills a { display: grid; gap: 8px; justify-items: center; text-align: center; color: inherit; text-decoration: none; }
+.s-stills img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.18); background: #1a1020; }
+.s-stills b { font-size: .9rem; }

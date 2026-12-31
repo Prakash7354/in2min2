@@ -11,11 +11,12 @@ import { kindLangs, kindPath } from "@/lib/i18n/kinds";
 import { helpLangs } from "@/lib/i18n/help";
 import { helpPath, langsWith, liveLangs, siteLang } from "@/lib/i18n/locales";
 import { homePath, pagePath } from "@/lib/i18n/site";
+import { stillsFor } from "@/lib/design-stills";
 
 const SITE = "https://in2min2.com";
 // When each group of pages last really changed (9 Dec 2026), for search engines' "lastmod". Be honest: change a date only when
 // that group's words change. The help and legal dates are the ones shown on those pages.
-const SITE_UPDATED = "30 December 2026";
+const SITE_UPDATED = "31 December 2026";   // the design pictures were added to the event pages
 const HOME_NE_UPDATED = "15 December 2026";   // the Nepali home page (/ne)
 const KINDS_NE_UPDATED = "30 December 2026";  // the Nepali event pages (/ne/wedding, /ne/birthday)
 const HI_UPDATED = "16 December 2026";        // the Hindi pages (/hi…)
@@ -55,6 +56,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return langs.map((l) => ({
         url: `${SITE}${kindPath(l, k.type)}`, lastModified: day(l === "en" ? SITE_UPDATED : l === "hi" ? HI_UPDATED : KINDS_NE_UPDATED), changeFrequency: "monthly" as const,
         priority: l === "en" ? 0.7 : 0.6, ...(langs.length > 1 && { alternates: { languages } }),
+        // the real pictures of this kind's designs (31 Dec 2026), listed on the English page so image search finds them
+        ...(l === "en" && stillsFor(k.type).length > 0 && { images: stillsFor(k.type).map((st) => `${SITE}${st.src}`) }),
       }));
     }),
   ];

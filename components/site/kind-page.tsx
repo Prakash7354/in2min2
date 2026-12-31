@@ -30,6 +30,7 @@ import { SITE_LANGS, siteLang, type Lang } from "@/lib/i18n/locales";
 import { homePath, kindName } from "@/lib/i18n/site";
 import { QUESTIONS, SITE } from "@/lib/site-facts";
 import { designSample, pageCard, pageFull } from "@/lib/site-samples";
+import { stillsFor } from "@/lib/design-stills";
 import { SHARE_IMAGE } from "@/lib/site-share";
 import AppLink from "@/components/site/app-link";
 import { Icon } from "@/components/icons";
@@ -73,6 +74,7 @@ export function KindPageView({ lang, type }: { lang: Lang; type: string }) {
   const jewels = designsFor([k.type]).filter((d) => d.kind === k.type && d.id.includes("-frame-jw_"))
     .map((d) => ({ d, data: designSample(d.id) })).filter((x): x is { d: typeof x.d; data: NonNullable<typeof x.data> } => !!x.data);
   const jw = jewelWords(lang);
+  const stills = lang === "en" ? stillsFor(k.type) : [];   // real pictures of the designs, so image search can find them (31 Dec 2026)
   const dayPlan = (KINDS[k.type] ?? kindOf(k.type)).plan;
   const meal = dayPlan.some(([, , m]) => m);
   const planNames = text.plan ?? dayPlan.map(([t]) => t);
@@ -163,6 +165,25 @@ export function KindPageView({ lang, type }: { lang: Lang; type: string }) {
                     <div className="s-gframe" aria-hidden="true" style={{ aspectRatio: `9 / ${JEWEL_HEIGHT[d.id.split("frame-")[1]!] ?? 22}` }}><EventView data={data} view="card" now={now} thumb /></div>
                     <b>{d.name}</b>
                     <AppLink href={`/new?design=${d.id}`} className="s-btn s-btn-line"><Icon name="next" className="s-i" />{sharedWords(lang).gallery.tryIt}</AppLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {stills.length > 0 && (
+          <section className="s-section">
+            <div className="s-wrap">
+              <h2 className="s-h2">Designs for {k.name.toLowerCase()}</h2>
+              <ul className="s-stills">
+                {stills.map((st) => (
+                  <li key={st.id}>
+                    <AppLink href={`/new?design=${st.id}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={st.small} alt={st.alt} width={540} height={675} loading="lazy" decoding="async" />
+                      <b>{st.name}</b>
+                    </AppLink>
                   </li>
                 ))}
               </ul>
