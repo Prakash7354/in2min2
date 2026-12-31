@@ -26,7 +26,7 @@ export type Greeting = {
   menu?: string;           // how the maker lists it, when two occasions share a name
   emoji?: string;          // the one after the wish in the link preview (default the envelope)
   photo?: string;          // a picture for the card's arch and the sharing picture (the owner's own photo, /site/...)
-  onlyEnglish?: boolean;   // no Nepali card (Lunar New Year, Valentine's): the maker offers English only
+  onlyEnglish?: boolean;   // no Nepali card: only Nepali-specific occasions (Tamu, Sonam, Maghe, Nepali New Year) have one (owner, 31 Dec 2026)
 };
 
 export const GREETINGS: Greeting[] = [
@@ -43,7 +43,7 @@ export const GREETINGS: Greeting[] = [
     note: "Tamu (Gurung) art only; never mix with Tamang. The owner's hashtags had a year (2083): left out because the Tamu year is not the Bikram year.",
   },
   {
-    slug: "happy-new-year", short: "ny", kind: "new-year", look: NEW_YEAR_GALA, date: "2027-01-01", menu: "Happy New Year (fireworks)", emoji: "🎆", fireworks: true,
+    slug: "happy-new-year", short: "ny", kind: "new-year", look: NEW_YEAR_GALA, date: "2027-01-01", menu: "Happy New Year (fireworks)", emoji: "🎆", fireworks: true, onlyEnglish: true,
     name: { en: "New Year", ne: "नयाँ वर्ष" },
     title: { en: "Happy New Year", ne: "नयाँ वर्षको हार्दिक शुभकामना" },
     message: {
@@ -58,7 +58,7 @@ export const GREETINGS: Greeting[] = [
     tags: ["#HappyNewYear", "#NewYear", "#FamilyCelebrations", "#in2min2"],
   },
   {
-    slug: "new-year-2027", short: "ny27", menu: "New Year 2027 (black and diamonds)", kind: "new-year", look: frameLook("jw_deco"), date: "2027-01-01",
+    slug: "new-year-2027", short: "ny27", menu: "New Year 2027 (black and diamonds)", kind: "new-year", look: frameLook("jw_deco"), date: "2027-01-01", onlyEnglish: true,
     name: { en: "New Year", ne: "नयाँ वर्ष" },
     title: { en: "Happy New Year 2027", ne: "नयाँ वर्ष 2027 को शुभकामना" },
     message: {
@@ -159,14 +159,14 @@ export const GREETINGS: Greeting[] = [
     note: "No date on the card: Eid al-Fitr is Tue 9 or Wed 10 Mar 2027 in the UK (moon; sources differ). Post on the morning it is confirmed. Wording is mine: the owner checks it.",
   },
   {
-    slug: "holi", short: "holi", kind: "community", look: HOLI_COLOURS, date: "", emoji: "🎨",
-    name: { en: "Holi", ne: "होली" },
-    title: { en: "Happy Holi", ne: "होलीको हार्दिक शुभकामना" },
-    message: { en: "Wishing you and your family a Holi full of colour, laughter and love.", ne: "तपाईं र तपाईंको परिवारमा रङ, हाँसो र मायाले भरिएको होलीको हार्दिक शुभकामना।" },
-    wish: { en: "May the colours of Holi bring joy and good luck to your home, and may old worries wash away. Wishing you and your family a very happy Holi.", ne: "होलीका रङहरूले तपाईंको घरमा खुसी र सौभाग्य लिएर आऊन्, र पुराना चिन्ताहरू पखालिएर जाऊन्। तपाईं र तपाईंको परिवारमा होलीको हार्दिक शुभकामना।" },
-    label: { en: "Holi greeting", ne: "होलीको शुभकामना" },
+    slug: "holi", short: "holi", kind: "community", look: HOLI_COLOURS, date: "", emoji: "🎨", onlyEnglish: true,
+    name: { en: "Holi", ne: "Holi" },
+    title: { en: "Happy Holi", ne: "Happy Holi" },
+    message: { en: "Wishing you and your family a Holi full of colour, laughter and love.", ne: "Wishing you and your family a Holi full of colour, laughter and love." },
+    wish: { en: "May the colours of Holi bring joy and good luck to your home, and may old worries wash away. Wishing you and your family a very happy Holi.", ne: "May the colours of Holi bring joy and good luck to your home, and may old worries wash away. Wishing you and your family a very happy Holi." },
+    label: { en: "Holi greeting", ne: "Holi greeting" },
     tags: ["#HappyHoli", "#Holi", "#FestivalOfColours", "#UKNepali", "#in2min2"],
-    note: "No date on the card: Nepal's hills Sun 21 Mar, the Terai and the national holiday Mon 22 Mar, India's colour day Tue 23 Mar 2027 (sources differ). Post Mon 22 Mar morning. The Nepali is mine: Gemini and the owner check it.",
+    note: "No date on the card: Nepal's hills Sun 21 Mar, the Terai and the national holiday Mon 22 Mar, India's colour day Tue 23 Mar 2027 (sources differ). Post Mon 22 Mar morning. English only (owner, 31 Dec 2026: Nepali cards only for Nepali-specific occasions).",
   },
   {
     slug: "easter", short: "easter", kind: "community", look: frameLook("daffodil"), date: "2027-03-28", emoji: "🐣", onlyEnglish: true,

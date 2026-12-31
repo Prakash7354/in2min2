@@ -3,6 +3,8 @@
 One greeting card per occasion, posted on Facebook, Instagram and TikTok through bundle.social. Valentine's Day is in. Dates were
 searched on 31 Dec 2026; a date marked "confirm" is checked again a few days before (the moon decides Ramadan and Eid).
 
+**Language rule (owner, 31 Dec 2026): English + Nepali only on Nepali-specific occasions (Tamu Lhosar, Sonam Lhosar, Maghe Sankranti, Nepali New Year); every other greeting is English only** (`onlyEnglish: true` in `lib/greetings.ts`: the maker offers no Nepali, no Nepali picture is made). Older New Year links with `-both` or `-ne` still work.
+
 ## How a post is built
 
 1. **Caption (English only)**, short and warm, "Come and explore: in2min2.com", four to six hashtags.
@@ -29,10 +31,10 @@ Free plan: 20 posts a month, counted in the month booked (31 Dec: 19 of 20 used)
 | Sun 14 Feb | Valentine's Day | valentines-day / vday | built, English only | Red rose and peony |
 | Sun 7 Mar | Mother's Day (UK Mothering Sunday) | mothers-day / mum | built, English only | 3 weeks before Easter |
 | Tue 9 or Wed 10 Mar | Eid al-Fitr | eid-al-fitr / eid | built, English only, no date on the card | UK moon sighting; post on the morning it is confirmed |
-| Sun 21 / Mon 22 / Tue 23 Mar | Holi | holi / holi | built, English + Nepali, no date on the card | Nepal hills Sun 21, Terai and the national holiday Mon 22, India's colour day Tue 23; post Mon 22 morning |
+| Sun 21 / Mon 22 / Tue 23 Mar | Holi | holi / holi | built, English only, no date on the card | Nepal hills Sun 21, Terai and the national holiday Mon 22, India's colour day Tue 23; post Mon 22 morning |
 | Sun 28 Mar | Easter | easter / easter | built, English only | Orthodox Easter is 2 May |
 | Wed 14 Apr | Vaisakhi | vaisakhi / vaisakhi | built, English only | officeholidays |
-| Wed 14 Apr | Nepali New Year (1 Baisakh 2084) | nepali-new-year / nny | built, English + Nepali | Hamro Patro and Vedic Marga agree; one travel site said 13 Apr |
+| Wed 14 Apr | Nepali New Year (1 Baisakh 2084) | nepali-new-year / nny | built, English + Nepali (a Nepali-specific occasion) | Hamro Patro and Vedic Marga agree; one travel site said 13 Apr |
 | 13-15 Apr | Songkran | not built | date not confirmed for 2027 (officeholidays: 14 Apr) | needs a Thai-friendly card; later |
 
 Later: Eid al-Adha (about 16 May, the owner's inference from one source), Gyalpo Lhosar (Tue 9 Mar; not made), Nowruz (20-21 Mar; optional).
