@@ -2,13 +2,15 @@
 // colours (owner, 1 Dec 2026). Facebook: the f logo shape from Simple Icons
 // (CC0) in Facebook blue. Instagram: the camera mark drawn here, in
 // Instagram's sunset gradient. TikTok: the note shape from Simple Icons
-// (CC0) in white on black with TikTok's cyan and red edges. Change the
+// (CC0) in white on black with TikTok's cyan and red edges. YouTube: the
+// red rounded button with a white play triangle, drawn here (1 Jan 2027). Change the
 // addresses here only.
 
 export const SOCIAL = {
   facebook: "https://www.facebook.com/in2min2events",
   instagram: "https://www.instagram.com/in2min2events/",
   tiktok: "https://www.tiktok.com/@in2min2events",
+  youtube: "https://www.youtube.com/@in2min2events",
 };
 
 const FB_PATH =
@@ -52,6 +54,12 @@ export function SocialLinks() {
               <path d={TT_PATH} transform="translate(1.1 0.7)" fill="#FE2C55" />
               <path d={TT_PATH} fill="#fff" />
             </g>
+          </svg>
+        </a>
+        <a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer" aria-label="in2min2 on YouTube">
+          <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+            <rect x="0.5" y="4" width="23" height="16" rx="5" fill="#FF0000" />
+            <path d="M9.8 8.4 15.6 12l-5.8 3.6z" fill="#fff" />
           </svg>
         </a>
       </div>
