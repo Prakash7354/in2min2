@@ -18,8 +18,8 @@ Titles end with #Shorts; descriptions end with in2min2.com and hashtags. A direc
 | Tue 26 Jan | 9-pasni | scheduled through the API (LfM5NtbUXtg, 6 pm UK) |
 | Sun 31 Jan | 10-valentines-engagement | scheduled through the API (rgtcQSrE2xc, 6 pm UK) |
 | Tue 2 Feb | 11-which-one | scheduled through the API (HlezoWtzhi4, 6 pm UK) |
-| Sun 7 Feb | Sonam Lhosar greeting (`clips/greetings/sonam-lhosar-both.mp4`) | to prepare |
-| Tue 9 Feb | pack 3 close-up (`clips/pack3/closeup.mp4`) | to prepare |
+| Sun 7 Feb | 12-sonam-lhosar | scheduled through the API (16FhWglSH7E, 6 pm UK) |
+| Tue 9 Feb | 13-closeup | NOT uploaded yet: YouTube upload limit hit on 1 Jan, try again after 24 hours |
 | Sun 14 Feb | Valentine's Day greeting (`clips/greetings/valentines-day-en.mp4`) | to prepare |
 | Tue 16 Feb | pack 3 colour swap (`clips/pack3/swap.mp4`) | to prepare |
 
