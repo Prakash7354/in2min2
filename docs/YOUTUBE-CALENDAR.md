@@ -16,8 +16,8 @@ Titles end with #Shorts; descriptions end with in2min2.com and hashtags. A direc
 | Tue 19 Jan | 7-anniversary | scheduled through the API (wJCBFYRMf_0, 6 pm UK) |
 | Sun 24 Jan | 8-real-hands | scheduled through the API (oJ1gzD_DluU, 6 pm UK) |
 | Tue 26 Jan | 9-pasni | scheduled through the API (LfM5NtbUXtg, 6 pm UK) |
-| Sun 31 Jan | valentines-engagement (`2027-01-31-Sun-valentines-engagement.mp4`) | to prepare |
-| Tue 2 Feb | which-one (`2027-02-02-Tue-which-one.mp4`) | to prepare |
+| Sun 31 Jan | 10-valentines-engagement | scheduled through the API (rgtcQSrE2xc, 6 pm UK) |
+| Tue 2 Feb | 11-which-one | scheduled through the API (HlezoWtzhi4, 6 pm UK) |
 | Sun 7 Feb | Sonam Lhosar greeting (`clips/greetings/sonam-lhosar-both.mp4`) | to prepare |
 | Tue 9 Feb | pack 3 close-up (`clips/pack3/closeup.mp4`) | to prepare |
 | Sun 14 Feb | Valentine's Day greeting (`clips/greetings/valentines-day-en.mp4`) | to prepare |
