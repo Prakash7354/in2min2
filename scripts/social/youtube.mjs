@@ -1,5 +1,6 @@
 // YouTube from the command line (1 Jan 2027): no library, no third party. Reads YOUTUBE_CLIENT_ID,
 // YOUTUBE_CLIENT_SECRET and YOUTUBE_REFRESH_TOKEN from .env.local (git-ignored; never printed).
+//   node scripts/social/youtube.mjs keys       (a page on this Mac to paste the client ID and secret into; saved in .env.local)
 //   node scripts/social/youtube.mjs login      (sign in through Google's own screen; saves the refresh token)
 //   node scripts/social/youtube.mjs channel    (shows which channel is connected)
 //   node scripts/social/youtube.mjs upload <file.mp4> "<title>" "<description>" [private|unlisted|public] [publishAt]
@@ -33,10 +34,34 @@ async function accessToken() {
 }
 
 const [cmd, ...a] = process.argv.slice(2);
-if (cmd === "login") {
+if (cmd === "keys") {
+  // A small page on this Mac only: paste the client ID and secret into two boxes; they go straight into .env.local.
+  const page = `<meta charset="utf-8"><body style="font:18px system-ui;max-width:560px;margin:40px auto"><h2>Connect YouTube</h2>
+<form method="post" action="/save"><p>Client ID<br><input name="id" style="width:100%;padding:10px;font-size:16px" autofocus></p>
+<p>Client secret<br><input name="secret" type="password" style="width:100%;padding:10px;font-size:16px"></p>
+<button style="padding:12px 22px;font-size:17px">Save</button></form>`;
+  const server = createServer((req, res) => {
+    if (req.method === "POST" && req.url === "/save") {
+      let body = "";
+      req.on("data", (c) => (body += c));
+      req.on("end", () => {
+        const f = new URLSearchParams(body);
+        const id = (f.get("id") ?? "").trim(), secret = (f.get("secret") ?? "").trim();
+        if (!id.endsWith(".apps.googleusercontent.com") || secret.length < 10) { res.writeHead(400, { "Content-Type": "text/html; charset=utf-8" }).end(page + "<p style='color:#b00'>That did not look right. The ID ends with .apps.googleusercontent.com. Try again.</p>"); return; }
+        setEnv("YOUTUBE_CLIENT_ID", id); setEnv("YOUTUBE_CLIENT_SECRET", secret);
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end("<meta charset='utf-8'><body style='font:18px system-ui;max-width:560px;margin:40px auto'><h2>Saved. You can close this tab.</h2>");
+        console.log("Saved YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET in .env.local.");
+        setTimeout(() => process.exit(0), 300);
+      });
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(page);
+  });
+  server.listen(3302, "127.0.0.1", () => { console.log("Opening a page on this Mac at http://localhost:3302"); spawn("open", ["http://localhost:3302"], { stdio: "ignore" }).on("error", () => {}); });
+} else if (cmd === "login") {
   if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET) { console.error("YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET are missing from .env.local"); process.exit(1); }
   const state = randomBytes(12).toString("hex");
-  const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(env.YOUTUBE_CLIENT_ID)}&redirect_uri=${encodeURIComponent(REDIRECT)}&response_type=code&scope=${encodeURIComponent(SCOPES)}&access_type=offline&prompt=consent&state=${state}`;
+  const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(env.YOUTUBE_CLIENT_ID)}&redirect_uri=${encodeURIComponent(REDIRECT)}&response_type=code&scope=${encodeURIComponent(SCOPES)}&access_type=offline&prompt=select_account%20consent&state=${state}`;
   const server = createServer(async (req, res) => {
     const u = new URL(req.url, `http://localhost:${PORT}`);
     if (u.pathname !== "/callback") { res.writeHead(404).end(); return; }
