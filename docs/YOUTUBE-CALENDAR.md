@@ -10,8 +10,8 @@ Titles end with #Shorts; descriptions end with in2min2.com and hashtags. A direc
 | Fri 1 Jan, noon | 1-what-you-get | live (outside the routine) |
 | Sun 3 Jan | 2-wedding-blush-rose | scheduled by the owner |
 | Tue 5 Jan | 3-birthday-peonies | scheduled by the owner |
-| Sun 10 Jan | 4-wedding-dahlia | prepared |
-| Tue 12 Jan | 5-guest-list | prepared |
+| Sun 10 Jan | 4-wedding-dahlia | scheduled through the API (2XSRLQjJDtw, 6 pm UK) |
+| Tue 12 Jan | 5-guest-list | scheduled through the API (2eYZuIokJyM, 6 pm UK) |
 | Sun 17 Jan | first-birthday (`2027-01-17-Sun-first-birthday.mp4`) | to prepare |
 | Tue 19 Jan | anniversary (`2027-01-19-Tue-anniversary.mp4`) | to prepare |
 | Sun 24 Jan | real-hands (`2027-01-24-Sun-real-hands.mp4`) | to prepare |
