@@ -1,0 +1,26 @@
+# YouTube Shorts calendar (owner: every Tuesday and Sunday, 6 pm UK)
+
+Uploaded by hand in YouTube Studio (Visibility › Schedule, 6:00 pm, "No, it's not made for kids").
+Files are in `clips/youtube/` (git-ignored; copied from `clips/ready-to-post/` and `clips/greetings/`).
+Titles end with #Shorts; descriptions end with in2min2.com and hashtags. A direct upload script
+(`scripts/social/youtube.mjs`) is being tested (1 Jan 2027).
+
+| Date | Clip | State |
+|---|---|---|
+| Fri 1 Jan, noon | 1-what-you-get | live (outside the routine) |
+| Sun 3 Jan | 2-wedding-blush-rose | scheduled by the owner |
+| Tue 5 Jan | 3-birthday-peonies | scheduled by the owner |
+| Sun 10 Jan | 4-wedding-dahlia | prepared |
+| Tue 12 Jan | 5-guest-list | prepared |
+| Sun 17 Jan | first-birthday (`2027-01-17-Sun-first-birthday.mp4`) | to prepare |
+| Tue 19 Jan | anniversary (`2027-01-19-Tue-anniversary.mp4`) | to prepare |
+| Sun 24 Jan | real-hands (`2027-01-24-Sun-real-hands.mp4`) | to prepare |
+| Tue 26 Jan | pasni (`2027-01-26-Tue-pasni.mp4`) | to prepare |
+| Sun 31 Jan | valentines-engagement (`2027-01-31-Sun-valentines-engagement.mp4`) | to prepare |
+| Tue 2 Feb | which-one (`2027-02-02-Tue-which-one.mp4`) | to prepare |
+| Sun 7 Feb | Sonam Lhosar greeting (`clips/greetings/sonam-lhosar-both.mp4`) | to prepare |
+| Tue 9 Feb | pack 3 close-up (`clips/pack3/closeup.mp4`) | to prepare |
+| Sun 14 Feb | Valentine's Day greeting (`clips/greetings/valentines-day-en.mp4`) | to prepare |
+| Tue 16 Feb | pack 3 colour swap (`clips/pack3/swap.mp4`) | to prepare |
+
+Later: pack 3 "say it" (`clips/pack3/say-it.mp4`), the Lunar New Year greeting, longer how-to videos.
