@@ -158,16 +158,25 @@ async function hourly(env, at, ctx) {
   // 2e. Tell search engines about new, changed or removed public pages (worker/indexnow.js).
   // Nothing is sent unless the sitemap differs from what was last accepted.
   // Once a day at most: sending the same list every hour after a refusal only earns more refusals.
-  if (state.indexDay !== day) try {
+  // A 429 ("too many requests") is Bing rate-limiting Cloudflare's shared addresses, not a fault:
+  // wait 3 days before trying again and only email if it is still refused after 7 days.
+  if (state.indexDay !== day && !(state.indexNext && at.toISOString() < state.indexNext)) try {
     state.indexDay = day;
     const res = await app.fetch(new Request("https://in2min2.com/sitemap.xml"), env, ctx);
     if (!res.ok) throw new Error(`the sitemap said ${res.status}`);
     const r = await indexNow(await res.text(), state.indexPages ?? {});
     state.indexPages = r.pages;
     if (r.sent) state.lastIndexNow = { at: at.toISOString(), sent: r.sent };
+    delete state.indexFailSince; delete state.indexNext;
   } catch (e) {
     state.lastIndexNowError = { at: at.toISOString(), why: String(e?.message ?? e).slice(0, 200) };
-    if (state.indexAlertDay !== day) { lines.push(`Telling Bing about new pages (IndexNow) FAILED: ${e?.message ?? e}`); state.indexAlertDay = day; }
+    const limited = /429/.test(String(e?.message)) && !/said (?!429)\d/.test(String(e?.message));
+    if (limited) {
+      state.indexFailSince ??= at.toISOString();
+      state.indexNext = new Date(at.getTime() + 3 * 864e5).toISOString();
+    }
+    const quiet = limited && at.getTime() - new Date(state.indexFailSince).getTime() < 7 * 864e5;
+    if (!quiet && state.indexAlertDay !== day) { lines.push(`Telling Bing about new pages (IndexNow) FAILED: ${e?.message ?? e}`); state.indexAlertDay = day; }
   }
 
   // 3. Errors noted since the last run.
